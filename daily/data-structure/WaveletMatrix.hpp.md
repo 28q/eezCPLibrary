@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/IntervalMajorityActivationTimes.hpp
+    title: "\u5404\u533A\u9593\u3067\u904E\u534A\u6570\u306E\u4F4D\u7F6E\u304C\u521D\
+      \u3081\u3066\u6709\u52B9\u306B\u306A\u308B\u6642\u70B9"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationLocalOperationPlans.hpp
     title: "\u5C40\u6240\u4EA4\u63DB\u30FB\u5024\u5909\u5316\u30FB\u63A5\u982D\u8F9E\
       \u6D88\u53BB"
@@ -33,6 +37,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_perm2_03_samples.cpp
     title: tests/sequence_perm2_03_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_31.cpp
+    title: tests/sequence_transforms/range2_31.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp
@@ -154,6 +161,7 @@ data:
   isVerificationFile: false
   path: daily/data-structure/WaveletMatrix.hpp
   requiredBy:
+  - daily/algorithm/IntervalMajorityActivationTimes.hpp
   - daily/algorithm/PermutationOrderQueries.hpp
   - daily/algorithm/PermutationLocalOperationPlans.hpp
   - daily/geometry/PolarSectorIndex.hpp
@@ -162,6 +170,7 @@ data:
   - tests/sequence_perm2_03_samples.cpp
   - tests/sequence_perm2_03.cpp
   - tests/daily_range_queries_and_sets.cpp
+  - tests/sequence_transforms/range2_31.cpp
   - tests/daily_substring_document_frequency.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

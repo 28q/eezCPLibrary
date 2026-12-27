@@ -7,6 +7,14 @@ data:
     title: "\u5CF6\u304C\u4E00\u500B\u3067\u306A\u304F\u306A\u308B\u6700\u5C11\u524A\
       \u9664\u30BB\u30EB\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/MostUnavoidableRoadsBetweenStations.hpp
+    title: "\u4E8C\u99C5\u9593\u3067\u907F\u3051\u3088\u3046\u306E\u306A\u3044\u9053\
+      \u8DEF\u306E\u6700\u5927\u672C\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/SingleRoadBreakPairLoss.hpp
+    title: "\u4E00\u672C\u9053\u8DEF\u306E\u901A\u884C\u6B62\u3081\u3067\u5206\u304B\
+      \u308C\u308B\u99C5\u5BFE\u3092\u6700\u5927\u5316"
+  - icon: ':warning:'
     path: daily/graph/BridgeAugmentation.hpp
     title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u6A4B\u3092\u89E3\u6D88"
   - icon: ':warning:'
@@ -37,6 +45,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_grid_06.cpp
     title: tests/sequence_grid_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_22.cpp
+    title: tests/sequence_transport/batch2_22.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_23.cpp
+    title: tests/sequence_transport/batch2_23.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_22.cpp
+    title: tests/sequence_transport/official2_22.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_23.cpp
+    title: tests/sequence_transport/official2_23.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
@@ -151,7 +171,9 @@ data:
   isVerificationFile: false
   path: daily/graph/Lowlink.hpp
   requiredBy:
+  - daily/algorithm/SingleRoadBreakPairLoss.hpp
   - daily/algorithm/IslandDisconnectPlan.hpp
+  - daily/algorithm/MostUnavoidableRoadsBetweenStations.hpp
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
   - daily/graph/GraphAlgorithms.hpp
@@ -161,6 +183,10 @@ data:
   - tests/daily_graph_witnesses.cpp
   - tests/daily_classic_graph.cpp
   - tests/daily_graph_queries_and_order.cpp
+  - tests/sequence_transport/official2_22.cpp
+  - tests/sequence_transport/official2_23.cpp
+  - tests/sequence_transport/batch2_22.cpp
+  - tests/sequence_transport/batch2_23.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

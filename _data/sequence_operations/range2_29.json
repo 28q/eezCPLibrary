@@ -1,0 +1,106 @@
+[
+  {
+    "id": "closing-time-last-job-choice",
+    "family": "range",
+    "title": "締切前に最終ジョブを開始する選択の最大価値",
+    "problem": "一人で処理する仕事列から好きな順に仕事を選ぶ。全仕事は締切より前に開始する必要があるが、最後の仕事は締切以後に終了してもよい。得られる合計価値の最大値を求める。",
+    "result": "選ばない選択を含む最大価値を int64_t で返す。",
+    "path": "daily/algorithm/ClosingTimeLastJobChoice.hpp",
+    "aliases": [
+      "ABC145E",
+      "All-you-can-eat",
+      "締め切りを跨げる食べ放題"
+    ]
+  },
+  {
+    "id": "rising-load-deadline-schedule",
+    "family": "range",
+    "title": "時間とともに増える仕事の処理時最大値を抑える",
+    "problem": "各仕事の初期負荷と一刻当たりの増分が与えられる。時刻 0 から一刻につき一つを処理し、処理時の負荷の最大値を最小にする順番を求める。",
+    "result": "最小の最大負荷と、それを達成する仕事添字の順列を返す。",
+    "path": "daily/algorithm/RisingLoadDeadlineSchedule.hpp",
+    "aliases": [
+      "ABC023D",
+      "射撃王",
+      "上昇する風船の締切順"
+    ]
+  },
+  {
+    "id": "distinct-block-partition-prefixes",
+    "family": "range",
+    "title": "各区間の値が互いに異なる連続分割の個数",
+    "problem": "整数列を空でない連続区間に分割する。各区間内で同じ値を二度使わない分割方法数を、すべての接頭辞について求める。",
+    "result": "添字 $i$ は長さ $i$ の接頭辞の分割数。指定した正の法を用いる。",
+    "path": "daily/algorithm/DistinctBlockPartitionPrefixes.hpp",
+    "aliases": [
+      "ABC017D",
+      "サプリメント",
+      "同じ味を含まない区間分割"
+    ]
+  },
+  {
+    "id": "equal-extreme-three-block-cuts",
+    "family": "range",
+    "title": "左右の最大値と中央の最小値が揃う三分割を列挙する",
+    "problem": "整数列を空でない三つの連続区間に切る。左と右の最大値が中央の最小値と等しくなる全ての切り方を、圧縮して求める。",
+    "result": "各候補は一つ目の切断端 $l$ と、二つ目の切断端の半開範囲 $[r_0,r_1)$。切り方の総数も返す。",
+    "path": "daily/algorithm/EqualExtremeThreeBlockCuts.hpp",
+    "aliases": [
+      "CF1454F",
+      "Array Partition",
+      "max min max の三分割範囲"
+    ]
+  },
+  {
+    "id": "four-block-sum-spread",
+    "family": "range",
+    "title": "四つの区間和の最大値と最小値の差を最小にする",
+    "problem": "正整数列を四つの空でない連続区間に切る。四つの区間和の最大値と最小値の差が最小になる三つの切断位置を求める。",
+    "result": "最小差と三つの切断端を返す。四区間を作れなければ nullopt。",
+    "path": "daily/algorithm/FourBlockSumSpread.hpp",
+    "aliases": [
+      "ABC102D",
+      "Equal Cut",
+      "四分割の区間和の幅"
+    ]
+  },
+  {
+    "id": "contained-subset-sum-spectrum",
+    "family": "range",
+    "title": "各部分区間に含まれる部分集合を総和別に数える",
+    "problem": "非負整数列について、非空連続区間と、その区間内から選ぶ添字部分集合との組を数える。選んだ要素の総和が上限以下の各値に一致する組数を求める。",
+    "result": "目標和ごとの組数を正の法で返す。空部分集合も許し、容器の区間や選択添字が違えば別に数える。",
+    "path": "daily/algorithm/ContainedSubsetSumSpectrum.hpp",
+    "aliases": [
+      "ABC159F",
+      "Knapsack for All Segments",
+      "区間をまたいだ部分和数え上げ"
+    ]
+  },
+  {
+    "id": "weighted-outward-seat-assignment",
+    "family": "range",
+    "title": "並べ替え後の重み付き移動距離を最大化する",
+    "problem": "各人が一列の元の席を持ち、各人に非負重みがある。全員を一席ずつに割り当て、元と新しい席の距離に重みを掛けた総和を最大化する。",
+    "result": "最大総和を int64_t で返す。結果が int64_t を超える場合は overflow_error。",
+    "path": "daily/algorithm/WeightedOutwardSeatAssignment.hpp",
+    "aliases": [
+      "ABC163E",
+      "Active Infants",
+      "重みに応じた絶対変位最大化"
+    ]
+  },
+  {
+    "id": "prefix-capped-increasing-queries",
+    "family": "range",
+    "title": "接頭辞と値上限ごとの最長増加部分列",
+    "problem": "整数列と複数の問い合わせ $(r,x)$ が与えられる。長さ $r$ の接頭辞から、値が $x$ 以下の項だけを選ぶ狭義増加部分列の最大長を求める。",
+    "result": "問い合わせ順の長さを返す。許される項がなければ 0。",
+    "path": "daily/algorithm/PrefixCappedIncreasingQueries.hpp",
+    "aliases": [
+      "ABC393F",
+      "Prefix LIS Query",
+      "上限付き接頭辞のLIS"
+    ]
+  }
+]

@@ -7,6 +7,10 @@ data:
     title: "1 \u533A\u9593\u306E\u53CD\u8EE2\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\u3067\
       \ 2 \u5217\u3092\u4E00\u81F4\u3055\u305B\u308B"
   - icon: ':warning:'
+    path: daily/string/GreedyPartitionAndMirrorPrograms.hpp
+    title: "1\u5B57\u7DE8\u96C6\u5F8C\u306E\u8CAA\u6B32\u5206\u5272\u30FB\u96A3\u63A5\
+      \u6D88\u53BB\u30FB\u4E8C\u8A9E\u56DE\u6587"
+  - icon: ':warning:'
     path: daily/string/OneWayCopyAndRunGrammar.hpp
     title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4\
       \u30C9\u30FB\u8A9E\u306E\u7565\u8A18"
@@ -71,6 +75,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_24_samples.cpp
     title: tests/sequence_text2_24_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_27.cpp
+    title: tests/sequence_text2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_27_samples.cpp
+    title: tests/sequence_text2_27_samples.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
@@ -137,6 +147,7 @@ data:
   requiredBy:
   - daily/algorithm/OneIntervalRearrangement.hpp
   - daily/string/OneWayCopyAndRunGrammar.hpp
+  - daily/string/GreedyPartitionAndMirrorPrograms.hpp
   - daily/string/PalindromeRangeIndex.hpp
   - daily/string/WordSupplyAndMatching.hpp
   - daily/string/PalindromeEditOperations.hpp
@@ -144,6 +155,7 @@ data:
   - daily/string/PalindromeRangeCounts.hpp
   - daily/string/PalindromeRadiiReconstruction.hpp
   - daily/string/WordSelectionAndBrackets.hpp
+  - tests/sequence_text2_27_samples.cpp
   - tests/daily_substring_queries.cpp
   - tests/daily_palindrome_radii_reconstruction.cpp
   - tests/daily_one_interval_rearrangement.cpp
@@ -156,6 +168,7 @@ data:
   - tests/sequence_text2_24.cpp
   - tests/sequence_text2_24_samples.cpp
   - tests/daily_palindrome_range_counts.cpp
+  - tests/sequence_text2_27.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

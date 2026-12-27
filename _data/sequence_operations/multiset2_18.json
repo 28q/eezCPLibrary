@@ -1,0 +1,132 @@
+[
+  {
+    "id": "bag-increasing-two-pile-orders",
+    "family": "multiset",
+    "title": "大きい山から順に注文量を1ずつ増やして取り、停止時の両山を求める",
+    "problem": "左右の山に非負整数個の品がある。第 $i$ 回には現在多い山（同数なら左）だけから $i$ 個を取り、足りなければ停止する。",
+    "result": "成功した回数と残った左右の個数を返す",
+    "path": "daily/algorithm/IncreasingTwoPileOrders.hpp",
+    "aliases": [
+      "GCJ 2020 Incremental House of Pancakes",
+      "increasing pancake orders two piles",
+      "左右の山 増加する取り出し枚数"
+    ]
+  },
+  {
+    "id": "bag-bisected-rectangle-perimeters",
+    "family": "multiset",
+    "title": "長方形を一枚一回まで等面積に二分し、上限以下の最大周長を求める",
+    "problem": "正整数辺長の長方形から任意個を選び、それぞれ一本の直線で等面積に二分する。元の周長に切り口の両側を加えた全周長を考える。",
+    "result": "指定上限を超えない最大値を返す。切断前から上限を超えるなら解なし",
+    "path": "daily/algorithm/BisectedRectanglePerimeters.hpp",
+    "aliases": [
+      "GCJ2018 Edgy Baking",
+      "rectangle bisection continuous interval knapsack",
+      "長方形 二等分 周長ナップサック"
+    ]
+  },
+  {
+    "id": "bag-bulk-deadline-seed-planting",
+    "family": "multiset",
+    "title": "種類ごとに在庫と生育日数がある種を植えて収益を最大化する",
+    "problem": "全 $D$ 日に一日あたり最大 $X$ 個を植えられる。各種は数量、生育日数、販売額が指定され、収穫が最終日に間に合う場合だけ収益になる。",
+    "result": "最大収益と、種類ごとの植付個数を返す",
+    "path": "daily/algorithm/BulkDeadlineSeedPlanting.hpp",
+    "aliases": [
+      "Kick Start 2022 Story of Seasons",
+      "bulk seeds deadline max profit",
+      "種まき 在庫 生育期限 一日当たり容量"
+    ]
+  },
+  {
+    "id": "bag-cyclic-dial-consensus",
+    "family": "multiset",
+    "title": "環状目盛の全ダイヤルを一つの目盛にそろえる最少ステップ数を求める",
+    "problem": "各ダイヤルは $0$ から $M-1$ の整数を円周順に並べている。一手で任意のダイヤル一個を左右いずれかに一目盛進める。",
+    "result": "全ダイヤルをそろえる最少ステップ数と実現する目盛を返す",
+    "path": "daily/algorithm/CyclicDialConsensus.hpp",
+    "aliases": [
+      "Kick Start 2020 Combination Lock",
+      "cyclic median L1 circular dials",
+      "円周上 絶対距離和 ダイヤルを一致"
+    ]
+  },
+  {
+    "id": "bag-two-closest-raffle-picks",
+    "family": "multiset",
+    "title": "整数くじの番号を二つ選び、既販番号に厳密距離で勝つ抽選結果を最大化する",
+    "problem": "区間 $[1,K]$ の既販番号が与えられる。番号を二つ追加し、抽選値と追加番号の最小距離が既販番号との最小距離より小さいと当選する。同じ番号も選べる。",
+    "result": "当選する抽選値の最大個数と、それを実現する二番号を返す",
+    "path": "daily/algorithm/TwoClosestRafflePicks.hpp",
+    "aliases": [
+      "GCJ 2021 Closest Pick",
+      "two ticket nearest strict distance",
+      "くじ 二つの番号 最寄り 既販と同点不可"
+    ]
+  },
+  {
+    "id": "bag-warehouse-stall-selection",
+    "family": "multiset",
+    "title": "建設費の異なる候補地から倉庫一か所と店舗を選び、倉庫までの距離費を含めて最小化する",
+    "problem": "直線上の各候補地に位置と建設費がある。異なる場所に倉庫一つと $K$ 店舗を建てると、全建設費に各店舗と倉庫の距離を加えた金額がかかる。",
+    "result": "最小費用と、それを実現する倉庫の元添字を返す",
+    "path": "daily/algorithm/WarehouseStallSelection.hpp",
+    "aliases": [
+      "Kick Start 2019 Food Stalls",
+      "median warehouse site selection fixed costs",
+      "倉庫と屋台 施設費用 距離 費用最小"
+    ]
+  },
+  {
+    "id": "bag-recurring-toy-playtime",
+    "family": "multiset",
+    "title": "休止時間の必要なおもちゃを間引き、一周順を繰り返せる時間を最大化する",
+    "problem": "各おもちゃには一回の遊び時間 $E_i$ と、遊び終えてから再使用までの最短待ち時間 $R_i$ がある。いくつか捨て、残りを元順で一周ずつ繰り返す。次のおもちゃが間に合わなければ終了する。",
+    "result": "可能なら無限に遊ぶ最少廃棄数、そうでなければ最長の遊び時間とその最少廃棄数を返す",
+    "path": "daily/algorithm/RecurringToyPlaytime.hpp",
+    "aliases": [
+      "Kick Start 2020 Toys",
+      "cyclic toys cooldown indefinite",
+      "おもちゃ 周回 待ち時間 間引く"
+    ]
+  },
+  {
+    "id": "bag-understudy-role-pairing",
+    "family": "multiset",
+    "title": "各役の二人が同時に欠けるのを避け、公演成立の確率を最大化する",
+    "problem": "偶数人が独立に指定確率で欠席する。全員を二人一組にして、すべての組で少なくとも一人が出席したときに公演が成立する。",
+    "result": "最大成立確率、その自然対数、最適ペアの元添字を返す",
+    "path": "daily/algorithm/UnderstudyRolePairing.hpp",
+    "aliases": [
+      "Google Code Jam to IO 2017 Understudies",
+      "pair independent failure probabilities",
+      "代役 ペアリング 同時欠席 公演成立確率"
+    ]
+  },
+  {
+    "id": "bag-best-event-season-rankings",
+    "family": "multiset",
+    "title": "大会の重み付き順位点の上位所定件だけを数えてシーズン順位を付ける",
+    "problem": "順位ごとの基礎点、各大会の重みと入賞者名が与えられる。各選手が得た重み付き順位点のうち上位 $M$ 件のみを集計する。",
+    "result": "全入賞者の合計得点と順位を返す。同点は同順位、同点内は名前順",
+    "path": "daily/algorithm/BestEventSeasonRankings.hpp",
+    "aliases": [
+      "Kick Start 2015 gRanks",
+      "weighted season best M results",
+      "大会重み 順位得点 上位だけ 集計"
+    ]
+  },
+  {
+    "id": "bag-strict-ballot-lead-fraction",
+    "family": "multiset",
+    "title": "二候補への既知の票を無作為順に開き、全接頭辞で先行する確率を分数で返す",
+    "problem": "二候補の票数が与えられ、全投票用紙を一様ランダムな順に開票する。最初の候補が毎回の開票直後に厳密にリードする必要がある。",
+    "result": "条件を満たす確率の既約分子・分母を返す",
+    "path": "daily/algorithm/StrictBallotLeadFraction.hpp",
+    "aliases": [
+      "Kick Start 2016 Vote",
+      "Bertrand ballot theorem strict lead",
+      "開票 途中すべてリード ベルトラン投票定理"
+    ]
+  }
+]

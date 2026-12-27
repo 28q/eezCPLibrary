@@ -29,7 +29,7 @@
     "id": "negative-window-positive-total",
     "family": "grid",
     "title": "全体の和は正、すべての部分長方形の和は負",
-    "problem": "H\\times W の整数盤で、全体和を正、すべての連続 a\\times b 領域の和を負にする値の配置を求める。",
+    "problem": "$H\\times W$ の整数盤で、全体和を正、すべての連続 $a\\times b$ 領域の和を負にする値の配置を求める。",
     "result": "整数盤、または不可能を返す。",
     "path": "daily/algorithm/NegativeWindowPositiveTotal.hpp",
     "aliases": [
@@ -94,7 +94,7 @@
     "id": "two-distance-lattice-selection",
     "family": "grid",
     "title": "二種類の平方距離を避ける格子点選択",
-    "problem": "2N\\times 2N の格子点から、選んだどの二点間の距離の二乗も D_1,D_2 のいずれにもならないように N^2 点を選ぶ。",
+    "problem": "$2N\\times 2N$ の格子点から、選んだどの二点間の距離の二乗も D_1,D_2 のいずれにもならないように N^2 点を選ぶ。",
     "result": "禁止距離を避ける異なる格子点をちょうどN²個。",
     "path": "daily/algorithm/TwoDistanceLatticeSelection.hpp",
     "aliases": [

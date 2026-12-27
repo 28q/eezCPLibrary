@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-maximize-greedy-pieces-by-one-symbol-change",
+    "family": "text",
+    "title": "1文字置換後の異字数制限つき貪欲分割数を最大化する",
+    "problem": "各片が高々 $k$ 字種となるよう、左から可能な限り長く切る規則がある。元語の高々1文字を置換して、この規則の作る片数を最大化する。",
+    "result": "最大片数と置換位置・文字（不要ならなし）",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-maximize-greedy-pieces-by-one-symbol-change",
+    "aliases": [
+      "LC3003",
+      "Maximize the Number of Partitions After Operations",
+      "1置換と貪欲切断",
+      "異字数上限の再分割"
+    ]
+  },
+  {
+    "id": "text-count-binary-minority-budget-windows-in-range",
+    "family": "text",
+    "title": "少ない方の個数が予算内にある二進部分区間を区間照会する",
+    "problem": "二進語と $k$ に対し、各指定区間の内側で0と1の少なくとも一方が $k$ 個以下である非空部分区間の個数を求める。",
+    "result": "独立区間ごとの個数",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-count-binary-minority-budget-windows-in-range",
+    "aliases": [
+      "LC3261",
+      "Count Substrings That Satisfy K-Constraint II",
+      "0または1の個数制約",
+      "区間内の二進窓集計"
+    ]
+  },
+  {
+    "id": "text-least-word-at-cyclic-letter-distance-budget",
+    "family": "text",
+    "title": "各位置を独立な循環英字シフトで動かして予算内の最小語にする",
+    "problem": "英小文字列と予算に対し、任意の位置をアルファベット円環上で1つ前か後ろへ移す操作で得られる辞書順最小語を求める。",
+    "result": "最小語と実際に使用する移動量",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-least-word-at-cyclic-letter-distance-budget",
+    "aliases": [
+      "LC3106",
+      "Lexicographically Smallest String After Operations With Constraint",
+      "文字別循環距離の予算",
+      "両向きシフト辞書最小"
+    ]
+  },
+  {
+    "id": "text-directional-cyclic-letter-walk-conversion",
+    "family": "text",
+    "title": "方向別・出発字別料金で二語を一致させる最少費用を求める",
+    "problem": "等長の英小文字列と各出発文字から前後へ1字動く料金に対し、一方を他方に一致させる費用を求める。",
+    "result": "最少費用の合計",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-directional-cyclic-letter-walk-conversion",
+    "aliases": [
+      "LC3361",
+      "Shift Distance Between Two Strings",
+      "英字円環の方向別コスト",
+      "対応位置の文字変換"
+    ]
+  },
+  {
+    "id": "text-two-fixed-uniform-appends-length-range-count",
+    "family": "text",
+    "title": "長さが異なる黒白の固定塊を追記して作れる語数を集計する",
+    "problem": "空語から0をまとめて $z$ 字、または1をまとめて $o$ 字追加できるとき、完成長が指定範囲内となる異なる二進語の個数を求める。",
+    "result": "指定長範囲での異なる語数を法で返す",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-two-fixed-uniform-appends-length-range-count",
+    "aliases": [
+      "LC2466",
+      "Count Ways To Build Good Strings",
+      "固定長0ブロックと1ブロック",
+      "追記結果の長さ別計数"
+    ]
+  },
+  {
+    "id": "text-iterate-fixed-width-decimal-block-sums",
+    "family": "text",
+    "title": "十進語を固定幅に切って各桁和を連結する縮約を反復する",
+    "problem": "十進語と幅 $k$ に対し、長さが $k$ を超える間は左から $k$ 字ずつ切って各片の桁和の十進表記を連結し、最後の語を求める。",
+    "result": "反復終了時の十進語",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-iterate-fixed-width-decimal-block-sums",
+    "aliases": [
+      "LC2243",
+      "Calculate Digit Sum of a String",
+      "桁和のブロック縮約",
+      "再分割する十進語"
+    ]
+  },
+  {
+    "id": "text-erase-adjacent-cyclic-neighbors-for-least-word",
+    "family": "text",
+    "title": "アルファベットで隣の隣接文字対を消して最小の語にする",
+    "problem": "英小文字列から、文字列上で隣接しかつ英字円環上でも隣接する2字を繰り返し消す。任意の時点で止められるときの辞書順最小語を求める。",
+    "result": "最小到達語（空になることもある）",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-erase-adjacent-cyclic-neighbors-for-least-word",
+    "aliases": [
+      "LC3563",
+      "Lexicographically Smallest String After Adjacent Removals",
+      "隣り合う英字の反応",
+      "円環隣接の消去最適化"
+    ]
+  },
+  {
+    "id": "text-longest-palindrome-from-two-contiguous-word-factors",
+    "family": "text",
+    "title": "二語から連続片を一つずつ取って連結した最長回文の長さを求める",
+    "problem": "語 $S,T$ からそれぞれ空でもよい連続片を選び、この順で連結した回文の最大長を求める。",
+    "result": "最長回文の長さ",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-longest-palindrome-from-two-contiguous-word-factors",
+    "aliases": [
+      "LC3504",
+      "Longest Palindrome After Substring Concatenation II",
+      "二語の連続片回文",
+      "中心の片側残余を合成"
+    ]
+  },
+  {
+    "id": "text-least-literal-placement-exact-truth-mask",
+    "family": "text",
+    "title": "全開始位置の一致・不一致指定を厳密に満たす最小語を求める",
+    "problem": "固定パターンと各開始位置の真偽列に対し、真の位置だけでちょうどパターンが現れる辞書順最小の英小文字列を作る。",
+    "result": "最小の完成語、または不可能",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-least-literal-placement-exact-truth-mask",
+    "aliases": [
+      "LC3474",
+      "Lexicographically Smallest Generated String",
+      "全窓の正負出現制約",
+      "部分語の真偽マスク"
+    ]
+  },
+  {
+    "id": "text-equalize-letters-with-adjacent-promotion",
+    "family": "text",
+    "title": "追加・削除・1段昇格で全ての正の文字頻度をそろえる",
+    "problem": "英小文字列に対し、1字追加・1字削除・1字を直後の英字に変更する操作で、現れる全ての文字の頻度を等しくする最少回数を求める。",
+    "result": "最少回数とその目標ヒストグラム",
+    "path": "daily/string/GreedyPartitionAndMirrorPrograms.hpp",
+    "anchor": "text-equalize-letters-with-adjacent-promotion",
+    "aliases": [
+      "LC3389",
+      "Minimum Operations to Make Character Frequencies Equal",
+      "隣の英字への移動を許す頻度均し",
+      "採用字集合と個数のDP"
+    ]
+  }
+]

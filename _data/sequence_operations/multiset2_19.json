@@ -1,0 +1,145 @@
+[
+  {
+    "id": "bag-three-ingredient-approval",
+    "family": "multiset",
+    "title": "三成分の総量を固定し、すべての最低配合量を満たす注文数を最大化する",
+    "problem": "総量 $B$ の整数単位を三成分に配分する。客ごとに三成分それぞれの最低必要量があり、三つとも満たすと承認する。",
+    "result": "最大承認人数と最適な配合を一つ返す",
+    "path": "daily/algorithm/ThreeIngredientApproval.hpp",
+    "aliases": [
+      "GCJ 2008 World Finals Juice",
+      "three juice recipe maximum guests",
+      "3成分 配合 最低量 最大人数"
+    ]
+  },
+  {
+    "id": "bag-opponent-adjusted-sports-ratings",
+    "family": "multiset",
+    "title": "直接対戦分を除いた対戦相手の勝率でリーグの強度指標を求める",
+    "problem": "チーム間の対戦有無と勝敗が与えられる。各チームについて自分の勝率、自分との試合を除く相手勝率の平均、相手のその平均値を計算する。",
+    "result": "三指標と、重み $1:2:1$ の総合RPIをチーム順に返す",
+    "path": "daily/algorithm/OpponentAdjustedSportsRatings.hpp",
+    "aliases": [
+      "GCJ2011 RPI",
+      "Ratings Percentage Index opponents winning percentage",
+      "対戦相手の強さ 除外勝率 RPI"
+    ]
+  },
+  {
+    "id": "bag-surprising-jury-totals",
+    "family": "multiset",
+    "title": "例外的な点差の人数をちょうど指定し、最高点の基準を満たす人数を最大化する",
+    "problem": "各人に三つの整数点（0から10）が付き、合計だけが与えられる。点差は最大2で、最大と最小の差が2の人をちょうど $S$ 人とする。",
+    "result": "三点中の最高点が基準 $P$ 以上になる人数の最大値を返す",
+    "path": "daily/algorithm/SurprisingJuryTotals.hpp",
+    "aliases": [
+      "GCJ2012 Dancing with the Googlers",
+      "exact surprising score triplets",
+      "三審査員 合計点 例外人数 最高点"
+    ]
+  },
+  {
+    "id": "bag-renewable-activity-energy",
+    "family": "multiset",
+    "title": "回復量と容量のあるエネルギーを固定順の仕事に配分し評価を最大化する",
+    "problem": "容量 $E$ で満充電から始める。仕事 $i$ にエネルギーを任意の整数単位使うと単位あたり $v_i$ を得て、終了後に容量を超えない範囲で $R$ 回復する。",
+    "result": "最大評価と各仕事で使う整数エネルギーを返す",
+    "path": "daily/algorithm/RenewableActivityEnergy.hpp",
+    "aliases": [
+      "GCJ 2013 Manage your Energy",
+      "bounded battery next greater value",
+      "エネルギー配分 自然回復 次の高い単価"
+    ]
+  },
+  {
+    "id": "bag-periodic-stock-consumption-bounds",
+    "family": "multiset",
+    "title": "定期的な在庫観測から自由消費と一定速度消費の最低量を計算する",
+    "problem": "等時間隔の在庫数が与えられ、補充量は非負で自由である。消費は自由な場合と、在庫が正なら一定速度で減る場合の二通りを考える。",
+    "result": "観測と両立する最小消費量を各方式について返し、後者の一区間あたりの必要速度も示す",
+    "path": "daily/algorithm/PeriodicStockConsumptionBounds.hpp",
+    "aliases": [
+      "GCJ2015 Mushroom Monster",
+      "two consumption lower bounds restocking",
+      "在庫定点観測 自由補充 最小消費 速度一定"
+    ]
+  },
+  {
+    "id": "bag-even-committee-tie",
+    "family": "multiset",
+    "title": "独立に投票する人から偶数人を選び賛否が同数になる確率を最大化する",
+    "problem": "各人の賛成確率が既知で投票は互いに独立である。ちょうど偶数 $K$ 人を選んで一人一票を投じる。",
+    "result": "賛否同数となる最大確率と選んだ元添字を返す",
+    "path": "daily/algorithm/EvenCommitteeTie.hpp",
+    "aliases": [
+      "GCJ2016 Red Tape Committee",
+      "maximum tie probability even committee",
+      "同票確率最大 委員選抜 賛否伯仲"
+    ]
+  },
+  {
+    "id": "bag-rounded-survey-shares",
+    "family": "multiset",
+    "title": "集計途中の票を既存・新規項目へ配分して四捨五入した割合合計を最大化する",
+    "problem": "総投票数 $N$ と既存の各選択肢の票数が与えられる。残りの票を任意に配り、新しい選択肢も作ってよい。各項目の百分率はちょうど半分なら切り上げる。",
+    "result": "丸めた百分率の最大合計とそれを達成する最終票数を返す",
+    "path": "daily/algorithm/RoundedSurveyShares.hpp",
+    "aliases": [
+      "GCJ2018 Rounding Error",
+      "round survey percentages distribute remaining votes",
+      "四捨五入 得票率 新規項目 票の配分"
+    ]
+  },
+  {
+    "id": "bag-distinct-two-resource-bundles",
+    "family": "multiset",
+    "title": "二色の品を使い切って、色ごとの個数の組がすべて異なる非空束を最大数作る",
+    "problem": "同じ色どうしは区別しない赤品 $R$ 個と青品 $B$ 個がある。各束に少なくとも一品入れ、どの二束も赤・青の個数の組が一致しないようにする。",
+    "result": "作れる束数の最大値を返す。指定上限までの複数質問を一度の前計算で扱う",
+    "path": "daily/algorithm/DistinctTwoResourceBundles.hpp",
+    "aliases": [
+      "GCJ2018 Graceful Chainsaw Jugglers",
+      "unique red blue resource bundles",
+      "二色の品 相異なる資源組 最大束数"
+    ]
+  },
+  {
+    "id": "bag-common-ink-quota",
+    "family": "multiset",
+    "title": "どの印刷機でも単独で賄える共通の色配合を指定総量だけ作る",
+    "problem": "各印刷機に色別容量がある。どの印刷機一台だけに任せても同じ配合を出力でき、全色の使用量合計はちょうど $T$ とする。",
+    "result": "条件を満たす色ごとの整数使用量を一例返し、無理なら解なし",
+    "path": "daily/algorithm/CommonInkQuota.hpp",
+    "aliases": [
+      "GCJ2022 3D Printing",
+      "common ink color allocation all printers",
+      "全機共通 色配合 容量 最低量"
+    ]
+  },
+  {
+    "id": "bag-multiplicative-index-triples",
+    "family": "multiset",
+    "title": "三つの異なる添字で一値が他二値の積となる選び方を重複なく数える",
+    "problem": "非負整数の列が与えられる。三つの異なる添字を選び、その三値のいずれかが他の二値の積なら一組とする。複数の等式を満たしても同じ三添字は一回だけ数える。",
+    "result": "条件を満たす添字三つ組の個数を返す",
+    "path": "daily/algorithm/MultiplicativeIndexTriples.hpp",
+    "aliases": [
+      "Kick Start 2018 Product Triplets",
+      "nonnegative multiplicative triples zeros ones",
+      "積となる三添字 0と1 重複値"
+    ]
+  },
+  {
+    "id": "bag-target-dice-group-rerolls",
+    "family": "multiset",
+    "title": "振り直しを選べる公平なサイコロで、最終の出目頻度の指定分割を最小期待回数で作る",
+    "problem": "公平な $M$ 面のサイコロを順に振り、出目を確定すると次へ進む。一度の出目を見て捨て、同じサイコロを振り直してもよい。最後に正の出現回数を並べ替えた列を指定分割に一致させる。",
+    "result": "最適な採否選択による総ロール数の期待値を返す",
+    "path": "daily/algorithm/TargetDiceGroupRerolls.hpp",
+    "aliases": [
+      "Kick Start 2020 Yeetzhee",
+      "accept or reroll prescribed dice multiplicities",
+      "採否 サイコロ 目の頻度分割 期待手数"
+    ]
+  }
+]

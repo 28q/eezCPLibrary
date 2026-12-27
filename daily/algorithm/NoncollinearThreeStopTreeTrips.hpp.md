@@ -1,0 +1,100 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportTree.hpp
+    title: daily/algorithm/detail/TransportTree.hpp
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_24.cpp
+    title: tests/sequence_transport/batch2_24.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_24.cpp
+    title: tests/sequence_transport/official2_24.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/NoncollinearThreeStopTreeTrips.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/NoncollinearThreeStopTreeTrips.hpp
+  bundledCode: "#line 2 \"daily/algorithm/NoncollinearThreeStopTreeTrips.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/algorithm/NoncollinearThreeStopTreeTrips.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/TransportTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportTree.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::transport_detail\
+    \ {\nusing U = std::uint64_t;\ninline U add(U a,U b) {\n    if (b>std::numeric_limits<U>::max()-a)\
+    \ throw std::overflow_error(\"transport total\");\n    return a+b;\n}\ninline\
+    \ int size(std::size_t n) {\n    if (n>static_cast<std::size_t>(std::numeric_limits<int>::max()))\
+    \ throw std::length_error(\"transport size\");\n    return static_cast<int>(n);\n\
+    }\ninline void check(bool ok) { if (!ok) throw std::invalid_argument(\"invalid\
+    \ transport input\"); }\ninline void bits(std::span<const int> a) { for(int x:a)\
+    \ check(x==0 || x==1); }\nstruct Tree {\n    int root=-1,n;\n    std::vector<std::vector<int>>\
+    \ child;\n    std::vector<int> order,depth;\n    explicit Tree(std::span<const\
+    \ int> p):n(size(p.size())),child(n),depth(n) {\n        for(int v=0;v<n;++v)\
+    \ {\n            if(p[v]==-1) {check(root==-1);root=v;}\n            else {check(0<=p[v]\
+    \ && p[v]<n && v!=p[v]);child[p[v]].push_back(v);}\n        }\n        check(root>=0);\
+    \ order.push_back(root);\n        for(std::size_t i=0;i<order.size();++i) for(int\
+    \ u:child[order[i]]) {\n            depth[u]=depth[order[i]]+1; order.push_back(u);\n\
+    \        }\n        check(order.size()==p.size());\n    }\n};\n}\n#line 4 \"daily/algorithm/NoncollinearThreeStopTreeTrips.hpp\"\
+    \n\nnamespace eez::daily {\ninline std::uint64_t noncollinear_three_stop_tree_trips(const\
+    \ std::vector<int>& p){\n    using namespace transport_detail;Tree t(p);std::vector<U>\
+    \ sub(t.n,1);for(auto it=t.order.rbegin();it!=t.order.rend();++it)if(p[*it]>=0)sub[p[*it]]+=sub[*it];\n\
+    \    U ans=0;for(int v:t.order){U seen=U(t.n)-sub[v],pairs=0;for(int u:t.child[v]){U\
+    \ s=sub[u];\n            if(pairs>(std::numeric_limits<U>::max()-ans)/s)throw\
+    \ std::overflow_error(\"three-stop count\");\n            ans+=pairs*s;pairs+=seen*s;seen+=s;}}return\
+    \ ans;\n}\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/NoncollinearThreeStopTreeTrips.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/NoncollinearThreeStopTreeTrips.hpp.html\n\
+    #include \"detail/TransportTree.hpp\"\n\nnamespace eez::daily {\ninline std::uint64_t\
+    \ noncollinear_three_stop_tree_trips(const std::vector<int>& p){\n    using namespace\
+    \ transport_detail;Tree t(p);std::vector<U> sub(t.n,1);for(auto it=t.order.rbegin();it!=t.order.rend();++it)if(p[*it]>=0)sub[p[*it]]+=sub[*it];\n\
+    \    U ans=0;for(int v:t.order){U seen=U(t.n)-sub[v],pairs=0;for(int u:t.child[v]){U\
+    \ s=sub[u];\n            if(pairs>(std::numeric_limits<U>::max()-ans)/s)throw\
+    \ std::overflow_error(\"three-stop count\");\n            ans+=pairs*s;pairs+=seen*s;seen+=s;}}return\
+    \ ans;\n}\n} // namespace eez::daily\n"
+  dependsOn:
+  - daily/algorithm/detail/TransportTree.hpp
+  isVerificationFile: false
+  path: daily/algorithm/NoncollinearThreeStopTreeTrips.hpp
+  requiredBy:
+  - tests/sequence_transport/batch2_24.cpp
+  - tests/sequence_transport/official2_24.cpp
+  timestamp: '2026-12-27 17:29:11+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/NoncollinearThreeStopTreeTrips.hpp
+layout: document
+title: "\u3069\u306E\u505C\u8ECA\u99C5\u3082\u4E8C\u99C5\u9593\u306E\u8DEF\u4E0A\u306B\
+  \u306A\u3044\u4E09\u99C5\u7D44\u6570"
+---
+
+## 問題
+
+木の相異なる三駅を選ぶ。どの一駅も残る二駅間の単純路の途中にならない組の総数を求める。
+
+## API
+
+`noncollinear_three_stop_tree_trips(parent)`。戻り値は `uint64_t`、結果がその範囲を超えれば `overflow_error`。
+
+## 計算量
+
+時間・空間 $O(N)$。
+
+## なぜ正しいか
+
+三駅の道が交わる分岐駅は一意である。その駅を除いてできる異なる三成分から一駅ずつ選ぶ場合に限り非共線になる。成分サイズを順に見て、既に見た二成分からの駅対数に新成分サイズを掛ける。
+
+## 使用例
+
+{% raw %}
+~~~cpp
+#include "daily/algorithm/NoncollinearThreeStopTreeTrips.hpp"
+#include <cassert>
+int main() {
+    using namespace eez::daily;
+    assert(noncollinear_three_stop_tree_trips({-1,0,0,0,0})==4);
+}
+~~~
+{% endraw %}

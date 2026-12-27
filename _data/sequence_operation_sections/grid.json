@@ -32,7 +32,10 @@
       "maximum-zebra-neighbors",
       "border-ray-reversi",
       "squared-neighbor-label-fill",
-      "plus-silhouette-cover"
+      "plus-silhouette-cover",
+      "ordered-stripe-repainting",
+      "single-cell-emblem-repair",
+      "red-pivot-line-erasure"
     ]
   },
   {
@@ -68,7 +71,9 @@
       "exact-subboard-occurrences",
       "row-major-wildcard-sort",
       "nonnegative-row-column-summands",
-      "exact-patch-class-grid"
+      "exact-patch-class-grid",
+      "boundary-max-color-histogram",
+      "row-band-window-counts"
     ]
   },
   {
@@ -139,7 +144,15 @@
       "exact-right-edge-maze",
       "ordered-maze-checkpoints",
       "spaced-turn-path-count",
-      "longest-thin-ice-trail"
+      "longest-thin-ice-trail",
+      "vertical-corridor-distance",
+      "lexicographic-litter-route",
+      "knight-pass-grid-route",
+      "sparse-axis-switch-mansion",
+      "slippery-stepping-rows",
+      "smoke-blocked-delivery-tours",
+      "maze-diameter-witness",
+      "skybridge-stair-index"
     ]
   },
   {
@@ -185,7 +198,12 @@
       "dihedral-star-clusters",
       "cuboid-face-contacts",
       "exterior-hex-facade",
-      "sandcastle-wave-times"
+      "sandcastle-wave-times",
+      "downhill-sink-labels",
+      "masking-tape-regions",
+      "triangular-nail-union",
+      "repeated-patrol-unit-squares",
+      "manhattan-budget-lattice-points"
     ]
   },
   {
@@ -219,7 +237,9 @@
       "three-rectangle-sum-product",
       "mandatory-domino-witness",
       "uncovered-domino-objectives",
-      "equal-line-domino-touches"
+      "equal-line-domino-touches",
+      "ordered-skewer-packing",
+      "square-rampart-inventory"
     ]
   },
   {
@@ -270,7 +290,8 @@
       "pinned-regular-binary-board",
       "distinct-margin-maximum-board",
       "prescribed-line-minorities",
-      "three-cube-overlap-volumes"
+      "three-cube-overlap-volumes",
+      "corner-tile-cube-assemblies"
     ]
   },
   {
@@ -320,7 +341,10 @@
       "orthogonal-peg-solitaire",
       "descending-token-collectors",
       "priority-scent-walkers",
-      "nested-rectangle-stamp-duel"
+      "nested-rectangle-stamp-duel",
+      "rainbow-rotation-groups",
+      "alternating-walk-exit",
+      "overwriting-rook-stream"
     ]
   },
   {
@@ -367,7 +391,13 @@
       "monochromatic-axis-subsets",
       "saddle-free-grid-permutations",
       "cuboid-multiplicity-volume-profile",
-      "corner-motif-flag-completions"
+      "corner-motif-flag-completions",
+      "covered-row-column-selection",
+      "budgeted-loss-waiver-path",
+      "orthoconvex-altitude-partition",
+      "alternating-rook-digit-words",
+      "monotone-marked-edge-moments",
+      "hex-diameter-subset-count"
     ]
   },
   {

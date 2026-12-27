@@ -6,6 +6,10 @@ data:
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/algorithm/SkybridgeStairIndex.hpp
+    title: "\u9AD8\u5C64\u8857\u306E\u7A7A\u4E2D\u901A\u8DEF\u3092\u4F7F\u3046\u968E\
+      \u6BB5\u306E\u6700\u5C11\u6BB5\u6570\u3092\u4E8C\u70B9\u9593\u3067\u5F15\u304F"
   - icon: ':heavy_check_mark:'
     path: daily/graph/GraphAlgorithms.hpp
     title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
@@ -26,6 +30,12 @@ data:
   - icon: ':warning:'
     path: tests/graph_template.cpp
     title: tests/graph_template.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_26.cpp
+    title: tests/sequence_grid2_26.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_26_samples.cpp
+    title: tests/sequence_grid2_26_samples.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
@@ -125,11 +135,14 @@ data:
   isVerificationFile: false
   path: daily/graph/KruskalForest.hpp
   requiredBy:
+  - daily/algorithm/SkybridgeStairIndex.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
   - daily/graph/GraphAlgorithms.hpp
   - daily/graph/KBestSpanningTrees.hpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/graph_template.cpp
+  - tests/sequence_grid2_26.cpp
+  - tests/sequence_grid2_26_samples.cpp
   - tests/daily_graph_constrained_spanning.cpp
   - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

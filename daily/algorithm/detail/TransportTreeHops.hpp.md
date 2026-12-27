@@ -10,15 +10,35 @@ data:
     title: "\u4EA4\u4E92\u4E00\u6B69\u306E\u6728\u4E0A\u9B3C\u3054\u3063\u3053\u3067\
       \u306E\u751F\u5B58\u6642\u9593"
   - icon: ':warning:'
+    path: daily/algorithm/ExactStepTreeStopWitness.hpp
+    title: "\u660E\u793A\u3057\u305F\u6728\u306E\u4E57\u8ECA\u99C5\u304B\u3089\u6307\
+      \u5B9A\u6B69\u6570\u306B\u3042\u308B\u505C\u8ECA\u99C5"
+  - icon: ':warning:'
     path: daily/algorithm/MaximumLeafRemovalMileage.hpp
     title: "\u8449\u306E\u4E8C\u70B9\u9593\u3092\u8D70\u3063\u3066\u7247\u65B9\u3092\
       \u64A4\u53BB\u3059\u308B\u6700\u5927\u7DCF\u8DDD\u96E2"
   - icon: ':warning:'
+    path: daily/algorithm/ThreeTerminalLongestRoadUnion.hpp
+    title: "\u4E09\u99C5\u9593\u3092\u7D50\u3076\u6728\u306E\u5171\u7528\u9053\u8DEF\
+      \u3092\u6700\u9577\u306B\u3059\u308B"
+  - icon: ':warning:'
     path: tests/sequence_transport/batch2_16.cpp
     title: tests/sequence_transport/batch2_16.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_22.cpp
+    title: tests/sequence_transport/batch2_22.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_24.cpp
+    title: tests/sequence_transport/batch2_24.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_16.cpp
     title: tests/sequence_transport/official2_16.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_22.cpp
+    title: tests/sequence_transport/official2_22.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_24.cpp
+    title: tests/sequence_transport/official2_24.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -69,8 +89,14 @@ data:
   requiredBy:
   - daily/algorithm/AlternatingTreeTagSurvival.hpp
   - daily/algorithm/MaximumLeafRemovalMileage.hpp
+  - daily/algorithm/ExactStepTreeStopWitness.hpp
+  - daily/algorithm/ThreeTerminalLongestRoadUnion.hpp
+  - tests/sequence_transport/batch2_24.cpp
+  - tests/sequence_transport/official2_22.cpp
+  - tests/sequence_transport/official2_24.cpp
   - tests/sequence_transport/batch2_16.cpp
   - tests/sequence_transport/official2_16.cpp
+  - tests/sequence_transport/batch2_22.cpp
   timestamp: '2026-12-27 03:32:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

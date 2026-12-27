@@ -39,10 +39,18 @@ data:
     title: "\u9806\u5217\u306E\u5230\u9054\u9806\u5E8F\u30FB\u5236\u7D04\u4ED8\u304D\
       \u79FB\u52D5\u30FB\u8CBB\u7528\u6700\u9069\u5316"
   - icon: ':warning:'
+    path: daily/algorithm/PreorderBandNearestLeaf.hpp
+    title: "\u6DF1\u3055\u512A\u5148\u756A\u53F7\u306E\u7BC4\u56F2\u3092\u6307\u5B9A\
+      \u3057\u305F\u6700\u5BC4\u308A\u7D42\u7AEF\u99C5"
+  - icon: ':warning:'
     path: daily/algorithm/SelectableIntervalSpread.hpp
     title: "\u6307\u5B9A\u533A\u9593\u3060\u3051\u3092\u4E00\u5EA6\u305A\u3064\u6E1B\
       \u3089\u3057\u3066\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u3092\
       \u5E83\u3052\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/ToggleDetourDfsRootCounts.hpp
+    title: "\u8FC2\u56DE\u9053\u8DEF\u306E\u958B\u9589\u5F8C\u3082\u5143\u306E\u6728\
+      \u3092\u6DF1\u3055\u512A\u5148\u3067\u5F97\u3089\u308C\u308B\u8D77\u70B9\u6570"
   - icon: ':warning:'
     path: daily/data-structure/MaxSubarrayTree.hpp
     title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
@@ -115,6 +123,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transforms/range2_22.cpp
     title: tests/sequence_transforms/range2_22.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_21.cpp
+    title: tests/sequence_transport/batch2_21.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_21.cpp
+    title: tests/sequence_transport/official2_21.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
@@ -314,12 +328,14 @@ data:
   requiredBy:
   - fast/optimization/DominanceDownset.hpp
   - benchmarks/dominance_downset.cpp
+  - daily/algorithm/PreorderBandNearestLeaf.hpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
   - daily/algorithm/AllIntervalsSingletonRepairs.hpp
   - daily/algorithm/FibonacciArgumentRangeShifts.hpp
   - daily/algorithm/DuplicatePenaltyPartition.hpp
   - daily/algorithm/FallingHorizontalBars.hpp
   - daily/algorithm/NarrowWeightIntervalCover.hpp
+  - daily/algorithm/ToggleDetourDfsRootCounts.hpp
   - daily/algorithm/OccurrenceSpanPartition.hpp
   - daily/algorithm/SelectableIntervalSpread.hpp
   - daily/tree/TreePathSubpathExtrema.hpp
@@ -339,6 +355,8 @@ data:
   - tests/sequence_grid2_02.cpp
   - tests/dominance_downset.cpp
   - tests/daily_axis_aligned_square_coverage.cpp
+  - tests/sequence_transport/batch2_21.cpp
+  - tests/sequence_transport/official2_21.cpp
   - tests/daily_version_bits_and_intervals.cpp
   - tests/daily_tree_path_subpath_extrema.cpp
   - tests/sequence_perm2_02.cpp

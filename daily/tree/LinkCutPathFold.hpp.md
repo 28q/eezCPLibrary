@@ -6,6 +6,10 @@ data:
     path: benchmarks/pancake_prefix_rearrangement.cpp
     title: benchmarks/pancake_prefix_rearrangement.cpp
   - icon: ':warning:'
+    path: daily/algorithm/OrderedTrainCouplingYard.hpp
+    title: "\u9023\u7D50\u30FB\u5207\u96E2\u3057\u5F8C\u306E\u8ECA\u4E21\u304B\u3089\
+      \u7DE8\u6210\u9806\u3092\u53D6\u308A\u51FA\u3059"
+  - icon: ':warning:'
     path: daily/algorithm/PancakePrefixRearrangement.hpp
     title: "\u63A5\u982D\u8F9E\u306E\u53CD\u8EE2\u3060\u3051\u3067 2 \u5217\u3092\u4E00\
       \u81F4\u3055\u305B\u308B\u624B\u9806"
@@ -15,6 +19,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_pancake_prefix_rearrangement.cpp
     title: tests/daily_pancake_prefix_rearrangement.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_24.cpp
+    title: tests/sequence_transport/batch2_24.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_24.cpp
+    title: tests/sequence_transport/official2_24.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -168,8 +178,11 @@ data:
   requiredBy:
   - benchmarks/pancake_prefix_rearrangement.cpp
   - daily/algorithm/PancakePrefixRearrangement.hpp
+  - daily/algorithm/OrderedTrainCouplingYard.hpp
   - tests/daily_pancake_prefix_rearrangement.cpp
   - tests/daily_link_cut_path_fold.cpp
+  - tests/sequence_transport/batch2_24.cpp
+  - tests/sequence_transport/official2_24.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

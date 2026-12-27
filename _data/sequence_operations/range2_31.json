@@ -1,0 +1,95 @@
+[
+  {
+    "id": "end-removal-product-trace",
+    "family": "range",
+    "title": "左右端を消す直前の全体積を順に求める",
+    "problem": "整数列の左右端のどちらを消すかが順に指定される。各削除の直前に残る列の積を正の法で求める。",
+    "result": "指示と同順の剰余列を返す。",
+    "path": "daily/algorithm/EndRemovalProductTrace.hpp",
+    "aliases": [
+      "CF1932C",
+      "LR-remainders",
+      "両端削除ごとの積"
+    ]
+  },
+  {
+    "id": "interval-majority-activation-times",
+    "family": "range",
+    "title": "各区間で過半数の位置が初めて有効になる時点",
+    "problem": "無効な点を順に有効にする操作が与えられる。各半開区間に対し、厳密な過半数が初めて有効になる操作番号を求める。",
+    "result": "1 始まりの操作番号。到達しない区間・空区間は -1。",
+    "path": "daily/algorithm/IntervalMajorityActivationTimes.hpp",
+    "aliases": [
+      "CF1843E",
+      "Tracking Segments",
+      "各区間の多数派が出現する時刻"
+    ]
+  },
+  {
+    "id": "subarray-sum-minus-peak",
+    "family": "range",
+    "title": "区間和から最大要素一個を除いた値を最大化する",
+    "problem": "整数列から非空連続区間を選び、その総和から最大要素を一度引く。得点最大の区間を求める。",
+    "result": "最大得点と半開区間。空列なら nullopt。",
+    "path": "daily/algorithm/SubarraySumMinusPeak.hpp",
+    "aliases": [
+      "CF1359D",
+      "Yet Another Yet Another Task",
+      "部分区間の和から最大値を控除"
+    ]
+  },
+  {
+    "id": "every-window-minimum-label",
+    "family": "range",
+    "title": "全ての長さ k の窓に現れる最小ラベルを長さ別に求める",
+    "problem": "整数列に対して、長さ $k$ の連続区間すべてに現れる値のうち最小のものを、各 $k$ について求める。",
+    "result": "長さ順の optional 列。共通値がなければ nullopt。",
+    "path": "daily/algorithm/EveryWindowMinimumLabel.hpp",
+    "aliases": [
+      "CF1416A",
+      "CF1417C",
+      "k-Amazing Numbers",
+      "全窓共通値の最小ラベル"
+    ]
+  },
+  {
+    "id": "knockout-winner-rule-index",
+    "family": "range",
+    "title": "勝者条件を一点変更するトーナメントの優勝可能人数",
+    "problem": "番号順の選手による完全二分勝ち抜き表で、各試合の条件は小さい番号が勝つ・大きい番号が勝つ・未定のいずれかである。一点変更後の優勝可能人数を求める。",
+    "result": "試合を更新し全体の優勝可能人数を返す。",
+    "path": "daily/algorithm/KnockoutWinnerRuleIndex.hpp",
+    "aliases": [
+      "CF1535D",
+      "Playoff Tournament",
+      "勝ち抜き表の部分確定"
+    ]
+  },
+  {
+    "id": "common-remainder-longest-range",
+    "family": "range",
+    "title": "共通の法で全要素の余りが揃う最長区間",
+    "problem": "整数列から連続区間と整数 $m\\ge2$ を選び、区間の全要素の $m$ による余りを揃える。条件を満たす最長区間を求める。",
+    "result": "最長の半開区間と実際に使える法。空列では空区間と法 2。",
+    "path": "daily/algorithm/CommonRemainderLongestRange.hpp",
+    "aliases": [
+      "CF1548B",
+      "CF1549D",
+      "Integers Have Friends",
+      "差分gcdで余りを揃える最長区間"
+    ]
+  },
+  {
+    "id": "repeated-prefix-duplicate-maximum-sum",
+    "family": "range",
+    "title": "接頭辞の重複最大値で置換し続けた全状態の総和",
+    "problem": "非負整数列の各位置を、その接頭辞に二回以上出現する最大値（無ければ 0）で同時に置換する。全要素が 0 になるまで、初期状態を含む全状態の要素総和を求める。",
+    "result": "総和を int64_t で返す。表現できないときは overflow_error。",
+    "path": "daily/algorithm/RepeatedPrefixDuplicateMaximumSum.hpp",
+    "aliases": [
+      "CF1990C",
+      "Mad MAD Sum",
+      "接頭辞の重複最大値の反復"
+    ]
+  }
+]

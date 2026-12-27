@@ -25,6 +25,10 @@ data:
     title: "\u4E00\u70B9\u66F4\u65B0\u3057\u306A\u304C\u3089\u6307\u5B9A\u533A\u9593\
       \u5185\u306E\u975E\u6E1B\u5C11\u90E8\u5206\u5217\u3092\u6570\u3048\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/EqualExtremeThreeBlockCuts.hpp
+    title: "\u5DE6\u53F3\u306E\u6700\u5927\u5024\u3068\u4E2D\u592E\u306E\u6700\u5C0F\
+      \u5024\u304C\u63C3\u3046\u4E09\u5206\u5272\u3092\u5217\u6319\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/FallingHorizontalBars.hpp
     title: "\u540C\u6642\u306B\u843D\u4E0B\u3059\u308B\u6A2A\u68D2\u306E\u505C\u6B62\
       \u884C"
@@ -53,6 +57,10 @@ data:
     title: "\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306E\u6642\u7CFB\u5217\u3068\u7F6E\u63DB\
       \u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u64CD\u4F5C"
   - icon: ':warning:'
+    path: daily/algorithm/PreorderBandNearestLeaf.hpp
+    title: "\u6DF1\u3055\u512A\u5148\u756A\u53F7\u306E\u7BC4\u56F2\u3092\u6307\u5B9A\
+      \u3057\u305F\u6700\u5BC4\u308A\u7D42\u7AEF\u99C5"
+  - icon: ':warning:'
     path: daily/algorithm/RoundedBlockPenaltySubarray.hpp
     title: "\u4E00\u5B9A\u9577\u3054\u3068\u306E\u5207\u4E0A\u3052\u8AB2\u91D1\u3092\
       \u5F15\u3044\u305F\u6700\u9069\u9023\u7D9A\u533A\u9593\u3092\u6C42\u3081\u308B"
@@ -61,6 +69,18 @@ data:
     title: "\u6307\u5B9A\u533A\u9593\u3060\u3051\u3092\u4E00\u5EA6\u305A\u3064\u6E1B\
       \u3089\u3057\u3066\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u3092\
       \u5E83\u3052\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/SubarraySumMinusPeak.hpp
+    title: "\u533A\u9593\u548C\u304B\u3089\u6700\u5927\u8981\u7D20\u4E00\u500B\u3092\
+      \u9664\u3044\u305F\u5024\u3092\u6700\u5927\u5316\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/ToggleDetourDfsRootCounts.hpp
+    title: "\u8FC2\u56DE\u9053\u8DEF\u306E\u958B\u9589\u5F8C\u3082\u5143\u306E\u6728\
+      \u3092\u6DF1\u3055\u512A\u5148\u3067\u5F97\u3089\u308C\u308B\u8D77\u70B9\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/UniformSingleOverwriteExpectation.hpp
+    title: "\u533A\u9593\u306E\u4E00\u8981\u7D20\u3092\u4E00\u69D8\u306B\u9078\u3076\
+      \u4E0A\u66F8\u304D\u5F8C\u306E\u671F\u5F85\u5024"
   - icon: ':warning:'
     path: daily/data-structure/ClampedWalkIndex.hpp
     title: "\u4E0A\u4E0B\u9650\u4ED8\u304D\u52A0\u6E1B\u7B97\u306E\u533A\u9593\u5408\
@@ -233,6 +253,21 @@ data:
     path: tests/sequence_transforms/range2_28.cpp
     title: tests/sequence_transforms/range2_28.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_29.cpp
+    title: tests/sequence_transforms/range2_29.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_30.cpp
+    title: tests/sequence_transforms/range2_30.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_31.cpp
+    title: tests/sequence_transforms/range2_31.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_21.cpp
+    title: tests/sequence_transport/batch2_21.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_21.cpp
+    title: tests/sequence_transport/official2_21.cpp
+  - icon: ':warning:'
     path: tests/two_resource_order.cpp
     title: tests/two_resource_order.cpp
   _extendedVerifiedWith:
@@ -355,16 +390,21 @@ data:
   - benchmarks/rectangle_intersection_components.cpp
   - benchmarks/dominance_downset.cpp
   - benchmarks/two_resource_order.cpp
+  - daily/algorithm/PreorderBandNearestLeaf.hpp
   - daily/algorithm/NandFoldSubarrayIndex.hpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
   - daily/algorithm/PermutationScheduledTransformations.hpp
   - daily/algorithm/AllIntervalsSingletonRepairs.hpp
   - daily/algorithm/RoundedBlockPenaltySubarray.hpp
+  - daily/algorithm/UniformSingleOverwriteExpectation.hpp
   - daily/algorithm/FibonacciArgumentRangeShifts.hpp
   - daily/algorithm/DuplicatePenaltyPartition.hpp
+  - daily/algorithm/SubarraySumMinusPeak.hpp
+  - daily/algorithm/EqualExtremeThreeBlockCuts.hpp
   - daily/algorithm/DynamicNondecreasingSubarrayCount.hpp
   - daily/algorithm/FallingHorizontalBars.hpp
   - daily/algorithm/NarrowWeightIntervalCover.hpp
+  - daily/algorithm/ToggleDetourDfsRootCounts.hpp
   - daily/algorithm/OccurrenceSpanPartition.hpp
   - daily/algorithm/SelectableIntervalSpread.hpp
   - daily/tree/TreePathSubpathExtrema.hpp
@@ -388,12 +428,15 @@ data:
   - tests/daily_text_edits_and_ladders.cpp
   - tests/daily_clamped_walk.cpp
   - tests/rectangle_intersection_components.cpp
+  - tests/sequence_transforms/range2_30.cpp
   - tests/sequence_transforms/range2_26.cpp
   - tests/sequence_transforms/range2_16.cpp
   - tests/sequence_transforms/range2_22.cpp
   - tests/sequence_transforms/range2_28.cpp
+  - tests/sequence_transforms/range2_31.cpp
   - tests/sequence_transforms/range2_18.cpp
   - tests/sequence_transforms/range2_14.cpp
+  - tests/sequence_transforms/range2_29.cpp
   - tests/sequence_transforms/range2_19.cpp
   - tests/sequence_transforms/range2_23.cpp
   - tests/sequence_perm2_02_samples.cpp
@@ -412,6 +455,8 @@ data:
   - tests/daily_axis_aligned_square_coverage.cpp
   - tests/daily_temporal_rank_ranges.cpp
   - tests/two_resource_order.cpp
+  - tests/sequence_transport/batch2_21.cpp
+  - tests/sequence_transport/official2_21.cpp
   - tests/daily_version_bits_and_intervals.cpp
   - tests/daily_tree_path_subpath_extrema.cpp
   - tests/sequence_perm2_02.cpp

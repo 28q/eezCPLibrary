@@ -100,7 +100,9 @@
     "aliases": [
       "BOJ 17136",
       "Color Paper limited square inventory",
-      "在庫付き正方形紙 最少被覆"
+      "在庫付き正方形紙 最少被覆",
+      "個数制限",
+      "正方形の紙 枚数制限"
     ]
   },
   {

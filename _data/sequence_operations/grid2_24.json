@@ -1,0 +1,132 @@
+[
+  {
+    "id": "vertical-corridor-distance",
+    "family": "grid",
+    "title": "列ごとの通行可能な高さ区間から二点間距離を引く",
+    "problem": "列ごとに通れる整数高さの閉区間があり、隣同士の区間は交わる。上下左右に一歩ずつ進むとき、指定した二点間の最短距離を繰り返し求める。",
+    "result": "各問い合わせの厳密な距離。",
+    "path": "daily/algorithm/VerticalCorridorDistance.hpp",
+    "aliases": [
+      "ABC365 F",
+      "Takahashi on Grid",
+      "interval corridor shortest query"
+    ]
+  },
+  {
+    "id": "downhill-sink-labels",
+    "family": "grid",
+    "title": "降水が一つの窪地に集まる区域と分水嶺を分類する",
+    "problem": "標高の各マスから四近傍の厳密に低い全マスに流れる。各出発点について、水がたどり着く窪地が一つならその番号、複数なら分水嶺を返す。",
+    "result": "終点の行優先番号、または複数を表す −1。",
+    "path": "daily/algorithm/DownhillSinkLabels.hpp",
+    "aliases": [
+      "JOI2017予選 E",
+      "Ridge drainage sinks",
+      "尾根 複数の窪地"
+    ]
+  },
+  {
+    "id": "ordered-stripe-repainting",
+    "family": "grid",
+    "title": "指定した順の水平色帯に塗り直す最少マス数を求める",
+    "problem": "既に着色された盤と色列に対し、上から指定順の非空な水平帯となるように、最少何マスの色を変えるかを求める。",
+    "result": "最少変更数と各帯の開始行。高さ不足なら nullopt。",
+    "path": "daily/algorithm/OrderedStripeRepainting.hpp",
+    "aliases": [
+      "JOI2016予選 C",
+      "Russian Flag repaint",
+      "横縞 三色旗 塗り替え"
+    ]
+  },
+  {
+    "id": "lexicographic-litter-route",
+    "family": "grid",
+    "title": "ごみを踏む回数とその隣を歩く回数を辞書順最小化する",
+    "problem": "清潔な床・ごみ・壁からなる盤と始点・終点に対し、四近傍路で踏むごみ数をまず最小化し、同数ならごみの隣にある清潔な床の通過数を最小化する。両端は数えない。",
+    "result": "最小の組、到達不能なら nullopt。",
+    "path": "daily/algorithm/LexicographicLitterRoute.hpp",
+    "aliases": [
+      "BOJ1445",
+      "lexicographic trash route",
+      "ごみの横 二段階最短路"
+    ]
+  },
+  {
+    "id": "knight-pass-grid-route",
+    "family": "grid",
+    "title": "有限枚のナイト移動券と四近傍歩行で最短距離を求める",
+    "problem": "壁を避けて上下左右に歩くほか、通過中の壁を飛び越すナイト移動を高々 K 回だけ使える。指定した二点間の最少手数を求める。",
+    "result": "最少手数。到達不能なら −1。",
+    "path": "daily/algorithm/KnightPassGridRoute.hpp",
+    "aliases": [
+      "BOJ1600",
+      "horse monkey knight moves",
+      "馬の跳躍 回数制限"
+    ]
+  },
+  {
+    "id": "covered-row-column-selection",
+    "family": "grid",
+    "title": "ちょうど K 列で 1 をすべて覆える行数を最大化する",
+    "problem": "二値行列と列の選択数 K に対し、行内の全ての 1 が選択列に入る行の数の最大値と列集合を求める。1 が一つもない行も覆われる。",
+    "result": "最大行数と選択した列番号。",
+    "path": "daily/algorithm/CoveredRowColumnSelection.hpp",
+    "aliases": [
+      "LC2397",
+      "Maximum Rows Covered by Columns",
+      "選択列で行全体を被覆"
+    ]
+  },
+  {
+    "id": "budgeted-loss-waiver-path",
+    "family": "grid",
+    "title": "損失をいくつか無効化できる右下路の利益を最大化する",
+    "problem": "損益が整数で書かれた各マスを右か下に進む。始点と終点を含み、通った負のマスを高々 K 個だけ 0 とみなせるとき、利益の最大値を求める。",
+    "result": "最大の符号付き合計。空盤は nullopt。",
+    "path": "daily/algorithm/BudgetedLossWaiverPath.hpp",
+    "aliases": [
+      "LC3418",
+      "Maximum Amount of Money Robot Can Earn",
+      "負のマスを打ち消す"
+    ]
+  },
+  {
+    "id": "ordered-skewer-packing",
+    "family": "grid",
+    "title": "三色を順に通る水平・垂直の串を重ねず最多本取る",
+    "problem": "三種類の異なる色の盤で、指定の三色が順に並ぶ横右・縦下の連続三マスを一本の串とする。マスを共有せずに選べる最多本数を求める。",
+    "result": "選べる串の最大本数。",
+    "path": "daily/algorithm/OrderedSkewerPacking.hpp",
+    "aliases": [
+      "JOI2018本選 C",
+      "Dango Maker",
+      "RGB skewers 団子職人"
+    ]
+  },
+  {
+    "id": "masking-tape-regions",
+    "family": "grid",
+    "title": "長方形テープを除いた成分ごとの面積を求める",
+    "problem": "幅・高さが既知の盤に重なりを許す軸平行の長方形テープを載せる。覆われていない単位マスを辺で連結する成分の個数と面積を求める。",
+    "result": "各連結成分の面積（昇順）。",
+    "path": "daily/algorithm/MaskingTapeRegions.hpp",
+    "aliases": [
+      "JOI2008本選 E",
+      "Paint Color masking tape",
+      "長方形障害物 座標圧縮 連結面積"
+    ]
+  },
+  {
+    "id": "rainbow-rotation-groups",
+    "family": "grid",
+    "title": "共有できる虹色ブロックで最大群を消し盤を回す",
+    "problem": "有色・虹色・固定障害・空きの正方盤で、同色と虹色からなる最大の四近傍群を一つ選んで消す。落下、反時計回り90度回転、落下を続け、得点と最終盤面を求める。",
+    "result": "消した群サイズの二乗和と停止盤面。",
+    "path": "daily/algorithm/RainbowRotationGroups.hpp",
+    "aliases": [
+      "BOJ21609",
+      "Shark Middle School",
+      "虹色ブロック 最大グループ 回転"
+    ]
+  }
+]

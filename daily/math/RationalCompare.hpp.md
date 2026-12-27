@@ -12,6 +12,11 @@ data:
       \u6FC3\u5EA6\u304C\u6700\u5927\u306B\u306A\u308B\u9078\u629E\u3092\u53B3\u5BC6\
       \u306B\u6C42\u3081\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/JointPrefixMaximumAverage.hpp
+    title: "\u4E8C\u5217\u304B\u3089\u7A7A\u3067\u306A\u3044\u63A5\u982D\u8F9E\u3092\
+      \u4E00\u3064\u305A\u3064\u9078\u3073\u5E73\u5747\u3092\u6700\u5927\u5316\u3059\
+      \u308B"
+  - icon: ':warning:'
     path: daily/algorithm/OptimalAgreeingDice.hpp
     title: "\u4E8C\u3064\u306E\u30B5\u30A4\u30B3\u30ED\u3067\u540C\u3058\u76EE\u304C\
       \u51FA\u308B\u78BA\u7387\u3092\u6700\u5927\u306B\u3059\u308B"
@@ -58,6 +63,9 @@ data:
   - icon: ':warning:'
     path: tests/multiset_expansion_07_samples.cpp
     title: tests/multiset_expansion_07_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_30.cpp
+    title: tests/sequence_transforms/range2_30.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_06.cpp
     title: tests/sequence_transport/batch2_06.cpp
@@ -107,6 +115,7 @@ data:
   isVerificationFile: false
   path: daily/math/RationalCompare.hpp
   requiredBy:
+  - daily/algorithm/JointPrefixMaximumAverage.hpp
   - daily/algorithm/CapacityFeeRouteRatio.hpp
   - daily/algorithm/OptimalAgreeingDice.hpp
   - daily/algorithm/ExactFixedSizeMixture.hpp
@@ -115,6 +124,7 @@ data:
   - daily/geometry/TriangleBoxSection3D.hpp
   - daily/geometry/SimplePolygonVisibility.hpp
   - tests/multiset_expansion_07_samples.cpp
+  - tests/sequence_transforms/range2_30.cpp
   - tests/daily_ranked_schedules_and_matroids.cpp
   - tests/daily_ring_and_combinatorics.cpp
   - tests/daily_simple_polygon_visibility.cpp

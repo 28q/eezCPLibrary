@@ -128,7 +128,10 @@
     "path": "daily/algorithm/NeighborUnitTransfer.hpp",
     "aliases": [
       "隣接移送 円環",
-      "unit transfer circular"
+      "unit transfer circular",
+      "数量をそろえる",
+      "隣接輸送",
+      "隣接移送 最小回数"
     ]
   },
   {
@@ -360,7 +363,11 @@
     "aliases": [
       "在庫区間chmin",
       "stocked range chmin",
-      "CF1779D"
+      "CF1779D",
+      "個数制限",
+      "使用回数 上限",
+      "道具を一回ずつ使う",
+      "区間の値に上限を課す"
     ]
   },
   {

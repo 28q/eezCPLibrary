@@ -1,0 +1,391 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: daily/algorithm/ExactCountStationLampEdgeFlips.hpp
+    title: "\u9053\u8DEF\u4E21\u7AEF\u306E\u53CD\u8EE2\u3067\u6307\u5B9A\u500B\u6570\
+      \u306E\u99C5\u706F\u3092\u70B9\u3051\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/ExactStepTreeStopWitness.hpp
+    title: "\u660E\u793A\u3057\u305F\u6728\u306E\u4E57\u8ECA\u99C5\u304B\u3089\u6307\
+      \u5B9A\u6B69\u6570\u306B\u3042\u308B\u505C\u8ECA\u99C5"
+  - icon: ':warning:'
+    path: daily/algorithm/FairFrontRequeueSurvival.hpp
+    title: "\u5148\u982D\u306E\u516C\u5E73\u306A\u96E2\u8131\u30FB\u4E26\u3073\u76F4\
+      \u3057\u3067\u6700\u5F8C\u306B\u6B8B\u308B\u4F4D\u7F6E\u5206\u5E03"
+  - icon: ':warning:'
+    path: daily/algorithm/LargestOtherTownTripExpense.hpp
+    title: "\u81EA\u99C5\u4EE5\u5916\u3092\u76EE\u7684\u5730\u3068\u3057\u305F\u6700\
+      \u5927\u65C5\u884C\u8CBB\u3092\u5168\u99C5\u304B\u3089\u6C42\u3081\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/LongestLinkBetweenDisjointNetworks.hpp
+    title: "\u4E8C\u8DEF\u7DDA\u7DB2\u3092\u4E00\u672C\u3064\u306A\u3044\u3060\u3068\
+      \u304D\u306E\u6700\u9577\u3068\u306A\u308B\u7AEF\u70B9\u9593\u8DDD\u96E2"
+  - icon: ':warning:'
+    path: daily/algorithm/MinimumFrustrationDeliveryOrder.hpp
+    title: "\u5404\u99C5\u4E00\u4EF6\u306E\u5148\u6E21\u3057\u5E0C\u671B\u3067\u4E0D\
+      \u6E80\u8CBB\u3092\u6700\u5C0F\u306B\u3059\u308B\u914D\u7D66\u9806"
+  - icon: ':warning:'
+    path: daily/algorithm/NeighborBroadcastLabelHistory.hpp
+    title: "\u6307\u5B9A\u99C5\u306E\u73FE\u5728\u306E\u8868\u793A\u3092\u96A3\u99C5\
+      \u3078\u540C\u6642\u306B\u5199\u3059"
+  - icon: ':warning:'
+    path: daily/algorithm/NoncollinearThreeStopTreeTrips.hpp
+    title: "\u3069\u306E\u505C\u8ECA\u99C5\u3082\u4E8C\u99C5\u9593\u306E\u8DEF\u4E0A\
+      \u306B\u306A\u3044\u4E09\u99C5\u7D44\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/OrderedTrainCouplingYard.hpp
+    title: "\u9023\u7D50\u30FB\u5207\u96E2\u3057\u5F8C\u306E\u8ECA\u4E21\u304B\u3089\
+      \u7DE8\u6210\u9806\u3092\u53D6\u308A\u51FA\u3059"
+  - icon: ':warning:'
+    path: daily/algorithm/ProportionalTeamMergeWinCounts.hpp
+    title: "\u4EBA\u6570\u6BD4\u4F8B\u306E\u52DD\u7387\u3067\u5408\u4F75\u3092\u7E70\
+      \u308A\u8FD4\u3059\u5404\u9078\u624B\u306E\u671F\u5F85\u52DD\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportTree.hpp
+    title: daily/algorithm/detail/TransportTree.hpp
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportTreeHops.hpp
+    title: daily/algorithm/detail/TransportTreeHops.hpp
+  - icon: ':heavy_check_mark:'
+    path: daily/data-structure/UnionFind.hpp
+    title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
+      \u6210\u5206\u4E00\u89A7\uFF09"
+  - icon: ':warning:'
+    path: daily/tree/LinkCutPathFold.hpp
+    title: "\u8FBA\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u304C\u3067\u304D\u308B\u68EE\
+      \u306E\u30D1\u30B9\u96C6\u7D04 (LinkCutPathFold)"
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: cpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/algorithm/ExactCountStationLampEdgeFlips.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/algorithm/ExactCountStationLampEdgeFlips.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/TransportTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportTree.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::transport_detail\
+    \ {\nusing U = std::uint64_t;\ninline U add(U a,U b) {\n    if (b>std::numeric_limits<U>::max()-a)\
+    \ throw std::overflow_error(\"transport total\");\n    return a+b;\n}\ninline\
+    \ int size(std::size_t n) {\n    if (n>static_cast<std::size_t>(std::numeric_limits<int>::max()))\
+    \ throw std::length_error(\"transport size\");\n    return static_cast<int>(n);\n\
+    }\ninline void check(bool ok) { if (!ok) throw std::invalid_argument(\"invalid\
+    \ transport input\"); }\ninline void bits(std::span<const int> a) { for(int x:a)\
+    \ check(x==0 || x==1); }\nstruct Tree {\n    int root=-1,n;\n    std::vector<std::vector<int>>\
+    \ child;\n    std::vector<int> order,depth;\n    explicit Tree(std::span<const\
+    \ int> p):n(size(p.size())),child(n),depth(n) {\n        for(int v=0;v<n;++v)\
+    \ {\n            if(p[v]==-1) {check(root==-1);root=v;}\n            else {check(0<=p[v]\
+    \ && p[v]<n && v!=p[v]);child[p[v]].push_back(v);}\n        }\n        check(root>=0);\
+    \ order.push_back(root);\n        for(std::size_t i=0;i<order.size();++i) for(int\
+    \ u:child[order[i]]) {\n            depth[u]=depth[order[i]]+1; order.push_back(u);\n\
+    \        }\n        check(order.size()==p.size());\n    }\n};\n}\n#line 4 \"daily/algorithm/ExactCountStationLampEdgeFlips.hpp\"\
+    \n#include <optional>\n#include <utility>\n\nnamespace eez::daily {\ninline std::optional<std::vector<int>>\
+    \ exact_count_station_lamp_edge_flips(int n,const std::vector<std::pair<int,int>>&\
+    \ edges,int k){\n    using namespace transport_detail;check(n>=0 && k>=0 && k<=n);int\
+    \ m=size(edges.size());std::vector<std::vector<std::pair<int,int>>> g(n);\n  \
+    \  for(int i=0;i<m;++i){auto[a,b]=edges[i];check(a>=0 && a<n && b>=0 && b<n);g[a].emplace_back(b,i);g[b].emplace_back(a,i);}\n\
+    \    if(k%2)return std::nullopt;\n    std::vector<int> p(n,-1),edge(n,-1),ops;std::vector<char>\
+    \ flip(n);\n    for(int s=0;s<n;++s)if(p[s]<0){std::vector<int> q{s};p[s]=s;\n\
+    \        for(std::size_t i=0;i<q.size();++i)for(auto[u,j]:g[q[i]])if(p[u]<0){p[u]=q[i];edge[u]=j;q.push_back(u);}\n\
+    \        int take=std::min(k,2*(size(q.size())/2));k-=take;for(int i=0;i<take;++i)flip[q[i]]=1;\n\
+    \        for(auto it=q.rbegin();it!=q.rend();++it)if(*it!=s && flip[*it]){ops.push_back(edge[*it]);flip[p[*it]]^=1;}}\n\
+    \    if(k)return std::nullopt;\n    return ops;\n}\n} // namespace eez::daily\n\
+    #line 2 \"daily/algorithm/FairFrontRequeueSurvival.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/FairFrontRequeueSurvival.hpp.html\n\
+    #line 4 \"daily/algorithm/FairFrontRequeueSurvival.hpp\"\n\nnamespace eez::daily\
+    \ {\ninline std::vector<std::uint32_t> fair_front_requeue_survival(int n){\n \
+    \   using namespace transport_detail;check(n>=1);constexpr U mod=998244353,half=(mod+1)/2;\n\
+    \    auto inv=[](U z){U a=1;for(U e=mod-2;e;e/=2,z=z*z%mod)if(e%2)a=a*z%mod;return\
+    \ a;};\n    std::vector<std::uint32_t> old{1};U pow=2;\n    for(int m=1;m<n;++m){pow=2*pow%mod;if(pow==1)throw\
+    \ std::domain_error(\"singular queue probability\");U sum=0,coef=1;\n        for(auto\
+    \ q:old){sum=(sum+coef*q)%mod;coef=2*coef%mod;}\n        std::vector<std::uint32_t>\
+    \ cur(old.size()+1);cur[0]=static_cast<std::uint32_t>(sum*inv((pow+mod-1)%mod)%mod);\n\
+    \        for(std::size_t i=1;i<cur.size();++i)cur[i]=static_cast<std::uint32_t>((U(cur[i-1])+old[i-1])*half%mod);\n\
+    \        old.swap(cur);}\n    return old;\n}\n} // namespace eez::daily\n#line\
+    \ 2 \"daily/algorithm/ProportionalTeamMergeWinCounts.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/ProportionalTeamMergeWinCounts.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind\
+    \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
+    \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
+    \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
+    \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
+    \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
+    \ == leader(y); }\n    bool merge(std::int32_t x, std::int32_t y) noexcept {\n\
+    \        x = leader(x); y = leader(y);\n        if (x == y) return false;\n  \
+    \      if (parent_[x] > parent_[y]) std::swap(x, y);\n        parent_[x] += parent_[y];\n\
+    \        parent_[y] = x;\n        --components_;\n        return true;\n    }\n\
+    \    std::int32_t size(std::int32_t x) noexcept { return -parent_[leader(x)];\
+    \ }\n    std::uint32_t component_count() const noexcept { return components_;\
+    \ }\n\n    std::vector<std::vector<std::int32_t>> groups() {\n        std::vector<std::vector<std::int32_t>>\
+    \ result;\n        result.reserve(components_);\n        std::vector<std::int32_t>\
+    \ id(parent_.size(), -1);\n        for (std::int32_t v = 0; std::size_t(v) < parent_.size();\
+    \ ++v) {\n            const auto r = leader(v);\n            if (id[r] < 0) {\n\
+    \                id[r] = static_cast<std::int32_t>(result.size());\n         \
+    \       result.emplace_back().reserve(-parent_[r]);\n            }\n         \
+    \   result[id[r]].push_back(v);\n        }\n        return result;\n    }\n\n\
+    private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
+    \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
+    \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 5 \"daily/algorithm/ProportionalTeamMergeWinCounts.hpp\"\
+    \n#include <numeric>\n#line 7 \"daily/algorithm/ProportionalTeamMergeWinCounts.hpp\"\
+    \n\nnamespace eez::daily {\ninline std::vector<std::uint32_t> proportional_team_merge_win_counts(int\
+    \ n,const std::vector<std::pair<int,int>>& matches){\n    using namespace transport_detail;constexpr\
+    \ U mod=998244353;check(n>=0 && U(n)<mod);UnionFind uf(n);std::vector<U> inv(static_cast<std::size_t>(n)+1);if(n)inv[1]=1;for(int\
+    \ j=2;j<=n;++j)inv[j]=(mod-mod/U(j))*inv[mod%j]%mod;\n    std::vector<int> node(n),weight(n,1),parent(n,-1);std::iota(node.begin(),node.end(),0);std::vector<U>\
+    \ value(n);\n    for(auto[a,b]:matches){check(a>=0 && a<n && b>=0 && b<n);int\
+    \ x=uf.leader(a),y=uf.leader(b);check(x!=y);int left=node[x],right=node[y],size_new=weight[left]+weight[right],z=size(weight.size());\n\
+    \        parent[left]=parent[right]=z;value[left]=U(weight[left])*inv[size_new]%mod;value[right]=U(weight[right])*inv[size_new]%mod;\n\
+    \        uf.merge(x,y);node[uf.leader(x)]=z;parent.push_back(-1);weight.push_back(size_new);value.push_back(0);}\n\
+    \    for(std::size_t i=value.size();i-->0;)if(parent[i]>=0)value[i]=(value[i]+value[parent[i]])%mod;\n\
+    \    return std::vector<std::uint32_t>(value.begin(),value.begin()+n);\n}\n} //\
+    \ namespace eez::daily\n#line 2 \"daily/algorithm/NoncollinearThreeStopTreeTrips.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/NoncollinearThreeStopTreeTrips.hpp.html\n\
+    #line 4 \"daily/algorithm/NoncollinearThreeStopTreeTrips.hpp\"\n\nnamespace eez::daily\
+    \ {\ninline std::uint64_t noncollinear_three_stop_tree_trips(const std::vector<int>&\
+    \ p){\n    using namespace transport_detail;Tree t(p);std::vector<U> sub(t.n,1);for(auto\
+    \ it=t.order.rbegin();it!=t.order.rend();++it)if(p[*it]>=0)sub[p[*it]]+=sub[*it];\n\
+    \    U ans=0;for(int v:t.order){U seen=U(t.n)-sub[v],pairs=0;for(int u:t.child[v]){U\
+    \ s=sub[u];\n            if(pairs>(std::numeric_limits<U>::max()-ans)/s)throw\
+    \ std::overflow_error(\"three-stop count\");\n            ans+=pairs*s;pairs+=seen*s;seen+=s;}}return\
+    \ ans;\n}\n} // namespace eez::daily\n#line 2 \"daily/algorithm/LongestLinkBetweenDisjointNetworks.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/LongestLinkBetweenDisjointNetworks.hpp.html\n\
+    #line 5 \"daily/algorithm/LongestLinkBetweenDisjointNetworks.hpp\"\n\nnamespace\
+    \ eez::daily {\nstruct LongestNetworkLink{int length,left,right;};\ninline LongestNetworkLink\
+    \ longest_link_between_disjoint_networks(int n,const std::vector<std::pair<int,int>>&\
+    \ edges,int s,int t){\n    using namespace transport_detail;check(n>0 && s>=0\
+    \ && s<n && t>=0 && t<n && s!=t);std::vector<std::vector<int>> g(n);\n    for(auto[a,b]:edges){check(a>=0\
+    \ && a<n && b>=0 && b<n);g[a].push_back(b);g[b].push_back(a);}\n    std::vector<int>\
+    \ depth(n,-1);auto far=[&](int start){std::vector<int> q{start};depth[start]=0;for(std::size_t\
+    \ i=0;i<q.size();++i)for(int u:g[q[i]])if(depth[u]<0){depth[u]=depth[q[i]]+1;q.push_back(u);}return\
+    \ q.back();};\n    int x=far(s);check(depth[t]<0);int y=far(t);check(std::find(depth.begin(),depth.end(),-1)==depth.end());return\
+    \ {depth[x]+depth[y]+1,x,y};\n}\n} // namespace eez::daily\n#line 2 \"daily/algorithm/ExactStepTreeStopWitness.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/ExactStepTreeStopWitness.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/TransportTreeHops.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportTreeHops.hpp.html\n\
+    #line 4 \"daily/algorithm/detail/TransportTreeHops.hpp\"\n\nnamespace eez::daily::transport_detail\
+    \ {\nstruct TreeHops {std::vector<int> distance,order;};\ninline TreeHops tree_hops(const\
+    \ Tree& t,const std::vector<int>& parent,int start) {\n    check(start>=0 && start<t.n);\n\
+    \    TreeHops result{std::vector<int>(t.n,-1),{start}};result.distance[start]=0;\n\
+    \    for(std::size_t i=0;i<result.order.size();++i){int v=result.order[i];\n \
+    \       auto visit=[&](int u){if(u>=0 && result.distance[u]<0){result.distance[u]=result.distance[v]+1;result.order.push_back(u);}};\n\
+    \        visit(parent[v]);for(int u:t.child[v])visit(u);\n    }\n    return result;\n\
+    }\n}\n#line 4 \"daily/algorithm/ExactStepTreeStopWitness.hpp\"\n#include <tuple>\n\
+    #line 6 \"daily/algorithm/ExactStepTreeStopWitness.hpp\"\n\nnamespace eez::daily\
+    \ {\ninline std::vector<int> exact_step_tree_stop_witness(const std::vector<int>&\
+    \ p,const std::vector<std::pair<int,std::uint32_t>>& queries){\n    using namespace\
+    \ transport_detail;Tree t(p);int a=tree_hops(t,p,t.root).order.back(),b=tree_hops(t,p,a).order.back(),q=size(queries.size());\n\
+    \    std::vector<std::vector<int>> ask(t.n);for(int i=0;i<q;++i){int v=queries[i].first;check(v>=0\
+    \ && v<t.n);ask[v].push_back(i);}std::vector<int> ans(q,-1);\n    for(int start:{a,b}){std::vector<int>\
+    \ path;std::vector<std::tuple<int,int,bool>> st{{start,-1,false}};\n        while(!st.empty()){auto[v,prev,exit]=st.back();st.pop_back();if(exit){path.pop_back();continue;}path.push_back(v);\n\
+    \            for(int i:ask[v])if(queries[i].second<path.size())ans[i]=path[path.size()-1-queries[i].second];\n\
+    \            st.emplace_back(v,prev,true);if(p[v]>=0 && p[v]!=prev)st.emplace_back(p[v],v,false);for(int\
+    \ u:t.child[v])if(u!=prev)st.emplace_back(u,v,false);}}\n    return ans;\n}\n\
+    } // namespace eez::daily\n#line 2 \"daily/algorithm/OrderedTrainCouplingYard.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/OrderedTrainCouplingYard.hpp.html\n\
+    #line 2 \"daily/tree/LinkCutPathFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/LinkCutPathFold.hpp.html\n\
+    #line 11 \"daily/tree/LinkCutPathFold.hpp\"\n\nnamespace eez::daily {\n\n// The\
+    \ represented graph is an undirected forest. Op combines the left word\n// with\
+    \ the right word and is associative with the supplied identity.\ntemplate<class\
+    \ T,class Op>\nclass LinkCutPathFold {\n    struct Node {\n        T value,forward,backward;\n\
+    \        int child[2]{},parent = 0,size = 1;\n        bool reversed = false;\n\
+    \    };\n    Op op;\n    std::vector<Node> node;\n    std::vector<int> stack;\n\
+    \n    int id(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
+    \ >= node.size()-1)\n            throw std::out_of_range(\"link-cut vertex\");\n\
+    \        return v+1;\n    }\n    bool aux_root(int x) const {\n        const int\
+    \ p = node[x].parent;\n        return !p || (node[p].child[0] != x && node[p].child[1]\
+    \ != x);\n    }\n    void pull(int x) {\n        auto& v = node[x];\n        const\
+    \ auto& l = node[v.child[0]];\n        const auto& r = node[v.child[1]];\n   \
+    \     v.size = 1+l.size+r.size;\n        v.forward = op(op(l.forward,v.value),r.forward);\n\
+    \        v.backward = op(op(r.backward,v.value),l.backward);\n    }\n    void\
+    \ flip(int x) {\n        if (!x) return;\n        auto& v = node[x];\n       \
+    \ std::swap(v.child[0],v.child[1]);\n        std::swap(v.forward,v.backward);\n\
+    \        v.reversed = !v.reversed;\n    }\n    void push(int x) {\n        auto&\
+    \ v = node[x];\n        if (v.reversed) {\n            flip(v.child[0]); flip(v.child[1]);\n\
+    \            v.reversed = false;\n        }\n    }\n    void rotate(int x) {\n\
+    \        const int p = node[x].parent,g = node[p].parent,d = node[p].child[1]\
+    \ == x;\n        const int b = node[x].child[1-d];\n        if (!aux_root(p))\
+    \ node[g].child[node[g].child[1] == p] = x;\n        node[x].parent = g;\n   \
+    \     node[x].child[1-d] = p; node[p].parent = x;\n        node[p].child[d] =\
+    \ b;\n        if (b) node[b].parent = p;\n        pull(p); pull(x);\n    }\n \
+    \   void splay(int x) {\n        stack.clear(); stack.push_back(x);\n        for\
+    \ (int u = x; !aux_root(u);) { u = node[u].parent; stack.push_back(u); }\n   \
+    \     for (auto i = stack.rbegin(); i != stack.rend(); ++i) push(*i);\n      \
+    \  while (!aux_root(x)) {\n            const int p = node[x].parent,g = node[p].parent;\n\
+    \            if (!aux_root(p)) {\n                const bool zigzig = (node[p].child[1]\
+    \ == x) == (node[g].child[1] == p);\n                rotate(zigzig ? p : x);\n\
+    \            }\n            rotate(x);\n        }\n    }\n    void access(int\
+    \ x) {\n        int last = 0;\n        for (int y = x; y; y = node[y].parent)\
+    \ {\n            splay(y);\n            node[y].child[1] = last;\n           \
+    \ if (last) node[last].parent = y;\n            pull(y); last = y;\n        }\n\
+    \        splay(x);\n    }\n    void make_root(int x) { access(x); flip(x); }\n\
+    \    int find_root(int x) {\n        access(x);\n        while (node[x].child[0])\
+    \ {\n            push(x);\n            x = node[x].child[0];\n        }\n    \
+    \    splay(x);\n        return x;\n    }\n    bool expose(int x,int y) {\n   \
+    \     make_root(x);\n        if (find_root(y) != x) return false;\n        access(y);\n\
+    \        return true;\n    }\n    int select(int x,int k) {\n        for (;;)\
+    \ {\n            push(x);\n            const int l = node[x].child[0],m = node[l].size;\n\
+    \            if (k < m) x = l;\n            else if (k > m) { k -= m+1; x = node[x].child[1];\
+    \ }\n            else { splay(x); return x; }\n        }\n    }\n\npublic:\n \
+    \   LinkCutPathFold(std::span<const T> values,T identity,Op combine) : op(std::move(combine))\
+    \ {\n        if (values.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
+    \            throw std::length_error(\"link-cut forest size\");\n        node.reserve(values.size()+1);\n\
+    \        node.push_back({identity,identity,identity,{},0,0,false});\n        for\
+    \ (const auto& x : values) node.push_back({x,x,x});\n    }\n    int size() const\
+    \ { return static_cast<int>(node.size()-1); }\n    bool connected(int u,int v)\
+    \ {\n        const int x = id(u),y = id(v);\n        return x == y || find_root(x)\
+    \ == find_root(y);\n    }\n    bool link(int u,int v) {\n        const int x =\
+    \ id(u),y = id(v);\n        if (x == y) return false;\n        make_root(x);\n\
+    \        if (find_root(y) == x) return false;\n        node[x].parent = y;\n \
+    \       return true;\n    }\n    bool cut(int u,int v) {\n        const int x\
+    \ = id(u),y = id(v);\n        if (x == y) return false;\n        make_root(x);\
+    \ access(y);\n        if (node[y].child[0] != x || node[x].child[1]) return false;\n\
+    \        node[y].child[0] = 0; node[x].parent = 0;\n        pull(y);\n       \
+    \ return true;\n    }\n    void set(int v,T x) {\n        const int u = id(v);\n\
+    \        access(u);\n        node[u].value = std::move(x);\n        pull(u);\n\
+    \    }\n    std::optional<T> fold(int u,int v) {\n        const int x = id(u),y\
+    \ = id(v);\n        if (!expose(x,y)) return std::nullopt;\n        return node[y].forward;\n\
+    \    }\n    std::optional<int> path_size(int u,int v) {\n        const int x =\
+    \ id(u),y = id(v);\n        if (!expose(x,y)) return std::nullopt;\n        return\
+    \ node[y].size;\n    }\n    std::optional<int> kth_on_path(int u,int v,int k)\
+    \ {\n        const int x = id(u),y = id(v);\n        if (k < 0 || !expose(x,y)\
+    \ || k >= node[y].size) return std::nullopt;\n        return select(y,k)-1;\n\
+    \    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/algorithm/OrderedTrainCouplingYard.hpp\"\
+    \n#include <functional>\n\nnamespace eez::daily {\nclass OrderedTrainCouplingYard{\n\
+    \    std::vector<int> prev_,next_;LinkCutPathFold<int,std::plus<int>> forest_;\n\
+    \    static std::size_t count(int n){transport_detail::check(n>=0);return static_cast<std::size_t>(n);}\n\
+    \    void check_car(int v) const{transport_detail::check(v>=0 && static_cast<std::size_t>(v)<prev_.size());}\n\
+    public:\n    explicit OrderedTrainCouplingYard(int n):prev_(count(n),-1),next_(count(n),-1),forest_(std::vector<int>(count(n)),0,std::plus<int>{}){}\n\
+    \    bool couple(int tail,int head){check_car(tail);check_car(head);if(next_[tail]>=0\
+    \ || prev_[head]>=0 || !forest_.link(tail,head))return false;next_[tail]=head;prev_[head]=tail;return\
+    \ true;}\n    bool uncouple(int front,int back){check_car(front);check_car(back);if(next_[front]!=back\
+    \ || !forest_.cut(front,back))return false;next_[front]=prev_[back]=-1;return\
+    \ true;}\n    std::vector<int> train(int v) const{check_car(v);while(prev_[v]>=0)v=prev_[v];std::vector<int>\
+    \ out;for(;v>=0;v=next_[v])out.push_back(v);return out;}\n};\n} // namespace eez::daily\n\
+    #line 2 \"daily/algorithm/MinimumFrustrationDeliveryOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MinimumFrustrationDeliveryOrder.hpp.html\n\
+    #line 5 \"daily/algorithm/MinimumFrustrationDeliveryOrder.hpp\"\n\nnamespace eez::daily\
+    \ {\ninline std::pair<std::uint64_t,std::vector<int>> minimum_frustration_delivery_order(const\
+    \ std::vector<int>& wanted,const std::vector<std::uint32_t>& cost){\n    using\
+    \ namespace transport_detail;int n=size(wanted.size());check(wanted.size()==cost.size());std::vector<int>\
+    \ degree(n),order;for(int u:wanted){check(u>=0 && u<n);++degree[u];}\n    for(int\
+    \ v=0;v<n;++v)if(!degree[v])order.push_back(v);\n    for(std::size_t i=0;i<order.size();++i)if(--degree[wanted[order[i]]]==0)order.push_back(wanted[order[i]]);\n\
+    \    U ans=0;for(int s=0;s<n;++s)if(degree[s]){int cheap=s,v=s;do{degree[v]=0;if(cost[v]<cost[cheap])cheap=v;v=wanted[v];}while(v!=s);\n\
+    \        if(wanted[cheap]!=cheap)ans+=cost[cheap];\n        v=wanted[cheap];do{order.push_back(v);v=wanted[v];}while(v!=wanted[cheap]);}\n\
+    \    return {ans,std::move(order)};\n}\n} // namespace eez::daily\n#line 2 \"\
+    daily/algorithm/LargestOtherTownTripExpense.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/LargestOtherTownTripExpense.hpp.html\n\
+    #line 6 \"daily/algorithm/LargestOtherTownTripExpense.hpp\"\n\nnamespace eez::daily\
+    \ {\ninline std::vector<std::optional<std::pair<std::uint64_t,int>>> largest_other_town_trip_expense(const\
+    \ std::vector<int>& p,const std::vector<std::uint32_t>& length,const std::vector<std::uint32_t>&\
+    \ fee){\n    using namespace transport_detail;Tree t(p);check(p.size()==length.size()\
+    \ && p.size()==fee.size());using Val=std::pair<U,int>;\n    std::vector<Val> down(t.n);std::vector<std::optional<Val>>\
+    \ up(t.n),out(t.n);\n    auto append=[](Val x,U d){x.first+=d;return x;};\n  \
+    \  for(auto it=t.order.rbegin();it!=t.order.rend();++it){int v=*it;down[v]={fee[v],v};for(int\
+    \ u:t.child[v])down[v]=std::max(down[v],append(down[u],length[u]));}\n    for(int\
+    \ v:t.order){std::optional<Val> first,second;int source=-1;\n        auto offer=[&](Val\
+    \ x,int id){if(!first || x>*first){second=first;first=x;source=id;}else if(!second\
+    \ || x>*second)second=x;};\n        if(up[v])offer(*up[v],-1);\n        for(int\
+    \ u:t.child[v])offer(append(down[u],length[u]),u);\n        out[v]=first;offer({fee[v],v},-1);\n\
+    \        for(int u:t.child[v])up[u]=append(source==u?*second:*first,length[u]);}\n\
+    \    return out;\n}\n} // namespace eez::daily\n#line 2 \"daily/algorithm/NeighborBroadcastLabelHistory.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/NeighborBroadcastLabelHistory.hpp.html\n\
+    #line 4 \"daily/algorithm/NeighborBroadcastLabelHistory.hpp\"\n#include <cmath>\n\
+    #line 6 \"daily/algorithm/NeighborBroadcastLabelHistory.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct NeighborLabelHistory{std::vector<std::int64_t> transmitted,final;};\n\
+    inline NeighborLabelHistory neighbor_broadcast_label_history(const std::vector<std::int64_t>&\
+    \ initial,const std::vector<std::pair<int,int>>& roads,const std::vector<int>&\
+    \ sources){\n    using namespace transport_detail;int n=size(initial.size()),m=size(roads.size()),q=size(sources.size());\n\
+    \    std::vector<std::vector<int>> g(n),heavy_neighbors(n);for(auto[a,b]:roads){check(a>=0\
+    \ && a<n && b>=0 && b<n);if(a!=b){g[a].push_back(b);g[b].push_back(a);}}\n   \
+    \ auto threshold=static_cast<std::size_t>(std::ceil(std::sqrt(2.0*m+1)));for(auto&\
+    \ row:g){std::sort(row.begin(),row.end());row.erase(std::unique(row.begin(),row.end()),row.end());}\n\
+    \    for(int v=0;v<n;++v)for(int u:g[v])if(g[u].size()>=threshold)heavy_neighbors[v].push_back(u);\n\
+    \    using Stamp=std::pair<int,std::int64_t>;std::vector<Stamp> own(n),sent(n,{-2,0});for(int\
+    \ v=0;v<n;++v)own[v]={-1,initial[v]};\n    auto get=[&](int v){auto z=own[v];for(int\
+    \ u:heavy_neighbors[v])if(sent[u].first>z.first)z=sent[u];return z.second;};\n\
+    \    NeighborLabelHistory ans;for(int i=0;i<q;++i){int v=sources[i];check(v>=0\
+    \ && v<n);auto a=get(v);ans.transmitted.push_back(a);\n        if(g[v].size()>=threshold)sent[v]={i,a};else\
+    \ for(int u:g[v])own[u]={i,a};}\n    for(int v=0;v<n;++v)ans.final.push_back(get(v));\n\
+    \    return ans;\n}\n} // namespace eez::daily\n#line 11 \"tests/sequence_transport/official2_24.cpp\"\
+    \n#include <iostream>\n#include <string>\nusing namespace std;using namespace\
+    \ eez::daily;using V=vector<int>;using P=pair<int,int>;\nint main(int argc,char**argv){if(argc!=2)return\
+    \ 1;string key=argv[1];int n,m,k;\n    auto edges=[&](int cnt){vector<P> e(cnt);for(auto&[a,b]:e){cin>>a>>b;--a;--b;}return\
+    \ e;};\n    auto root=[&](const vector<P>& e){vector<V>g(n);for(auto[u,v]:e){g[u].push_back(v);g[v].push_back(u);}V\
+    \ p(n,-1),q{0};\n        for(size_t i=0;i<q.size();++i){int v=q[i];for(int u:g[v])if(p[v]!=u){p[u]=v;q.push_back(u);}}return\
+    \ p;};\n    if(key==\"abc345_f\"){cin>>n>>m>>k;auto z=exact_count_station_lamp_edge_flips(n,edges(m),k);if(!z)cout<<\"\
+    No\";else{cout<<\"Yes\\n\"<<z->size()<<\"\\n\";for(int i:*z)cout<<i+1<<\" \";}}\n\
+    \    else if(key==\"abc333_f\"){cin>>n;for(auto p:fair_front_requeue_survival(n))cout<<p<<\"\
+    \ \";}\n    else if(key==\"abc314_f\"){cin>>n;for(auto a:proportional_team_merge_win_counts(n,edges(n-1)))cout<<a<<\"\
+    \ \";}\n    else if(key==\"abc312_g\"){cin>>n;cout<<noncollinear_three_stop_tree_trips(root(edges(n-1)));}\n\
+    \    else if(key==\"abc309_d\"){int left,right;cin>>left>>right>>m;cout<<longest_link_between_disjoint_networks(left+right,edges(m),0,left+right-1).length;}\n\
+    \    else if(key==\"abc267_f\"){cin>>n;auto p=root(edges(n-1));cin>>m;vector<pair<int,uint32_t>>\
+    \ q(m);for(auto&[u,d]:q){cin>>u>>d;--u;}for(int u:exact_step_tree_stop_witness(p,q))cout<<(u<0?-1:u+1)<<\"\
+    \\n\";}\n    else if(key==\"abc225_d\"){cin>>n>>m;OrderedTrainCouplingYard yard(n);while(m--){int\
+    \ op,x,y;cin>>op>>x;--x;if(op<3){cin>>y;--y;if(op==1)yard.couple(x,y);else yard.uncouple(x,y);}\n\
+    \            else{auto z=yard.train(x);cout<<z.size();for(int u:z)cout<<\" \"\
+    <<u+1;cout<<\"\\n\";}}}\n    else if(key==\"abc256_e\"){cin>>n;V want(n);vector<uint32_t>cost(n);for(int&v:want){cin>>v;--v;}for(auto&x:cost)cin>>x;cout<<minimum_frustration_delivery_order(want,cost).first;}\n\
+    \    else if(key==\"abc222_f\"){cin>>n;vector<P> e;vector<uint32_t> w0(n-1);for(int\
+    \ i=0;i<n-1;++i){int a,b;cin>>a>>b>>w0[i];e.emplace_back(a-1,b-1);}auto p=root(e);vector<uint32_t>w(n),f(n);\n\
+    \        for(int i=0;i<n-1;++i){auto[a,b]=e[i];w[p[a]==b?a:b]=w0[i];}for(auto&x:f)cin>>x;for(auto\
+    \ r:largest_other_town_trip_expense(p,w,f)){if(r)cout<<r->first;else cout<<-1;cout<<\"\
+    \\n\";}}\n    else if(key==\"abc219_g\"){cin>>n>>m>>k;auto e=edges(m);V seq(k);for(int&\
+    \ v:seq){cin>>v;--v;}vector<int64_t> initial(n);for(int v=0;v<n;++v)initial[v]=v+1;for(auto\
+    \ x:neighbor_broadcast_label_history(initial,e,seq).final)cout<<x<<\" \";}\n \
+    \   else return 1;\n}\n"
+  code: "#include \"daily/algorithm/ExactCountStationLampEdgeFlips.hpp\"\n#include\
+    \ \"daily/algorithm/FairFrontRequeueSurvival.hpp\"\n#include \"daily/algorithm/ProportionalTeamMergeWinCounts.hpp\"\
+    \n#include \"daily/algorithm/NoncollinearThreeStopTreeTrips.hpp\"\n#include \"\
+    daily/algorithm/LongestLinkBetweenDisjointNetworks.hpp\"\n#include \"daily/algorithm/ExactStepTreeStopWitness.hpp\"\
+    \n#include \"daily/algorithm/OrderedTrainCouplingYard.hpp\"\n#include \"daily/algorithm/MinimumFrustrationDeliveryOrder.hpp\"\
+    \n#include \"daily/algorithm/LargestOtherTownTripExpense.hpp\"\n#include \"daily/algorithm/NeighborBroadcastLabelHistory.hpp\"\
+    \n#include <iostream>\n#include <string>\nusing namespace std;using namespace\
+    \ eez::daily;using V=vector<int>;using P=pair<int,int>;\nint main(int argc,char**argv){if(argc!=2)return\
+    \ 1;string key=argv[1];int n,m,k;\n    auto edges=[&](int cnt){vector<P> e(cnt);for(auto&[a,b]:e){cin>>a>>b;--a;--b;}return\
+    \ e;};\n    auto root=[&](const vector<P>& e){vector<V>g(n);for(auto[u,v]:e){g[u].push_back(v);g[v].push_back(u);}V\
+    \ p(n,-1),q{0};\n        for(size_t i=0;i<q.size();++i){int v=q[i];for(int u:g[v])if(p[v]!=u){p[u]=v;q.push_back(u);}}return\
+    \ p;};\n    if(key==\"abc345_f\"){cin>>n>>m>>k;auto z=exact_count_station_lamp_edge_flips(n,edges(m),k);if(!z)cout<<\"\
+    No\";else{cout<<\"Yes\\n\"<<z->size()<<\"\\n\";for(int i:*z)cout<<i+1<<\" \";}}\n\
+    \    else if(key==\"abc333_f\"){cin>>n;for(auto p:fair_front_requeue_survival(n))cout<<p<<\"\
+    \ \";}\n    else if(key==\"abc314_f\"){cin>>n;for(auto a:proportional_team_merge_win_counts(n,edges(n-1)))cout<<a<<\"\
+    \ \";}\n    else if(key==\"abc312_g\"){cin>>n;cout<<noncollinear_three_stop_tree_trips(root(edges(n-1)));}\n\
+    \    else if(key==\"abc309_d\"){int left,right;cin>>left>>right>>m;cout<<longest_link_between_disjoint_networks(left+right,edges(m),0,left+right-1).length;}\n\
+    \    else if(key==\"abc267_f\"){cin>>n;auto p=root(edges(n-1));cin>>m;vector<pair<int,uint32_t>>\
+    \ q(m);for(auto&[u,d]:q){cin>>u>>d;--u;}for(int u:exact_step_tree_stop_witness(p,q))cout<<(u<0?-1:u+1)<<\"\
+    \\n\";}\n    else if(key==\"abc225_d\"){cin>>n>>m;OrderedTrainCouplingYard yard(n);while(m--){int\
+    \ op,x,y;cin>>op>>x;--x;if(op<3){cin>>y;--y;if(op==1)yard.couple(x,y);else yard.uncouple(x,y);}\n\
+    \            else{auto z=yard.train(x);cout<<z.size();for(int u:z)cout<<\" \"\
+    <<u+1;cout<<\"\\n\";}}}\n    else if(key==\"abc256_e\"){cin>>n;V want(n);vector<uint32_t>cost(n);for(int&v:want){cin>>v;--v;}for(auto&x:cost)cin>>x;cout<<minimum_frustration_delivery_order(want,cost).first;}\n\
+    \    else if(key==\"abc222_f\"){cin>>n;vector<P> e;vector<uint32_t> w0(n-1);for(int\
+    \ i=0;i<n-1;++i){int a,b;cin>>a>>b>>w0[i];e.emplace_back(a-1,b-1);}auto p=root(e);vector<uint32_t>w(n),f(n);\n\
+    \        for(int i=0;i<n-1;++i){auto[a,b]=e[i];w[p[a]==b?a:b]=w0[i];}for(auto&x:f)cin>>x;for(auto\
+    \ r:largest_other_town_trip_expense(p,w,f)){if(r)cout<<r->first;else cout<<-1;cout<<\"\
+    \\n\";}}\n    else if(key==\"abc219_g\"){cin>>n>>m>>k;auto e=edges(m);V seq(k);for(int&\
+    \ v:seq){cin>>v;--v;}vector<int64_t> initial(n);for(int v=0;v<n;++v)initial[v]=v+1;for(auto\
+    \ x:neighbor_broadcast_label_history(initial,e,seq).final)cout<<x<<\" \";}\n \
+    \   else return 1;\n}"
+  dependsOn:
+  - daily/algorithm/ExactCountStationLampEdgeFlips.hpp
+  - daily/algorithm/detail/TransportTree.hpp
+  - daily/algorithm/FairFrontRequeueSurvival.hpp
+  - daily/algorithm/ProportionalTeamMergeWinCounts.hpp
+  - daily/data-structure/UnionFind.hpp
+  - daily/algorithm/NoncollinearThreeStopTreeTrips.hpp
+  - daily/algorithm/LongestLinkBetweenDisjointNetworks.hpp
+  - daily/algorithm/ExactStepTreeStopWitness.hpp
+  - daily/algorithm/detail/TransportTreeHops.hpp
+  - daily/algorithm/OrderedTrainCouplingYard.hpp
+  - daily/tree/LinkCutPathFold.hpp
+  - daily/algorithm/MinimumFrustrationDeliveryOrder.hpp
+  - daily/algorithm/LargestOtherTownTripExpense.hpp
+  - daily/algorithm/NeighborBroadcastLabelHistory.hpp
+  isVerificationFile: false
+  path: tests/sequence_transport/official2_24.cpp
+  requiredBy: []
+  timestamp: '2026-12-27 17:29:11+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: tests/sequence_transport/official2_24.cpp
+layout: document
+redirect_from:
+- /library/tests/sequence_transport/official2_24.cpp
+- /library/tests/sequence_transport/official2_24.cpp.html
+title: tests/sequence_transport/official2_24.cpp
+---

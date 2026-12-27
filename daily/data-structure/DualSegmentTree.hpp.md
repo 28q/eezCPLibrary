@@ -7,8 +7,15 @@ data:
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/UniformSingleOverwriteExpectation.hpp
+    title: "\u533A\u9593\u306E\u4E00\u8981\u7D20\u3092\u4E00\u69D8\u306B\u9078\u3076\
+      \u4E0A\u66F8\u304D\u5F8C\u306E\u671F\u5F85\u5024"
+  - icon: ':warning:'
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_30.cpp
+    title: tests/sequence_transforms/range2_30.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
@@ -133,6 +140,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DualSegmentTree.hpp
   requiredBy:
+  - daily/algorithm/UniformSingleOverwriteExpectation.hpp
+  - tests/sequence_transforms/range2_30.cpp
   - tests/daily_standard_structures.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

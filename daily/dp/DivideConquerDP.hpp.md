@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/SquareCostSequencePartition.hpp
+    title: "\u5404\u533A\u9593\u548C\u306E\u4E8C\u4E57\u548C\u3092\u6700\u5C0F\u5316\
+      \u3059\u308B\u56FA\u5B9A\u500B\u6570\u306E\u5206\u5272"
+  - icon: ':warning:'
     path: daily/optimization/WeightedLineKMedian.hpp
     title: "\u76F4\u7DDA\u4E0A\u306E\u91CD\u307F\u4ED8\u304DK\u30E1\u30C7\u30A3\u30A2\
       \u30F3"
@@ -12,6 +16,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_dp_optimization.cpp
     title: tests/daily_dp_optimization.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_30.cpp
+    title: tests/sequence_transforms/range2_30.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -57,7 +64,9 @@ data:
   isVerificationFile: false
   path: daily/dp/DivideConquerDP.hpp
   requiredBy:
+  - daily/algorithm/SquareCostSequencePartition.hpp
   - daily/optimization/WeightedLineKMedian.hpp
+  - tests/sequence_transforms/range2_30.cpp
   - tests/daily_cluster_and_ranked_assignment.cpp
   - tests/daily_dp_optimization.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

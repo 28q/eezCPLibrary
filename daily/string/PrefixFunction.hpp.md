@@ -36,9 +36,17 @@ data:
     title: "\u9023\u7D50\u6587\u6CD5\u3067\u5727\u7E2E\u3055\u308C\u305F\u5217\u306E\
       \u30D1\u30BF\u30FC\u30F3\u51FA\u73FE\u6570"
   - icon: ':warning:'
+    path: daily/string/GreedyPartitionAndMirrorPrograms.hpp
+    title: "1\u5B57\u7DE8\u96C6\u5F8C\u306E\u8CAA\u6B32\u5206\u5272\u30FB\u96A3\u63A5\
+      \u6D88\u53BB\u30FB\u4E8C\u8A9E\u56DE\u6587"
+  - icon: ':warning:'
     path: daily/string/LeftmostWordCancellation.hpp
     title: "\u56FA\u5B9A\u8A9E\u306E\u5DE6\u7AEF\u51FA\u73FE\u3092\u7E70\u308A\u8FD4\
       \u3057\u6D88\u3059"
+  - icon: ':warning:'
+    path: daily/string/LetterFrequencyEditProfiles.hpp
+    title: "\u983B\u5EA6\u5DEE\u30FB\u5165\u529B\u30E9\u30F3\u30FB\u30D6\u30ED\u30C3\
+      \u30AF\u7DE8\u96C6\u306E\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/string/PlacedPatternsAndDyckChoices.hpp
     title: "\u56FA\u5B9A\u8A9E\u306E\u914D\u7F6E\u30FB\u533A\u9593\u7834\u58CA\u3068\
@@ -150,6 +158,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_22_samples.cpp
     title: tests/sequence_text2_22_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_26.cpp
+    title: tests/sequence_text2_26.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_26_samples.cpp
+    title: tests/sequence_text2_26_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_27.cpp
+    title: tests/sequence_text2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_27_samples.cpp
+    title: tests/sequence_text2_27_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -199,6 +219,7 @@ data:
   - daily/algorithm/SuffixFrontRotationWalks.hpp
   - daily/geometry/PolygonCycleIsometries.hpp
   - daily/string/WordCatalogAndIntervals.hpp
+  - daily/string/GreedyPartitionAndMirrorPrograms.hpp
   - daily/string/WordTrainAndFrontier.hpp
   - daily/string/PlacedPatternsAndDyckChoices.hpp
   - daily/string/GrammarPatternOccurrences.hpp
@@ -210,16 +231,20 @@ data:
   - daily/string/BoundariesAndLetterWindows.hpp
   - daily/string/ShortestCommonSuperstring.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
+  - daily/string/LetterFrequencyEditProfiles.hpp
   - daily/string/WordPrefixesAndCopyEdits.hpp
   - daily/string/PrefixBorderIndex.hpp
   - daily/string/WordSplicesAndFactors.hpp
   - daily/string/RunLengthIndex.hpp
+  - tests/sequence_text2_27_samples.cpp
   - tests/daily_text_structure.cpp
+  - tests/sequence_text2_26_samples.cpp
   - tests/sequence_text2_22_samples.cpp
   - tests/daily_suffix_front_rotation_walks.cpp
   - tests/sequence_text2_15.cpp
   - tests/daily_one_interval_rearrangement.cpp
   - tests/sequence_text2_03_samples.cpp
+  - tests/sequence_text2_26.cpp
   - tests/fixed_string_operations_02.cpp
   - tests/fixed_string_operations_01.cpp
   - tests/sequence_text2_22.cpp
@@ -235,6 +260,7 @@ data:
   - tests/sequence_text2_20_samples.cpp
   - tests/sequence_text2_12.cpp
   - tests/daily_text_grammar_and_packing.cpp
+  - tests/sequence_text2_27.cpp
   - tests/sequence_text2_16.cpp
   - tests/sequence_text2_19.cpp
   - tests/sequence_text2_03.cpp
