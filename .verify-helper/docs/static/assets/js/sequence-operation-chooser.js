@@ -4,11 +4,11 @@
   if (!host) return;
   const input = host.querySelector("#op-query"), buttons = [...host.querySelectorAll("[data-op-filter]")];
   const facets = host.querySelector("#op-subfilters"), count = host.querySelector("#op-count");
-  const {canonical, words} = window.eezOperationText;
+  const {searchText, searchWords} = window.eezOperationText;
   const groups = [...host.querySelectorAll("[data-op-family]")].map(node => ({
     node, sections: [...node.querySelectorAll("[data-op-sub]")].map(sub => ({
       node: sub, rows: [...sub.querySelectorAll("[data-op-id]")].map(row => [row,
-        canonical([row.textContent, row.dataset.opId, row.dataset.opAliases, sub.dataset.opLabel].join(" "))])
+        searchText([row.dataset.opSearch, row.dataset.opId, row.dataset.opAliases].join(" "))])
     }))
   }));
   let family = "", selected = "", before;
@@ -24,7 +24,7 @@
     }
   }
   function paint() {
-    const tokens = words(input.value), active = Boolean(tokens.length || family);
+    const tokens = searchWords(input.value), active = Boolean(tokens.length || family);
     if (active && !before) before = new Map(groups.flatMap(g => [g.node,...g.sections.map(s => s.node)]).map(n => [n,n.open]));
     let total = 0;
     for (const g of groups) {
@@ -51,11 +51,21 @@
     for (const b of buttons) b.setAttribute("aria-pressed", String(family === b.dataset.opFilter));
     for (const b of facets.querySelectorAll("button")) b.setAttribute("aria-pressed", String(selected === b.dataset.opSubfilter));
     count.textContent = total ? total + " 件" : "一致する操作はありません";
+    host.querySelector("#op-empty").hidden = total !== 0;
+    host.querySelector("#op-reset").hidden = !active;
   }
   for (const b of buttons) b.addEventListener("click", () => {
     family = b.dataset.opFilter; selected = ""; drawButtons(); paint();
   });
   input.addEventListener("input", event => { if (!event.isComposing) paint(); });
   input.addEventListener("compositionend", paint);
+  for (const b of host.querySelectorAll("[data-op-example]")) b.addEventListener("click", () => {
+    input.value = b.dataset.opExample; family = ""; selected = "";
+    drawButtons(); paint(); input.focus();
+  });
+  host.querySelector("#op-reset").addEventListener("click", () => {
+    input.value = ""; family = ""; selected = "";
+    drawButtons(); paint(); input.focus();
+  });
   drawButtons(); paint(); host.querySelector("#op-controls").hidden = false;
 })();

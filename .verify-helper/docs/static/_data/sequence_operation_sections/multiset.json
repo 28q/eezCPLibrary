@@ -172,7 +172,7 @@
   },
   {
     "id": "stocks",
-    "label": "在庫・生産・一斉処理",
+    "label": "種類別の個数・生産・消費・一斉更新",
     "ids": [
       "bag-same-level-carry-moves",
       "bag-monochrome-orders-possible",
@@ -206,7 +206,8 @@
       "bag-stack-of-exercise-plates",
       "bag-nearest-spare-integer-seats",
       "bag-nth-periodic-service-start"
-    ]
+    ],
+    "description": "同じ種類の品を何個持つかを管理し、配る・作る・消費する・まとめて更新する問題。「在庫」は使える個数の意味で、品の並び順は問いません。"
   },
   {
     "id": "selection",

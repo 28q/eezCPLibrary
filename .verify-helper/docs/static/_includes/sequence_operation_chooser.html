@@ -4,10 +4,19 @@
 {% for batch in site.data.sequence_operations %}{% assign all_ops = all_ops | concat: batch[1] %}{% endfor %}
 <section id="operation-chooser" markdown="0" aria-label="列操作のカタログ">
   <h2>操作から探す</h2>
-  <p>分野を開いて操作の種類を選ぶか、問題名・操作名で絞り込めます。</p>
+  <p>問題文にある操作・制約や、問題名・番号から探せます。空白で区切ると、すべての語を含む操作に絞り込みます。</p>
   <div id="op-controls" hidden>
     <label for="op-query">操作名・条件・問題番号</label>
-    <input type="search" id="op-query" placeholder="例：隣接 交換、ABC233F" autocomplete="off">
+    <input type="search" id="op-query" placeholder="例：隣接 交換、個数制限、ABC233F" autocomplete="off" aria-describedby="op-search-help">
+    <p id="op-search-help">「在庫」は、使える品・文字・道具などの個数のことです。「文字 個数」「燃料」「使用回数 上限」のように、対象や制約を具体的に入力できます。日本語・英語の別名にも対応します。</p>
+    <div class="op-filters op-examples" aria-label="検索例">
+      <span>検索例：</span>
+      <button type="button" data-op-example="隣接 交換">隣り合う要素を交換</button>
+      <button type="button" data-op-example="区間 加算">区間に足す</button>
+      <button type="button" data-op-example="文字 個数">使える文字の個数</button>
+      <button type="button" data-op-example="均等化">数量をそろえる</button>
+      <button type="button" data-op-example="ABC233F">問題番号 ABC233 F</button>
+    </div>
     <div class="op-filters" aria-label="分野で絞り込む">
       <button type="button" data-op-filter="" aria-pressed="true">すべて</button>
       {% for key in seq_families %}{% assign items = all_ops | where: "family", key %}{% if items.size > 0 %}
@@ -16,6 +25,8 @@
     </div>
     <div class="op-filters op-subfilters" id="op-subfilters" aria-label="操作の種類で絞り込む" hidden></div>
     <p role="status" aria-live="polite" id="op-count"></p>
+    <p id="op-empty" hidden>語を短くするか、別の表現を試してください。選択中の分野・操作の種類も検索範囲を制限します。</p>
+    <button type="button" id="op-reset" hidden>検索と絞り込みを解除</button>
   </div>
   {% for key in seq_families %}
     {% assign items = all_ops | where: "family", key | sort: "title" %}
@@ -26,9 +37,11 @@
       {% assign item_count = 0 %}{% capture section_rows %}
         {% for op in items %}{% if section.ids contains op.id %}
           {% assign item_count = item_count | plus: 1 %}{% assign target = "/" | append: op.path | append: ".html" | relative_url %}
-<li data-op-id="{{ op.id | escape }}" data-op-aliases="{{ op.aliases | join: ' ' | escape }}">
+<li data-op-id="{{ op.id | escape }}" data-op-search="{{ op.title | append: ' ' | append: op.problem | append: ' ' | append: op.result | append: ' ' | append: op.path | escape }}" data-op-aliases="{{ op.aliases | join: ' ' | escape }}">
   <a href="{{ target }}{% if op.anchor %}#{{ op.anchor | escape }}{% endif %}">{{ op.title | escape }}</a>
-  <span>{{ op.problem | escape }}</span><small>{{ op.result | escape }}</small>
+  <div class="op-problem">{{ op.problem | markdownify }}</div>
+  <div class="op-result">{{ op.result | markdownify }}</div>
+  <small class="op-aliases">別名・関連語：{{ op.aliases | join: ' / ' | escape }}</small>
 </li>
 
         {% endif %}{% endfor %}
@@ -36,6 +49,7 @@
       {% if item_count > 0 %}
       <details class="op-subsection" data-op-sub="{{ section.id | escape }}" data-op-label="{{ section.label | escape }}">
         <summary>{{ section.label | escape }} <small>{{ item_count }} 件</small></summary>
+        {% if section.description %}<p class="op-description">{{ section.description | escape }}</p>{% endif %}
         <ul>{{ section_rows }}</ul>
       </details>
       {% endif %}

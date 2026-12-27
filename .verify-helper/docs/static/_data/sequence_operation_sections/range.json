@@ -329,7 +329,7 @@
   },
   {
     "id": "stock-calendar",
-    "label": "在庫・予算・時間指定付き操作",
+    "label": "回数・費用の上限と日程の制約",
     "ids": [
       "minimum-subset-window-coupons",
       "interval-ticket-allocation",
@@ -375,6 +375,7 @@
       "prefix-fruit-paid-coverage",
       "least-cost-nonoverlap-exact-total-length",
       "ordered-bundles-cheapest-item-cashback"
-    ]
+    ],
+    "description": "各操作を何回まで使えるか、支払える費用はいくらか、どの日・時刻に実行できるかが指定される問題。道具の「在庫」は、その道具を使える回数を表します。"
   }
 ]

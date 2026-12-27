@@ -39,6 +39,11 @@ for path in sorted(manifests.glob("*.json")):
         assert ".." not in op["path"].split("/") and (root / op["path"]).is_file(), op
         assert (root / op["path"]).resolve() in documents, op["path"]
         assert isinstance(op["aliases"], list) and op["aliases"] and all(isinstance(x, str) and x.strip() for x in op["aliases"]), op["id"]
+        for field in ("problem", "result"):
+            prose = re.sub(r"`[^`]+`", "", op[field])
+            assert prose.count("$") % 2 == 0, ("unclosed math", op["id"], field)
+            prose = re.sub(r"\$[^$]+\$", "", prose)
+            assert not re.search(r"\\[A-Za-z]+", prose), ("TeX outside math", op["id"], field)
         anchor = op.get("anchor", "")
         loc = (op["path"], anchor)
         assert loc not in locations, loc
@@ -63,7 +68,9 @@ for family in sorted(families):
     assert isinstance(groups, list) and groups, family
     labels = set()
     for group in groups:
-        assert set(group) == {"id", "label", "ids"} and slug.fullmatch(group["id"]), group
+        assert {"id", "label", "ids"} <= set(group) <= {"id", "label", "ids", "description"} and slug.fullmatch(group["id"]), group
+        if "description" in group:
+            assert isinstance(group["description"], str) and group["description"].strip(), group
         pair = (family, group["id"])
         assert pair not in declared and group["label"] not in labels and group["label"].strip(), pair
         assert isinstance(group["ids"], list) and group["ids"], pair
@@ -84,8 +91,10 @@ class Live(HTMLParser):
         self.facets, self.row_facets, self.stack = set(), {}, []
         self.catalog_json = None
         self.script = False
+        self.code_text, self.current_code = [], None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if self.entry and tag == "code": self.current_code = ""
         if "id" in a: self.ids.add(a["id"])
         if tag == "script" and a.get("id") == "sequence-operation-catalog":
             self.script = True
@@ -107,7 +116,11 @@ class Live(HTMLParser):
         if self.entry and tag == "a": self.links[self.entry] = a["href"]
     def handle_data(self, data):
         if self.script: self.catalog_json += data
+        if self.current_code is not None: self.current_code += data
     def handle_endtag(self, tag):
+        if tag == "code" and self.current_code is not None:
+            self.code_text.append(self.current_code)
+            self.current_code = None
         if tag == "details" and self.stack: self.stack.pop()
         if tag == "li": self.entry = None
         if tag == "script": self.script = False
@@ -125,6 +138,9 @@ if len(sys.argv) > 1:
     assert set(view.rows) == ids and len(view.rows) == len(ids), (len(view.rows), len(ids))
     assert set(view.groups) == {op["family"] for op in ops}, view.groups
     assert view.facets == declared and view.row_facets == assigned, "rendered subcategory membership"
+    expected_code = [text for op in ops for field in ("problem", "result")
+                     for text in re.findall(r"`([^`]+)`", op[field])]
+    assert sorted(view.code_text) == sorted(expected_code), "catalog code must render as code, not AsciiMath"
     full = Live(); full.feed((site / "index.html").read_text())
     embedded = json.loads(full.catalog_json)
     assert sorted(embedded, key=lambda x: x["id"]) == sorted(ops, key=lambda x: x["id"])
