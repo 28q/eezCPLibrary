@@ -1,0 +1,157 @@
+{
+  "milkshakes": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2008/round_1a/milkshakes/problem_statement/milkshakes_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2008/round_1a/milkshakes/problem_statement/milkshakes_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2\n5\n3\n1 1 1\n2 1 0 2 0\n1 5 0\n1\n2\n1 1 0\n1 1 1\n",
+        "Case #1: 1 0 0 0 0\nCase #2: IMPOSSIBLE\n"
+      ]
+    ]
+  },
+  "box_factory": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2012/round_1c/box_factory/problem_statement/box_factory_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2012/round_1c/box_factory/problem_statement/box_factory_sample_ts1_output.txt",
+    "cases": [
+      [
+        "4\n3 3\n10 1 20 2 25 3\n10 2 30 3 20 1\n3 5\n10 1 6 2 10 1\n5 1 3 2 10 1 3 2 5 1\n3 5\n10 1 6 2 10 1\n5 1 6 2 10 1 6 2 5 1\n1 1\n5000000 10\n5000000 100\n",
+        "Case #1: 35\nCase #2: 20\nCase #3: 21\nCase #4: 0\n"
+      ]
+    ]
+  },
+  "many_prizes": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2013/round_2/many_prizes/problem_statement/many_prizes_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2013/round_2/many_prizes/problem_statement/many_prizes_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3\n3 4\n3 5\n3 3\n",
+        "Case #1: 0 6\nCase #2: 2 6\nCase #3: 0 4\n"
+      ]
+    ]
+  },
+  "standing_ovation": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/qualification_round/standing_ovation/problem_statement/problem.html",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/qualification_round/standing_ovation/problem_statement/problem.html",
+    "cases": [
+      [
+        "4\n4 11111\n1 09\n5 110011\n0 1\n",
+        "Case #1: 0\nCase #2: 1\nCase #3: 2\nCase #4: 0\n"
+      ]
+    ]
+  },
+  "kiddie_pool_0": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_output.txt",
+    "encoding": "Official multi-case example split for scalar tolerance.",
+    "cases": [
+      [
+        "1 10.0000 50.0000 0.2000 50.0000\n",
+        "50.0000000\n"
+      ]
+    ],
+    "rel_tol": 1e-06
+  },
+  "kiddie_pool_1": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_output.txt",
+    "encoding": "Official multi-case example split for scalar tolerance.",
+    "cases": [
+      [
+        "2 30.0000 65.4321 0.0001 50.0000 100.0000 99.9000\n",
+        "207221.843687375\n"
+      ]
+    ],
+    "rel_tol": 1e-06
+  },
+  "kiddie_pool_2": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_output.txt",
+    "encoding": "Official multi-case example split for scalar tolerance.",
+    "cases": [
+      [
+        "2 5.0000 99.9000 30.0000 99.8999 20.0000 99.7000\n",
+        "IMPOSSIBLE\n"
+      ]
+    ]
+  },
+  "kiddie_pool_3": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_output.txt",
+    "encoding": "Official multi-case example split for scalar tolerance.",
+    "cases": [
+      [
+        "2 0.0001 77.2831 0.0001 97.3911 0.0001 57.1751\n",
+        "0.500000000\n"
+      ]
+    ],
+    "rel_tol": 1e-06
+  },
+  "kiddie_pool_4": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_output.txt",
+    "encoding": "Official multi-case example split for scalar tolerance.",
+    "cases": [
+      [
+        "2 100.0000 75.6127 70.0263 75.6127 27.0364 27.7990\n",
+        "1.428034895\n"
+      ]
+    ],
+    "rel_tol": 1e-06
+  },
+  "kiddie_pool_5": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_2/kiddie_pool/problem_statement/kiddie_pool_sample_ts1_output.txt",
+    "encoding": "Official multi-case example split for scalar tolerance.",
+    "cases": [
+      [
+        "4 5000.0000 75.0000 10.0000 30.0000 20.0000 50.0000 300.0000 95.0000 40.0000 2.0000\n",
+        "18.975332068\n"
+      ]
+    ],
+    "rel_tol": 1e-06
+  },
+  "milk_tea": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2018/round_e/milk_tea/problem_statement/problem.html",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2018/round_e/milk_tea/problem_statement/problem.html",
+    "cases": [
+      [
+        "2\n3 1 4\n1100\n1010\n0000\n1000\n2 4 4\n1111\n1111\n1111\n0111\n1011\n1101\n",
+        "Case #1: 4\nCase #2: 2\n"
+      ]
+    ]
+  },
+  "shifts": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_g/shifts/problem_statement/shifts_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_g/shifts/problem_statement/shifts_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2\n2 3\n1 2\n3 3\n2 5\n2 2\n10 30\n",
+        "Case #1: 3\nCase #2: 0\n"
+      ]
+    ]
+  },
+  "the_equation": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_g/the_equation/problem_statement/problem.html",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_g/the_equation/problem_statement/problem.html",
+    "cases": [
+      [
+        "4\n3 27\n8 2 4\n4 45\n30 0 4 11\n1 0\n100\n6 2\n5 5 1 5 1 0\n",
+        "Case #1: 12\nCase #2: 14\nCase #3: 100\nCase #4: -1\n"
+      ]
+    ]
+  },
+  "curling": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2022/round_g/curling/problem_statement/problem.html",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2022/round_g/curling/problem_statement/problem.html",
+    "cases": [
+      [
+        "2\n1 5\n4\n1 -1\n6 1\n0 6\n-5 0\n0\n10 100\n2\n-3 -4\n200 200\n0\n",
+        "Case #1: 3 0\nCase #2: 1 0\n"
+      ],
+      [
+        "2\n1 5\n2\n1 0\n-3 0\n1\n0 2\n10 50\n2\n-40 -31\n-35 70\n3\n59 0\n-10 0\n30 40\n",
+        "Case #1: 1 0\nCase #2: 0 2\n"
+      ]
+    ]
+  }
+}

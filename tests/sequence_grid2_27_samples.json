@@ -1,0 +1,169 @@
+{
+  "boj17472": {
+    "url": "https://acmicpc.net/problem/17472",
+    "cases": [
+      [
+        "7 8\n0 0 0 0 0 0 1 1\n1 1 0 0 0 0 1 1\n1 1 0 0 0 0 0 0\n1 1 0 0 0 1 1 0\n0 0 0 0 0 1 1 0\n0 0 0 0 0 0 0 0\n1 1 1 1 1 1 1 1",
+        "9"
+      ],
+      [
+        "7 8\n0 0 0 1 1 0 0 0\n0 0 0 1 1 0 0 0\n1 1 0 0 0 0 1 1\n1 1 0 0 0 0 1 1\n1 1 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n1 1 1 1 1 1 1 1",
+        "10"
+      ],
+      [
+        "7 8\n1 0 0 1 1 1 0 0\n0 0 1 0 0 0 1 1\n0 0 1 0 0 0 1 1\n0 0 1 1 1 0 0 0\n0 0 0 0 0 0 0 0\n0 1 1 1 0 0 0 0\n1 1 1 1 1 1 0 0",
+        "9"
+      ],
+      [
+        "7 7\n1 1 1 0 1 1 1\n1 1 1 0 1 1 1\n1 1 1 0 1 1 1\n0 0 0 0 0 0 0\n1 1 1 0 1 1 1\n1 1 1 0 1 1 1\n1 1 1 0 1 1 1",
+        "-1"
+      ]
+    ]
+  },
+  "boj3025": {
+    "url": "https://acmicpc.net/problem/3025",
+    "cases": [
+      [
+        "5 4\n....\n....\nX...\n....\n....\n4\n1\n1\n1\n1",
+        "....\nO...\nX...\n....\nOOO."
+      ],
+      [
+        "7 6\n......\n......\n...XX.\n......\n......\n.XX...\n......\n6\n1\n4\n4\n6\n4\n4",
+        "......\n...O..\n...XX.\n......\n.OO...\n.XX...\nO..O.O"
+      ]
+    ]
+  },
+  "boj15686": {
+    "url": "https://acmicpc.net/problem/15686",
+    "cases": [
+      [
+        "5 3\n0 0 1 0 0\n0 0 2 0 1\n0 1 2 0 0\n0 0 1 0 0\n0 0 0 0 2",
+        "5"
+      ],
+      [
+        "5 2\n0 2 0 1 0\n1 0 1 0 0\n0 0 0 0 0\n2 0 0 1 1\n2 2 0 1 2",
+        "10"
+      ],
+      [
+        "5 1\n1 2 0 0 0\n1 2 0 0 0\n1 2 0 0 0\n1 2 0 0 0\n1 2 0 0 0",
+        "11"
+      ],
+      [
+        "5 1\n1 2 0 2 1\n1 2 0 2 1\n1 2 0 2 1\n1 2 0 2 1\n1 2 0 2 1",
+        "32"
+      ]
+    ]
+  },
+  "lc2088": {
+    "url": "https://leetcode.cn/problems/count-fertile-pyramids-in-a-land/",
+    "cases": [
+      [
+        "2 4\n0 1 1 0\n1 1 1 1\n",
+        "2"
+      ],
+      [
+        "2 3\n1 1 1\n1 1 1\n",
+        "2"
+      ],
+      [
+        "4 5\n1 1 1 1 0\n1 1 1 1 1\n1 1 1 1 1\n0 1 0 0 1\n",
+        "13"
+      ]
+    ]
+  },
+  "lc3128": {
+    "url": "https://leetcode.cn/problems/right-triangles/",
+    "cases": [
+      [
+        "3 3\n0 1 0\n0 1 1\n0 1 0\n",
+        "2"
+      ],
+      [
+        "3 4\n1 0 0 0\n0 1 0 1\n1 0 0 0\n",
+        "0"
+      ],
+      [
+        "3 3\n1 0 1\n1 0 0\n1 0 0\n",
+        "2"
+      ]
+    ]
+  },
+  "lc1905": {
+    "url": "https://leetcode.cn/problems/count-sub-islands/",
+    "cases": [
+      [
+        "5 5\n1 1 1 0 0\n0 1 1 1 1\n0 0 0 0 0\n1 0 0 0 0\n1 1 0 1 1\n5 5\n1 1 1 0 0\n0 0 1 1 1\n0 1 0 0 0\n1 0 1 1 0\n0 1 0 1 0",
+        "3"
+      ],
+      [
+        "5 5\n1 0 1 0 1\n1 1 1 1 1\n0 0 0 0 0\n1 1 1 1 1\n1 0 1 0 1\n5 5\n0 0 0 0 0\n1 1 1 1 1\n0 1 0 1 0\n0 1 0 1 0\n1 0 0 0 1",
+        "2"
+      ]
+    ]
+  },
+  "lc1901": {
+    "url": "https://leetcode.cn/problems/find-a-peak-element-ii/",
+    "cases": [
+      [
+        "2 2\n1 4\n3 2\n",
+        "VALID"
+      ],
+      [
+        "3 3\n10 20 15\n21 30 14\n7 16 32\n",
+        "VALID"
+      ]
+    ],
+    "reference_output": [
+      "[0,1]",
+      "[1,1]"
+    ],
+    "comparison": "verify returned coordinate dominates every in-bounds adjacent cell"
+  },
+  "lc378": {
+    "url": "https://leetcode.cn/problems/kth-smallest-element-in-a-sorted-matrix/",
+    "cases": [
+      [
+        "3 3\n1 5 9\n10 11 13\n12 13 15\n8",
+        "13"
+      ],
+      [
+        "1 1\n-5\n1",
+        "-5"
+      ]
+    ]
+  },
+  "lc1728": {
+    "url": "https://leetcode.cn/problems/cat-and-mouse-ii/",
+    "cases": [
+      [
+        "3 5\n####F\n#C...\nM....\n1\n2",
+        "true"
+      ],
+      [
+        "1 7\nM.C...F\n1\n4",
+        "true"
+      ],
+      [
+        "1 7\nM.C...F\n1\n3",
+        "false"
+      ]
+    ]
+  },
+  "lc2258": {
+    "url": "https://leetcode.cn/problems/escape-the-spreading-fire/",
+    "cases": [
+      [
+        "5 7\n0 2 0 0 0 0 0\n0 0 0 2 2 1 0\n0 2 0 0 1 2 0\n0 0 2 2 2 0 2\n0 0 0 0 0 0 0\n",
+        "3"
+      ],
+      [
+        "3 4\n0 0 0 0\n0 1 2 0\n0 2 0 0\n",
+        "-1"
+      ],
+      [
+        "3 3\n0 0 0\n2 2 0\n1 2 0\n",
+        "1000000000"
+      ]
+    ]
+  }
+}

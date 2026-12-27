@@ -1,0 +1,132 @@
+[
+  {
+    "id": "lattice-centroid-triples",
+    "family": "grid",
+    "title": "重心が格子点になる三点の選び方",
+    "problem": "整数座標の点列から相異なる三つの入力番号を選び、重心の両座標が整数になる組数を求める。同一直線上の三点も数える。",
+    "result": "条件を満たす非順序三つ組の総数。",
+    "path": "daily/algorithm/LatticeCentroidTriples.hpp",
+    "aliases": [
+      "Code Jam 2008 Crop Triangles",
+      "重心 格子点 三角形",
+      "座標 mod3 三点"
+    ]
+  },
+  {
+    "id": "trap-potion-exit-energy",
+    "family": "grid",
+    "title": "一度限りの罠と薬がある洞窟で脱出時エネルギーを最大化する",
+    "problem": "正のセルの薬は一度だけ回収でき、負のセルの罠を初めて踏むときは残量から費用を支払う。壁つき四近傍盤、初期残量、入口・出口に対し、出口で得られるエネルギーの最大値を求める。",
+    "result": "最大残量。出口に到達できない場合は nullopt。",
+    "path": "daily/algorithm/TrapPotionExitEnergy.hpp",
+    "aliases": [
+      "Kick Start 2018 Cave Escape",
+      "罠と薬 エネルギー 回収順",
+      "洞窟 探索 マスク"
+    ]
+  },
+  {
+    "id": "mutable-land-component-counts",
+    "family": "grid",
+    "title": "セル設定の時系列に対する陸地連結成分数",
+    "problem": "初期二値盤とセルを0または1に設定する更新列に対し、初期および各更新後に存在する1の四近傍連結成分数を求める。",
+    "result": "初期値を先頭に含む長さ Q+1 の成分数列。",
+    "path": "daily/algorithm/MutableLandComponentCounts.hpp",
+    "aliases": [
+      "Kick Start 2015 Dynamic Grid",
+      "動的島の数 削除と追加",
+      "陸地 トグル オフライン"
+    ]
+  },
+  {
+    "id": "diamond-symmetry-padding",
+    "family": "grid",
+    "title": "数字菱形を両軸対称に埋め込む最小の外枠",
+    "problem": "段ごとのセル数が1,2,…,K,…,2,1の菱形と整数ラベルに対し、既存部分をそのまま含む上下・左右対称な菱形へ拡張するのに必要な追加セル数を最小化する。",
+    "result": "追加セルの最小数と、元の外接格子を基準にした新中心の座標。",
+    "path": "daily/algorithm/DiamondSymmetryPadding.hpp",
+    "aliases": [
+      "Code Jam 2010 Elegant Diamond",
+      "数字菱形 反射 対称 拡張",
+      "最少追加セル"
+    ]
+  },
+  {
+    "id": "window-maximum-raster",
+    "family": "grid",
+    "title": "全ての固定寸法の窓に対する最大値盤と総和",
+    "problem": "整数盤と窓の高さ・幅に対し、窓を全ての有効な左上位置へ平行移動したときの最大値を並べた盤と、それらの総和を求める。",
+    "result": "各窓の最大値を並べた行列と符号付き64ビットの合計。",
+    "path": "daily/algorithm/WindowMaximumRaster.hpp",
+    "aliases": [
+      "Kick Start 2015 gMatrix",
+      "矩形最大値フィルタ",
+      "スライディングウィンドウ 2D 膨張"
+    ]
+  },
+  {
+    "id": "bijective-torus-belts",
+    "family": "grid",
+    "title": "各ベルトの向きを選び、トーラス盤の一斉移動を全単射にする",
+    "problem": "各マスに縦・横・二種類の対角ベルトがあり、向きは両端のいずれかに選べる。トーラス上で全マスの駒を同時に1歩動かしても衝突しない向き付けの数を求める。",
+    "result": "指定法での向き付け数。合同な着地点になっても物理的な正逆の向きは区別する。",
+    "path": "daily/algorithm/BijectiveTorusBelts.hpp",
+    "aliases": [
+      "Code Jam 2011 Perpetual Motion",
+      "ベルトコンベヤ 全単射",
+      "トーラス 同時移動 衝突なし"
+    ]
+  },
+  {
+    "id": "revisit-capture-expectation",
+    "family": "grid",
+    "title": "各地点で一度だけ成功する試行の期待収集数を最大化する経路",
+    "problem": "セルごとの独立な成功確率、開始点と歩数 S に対し、上下左右へ S 回歩く固定経路を選ぶ。入るたびに未収集のセルで試行し、成功時はそのセルを以後収集できないときの最大期待収集数を求める。",
+    "result": "最大期待値と、その値を達成する事前固定の移動列。ちょうどS回歩けなければ nullopt。",
+    "path": "daily/algorithm/RevisitCaptureExpectation.hpp",
+    "aliases": [
+      "Kick Start 2016 Monster Path",
+      "再訪 独立試行 期待値",
+      "固定ルート 収集確率"
+    ]
+  },
+  {
+    "id": "nonqueen-hamilton-jumps",
+    "family": "grid",
+    "title": "同じ行・列・対角線を避けるジャンプで全マスを一度ずつ巡る",
+    "problem": "毎回、直前と同じ行・列・斜め線上にないマスへ跳ぶ。H×W個の全マスを一度ずつ訪れる順序を構成する。",
+    "result": "訪問順の座標列。不可能なら nullopt。",
+    "path": "daily/algorithm/NonqueenHamiltonJumps.hpp",
+    "aliases": [
+      "Code Jam 2019 Pylons",
+      "クイーン利きを避ける巡回",
+      "対角線禁止 順路構成"
+    ]
+  },
+  {
+    "id": "chess-capture-pairs",
+    "family": "grid",
+    "title": "混在する駒の配置から一手で捕獲できる有向対を列挙する",
+    "problem": "8×8盤に各種類のチェス駒を置いた配置に対し、他の駒を飛び越えられない長距離駒と通常の単手移動規則で、攻める駒と攻められる駒の全有向対を求める。",
+    "result": "各対の始点・終点座標。駒の色・王手・手番は考慮しない。",
+    "path": "daily/algorithm/ChessCapturePairs.hpp",
+    "aliases": [
+      "Kick Start 2014 Itz Chess",
+      "駒の利き一覧",
+      "ナイト ポーン 飛び越し禁止"
+    ]
+  },
+  {
+    "id": "no-crowded-triples-seating",
+    "family": "grid",
+    "title": "縦横の連続3席をすべて埋めない最大着席配置",
+    "problem": "H×Wの座席に対し、横または縦に3つの連続する着席席がない条件での最大人数と、その一例を求める。",
+    "result": "最大着席数。必要なら対応する二値配置も得られる。",
+    "path": "daily/algorithm/NoCrowdedTriplesSeating.hpp",
+    "aliases": [
+      "Kick Start 2016 Sitting",
+      "連続3席禁止 最大人数",
+      "縦横 三連禁止 席配置"
+    ]
+  }
+]

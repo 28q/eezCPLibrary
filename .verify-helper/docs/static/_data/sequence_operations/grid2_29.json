@@ -1,0 +1,132 @@
+[
+  {
+    "id": "line-height-mowing",
+    "family": "grid",
+    "title": "行と列を一定高さで刈り込んで目標の芝生を作る",
+    "problem": "全マス同じ初期高さの芝生に対し、行または列を選んで設定値より高い部分だけを刈る。目標高さを実現できるかと、可能な場合の刈高を求める。",
+    "result": "各行・列に一度ずつ設定する刈高。不可なら nullopt。",
+    "path": "daily/algorithm/LineHeightMowing.hpp",
+    "aliases": [
+      "Code Jam 2013 Lawnmower",
+      "芝刈り 行列 最小",
+      "刈高 実現可能"
+    ]
+  },
+  {
+    "id": "compass-arrow-retention",
+    "family": "grid",
+    "title": "全矢印から盤外へ出ないための最少回転",
+    "problem": "空マスと四方向の矢印からなる盤に対し、各矢印に到達した駒がその方向の次の矢印へ直進する。どの矢印から開始しても盤外へ出ないようにする最少の矢印変更数を求める。",
+    "result": "最少変更数と修復後の盤。孤立して向ける相手がなければ nullopt。",
+    "path": "daily/algorithm/CompassArrowRetention.hpp",
+    "aliases": [
+      "Code Jam 2015 Pegman",
+      "矢印 盤外防止",
+      "視線 次の矢印"
+    ]
+  },
+  {
+    "id": "cornerless-balanced-blade",
+    "family": "grid",
+    "title": "四隅を取り除いて重心が幾何中心に重なる最大正方形",
+    "problem": "非負の質量の格子から辺長3以上の正方形を切り出し、四隅のセルを取り除く。残した質量の両軸の一次モーメントが幾何中心で0となる最大辺長と位置を求める。",
+    "result": "最大の辺長と左上座標。両軸の釣合いを同時に満たす候補がなければ nullopt。",
+    "path": "daily/algorithm/CornerlessBalancedBlade.hpp",
+    "aliases": [
+      "Code Jam 2011 Spinning Blade",
+      "四隅を除く 重心",
+      "回転刃 質量モーメント"
+    ]
+  },
+  {
+    "id": "greedy-checker-square-peeling",
+    "family": "grid",
+    "title": "最大の市松正方形を辞書順で順次切り出す",
+    "problem": "二値盤から利用可能な最大の市松模様の正方形を順に切り取る。同じ辺長なら左上の行、列の順に小さいものを優先する。全切り出しの順序を求める。",
+    "result": "左上と辺長の順序列。辺長ごとの集計にも使える。",
+    "path": "daily/algorithm/GreedyCheckerSquarePeeling.hpp",
+    "aliases": [
+      "Code Jam 2010 Making Chess Boards",
+      "市松 正方形 貪欲 分割",
+      "最大を順次切り出す"
+    ]
+  },
+  {
+    "id": "rectangle-minimum-cut-reward",
+    "family": "grid",
+    "title": "完全に単セルへ分割する直線切断で得る最大報酬",
+    "problem": "矩形の整数盤を、各回一枚に水平または垂直の完全な切れ目を入れて二分する。切る直前のその矩形内の最小値を得点として全セルを分離したときの最大得点を求める。",
+    "result": "最大総報酬。",
+    "path": "daily/algorithm/RectangleMinimumCutReward.hpp",
+    "aliases": [
+      "Kick Start 2017 Matrix Cutting",
+      "長方形分割 最小値 報酬",
+      "切断順序 DP"
+    ]
+  },
+  {
+    "id": "arithmetic-center-completion",
+    "family": "grid",
+    "title": "中央の整数を補い、等差となる3マス線を最多にする",
+    "problem": "中央が未定の3×3整数盤に対し、3行・3列・2本の対角線のうち等差数列となる本数を最大化する中央値を一つ求める。",
+    "result": "最大本数と達成する整数。",
+    "path": "daily/algorithm/ArithmeticCenterCompletion.hpp",
+    "aliases": [
+      "Kick Start 2021 Arithmetic Square",
+      "三目 等差数列",
+      "中央穴埋め 整数"
+    ]
+  },
+  {
+    "id": "directional-market-location",
+    "family": "grid",
+    "title": "方向別半平面の支持数が最大の格子点",
+    "problem": "0からQまでの格子座標と、各人の位置・方位に対し、その人より厳密に東・西・北・南のうち指定側にある格子点を1点支持するとする。支持数最大の点を辞書順最小で求める。",
+    "result": "最適な (x,y) と支持人数。",
+    "path": "daily/algorithm/DirectionalMarketLocation.hpp",
+    "aliases": [
+      "Code Jam 2019 Manhattan Crepe Cart",
+      "東西南北 向いている人数",
+      "半平面 投票 交差点"
+    ]
+  },
+  {
+    "id": "layered-diamond-landing",
+    "family": "grid",
+    "title": "左右に滑り落ちる菱形の積み上げで一点が埋まる確率",
+    "problem": "菱形を原点の鉛直線から順に落とす。空いた斜面が二つなら等確率で左右を選び、一方が満杯なら他方に落ちる。N個後に指定座標が占有される確率を求める。",
+    "result": "占有確率の浮動小数近似。",
+    "path": "daily/algorithm/LayeredDiamondLanding.hpp",
+    "aliases": [
+      "Code Jam 2013 Falling Diamonds",
+      "落下 菱形 確率",
+      "左右容量 二項分布"
+    ]
+  },
+  {
+    "id": "blocked-line-split-game",
+    "family": "grid",
+    "title": "障害物に触れない直線を塗る分割ゲームの勝ち初手数",
+    "problem": "空マスと障害物の長方形に対し、空マスと縦横いずれかを選び、両方向に境界か既に塗ったマスまで塗る。途中で障害物に触れる手は敗着。安全な手を打てなくなった側が負けるとき、先手が勝てる初手の数を求める。",
+    "result": "勝てる (セル,方向) の個数と初期局面の Grundy 数。",
+    "path": "daily/algorithm/BlockedLineSplitGame.hpp",
+    "aliases": [
+      "Code Jam 2019 Bacterial Tactics",
+      "禁止線分 分割ゲーム",
+      "縦横の一列を塗る Grundy"
+    ]
+  },
+  {
+    "id": "doubled-block-hamilton-tour",
+    "family": "grid",
+    "title": "2倍拡大した空地を全マス一度ずつ巡る閉路を構成する",
+    "problem": "各マスが一様な2×2区画に対応する空地・建物の盤に対し、展開後の左上から空きセルをすべて一度ずつ巡って戻る直交移動列を求める。",
+    "result": "NESW の巡回列。出発区画が建物または全空地が連結でなければ nullopt。",
+    "path": "daily/algorithm/DoubledBlockHamiltonTour.hpp",
+    "aliases": [
+      "Kick Start 2022 Hamiltonian Tour",
+      "拡大ポリオミノ ハミルトン閉路",
+      "2×2部屋 巡回"
+    ]
+  }
+]

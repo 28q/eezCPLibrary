@@ -1,0 +1,132 @@
+{
+  "CF1550E": {
+    "url": "https://codeforces.com/problemset/problem/1550/E",
+    "cases": [
+      [
+        "10 2\na??ab????b",
+        "4"
+      ],
+      [
+        "9 4\n?????????",
+        "2"
+      ],
+      [
+        "2 3\n??",
+        "0"
+      ],
+      [
+        "15 3\n??b?babbc??b?aa",
+        "3"
+      ],
+      [
+        "4 4\ncabd",
+        "1"
+      ]
+    ]
+  },
+  "CF1730D": {
+    "url": "https://codeforces.com/problemset/problem/1730/D",
+    "cases": [
+      [
+        "7\n3\ncbc\naba\n5\nabcaa\ncbabb\n5\nabcaa\ncbabz\n1\na\na\n1\na\nb\n6\nabadaa\nadaaba\n8\nabcabdaa\nadabcaba",
+        "YES\nYES\nNO\nYES\nNO\nNO\nYES"
+      ]
+    ]
+  },
+  "CF1578H": {
+    "url": "https://codeforces.com/problemset/problem/1578/H",
+    "cases": [
+      [
+        "()",
+        "0"
+      ],
+      [
+        "()->()",
+        "1"
+      ],
+      [
+        "()->()->()",
+        "1"
+      ],
+      [
+        "(()->())->()",
+        "2"
+      ],
+      [
+        "()->(((()->())->()->())->())",
+        "3"
+      ]
+    ]
+  },
+  "CF1451C": {
+    "url": "https://codeforces.com/problemset/problem/1451/C",
+    "cases": [
+      [
+        "4\n3 3\nabc\nbcd\n4 2\nabba\nazza\n2 1\nzz\naa\n6 2\naaabba\nddddcc",
+        "No\nYes\nNo\nYes"
+      ]
+    ]
+  },
+  "CF2180B": {
+    "url": "https://codeforces.com/problemset/problem/2180/B",
+    "cases": [
+      [
+        "3\n4\namir rima amin nima\n1\ncodeforces\n3\na ab abc",
+        "aminamirrimanima\ncodeforces\naababc"
+      ]
+    ]
+  },
+  "CF2178B": {
+    "url": "https://codeforces.com/problemset/problem/2178/B",
+    "cases": [
+      [
+        "9\nsus\nuuuu\nsssss\nuusuuu\nsuuuuuu\nusssssss\nsssuuusss\nsusuusuuus\nuuuuuuuuuuu",
+        "0\n3\n0\n3\n3\n1\n1\n2\n6"
+      ]
+    ]
+  },
+  "CF1922A": {
+    "url": "https://codeforces.com/problemset/problem/1922/A",
+    "cases": [
+      [
+        "4\n1\na\nb\nc\n2\naa\nbb\naa\n10\nmathforces\nluckforces\nadhoccoder\n3\nacc\nabd\nabc",
+        "YES\nNO\nYES\nNO"
+      ]
+    ]
+  },
+  "CF1674C": {
+    "url": "https://codeforces.com/problemset/problem/1674/C",
+    "cases": [
+      [
+        "3\naaaa\na\naa\nabc\na\nb",
+        "1\n-1\n2"
+      ]
+    ]
+  },
+  "CF883H": {
+    "url": "https://codeforces.com/problemset/problem/883/H",
+    "cases": [
+      [
+        "6\naabaac",
+        "2"
+      ],
+      [
+        "8\n0rTrT022",
+        "1"
+      ],
+      [
+        "2\naA",
+        "2"
+      ]
+    ]
+  },
+  "CF1736D": {
+    "url": "https://codeforces.com/problemset/problem/1736/D",
+    "cases": [
+      [
+        "4\n2\n1010\n3\n100010\n2\n1111\n2\n1110",
+        "YES YES YES NO"
+      ]
+    ]
+  }
+}

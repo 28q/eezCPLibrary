@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-count-unique-embedding-index-subsequences",
+    "family": "text",
+    "title": "抽出位置が一意に決まる部分列を数える",
+    "problem": "整数文字列から非空部分列を選ぶ。値列を保つ添字の選び方がただ一通りであるものの個数を求める。",
+    "result": "個数（法998244353）",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-count-unique-embedding-index-subsequences",
+    "aliases": [
+      "ARC125D",
+      "Unique Subsequence",
+      "一意埋め込み",
+      "復元添字が一意"
+    ]
+  },
+  {
+    "id": "text-lex-min-word-under-one-nested-subsequence-mirror",
+    "family": "text",
+    "title": "一つの部分列を逆順にして辞書順を最小化する",
+    "problem": "バイト列から偶数長の部分列を一度選び、その文字だけ逆順に書き戻す。得られる辞書順最小語と互いに入れ子の交換対を求める。",
+    "result": "最小語と外側からの交換対",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-lex-min-word-under-one-nested-subsequence-mirror",
+    "aliases": [
+      "ARC134B",
+      "Reserve or Reverse",
+      "入れ子交換の辞書最小",
+      "非連続の一部分列を反転"
+    ]
+  },
+  {
+    "id": "text-longest-subsequence-of-unique-doubled-letters",
+    "family": "text",
+    "title": "同じ二文字の組を種類ごとに一度だけ使う最長部分列",
+    "problem": "整数文字列から、各種類を高々一組だけ使って同じ二文字の組を連結した部分列を選ぶ。最大長を求める。",
+    "result": "選べる最大文字数（偶数）",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-longest-subsequence-of-unique-doubled-letters",
+    "aliases": [
+      "ABC381F",
+      "1122 Subsequence",
+      "二連文字の部分列",
+      "各種類一組の部分列"
+    ]
+  },
+  {
+    "id": "text-count-ternary-factor-pairwise-different-populations",
+    "family": "text",
+    "title": "三文字の出現数が互いに異なる部分文字列を数える",
+    "problem": "A・B・C からなる文字列の非空区間のうち、三つの出現数（0も含む）が全て異なるものを位置別に数える。",
+    "result": "区間数",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-count-ternary-factor-pairwise-different-populations",
+    "aliases": [
+      "ABC455E",
+      "All Different",
+      "三文字頻度が全相異",
+      "区間内の三種類の個数"
+    ]
+  },
+  {
+    "id": "text-minimize-largest-column-balanced-distinct-word",
+    "family": "text",
+    "title": "各桁の文字数を均等にして最大語を最小化する",
+    "problem": "文字数 $B$、固定長 $L$ の相異なる $BN$ 語を作り、各桁で各文字がちょうど $N$ 回現れるようにする。辞書順最大語が最小となる構成を求める。",
+    "result": "最適な語集合、容量不足ならなし",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-minimize-largest-column-balanced-distinct-word",
+    "aliases": [
+      "ARC127B",
+      "Ternary Strings",
+      "各列の桁頻度均等",
+      "最大辞書順語の最小構成"
+    ]
+  },
+  {
+    "id": "text-burn-one-and-invert-its-left-neighbor",
+    "family": "text",
+    "title": "1を消し左隣を反転して目標の二進語に一致させる",
+    "problem": "等長二進語に対して、先頭以外の1を消して左隣を反転できる。目標語への最少回数を求める。",
+    "result": "最少回数、不可能ならなし",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-burn-one-and-invert-its-left-neighbor",
+    "aliases": [
+      "AGC049B",
+      "Flip Digits",
+      "左への移動と対消滅",
+      "01→10または11→00"
+    ]
+  },
+  {
+    "id": "text-letter-counts-of-fibonacci-concatenation-ranges",
+    "family": "text",
+    "title": "二つの語から作るフィボナッチ連結語で区間文字数を求める",
+    "problem": "初項 $X,Y$、以後 $F_i=F_{i-1}F_{i-2}$ とした語の指定項に対し、先頭 $H$ 字以下の区間に指定字が何度現れるかを求める。",
+    "result": "指定項の打切り長と半開区間の文字数",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-letter-counts-of-fibonacci-concatenation-ranges",
+    "aliases": [
+      "ABC450E",
+      "Fibonacci String",
+      "再帰連結語の区間頻度",
+      "巨大語の接頭辞カウント"
+    ]
+  },
+  {
+    "id": "text-winning-first-letters-substring-extension-game",
+    "family": "text",
+    "title": "部分文字列を一文字ずつ延ばす対戦の勝ち初手を求める",
+    "problem": "空語から始め、元の語の部分文字列である限り末尾へ一文字を足す。交互に操作して手詰まりの側が負けるとき、勝てる全ての初手を求める。",
+    "result": "勝ち初手の文字列（空なら後手勝ち）",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-winning-first-letters-substring-extension-game",
+    "aliases": [
+      "ABC433G",
+      "Substring Game",
+      "部分文字列の延長ゲーム",
+      "勝てる先頭文字"
+    ]
+  },
+  {
+    "id": "text-count-dyck-words-under-balanced-factor-reflections",
+    "family": "text",
+    "title": "正しい括弧部分列の鏡映で得られる異なる語を数える",
+    "problem": "正しい括弧列から、正しい括弧列になっている連続区間を選び、逆順にして各括弧を反転できる。反復で得られる異なる語の個数を求める。",
+    "result": "個数（法998244353）",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-count-dyck-words-under-balanced-factor-reflections",
+    "aliases": [
+      "ARC194D",
+      "Reverse Brackets",
+      "正しい括弧区間の反転交換",
+      "順序なし根付き森"
+    ]
+  },
+  {
+    "id": "text-survivor-under-successor-stable-partition",
+    "family": "text",
+    "title": "直前文字別に後続字を安定分配し続けた最後の一字を求める",
+    "problem": "二文字 A,B の語から、Aの直後の全字とBの直後の全字を各々元の順で回収し、前者、後者の順につなぐ。長さ1になるまで繰り返した結果を求める。",
+    "result": "最後の文字",
+    "path": "daily/string/NestedWordOperationsAndSubsequenceClasses.hpp",
+    "anchor": "text-survivor-under-successor-stable-partition",
+    "aliases": [
+      "AGC062A",
+      "Right Side Character",
+      "後続文字の安定分配",
+      "二文字列の逐次縮約"
+    ]
+  }
+]

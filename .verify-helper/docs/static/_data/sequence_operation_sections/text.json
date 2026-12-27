@@ -63,7 +63,16 @@
       "text-least-palindromic-rearrangement-above-comparison-word",
       "text-longest-factor-palindrome-after-one-erasure",
       "text-palindrome-from-subsequence-of-short-word-pieces",
-      "text-all-distinct-bit-flip-sizes-that-can-palindromize"
+      "text-all-distinct-bit-flip-sizes-that-can-palindromize",
+      "text-compute-right-associative-unit-arrow-order",
+      "text-fewest-equal-width-palindromes-by-bag-permutation",
+      "text-prescribed-distinct-palindrome-counts-at-prefixes",
+      "text-count-binary-factors-with-all-positions-palindromically-covered",
+      "text-palindrome-via-exact-single-alphabet-step-everywhere",
+      "text-minimum-rotation-and-letter-repair-to-palindrome",
+      "text-first-conflict-of-letter-declarations-in-parenthesis-scopes",
+      "text-count-dyck-words-under-balanced-factor-reflections",
+      "text-longest-palindrome-subsequence-after-budgeted-reletters"
     ]
   },
   {
@@ -113,7 +122,9 @@
       "text-minimum-radix-value-from-joined-decimal-digits",
       "text-iterate-fixed-width-decimal-block-sums",
       "text-adjacent-swaps-minimize-sum-of-neighbor-numerals",
-      "text-next-decimal-palindrome-with-digit-equal-to-frequency"
+      "text-next-decimal-palindrome-with-digit-equal-to-frequency",
+      "text-minimize-last-survivor-mandatory-digit-swap-then-pop",
+      "text-unrank-bounded-width-positive-binary-words"
     ]
   },
   {
@@ -146,7 +157,9 @@
       "text-invert-repeated-left-median-drain",
       "text-skip-minimum-keys-for-stack-output",
       "text-length-filtered-long-press-source-count",
-      "text-query-expanded-three-key-display-character"
+      "text-query-expanded-three-key-display-character",
+      "text-nearest-earlier-word-under-end-only-edits",
+      "text-choose-cyclic-alphabet-for-fewest-passes"
     ]
   },
   {
@@ -203,7 +216,14 @@
       "text-one-insert-maximizes-three-letter-embeddings",
       "text-count-target-shuffles-of-two-nonempty-subsequences",
       "text-least-subsequence-retaining-each-letter-at-least-once",
-      "text-count-substrings-frequency-bounded-by-distinct-kinds"
+      "text-count-substrings-frequency-bounded-by-distinct-kinds",
+      "text-rotate-one-subsequence-to-form-identical-binary-twins",
+      "text-shortest-ternary-factor-with-strict-dominant-designated-letter",
+      "text-initial-all-mismatch-prefix-for-every-shift",
+      "text-count-distinct-roots-of-square-subsequences",
+      "text-count-unique-embedding-index-subsequences",
+      "text-lex-min-word-under-one-nested-subsequence-mirror",
+      "text-longest-subsequence-of-unique-doubled-letters"
     ]
   },
   {
@@ -277,7 +297,18 @@
       "text-least-literal-placement-exact-truth-mask",
       "text-adjacent-lcp-maximum-after-individual-word-removal",
       "text-disjoint-single-use-wildcard-rewrite-cover",
-      "text-count-paired-words-with-one-absent-and-all-others-odd"
+      "text-count-paired-words-with-one-absent-and-all-others-odd",
+      "text-literal-template-separating-two-from-third",
+      "text-reorder-bag-to-pack-two-fixed-literal-words",
+      "text-allocate-equal-width-words-minimizing-order-statistic",
+      "text-choose-k-word-cards-for-least-free-concatenation",
+      "text-minimum-one-word-per-ordered-bag-assembly",
+      "text-minimize-largest-column-balanced-distinct-word",
+      "text-winning-first-letters-substring-extension-game",
+      "text-count-fixed-meter-lines-with-rhyme-classes",
+      "text-shortest-aligned-block-separating-labeled-words",
+      "text-possible-dictionary-first-under-an-alphabet-order",
+      "text-possible-rank-intervals-of-distinct-anagrams"
     ]
   },
   {
@@ -312,7 +343,10 @@
       "text-cyclic-successor-expansion-letter-histogram",
       "text-parse-shortest-unseen-phrases-with-residue",
       "text-count-binary-words-glued-from-odd-monochrome-runs",
-      "text-construct-minimum-adjacent-bigram-collision-word"
+      "text-construct-minimum-adjacent-bigram-collision-word",
+      "text-count-words-from-uniform-source-literal-a-replacements",
+      "text-rewrite-unquoted-delimiter-with-positions",
+      "text-letter-counts-of-fibonacci-concatenation-ranges"
     ]
   },
   {
@@ -374,7 +408,15 @@
       "text-equalize-binary-rows-with-swap-cross-flip",
       "text-binary-hole-fill-weighted-ordered-pair-cost",
       "text-flip-all-but-one-fixed-rounds-lex-maximum",
-      "text-replace-to-equal-positive-frequency-in-fixed-length-word"
+      "text-replace-to-equal-positive-frequency-in-fixed-length-word",
+      "text-maximize-minimum-letter-run-in-wildcard-word",
+      "text-equal-rows-through-prefix-suffix-swaps",
+      "text-adjacent-reorder-equal-letter-batch-promotions",
+      "text-force-equal-nearest-marker-distances",
+      "text-maximize-opposite-case-pairs-by-case-changes",
+      "text-split-two-role-bit-columns-into-complementary-balanced-halves",
+      "text-dynamic-substring-of-globally-sorted-word",
+      "text-burn-one-and-invert-its-left-neighbor"
     ]
   },
   {
@@ -429,7 +471,11 @@
       "text-overwrite-aligned-blocks-to-periodic",
       "text-erase-adjacent-cyclic-neighbors-for-least-word",
       "text-point-assignment-alternating-deletion-queries",
-      "text-priority-close-equal-letter-merges"
+      "text-priority-close-equal-letter-merges",
+      "text-count-ternary-factor-pairwise-different-populations",
+      "text-survivor-under-successor-stable-partition",
+      "text-count-distinct-extractions-with-self-describing-runs",
+      "text-reduce-three-symbol-fission-factors"
     ]
   },
   {
@@ -458,7 +504,11 @@
       "text-append-to-miss-a-subsequence-index",
       "text-count-deque-prefix-target-histories",
       "text-block-chop-append-original-word-return",
-      "text-two-fixed-uniform-appends-length-range-count"
+      "text-two-fixed-uniform-appends-length-range-count",
+      "text-least-deque-word-by-fixed-order-block-insertion",
+      "text-repeatedly-strip-longest-prefix-found-later",
+      "text-count-ordered-cross-word-rotation-inequalities",
+      "text-trim-and-reletter-exposed-endpoints"
     ]
   }
 ]

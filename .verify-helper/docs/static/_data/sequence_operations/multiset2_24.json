@@ -1,0 +1,197 @@
+[
+  {
+    "id": "bag-quotient-pair-removal-score",
+    "family": "multiset",
+    "title": "ちょうど指定組を除算ペアにして、商と残った値の総和を最小化する",
+    "problem": "正整数の袋から相異なる二要素をちょうど $K$ 回ずつ取り除き、各組で向きを選んで整数商を支払う。残った要素は値をそのまま支払う。",
+    "result": "最小総額と分子・分母になる元添字の組を返す",
+    "path": "daily/algorithm/QuotientPairRemovalScore.hpp",
+    "aliases": [
+      "CF1618D Array and Operations",
+      "oriented quotient pairs leftover sum",
+      "整数商 ペア除去 残りの総和 最小化"
+    ]
+  },
+  {
+    "id": "bag-nearest-divisibility-chain",
+    "family": "multiset",
+    "title": "三つの正整数を最少の単位変更で整除の鎖に直す",
+    "problem": "三つの正整数を独立に1ずつ増減し、正のまま第一数が第二数を割り、第二数が第三数を割るようにする。",
+    "result": "最小変更回数と変更後の一つの三つ組を返す",
+    "path": "daily/algorithm/NearestDivisibilityChain.hpp",
+    "aliases": [
+      "CF1311D Three Integers",
+      "three values nearest divisibility chain",
+      "単位増減 整除鎖 最小L1距離"
+    ]
+  },
+  {
+    "id": "bag-equal-table-draw-schedule",
+    "family": "multiset",
+    "title": "全チームが同点になる総当たりの結果を最少引き分け数で構成する",
+    "problem": "全チームが他の各チームと一試合ずつ対戦する。勝ちは3点、引き分けは双方1点、負けは0点。",
+    "result": "全員同点となる結果のうち引き分けが最少のものを定数時間で個別照会できる形で返す",
+    "path": "daily/algorithm/EqualTableDrawSchedule.hpp",
+    "aliases": [
+      "CF1487C Minimum Ties",
+      "round robin equal points minimum draws",
+      "総当たり 同点 最少引分 勝敗構成"
+    ]
+  },
+  {
+    "id": "bag-reversible-two-ingredient-kits",
+    "family": "multiset",
+    "title": "二色の材料比を入れ替えられる二種類の贈答セットを最多数作る",
+    "problem": "一セットには赤 $A$・青 $B$、または赤 $B$・青 $A$ が必要。二色それぞれの在庫が与えられる。",
+    "result": "最多セット数と最初・二番目の配合で作る個数を返す",
+    "path": "daily/algorithm/ReversibleTwoIngredientKits.hpp",
+    "aliases": [
+      "CF1538G Gift Set",
+      "two colors reversible recipe kit count",
+      "二色 配合逆転 在庫 ギフトセット"
+    ]
+  },
+  {
+    "id": "bag-paired-bundle-quotients",
+    "family": "multiset",
+    "title": "全品を二個ずつ組にして、組ごとのまとめ売り単位数の合計を最大化する",
+    "problem": "偶数個の非負整数を二個ずつ組にする。各組 $(x,y)$ の販売単位数は $\\lfloor(x+y)/K\\rfloor$。",
+    "result": "全組の合計の最大値と、実現する元添字対を返す",
+    "path": "daily/algorithm/PairedBundleQuotients.hpp",
+    "aliases": [
+      "CF1690E Price Maximization",
+      "pair residues maximize full bundles",
+      "二個ずつ組分け 売価合計 余り繰上げ"
+    ]
+  },
+  {
+    "id": "bag-parallel-shelf-search",
+    "family": "multiset",
+    "title": "検索速度の違う担当者の棚に品を配り、需要重み付きの検索時間を最小化する",
+    "problem": "各品を一人の棚の一箇所に置く。担当者 $j$ の棚の先頭から $k$ 番目の品を見つけるまでの時間は $k s_j$。品ごとに検索の重みがある。",
+    "result": "重み付き検索時間の合計が最少となる、各棚の先頭からの品の元添字列を返す",
+    "path": "daily/algorithm/ParallelShelfSearch.hpp",
+    "aliases": [
+      "CF1814C Search in Parallel",
+      "parallel search shelf expected weighted rank",
+      "並列探索 担当者速度 需要順の配置"
+    ]
+  },
+  {
+    "id": "bag-equal-quotient-remainder-pairs",
+    "family": "multiset",
+    "title": "商と余りが一致する正整数対を二つの上限の内側で数える",
+    "problem": "正整数 $a\\le X$ と $b\\le Y$ を独立に選び、$a$ を $b$ で割った商と余りが同じになることを要求する。",
+    "result": "該当する順序付き対の個数を返す",
+    "path": "daily/algorithm/EqualQuotientRemainderPairs.hpp",
+    "aliases": [
+      "CF1485C Floor and Mod",
+      "bounded pairs equal quotient remainder",
+      "商と余りが等しい 有界正整数対"
+    ]
+  },
+  {
+    "id": "bag-aggregate-scoreline-allocation",
+    "family": "multiset",
+    "title": "二チームの総得点を試合に配り、同点試合を最少にする",
+    "problem": "二チームが $N$ 試合で取った総得点を与える。各試合の二人の得点は任意の非負整数。",
+    "result": "引き分けになる試合の最小数と、総得点に一致する全試合の得点を返す",
+    "path": "daily/algorithm/AggregateScorelineAllocation.hpp",
+    "aliases": [
+      "CF1773F Football",
+      "allocate goal totals minimum draws",
+      "合計得点から試合得点を配分 引き分け最小"
+    ]
+  },
+  {
+    "id": "bag-two-domino-label-shelves",
+    "family": "multiset",
+    "title": "両端に番号を持つ札を、同じ番号が重ならない二つの棚へ分ける",
+    "problem": "各札には番号が二つ記される。全札をいずれかの棚に置き、一本の棚に同じ番号の出現が二つ以上あってはいけない。",
+    "result": "二分できるなら各札の棚番号を、できないなら解なしを返す",
+    "path": "daily/algorithm/TwoDominoLabelShelves.hpp",
+    "aliases": [
+      "CF1702E Split Into Two Sets",
+      "two domino groups no repeated label",
+      "ドミノ 二組分け ラベル衝突 二部性"
+    ]
+  },
+  {
+    "id": "bag-prescribed-mex-xor-bag",
+    "family": "multiset",
+    "title": "MEXと全要素のXORが指定値になる最短の非負整数袋を構成する",
+    "problem": "二つの非負整数 $A,B$ に対し、最小未出現値が $A$、全体の排他的論理和が $B$ になる多重集合を選ぶ。",
+    "result": "最小件数の解を、必須の連続範囲と高々二つの追加値で表して返す",
+    "path": "daily/algorithm/PrescribedMexXorBag.hpp",
+    "aliases": [
+      "CF1567B Mexor Mixup",
+      "minimum cardinality prescribed mex and xor",
+      "MEX XOR 同時指定 最小要素数"
+    ]
+  },
+  {
+    "id": "bag-one-shared-gift-shop",
+    "family": "multiset",
+    "title": "受取人数より一つ少ない店数で、最も低い贈り物の満足度を最大化する",
+    "problem": "店と受取人ごとの満足度表がある。各人へ一つずつ贈り、訪ねられる店数は人数 $N$ より一つ少ない。各店で複数人分を購入できる。",
+    "result": "各人の満足度の最小値を最大化し、その値と店の割当を返す",
+    "path": "daily/algorithm/OneSharedGiftShop.hpp",
+    "aliases": [
+      "CF1619D New Year’s Problem",
+      "one shared shop maximum minimum joy",
+      "店数一つ削減 贈り物 最低満足度"
+    ]
+  },
+  {
+    "id": "bag-homogeneous-unit-thresholds",
+    "family": "multiset",
+    "title": "一種類だけを複数購入するとき、複数の必要性能を厳密に超える最少予算を求める",
+    "problem": "各機種は正の単価と一台の性能を持つ。予算内で選べる機種は一種だけだが、その機種は何台でも買え、性能は加算される。",
+    "result": "予算上限まで前処理し、指定性能を厳密に超える最小費用を返す。届かない場合は解なし",
+    "path": "daily/algorithm/HomogeneousUnitThresholds.hpp",
+    "aliases": [
+      "CF1657D For Gamers By Gamers",
+      "identical units budget performance thresholds",
+      "同型機種 複数購入 性能しきい値 最小費用"
+    ]
+  },
+  {
+    "id": "bag-factorial-inventory-payment",
+    "family": "multiset",
+    "title": "階乗額面の券の総額が指定した階乗の倍数かを判定する",
+    "problem": "券一枚の額面は、券に書かれた非負整数 $a$ の階乗。全券の総額が目標 $X!$ の倍数かを判定する。",
+    "result": "判定結果を、大きな階乗を展開せず返す",
+    "path": "daily/algorithm/FactorialInventoryPayment.hpp",
+    "aliases": [
+      "CF1753B Factorial Divisibility",
+      "factorial denomination carries divisibility",
+      "階乗額面の券 混合基数 繰上がり 判定"
+    ]
+  },
+  {
+    "id": "bag-one-item-per-box-relocation",
+    "family": "multiset",
+    "title": "重さに応じた移動費で、全箱をちょうど一個入りに整える",
+    "problem": "品と箱は同数。各品の現在の箱と非負の移動費があり、任意の別箱へ動かす度に費用が掛かる。",
+    "result": "全箱が一個入りになる最小費用と、移す品・移動先の組を返す",
+    "path": "daily/algorithm/OneItemPerBoxRelocation.hpp",
+    "aliases": [
+      "ABC360 C Move It",
+      "relocate one item per box minimum cost",
+      "各箱ちょうど一個 重量移動 空箱埋め"
+    ]
+  },
+  {
+    "id": "bag-pair-sum-residue-total",
+    "family": "multiset",
+    "title": "異なる二位置の和をそれぞれ剰余に直してから全対ぶん足す",
+    "problem": "非負整数列と正整数 $M$ を与える。相異なる二位置の順序なし対を全て一度ずつ選ぶ。",
+    "result": "各対の和の $M$ による剰余を合計した正確な整数を返す",
+    "path": "daily/algorithm/PairSumResidueTotal.hpp",
+    "aliases": [
+      "ABC353 C Sigma Problem",
+      "sum pairwise modular residues",
+      "二要素和の剰余総和 繰上がり ペア"
+    ]
+  }
+]

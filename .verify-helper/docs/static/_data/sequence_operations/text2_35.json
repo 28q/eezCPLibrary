@@ -1,0 +1,153 @@
+[
+  {
+    "id": "text-count-distinct-extractions-with-self-describing-runs",
+    "family": "text",
+    "title": "各ランの長さがその値に等しい抽出結果を数える",
+    "problem": "正整数列から、各同値ランの長さがその値である非空列を抽出する。非連続部分列または連続区間として現れる、異なる値列の個数を求める。",
+    "result": "非連続版は法998244353、区間版は正確な個数",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-count-distinct-extractions-with-self-describing-runs",
+    "aliases": [
+      "ABC446G",
+      "ABC452G",
+      "221 Sequence",
+      "221 Subarray",
+      "値と連長が一致する語"
+    ]
+  },
+  {
+    "id": "text-unrank-bounded-width-positive-binary-words",
+    "family": "text",
+    "title": "長さ上限付き二進表記の辞書順から語を選ぶ",
+    "problem": "先頭ゼロを持たない幅 $N$ 以下の全ての正の二進表記を辞書順に並べる。二進表記で指定した第 $X$ 語を求める。",
+    "result": "該当語、範囲外ならなし",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-unrank-bounded-width-positive-binary-words",
+    "aliases": [
+      "ARC127C",
+      "Binary Strings",
+      "最大桁数の二進表記の辞書順",
+      "巨大順位のビット列"
+    ]
+  },
+  {
+    "id": "text-longest-palindrome-subsequence-after-budgeted-reletters",
+    "family": "text",
+    "title": "文字の置換予算で作れる最長回文部分列を求める",
+    "problem": "文字列の高々 $K$ 箇所を任意の一字に変えられる。編集後に取り出せる最長の回文部分列長を求める。",
+    "result": "最長長",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-longest-palindrome-subsequence-after-budgeted-reletters",
+    "aliases": [
+      "AGC021D",
+      "Reversed LCS",
+      "置換予算付き最長回文部分列",
+      "文字の書換えと逆順LCS"
+    ]
+  },
+  {
+    "id": "text-count-fixed-meter-lines-with-rhyme-classes",
+    "family": "text",
+    "title": "音節長と脚韻の指定に従う詩の個数を求める",
+    "problem": "各語の音節長と韻クラス、各行の合計音節長、行ごとの韻記号を与える。同じ記号の行は同じクラスの語で終わるように、語を繰り返し選ぶ詩の個数を求める。",
+    "result": "個数（法1000000007）",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-count-fixed-meter-lines-with-rhyme-classes",
+    "aliases": [
+      "USACO897",
+      "Cow Poetry",
+      "押韻クラスDP",
+      "行の音節数と脚韻"
+    ]
+  },
+  {
+    "id": "text-reduce-three-symbol-fission-factors",
+    "family": "text",
+    "title": "等字対の消去と他二字への分裂で一字にできるか調べる",
+    "problem": "三種類の文字からなる語に対して、隣接等字を消すか、一文字を残り二文字（任意順）に分裂できる。指定区間を一字にできる場合、その文字を求める。",
+    "result": "到達できる一字、なければなし",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-reduce-three-symbol-fission-factors",
+    "aliases": [
+      "USACO1232",
+      "COW Operations",
+      "三文字の分裂と等字対消去",
+      "一字への簡約クエリ"
+    ]
+  },
+  {
+    "id": "text-trim-and-reletter-exposed-endpoints",
+    "family": "text",
+    "title": "両端削除と露出文字の変更だけで目標語にする",
+    "problem": "元語の先頭か末尾を一字削除するか、その位置を任意の一字に書き換える。目標と一致する最少手数と保存した区間を求める。",
+    "result": "最少手数・残す区間・両端の要変更フラグ、不可能ならなし",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-trim-and-reletter-exposed-endpoints",
+    "aliases": [
+      "USACO1277",
+      "Moo Operations",
+      "両端操作で目標に一致",
+      "中身を保存して切り詰め"
+    ]
+  },
+  {
+    "id": "text-shortest-aligned-block-separating-labeled-words",
+    "family": "text",
+    "title": "二群の語を必ず区別する最短の共通列区間を求める",
+    "problem": "等幅の語を二群に分けて与える。同じ列区間を全語から切り出したとき、二群の部分語集合が交わらない最短区間を求める。",
+    "result": "最短区間（同長は最左）、なければなし",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-shortest-aligned-block-separating-labeled-words",
+    "aliases": [
+      "USACO741",
+      "Bovine Genomics",
+      "二群を分離する共通列区間",
+      "最短の識別窓"
+    ]
+  },
+  {
+    "id": "text-possible-dictionary-first-under-an-alphabet-order",
+    "family": "text",
+    "title": "文字順を選んで辞書の先頭にできる全ての語を求める",
+    "problem": "語のリストに対して、アルファベットの順序を自由に選んだとき辞書順最小になりうる語の元添字を列挙する。",
+    "result": "候補の元添字、入力順",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-possible-dictionary-first-under-an-alphabet-order",
+    "aliases": [
+      "USACO212",
+      "First!",
+      "アルファベット順で辞書最小候補",
+      "文字順制約の閉路"
+    ]
+  },
+  {
+    "id": "text-choose-cyclic-alphabet-for-fewest-passes",
+    "family": "text",
+    "title": "語を順に打つアルファベット周回の最少回数と順序を求める",
+    "problem": "文字の巡回順を一度自由に選び、その並びを繰り返した語から入力を部分列として読む。必要な最少周回数と一つの最適順を求める。",
+    "result": "周回数と採用アルファベット",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-choose-cyclic-alphabet-for-fewest-passes",
+    "aliases": [
+      "USACO1089",
+      "Uddered but not Herd Gold",
+      "文字順を選ぶ最少周回",
+      "巡回表の再生回数"
+    ]
+  },
+  {
+    "id": "text-possible-rank-intervals-of-distinct-anagrams",
+    "family": "text",
+    "title": "元の語が全て異なる条件で各アナグラムの順位範囲を求める",
+    "problem": "複数の語の各内部を並べ替え、結果が相異なるようにする。ソートしたリスト上で各項目が取りうる最小順位と最大順位を求める。",
+    "result": "各語の1始まり順位下限・上限、相異なる割当がなければなし",
+    "path": "daily/string/RankedWordFamiliesAndRhymePlans.hpp",
+    "anchor": "text-possible-rank-intervals-of-distinct-anagrams",
+    "aliases": [
+      "USACO206",
+      "Scrambled Letters",
+      "アナグラムの可能順位",
+      "各語の独立並べ替え"
+    ]
+  }
+]

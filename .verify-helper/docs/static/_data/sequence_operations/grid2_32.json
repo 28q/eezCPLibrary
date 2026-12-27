@@ -1,0 +1,136 @@
+[
+  {
+    "id": "square-sum-budget-window",
+    "family": "grid",
+    "title": "合計が予算を超えない非負正方形の最大辺長",
+    "problem": "非負整数盤と予算Bに対し、セル和がB以下の正方形部分盤の最大辺長、およびその左上を一つ求める。",
+    "result": "最大辺長と左上。正の辺長がなければ座標は nullopt。",
+    "path": "daily/algorithm/SquareSumBudgetWindow.hpp",
+    "aliases": [
+      "LC1292",
+      "Maximum Side Length of a Square with Sum Less Than or Equal to Threshold",
+      "正方形 総和 上限 最大辺"
+    ]
+  },
+  {
+    "id": "value-toll-falling-path",
+    "family": "grid",
+    "title": "出発セル値と次の列で通行料が決まる最安降下路",
+    "problem": "各行で一つずつセルを選び、最上段から最下段へ進む。訪問セルの値と、直前の値ごとに定められた次の列への通行料の和を最小化する。",
+    "result": "最小費用と、上から順に選んだ列番号。",
+    "path": "daily/algorithm/ValueTollFallingPath.hpp",
+    "aliases": [
+      "LC2304",
+      "Minimum Path Cost in a Grid",
+      "値依存の通行料 行間移動"
+    ]
+  },
+  {
+    "id": "component-boundary-recolor",
+    "family": "grid",
+    "title": "指定した同色成分の境界セルだけを別の色に塗る",
+    "problem": "色の整数盤、始点と新色に対し、始点と同じ4近傍同色連結成分のうち、盤外か他成分に辺を接するマスだけを同時に新色に変える。",
+    "result": "塗り替え後の盤と、元盤で境界に属したセルの一覧。",
+    "path": "daily/algorithm/ComponentBoundaryRecolor.hpp",
+    "aliases": [
+      "LC1034",
+      "Coloring A Border",
+      "連結成分 境界 塗り替え"
+    ]
+  },
+  {
+    "id": "parallel-diagonal-ordering",
+    "family": "grid",
+    "title": "平行な斜め列それぞれを指定方向へ独立に整列する",
+    "problem": "長方形の整数盤で、左上から右下へ向かう各対角線の要素をその対角線内で並べ替える。主対角線以下と上側で独立に昇順・降順を選んだ結果を求める。",
+    "result": "各対角線を整列した盤。",
+    "path": "daily/algorithm/ParallelDiagonalOrdering.hpp",
+    "aliases": [
+      "LC1329",
+      "LC3446",
+      "Sort the Matrix Diagonally",
+      "Sort Matrix by Diagonals",
+      "主対角線 片側 降順"
+    ]
+  },
+  {
+    "id": "uniform-rows-after-column-flips",
+    "family": "grid",
+    "title": "列反転で全セルが同じ値になる行の本数を最大化する",
+    "problem": "二値行列の任意の列を一斉反転できる。結果の各行が全0または全1であるような行の本数を最大化する。異なる成功行の値は一致しなくてよい。",
+    "result": "最大本数、達成する列反転マスク、成功行の入力番号。",
+    "path": "daily/algorithm/UniformRowsAfterColumnFlips.hpp",
+    "aliases": [
+      "LC1072",
+      "Flip Columns For Maximum Number of Equal Rows",
+      "列反転 全0 全1 行数"
+    ]
+  },
+  {
+    "id": "smooth-patch-average-filter",
+    "family": "grid",
+    "title": "隣接濃度差の閾値を満たす3×3領域だけで画像を平滑化する",
+    "problem": "非負濃度の整数画像と閾値に対し、全12本の内部隣接辺の濃度差が閾値以下となる3×3領域を有効とする。各領域の平均を切り捨て、各画素をそれを含む有効領域の平均値の平均（切り捨て）に置き換える。",
+    "result": "変換後の画像。有効領域に含まれない画素は元値のまま。",
+    "path": "daily/algorithm/SmoothPatchAverageFilter.hpp",
+    "aliases": [
+      "LC3030",
+      "Find the Grid of Region Average",
+      "領域平均 閾値 画像平滑化"
+    ]
+  },
+  {
+    "id": "shared-line-stone-removal",
+    "family": "grid",
+    "title": "同行か同列に仲間が残る石を最大個数だけ取り除く",
+    "problem": "整数格子の石から、同じ行または同じ列に別の残存石があるものを一個ずつ取り除く。取り除ける最大個数と実行可能な順序を求める。",
+    "result": "最大個数を達成する削除番号列と、残す代表番号。",
+    "path": "daily/algorithm/SharedLineStoneRemoval.hpp",
+    "aliases": [
+      "LC947",
+      "Most Stones Removed with Same Row or Column",
+      "同行同列 石 削除順"
+    ]
+  },
+  {
+    "id": "aisle-family-seat-packing",
+    "family": "grid",
+    "title": "予約済みの映画館で4人家族の座れる列内グループを最大化する",
+    "problem": "各列が10席の映画館で、家族4人が使用できる席群を2～5、4～7、6～9番とする。既予約席を避け、互いに席を共用しない家族の最大数を求める。",
+    "result": "座れる家族の最大数。巨大な行数でも予約のある行だけを保持する。",
+    "path": "daily/algorithm/AisleFamilySeatPacking.hpp",
+    "aliases": [
+      "LC1386",
+      "Cinema Seat Allocation",
+      "映画館 通路 4人家族",
+      "予約済み 行パターン"
+    ]
+  },
+  {
+    "id": "anchored-xor-order-statistic",
+    "family": "grid",
+    "title": "左上を共有する全矩形のXOR値から第K位と座標を求める",
+    "problem": "符号なし32ビット盤について、左上から各セルまでの矩形に含まれる全要素のXORを列挙したときの、大きい方からK番目とその終端を一つ求める。同値も別セルとして数える。",
+    "result": "K番目の値と、その値を持つ行優先最初の座標。",
+    "path": "daily/algorithm/AnchoredXorOrderStatistic.hpp",
+    "aliases": [
+      "LC1738",
+      "Find Kth Largest XOR Coordinate Value",
+      "前置矩形 XOR 第k位"
+    ]
+  },
+  {
+    "id": "dynamic-corner-square-multiset",
+    "family": "grid",
+    "title": "点の追加・削除を挟み、指定頂点を持つ軸平行正方形の選び方を数える",
+    "problem": "格子点の多重集合を更新しながら、指定の点を一角とし、残る三角を登録点から一個ずつ選んで正の辺長の軸平行正方形を作る総数を問い合わせる。指定点は集合外でもよい。",
+    "result": "重複点の選択数を含む64ビットの個数。",
+    "path": "daily/algorithm/DynamicCornerSquareMultiset.hpp",
+    "aliases": [
+      "LC2013",
+      "Detect Squares",
+      "動的正方形 頂点指定 多重集合",
+      "軸平行 角 点追加削除"
+    ]
+  }
+]

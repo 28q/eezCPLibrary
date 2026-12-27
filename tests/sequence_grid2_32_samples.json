@@ -1,0 +1,179 @@
+{
+  "maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold": {
+    "url": "https://leetcode.cn/problems/maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/",
+    "cases": [
+      [
+        "3 7\n1 1 3 2 4 3 2\n1 1 3 2 4 3 2\n1 1 3 2 4 3 2\n4",
+        "2"
+      ],
+      [
+        "5 5\n2 2 2 2 2\n2 2 2 2 2\n2 2 2 2 2\n2 2 2 2 2\n2 2 2 2 2\n1",
+        "0"
+      ]
+    ]
+  },
+  "minimum-path-cost-in-a-grid": {
+    "url": "https://leetcode.cn/problems/minimum-path-cost-in-a-grid/",
+    "cases": [
+      [
+        "3 2\n5 3\n4 0\n2 1\n6 2\n9 8\n1 5\n10 12\n18 6\n2 4\n14 3",
+        "17"
+      ],
+      [
+        "2 3\n5 1 2\n4 0 3\n6 3\n12 10 15\n20 23 8\n21 7 1\n8 1 13\n9 10 25\n5 3 2",
+        "6"
+      ]
+    ]
+  },
+  "coloring-a-border": {
+    "url": "https://leetcode.cn/problems/coloring-a-border/",
+    "cases": [
+      [
+        "2 2\n1 1\n1 2\n0\n0\n3",
+        "3 3\n3 2"
+      ],
+      [
+        "2 3\n1 2 2\n2 3 2\n0\n1\n3",
+        "1 3 3\n2 3 3"
+      ],
+      [
+        "3 3\n1 1 1\n1 1 1\n1 1 1\n1\n1\n2",
+        "2 2 2\n2 1 2\n2 2 2"
+      ]
+    ]
+  },
+  "sort-the-matrix-diagonally": {
+    "url": "https://leetcode.cn/problems/sort-the-matrix-diagonally/",
+    "cases": [
+      [
+        "3 4\n3 3 1 1\n2 2 1 2\n1 1 1 2",
+        "1 1 1 1\n1 2 2 2\n1 2 3 3"
+      ],
+      [
+        "5 6\n11 25 66 1 69 7\n23 55 17 45 15 52\n75 31 36 44 58 8\n22 27 33 25 68 4\n84 28 14 11 5 50",
+        "5 17 4 1 52 7\n11 11 25 45 8 69\n14 23 25 44 58 15\n22 27 31 36 50 66\n84 28 75 33 55 68"
+      ]
+    ]
+  },
+  "sort-matrix-by-diagonals": {
+    "url": "https://leetcode.cn/problems/sort-matrix-by-diagonals/",
+    "cases": [
+      [
+        "3 3\n1 7 3\n9 8 2\n4 5 6",
+        "8 2 3\n9 6 7\n4 5 1"
+      ],
+      [
+        "2 2\n0 1\n1 2",
+        "2 1\n1 0"
+      ],
+      [
+        "1 1\n1",
+        "1"
+      ]
+    ]
+  },
+  "flip-columns-for-maximum-number-of-equal-rows": {
+    "url": "https://leetcode.cn/problems/flip-columns-for-maximum-number-of-equal-rows/",
+    "cases": [
+      [
+        "2 2\n0 1\n1 1",
+        "1"
+      ],
+      [
+        "2 2\n0 1\n1 0",
+        "2"
+      ],
+      [
+        "3 3\n0 0 0\n0 0 1\n1 1 0",
+        "2"
+      ]
+    ]
+  },
+  "find-the-grid-of-region-average": {
+    "url": "https://leetcode.cn/problems/find-the-grid-of-region-average/",
+    "cases": [
+      [
+        "3 4\n5 6 7 10\n8 9 10 10\n11 12 13 10\n3",
+        "9 9 9 9\n9 9 9 9\n9 9 9 9"
+      ],
+      [
+        "4 3\n10 20 30\n15 25 35\n20 30 40\n25 35 45\n12",
+        "25 25 25\n27 27 27\n27 27 27\n30 30 30"
+      ],
+      [
+        "3 3\n5 6 7\n8 9 10\n11 12 13\n1",
+        "5 6 7\n8 9 10\n11 12 13"
+      ]
+    ]
+  },
+  "most-stones-removed-with-same-row-or-column": {
+    "url": "https://leetcode.cn/problems/most-stones-removed-with-same-row-or-column/",
+    "cases": [
+      [
+        "6 2\n0 0\n0 1\n1 0\n1 2\n2 1\n2 2",
+        "5"
+      ],
+      [
+        "5 2\n0 0\n0 2\n1 1\n2 0\n2 2",
+        "3"
+      ],
+      [
+        "1 2\n0 0",
+        "0"
+      ]
+    ]
+  },
+  "cinema-seat-allocation": {
+    "url": "https://leetcode.cn/problems/cinema-seat-allocation/",
+    "cases": [
+      [
+        "3\n6 2\n1 2\n1 3\n1 8\n2 6\n3 1\n3 10",
+        "4"
+      ],
+      [
+        "2\n3 2\n2 1\n1 8\n2 6",
+        "2"
+      ],
+      [
+        "4\n4 2\n4 3\n1 4\n4 6\n1 7",
+        "4"
+      ]
+    ]
+  },
+  "find-kth-largest-xor-coordinate-value": {
+    "url": "https://leetcode.cn/problems/find-kth-largest-xor-coordinate-value/",
+    "cases": [
+      [
+        "2 2\n5 2\n1 6\n1",
+        "7"
+      ],
+      [
+        "2 2\n5 2\n1 6\n2",
+        "5"
+      ],
+      [
+        "2 2\n5 2\n1 6\n3",
+        "4"
+      ]
+    ]
+  },
+  "detect-squares": {
+    "url": "https://leetcode.cn/problems/detect-squares/",
+    "cases": [
+      [
+        "7\nadd 3 10\nadd 11 2\nadd 3 2\ncount 11 10\ncount 14 8\nadd 11 2\ncount 11 10",
+        "1 0 2"
+      ]
+    ],
+    "official_output": [
+      null,
+      null,
+      null,
+      null,
+      1,
+      0,
+      null,
+      2
+    ]
+  }
+}
