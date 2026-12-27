@@ -1,0 +1,108 @@
+[
+  {
+    "id": "endpoint-charge-partition-extrema",
+    "family": "range",
+    "title": "各区間の両端を足す分割費用の最小・最大を全個数で求める",
+    "problem": "整数列を空でない連続区間に分け、各区間の最初と最後の値を足して費用とする。区間数 $1,\\ldots,N$ ごとの最小・最大費用を求める。",
+    "result": "区間数 $k$ の結果は k-1 番。長さ 1 の区間はその値の 2 倍を計上する。",
+    "path": "daily/algorithm/EndpointChargePartitionExtrema.hpp",
+    "aliases": [
+      "LC2551",
+      "Put Marbles in Bags",
+      "区間分割 両端の和 袋の費用"
+    ]
+  },
+  {
+    "id": "average-sum-partition",
+    "family": "range",
+    "title": "区間平均の合計を最大にする分割を復元する",
+    "problem": "整数列を空でない連続区間に分割し、その区間平均の総和を最大化する。ちょうど $K$ 個、または高々 $K$ 個の条件を選べる。",
+    "result": "最大の平均和と 0・N を含む分割境界を返す。負の値も許す。",
+    "path": "daily/algorithm/AverageSumPartition.hpp",
+    "aliases": [
+      "LC813",
+      "Largest Sum of Averages",
+      "区間平均 合計 最大 分割"
+    ]
+  },
+  {
+    "id": "ordered-width-window-picks",
+    "family": "range",
+    "title": "順序付きの指定幅を持つ互いに素な窓を最大和で選ぶ",
+    "problem": "整数列と幅の列が与えられる。左から指定された幅を持つ連続区間を重ならないように一つずつ選び、全選択要素の和を最大化する。",
+    "result": "最大和と各窓の開始位置を返す。同じ和なら開始位置列が辞書順最小。不可能なら nullopt。",
+    "path": "daily/algorithm/OrderedWidthWindowPicks.hpp",
+    "aliases": [
+      "LC689",
+      "Maximum Sum of 3 Non-Overlapping Subarrays",
+      "固定幅の窓 複数選択 辞書順最小"
+    ]
+  },
+  {
+    "id": "maximum-signed-subarray-min-product",
+    "family": "range",
+    "title": "区間最小値と区間和の積が最大になる区間を求める",
+    "problem": "符号付き整数列の非空連続区間について、区間最小値と区間和の積を最大化する。",
+    "result": "最大積と達成区間を返す。同じ積なら左端・右端の辞書順。空なら nullopt。",
+    "path": "daily/algorithm/MaximumSignedSubarrayMinProduct.hpp",
+    "aliases": [
+      "LC1856",
+      "Maximum Subarray Min-Product",
+      "区間最小値 区間和 積 最大 負値"
+    ]
+  },
+  {
+    "id": "disjoint-target-sum-intervals",
+    "family": "range",
+    "title": "和がちょうど目標の互いに素な区間を最大個数選ぶ",
+    "problem": "符号付き整数列から、指定した和になる非空連続区間を重ならないように最大個数選ぶ。",
+    "result": "左から並ぶ 0 始まり半開区間を返す。区間同士の隣接を許す。",
+    "path": "daily/algorithm/DisjointTargetSumIntervals.hpp",
+    "aliases": [
+      "LC1546",
+      "Maximum Number of Non-Overlapping Subarrays With Sum Equals Target",
+      "目標和 区間スケジューリング 復元"
+    ]
+  },
+  {
+    "id": "equal-run-with-deletion-budget",
+    "family": "range",
+    "title": "区間内の異値を予算内で消して最長の同値列を残す",
+    "problem": "整数列の一つの連続区間を選び、高々 $K$ 個の要素を消して残りを一種類の値だけにする。消去後に残せる最大個数を求める。",
+    "result": "最大個数、元区間、残す値、消す添字を返す。全体の最長部分列に対する編集距離とは異なる。",
+    "path": "daily/algorithm/EqualRunWithDeletionBudget.hpp",
+    "aliases": [
+      "LC2831",
+      "Find the Longest Equal Subarray",
+      "区間削除 同値列 最長 残存数"
+    ]
+  },
+  {
+    "id": "endpoint-difference-max-sum",
+    "family": "range",
+    "title": "両端の値の差が指定値となる区間の最大和を求める",
+    "problem": "整数列に対して、両端の値の絶対差が $K$ となる長さ 2 以上の区間を選ぶ。区間和の最大値と区間を求める。",
+    "result": "0 始まり半開区間と符号付き最大和。該当なしは nullopt とし、最大和が負の場合と区別する。",
+    "path": "daily/algorithm/EndpointDifferenceMaxSum.hpp",
+    "aliases": [
+      "LC3026",
+      "Maximum Good Subarray Sum",
+      "両端差 指定 最大区間和"
+    ]
+  },
+  {
+    "id": "maximin-contiguous-parts",
+    "family": "range",
+    "title": "ちょうど K 分割した最小区間和を最大化する",
+    "problem": "非負整数列をちょうど $K$ 個の空でない連続区間に分ける。各区間の和の最小値を最大化し、その分割も求める。",
+    "result": "最大の最小区間和と 0・N を含む境界を返す。ようかんの切断位置は間隔列に変換する。",
+    "path": "daily/algorithm/MaximinContiguousParts.hpp",
+    "aliases": [
+      "典型90 001",
+      "LC1231",
+      "Yokan Party",
+      "Divide Chocolate",
+      "区間和の最小を最大 化 羊羹"
+    ]
+  }
+]

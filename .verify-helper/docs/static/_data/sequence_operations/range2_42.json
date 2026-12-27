@@ -1,0 +1,93 @@
+[
+  {
+    "id": "third-prefix-point-index",
+    "family": "range",
+    "title": "点代入後の一次・二次・三次累積和をまとめて求める",
+    "problem": "整数列の点を代入する。指定した接頭辞の終点で、累積和を一回・二回・三回と繰り返した値を求める。",
+    "result": "半開接頭辞 [0,r) への三つの累積値を法 998244353 で返す。",
+    "path": "daily/algorithm/ThirdPrefixPointIndex.hpp",
+    "aliases": [
+      "ABC256F",
+      "Cumulative Cumulative Cumulative Sum",
+      "三重累積和 点更新"
+    ]
+  },
+  {
+    "id": "add-multiply-fold-counts",
+    "family": "range",
+    "title": "左から足す・掛ける二択で得られる剰余の分布を求める",
+    "problem": "非空の整数列がある。左から次の項を足すか掛けるかを毎回選び、各回の結果を $M$ で割った剰余にする。最終値ごとの操作列の個数を求める。",
+    "result": "各剰余への到達手順数を、別に指定した法で返す。",
+    "path": "daily/algorithm/AddMultiplyFoldCounts.hpp",
+    "aliases": [
+      "ABC220D",
+      "FG operation",
+      "加算 乗算 二択 折り畳み 剰余"
+    ]
+  },
+  {
+    "id": "moving-interval-weight-sweep",
+    "family": "range",
+    "title": "等速で動く点を時刻自由な固定幅区間で最も重く囲う",
+    "problem": "重み・初期座標・速度を持つ点が一直線上を進む。時刻 $t\\ge0$ と幅 $A$ の閉区間を一度選ぶとき、区間内の点の最大総重量を求める。",
+    "result": "最大重量、左端となる点の番号、その時刻の厳密な有理数を返す。",
+    "path": "daily/algorithm/MovingIntervalWeightSweep.hpp",
+    "aliases": [
+      "ABC274F",
+      "Fishing",
+      "移動点 相対速度 閉区間 最大重量"
+    ]
+  },
+  {
+    "id": "touching-site-reaches",
+    "family": "range",
+    "title": "異なる二点からの到達端が一致する位置対を数える",
+    "problem": "昇順の座標ごとに左向き・右向きの到達距離がある。左側の点の右端と右側の点の左端が一致する組の個数を求める。",
+    "result": "右側の添字別の組数と全体の和を返す。",
+    "path": "daily/algorithm/TouchingSiteReaches.hpp",
+    "aliases": [
+      "ABC166E",
+      "This Message Will Self-Destruct in 5s",
+      "距離と高さの和 到達端 一致"
+    ]
+  },
+  {
+    "id": "unequal-injection-pairs",
+    "family": "range",
+    "title": "各列内に重複がなく対応位置も異なる二列の組数を求める",
+    "problem": "$M$ 種類から長さ $N$ の列を二つ選ぶ。各列内では値を重複させず、すべての対応位置が異なるような順序付きの組数を求める。",
+    "result": "法 $10^9+7$ の個数。値をすべて使わない $N<M$ にも対応する。",
+    "path": "daily/algorithm/UnequalInjectionPairs.hpp",
+    "aliases": [
+      "ABC172E",
+      "NEQ",
+      "部分順列 2列 対応値重複禁止"
+    ]
+  },
+  {
+    "id": "weighted-draw-distinct-types",
+    "family": "range",
+    "title": "重み付き復元抽出で出現する種類数の分布を求める",
+    "problem": "各種類の非負整数重みが与えられる。重みに比例して独立に $K$ 回選ぶとき、異なる種類が各個数現れる確率を求める。",
+    "result": "指定した種類数上限までの確率を法 998244353 で返す。上限を超える確率は含まない。",
+    "path": "daily/algorithm/WeightedDrawDistinctTypes.hpp",
+    "aliases": [
+      "ABC243F",
+      "Lottery",
+      "重み付き復元抽出 種類数 分布"
+    ]
+  },
+  {
+    "id": "distance-banded-point-pair-score",
+    "family": "range",
+    "title": "距離が指定帯域の二点から高さ和と距離の合計を最大化する",
+    "problem": "座標順の点 $(x_i,y_i)$ から $i<j$ を選ぶ。点間距離が指定の閉区間内であるという制約のもと、両方の高さと距離の合計を最大化する。",
+    "result": "最大値および最適添字対を返す。同点では辞書順最小、不可能なら nullopt。",
+    "path": "daily/algorithm/DistanceBandedPointPairScore.hpp",
+    "aliases": [
+      "LC1499",
+      "Max Value of Equation",
+      "高さ和 距離制限 点対 最大値"
+    ]
+  }
+]

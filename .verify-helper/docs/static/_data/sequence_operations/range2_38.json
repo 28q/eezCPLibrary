@@ -1,0 +1,93 @@
+[
+  {
+    "id": "interval-median-lattice",
+    "family": "range",
+    "title": "区間ごとに整数を選んだときの中央値の全範囲を求める",
+    "problem": "各位置で固有の閉区間内から整数を一つずつ選ぶ。中央値として取り得る最小値・最大値・異なる値の個数を求める。",
+    "result": "中央値を 2 倍した整数で返す。偶数長では中央二値の平均を用いる。",
+    "path": "daily/algorithm/IntervalMedianLattice.hpp",
+    "aliases": [
+      "ABC169E",
+      "Count Median",
+      "区間データ 中央値 半整数"
+    ]
+  },
+  {
+    "id": "prefix-two-draw-maximum",
+    "family": "range",
+    "title": "各接頭辞から復元抽出した二値の最大値の期待値を求める",
+    "problem": "整数列の各非空接頭辞について、そこから独立一様に 2 回取り出した値の最大値の期待値を求める。",
+    "result": "各接頭辞長順に、期待値を法 998244353 で返す。符号付き入力および値の重複を許す。",
+    "path": "daily/algorithm/PrefixTwoDrawMaximum.hpp",
+    "aliases": [
+      "ABC276F",
+      "Double Chance",
+      "復元抽出 2個 最大値 接頭辞 期待値"
+    ]
+  },
+  {
+    "id": "remaining-rank-purchase-cost",
+    "family": "range",
+    "title": "残った品の順位で加算される費用のもとで必須品を集める",
+    "problem": "品の列、品ごとの基本価格、残っている品の中での順位ごとの追加費用が与えられる。任意の順番で買い、必須添字をすべて取得する最少総額を求める。",
+    "result": "必須品以外も買ってよい場合の最小総費用。",
+    "path": "daily/algorithm/RemainingRankPurchaseCost.hpp",
+    "aliases": [
+      "ABC288E",
+      "Wish List",
+      "買い物 残存順位 追加費用"
+    ]
+  },
+  {
+    "id": "sum-layered-triple-rank",
+    "family": "range",
+    "title": "三つの有界整数を和の順・辞書順に順位付けする",
+    "problem": "三つの正整数の各上限が与えられる。三つ組を成分和の昇順、同じ和は辞書順で並べ、指定順位の三つ組またはその逆を求める。",
+    "result": "1 始まりの rank / unrank を行う。成分は重複してよい。",
+    "path": "daily/algorithm/SumLayeredTripleRank.hpp",
+    "aliases": [
+      "ABC200E",
+      "Patisserie ABC 2",
+      "和の順 三つ組 辞書順 順位"
+    ]
+  },
+  {
+    "id": "double-and-unit-distance",
+    "family": "range",
+    "title": "整数の倍化・単位増減で目標に達する最短手数を求める",
+    "problem": "非負整数 $x,y$ が与えられる。現在値を 2 倍するか 1 増減するとき、$x$ から $y$ にする最少手数を求める。",
+    "result": "全整数の BFS をせず、64 bit 幅の入力に答える。",
+    "path": "daily/algorithm/DoubleAndUnitDistance.hpp",
+    "aliases": [
+      "ABC188F",
+      "+1 -1 x2",
+      "整数 倍化 1増減 最短操作"
+    ]
+  },
+  {
+    "id": "reflecting-die-first-arrival",
+    "family": "range",
+    "title": "終端で折り返すサイコロの初到達確率を手数別に求める",
+    "problem": "位置 0 から正整数 $N$ の終点へ進む。公平な $M$ 面サイコロで進み、超過分は折り返す。各手で初めて終点に止まる確率を求める。",
+    "result": "第 0 手から第 $K$ 手までの初到達確率を法 998244353 で返す。累積すれば期限内成功確率。",
+    "path": "daily/algorithm/ReflectingDieFirstArrival.hpp",
+    "aliases": [
+      "ABC275E",
+      "Sugoroku 4",
+      "すごろく 反射 初到達分布"
+    ]
+  },
+  {
+    "id": "left-fold-boolean-assignments",
+    "family": "range",
+    "title": "左から AND・OR を畳み込んだ真偽値の代入数を求める",
+    "problem": "独立な真偽変数を、指定された AND / OR の順で左から結合する。結果が真または偽になる代入数をそれぞれ求める。",
+    "result": "{偽,真} の正確な代入数を 64 bit で返す。",
+    "path": "daily/algorithm/LeftFoldBooleanAssignments.hpp",
+    "aliases": [
+      "ABC189D",
+      "Logical Expression",
+      "AND OR 左結合 真偽代入数"
+    ]
+  }
+]
