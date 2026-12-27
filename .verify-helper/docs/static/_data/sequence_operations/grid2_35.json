@@ -1,0 +1,132 @@
+[
+  {
+    "id": "irregular-keypad-stroke",
+    "family": "grid",
+    "title": "穴のあるキーパッドで方向列の各行末に指すキーを読む",
+    "problem": "文字キーと空所を持つ盤、始点、方向列のリストに対し、上下左右の移動を順に行い、各列の終了時の文字を求める。盤外または空所へ向かう一歩は無視する。",
+    "result": "各ストロークの末端座標と文字列。",
+    "path": "daily/algorithm/IrregularKeypadStroke.hpp",
+    "aliases": [
+      "AoC2016D02",
+      "Bathroom Security",
+      "不規則キーパッド 指移動"
+    ]
+  },
+  {
+    "id": "pixel-panel-commands",
+    "family": "grid",
+    "title": "点灯矩形と行・列スクロールを受ける表示盤を更新する",
+    "problem": "初めは消灯した表示盤に対し、左上矩形の点灯、指定行の右回転、指定列の下回転を順番に適用し、表示と点灯数を得る。",
+    "result": "操作後の全点灯マスクと点灯数。",
+    "path": "daily/algorithm/PixelPanelCommands.hpp",
+    "aliases": [
+      "AoC2016D08",
+      "Two-Factor Authentication",
+      "画素表示盤 行回転 列回転"
+    ]
+  },
+  {
+    "id": "turning-tube-letter-trace",
+    "family": "grid",
+    "title": "交差では直進し曲がり印でだけ折れる線路図の文字を読む",
+    "problem": "空白・線・英大文字・曲がり印+の盤を上辺の入口から下向きに辿る。通常は直進し、+で左右にあるただ一つの線へ曲がる。通過する文字とセル数を求める。",
+    "result": "読み取る文字と歩数。入口なし・曖昧な分岐・循環は nullopt。",
+    "path": "daily/algorithm/TurningTubeLetterTrace.hpp",
+    "aliases": [
+      "AoC2017D19",
+      "A Series of Tubes",
+      "経路図 管の文字 交差点では直進"
+    ]
+  },
+  {
+    "id": "dihedral-patch-enlargement",
+    "family": "grid",
+    "title": "回転・鏡映を同一視する2×2・3×3タイル置換で絵を拡大する",
+    "problem": "二値正方形を辺長が偶数なら2×2、そうでなければ3×3に分割する。各小片を回転・鏡映同値な書換表の対応する3×3・4×4絵柄に置き換え、指定回数後の盤を求める。出力タイルは回さずそのまま置く。",
+    "result": "全体の拡大画像。表にない小片や分割不能は nullopt。",
+    "path": "daily/algorithm/DihedralPatchEnlargement.hpp",
+    "aliases": [
+      "AoC2017D21",
+      "Fractal Art",
+      "フラクタル アート 分割拡大 D4"
+    ]
+  },
+  {
+    "id": "finite-manhattan-territories",
+    "family": "grid",
+    "title": "各地点が唯一の最近傍になる格子領域の大きさと有限性を求める",
+    "problem": "平面上の整数地点に対し、マンハッタン距離で各地点だけが唯一最も近い格子点を割り当てる。同距離の点は誰にも割り当てず、各地点の領域が有限かとその格子点数を求める。",
+    "result": "入力順の個数。無限領域は nullopt、同じ地点が複数あると固有領域は0。",
+    "path": "daily/algorithm/FiniteManhattanTerritories.hpp",
+    "aliases": [
+      "AoC2018D06",
+      "Chronal Coordinates",
+      "マンハッタンボロノイ 有限領域"
+    ]
+  },
+  {
+    "id": "reading-order-rail-collision",
+    "family": "grid",
+    "title": "読書順に走るトロッコが最初に衝突するマスと時刻を求める",
+    "problem": "レール図のトロッコが上から下・左から右の順で各tickに一歩進む。曲線で向きを変え、交差点では各車が左・直進・右を繰り返す。指定tickまでの最初の同一マス衝突を求める。",
+    "result": "衝突マスと1始まりのtick、指定期限までに無ければ nullopt。",
+    "path": "daily/algorithm/ReadingOrderRailCollision.hpp",
+    "aliases": [
+      "AoC2018D13",
+      "Mine Cart Madness",
+      "トロッコ 読書順 衝突 交差点"
+    ]
+  },
+  {
+    "id": "asteroid-sight-stations",
+    "family": "grid",
+    "title": "同一直線上の手前の点だけを見通せる観測地点を探す",
+    "problem": "格子上の複数の点を与える。各点を観測地点としたとき、同じ半直線上の近い点に隠されない他の点の個数を求め、最多を達成する全観測地点を返す。",
+    "result": "各地点の視認数と最多地点の入力添字。空の集合も扱う。",
+    "path": "daily/algorithm/AsteroidSightStations.hpp",
+    "aliases": [
+      "AoC2019D10",
+      "Monitoring Station",
+      "格子点 半直線 可視 小惑星"
+    ]
+  },
+  {
+    "id": "cascading-flash-raster",
+    "family": "grid",
+    "title": "8近傍へ連鎖する発光盤の総発光数と初回同期を求める",
+    "problem": "各セルに0〜9の値を与える。毎ラウンドすべてを1増やし、9を超えたセルがそのラウンドに一度だけ発光して8近傍を1増やす。発光セルを最後に0にする。指定ラウンド後の値、合計発光数、全セル同時発光の初回を求める。",
+    "result": "最終値・総発光数・期限内の初回同期ラウンド（無ければ nullopt）。",
+    "path": "daily/algorithm/CascadingFlashRaster.hpp",
+    "aliases": [
+      "AoC2021D11",
+      "Dumbo Octopus",
+      "閾値連鎖 八近傍 同期発光"
+    ]
+  },
+  {
+    "id": "crowding-seat-equilibrium",
+    "family": "grid",
+    "title": "周囲の混み具合で一斉に着席・離席する座席盤を安定まで更新する",
+    "problem": "床・空席・使用中席からなる盤で、周囲8セルに誰もいない空席は埋まり、4席以上埋まった隣接席を持つ使用中席は空く。すべてを同時に更新し、指定回数以内の安定盤を調べる。",
+    "result": "最後の盤・使用中席数・更新回数・固定点が確認できたか。上限到達と安定を区別。",
+    "path": "daily/algorithm/CrowdingSeatEquilibrium.hpp",
+    "aliases": [
+      "AoC2020D11",
+      "Seating System",
+      "席の混雑 同時遷移 固定点"
+    ]
+  },
+  {
+    "id": "two-phase-torus-traffic",
+    "family": "grid",
+    "title": "東行群・南行群が順に一斉移動するトーラス盤の停止時刻を調べる",
+    "problem": "環状の長方形で、各tickに東行群が移動開始時に空いていた隣セルへ一斉に一歩進み、その後南行群が同じ規則で進む。期限内に全員が動かない初回tickを求める。",
+    "result": "期限または停止時の盤と、確認できた最初の不動tick。期限内に停止しなければ nullopt。",
+    "path": "daily/algorithm/TwoPhaseTorusTraffic.hpp",
+    "aliases": [
+      "AoC2021D25",
+      "Sea Cucumber",
+      "環状交通 二段階 同時更新"
+    ]
+  }
+]

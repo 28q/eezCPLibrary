@@ -1,0 +1,93 @@
+[
+  {
+    "id": "equal-sum-split-with-three-omissions",
+    "family": "range",
+    "title": "三点を区切りとして除き、四つの区間の和をそろえる",
+    "problem": "整数列に対し、三つの添字 $i<j<k$ を取り除いてできる四つの連続区間をすべて非空にし、それぞれの和を等しくできるかを求める。",
+    "result": "可能なら区切りの 0 始まり添字を一組返す。不可能なら nullopt。",
+    "path": "daily/algorithm/EqualSumSplitWithThreeOmissions.hpp",
+    "aliases": [
+      "LC548",
+      "Split Array with Equal Sum",
+      "三点除外 四分割 等和"
+    ]
+  },
+  {
+    "id": "activation-run-last-times",
+    "family": "range",
+    "title": "各連続成分サイズが最後に存在する活性化時刻を求める",
+    "problem": "一直線の $N$ 点を、与えられた順列の順に一つずつ有効にする。長さ $s$ の極大有効区間が存在する最後の時刻を全長について求める。",
+    "result": "返り値 [s] は最後の時刻（1 始まり）、出現しなければ -1。添字 0 は未使用。",
+    "path": "daily/algorithm/ActivationRunLastTimes.hpp",
+    "aliases": [
+      "LC1562",
+      "Find Latest Group of Size M",
+      "連続する1 成分長 最終時刻"
+    ]
+  },
+  {
+    "id": "equal-xor-adjacent-pair-splits",
+    "family": "range",
+    "title": "連続二区間の XOR が等しい分け方を右端別に数える",
+    "problem": "非負整数列の連続区間を二つの非空区間に分け、それぞれの XOR が等しくなる左端・分割点の組数を、各右端について求める。",
+    "result": "出力 [i] は、右端に要素 i を含む分け方の数。",
+    "path": "daily/algorithm/EqualXorAdjacentPairSplits.hpp",
+    "aliases": [
+      "LC1442",
+      "Count Triplets That Can Form Two Arrays of Equal XOR",
+      "隣接二分割 排他的論理和"
+    ]
+  },
+  {
+    "id": "face-run-capped-roll-counts",
+    "family": "range",
+    "title": "面ごとの連続上限を満たす出目列を数える",
+    "problem": "各面 $j$ に連続して現れてよい最大回数 $R_j$ が与えられる。長さ $N$ の出目列の数と、最後の面別の内訳を求める。",
+    "result": "total と ending[j] を $10^9+7$ で割った非負剰余として返す。",
+    "path": "daily/algorithm/FaceRunCappedRollCounts.hpp",
+    "aliases": [
+      "LC1223",
+      "Dice Roll Simulation",
+      "出目別 連長制限 列数"
+    ]
+  },
+  {
+    "id": "reversal-variation-maximum",
+    "family": "range",
+    "title": "区間反転一回で隣接絶対差の和を最大化する",
+    "problem": "整数列の一つの連続区間を逆順にするか、そのままにする。変更後の隣接要素の差の絶対値の総和を最大化する。",
+    "result": "最大の総和と反転する半開区間を返す。同点は (l,r) が辞書順で最小のもの。",
+    "path": "daily/algorithm/ReversalVariationMaximum.hpp",
+    "aliases": [
+      "LC1330",
+      "Reverse Subarray To Maximize Array Value",
+      "反転 隣接差 絶対値総和"
+    ]
+  },
+  {
+    "id": "balanced-two-row-interval-selections",
+    "family": "range",
+    "title": "区間ごとに上下から一つずつ選んで上下の合計を等しくする",
+    "problem": "長さの等しい整数列 $A,B$ に対して非空の連続区間を選び、各位置で上列または下列の一方を採用する。上列の採用値の和と下列の採用値の和が等しい選び方を、右端別に数える。",
+    "result": "出力 [i] は右端 i を含む区間と列選択の組数を $10^9+7$ で割った値。",
+    "path": "daily/algorithm/BalancedTwoRowIntervalSelections.hpp",
+    "aliases": [
+      "LC2143",
+      "Choose Numbers From Two Arrays in Range",
+      "二列 区間 選択 和の一致"
+    ]
+  },
+  {
+    "id": "additive-triple-subsequence",
+    "family": "range",
+    "title": "直前二項の和を次項とする最長部分列を復元する",
+    "problem": "整数列の添字を順に選ぶ。三項目以降が直前二項の和である長さ 3 以上の列のうち、最長のものを求める。",
+    "result": "選んだ 0 始まり添字を順に返す。有効な三項がなければ空。",
+    "path": "daily/algorithm/AdditiveTripleSubsequence.hpp",
+    "aliases": [
+      "LC873",
+      "Length of Longest Fibonacci Subsequence",
+      "フィボナッチ型 加法部分列 復元"
+    ]
+  }
+]

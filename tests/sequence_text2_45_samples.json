@@ -1,0 +1,126 @@
+{
+  "CF1838D": {
+    "url": "https://codeforces.com/problemset/problem/1838/D",
+    "cases": [
+      [
+        "10 9\n(())()()))\n9\n7\n2\n6\n3\n6\n7\n4\n8",
+        "YES\nYES\nNO\nNO\nYES\nNO\nYES\nNO\nNO"
+      ],
+      [
+        "3 2\n(()\n2\n3",
+        "NO\nNO"
+      ]
+    ]
+  },
+  "CF1750E": {
+    "url": "https://codeforces.com/problemset/problem/1750/E",
+    "cases": [
+      [
+        "5\n1\n)\n4\n)()(\n3\n())\n5\n(((((\n10\n)(())))())",
+        "1\n9\n6\n35\n112"
+      ]
+    ]
+  },
+  "CF1624E": {
+    "url": "https://codeforces.com/problemset/problem/1624/E",
+    "cases": [
+      [
+        "5\n4 8\n12340219\n20215601\n56782022\n12300678\n12345678\n2 3\n134\n126\n123\n1 4\n1210\n1221\n4 3\n251\n064\n859\n957\n054\n4 7\n7968636\n9486033\n4614224\n5454197\n9482268",
+        "YES NO YES NO YES"
+      ]
+    ],
+    "official_cases_before_witness_validation": [
+      [
+        "5\n4 8\n12340219\n20215601\n56782022\n12300678\n12345678\n2 3\n134\n126\n123\n1 4\n1210\n1221\n4 3\n251\n064\n859\n957\n054\n4 7\n7968636\n9486033\n4614224\n5454197\n9482268",
+        "3\n1 4 1\n5 6 2\n3 4 3\n-1\n2\n1 2 1\n2 3 1\n-1\n3\n1 3 2\n5 6 3\n3 4 1"
+      ]
+    ]
+  },
+  "CF1085E": {
+    "url": "https://codeforces.com/problemset/problem/1085/E",
+    "cases": [
+      [
+        "2\n4\nbbcb\naada\naada\n3\nabc\nbbb\nbbb",
+        "YES NO"
+      ]
+    ],
+    "official_cases_before_witness_validation": [
+      [
+        "2\n4\nbbcb\naada\naada\n3\nabc\nbbb\nbbb",
+        "YES\nbadc\nNO"
+      ]
+    ]
+  },
+  "CF2065B": {
+    "url": "https://codeforces.com/problemset/problem/2065/B",
+    "cases": [
+      [
+        "4\nbaa\nskibidus\ncc\nohio",
+        "1\n8\n1\n4"
+      ]
+    ]
+  },
+  "CF1935A": {
+    "url": "https://codeforces.com/problemset/problem/1935/A",
+    "cases": [
+      [
+        "5\n4\ncpm\n2\ngrib\n10\nkupitimilablodarbuz\n1000000000\ncapybara\n6\nabacaba",
+        "cpm\nbirggrib\nkupitimilablodarbuz\narabypaccapybara\nabacaba"
+      ]
+    ]
+  },
+  "CF1997A": {
+    "url": "https://codeforces.com/problemset/problem/1997/A",
+    "cases": [
+      [
+        "4\na\naaa\nabb\npassword",
+        "4 7 8 18"
+      ]
+    ],
+    "official_cases_before_witness_validation": [
+      [
+        "4\na\naaa\nabb\npassword",
+        "wa\naada\nabcb\npastsword"
+      ]
+    ]
+  },
+  "CF723B": {
+    "url": "https://codeforces.com/problemset/problem/723/B",
+    "cases": [
+      [
+        "37\n_Hello_Vasya(and_Petya)__bye_(and_OK)",
+        "5 4"
+      ],
+      [
+        "37\n_a_(_b___c)__de_f(g_)__h__i(j_k_l)m__",
+        "2 6"
+      ],
+      [
+        "27\n(LoooonG)__shOrt__(LoooonG)",
+        "5 2"
+      ],
+      [
+        "5\n(___)",
+        "0 0"
+      ]
+    ]
+  },
+  "CF1673A": {
+    "url": "https://codeforces.com/problemset/problem/1673/A",
+    "cases": [
+      [
+        "5\naba\nabc\ncba\nn\ncodeforces",
+        "Alice 2\nAlice 4\nAlice 4\nBob 14\nAlice 93"
+      ]
+    ]
+  },
+  "CF1666D": {
+    "url": "https://codeforces.com/problemset/problem/1666/D",
+    "cases": [
+      [
+        "6\nDETERMINED TRME\nDETERMINED TERM\nPSEUDOPSEUDOHYPOPARATHYROIDISM PEPA\nDEINSTITUTIONALIZATION DONATION\nCONTEST CODE\nSOLUTION SOLUTION",
+        "YES\nNO\nNO\nYES\nNO\nYES"
+      ]
+    ]
+  }
+}

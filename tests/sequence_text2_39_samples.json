@@ -1,0 +1,168 @@
+{
+  "LC2301": {
+    "url": "https://leetcode.com/problems/match-substring-after-replacement/",
+    "cases": [
+      [
+        "fool3e7bar leet 3 2 e 3 2 t 7 2 t 8",
+        "true"
+      ],
+      [
+        "fooleetbar f00l 1 2 o 0",
+        "false"
+      ],
+      [
+        "Fool33tbaR leetd 5 2 e 3 2 t 7 2 t 8 2 d b 2 p b",
+        "true"
+      ]
+    ]
+  },
+  "LC2767": {
+    "url": "https://leetcode.com/problems/partition-string-into-minimum-beautiful-substrings/",
+    "cases": [
+      [
+        "1011",
+        "2"
+      ],
+      [
+        "111",
+        "3"
+      ],
+      [
+        "0",
+        "-1"
+      ]
+    ]
+  },
+  "LC2019": {
+    "url": "https://leetcode.com/problems/the-score-of-students-solving-math-expression/",
+    "cases": [
+      [
+        "7+3*1*2 3 20 13 42",
+        "7"
+      ],
+      [
+        "3+5*2 7 13 0 10 13 13 16 16",
+        "19"
+      ],
+      [
+        "6+0*1 6 12 9 6 4 8 6",
+        "10"
+      ]
+    ]
+  },
+  "LC2911": {
+    "url": "https://leetcode.com/problems/minimum-changes-to-make-k-semi-palindromes/",
+    "cases": [
+      [
+        "abcac 2",
+        "1"
+      ],
+      [
+        "abcdef 2",
+        "2"
+      ],
+      [
+        "aabbaa 3",
+        "0"
+      ]
+    ]
+  },
+  "LC2147": {
+    "url": "https://leetcode.com/problems/number-of-ways-to-divide-a-long-corridor/",
+    "cases": [
+      [
+        "SSPPSPS",
+        "3"
+      ],
+      [
+        "PPSPSP",
+        "1"
+      ],
+      [
+        "S",
+        "0"
+      ]
+    ]
+  },
+  "LC4105": {
+    "url": "https://leetcode.com/problems/repeated-string-match-ii/",
+    "cases": [
+      [
+        "ab abab 2 1",
+        "true"
+      ],
+      [
+        "abc bc 2 3",
+        "false"
+      ],
+      [
+        "abcd cdab 2 1",
+        "true"
+      ]
+    ]
+  },
+  "LC3365": {
+    "url": "https://leetcode.com/problems/rearrange-k-substrings-to-form-target-string/",
+    "cases": [
+      [
+        "abcd cdab 2",
+        "true"
+      ],
+      [
+        "aabbcc bbaacc 3",
+        "true"
+      ],
+      [
+        "aabbcc bbaacc 2",
+        "false"
+      ]
+    ]
+  },
+  "LC301": {
+    "url": "https://leetcode.com/problems/remove-invalid-parentheses/description/",
+    "cases": [
+      [
+        "()())()",
+        "\"(())()\" \"()()()\""
+      ],
+      [
+        "(a)())()",
+        "\"(a())()\" \"(a)()()\""
+      ],
+      [
+        ")(",
+        "\"\""
+      ]
+    ]
+  },
+  "LC1316": {
+    "url": "https://leetcode.com/problems/distinct-echo-substrings/description/",
+    "cases": [
+      [
+        "abcabcabc",
+        "3"
+      ],
+      [
+        "leetcodeleetcode",
+        "2"
+      ]
+    ]
+  },
+  "LC3926": {
+    "url": "https://leetcode.com/problems/count-valid-word-occurrences/",
+    "cases": [
+      [
+        "2 \"hello wor\" \"ld hello\" 3 \"hello\" \"world\" \"wor\"",
+        "2 1 0"
+      ],
+      [
+        "3 \"a-b a--b \" \"a-\" \"b\" 3 \"a-b\" \"a\" \"b\"",
+        "2 1 1"
+      ],
+      [
+        "1 \"-cat dog- mouse\" 4 \"cat\" \"dog\" \"mouse\" \"cat-dog\"",
+        "1 1 1 0"
+      ]
+    ]
+  }
+}

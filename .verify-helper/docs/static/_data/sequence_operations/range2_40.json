@@ -1,0 +1,106 @@
+[
+  {
+    "id": "editable-histogram-stroke-cost",
+    "family": "range",
+    "title": "高さ変更を K 列まで許してヒストグラムの横塗り回数を最小化する",
+    "problem": "非負整数の高さ列が与えられる。高々 $K$ 本を任意の非負高さに変更した後、完成図形内の同じ行の連続マスを一回ずつ塗るときの最少回数を求める。",
+    "result": "変更後の高さ列を列挙せず、必要な横ストローク数を返す。",
+    "path": "daily/algorithm/EditableHistogramStrokeCost.hpp",
+    "aliases": [
+      "ABC145F",
+      "Laminate",
+      "ヒストグラム K列変更 最少横塗り"
+    ]
+  },
+  {
+    "id": "subsequence-endpoint-order-counts",
+    "family": "range",
+    "title": "部分列の両端の大小関係別に選択数を数える",
+    "problem": "整数列から長さ 2 以上の部分列を選ぶ。最初の値と最後の値の関係が「小さい・等しい・大きい」の各場合の添字選択数を求める。",
+    "result": "3 種類の個数を {小,等,大} 順に法 998244353 で返す。",
+    "path": "daily/algorithm/SubsequenceEndpointOrderCounts.hpp",
+    "aliases": [
+      "ABC221E",
+      "LEQ",
+      "部分列 両端 大小 選び方"
+    ]
+  },
+  {
+    "id": "bounded-alphabet-lis-words",
+    "family": "range",
+    "title": "有限アルファベットの列を最長増加部分列の長さ別に数える",
+    "problem": "長さ $N$ の列に $M$ 種の整数を自由に置く。最長の狭義増加部分列長が $0$ から $K$ までの各値になる列の数を求める。",
+    "result": "指定の上限を超えた列は含めず、法 998244353 で長さ別の個数を返す。",
+    "path": "daily/algorithm/BoundedAlphabetLisWords.hpp",
+    "aliases": [
+      "ABC237F",
+      "LIS = 3",
+      "有限アルファベット LIS長 分布"
+    ]
+  },
+  {
+    "id": "length-equals-sum-remainder",
+    "family": "range",
+    "title": "区間の要素数が区間和の剰余に等しい区間を数える",
+    "problem": "整数列から非空区間を取り、要素和を正の $K$ で割った標準剰余がその長さに等しくなる区間の個数を求める。",
+    "result": "右端位置ごとの個数と全体の合計を返す。",
+    "path": "daily/algorithm/LengthEqualsSumRemainder.hpp",
+    "aliases": [
+      "ABC146E",
+      "Rem of Sum is Num",
+      "区間和 剰余 長さ 一致"
+    ]
+  },
+  {
+    "id": "half-threshold-removal-rounds",
+    "family": "range",
+    "title": "個別に先取りして最大値の半分超を消すラウンド数を減らす",
+    "problem": "正の高さの列からまず高々 $K$ 本を個別に抜く。次に残存最大高 $H$ の半分より高いものを一括で抜く。ラウンド数を最小にし、その範囲で個別除去数も最小にする。",
+    "result": "{ラウンド数,個別除去数} の辞書式最小値を返す。",
+    "path": "daily/algorithm/HalfThresholdRemovalRounds.hpp",
+    "aliases": [
+      "ABC203F",
+      "Weed",
+      "半分超 一括除去 先に個別除去"
+    ]
+  },
+  {
+    "id": "subarray-rank-ownership",
+    "family": "range",
+    "title": "各要素が区間内で第 k 最大になる区間数を求める",
+    "problem": "整数列と順位 $k$ が与えられる。各位置を含む区間のうち、その位置が第 $k$ 最大になる区間の数を位置別に求める。",
+    "result": "長さ $N$ の 64 bit 個数列。値で重み付けすれば第 $k$ 最大値の全区間合計も得られる。",
+    "path": "daily/algorithm/SubarrayRankOwnership.hpp",
+    "aliases": [
+      "ABC140E",
+      "Second Sum",
+      "部分区間 第k最大 位置別 寄与"
+    ]
+  },
+  {
+    "id": "repeated-wildcard-uniform-flip-total",
+    "family": "range",
+    "title": "繰り返すワイルドカード列を単色化する最少反転回数の総和",
+    "problem": "0・1・? の列を $K$ 回連結する。すべての ? を独立に埋める各方法について、区間ビット反転で全体を単色にする最少手数を求め、その総和を返す。",
+    "result": "繰り返した列を構築せず、全割当での手数和を法 $10^9+7$ で返す。",
+    "path": "daily/algorithm/RepeatedWildcardUniformFlipTotal.hpp",
+    "aliases": [
+      "ABC200F",
+      "Minflip Summation",
+      "ワイルドカード 周期 全代入 区間反転 単色"
+    ]
+  },
+  {
+    "id": "nested-subset-sum-totals",
+    "family": "range",
+    "title": "内側部分集合の和別に包含する部分集合対を数える",
+    "problem": "非負整数列の添字から $\\varnothing\\ne U\\subseteq V$ を選ぶ。内側 $U$ の和が $0,\\ldots,S$ となる各場合の組数を求める。",
+    "result": "内側が空の組を除き、指定法で和別の個数を返す。",
+    "path": "daily/algorithm/NestedSubsetSumTotals.hpp",
+    "aliases": [
+      "ABC169F",
+      "Knapsack for All Subsets",
+      "二重部分集合 包含 内側の和"
+    ]
+  }
+]

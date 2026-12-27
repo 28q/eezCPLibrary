@@ -1,0 +1,352 @@
+[
+  {
+    "id": "sum-minimum-signed-permutation-inversions-by-fixed-value",
+    "family": "perm",
+    "title": "位置固定の符号付き置換最小転倒数総和",
+    "problem": "N と位置 K に対し、絶対値が1,…,Nの置換 P の各符号を独立に選べる。各 P の最小転倒数を、P[K] の絶対値 v=1,…,N 別に全置換で合計する。",
+    "result": "各 v の総和 mod 998244353。N≤3,000,000、Kは0始まり。",
+    "path": "daily/algorithm/PermutationOrderExpectation.hpp",
+    "anchor": "sum-minimum-signed-permutation-inversions-by-fixed-value",
+    "aliases": [
+      "signed permutation minimum inversion sum fixed position label hypergeometric",
+      "符号 置換 転倒数 最小 固定位置 値別 総和",
+      "ARC213D"
+    ]
+  },
+  {
+    "id": "expected-final-value-under-uniform-affine-op-order",
+    "family": "perm",
+    "title": "加減乗除操作のランダム順期待最終値",
+    "problem": "初期整数 X と操作列（+y,−y,×y,÷y）が与えられる。全操作を一様ランダムな順序で1回ずつ適用した最終値の期待値を求める。",
+    "result": "mod 10^9+7 の期待値。除数は法で非零、操作数≤10000。",
+    "path": "daily/algorithm/PermutationOrderExpectation.hpp",
+    "anchor": "expected-final-value-under-uniform-affine-op-order",
+    "aliases": [
+      "uniform random order affine operations expected final value rational modular",
+      "演算 順列 加減乗除 期待値",
+      "CF2200G"
+    ]
+  },
+  {
+    "id": "count-permutations-with-exact-record-position-lists",
+    "family": "perm",
+    "title": "接頭辞接尾辞最大の位置集合指定置換数",
+    "problem": "順列の左からの更新最大値の位置列 L、右からの更新最大値の位置列 R（どちらも位置の昇順）が完全に与えられる。条件を満たす置換を数える。",
+    "result": "個数 mod 10^9+7。不正な位置列は0。N≤3,000,000。",
+    "path": "daily/algorithm/PermutationOrderExpectation.hpp",
+    "anchor": "count-permutations-with-exact-record-position-lists",
+    "aliases": [
+      "permutation prefix suffix maxima exact positions count girl permutation",
+      "接頭辞 接尾辞 最大値 更新位置 置換 個数",
+      "CF1946E"
+    ]
+  },
+  {
+    "id": "count-inversions-of-unfolded-ordered-dag-dfs",
+    "family": "perm",
+    "title": "順序付きDAG展開の二値転倒数",
+    "problem": "順序付き二値辺ラベルを持つDAGが与えられる。ある頂点の各出辺についてラベルを記録し、その先を再帰的に展開する（再訪問も展開）。各開始頂点から得る列の転倒数を求める。",
+    "result": "各頂点の0数、1数、転倒数の3成分（mod）。グラフはDAG。",
+    "path": "daily/algorithm/PermutationOrderExpectation.hpp",
+    "anchor": "count-inversions-of-unfolded-ordered-dag-dfs",
+    "aliases": [
+      "binary inversions expanded recursive DFS edge order DAG",
+      "DAG DFS 全展開 二値 転倒数",
+      "CF1866C"
+    ]
+  },
+  {
+    "id": "longest-initial-label-double-identical-permutation",
+    "family": "perm",
+    "title": "全出現を二つの同一順列に色分け",
+    "problem": "正整数ラベル列 A に対し、1,…,Kのラベルの全出現を赤・緑に分け、それぞれが同じ長さKの置換を元の出現順に形成する最大Kを求める。",
+    "result": "最大Kと各位置の色（0未使用、1赤、2緑）。",
+    "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
+    "anchor": "longest-initial-label-double-identical-permutation",
+    "aliases": [
+      "double identical permutations coloring all occurrences max initial labels",
+      "二置換 同一順 色分け 全出現 最大K",
+      "CF1211E"
+    ]
+  },
+  {
+    "id": "misere-left-smaller-permutation-game",
+    "family": "perm",
+    "title": "左小値へ移るミゼールゲームの負け位置",
+    "problem": "置換 P 上で現在位置iより左で値が小さい位置へ駒を移す。合法手がない側が勝つとき、現在手番が負ける全開始位置を求める。",
+    "result": "負け位置の昇順添字列。",
+    "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
+    "anchor": "misere-left-smaller-permutation-game",
+    "aliases": [
+      "misere permutation game left smaller lucky positions",
+      "置換 ゲーム ミゼール 左 小値 負け位置",
+      "CF1860C"
+    ]
+  },
+  {
+    "id": "minimum-synchronous-value-fixing-two-permutations",
+    "family": "perm",
+    "title": "二順列で同じラベルを正位置へ交換する最少手",
+    "problem": "置換 A,B が与えられる。1回でラベル i を選び、AとBのそれぞれにおいて i が正位置になるよう交換する。両方を恒等置換にする最少の選択列を求める。",
+    "result": "選ぶラベルの列（長さが最少手数）。",
+    "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
+    "anchor": "minimum-synchronous-value-fixing-two-permutations",
+    "aliases": [
+      "double sort same value fix two permutations minimum simultaneous swaps cycle matching",
+      "二順列 同時 ラベル 確定 最少交換 サイクル",
+      "CF1783F"
+    ]
+  },
+  {
+    "id": "count-permutations-under-expiring-label-swap-strength",
+    "family": "perm",
+    "title": "期限付きラベル交換後の部分目標置換数",
+    "problem": "初期置換 A と部分指定の目標 B（未指定は−1）、強さ S に対し、時刻 i=0,…,N−1 には値域[i,i+S]内の2ラベルだけを交換できる（同一値を選んでもよい）。到達可能な B の完成数を求める。",
+    "result": "個数 mod（合成数も可）。",
+    "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
+    "anchor": "count-permutations-under-expiring-label-swap-strength",
+    "aliases": [
+      "permutation forces expiring label swaps strength partial targets count",
+      "置換 値域交換 期限 強さ 部分目標 個数",
+      "CF1698E"
+    ]
+  },
+  {
+    "id": "lex-maximum-mountain-relabel-without-extra-inversions",
+    "family": "perm",
+    "title": "山型ラベル列再割当の辞書最大",
+    "problem": "列1,2,…,K,K−1,…,2K−N（K≤N<2K）の全ラベルを同じ置換で再割当する。転倒数を増やさず辞書順最大にする割当を求める。",
+    "result": "再割当置換（API値0始まり）。",
+    "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
+    "anchor": "lex-maximum-mountain-relabel-without-extra-inversions",
+    "aliases": [
+      "mountain sequence relabel lexicographically greatest no additional inversions",
+      "山型 ラベル 再割当 転倒数 非増加 辞書最大",
+      "CF1473C"
+    ]
+  },
+  {
+    "id": "minimum-single-item-tail-moves-for-contiguous-colors",
+    "family": "perm",
+    "title": "単品末尾移動で色を連続化する最小手",
+    "problem": "整数色ラベル列 A から任意の1要素を抜き、末尾へ動かす。各色が1つの連続区間に集まる最少回数を求める（色の並び順は任意）。",
+    "result": "最少操作回数。",
+    "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
+    "anchor": "minimum-single-item-tail-moves-for-contiguous-colors",
+    "aliases": [
+      "sorting books individual move right end contiguous color blocks",
+      "色 ラベル 単品 末尾 移動 連続化 最少",
+      "CF1481E"
+    ]
+  },
+  {
+    "id": "permutation-value-multiple-jump-normal-game",
+    "family": "perm",
+    "title": "ラベル倍数距離の上昇ジャンプゲーム",
+    "problem": "長さNの置換 P 上で、現在位置iから距離がP[i]+1の正の整数倍かつ値が大きい位置だけへ移れる。手がない側が負けるゲームの全開始位置の勝敗を求める。",
+    "result": "各開始位置が必勝かの真偽配列。",
+    "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
+    "anchor": "permutation-value-multiple-jump-normal-game",
+    "aliases": [
+      "permutation game value multiple distance jump larger label normal play",
+      "置換 上昇 ジャンプ 倍数 距離 ゲーム",
+      "CF1033C"
+    ]
+  },
+  {
+    "id": "maximum-stay-or-cycle-step-reward",
+    "family": "perm",
+    "title": "順列で停留か次位置へ進む固定手数得点最大",
+    "problem": "置換 P、各位置の整数報酬 A、開始位置 s と手数 K が与えられる。各手で現在位置の報酬を得て、同じ位置に停留かP[i]へ進む。ちょうどK手の最大得点を求める。",
+    "result": "最大得点と、最初に何歩進んで以後停留するか。K≤10^9。",
+    "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
+    "anchor": "maximum-stay-or-cycle-step-reward",
+    "aliases": [
+      "permutation stay or move score fixed turns maximum reward cycle",
+      "置換 停留 移動 固定手数 報酬 最大",
+      "CF1968D"
+    ]
+  },
+  {
+    "id": "first-decrement-and-swap-normal-game",
+    "family": "perm",
+    "title": "先頭減算して交換する交互ゲーム",
+    "problem": "非負整数列 A（長さ2以上）で、先頭が0なら手番負け。そうでなければ先頭を1減らし任意の他位置と交換する。先手の勝敗を求める。",
+    "result": "先手必勝なら true。",
+    "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
+    "anchor": "first-decrement-and-swap-normal-game",
+    "aliases": [
+      "first decrement then swap game winning minimum element",
+      "先頭 減算 交換 ゲーム 最小値",
+      "CF1747C"
+    ]
+  },
+  {
+    "id": "lexicographic-permutation-advance-range-sum",
+    "family": "perm",
+    "title": "辞書順を進める長大置換の区間和",
+    "problem": "長さNの恒等置換から始め、辞書順でdelta番後へ進む更新と、現在置換の区間和照会を行う。累積順位は64bit非負整数に収まるものとする。",
+    "result": "rank(), advance(delta), at(i), sum(l,r)。存在しない順位への更新は例外。N≤10^8。",
+    "path": "daily/algorithm/PermutationImplicitOrderQueries.hpp",
+    "anchor": "lexicographic-permutation-advance-range-sum",
+    "aliases": [
+      "long permutation lex next advance rank range sum factoradic",
+      "辞書順 次置換 更新 区間和 長大 ファクトリアディック",
+      "CF1443E"
+    ]
+  },
+  {
+    "id": "xor-index-point-update-range-sum",
+    "family": "perm",
+    "title": "添字XOR並べ替えと点更新のオンライン区間和",
+    "problem": "長さ2^Bの整数列に対し、下位kビットを全反転するブロック反転、指定1ビット反転の半ブロック交換、現在の論理位置での点代入を行う。論理順の区間和を求める。",
+    "result": "reverse_blocks(k), swap_halves(k), set(i,x), sum(l,r)。B≤26、値はint。",
+    "path": "daily/algorithm/PermutationImplicitOrderQueries.hpp",
+    "anchor": "xor-index-point-update-range-sum",
+    "aliases": [
+      "xor index segment tree reverse swap halves point update range sum",
+      "添字 XOR ブロック反転 交換 点更新 区間和",
+      "CF1401F"
+    ]
+  },
+  {
+    "id": "maximum-prefix-difference-weighted-inversions",
+    "family": "perm",
+    "title": "区間和重み付き転倒総和最大の順列",
+    "problem": "整数列 A が与えられる。長さNの置換 P の転倒対(i,j)に $\\sum_{k=i}^{j-1}A_k$ の重みを付け、全転倒の重み総和を最大にする P を求める。",
+    "result": "最適置換。Aの末尾要素はどの対にも寄与しない。",
+    "path": "daily/algorithm/PermutationImplicitOrderQueries.hpp",
+    "anchor": "maximum-prefix-difference-weighted-inversions",
+    "aliases": [
+      "weighted inversions prefix sum difference maximum permutation",
+      "転倒数 区間和 重み 最大 順列 構成",
+      "CF2222D"
+    ]
+  },
+  {
+    "id": "construct-even-window-balanced-permutation",
+    "family": "perm",
+    "title": "偶数幅の全区間和が均衡する置換構成",
+    "problem": "N と偶数K（2≤K≤N）が与えられる。幅Kの全連続区間の和が最大でも1しか違わない置換を構成する。",
+    "result": "条件を満たす置換。",
+    "path": "daily/algorithm/PermutationImplicitOrderQueries.hpp",
+    "anchor": "construct-even-window-balanced-permutation",
+    "aliases": [
+      "k-levels even fixed width all window sums difference at most one",
+      "置換 偶数幅 区間和 均衡 構成",
+      "CF1927E"
+    ]
+  },
+  {
+    "id": "arrange-by-nondecreasing-neighbor-absolute-differences",
+    "family": "perm",
+    "title": "隣接絶対差を非減少にする並べ替え",
+    "problem": "整数多重列 A を任意に並べ替え、隣接2項の絶対差の列が非減少になる配置を求める。",
+    "result": "元と同じ多重集合を持つ1つの配置。",
+    "path": "daily/algorithm/PermutationImplicitOrderQueries.hpp",
+    "anchor": "arrange-by-nondecreasing-neighbor-absolute-differences",
+    "aliases": [
+      "sorted adjacent differences nondecreasing gaps rearrangement",
+      "隣接差 絶対値 非減少 並べ替え",
+      "CF1339B"
+    ]
+  },
+  {
+    "id": "kth-permutation-label-in-two-adic-order",
+    "family": "perm",
+    "title": "2進付値順のK番目ラベル",
+    "problem": "1,…,Nを2で割り切れる回数の昇順、同じ場合は値の昇順に並べる。K番目の値を求める。",
+    "result": "1始まり順位・1始まり値。N,Kはuint64。",
+    "path": "daily/algorithm/PermutationImplicitOrderQueries.hpp",
+    "anchor": "kth-permutation-label-in-two-adic-order",
+    "aliases": [
+      "odd ordering kth card two-adic valuation rank unrank",
+      "2進付値 奇数順 K番目 カード",
+      "CF1926E"
+    ]
+  },
+  {
+    "id": "sum-all-subarray-unit-span-sort-costs",
+    "family": "perm",
+    "title": "全区間の長さ差費用整列コスト総和",
+    "problem": "整数列 A に対し、連続区間[l,r)の整列費用を r−l−1 とする。各非空部分区間を独立に整列した場合の最小費用を全区間で合計する。",
+    "result": "最小費用総和（64bit）。N≤12000。",
+    "path": "daily/algorithm/PermutationValueSortingObjectives.hpp",
+    "anchor": "sum-all-subarray-unit-span-sort-costs",
+    "aliases": [
+      "range sorting sum beauty over all subarrays length minus one cost boundaries",
+      "全区間 区間ソート 費用 長さ差 総和",
+      "CF1827B1"
+    ]
+  },
+  {
+    "id": "minimum-positive-reflection-sorted-tail",
+    "family": "perm",
+    "title": "端側反射で正の昇順へし末尾最小",
+    "problem": "正整数列 A で任意の軸位置iを選び、その厳密な左側か右側全要素を $2A_i-A_j$ へ反射できる。全要素正かつ非減少な列にしたときの末尾値の最小を求める。",
+    "result": "最小末尾値（64bit）。",
+    "path": "daily/algorithm/PermutationValueSortingObjectives.hpp",
+    "anchor": "minimum-positive-reflection-sorted-tail",
+    "aliases": [
+      "reflect sort prefix suffix pivot positive monotone minimum last value",
+      "反射 軸 接頭辞 接尾辞 正 整列 末尾最小",
+      "CF2206H"
+    ]
+  },
+  {
+    "id": "maximum-permutation-dot-product-minus-largest-term",
+    "family": "perm",
+    "title": "最大項を差し引く順列内積最大",
+    "problem": "長さNの置換P（数式は1始まり）について $\\sum_i iP_i-\\max_i iP_i$ を最大にする置換を求める。",
+    "result": "最大値と最適置換（返却値は0始まり）。1≤N≤500。",
+    "path": "daily/algorithm/PermutationValueSortingObjectives.hpp",
+    "anchor": "maximum-permutation-dot-product-minus-largest-term",
+    "aliases": [
+      "permutation dot product sum products minus maximum product maximize capped assignment",
+      "置換 内積 最大項 除外 最大化",
+      "CF1859C"
+    ]
+  },
+  {
+    "id": "sort-by-rightward-three-index-difference-assignment",
+    "family": "perm",
+    "title": "右二値差の左位置代入整列",
+    "problem": "整数列 A に対し x<y<z を選び、A[x] を A[y]−A[z] にできる。高々N手で非減少整列する操作列を求める。",
+    "result": "(x,y,z) 列、または nullopt（不可能）。中間差の計算には64bitを使用すること。",
+    "path": "daily/algorithm/PermutationValueSortingObjectives.hpp",
+    "anchor": "sort-by-rightward-three-index-difference-assignment",
+    "aliases": [
+      "differential sorting x y z subtraction assignment increasing indices",
+      "差代入 三点 x y z 整列",
+      "CF1635C"
+    ]
+  },
+  {
+    "id": "minimum-integer-segment-multiplications-to-strict-order",
+    "family": "perm",
+    "title": "整数区間乗算で狭義昇順最少操作",
+    "problem": "正整数列 A に対し、任意連続区間の全要素へ同じ任意整数（負・0も可）を掛ける。狭義昇順に必要な最少操作回数を求める。",
+    "result": "最少手数（途中の値域や倍率には上限がない問題）。",
+    "path": "daily/algorithm/PermutationValueSortingObjectives.hpp",
+    "anchor": "minimum-integer-segment-multiplications-to-strict-order",
+    "aliases": [
+      "sorting by multiplication interval integer negative positive strict ascending minimum operations",
+      "区間 整数 乗算 負 零 狭義昇順 最少",
+      "CF1861D"
+    ]
+  },
+  {
+    "id": "minimum-binary-sort-cost-with-cheap-adjacent-swap",
+    "family": "perm",
+    "title": "二値整列の隣接交換と一点削除最小費用",
+    "problem": "二値列 A に対し隣接交換の費用C、一点削除の費用C+1で非減少整列へ変換できる。C>1 のとき最小費用を求める。",
+    "result": "最小費用（uint64、積が収まること）。既定C=10^12。",
+    "path": "daily/algorithm/PermutationValueSortingObjectives.hpp",
+    "anchor": "minimum-binary-sort-cost-with-cheap-adjacent-swap",
+    "aliases": [
+      "binary string sorting adjacent swap delete cost minimum C C plus one",
+      "二値列 整列 隣接交換 削除 最小費用",
+      "CF1809D"
+    ]
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-maintain-valid-dyck-walk-on-bracket-line",
+    "family": "text",
+    "title": "括弧列を往復して正しい語を読めるか一文字更新ごとに判定する",
+    "problem": "括弧列の先頭から隣接位置間を移動して末尾へ至る。開始・終了を含む訪問文字を順に読むと正しい括弧語になる歩行の存在を、点反転ごとに求める。",
+    "result": "各状態の可否",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-maintain-valid-dyck-walk-on-bracket-line",
+    "aliases": [
+      "CF1838D",
+      "Bracket Walk",
+      "隣接位置を戻れるDyck歩行",
+      "括弧反転の動的可否"
+    ]
+  },
+  {
+    "id": "text-sum-all-factor-costs-to-balance-by-right-rotation-or-insertion",
+    "family": "text",
+    "title": "各部分括弧語を一区間右回転または挿入で整える費用を合計する",
+    "problem": "括弧列の各非空区間を独立に取り出す。任意区間の一つ右への巡回移動または一字挿入を一手として、正しい括弧語にする最少手数を全区間について合計する。",
+    "result": "最少手数の総和",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-sum-all-factor-costs-to-balance-by-right-rotation-or-insertion",
+    "aliases": [
+      "CF1750E",
+      "Bracket Cost",
+      "括弧挿入と右シフトの全区間費用",
+      "接頭高の極値総和"
+    ]
+  },
+  {
+    "id": "text-assemble-target-from-multiple-source-factors-at-least-two",
+    "family": "text",
+    "title": "複数の参照語の長さ2以上の連続片で目標語を構成する",
+    "problem": "参照語集合の連続部分語で長さ2以上のものを何度でも使える。目標語をそれらに分け、各片に対応する出典語と位置を返す。",
+    "result": "出典行・開始位置・長さの列、またはなし",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-assemble-target-from-multiple-source-factors-at-least-two",
+    "aliases": [
+      "CF1624E",
+      "Masha-forgetful",
+      "出典位置付きの語片組立",
+      "2字と3字への細分"
+    ]
+  },
+  {
+    "id": "text-find-letter-permutation-bounding-entire-relabelled-word",
+    "family": "text",
+    "title": "語全体の辞書順が上下限の間に入る文字置換を求める",
+    "problem": "先頭K英字を一対一に置き換える。元語をこの置換で写した語が、指定した辞書順の閉区間に入るような置換表を一つ求める。",
+    "result": "文字置換表、またはなし",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-find-letter-permutation-bounding-entire-relabelled-word",
+    "aliases": [
+      "CF1085E",
+      "Vasya and Templates",
+      "辞書順区間への全単射リラベル",
+      "上下限付き置換表"
+    ]
+  },
+  {
+    "id": "text-shorten-by-repainting-and-merging-equal-letter-pairs",
+    "family": "text",
+    "title": "等しい隣接二字を任意一字に合成して最短語を作る",
+    "problem": "隣接する同字対を任意の一文字に置き換えられる。達成可能な最短長と、そこまでの具体的な操作列を求める。",
+    "result": "最少長、各手の現在位置と置き換え文字",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-shorten-by-repainting-and-merging-equal-letter-pairs",
+    "aliases": [
+      "CF2065B",
+      "Skibidus and Ohio",
+      "同字対を任意ラベルに縮約",
+      "境界を伝わる吸収"
+    ]
+  },
+  {
+    "id": "text-least-word-after-exactly-k-reverse-or-mirror-append-steps",
+    "family": "text",
+    "title": "反転・鏡像追記を厳密にK回行った辞書最小語を求める",
+    "problem": "各手で全語を反転するか、現在語の末尾にその逆順を追加する。厳密にK回後の語で辞書順最小なものを、巨大な反復を展開せず求める。",
+    "result": "辞書順最小語",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-least-word-after-exactly-k-reverse-or-mirror-append-steps",
+    "aliases": [
+      "CF1935A",
+      "Entertainment in MAC",
+      "回数固定の反転または鏡像倍化",
+      "回文に達した後の規則"
+    ]
+  },
+  {
+    "id": "text-insert-one-key-to-maximize-neighbor-transition-typing-score",
+    "family": "text",
+    "title": "一文字の挿入で同字連打と異字遷移の入力得点を最大化する",
+    "problem": "先頭は2点、以後は直前と同じなら1点、異なるなら2点とする。許容字から一字を一箇所に挿入して得点を最大化する。",
+    "result": "挿入添字・文字・得点。許容字なしは不可",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-insert-one-key-to-maximize-neighbor-transition-typing-score",
+    "aliases": [
+      "CF1997A",
+      "Strong Password Codeforces 1997A",
+      "一字挿入の隣接遷移得点",
+      "タイプ時間の局所差分"
+    ]
+  },
+  {
+    "id": "text-profile-word-runs-by-nested-parenthesis-depth",
+    "family": "text",
+    "title": "括弧の深さごとに単語数と最長語長を求める",
+    "problem": "英字・下線・対応する丸括弧からなるテキストを与える。各深さにある極大な英字列の個数と最大長を求める。",
+    "result": "深さ0からの個数・最大長列",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-profile-word-runs-by-nested-parenthesis-depth",
+    "aliases": [
+      "CF723B",
+      "Text Document Analysis",
+      "括弧内外の単語統計",
+      "入れ子の深さ別スキャン"
+    ]
+  },
+  {
+    "id": "text-solve-even-versus-odd-substring-take-scoring-game",
+    "family": "text",
+    "title": "偶数長・奇数長の区間を取る交互ゲームの最適得点差を求める",
+    "problem": "先手は偶数長（空も可）、後手は奇数長の連続区間を取り、その英字順位の合計を得る。空になるまで最善に選ぶときの先手得点から後手得点を引いた値を求める。",
+    "result": "符号付き最終得点差",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-solve-even-versus-odd-substring-take-scoring-game",
+    "aliases": [
+      "CF1673A",
+      "Subtle Substring Subtraction",
+      "区間長の偶奇を分けた得点ゲーム",
+      "端一字を残す最適手"
+    ]
+  },
+  {
+    "id": "text-erase-selected-first-occurrences-to-reach-target",
+    "family": "text",
+    "title": "文字を選んでその最左出現を消す操作で目標を残せるか判定する",
+    "problem": "毎回一種類の文字を選び、現在語でその最左の一個を消す。指定した目標語を残せるか判定し、可能なら元の削除添字を実行順に返す。",
+    "result": "実行できる削除列、またはなし",
+    "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
+    "anchor": "text-erase-selected-first-occurrences-to-reach-target",
+    "aliases": [
+      "CF1666D",
+      "Deletive Editing",
+      "文字ごとのFIFO削除",
+      "各字の後方出現を残す"
+    ]
+  }
+]

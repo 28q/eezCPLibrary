@@ -1,0 +1,95 @@
+[
+  {
+    "id": "prefix-value-set-equality",
+    "family": "range",
+    "title": "二列の指定接頭辞が同じ値集合を持つか厳密に判定する",
+    "problem": "整数列 $A,B$ を固定し、$A$ の先頭 $x$ 項と $B$ の先頭 $y$ 項に現れる値の集合が等しいかを複数回判定する。",
+    "result": "equal(x,y) は重複個数と出現順を無視する。ハッシュ衝突を仮定しない厳密判定。",
+    "path": "daily/algorithm/PrefixValueSetEquality.hpp",
+    "aliases": [
+      "ABC250E",
+      "Prefix Equality",
+      "二つの接頭辞 集合一致"
+    ]
+  },
+  {
+    "id": "card-flip-visible-sum-costs",
+    "family": "range",
+    "title": "表裏のカードを返して作れる各合計の最少反転数",
+    "problem": "表裏に非負整数を書いたカードがすべて表向きに並ぶ。裏返すカードを選んで可視値の合計を作る。各合計に必要な最少反転数を求める。",
+    "result": "出力 [s] は合計 s の最少枚数。不可能なら -1。出力範囲より大きい合計も到達不能。",
+    "path": "daily/algorithm/CardFlipVisibleSumCosts.hpp",
+    "aliases": [
+      "ABC269G",
+      "Reversible Cards 2",
+      "全目標和 表裏反転 最少回数"
+    ]
+  },
+  {
+    "id": "uniform-fill-order-expectation",
+    "family": "range",
+    "title": "未定位置を独立一様に埋めた列の順位値の期待値",
+    "problem": "各要素が $1,\\ldots,M$ または未定の列が与えられる。未定値をそれぞれ独立一様に補い、小さい順の $K$ 番目の値の期待値を求める。",
+    "result": "期待値を $998244353$ 上の剰余で返す。",
+    "path": "daily/algorithm/UniformFillOrderExpectation.hpp",
+    "aliases": [
+      "ABC295E",
+      "Kth Number",
+      "一様乱数穴埋め 順位統計量期待値"
+    ]
+  },
+  {
+    "id": "ranked-mixture-concentration",
+    "family": "range",
+    "title": "二群から一本ずつ混ぜた濃度を順位で選ぶ",
+    "problem": "各容器に溶質量と溶媒量が入った二群がある。各群から一容器ずつ選び全量を混ぜた濃度のうち、大きい順で $K$ 番目を求める。",
+    "result": "最大値を 1 番とし、0 から 1 の比率を long double で返す。百分率表示には 100 倍する。",
+    "path": "daily/algorithm/RankedMixtureConcentration.hpp",
+    "aliases": [
+      "ABC294F",
+      "Sugar Water 2",
+      "混合濃度 順位 二分探索"
+    ]
+  },
+  {
+    "id": "range-disjoint-pair-triple-stats",
+    "family": "range",
+    "title": "区間内で作れる同値ペアの最大数と同値三点組の数",
+    "problem": "整数列の複数区間について、同じ値の二点を重ならずに組む最大組数、および同じ値を持つ相異なる三添字の選び方を求める。",
+    "result": "disjoint_pairs は使い回し不可のペア数、equal_triples はすべての同値三つ組の個数。",
+    "path": "daily/algorithm/RangeDisjointPairTripleStats.hpp",
+    "aliases": [
+      "ABC242G",
+      "ABC293G",
+      "Range Pairing Query",
+      "Triple Index",
+      "区間内 等値ペア 三つ組"
+    ]
+  },
+  {
+    "id": "alternating-dice-finish-race",
+    "family": "range",
+    "title": "異なるサイコロで交互に進む二人の先着勝率",
+    "problem": "二人が別々の開始位置から、交互に各自の一様サイコロを振って前進する。先にゴールに到達または通過した方が勝つ場合の先手勝率を求める。",
+    "result": "先手が同じ投数で先に動くことを含めた確率を $998244353$ で返す。",
+    "path": "daily/algorithm/AlternatingDiceFinishRace.hpp",
+    "aliases": [
+      "ABC298E",
+      "Unfair Sugoroku",
+      "異なるサイコロ 先着確率"
+    ]
+  },
+  {
+    "id": "two-colors-per-window-word-count",
+    "family": "range",
+    "title": "長さKの全窓で高々二色となる彩色を数える",
+    "problem": "$N$ 個の位置を $C$ 色のいずれかで塗る。長さ $K$ の各連続区間に現れる色数が 2 以下となる色列の数を求める。",
+    "result": "答えを $998244353$ で割った値。",
+    "path": "daily/algorithm/TwoColorsPerWindowWordCount.hpp",
+    "aliases": [
+      "ABC279G",
+      "At Most 2 Colors",
+      "各窓 二色まで 列数"
+    ]
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "divisible-window-increment-plan",
+    "family": "range",
+    "title": "全固定長窓の和を法の倍数にする最少加算を求める",
+    "problem": "整数列の任意の要素を 1 ずつ増やす。長さ $L$ の全連続区間の和が $M$ の倍数となる最少加算回数を求める。",
+    "result": "最少回数と、添字を $L$ で割った各余りに対応する完成値の剰余を返す。",
+    "path": "daily/algorithm/DivisibleWindowIncrementPlan.hpp",
+    "aliases": [
+      "ABC419E",
+      "Subarray Sum Divisibility",
+      "固定長窓 和の倍数 点加算"
+    ]
+  },
+  {
+    "id": "threshold-gift-mood-batch",
+    "family": "range",
+    "title": "しきい値付き贈り物列の結果を初期値ごとに求める",
+    "problem": "各操作は、現在値がしきい値以下なら指定量を足し、超えていれば指定量を引いて 0 で打ち止める。公開された初期値の列に対し全操作の終値を求める。",
+    "result": "大きな開始値を前半の連続減算と小さい値の後半遷移に分けて一括評価する。",
+    "path": "daily/algorithm/ThresholdGiftMoodBatch.hpp",
+    "aliases": [
+      "ABC417D",
+      "Takahashi's Expectation",
+      "贈り物 テンション しきい値 増減"
+    ]
+  },
+  {
+    "id": "periodic-exact-sum-window",
+    "family": "range",
+    "title": "周期正整数列から指定和の最短連続区間を求める",
+    "problem": "正整数列を無限に繰り返した列が与えられる。指定した和になる非空の連続区間のうち、最短のものを求める。",
+    "result": "0 始まりの開始位相と長さを返す。最短が複数なら開始位相が最小、不可能なら nullopt。",
+    "path": "daily/algorithm/PeriodicExactSumWindow.hpp",
+    "aliases": [
+      "ABC384D",
+      "LC2875",
+      "Repeated Sequence",
+      "無限列 指定和 最短区間"
+    ]
+  },
+  {
+    "id": "playlist-time-occupancy",
+    "family": "range",
+    "title": "長さの異なる項目を一様に選んで繰り返す時刻別再生確率",
+    "problem": "正の整数長を持つ項目を、再生のたび独立一様に一つ選んで最後まで流す。指定時刻 $X+0.5$ に各番号が再生されている確率を求める。",
+    "result": "各項目の確率を元の順番で法 998244353 として返す。同じ長さでも番号は区別する。",
+    "path": "daily/algorithm/PlaylistTimeOccupancy.hpp",
+    "aliases": [
+      "ABC323E",
+      "Playlist",
+      "再生位置 時刻 確率 更新過程"
+    ]
+  },
+  {
+    "id": "increasing-draw-rewards",
+    "family": "range",
+    "title": "直前より大きい目の間だけ得られる報酬の期待値を求める",
+    "problem": "$1,\\ldots,N$ が一様に出るサイコロを繰り返し、目が直前の目以下なら終了する。厳密に大きな目には対応報酬を一度得る。初期の目ごとに将来の総報酬の期待値を求める。",
+    "result": "初期の目 $0,\\ldots,N$ 別の期待値を法 998244353 で返す。初期が 0 の場合は一投目が常に有効。",
+    "path": "daily/algorithm/IncreasingDrawRewards.hpp",
+    "aliases": [
+      "ABC326E",
+      "Revenge of The Salary of AtCoder Inc.",
+      "増加出目 停止過程 報酬期待値"
+    ]
+  },
+  {
+    "id": "discounted-subsequence-rating",
+    "family": "range",
+    "title": "時間減衰と参加数補正を持つ部分列スコアを最大化する",
+    "problem": "時系列の成績から順序を保って一つ以上を選ぶ。新しい成績ほど重い幾何減衰の加重平均から、選択数 $k$ による $P/\\sqrt{k}$ を引いた最大スコアを求める。",
+    "result": "最適スコアと選択数を返す。全項が負でも空列は選べない。",
+    "path": "daily/algorithm/DiscountedSubsequenceRating.hpp",
+    "aliases": [
+      "ABC327E",
+      "Maximize Rating",
+      "パフォーマンス 部分列 レート 時間減衰"
+    ]
+  },
+  {
+    "id": "sparse-blocked-stride-walk",
+    "family": "range",
+    "title": "長大な列に散在する禁止区間を避けて歩幅範囲内で進む",
+    "problem": "$N$ マスの直線に禁止区間がある。常に $A$ 以上 $B$ 以下の整数だけ右へ進むとき、禁止マスに降りずに 0 から $N-1$ に到達できるか判定する。",
+    "result": "列全体を展開せず、禁止区間の端と長い空白を処理して可否を返す。",
+    "path": "daily/algorithm/SparseBlockedStrideWalk.hpp",
+    "aliases": [
+      "ABC388F",
+      "Dangerous Sugoroku",
+      "長大直線 禁止区間 歩幅 到達性"
+    ]
+  }
+]

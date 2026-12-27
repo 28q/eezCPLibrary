@@ -1,0 +1,160 @@
+{
+  "LC3900": {
+    "url": "https://leetcode.com/problems/longest-balanced-substring-after-one-swap/",
+    "cases": [
+      [
+        "100001",
+        "4"
+      ],
+      [
+        "111",
+        "0"
+      ]
+    ]
+  },
+  "LC4091": {
+    "url": "https://leetcode.com/problems/count-magical-substring-pairs-ii/",
+    "cases": [
+      [
+        "aba",
+        "2"
+      ],
+      [
+        "kkk",
+        "4"
+      ],
+      [
+        "abcac",
+        "7"
+      ]
+    ]
+  },
+  "LC2484": {
+    "url": "https://leetcode.com/problems/count-palindromic-subsequences/",
+    "cases": [
+      [
+        "103301",
+        "2"
+      ],
+      [
+        "0000000",
+        "21"
+      ],
+      [
+        "9999900000",
+        "2"
+      ]
+    ]
+  },
+  "LC2734": {
+    "url": "https://leetcode.com/problems/lexicographically-smallest-string-after-substring-operation/",
+    "cases": [
+      [
+        "cbabc",
+        "baabc"
+      ],
+      [
+        "aa",
+        "az"
+      ],
+      [
+        "acbbc",
+        "abaab"
+      ],
+      [
+        "leetcode",
+        "kddsbncd"
+      ]
+    ]
+  },
+  "LC3799": {
+    "url": "https://leetcode.com/problems/word-squares-ii/",
+    "cases": [
+      [
+        "4 able area echo also",
+        "4 able area echo also 4 area able also echo"
+      ],
+      [
+        "4 code cafe eden edge",
+        ""
+      ]
+    ]
+  },
+  "LC3955": {
+    "url": "https://leetcode.com/problems/valid-binary-strings-with-cost-limit/",
+    "cases": [
+      [
+        "3 1",
+        "000 010 100"
+      ],
+      [
+        "1 0",
+        "0 1"
+      ]
+    ]
+  },
+  "LC4036": {
+    "url": "https://leetcode.com/problems/lexicographically-largest-string-after-pair-transformations/",
+    "cases": [
+      [
+        "3 2 5 7",
+        "b ca cba"
+      ],
+      [
+        "3 3 9 1",
+        "ba da a"
+      ]
+    ]
+  },
+  "LC726": {
+    "url": "https://leetcode.com/problems/number-of-atoms/",
+    "cases": [
+      [
+        "H2O",
+        "H2O"
+      ],
+      [
+        "Mg(OH)2",
+        "H2MgO2"
+      ],
+      [
+        "K4(ON(SO3)2)2",
+        "K4N2O14S4"
+      ]
+    ]
+  },
+  "LC902": {
+    "url": "https://leetcode.com/problems/numbers-at-most-n-given-digit-set/",
+    "cases": [
+      [
+        "4 1 3 5 7 100",
+        "20"
+      ],
+      [
+        "3 1 4 9 1000000000",
+        "29523"
+      ],
+      [
+        "1 7 8",
+        "1"
+      ]
+    ]
+  },
+  "LC420": {
+    "url": "https://leetcode.com/problems/strong-password-checker/",
+    "cases": [
+      [
+        "a",
+        "5"
+      ],
+      [
+        "aA1",
+        "3"
+      ],
+      [
+        "1337C0d3",
+        "0"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "axis-stroke-overlap-count",
+    "family": "grid",
+    "title": "水平・垂直線分のうち2本以上で覆われる格子点を重複なく数える",
+    "problem": "整数端点を持つ閉じた水平・垂直線分の多重集合を与える。同一直線上での重なりや交差点を含め、全線分のうち2本以上に属する異なる格子点の個数を求める。",
+    "result": "格子点数。ゼロ長線分も1本の水平線分として扱う。",
+    "path": "daily/algorithm/AxisStrokeOverlapCount.hpp",
+    "aliases": [
+      "AoC2021D05",
+      "Hydrothermal Venture",
+      "軸平行線分 2重被覆 格子点"
+    ]
+  },
+  {
+    "id": "transparent-dot-folds",
+    "family": "grid",
+    "title": "指定の折線で透明な点群を折り重ねる",
+    "problem": "整数格子上の点集合と縦・横の折線列に対し、各折線より大きい座標側を鏡映して点を重ねる。折線上は保持し、重なる点は一つになる。",
+    "result": "各折り後の点数と最終点群。余白や負座標も扱う。",
+    "path": "daily/algorithm/TransparentDotFolds.hpp",
+    "aliases": [
+      "AoC2021D13",
+      "Transparent Origami",
+      "点集合 軸折り 鏡映 合併"
+    ]
+  },
+  {
+    "id": "infinite-neighborhood-image",
+    "family": "grid",
+    "title": "無限背景が反転する場合も含めて近傍画像を更新する",
+    "problem": "無限に同じ画素が続く背景と、その例外の有限点集合を与える。各点の3×3近傍を上から行順に9ビットとして読み、512要素表に従う次世代画素へ一斉更新する。",
+    "result": "更新後の背景と例外座標。背景1なら明るい点数は有限ではない。",
+    "path": "daily/algorithm/InfiniteNeighborhoodImage.hpp",
+    "aliases": [
+      "AoC2021D20",
+      "Trench Map",
+      "無限画像 背景反転 3×3 lookup"
+    ]
+  },
+  {
+    "id": "forest-edge-sight-profile",
+    "family": "grid",
+    "title": "外から見える木と四方の視距離の積を求める",
+    "problem": "高さ盤で各木から四方向を見て、初めて自分以上の高さに出会うまでの距離（その木を含む。無ければ外周まで）を調べる。方向のどれかで遮られない木の数と、四距離の積の最大を求める。",
+    "result": "全セルの視距離積の表・可視本数・最大積。",
+    "path": "daily/algorithm/ForestEdgeSightProfile.hpp",
+    "aliases": [
+      "AoC2022D08",
+      "Treetop Tree House",
+      "景観スコア 木の高さ 外周可視"
+    ]
+  },
+  {
+    "id": "lattice-rope-trace",
+    "family": "grid",
+    "title": "頭を一歩ずつ動かす結び目列の末尾軌跡を求める",
+    "problem": "すべて原点にあるK個の結び目の先頭を命令に従い上下左右に一歩ずつ進める。後続は前の結び目とチェビシェフ距離2以上なら、各座標で前の結び目へ一歩近づく。末尾が訪れた格子点を求める。",
+    "result": "最終全結び目と末尾の異なる訪問点集合。",
+    "path": "daily/algorithm/LatticeRopeTrace.hpp",
+    "aliases": [
+      "AoC2022D09",
+      "Rope Bridge",
+      "ロープ 引きずり 格子点 跡"
+    ]
+  },
+  {
+    "id": "rock-shelf-sand-fill",
+    "family": "grid",
+    "title": "段状の岩の間で砂を一粒ずつ落とし、停止までの堆積を求める",
+    "problem": "水平・垂直の岩の折線と投入口から砂を一粒ずつ落とす。下・左下・右下の順で最初に空いているセルへ進み、どこにも進めなければ堆積する。最深の岩を越えたら終了する方式と、最深の2段下を床にする方式を扱う。",
+    "result": "堆積セル集合、終了理由（孔が埋まった／奈落へ流出）。",
+    "path": "daily/algorithm/RockShelfSandFill.hpp",
+    "aliases": [
+      "AoC2022D14",
+      "Regolith Reservoir",
+      "砂の堆積 岩棚 奈落 床あり"
+    ]
+  },
+  {
+    "id": "rotating-preference-crowd",
+    "family": "grid",
+    "title": "移動候補の優先順が毎回回る群集の衝突回避を模擬する",
+    "problem": "無限格子に駒を置く。八近傍が空の駒は留まり、他は前方3セルが空く方向を北・南・西・東の巡回優先順で1つ選ぶ。同じ場所への複数提案はすべて取消し、次ラウンドへは優先方向を一つ繰る。",
+    "result": "指定ラウンド後の点群、外接矩形内の空き数、初めて全駒が留まったラウンド。",
+    "path": "daily/algorithm/RotatingPreferenceCrowd.hpp",
+    "aliases": [
+      "AoC2022D23",
+      "Unstable Diffusion",
+      "移動提案 衝突取消し 回転優先度"
+    ]
+  },
+  {
+    "id": "periodic-blizzard-crossing",
+    "family": "grid",
+    "title": "周期的に流れる吹雪の谷を待機も使って最速で横断する",
+    "problem": "外周が壁で上辺と下辺に通用口が一つずつある長方形を与える。内部の上下左右の風は毎分一歩進み内壁で周期的に巻き戻る。動いた後の風と重ならず、待機または四近傍移動で反対側へ渡る最短時刻を求める。",
+    "result": "最早到着の絶対時刻。期限ではなく、位相全体に解が無い場合だけ nullopt。",
+    "path": "daily/algorithm/PeriodicBlizzardCrossing.hpp",
+    "aliases": [
+      "AoC2022D24",
+      "Blizzard Basin",
+      "周期障害 往復 時刻剰余"
+    ]
+  },
+  {
+    "id": "schematic-number-contacts",
+    "family": "grid",
+    "title": "図面の各記号に隣接する横書き数値を一度ずつ対応づける",
+    "problem": "数字・空白記号 .・その他の記号からなる盤を与える。各行の最大連続数字列を一つの非負整数と読み、八近傍に各記号がある数値の集合を求める。",
+    "result": "各数値の範囲・値、記号座標ごとの数値IDリスト、どこかの記号に触れる数値の総和。",
+    "path": "daily/algorithm/SchematicNumberContacts.hpp",
+    "aliases": [
+      "AoC2023D03",
+      "Gear Ratios",
+      "エンジン図 記号 数字列の隣接"
+    ]
+  },
+  {
+    "id": "empty-band-galaxy-distances",
+    "family": "grid",
+    "title": "空の行・列を拡幅した後の全点対マンハッタン距離和を求める",
+    "problem": "点を置いた0/1盤で、点のない行・列にだけ正整数F倍の幅を与える。拡幅後のすべての異なる点対のマンハッタン距離の総和を、画像を拡張せずに求める。",
+    "result": "64bitの全点対距離和。上限超過は例外。",
+    "path": "daily/algorithm/EmptyBandGalaxyDistances.hpp",
+    "aliases": [
+      "AoC2023D11",
+      "Cosmic Expansion",
+      "空行拡大 銀河対 マンハッタン距離和"
+    ]
+  }
+]

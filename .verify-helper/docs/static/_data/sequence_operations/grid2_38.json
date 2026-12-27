@@ -1,0 +1,132 @@
+[
+  {
+    "id": "point-quota-bounding-rectangle",
+    "family": "grid",
+    "title": "K点以上を含む軸平行長方形の最小面積と位置を求める",
+    "problem": "格子上の点列とKに対し、境界を含めK個以上の点が入る軸平行長方形の面積を最小化する。重複点は別々に数え、一直線上なら面積0を許す。",
+    "result": "最小面積と閉座標の左上・右下。K個に満たなければ nullopt。",
+    "path": "daily/algorithm/PointQuotaBoundingRectangle.hpp",
+    "aliases": [
+      "ABC075D",
+      "Axis-Parallel Rectangle",
+      "点をK個含む 面積最小"
+    ]
+  },
+  {
+    "id": "nonempty-line-projection",
+    "family": "grid",
+    "title": "空行・空列を消して元座標との対応を返す",
+    "problem": "指定の空白文字しか持たない行・列を盤面からすべて取り除く。残ったセルの順序を保った圧縮盤と、元の行・列へ戻す写像を求める。",
+    "result": "圧縮文字盤と、新しい番号から元の行番号・列番号への昇順配列。全空なら空盤。",
+    "path": "daily/algorithm/NonemptyLineProjection.hpp",
+    "aliases": [
+      "ABC107B",
+      "Grid Compression",
+      "空行 空列 除去 座標復元"
+    ]
+  },
+  {
+    "id": "scaled-disk-lattice-count",
+    "family": "grid",
+    "title": "固定小数で与えた円盤内の整数格子点を丸めず数える",
+    "problem": "中心・半径を共通分母Sの整数分子で与えた閉円盤について、内部または円周上にある整数座標点の数を求める。",
+    "result": "整数の格子点数。円周判定に浮動小数を使わない。",
+    "path": "daily/algorithm/ScaledDiskLatticeCount.hpp",
+    "aliases": [
+      "ABC191D",
+      "Circle Lattice Points",
+      "円 格子点 固定小数 誤差なし"
+    ]
+  },
+  {
+    "id": "line-flip-uniform-rectangle",
+    "family": "grid",
+    "title": "行・列を反転して単色にできる最大長方形を求める",
+    "problem": "0/1盤の任意の行・列を反転できる。反転後にすべて0となる軸平行部分長方形の最大面積と、そのための反転を求める。",
+    "result": "最大長方形（左上・寸法）、および選んだ長方形の行・列に対応する0/1反転表。",
+    "path": "daily/algorithm/LineFlipUniformRectangle.hpp",
+    "aliases": [
+      "ARC081D",
+      "Flip and Rectangles",
+      "行列反転 同色最大矩形"
+    ]
+  },
+  {
+    "id": "quadrant-half-turn-stream",
+    "family": "grid",
+    "title": "縦横の切れ目で四分した各領域の半回転を一括適用する",
+    "problem": "各命令で指定行境界・列境界により盤を四分し、四つの領域をそれぞれ180度回す。命令列をすべて実行した後の盤を求める。",
+    "result": "最終文字盤。各命令で全セルを動かさない。",
+    "path": "daily/algorithm/QuadrantHalfTurnStream.hpp",
+    "aliases": [
+      "ARC153B",
+      "Grid Rotations",
+      "四区画 半回転 行列の分離"
+    ]
+  },
+  {
+    "id": "rook-pawn-separation-capacity",
+    "family": "grid",
+    "title": "互いを攻撃しないルークと上向き歩兵の配置容量を求める",
+    "problem": "N×N盤にA個のルークを置く。ルークの行・列に他の駒を置けず、歩兵の真上に駒を置けない。共存できる歩兵数の最大と、希望個数の具体配置を求める。",
+    "result": "容量は定数時間。復元はルークと歩兵の座標列を返す。",
+    "path": "daily/algorithm/RookPawnSeparationCapacity.hpp",
+    "aliases": [
+      "ARC171A",
+      "No Attacking",
+      "ルーク 歩兵 非攻撃 配置容量"
+    ]
+  },
+  {
+    "id": "wildcard-monotone-trail-union",
+    "family": "grid",
+    "title": "方向ワイルドカードの全単調経路が覆う領域を層別に求める",
+    "problem": "左上から右下へ進む列に D、R、? が与えられる。?を個別に確定した全有効経路のうち、いずれかで訪れるセルの総数と各時刻の到達行範囲を求める。",
+    "result": "可能なら総数と時刻順の閉区間 [最小行,最大行]。条件矛盾なら nullopt。",
+    "path": "daily/algorithm/WildcardMonotoneTrailUnion.hpp",
+    "aliases": [
+      "ARC197A",
+      "Union of Grid Paths",
+      "単調路 ワイルドカード 通過セルの和集合"
+    ]
+  },
+  {
+    "id": "equal-score-path-completion",
+    "family": "grid",
+    "title": "どの右下単調経路でも合計が等しくなる数字盤を補完する",
+    "problem": "0〜9または未定?の長方形盤で、左上から右下へ進む全単調経路の数字の和を同じにできるかを判定し、可能なら具体的に補完する。",
+    "result": "完成盤、すべての経路の共通和、自由に値を選べる対角層数。矛盾なら nullopt。",
+    "path": "daily/algorithm/EqualScorePathCompletion.hpp",
+    "aliases": [
+      "ARC214A",
+      "Same Sum Grid Path",
+      "単調路 同一スコア 反対角線"
+    ]
+  },
+  {
+    "id": "distinct-black-rectangle-outcomes",
+    "family": "grid",
+    "title": "一回の黒長方形塗りでできる異なる盤面数を数える",
+    "problem": "0/1盤の軸平行長方形を高々一回すべて1にする。既に1の部分を余分に塗っただけの結果は同じ盤として、異なる最終状態の数を求める。",
+    "result": "操作なしを含む最終盤の個数。",
+    "path": "daily/algorithm/DistinctBlackRectangleOutcomes.hpp",
+    "aliases": [
+      "ABC475F",
+      "Rectangle Filling",
+      "一回長方形塗り 異なる結果数"
+    ]
+  },
+  {
+    "id": "forward-knight-arrangements",
+    "family": "grid",
+    "title": "二種類の前進ナイト跳躍だけで到達する経路数を求める",
+    "problem": "原点から(1,2)か(2,1)だけで非負格子点(X,Y)へ進む。到達可能性、各跳躍を何回使うか、異なる並べ方の数を求める。",
+    "result": "到達不能なら nullopt。到達可能なら跳躍回数の対と経路数 mod 1000000007。",
+    "path": "daily/algorithm/ForwardKnightArrangements.hpp",
+    "aliases": [
+      "ABC145D",
+      "Knight",
+      "前進二種のナイト 跳躍回数 二項係数"
+    ]
+  }
+]

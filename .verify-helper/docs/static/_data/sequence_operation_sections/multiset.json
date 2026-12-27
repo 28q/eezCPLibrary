@@ -45,7 +45,10 @@
       "bag-repeated-frequency-replacement",
       "bag-shyness-threshold-invitations",
       "bag-prescribed-mex-xor-bag",
-      "bag-factorial-inventory-payment"
+      "bag-factorial-inventory-payment",
+      "bag-balanced-playlist-quota",
+      "bag-modal-course-bundles",
+      "bag-equal-neighbor-count-spectrum"
     ]
   },
   {
@@ -91,7 +94,11 @@
       "bag-quotient-pair-removal-score",
       "bag-paired-bundle-quotients",
       "bag-equal-quotient-remainder-pairs",
-      "bag-pair-sum-residue-total"
+      "bag-pair-sum-residue-total",
+      "bag-optional-pair-distance-sum",
+      "bag-maximum-larger-numerator-remainder",
+      "bag-adversarial-card-supplement",
+      "bag-two-swap-bag-balance"
     ]
   },
   {
@@ -147,7 +154,15 @@
       "bag-reversible-two-ingredient-kits",
       "bag-aggregate-scoreline-allocation",
       "bag-two-domino-label-shelves",
-      "bag-one-item-per-box-relocation"
+      "bag-one-item-per-box-relocation",
+      "bag-proportional-cup-allocation",
+      "bag-two-minimum-capacity-groups",
+      "bag-tolerance-barrel-staves",
+      "bag-square-sum-stack-prefix",
+      "bag-strength-limited-turtle-stack",
+      "bag-balanced-bag-nesting",
+      "bag-distinct-table-team-seating",
+      "bag-balanced-finalist-win-depth"
     ]
   },
   {
@@ -188,7 +203,13 @@
       "bag-divisible-increment-pair",
       "bag-editable-endpoint-quorum",
       "bag-width-two-mean-redistribution",
-      "bag-nearest-divisibility-chain"
+      "bag-nearest-divisibility-chain",
+      "bag-remove-or-train-average",
+      "bag-universal-triangle-copies",
+      "bag-bag-separation-threshold",
+      "bag-rounded-trip-reimbursements",
+      "bag-unit-or-halving-work-fees",
+      "bag-ordered-fractional-cup-fill"
     ]
   },
   {
@@ -235,7 +256,14 @@
       "bag-exact-two-bundle-factory",
       "bag-quantity-dependent-basket",
       "bag-shared-xor-cost-budget",
-      "bag-homogeneous-unit-thresholds"
+      "bag-homogeneous-unit-thresholds",
+      "bag-separated-currency-pair-purchase",
+      "bag-fancy-denomination-payment",
+      "bag-compatible-port-purchases",
+      "bag-least-overpay-distinct-notes",
+      "bag-earliest-exchange-purchases",
+      "bag-prefix-hull-purchase-cost",
+      "bag-absent-bidder-auction"
     ]
   },
   {
@@ -293,7 +321,12 @@
       "bag-diminishing-attraction-harvest",
       "bag-shared-charger-survival",
       "bag-ordered-lot-type-matching",
-      "bag-parallel-target-mixture"
+      "bag-parallel-target-mixture",
+      "bag-replicable-extraction-pattern",
+      "bag-synchronized-half-period",
+      "bag-rotating-priority-print-order",
+      "bag-two-pack-charge-lifetime",
+      "bag-preparation-and-prebuilt-offers"
     ]
   },
   {
@@ -401,7 +434,17 @@
       "bag-house-stone-score",
       "bag-equal-table-draw-schedule",
       "bag-parallel-shelf-search",
-      "bag-one-shared-gift-shop"
+      "bag-one-shared-gift-shop",
+      "bag-two-recipient-maxima-gap",
+      "bag-neighbor-prize-expectation",
+      "bag-complete-task-bonus-budget",
+      "bag-daily-sweet-penalty-curve",
+      "bag-prebid-alternating-draft",
+      "bag-two-and-three-point-line",
+      "bag-bug-budget-line-allocation",
+      "bag-passing-course-hour-allocation",
+      "bag-patient-service-queue-order",
+      "bag-two-session-attendance-split"
     ]
   },
   {
@@ -436,7 +479,12 @@
       "bag-increasing-two-pile-orders",
       "bag-recurring-toy-playtime",
       "bag-modular-draft-equality-game",
-      "bag-compulsory-card-flip-draft"
+      "bag-compulsory-card-flip-draft",
+      "bag-distinct-pile-decrement-game",
+      "bag-longest-leg-majority-removal",
+      "bag-mex-removal-cost-path",
+      "bag-daily-receipt-extrema",
+      "bag-parity-target-removal-game"
     ]
   }
 ]

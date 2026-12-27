@@ -28,7 +28,7 @@ void trees(){for(int t=0;t<720;++t){int n=1+R(10),c=1+R(5);vector<int>p(n,-1),ma
     for(int i=0;i<n;++i){if(i){p[i]=R(i);e.emplace_back(p[i],i);}mark[i]=R(2);type[i]=R(c);}auto g=net(n,e);vector<vector<int>>d;for(int i=0;i<n;++i)d.push_back(distances(g,i));
     if(n<=5){int a=R(n),b=R(n);ck(TwoPassTreePaintingTour::minimum(p,a,b)==paint(g,a,b));}
     auto nearest=NearestCompatibleUpstreamStations::find(p,type,ok);U ways=0;for(int v=0;v<n;++v){int a=p[v];while(a>=0&&!ok[type[v]][type[a]])a=p[a];ck(a==nearest[v]);for(int j=0;j<v;++j){int sum=0;for(int u=0;u<n;++u)if(d[v][u]+d[u][j]==d[v][j])sum+=mark[u];ways+=sum==1;}}ck(TreePathsWithOneInspectionStop::count(p,mark)==ways);
-    
+
     if(n>=3){vector<int>target(15);for(int&x:target)x=2+R(n-2);auto z=DailyLeafDistanceReattachments::build(n,target);auto ed=z.edges;ck(isforest(n,ed)&&ed.size()==size_t(n-1));for(size_t i=0;i<target.size();++i){auto [u,old,to]=z.days[i];if(u>=0){auto it=find_if(ed.begin(),ed.end(),[&](E f){return minmax(f.first,f.second)==minmax(u,old);});ck(it!=ed.end());*it={u,to};}ck(isforest(n,ed));G h=net(n,ed);bool valid=false;for(int x=0;x<n;++x)if(h[x].size()==1){auto dd=distances(h,x);for(int j=0;j<n;++j)if(h[j].size()==1&&dd[j]==target[i])valid=true;}ck(valid);}}
 }}
 void road(){for(int t=0;t<900;++t){int n=1+R(9);vector<int>a(n+1),b(n+1);G h(n+1);for(int v=1;v<=n;++v){a[v]=R(v+1);b[v]=R(n-v+1);}for(int v=1;v<=n;++v)for(int j=v-a[v];j<=v;++j)h[v].push_back(j+b[j]);auto dd=distances(h,n);auto z=JumpAndSlideDepthItinerary::shortest(a,b);ck((!z&&dd[0]<0)||(z&&int(z->size())==dd[0]));if(z){int v=n;for(int j:*z){ck(v-a[v]<=j&&j<=v);v=j+b[j];}ck(v==0);}
