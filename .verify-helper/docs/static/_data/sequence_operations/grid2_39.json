@@ -1,0 +1,132 @@
+[
+  {
+    "id": "swapped-transpose-matrix-view",
+    "family": "grid",
+    "title": "行交換・列交換・転置を受ける行列の現在座標と元座標を相互変換する",
+    "problem": "長方形行列に行交換・列交換・転置を順次適用する。全セルを動かさず、指定の現在セルがどの元セルか、また元セルが今どこにあるかを求める。",
+    "result": "双方向座標写像、現在の高さ・幅。",
+    "path": "daily/algorithm/SwappedTransposeMatrixView.hpp",
+    "aliases": [
+      "PAST202005I",
+      "行列操作",
+      "lazy row column swaps transpose"
+    ]
+  },
+  {
+    "id": "ordered-digit-field-route",
+    "family": "grid",
+    "title": "同じ番号が複数ある格子で指定順に印を踏む最短距離を求める",
+    "problem": "障害物のない文字格子で印列の最初の印から開始し、次の各印を順に少なくとも一度踏む。どの同名セルを使うか選び、上下左右に進む最小歩数を求める。",
+    "result": "最小歩数。必要な印がなければ nullopt。",
+    "path": "daily/algorithm/OrderedDigitFieldRoute.hpp",
+    "aliases": [
+      "PAST202004H",
+      "1-9 Move Problem",
+      "マンハッタン距離変換 順番"
+    ]
+  },
+  {
+    "id": "mirror-row-letter-selection",
+    "family": "grid",
+    "title": "各行から一文字ずつ取り辞書順最小の回文と選択列を返す",
+    "problem": "文字格子の各行から一つずつ文字を選び、上から順に連結して回文を作る。可能ならバイトの昇順で辞書順最小の回文と各行で選んだ列を求める。",
+    "result": "回文と各行の列番号、作れなければ nullopt。",
+    "path": "daily/algorithm/MirrorRowLetterSelection.hpp",
+    "aliases": [
+      "PAST202005F",
+      "Palindrome",
+      "各行から選ぶ 回文"
+    ]
+  },
+  {
+    "id": "upward-activation-grid-route",
+    "family": "grid",
+    "title": "任意長の上昇だけ開始料が掛かる格子の最安経路を求める",
+    "problem": "各横辺の両向き費用と下辺の片向き費用を与える。上方向だけ、連続距離Dの移動を開始料Aと一歩料Bの合計A+BDで行えるとき、始点から終点までの最小費用を求める。",
+    "result": "最小費用。全辺非負。",
+    "path": "daily/algorithm/UpwardActivationGridRoute.hpp",
+    "aliases": [
+      "ZONE2021E",
+      "Sneaking",
+      "上昇モード 二層Dijkstra"
+    ]
+  },
+  {
+    "id": "unequal-neighbor-rank-canvas",
+    "family": "grid",
+    "title": "八近傍でより小さい数とより大きい数が同数でない順位盤を構成する",
+    "problem": "縦横2以上の盤面を1からHWまでの相異なる順位で埋める。各セルの周囲八方向の盤内セルについて、そのセルより順位が小さい個数と大きい個数が異なる配置を返す。",
+    "result": "条件を充たす順位行列。",
+    "path": "daily/algorithm/UnequalNeighborRankCanvas.hpp",
+    "aliases": [
+      "ARC142B",
+      "Minimize Ordering",
+      "eight neighbors rank inequality"
+    ]
+  },
+  {
+    "id": "no-monochrome-corners-palette",
+    "family": "grid",
+    "title": "同色の四隅を作らない25色以下の格子を構成する",
+    "problem": "指定された高さと幅の盤面を25色以下で塗り、どの相異なる二行・二列を選んでも四隅がすべて同色にはならないようにする。",
+    "result": "条件を満たす1始まりの色番号の行列。",
+    "path": "daily/algorithm/NoMonochromeCornersPalette.hpp",
+    "aliases": [
+      "ARC140E",
+      "Not Equal Rectangle",
+      "単色長方形を避ける 色構成"
+    ]
+  },
+  {
+    "id": "square-full-side-contact-limit",
+    "family": "grid",
+    "title": "同じ正方形を重ねずに置くとき辺全体が一致する対数を最大化する",
+    "problem": "同じ大きさの正方形N枚を平面に重ならず置く。角や辺の一部分だけでなく、一辺全体が一致する正方形対の最大個数と最適な配置寸法を求める。",
+    "result": "最大対数、配置の幅・完全に詰めた行数・最後の端数行の長さ。",
+    "path": "daily/algorithm/SquareFullSideContactLimit.hpp",
+    "aliases": [
+      "ARC224B",
+      "Square Tiles",
+      "最大共有辺 長方形に近い配置"
+    ]
+  },
+  {
+    "id": "cross-diagonal-swap-layout",
+    "family": "grid",
+    "title": "行・列の並べ替えで二本の対角線だけに印を集める",
+    "problem": "奇数次の二値正方形行列の行と列を自由に交換できる。主対角線と反対対角線上のセルだけが1となる配置にできるか判定し、可能なら行と列の順序を返す。",
+    "result": "元行・元列の新しい順序、または nullopt。",
+    "path": "daily/algorithm/CrossDiagonalSwapLayout.hpp",
+    "aliases": [
+      "KickStart2017CXsquared",
+      "X Squared",
+      "行列並べ替え X字"
+    ]
+  },
+  {
+    "id": "binary-retiling-cost",
+    "family": "grid",
+    "title": "二色盤の隣接交換と一マス反転を併用する最小費用を求める",
+    "problem": "二色の出発盤と目標盤が与えられる。一マスの色を反転する費用F、上下左右に隣接する二セルを交換する費用Sのもとで、目標と一致させる最小費用を求める。",
+    "result": "正確な最小費用。反転だけ・交換だけに固定しない。",
+    "path": "daily/algorithm/BinaryRetilingCost.hpp",
+    "aliases": [
+      "GCJ2021R2Retiling",
+      "Retiling",
+      "盤面 交換と反転の混合"
+    ]
+  },
+  {
+    "id": "box-lattice-triangle-area",
+    "family": "grid",
+    "title": "長方形内に指定の面積をもつ格子三角形を構成する",
+    "problem": "横幅W・高さHの閉長方形に含まれる三つの格子点を選び、三角形の面積の二倍を正整数Aに一致させる。",
+    "result": "三頂点の整数座標、または nullopt。",
+    "path": "daily/algorithm/BoxLatticeTriangleArea.hpp",
+    "aliases": [
+      "GCJ2008R2TriangleAreas",
+      "Triangle Areas",
+      "指定面積 三角形 格子点"
+    ]
+  }
+]
