@@ -129,7 +129,12 @@
       "conditional-tree-cycle-length-between-terminals",
       "smallest-diameter-network-with-given-leaves",
       "radius-limited-service-forest-cuts",
-      "prune-to-uniform-leaf-depth"
+      "prune-to-uniform-leaf-depth",
+      "one-reattachment-daily-leaf-distance",
+      "two-pass-tree-painting-tour",
+      "tree-paths-with-one-inspection-stop",
+      "nearest-compatible-upstream-stations",
+      "one-way-class-downgrade-counts"
     ]
   },
   {
@@ -370,7 +375,9 @@
       "fewest-successor-edits-for-one-root",
       "shortest-cycle-of-overlapping-route-masks",
       "spanning-network-with-unit-price-upgrades",
-      "cycle-with-least-bottleneck-edge"
+      "cycle-with-least-bottleneck-edge",
+      "common-acyclic-road-augmentations",
+      "zero-fare-interchange-zone-matrix"
     ]
   },
   {
@@ -456,7 +463,9 @@
       "minimum-reversals-cost-to-orient-ring",
       "all-pairs-journey-totals-after-retirements",
       "bounded-length-collective-inspection-walks",
-      "lowest-station-threshold-for-long-walk"
+      "lowest-station-threshold-for-long-walk",
+      "three-edge-journey-station-score",
+      "maximum-route-label-multiplicity"
     ]
   },
   {
@@ -497,7 +506,8 @@
       "no-passing-constant-cruise-speed",
       "equal-arrival-no-wait-dag-meeting",
       "alternating-expanding-phase-particle-removals",
-      "moving-lane-frontline-observation"
+      "moving-lane-frontline-observation",
+      "jump-and-slide-depth-itinerary"
     ]
   }
 ]
