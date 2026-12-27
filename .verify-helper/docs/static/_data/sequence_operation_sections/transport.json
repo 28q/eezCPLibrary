@@ -134,7 +134,11 @@
       "two-pass-tree-painting-tour",
       "tree-paths-with-one-inspection-stop",
       "nearest-compatible-upstream-stations",
-      "one-way-class-downgrade-counts"
+      "one-way-class-downgrade-counts",
+      "far-neighbor-connectivity-profile",
+      "uniform-layer-branching-depot-center",
+      "tree-road-colors-with-exempt-stations",
+      "prefix-fare-covered-by-route-credit"
     ]
   },
   {
@@ -266,7 +270,8 @@
       "adversarial-prize-erasure-tree-descent",
       "alternating-tree-path-median-game",
       "leashed-pair-required-tree-tour",
-      "alternating-monotone-marble-game"
+      "alternating-monotone-marble-game",
+      "terminating-one-offset-itinerary-edits"
     ]
   },
   {
@@ -377,7 +382,9 @@
       "spanning-network-with-unit-price-upgrades",
       "cycle-with-least-bottleneck-edge",
       "common-acyclic-road-augmentations",
-      "zero-fare-interchange-zone-matrix"
+      "zero-fare-interchange-zone-matrix",
+      "complete-directions-without-road-cycles",
+      "retire-single-ring-road-minimize-diameter"
     ]
   },
   {
@@ -465,7 +472,10 @@
       "bounded-length-collective-inspection-walks",
       "lowest-station-threshold-for-long-walk",
       "three-edge-journey-station-score",
-      "maximum-route-label-multiplicity"
+      "maximum-route-label-multiplicity",
+      "last-departure-during-transit-blackout",
+      "partition-road-edges-into-two-hop-trips",
+      "budgeted-dag-showplace-itinerary"
     ]
   },
   {
