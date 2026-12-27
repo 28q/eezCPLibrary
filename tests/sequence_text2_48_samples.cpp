@@ -1,0 +1,16 @@
+#include "../daily/string/DocumentIndexesAndLiteralRecords.hpp"
+#include <iostream>
+#include <sstream>
+using namespace eez::daily;using S=std::string;using V=std::vector<S>;
+int main(int narg,char**v){if(narg!=2)return 1;S id=v[1],s,t;int n,k;
+if(id=="UVa11233"){std::cin>>n>>k;std::map<S,S>ir;while(n--){std::cin>>s>>t;ir[s]=t;}while(k--){std::cin>>s;std::cout<<inflect_deli_plural(s,ir)<<'\n';}}
+else if(id=="UVa11111"){while(std::getline(std::cin,s)){std::istringstream in(s);std::int64_t x;std::vector<std::int64_t> a;while(in>>x)a.push_back(x);std::cout<<(invalid_capacity_nesting_position(a)?":-( Try again.":":-) Matrioshka!")<<'\n';}}
+else if(id=="UVa230"){std::vector<std::pair<S,S>> b;while(std::getline(std::cin,s)&&s!="END"){auto at=s.find("\" by ");b.emplace_back(s.substr(at+5),s.substr(0,at+1));}BatchedBookReshelving shelf(b);while(std::getline(std::cin,s)&&s!="END"){if(s.starts_with("BORROW "))shelf.borrow(s.substr(7));else if(s.starts_with("RETURN "))shelf.return_book(s.substr(7));else{for(auto&p:shelf.shelve())std::cout<<"Put "<<p.title<<(p.after?" after "+*p.after:" first")<<'\n';std::cout<<"END\n";}}}
+else if(id=="UVa1597"){std::cin>>n;std::getline(std::cin,s);std::vector<V>docs(n);for(auto&doc:docs)while(std::getline(std::cin,s)&&s!="**********")doc.push_back(s);TermDocumentLines idx(docs);std::cin>>k;std::getline(std::cin,s);while(k--){std::getline(std::cin,s);std::istringstream is(s);S a,b,c;is>>a>>b>>c;auto mode=TermDocumentQuery::contains;if(a=="NOT"){a=b;mode=TermDocumentQuery::excludes;}else if(b=="AND")mode=TermDocumentQuery::both;else if(b=="OR")mode=TermDocumentQuery::either;auto res=idx.query(mode,a,c);if(res.empty())std::cout<<"Sorry, I found nothing.\n";bool start=true;for(auto&[j,ls]:res){if(!start)std::cout<<"----------\n";start=false;for(auto l:ls)std::cout<<docs[j][l]<<'\n';}std::cout<<"==========\n";}}
+else if(id=="UVa10293"){V w;while(std::getline(std::cin,s)){if(s=="#"){for(auto&[l,c]:joined_word_length_histogram(w))std::cout<<l<<' '<<c<<'\n';w.clear();std::cout<<'\n';}else w.push_back(s);}}
+else if(id=="UVa10785"){std::cin>>n;for(int j=1;j<=n;++j){std::cin>>k;std::cout<<"Case "<<j<<": "<<least_alternating_name_by_letter_values(k)<<'\n';}}
+else if(id=="UVa489"){while(std::cin>>n&&n>=0){std::cin>>s>>t;auto r=replay_literal_letter_guesses(s,t);std::cout<<"Round "<<n<<'\n'<<(r.result==LiteralGuessResult::complete?"You win.":r.result==LiteralGuessResult::exhausted?"You lose.":"You chickened out.")<<'\n';}}
+else if(id=="UVa123"){std::set<S>ignore;while(std::getline(std::cin,s)&&s!="::")ignore.insert(s);V titles;while(std::getline(std::cin,s))titles.push_back(s);for(auto&r:keyword_in_context_title_index(titles,ignore))std::cout<<r.line<<'\n';}
+else if(id=="UVa1592"){while(std::cin>>n>>k){std::getline(std::cin,s);std::vector<V> rows(n);for(auto&r:rows){std::getline(std::cin,s);std::istringstream ss(s);while(std::getline(ss,t,','))r.push_back(t);if(!s.empty()&&s.back()==',')r.emplace_back();}auto c=find_repeated_pair_of_table_fields(rows);if(!c)std::cout<<"YES\n";else std::cout<<"NO\n"<<c->row1+1<<' '<<c->row2+1<<'\n'<<c->col1+1<<' '<<c->col2+1<<'\n';}}
+else if(id=="UVa1588"){while(std::cin>>s>>t)std::cout<<minimum_width_of_sliding_tooth_strips(s,t).width<<'\n';}
+else {return 1;}}

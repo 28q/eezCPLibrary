@@ -1,0 +1,93 @@
+{
+  "UVa11233": {
+    "url": "https://onlinejudge.org/external/112/11233.pdf",
+    "cases": [
+      [
+        "3 7\nrice rice\nspaghetti spaghetti\noctopus octopi\nrice\nlobster\nspaghetti\nstrawberry\noctopus\npeach\nturkey",
+        "rice\nlobsters\nspaghetti\n\n\nstrawberries\noctopi\npeaches\nturkeys"
+      ]
+    ]
+  },
+  "UVa11111": {
+    "url": "https://onlinejudge.org/external/111/11111.pdf",
+    "cases": [
+      [
+        "-9 -7 -2 2 -3 -2 -1 1 2 3 7 9\n-9 -7 -2 2 -3 -1 -2 2 1 3 7 9\n-9 -7 -2 2 -3 -1 -2 3 2 1 7 9\n-100 -50 -6 6 50 100\n-100 -50 -6 6 45 100\n-10 -5 -2 2 5 -4 -3 3 4 10\n-9 -5 -2 2 5 -4 -3 3 4 9",
+        ":-) Matrioshka!\n:-( Try again.\n:-( Try again.\n:-) Matrioshka!\n:-( Try again.\n:-) Matrioshka!\n:-( Try again."
+      ]
+    ]
+  },
+  "UVa230": {
+    "url": "https://onlinejudge.org/external/2/230.pdf",
+    "cases": [
+      [
+        "\"The Canterbury Tales\" by Chaucer, G.\n\"Algorithms\" by Sedgewick, R.\n\"The C Programming Language\" by Kernighan, B. and Ritchie, D.\nEND\nBORROW \"Algorithms\"\nBORROW \"The C Programming Language\"\nRETURN \"Algorithms\"\nRETURN \"The C Programming Language\"\nSHELVE\nEND",
+        "Put \"The C Programming Language\" after \"The Canterbury Tales\"\nPut \"Algorithms\" after \"The C Programming Language\"\nEND"
+      ]
+    ]
+  },
+  "UVa1597": {
+    "url": "https://onlinejudge.org/external/15/1597.pdf",
+    "cases": [
+      [
+        "4\nx x, x, x x x\nx x x x x (1) x,\nx x x x, x x x,\nx (2) x x x x x, x x x\nx x, x x,\nx x x x x x x\nx x x x security\nx x x x x security\nx x.\n**********\nx x, x x x x\nx x x x books. x x\nx x computer x x x x\nx. x x x x x x\nx x-x x x x x\nx x x, x x x x\nx. Books x x x x x x\nx x\n**********\nx x x (x.x., x x\nx x x x x x\ncomputer x) x x x x\nx x x security, x\nx x protected x x x\nx x x x x. x\nx x x x x x\nx x x x x\nx x x\n**********\nx x very very very x!\nx x x?\n**********\n6\ncomputer\nbooks AND computer\nbooks OR protected\nNOT security\nvery\nslick",
+        "x x computer x x x x\n----------\ncomputer x) x x x x\n==========\n\n\nx x x x books. x x\nx x computer x x x x\nx. Books x x x x x x\n==========\nx x x x books. x x\nx. Books x x x x x x\n----------\nx x protected x x x\n==========\nx x, x x x x\nx x x x books. x x\nx x computer x x x x\nx. x x x x x x\nx x-x x x x x\nx x x, x x x x\nx. Books x x x x x x\nx x\n----------\nx x very very very x!\nx x x?\n==========\nx x very very very x!\n==========\nSorry, I found nothing.\n=========="
+      ]
+    ],
+    "fixture_note": "Official rows and six queries; non-query words anonymized. Separator set to statement-mandated ten dashes."
+  },
+  "UVa10293": {
+    "url": "https://onlinejudge.org/external/102/10293.pdf",
+    "cases": [
+      [
+        "This is fun-\nny! Mr.P and I've never seen\nthis ice-cream flavour\nbefore.Crazy eh?\n#\nThis is fun-\nny! Mr.P and I've never seen\nthis ice-cream flavour\nbefore.Crazy eh?\n#",
+        "1 1\n2 3\n3 2\n4 3\n5 3\n6 1\n7 1\n8 1\n\n1 1\n\n\n2 3\n3 2\n4 3\n5 3\n6 1\n7 1\n8 1"
+      ]
+    ]
+  },
+  "UVa10785": {
+    "url": "https://onlinejudge.org/external/107/10785.pdf",
+    "cases": [
+      [
+        "3\n1\n5\n5",
+        "Case 1: A\nCase 2: AJAJA\nCase 3: AJAJA"
+      ]
+    ]
+  },
+  "UVa489": {
+    "url": "https://onlinejudge.org/external/4/489.pdf",
+    "cases": [
+      [
+        "1\ncheese\nchese\n2\ncheese\nabcdefg\n3\ncheese\nabcdefgij\n-1",
+        "Round 1\nYou win.\nRound 2\nYou chickened out.\nRound 3\nYou lose."
+      ]
+    ]
+  },
+  "UVa123": {
+    "url": "https://onlinejudge.org/external/1/123.pdf",
+    "cases": [
+      [
+        "is\nthe\nof\nand\nas\na\nbut\n::\nDescent of Man\nThe Ascent of Man\nThe Old Man and The Sea\nA Portrait of The Artist As a Young Man\nA Man is a Man but Bubblesort IS A DOG",
+        "a portrait of the ARTIST as a young man\nthe ASCENT of man\na man is a man but BUBBLESORT is a dog\nDESCENT of man\na man is a man but bubblesort is a DOG\ndescent of MAN\nthe ascent of MAN\nthe old MAN and the sea\na portrait of the artist as a young MAN\na MAN is a man but bubblesort is a dog\na man is a MAN but bubblesort is a dog\nthe OLD man and the sea\na PORTRAIT of the artist as a young man\nthe old man and the SEA\na portrait of the artist as a YOUNG man"
+      ]
+    ]
+  },
+  "UVa1592": {
+    "url": "https://onlinejudge.org/external/15/1592.pdf",
+    "cases": [
+      [
+        "3 3\nHow to compete in ACM ICPC,Peter,peter@neerc.ifmo.ru\nHow to win ACM ICPC,Michael,michael@neerc.ifmo.ru\nNotes from ACM ICPC champion,Michael,michael@neerc.ifmo.ru\n2 3\n1,Peter,peter@neerc.ifmo.ru\n2,Michael,michael@neerc.ifmo.ru",
+        "NO\n2 3\n2 3\nYES"
+      ]
+    ]
+  },
+  "UVa1588": {
+    "url": "https://onlinejudge.org/external/15/1588.pdf",
+    "cases": [
+      [
+        "2112112112\n2212112\n12121212\n21212121\n2211221122\n21212",
+        "10\n8\n15"
+      ]
+    ]
+  }
+}

@@ -85,7 +85,11 @@
       "text-count-dyck-words-containing-bracket-literal",
       "text-minimum-letter-changes-to-eliminate-all-nontrivial-palindromes",
       "text-maintain-valid-dyck-walk-on-bracket-line",
-      "text-sum-all-factor-costs-to-balance-by-right-rotation-or-insertion"
+      "text-sum-all-factor-costs-to-balance-by-right-rotation-or-insertion",
+      "text-wrap-digits-to-match-their-nesting-depths",
+      "text-expect-palindromes-along-random-single-erasures",
+      "text-validate-nested-capacity-token-records",
+      "text-make-palindrome-by-mirroring-interior-end-segments"
     ]
   },
   {
@@ -144,7 +148,12 @@
       "text-fewest-binary-power-five-word-pieces",
       "text-count-positive-decimal-words-from-allowed-digits-below-bound",
       "text-normalize-decimal-scientific-and-plain-spellings",
-      "text-sum-run-together-prices-with-dot-grouping"
+      "text-sum-run-together-prices-with-dot-grouping",
+      "text-minimize-numeral-over-injective-digit-assignments",
+      "text-successor-concatenation-of-increasing-neighbor-integers",
+      "text-select-digit-in-growing-prefix-number-tape",
+      "text-find-smallest-base-with-radix-minus-one-divisibility",
+      "text-repair-decimal-sum-equality-by-relocating-one-digit"
     ]
   },
   {
@@ -181,7 +190,17 @@
       "text-nearest-earlier-word-under-end-only-edits",
       "text-choose-cyclic-alphabet-for-fewest-passes",
       "text-count-hyphenated-words-across-text-chunk-boundaries",
-      "text-insert-one-key-to-maximize-neighbor-transition-typing-score"
+      "text-insert-one-key-to-maximize-neighbor-transition-typing-score",
+      "text-compare-random-and-optimal-keyboard-occurrence-counts",
+      "text-type-on-duplicate-key-strip-with-free-start",
+      "text-enumerate-single-stack-transcriptions-between-words",
+      "text-align-ragged-token-lines-with-minimal-padding",
+      "text-lay-out-sorted-names-column-major-with-a-line-cap",
+      "text-batch-reshelve-returned-titles-by-current-predecessor",
+      "text-replay-fixed-target-letter-guess-record",
+      "text-select-longest-typeable-words-by-available-finger-keysets",
+      "text-aggregate-directory-sizes-from-repeated-textual-listings",
+      "text-replay-ordered-batch-moves-of-labeled-text-stacks"
     ]
   },
   {
@@ -361,7 +380,17 @@
       "text-assign-distinct-team-names-with-collective-primary-ban",
       "text-stable-sort-fixed-width-words-under-alternating-collation",
       "text-minimize-distinct-word-endings-in-bounded-length-partition",
-      "text-assemble-target-from-multiple-source-factors-at-least-two"
+      "text-assemble-target-from-multiple-source-factors-at-least-two",
+      "text-query-dictionary-with-per-position-letter-sets",
+      "text-maximize-prefix-length-sum-of-equal-sized-word-groups",
+      "text-sum-word-frequency-products-over-dictionary-phrases",
+      "text-minimize-shared-vocabulary-of-two-sentence-languages",
+      "text-find-dictionary-words-with-endpoints-fixed-and-interior-scrambled",
+      "text-rank-lines-by-whole-ascii-keyword-occurrences",
+      "text-index-document-lines-for-fixed-boolean-word-queries",
+      "text-create-keyword-in-context-title-index",
+      "text-find-rows-agreeing-in-two-table-fields",
+      "text-unrank-word-in-intersection-of-column-alphabets"
     ]
   },
   {
@@ -406,7 +435,21 @@
       "text-match-complement-alphabets-for-question-and-star",
       "text-group-preorder-arity-forest-labels-by-depth",
       "text-shortest-flat-decimal-count-and-repeat-block-code",
-      "text-profile-word-runs-by-nested-parenthesis-depth"
+      "text-profile-word-runs-by-nested-parenthesis-depth",
+      "text-beat-periodic-opponents-with-one-rps-program",
+      "text-unrank-binary-words-with-short-interval-popcounts",
+      "text-recode-postfix-tree-as-reverse-breadth-first",
+      "text-histogram-word-lengths-with-line-break-hyphenation",
+      "text-encode-uppercase-word-by-consonant-sound-runs",
+      "text-compare-full-report-and-its-decimal-digit-stream",
+      "text-sum-publication-cost-per-literal-byte",
+      "text-complete-two-si-prefixed-power-voltage-current-fields",
+      "text-scan-nested-groups-with-cancellable-garbage-runs",
+      "text-compare-nested-integer-packets-with-singleton-promotion",
+      "text-decode-and-requote-literal-hexadecimal-byte-escapes",
+      "text-measure-expansion-of-length-delimited-source-markers",
+      "text-translate-decimal-digits-to-and-from-braille-cells",
+      "text-sum-well-formed-short-multiply-tokens-in-noise"
     ]
   },
   {
@@ -495,7 +538,10 @@
       "text-minimum-fixed-ascii-format-and-run-repair-edits",
       "text-least-word-having-given-per-position-previous-frequency",
       "text-minimum-flips-for-each-exact-overlapping-pattern-count",
-      "text-find-letter-permutation-bounding-entire-relabelled-word"
+      "text-find-letter-permutation-bounding-entire-relabelled-word",
+      "text-count-independent-copy-from-neighbor-spellings",
+      "text-inflect-literal-dictionary-plurals-with-exceptions",
+      "text-minimize-alternating-name-values-with-per-class-caps"
     ]
   },
   {
@@ -570,7 +616,9 @@
       "text-greatest-word-under-equal-neighbor-promotions",
       "text-find-a-factor-violating-full-alphabet-frequency-balance",
       "text-shorten-by-repainting-and-merging-equal-letter-pairs",
-      "text-solve-even-versus-odd-substring-take-scoring-game"
+      "text-solve-even-versus-odd-substring-take-scoring-game",
+      "text-equalize-many-word-runs-by-neighbor-replication",
+      "text-count-wildcard-rows-with-prescribed-damaged-run-lengths"
     ]
   },
   {
@@ -608,7 +656,9 @@
       "text-locate-a-repeated-word-in-another-finite-repetition",
       "text-transfer-two-stack-tops-to-break-equal-neighbors",
       "text-replay-alphabetically-increasing-deque-insertions",
-      "text-least-word-after-exactly-k-reverse-or-mirror-append-steps"
+      "text-least-word-after-exactly-k-reverse-or-mirror-append-steps",
+      "text-minimize-width-of-overlapping-height-two-strips",
+      "text-cross-two-marked-phrase-spans-into-a-second-line"
     ]
   }
 ]

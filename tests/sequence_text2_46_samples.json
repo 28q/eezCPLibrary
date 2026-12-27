@@ -1,0 +1,94 @@
+{
+  "all_your_base": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2009/round_1c/all_your_base/problem_statement",
+    "cases": [
+      [
+        "3\n11001001\ncats\nzig",
+        "Case #1: 201\nCase #2: 75\nCase #3: 11"
+      ]
+    ]
+  },
+  "alien_language": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2009/qualification_round/alien_language/problem_statement",
+    "cases": [
+      [
+        "3 5 4\nabc\nbca\ndac\ndbc\ncba\n(ab)(bc)(ca)\nabc\n(abc)(abc)(abc)\n(zyx)bc",
+        "Case #1: 2\nCase #2: 1\nCase #3: 3\nCase #4: 0"
+      ]
+    ]
+  },
+  "the_repeater": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2014/round_1b/the_repeater/problem_statement",
+    "cases": [
+      [
+        "5\n2\nmmaw\nmaw\n2\ngcj\ncj\n3\naaabbb\nab\naabb\n2\nabc\nabc\n3\naabc\nabbc\nabcc",
+        "Case #1: 1\nCase #2: Fegla Won\nCase #3: 4\nCase #4: 0\nCase #5: 3"
+      ]
+    ]
+  },
+  "typewriter_monkey": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2015/round_1c/typewriter_monkey/problem_statement",
+    "cases": [
+      [
+        "5\n7 6 6\nBANANAS\nMONKEY\n2 3 4\nAA\nAAA\n2 1 2\nAB\nB\n6 2 2\nGOOGLE\nGO\n26 11 100\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nROSENCRANTZ",
+        "Case #1: 0.000000\nCase #2: 0.000000\nCase #3: 1.000000\nCase #4: 0.888889\nCase #5: 9.000000"
+      ]
+    ],
+    "official_before_numeric_rounding": "Case #1: 0.0\nCase #2: 0.0\nCase #3: 1.0\nCase #4: 0.8888889\nCase #5: 9.0"
+  },
+  "robot_programming_strategy": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2019/round_1c/robot_programming_strategy/problem_statement",
+    "cases": [
+      [
+        "3\n1\nRS\n3\nR\nP\nS\n7\nRS\nRS\nRS\nRS\nRS\nRS\nRS",
+        "Case #1: POSSIBLE\nCase #2: IMPOSSIBLE\nCase #3: POSSIBLE"
+      ]
+    ],
+    "official_before_witness_validation": "Case #1: RSRSRSP\nCase #2: IMPOSSIBLE\nCase #3: P"
+  },
+  "nesting_depth": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2020/qualification_round/nesting_depth/problem_statement",
+    "cases": [
+      [
+        "4\n0000\n101\n111000\n1",
+        "Case #1: 0000\nCase #2: (1)0(1)\nCase #3: (111)000\nCase #4: (1)"
+      ]
+    ]
+  },
+  "roaring_years": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2021/round_1c/roaring_years/problem_statement",
+    "cases": [
+      [
+        "4\n2020\n2021\n68000\n101",
+        "Case #1: 2021\nCase #2: 2122\nCase #3: 78910\nCase #4: 123"
+      ]
+    ]
+  },
+  "lazy_spelling_bee": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/kickstart/2015/round_e/lazy_spelling_bee/problem_statement",
+    "cases": [
+      [
+        "4\nag\naa\nabcde\nx",
+        "Case #1: 4\nCase #2: 1\nCase #3: 108\nCase #4: 1"
+      ]
+    ]
+  },
+  "bundling": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/kickstart/2020/round_a/bundling/problem_statement",
+    "cases": [
+      [
+        "2\n2 2\nKICK\nSTART\n8 2\nG\nG\nGO\nGO\nGOO\nGOO\nGOOO\nGOOO",
+        "Case #1: 0\nCase #2: 10"
+      ]
+    ]
+  },
+  "touchbar_typing": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/kickstart/2022/round_d/touchbar_typing/problem_statement",
+    "cases": [
+      [
+        "2\n5\n1 2 3 2 1\n3\n1 2 3\n3\n1 1 1\n2\n2 1",
+        "Case #1: 4\nCase #2: 0"
+      ]
+    ]
+  }
+}
