@@ -111,7 +111,21 @@
       "hypothetical-single-line-fare-paths",
       "tree-service-neighborhood-size-distribution",
       "same-line-terminal-distance-totals",
-      "limited-disjoint-prize-rail-paths"
+      "limited-disjoint-prize-rail-paths",
+      "leaf-joined-depot-star-partition",
+      "connected-tree-regions-with-monochrome-leaves",
+      "bracket-path-attendance-purchases",
+      "leaf-departures-until-target-station",
+      "expected-unmarked-hubs-in-seed-subtree",
+      "largest-uniform-two-level-depot",
+      "partition-stations-into-equal-vertex-paths",
+      "tree-route-xor-bit-pair-profile",
+      "partially-painted-adjacent-tree-stations",
+      "first-visit-weighted-tree-service-tour",
+      "subtree-depth-rearrangeable-station-labels",
+      "centers-of-all-rooted-depot-subtrees",
+      "maximum-disjoint-whole-depot-subtrees",
+      "root-shortcut-coverage-within-two-hops"
     ]
   },
   {
@@ -148,7 +162,11 @@
       "fair-front-requeue-survival",
       "ordered-train-coupling-yard",
       "best-arrival-before-window-close",
-      "tied-interview-server-possibilities"
+      "tied-interview-server-possibilities",
+      "turnaround-two-depot-train-stocks",
+      "cyclic-group-capacity-rides",
+      "priority-prefix-service-lineup",
+      "last-uninvited-group-dispatch"
     ]
   },
   {
@@ -204,7 +222,11 @@
       "subtree-coin-decay-harvest",
       "one-time-coins-directed-tour",
       "minimum-frustration-delivery-order",
-      "best-no-worse-gift-redistribution"
+      "best-no-worse-gift-redistribution",
+      "concave-fare-reassignment-loss",
+      "circular-capacity-unit-handoff-loss",
+      "minimum-total-minimax-freight-pairing",
+      "spacetime-one-shot-pickups"
     ]
   },
   {
@@ -329,7 +351,18 @@
       "interval-induced-forest-component-total",
       "random-road-endpoint-load-averaging",
       "random-paired-terminal-component-expectation",
-      "monotone-successor-station-labelings"
+      "monotone-successor-station-labelings",
+      "unique-farthest-labeled-network-count",
+      "irredundant-positive-road-metric",
+      "reachable-contact-candidates-after-exclusions",
+      "single-road-additions-preserving-bipartiteness",
+      "interval-hub-network-spanning-cost",
+      "minimum-station-closures-for-prefix-reach",
+      "uniform-successors-station-colors",
+      "mutual-reach-depot-installations",
+      "single-company-connectivity-query-counts",
+      "fewest-successor-edits-for-one-root",
+      "shortest-cycle-of-overlapping-route-masks"
     ]
   },
   {
@@ -405,7 +438,15 @@
       "time-and-weight-increasing-road-chain",
       "flat-fare-local-taxi-relays",
       "smallest-concatenated-road-number",
-      "shortest-commute-passenger-coverage"
+      "shortest-commute-passenger-coverage",
+      "line-shortcut-distance-histogram",
+      "fixed-length-journeys-with-forbidden-roads",
+      "one-way-transfer-exit-on-line",
+      "dag-route-total-benefit-to-price",
+      "cyclic-journey-counts-with-sparse-exits",
+      "earliest-arrivals-backward-time-flights",
+      "minimum-reversals-cost-to-orient-ring",
+      "all-pairs-journey-totals-after-retirements"
     ]
   },
   {
@@ -437,7 +478,16 @@
       "toggle-portal-line-crossing",
       "uniform-jump-power-to-reach-all",
       "deadline-chick-overtake-assists",
-      "implicit-binary-station-navigation"
+      "implicit-binary-station-navigation",
+      "circular-one-time-prize-walk-balance",
+      "cyclic-successor-walk-prize-budget",
+      "vine-reach-with-inherited-swing",
+      "last-visitors-to-circular-stations",
+      "limited-late-section-accelerations",
+      "no-passing-constant-cruise-speed",
+      "equal-arrival-no-wait-dag-meeting",
+      "alternating-expanding-phase-particle-removals",
+      "moving-lane-frontline-observation"
     ]
   }
 ]
