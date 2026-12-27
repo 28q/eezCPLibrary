@@ -24,7 +24,9 @@
       "repeated-wildcard-uniform-flip-total",
       "upper-bounded-xor-sum-choice",
       "pairwise-xor-collapse-queries",
-      "separated-or-selection-score"
+      "separated-or-selection-score",
+      "selected-subarray-sum-bit-and",
+      "carry-free-window-starts"
     ]
   },
   {
@@ -81,7 +83,13 @@
       "window-top-frequency-weight",
       "ordered-width-window-picks",
       "disjoint-target-sum-intervals",
-      "endpoint-difference-max-sum"
+      "endpoint-difference-max-sum",
+      "equal-maximum-endpoint-intervals",
+      "one-squared-term-max-subarray",
+      "activation-run-last-times",
+      "fixed-extrema-window-starts",
+      "range-disjoint-pair-triple-stats",
+      "weighted-fixed-span-coverage"
     ]
   },
   {
@@ -122,7 +130,10 @@
       "bounded-replacements-common-mirror-sum",
       "endpoint-absolute-difference-overwrite-max",
       "uniform-single-overwrite-expectation",
-      "adjacent-color-repeat-distribution"
+      "adjacent-color-repeat-distribution",
+      "circular-neighbor-consensus",
+      "conserved-lower-bound-repairs",
+      "two-colors-per-window-word-count"
     ]
   },
   {
@@ -159,7 +170,11 @@
       "capped-slope-building-peak",
       "matching-height-pairs",
       "threshold-gift-mood-batch",
-      "editable-histogram-stroke-cost"
+      "editable-histogram-stroke-cost",
+      "reversal-variation-maximum",
+      "common-east-building-visibility",
+      "monotone-increment-window-ends",
+      "histogram-anchor-rectangles"
     ]
   },
   {
@@ -211,7 +226,12 @@
       "distinct-adjacent-sum-outcomes",
       "endpoint-charge-partition-extrema",
       "average-sum-partition",
-      "maximin-contiguous-parts"
+      "maximin-contiguous-parts",
+      "equal-sum-split-with-three-omissions",
+      "inversion-budget-partition-counts",
+      "touching-segment-set-counts",
+      "circular-maximin-cut-participation",
+      "card-flip-visible-sum-costs"
     ]
   },
   {
@@ -272,7 +292,10 @@
       "half-threshold-removal-rounds",
       "deque-take-and-return-budget",
       "scored-take-away-game",
-      "equal-run-with-deletion-budget"
+      "equal-run-with-deletion-budget",
+      "face-run-capped-roll-counts",
+      "periodic-duplicate-stack-erasure",
+      "two-front-deck-optimal-play"
     ]
   },
   {
@@ -354,7 +377,23 @@
       "weighted-draw-distinct-types",
       "subsequence-change-budget-profile",
       "two-row-monotone-window",
-      "maximum-signed-subarray-min-product"
+      "maximum-signed-subarray-min-product",
+      "ordered-difference-product-triplet",
+      "subarray-distinct-count-order",
+      "subset-minimum-spacing-sum",
+      "additive-triple-subsequence",
+      "closest-capped-sum-index",
+      "ranked-three-array-pair-products",
+      "changing-cross-pair-maximum-sums",
+      "increment-multiple-coverage",
+      "nonincreasing-gap-subsequence-lengths",
+      "uniform-fill-order-expectation",
+      "ranked-mixture-concentration",
+      "nested-root-choice-counts",
+      "paired-row-lexicographic-subsequence",
+      "repeated-sequence-inversion-counts",
+      "lower-median-window-counts",
+      "nondecreasing-residue-change-words"
     ]
   },
   {
@@ -408,7 +447,15 @@
       "recursive-burger-layers",
       "third-prefix-point-index",
       "add-multiply-fold-counts",
-      "subarray-distinct-square-profile"
+      "subarray-distinct-square-profile",
+      "unit-difference-subsequence-totals",
+      "equal-xor-adjacent-pair-splits",
+      "balanced-two-row-interval-selections",
+      "subarray-sum-power-totals",
+      "pair-sum-odd-part-totals",
+      "prefix-value-set-equality",
+      "saved-page-stack",
+      "product-sign-interval-profile"
     ]
   },
   {
@@ -454,7 +501,13 @@
       "self-loop-die-board-expectations",
       "moving-interval-weight-sweep",
       "touching-site-reaches",
-      "distance-banded-point-pair-score"
+      "distance-banded-point-pair-score",
+      "doubling-stair-walk-counts",
+      "equal-value-index-distances",
+      "threshold-dealer-stopping-policy",
+      "right-fusion-distance-total",
+      "alternating-dice-finish-race",
+      "one-two-step-finish-law"
     ]
   },
   {
@@ -525,7 +578,14 @@
       "adaptive-attempt-budget",
       "remaining-rank-purchase-cost",
       "playlist-time-occupancy",
-      "scheduled-reset-mark-deadline"
+      "scheduled-reset-mark-deadline",
+      "single-machine-deadline-reward",
+      "delayed-sharing-cohorts",
+      "independent-pack-waiting-times",
+      "rotating-monochrome-box-intake",
+      "fixed-bracket-rating-probabilities",
+      "additive-reservation-pricing",
+      "alternating-coupon-repeat-costs"
     ]
   }
 ]

@@ -1,0 +1,109 @@
+[
+  {
+    "id": "periodic-duplicate-stack-erasure",
+    "family": "range",
+    "title": "周期列を読み、重複した値まで巻き戻した後の列",
+    "problem": "整数列を $K$ 回繰り返して順に読む。読んだ値がスタックにないなら追加し、あるならその位置から末尾までを消して今回は追加しない。最終スタックを求める。",
+    "result": "スタック底からの値を返す。",
+    "path": "daily/algorithm/PeriodicDuplicateStackErasure.hpp",
+    "aliases": [
+      "AGC036B",
+      "Do Not Duplicate",
+      "周期列 重複まで巻き戻し"
+    ]
+  },
+  {
+    "id": "changing-cross-pair-maximum-sums",
+    "family": "range",
+    "title": "二列を点更新して全交差ペアの大きい方の総和を求める",
+    "problem": "長さ $N,M$ の二列をすべて 0 で初期化し、指定列の一点を更新する。各更新直後の $\\sum_{i,j}\\max(A_i,B_j)$ を求める。",
+    "result": "時系列順の 64 ビット符号付き総和を返す。",
+    "path": "daily/algorithm/ChangingCrossPairMaximumSums.hpp",
+    "aliases": [
+      "JSC2021F",
+      "Max Matrix",
+      "二列 点更新 全ペアmax"
+    ]
+  },
+  {
+    "id": "selected-subarray-sum-bit-and",
+    "family": "range",
+    "title": "全区間和から異なるK区間を選んだANDを最大にする",
+    "problem": "非負整数列の非空連続区間から相異なる $K$ 個を選ぶ。各区間の和のビット AND を最大化する。",
+    "result": "最大 AND とそれを実現する $K$ 個の半開区間。区間の重なりは許す。",
+    "path": "daily/algorithm/SelectedSubarraySumBitAnd.hpp",
+    "aliases": [
+      "DWACON5th予選B",
+      "Sum AND Subarrays",
+      "重複可能な位置区間 区間和 選択AND"
+    ]
+  },
+  {
+    "id": "conserved-lower-bound-repairs",
+    "family": "range",
+    "title": "総和を保ちながら各下限を満たすための変更点を最少にする",
+    "problem": "元の整数列 $A$ と位置ごとの下限 $B$ に対し、総和を $A$ と等しく保ち、全要素を $B_i$ 以上にする。元と異なる位置の数を最小化する。",
+    "result": "可能なら完成値列と変更添字、不可能なら nullopt。",
+    "path": "daily/algorithm/ConservedLowerBoundRepairs.hpp",
+    "aliases": [
+      "KEYENCE2019C",
+      "Exam and Wizard",
+      "総和保存 下限修復 最少変更"
+    ]
+  },
+  {
+    "id": "increment-multiple-coverage",
+    "family": "range",
+    "title": "指定した各数の倍数が一つ以上現れるよう単位加算する",
+    "problem": "非負整数列を一点ずつ 1 増やす。少数の指定値のそれぞれについて、少なくとも一要素がその倍数となるまでの最少操作数を求める。",
+    "result": "同じ要素が複数の指定値を兼ねてもよい。列が空で未達の指定値があれば nullopt。",
+    "path": "daily/algorithm/IncrementMultipleCoverage.hpp",
+    "aliases": [
+      "ARC166B",
+      "LC3444",
+      "Make Multiples",
+      "Minimum Increments for Target Multiples",
+      "倍数被覆 加算最小"
+    ]
+  },
+  {
+    "id": "right-fusion-distance-total",
+    "family": "range",
+    "title": "右隣への合体を繰り返す全順序の移動距離を合計する",
+    "problem": "直線上の相異なる座標が昇順に与えられる。右端以外の一点を現在の右隣まで動かして統合する操作を一つになるまで行う。全操作順の移動距離の総和を求める。",
+    "result": "答えは $10^9+7$ で割った値。全順序が等確率なら、期待値に $(N-1)!$ を掛けた量に等しい。",
+    "path": "daily/algorithm/RightFusionDistanceTotal.hpp",
+    "aliases": [
+      "DWACON6th予選B",
+      "Fusing Slimes",
+      "隣接合体 調和和 移動期待値"
+    ]
+  },
+  {
+    "id": "fixed-bracket-rating-probabilities",
+    "family": "range",
+    "title": "固定された勝ち抜き表で各ラウンドを通過する確率",
+    "problem": "強さが整数レーティングの選手が、並び順を固定した二分トーナメントで争う。選手ごとに、各ラウンドを生き残る確率を求める。",
+    "result": "結果 [r][i] は選手 i が r 回勝つ確率。最終行は優勝確率。",
+    "path": "daily/algorithm/FixedBracketRatingProbabilities.hpp",
+    "aliases": [
+      "TDPC C",
+      "トーナメント",
+      "Elo fixed knockout bracket",
+      "ラウンド通過確率"
+    ]
+  },
+  {
+    "id": "nonincreasing-gap-subsequence-lengths",
+    "family": "range",
+    "title": "隣接する差の絶対値が非増加となる最長部分列を各終点で求める",
+    "problem": "整数列から添字を順に選び、隣り合う採用値の差の絶対値を非増加にする。各位置を終点とする最長長を求める。",
+    "result": "出力 [i] は i を最後に採る最長長。全体の答えは要素の最大値。",
+    "path": "daily/algorithm/NonincreasingGapSubsequenceLengths.hpp",
+    "aliases": [
+      "LC3409",
+      "Longest Subsequence With Decreasing Adjacent Difference",
+      "隣接差 非増加 部分列"
+    ]
+  }
+]

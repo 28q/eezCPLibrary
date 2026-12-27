@@ -1,0 +1,93 @@
+[
+  {
+    "id": "monotone-increment-window-ends",
+    "family": "range",
+    "title": "加算予算内で非減少にできる連続区間の終端を求める",
+    "problem": "整数列の区間内で、一点を 1 増やす操作を高々 $K$ 回行える。各開始位置から、非減少列に直せる最長区間を求める。",
+    "result": "出力 [l] は最長の半開区間 [l,r) の r。$\\sum_l(r-l)$ は全区間数。",
+    "path": "daily/algorithm/MonotoneIncrementWindowEnds.hpp",
+    "aliases": [
+      "LC3420",
+      "Count Non-Decreasing Subarrays After K Operations",
+      "区間 非減少 修正コスト"
+    ]
+  },
+  {
+    "id": "nested-root-choice-counts",
+    "family": "range",
+    "title": "直前値の平方根以下を選び続ける列の個数を求める",
+    "problem": "正整数 $X$ から始め、現在値 $y$ に対して $1\\le z\\le\\lfloor\\sqrt y\\rfloor$ を選んで次項にする。以後ずっと 1 になるまでの異なる選択列数を、複数の開始値で求める。",
+    "result": "count(x) は厳密な uint64_t 個数。1 の後の強制遷移は選び方を増やさない。",
+    "path": "daily/algorithm/NestedRootChoiceCounts.hpp",
+    "aliases": [
+      "ABC243G",
+      "Sqrt",
+      "平方根以下へ遷移 選択列数"
+    ]
+  },
+  {
+    "id": "two-front-deck-optimal-play",
+    "family": "range",
+    "title": "二山の先頭を交互に取るゲームの得点と手順を求める",
+    "problem": "整数が上から順に並ぶ二つの山がある。二人が交互に好きな山の先頭を一枚取りその値を得る。すべて取るまで両者が最善を尽くしたときの得点と手順を求める。",
+    "result": "first, second が先手・後手の得点。decks は 0（左）／1（右）の選択列。",
+    "path": "daily/algorithm/TwoFrontDeckOptimalPlay.hpp",
+    "aliases": [
+      "TDPC B",
+      "ゲーム",
+      "二山 先頭取り 交互 minimax"
+    ]
+  },
+  {
+    "id": "paired-row-lexicographic-subsequence",
+    "family": "range",
+    "title": "同じ添字で切り出した上下二列を連結して辞書順最小化する",
+    "problem": "同じ長さの整数列 $A,B$ から共通の非空添字列 $I$ を選ぶ。$A[I]$ を並べた後に $B[I]$ を連結した列を辞書順で最小にする。",
+    "result": "indices は選択添字、sequence は辞書順最小列。",
+    "path": "daily/algorithm/PairedRowLexicographicSubsequence.hpp",
+    "aliases": [
+      "ARC134D",
+      "Concatenate Subsequences",
+      "二列 同期部分列 連結辞書順"
+    ]
+  },
+  {
+    "id": "repeated-sequence-inversion-counts",
+    "family": "range",
+    "title": "同じ列を指定回数だけ連結した転倒数を計算する",
+    "problem": "固定した整数列 $A$ を $K$ 回連結した列における、左の値が右より厳密に大きい添字対の数を求める。",
+    "result": "count(k) は $10^9+7$ で割った非負剰余。連結後の列を実体化しない。",
+    "path": "daily/algorithm/RepeatedSequenceInversionCounts.hpp",
+    "aliases": [
+      "JSC2019予選B",
+      "Kleene Inversion",
+      "反復連結の転倒数"
+    ]
+  },
+  {
+    "id": "saved-page-stack",
+    "family": "range",
+    "title": "スタックをページ別に保存・復帰して末尾値を参照する",
+    "problem": "整数列に対する末尾追加・削除に加えて、現在の列をページ番号に上書き保存し、任意のページを読み込む。各操作の直後の末尾と必要な時点の列全体を求める。",
+    "result": "append(x), pop(), save(page), load(page), top(), values() を提供する。",
+    "path": "daily/algorithm/SavedPageStack.hpp",
+    "aliases": [
+      "ABC273E",
+      "Notebook",
+      "ページ付き永続スタック 保存 復帰"
+    ]
+  },
+  {
+    "id": "additive-reservation-pricing",
+    "family": "range",
+    "title": "商品価値を一律加えた購入上限から売上最大価格を選ぶ",
+    "problem": "客ごとの基礎購入意欲 $B_i$ があり、価値 $c$ の商品には各客が $B_i+c$ まで支払う。商品ごとに単一価格を付けたときの最大売上と価格・購入人数を求める。",
+    "result": "offer(item) は revenue, price, buyers を返す。",
+    "path": "daily/algorithm/AdditiveReservationPricing.hpp",
+    "aliases": [
+      "ABC289G",
+      "Shopping in AtCoder store",
+      "一律価格設定 最大売上 商品価値"
+    ]
+  }
+]
