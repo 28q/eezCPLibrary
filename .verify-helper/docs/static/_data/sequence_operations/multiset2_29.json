@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-roaming-occupancy-count",
+    "family": "multiset",
+    "title": "一部屋一人からちょうど指定回数移動した後の占有数ベクトルを数える",
+    "problem": "番号付きの $N$ 部屋に一人ずついる。一手で一人を別の任意の部屋に移す。人の名前は最後に区別しない。",
+    "result": "ちょうど $K$ 手後の相異なる占有数ベクトルの個数を法1000000007で返す",
+    "path": "daily/algorithm/RoamingOccupancyCount.hpp",
+    "aliases": [
+      "ABC156E Roaming",
+      "exact moves occupancy composition number of empty rooms",
+      "一部屋一人 ちょうどK手 占有ベクトル数"
+    ]
+  },
+  {
+    "id": "bag-disjoint-change-payment-choices",
+    "family": "multiset",
+    "title": "支払額と釣銭に同じ額面がない最少枚数表現の支払額を数える",
+    "problem": "1から始まり各額面が次を割り切る通貨系と価格が与えられる。支払額と釣銭はそれぞれ最少枚数で払い、両者に共通の額面がない。",
+    "result": "この条件で価格を精算する異なる支払額の数を正確に返す",
+    "path": "daily/algorithm/DisjointChangePaymentChoices.hpp",
+    "aliases": [
+      "ABC182F Valid payments",
+      "mixed radix tender disjoint change coin supports",
+      "両替 釣銭と支払いで額面非共有 支払額の個数"
+    ]
+  },
+  {
+    "id": "bag-without-replacement-color-profile",
+    "family": "multiset",
+    "title": "非復元抽出の個数ごとに、得られる色の種類数の期待値を求める",
+    "problem": "各色の品の個数が与えられる。個体を区別し、全体から一様にちょうど $K$ 個を非復元抽出する。",
+    "result": "抽出サイズ $K=0,\\ldots,N$ ごとの異色数の期待値を法998244353で返す",
+    "path": "daily/algorithm/WithoutReplacementColorProfile.hpp",
+    "aliases": [
+      "ABC215G Colorful Candies 2",
+      "species richness rarefaction sample size profile",
+      "非復元抽出 異色数 全個数の期待値"
+    ]
+  },
+  {
+    "id": "bag-distinct-color-group-spectrum",
+    "family": "multiset",
+    "title": "同色を同じ班に入れないラベル付き個人の班分けを、全班数について数える",
+    "problem": "色ごとの人数が与えられる。人は区別し、同一色から各班に入る人数は高々一人とする。班には名前がなく空班は作らない。",
+    "result": "班数ごとの相異なる分割数を指定した法で返す",
+    "path": "daily/algorithm/DistinctColorGroupSpectrum.hpp",
+    "aliases": [
+      "ABC217G Groups",
+      "partition labeled people same color in distinct unlabelled teams",
+      "同色排他 班数別 非ラベル集合分割"
+    ]
+  },
+  {
+    "id": "bag-five-class-baggage-packing",
+    "family": "multiset",
+    "title": "1〜5の重さ別個数を、容量1〜5の持ち主へ全て配れるか判定する",
+    "problem": "重量1から5の荷物が各何個あり、容量1から5の運搬者が各何人いるかが与えられる。一人には容量以下の荷物を何個でも渡せる。",
+    "result": "個数を展開せず、全荷物を割り振れるかを判定する",
+    "path": "daily/algorithm/FiveClassBaggagePacking.hpp",
+    "aliases": [
+      "ABC226G The baggage",
+      "five weight classes identical bin capacities compressed counts",
+      "重量1から5 袋詰め 圧縮個数"
+    ]
+  },
+  {
+    "id": "bag-random-box-product-growth",
+    "family": "multiset",
+    "title": "重み付き抽選で球を一個ずつ追加した後の、箱内個数の積の期待値を求める",
+    "problem": "各箱の初期個数と抽選重みがあり、各回独立に重み比例で一箱を選んで一個足す。",
+    "result": "指定回数後の全箱の個数の積の期待値を法998244353で返す",
+    "path": "daily/algorithm/RandomBoxProductGrowth.hpp",
+    "aliases": [
+      "ABC231G Balls in Boxes",
+      "multinomial box product expectation distinct draws",
+      "重み付き独立抽選 箱の個数積の期待値"
+    ]
+  },
+  {
+    "id": "bag-customer-offset-store-revenue",
+    "family": "multiset",
+    "title": "客側と商品側の評価を足した支払上限から、商品別の最適売価と売上を求める",
+    "problem": "客ごとの基礎評価 $B_i$ と商品ごとの評価 $C_j$ があり、売価が $B_i+C_j$ 以下なら客はその商品を一個買う。",
+    "result": "各商品に独立な価格を付けるときの最大売上と、そのときの価格・購入人数を返す",
+    "path": "daily/algorithm/CustomerOffsetStoreRevenue.hpp",
+    "aliases": [
+      "ABC289G Shopping in AtCoder store",
+      "per-item shift demand price revenue envelope",
+      "支払意思額 商品別価格設定 最大売上"
+    ]
+  },
+  {
+    "id": "bag-repeated-cookie-top-totals",
+    "family": "multiset",
+    "title": "ちょうどK個を重複可で選ぶ全多重集合の上位X個の評価合計を求める",
+    "problem": "各品種には評価値があり、同一品種を何個でも選べる。個数がちょうど $K$ の選び方は品種ごとの個数だけで区別する。",
+    "result": "評価合計の降順上位 $X$ 個を返す。同点でも異なる品種個数なら重複して返し、全通りより多い要求は全て返す",
+    "path": "daily/algorithm/RepeatedCookieTopTotals.hpp",
+    "aliases": [
+      "ABC440E Cookies",
+      "k best fixed cardinality combinations with repetitions",
+      "重複組合せ 上位K和 固定個数"
+    ]
+  },
+  {
+    "id": "bag-team-size-consent-splits",
+    "family": "multiset",
+    "title": "各人が許す人数区間を守って二チームに分かれる方法を数える",
+    "problem": "各人には自分の所属チームに許容する人数の閉区間がある。人を区別し、全員を空でない名前付き二チームに分ける。",
+    "result": "許容条件を全て満たす分け方を、第一チームの人数ごとに法998244353で返す",
+    "path": "daily/algorithm/TeamSizeConsentSplits.hpp",
+    "aliases": [
+      "ABC453E Team Division",
+      "two named groups per-person acceptable team size intervals",
+      "人数区間付き 二チーム配属 人数別数え上げ"
+    ]
+  },
+  {
+    "id": "bag-largest-pile-or-layer-game",
+    "family": "multiset",
+    "title": "最大の山丸ごとと全山から一個ずつの二択で、最後に取った側が負けるゲームを判定する",
+    "problem": "菓子の山の大きさが与えられる。一手で最大の山一つを除くか、全ての非空の山から一個ずつ取る。最後に取った側が負ける。",
+    "result": "双方最善のとき先手が勝つかを返す",
+    "path": "daily/algorithm/LargestPileOrLayerGame.hpp",
+    "aliases": [
+      "AGC002E Candy Piles",
+      "misere remove longest row or entire column Ferrers piles",
+      "最大山削除 全山一個ずつ 最後負け"
+    ]
+  },
+  {
+    "id": "bag-bounded-multiplicity-mean-spectrum",
+    "family": "multiset",
+    "title": "値ごとの個数に上限がある多重集合を、整数の平均ごとに数える",
+    "problem": "値 $1$ から $N$ のそれぞれを0個から $K$ 個まで選ぶ。同じ値の個体は区別しない。",
+    "result": "空でない多重集合の平均が各 $x=1,\\ldots,N$ にちょうど等しい場合の数を指定の法で返す",
+    "path": "daily/algorithm/BoundedMultiplicityMeanSpectrum.hpp",
+    "aliases": [
+      "ARC104D Multiset Mean",
+      "bounded multiplicity multiset exact mean profile",
+      "重複個数上限 平均値ごとの多重集合数"
+    ]
+  },
+  {
+    "id": "bag-dyadic-unit-multiset-count",
+    "family": "multiset",
+    "title": "二の非負冪の逆数をちょうど指定個数足して整数になる多重集合を数える",
+    "problem": "各要素が $1,1/2,1/4,\\ldots$ のいずれかである多重集合を考える。個数 $N$ と目標の整数和 $K$ が与えられる。",
+    "result": "条件を満たす異なる多重集合の個数を指定した法で返す",
+    "path": "daily/algorithm/DyadicUnitMultisetCount.hpp",
+    "aliases": [
+      "ARC107D Number of Multisets",
+      "dyadic reciprocal partition fixed number of terms",
+      "二冪逆数 多重集合 和と項数指定"
+    ]
+  }
+]

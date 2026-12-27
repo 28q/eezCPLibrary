@@ -48,7 +48,10 @@
       "bag-factorial-inventory-payment",
       "bag-balanced-playlist-quota",
       "bag-modal-course-bundles",
-      "bag-equal-neighbor-count-spectrum"
+      "bag-equal-neighbor-count-spectrum",
+      "bag-without-replacement-color-profile",
+      "bag-bounded-multiplicity-mean-spectrum",
+      "bag-dyadic-unit-multiset-count"
     ]
   },
   {
@@ -98,7 +101,10 @@
       "bag-optional-pair-distance-sum",
       "bag-maximum-larger-numerator-remainder",
       "bag-adversarial-card-supplement",
-      "bag-two-swap-bag-balance"
+      "bag-two-swap-bag-balance",
+      "bag-adjacent-gear-ratio-spread",
+      "bag-reciprocal-exchange-partners",
+      "bag-bottleneck-no-overflow-fill"
     ]
   },
   {
@@ -162,7 +168,18 @@
       "bag-strength-limited-turtle-stack",
       "bag-balanced-bag-nesting",
       "bag-distinct-table-team-seating",
-      "bag-balanced-finalist-win-depth"
+      "bag-balanced-finalist-win-depth",
+      "bag-roaming-occupancy-count",
+      "bag-distinct-color-group-spectrum",
+      "bag-five-class-baggage-packing",
+      "bag-team-size-consent-splits",
+      "bag-knockout-walkover-rounds",
+      "bag-spare-chopstick-triple-cost",
+      "bag-alternating-color-floor-tower",
+      "bag-captain-boosted-teams",
+      "bag-three-power-weight-divisions",
+      "bag-geometric-thematic-contests",
+      "bag-random-order-capacity-prefix"
     ]
   },
   {
@@ -263,7 +280,16 @@
       "bag-least-overpay-distinct-notes",
       "bag-earliest-exchange-purchases",
       "bag-prefix-hull-purchase-cost",
-      "bag-absent-bidder-auction"
+      "bag-absent-bidder-auction",
+      "bag-disjoint-change-payment-choices",
+      "bag-customer-offset-store-revenue",
+      "bag-repeated-eight-coin-vend",
+      "bag-at-least-package-price-table",
+      "bag-review-limited-store-price",
+      "bag-adversarial-free-item-resale",
+      "bag-greedy-jewel-stall-prices",
+      "bag-first-excess-banknote-amount",
+      "bag-per-period-price-menu-inventory"
     ]
   },
   {
@@ -326,7 +352,13 @@
       "bag-synchronized-half-period",
       "bag-rotating-priority-print-order",
       "bag-two-pack-charge-lifetime",
-      "bag-preparation-and-prebuilt-offers"
+      "bag-preparation-and-prebuilt-offers",
+      "bag-random-box-product-growth",
+      "bag-delayed-supply-batch-commitments",
+      "bag-streaming-complete-kits",
+      "bag-fixed-withdrawal-share-threshold",
+      "bag-cheapest-tagged-stock-dispatch",
+      "bag-independent-setup-payback-day"
     ]
   },
   {
@@ -444,7 +476,22 @@
       "bag-bug-budget-line-allocation",
       "bag-passing-course-hour-allocation",
       "bag-patient-service-queue-order",
-      "bag-two-session-attendance-split"
+      "bag-two-session-attendance-split",
+      "bag-repeated-cookie-top-totals",
+      "bag-three-vendor-compatibility-package",
+      "bag-two-kind-consistent-ballots",
+      "bag-redundant-subject-staffing",
+      "bag-two-lab-lot-allocation",
+      "bag-released-task-attendance",
+      "bag-budget-round-robin-placement",
+      "bag-sparse-forbidden-course-menu",
+      "bag-three-color-squared-dispersion",
+      "bag-favorite-label-hand-allocation",
+      "bag-donation-cap-ranking",
+      "bag-independent-second-bid-mean",
+      "bag-fixed-fee-deadline-recruitment",
+      "bag-priority-fallback-round-draft",
+      "bag-rotating-doubles-streaks"
     ]
   },
   {
@@ -484,7 +531,8 @@
       "bag-longest-leg-majority-removal",
       "bag-mex-removal-cost-path",
       "bag-daily-receipt-extrema",
-      "bag-parity-target-removal-game"
+      "bag-parity-target-removal-game",
+      "bag-largest-pile-or-layer-game"
     ]
   }
 ]
