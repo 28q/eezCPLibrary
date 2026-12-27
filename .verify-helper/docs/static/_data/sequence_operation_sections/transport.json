@@ -93,7 +93,9 @@
       "two-tree-chain-antichain-stations",
       "one-unrepaired-road-capital-plans",
       "expected-random-preorder-station-time",
-      "largest-root-rank-by-leaf-permutation"
+      "largest-root-rank-by-leaf-permutation",
+      "heaviest-road-path-frequency",
+      "compatible-line-colors-on-station-bags"
     ]
   },
   {
@@ -213,7 +215,8 @@
       "shortest-parity-visit-profile",
       "adversarial-prize-erasure-tree-descent",
       "alternating-tree-path-median-game",
-      "leashed-pair-required-tree-tour"
+      "leashed-pair-required-tree-tour",
+      "alternating-monotone-marble-game"
     ]
   },
   {
@@ -296,7 +299,8 @@
       "single-road-break-pair-loss",
       "exact-count-station-lamp-edge-flips",
       "proportional-team-merge-win-counts",
-      "neighbor-broadcast-label-history"
+      "neighbor-broadcast-label-history",
+      "most-balanced-one-way-stations"
     ]
   },
   {
@@ -365,7 +369,13 @@
       "zero-fare-road-for-delivery-list",
       "mounted-station-rendezvous",
       "longest-link-between-disjoint-networks",
-      "editable-downward-and-depot-roads"
+      "editable-downward-and-depot-roads",
+      "two-mandatory-stops-pair-count",
+      "safe-road-addition-count",
+      "max-disjoint-two-road-excursions",
+      "time-and-weight-increasing-road-chain",
+      "flat-fare-local-taxi-relays",
+      "smallest-concatenated-road-number"
     ]
   },
   {
