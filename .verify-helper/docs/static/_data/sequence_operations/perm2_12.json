@@ -1,0 +1,352 @@
+[
+  {
+    "id": "array-after-fixed-forward-bubble-rounds",
+    "family": "perm",
+    "title": "固定回数のバブル掃引後の整数列",
+    "problem": "整数列Aを、毎回左から右に全隣接対を見て逆転対だけを交換する全列バブル掃引でK回処理した結果列を求める。",
+    "result": "K回後の値列（重複可、Kはuint64）。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "array-after-fixed-forward-bubble-rounds",
+    "aliases": [
+      "bubble sort rounds II array after K passes exact contents inversion code",
+      "バブル 掃引 K回 実列 変換",
+      "CSES3152"
+    ]
+  },
+  {
+    "id": "construct-third-permutation-avoiding-two-position-labels",
+    "family": "perm",
+    "title": "各位置2禁止ラベルを避ける第三置換",
+    "problem": "長さNの置換A,Bが与えられる。全位置iでC_i≠A_iかつC_i≠B_iとなる第三置換Cを求める。",
+    "result": "置換または nullopt。A,Bの各対応値が同じでも可。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "construct-third-permutation-avoiding-two-position-labels",
+    "aliases": [
+      "third permutation avoid two forbidden labels each position matching",
+      "第三置換 二禁止値 位置 回避 構成",
+      "CSES3422"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-prime-position-value-sums",
+    "family": "perm",
+    "title": "位置と値の和を素数にする置換",
+    "problem": "1,…,Nの置換Pで、全位置i（1始まり）に対しi+P_iが素数となる配置を求める。",
+    "result": "条件を満たす置換（値1始まり）。N≤3,000,000。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "construct-permutation-with-prime-position-value-sums",
+    "aliases": [
+      "permutation prime sums complementary values prime index sum",
+      "置換 位置値 和 素数 構成",
+      "CSES3423"
+    ]
+  },
+  {
+    "id": "lex-min-beautiful-permutation-without-unit-adjacent-gaps",
+    "family": "perm",
+    "title": "隣接絶対差1禁止の辞書最小置換",
+    "problem": "長さNの置換で隣接絶対差1を含まないもののうち、辞書順最小を求める。",
+    "result": "辞書順最小置換または nullopt。N≤3,000,000。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "lex-min-beautiful-permutation-without-unit-adjacent-gaps",
+    "aliases": [
+      "beautiful permutation II lex smallest adjacent difference not one",
+      "隣接差1 禁止 辞書最小 置換",
+      "CSES3175"
+    ]
+  },
+  {
+    "id": "count-beautiful-permutations-without-unit-adjacent-gaps",
+    "family": "perm",
+    "title": "隣接絶対差1禁止全置換数",
+    "problem": "長さNの置換で隣接絶対差1を1個も含まない置換の個数を求める。",
+    "result": "個数 mod 10^9+7。N≤4000。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "count-beautiful-permutations-without-unit-adjacent-gaps",
+    "aliases": [
+      "counting beautiful permutations no adjacent unit differences inclusion exclusion runs",
+      "隣接差1 禁止 置換 個数 包除",
+      "CSES1075"
+    ]
+  },
+  {
+    "id": "permutation-positive-return-rounds-modulo",
+    "family": "perm",
+    "title": "置換の最小正周期を法で求める",
+    "problem": "固定置換Pを恒等置換から各手1回適用する。初めて恒等へ戻る正の手数を法modで求める。",
+    "result": "最小正周期 mod（合成数も可）。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "permutation-positive-return-rounds-modulo",
+    "aliases": [
+      "permutation rounds order LCM cycle lengths modulo",
+      "置換 周期 最小正 恒等 回帰 法",
+      "CSES3398"
+    ]
+  },
+  {
+    "id": "permutation-lex-rank-and-unrank-uint64",
+    "family": "perm",
+    "title": "64bit辞書順位と置換の相互変換",
+    "problem": "長さNの置換の0始まり辞書順順位を求める、または指定64bit非負順位からその置換を構成する。",
+    "result": "順位または置換の optional。順位が64bitを超える・置換が存在しないとき nullopt。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "permutation-lex-rank-and-unrank-uint64",
+    "aliases": [
+      "permutation order lexicographic rank unrank factoradic uint64",
+      "置換 辞書 順位 相互変換 階乗進法",
+      "CSES3397"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-exact-lis-lds-lengths",
+    "family": "perm",
+    "title": "指定LIS/LDS長を持つ置換構成",
+    "problem": "N とL,Dが与えられる。最長増加部分列長が厳密にL、最長減少部分列長が厳密にDである置換を求める。最長単調部分列長max(L,D)だけを指定する形式も提供。",
+    "result": "置換または nullopt。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "construct-permutation-with-exact-lis-lds-lengths",
+    "aliases": [
+      "monotone subsequences exactly LIS LDS length permutation construct Erdos Szekeres",
+      "最長増加 減少 部分列 長さ指定 置換 構成",
+      "CSES2215"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-exact-manhattan-displacement",
+    "family": "perm",
+    "title": "位置値L1距離の指定値を持つ置換構成",
+    "problem": "長さNの置換で位置値の絶対差の総和がちょうどKになる配置を求める。",
+    "result": "置換または nullopt。Kはuint64。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "construct-permutation-with-exact-manhattan-displacement",
+    "aliases": [
+      "Manhattan permutation exact total displacement absolute rank difference",
+      "マンハッタン 位置値 絶対差 総和 指定 置換",
+      "CF1978C"
+    ]
+  },
+  {
+    "id": "maximum-signed-division-index-permutation-weight",
+    "family": "perm",
+    "title": "2種類倍数位置の加減符号付き順位内積最大",
+    "problem": "1,…,Nの置換Pに対し、位置がXの倍数の値和からYの倍数の値和を引いた量を最大化する。",
+    "result": "最大値（64bit）。N≤10^9。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "maximum-signed-division-index-permutation-weight",
+    "aliases": [
+      "plus minus permutation multiples x y maximum score assignment sum",
+      "倍数位置 加減 順列 最大値",
+      "CF1872D"
+    ]
+  },
+  {
+    "id": "construct-modular-sum-permutation-triple",
+    "family": "perm",
+    "title": "位置ごとの和modNが置換となる三置換構成",
+    "problem": "長さNの置換A,B,Cで、各位置C_iが(A_i+B_i) mod Nに等しくなる配置を求める。",
+    "result": "各位置の(A_i,B_i,C_i)または nullopt。N≥1。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "construct-modular-sum-permutation-triple",
+    "aliases": [
+      "lucky permutation triple pointwise modular addition permutation",
+      "置換 三列 位置和 剰余 N 構成",
+      "CF303A"
+    ]
+  },
+  {
+    "id": "construct-nonzero-array-permuted-by-neighbor-sums",
+    "family": "perm",
+    "title": "左右近傍和が元列の並べ替えとなる非零整数列",
+    "problem": "長さNの非零整数列Aを構成し、各項を左右隣接値の和（端は片側のみ）で同時に更新した列がAと同じ多重集合になるようにする。",
+    "result": "構成列または nullopt。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "construct-nonzero-array-permuted-by-neighbor-sums",
+    "aliases": [
+      "permutation of given neighbor sums nonzero integer sequence construction",
+      "近傍 和 同時更新 多重集合 非零 列 構成",
+      "CF1918G"
+    ]
+  },
+  {
+    "id": "minimum-modulo-conversion-to-standard-permutation",
+    "family": "perm",
+    "title": "剰余代入で標準置換にする最少回数",
+    "problem": "長さNの正整数列Aに対し、任意位置の値xを任意正整数mで割った剰余へ変更する。1,…,Nの置換へ変換する最少回数を求める。",
+    "result": "最小回数分の(位置,正の法)の操作列と完成置換、または nullopt。値1始まり。",
+    "path": "daily/algorithm/PermutationClassicConstructs.hpp",
+    "anchor": "minimum-modulo-conversion-to-standard-permutation",
+    "aliases": [
+      "Paprika and permutation modulo replacement missing value minimum changes",
+      "剰余 代入 最少 標準置換 欠損値",
+      "CF1617C"
+    ]
+  },
+  {
+    "id": "bounded-segment-reversal-permutation-sort-plan",
+    "family": "perm",
+    "title": "高々N区間反転で置換整列手順",
+    "problem": "置換Pに対して任意の連続区間を反転できる。高々N回で恒等置換にする実操作列を求める。",
+    "result": "半開区間の反転列。最小回数は要求しない。",
+    "path": "daily/algorithm/PermutationExplicitSwapSchedules.hpp",
+    "anchor": "bounded-segment-reversal-permutation-sort-plan",
+    "aliases": [
+      "reversal sorting at most n interval reversals splay positions",
+      "区間反転 整列 高々N Splay",
+      "CSES2075"
+    ]
+  },
+  {
+    "id": "recover-forest-swap-execution-order",
+    "family": "perm",
+    "title": "最少交換の森林辺集合から実行順復元",
+    "problem": "置換Pと、恒等へ最少任意交換で整列する位置対集合（順序は不明）が与えられる。各位置対を1回ずつ使って整列する順序を求める。",
+    "result": "使用辺IDの順序または nullopt。",
+    "path": "daily/algorithm/PermutationExplicitSwapSchedules.hpp",
+    "anchor": "recover-forest-swap-execution-order",
+    "aliases": [
+      "unordered swaps recover minimal ordering forest token path topological sequence",
+      "未順序 最少交換 森林辺 実行順 復元",
+      "CF1682E"
+    ]
+  },
+  {
+    "id": "permutation-from-greedy-unused-larger-position-code",
+    "family": "perm",
+    "title": "未使用最初の大値位置コードから置換構成",
+    "problem": "位置iを昇順に処理し、その時点で未マークかつP[j]>P[i]である位置jの最小を記録してjをマークする（無ければ−1）。この全記録が与えられ、整合する置換を求める。",
+    "result": "整合する置換または nullopt。N≤200000。",
+    "path": "daily/algorithm/PermutationExplicitSwapSchedules.hpp",
+    "anchor": "permutation-from-greedy-unused-larger-position-code",
+    "aliases": [
+      "Mike code permutation unmarked first greater position reconstruction comparison DAG",
+      "未マーク 最初 大値位置 コード 置換 構成",
+      "CF798E"
+    ]
+  },
+  {
+    "id": "first-hit-target-under-permutation-and-inverse-powers",
+    "family": "perm",
+    "title": "置換と逆置換のみで指定時刻に初到達判定",
+    "problem": "恒等から始め、各手で固定置換Qかその逆置換を適用する。ちょうどK手目で指定置換Sに初到達する手順が存在するか求める。",
+    "result": "可否（初期時刻に一致ならK=0のみ）。K≤10^6。",
+    "path": "daily/algorithm/PermutationExplicitSwapSchedules.hpp",
+    "anchor": "first-hit-target-under-permutation-and-inverse-powers",
+    "aliases": [
+      "playing with permutations powers inverse first hit exact time",
+      "置換 冪 逆置換 ±1 初到達 指定手数",
+      "CF251B"
+    ]
+  },
+  {
+    "id": "all-position-pair-swaps-once-return-plan",
+    "family": "perm",
+    "title": "全位置対交換を1回ずつ行い恒等へ戻る構成",
+    "problem": "長さNの任意列に対して全2位置対(i,j)の交換をそれぞれちょうど1回する順序で、全位置が元に戻るようにできるかを求める。",
+    "result": "全交換順序または nullopt。N≤4000。",
+    "path": "daily/algorithm/PermutationExplicitSwapSchedules.hpp",
+    "anchor": "all-position-pair-swaps-once-return-plan",
+    "aliases": [
+      "same permutation return after each pair transposition exactly once complete graph",
+      "全位置対 交換 一度 元へ戻る 構成",
+      "CF804E"
+    ]
+  },
+  {
+    "id": "count-derangements-completing-partial-permutation",
+    "family": "perm",
+    "title": "部分置換の攪乱順列補完数",
+    "problem": "一部の位置値が指定された置換（−1未指定）に対し、すべての位置iでP_i≠iとなる補完数を求める。",
+    "result": "個数 mod 10^9+7。N≤3,000,000。",
+    "path": "daily/algorithm/PermutationConstrainedOrderOptimization.hpp",
+    "anchor": "count-derangements-completing-partial-permutation",
+    "aliases": [
+      "partial permutation derangement completions no fixed points inclusion exclusion",
+      "部分置換 攪乱 順列 補完 固定点なし 個数",
+      "CF340E"
+    ]
+  },
+  {
+    "id": "longest-common-subsequence-of-many-permutations",
+    "family": "perm",
+    "title": "複数置換の全てに共通する最長部分列",
+    "problem": "同じ値域を持つK本の置換に対し、全ての置換に共通して現れる最長部分列を求める。",
+    "result": "最長部分列の具体例。N≤6000。",
+    "path": "daily/algorithm/PermutationConstrainedOrderOptimization.hpp",
+    "anchor": "longest-common-subsequence-of-many-permutations",
+    "aliases": [
+      "Gargari permutations longest common subsequence many rankings common order intersection",
+      "複数 置換 LCS 共通部分列 最長",
+      "CF463D"
+    ]
+  },
+  {
+    "id": "expected-inversions-after-repeated-random-reversals",
+    "family": "perm",
+    "title": "一様ランダム区間反転を反復した期待転倒数",
+    "problem": "置換Pの全非空連続区間から各回一様に1つ選び反転する。K回反転後の期待転倒数を求める。",
+    "result": "long double期待値。N≤100、既定の演算量上限2×10^8を超える中間ケースは例外。CF513G2の制約対応（G3の全域保証なし）。",
+    "path": "daily/algorithm/PermutationConstrainedOrderOptimization.hpp",
+    "anchor": "expected-inversions-after-repeated-random-reversals",
+    "aliases": [
+      "random reversal K rounds expected inversion pair transition probability",
+      "区間反転 一様 反復 期待転倒数 確率",
+      "CF513G2"
+    ]
+  },
+  {
+    "id": "shortest-path-by-subarray-endpoint-extrema",
+    "family": "perm",
+    "title": "区間両端が最大最小なら跳べる両端間最短",
+    "problem": "置換P上の異なる位置i,jについて、その両端が区間全体の最小値と最大値であるときだけ1手で相互移動できる。先頭から末尾への最短経路を求める。",
+    "result": "最短経路の位置列。長さ−1が手数。",
+    "path": "daily/algorithm/PermutationConstrainedOrderOptimization.hpp",
+    "anchor": "shortest-path-by-subarray-endpoint-extrema",
+    "aliases": [
+      "permutation graph interval endpoints maximum minimum shortest path",
+      "置換 区間 最小 最大 両端 ジャンプ 最短",
+      "CF1696D"
+    ]
+  },
+  {
+    "id": "minimum-inversions-of-reordering-with-bounded-global-drops",
+    "family": "perm",
+    "title": "全逆転値差がK以内となる順序へ最小隣接交換",
+    "problem": "置換Pを隣接交換し、得た列Qの全i<jでQ_i≤Q_j+Kを満たすようにする。最小手数と達成する元位置順を求める。",
+    "result": "最小交換数と元位置の置換（順に読むと最適配置）。N≤10000、K≤15、DP状態上限2×10^7。",
+    "path": "daily/algorithm/PermutationConstrainedOrderOptimization.hpp",
+    "anchor": "minimum-inversions-of-reordering-with-bounded-global-drops",
+    "aliases": [
+      "almost sorted global inversion gap bound minimum adjacent swaps bitmask DP",
+      "全対 値下降幅 K以下 隣接交換 最小",
+      "CF1730F"
+    ]
+  },
+  {
+    "id": "minimum-weight-cyclic-permutation-order-relative-to-permutation",
+    "family": "perm",
+    "title": "置換値を参照した巡回順のL1重み最小",
+    "problem": "置換Pを参照し、巡回順Qの重み $\\sum_i \\lvert Q_i-P_{Q_{i+1}}\\rvert$（末尾の次は先頭）を最小にするQを求める。",
+    "result": "最小重みと巡回順。",
+    "path": "daily/algorithm/PermutationConstrainedOrderOptimization.hpp",
+    "anchor": "minimum-weight-cyclic-permutation-order-relative-to-permutation",
+    "aliases": [
+      "permutation weight minimum cyclic ordering L1 single cycle target",
+      "置換 重み 巡回順 L1 最小 単一サイクル",
+      "CF1685D1"
+    ]
+  },
+  {
+    "id": "expected-inversions-after-depth-limited-mergesort",
+    "family": "perm",
+    "title": "深さ制限merge sort後の全置換期待転倒数",
+    "problem": "一様ランダムな長さNの置換に対し、深さ制限dで再帰を止め、残った半列を通常merge（未整列でも先頭比較）する。最終列の期待転倒数を素数法pで求める。",
+    "result": "期待値 mod prime（prime>2N）。d=0は無操作。CF1081Gのルート深さ1始まりKならd=K−1。",
+    "path": "daily/algorithm/PermutationConstrainedOrderOptimization.hpp",
+    "anchor": "expected-inversions-after-depth-limited-mergesort",
+    "aliases": [
+      "mergesort strikes back depth restricted recursion expected inversions random permutation",
+      "merge sort 深さ制限 不完全整列 期待転倒数",
+      "CF1081G"
+    ]
+  }
+]
