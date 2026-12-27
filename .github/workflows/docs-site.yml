@@ -22,7 +22,12 @@ jobs:
           ref: gh-pages
           path: preview
       - name: Install the proposed templates
-        run: cp -a .verify-helper/docs/static/. preview/
+        run: |
+          # Published Pages can contain batches newer than this stacked PR.
+          # Match the rendered catalog to the exact inputs the checker reads.
+          mkdir -p preview/_data/sequence_operations
+          rsync -a --delete .verify-helper/docs/static/_data/sequence_operations/ preview/_data/sequence_operations/
+          cp -a .verify-helper/docs/static/. preview/
       - name: Check and build evidence-aware preview badges
         run: |
           python3 .verify-helper/docs/status/test_status.py

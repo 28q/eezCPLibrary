@@ -1,0 +1,143 @@
+[
+  {
+    "id": "tide-causeway",
+    "family": "transport",
+    "title": "潮の満ち引きを待って浅瀬を渡る",
+    "problem": "地点ごとの基礎水深・三角波の潮位・許容水深が与えられる。毎秒待機または1地点進んで対岸まで安全に渡れるか求める。",
+    "result": "到達可否",
+    "path": "daily/algorithm/TideCauseway.hpp",
+    "aliases": [
+      "CF1384B2",
+      "Koa and the Beach",
+      "干潮",
+      "浅瀬"
+    ]
+  },
+  {
+    "id": "river-stone-removals",
+    "family": "transport",
+    "title": "飛び石を撤去して最短の一跳びを最大にする",
+    "problem": "両岸と相異なる中間石の座標に対し、高々K個撤去して、残る連続2地点間の距離の最小値を最大化する。",
+    "result": "最大の最小間隔と撤去した元の石番号列",
+    "path": "daily/algorithm/RiverStoneRemovals.hpp",
+    "aliases": [
+      "River Hopscotch",
+      "飛石",
+      "川渡り",
+      "撤去",
+      "最小間隔"
+    ]
+  },
+  {
+    "id": "flight-coupon-itinerary",
+    "family": "transport",
+    "title": "航空券を使い切る辞書順最小の旅程",
+    "problem": "出発都市と一度ずつ使う有向航空券の多重集合から、全券を使い切る都市列のうち辞書順最小のものを求める。",
+    "result": "都市列、不能なら `nullopt`",
+    "path": "daily/algorithm/FlightCouponItinerary.hpp",
+    "aliases": [
+      "LC332",
+      "Reconstruct Itinerary",
+      "航空券",
+      "辞書順オイラー路"
+    ]
+  },
+  {
+    "id": "two-bank-ferry-queue",
+    "family": "transport",
+    "title": "両岸に時刻順の待ち行列ができる渡船",
+    "problem": "両岸の車の到着時刻、定員と片道時間に対し、船の規則を適用した各車の対岸到着時刻を求める。",
+    "result": "元の車番号順の対岸到着時刻",
+    "path": "daily/algorithm/TwoBankFerryQueue.hpp",
+    "aliases": [
+      "UVa10901",
+      "Ferry Loading III",
+      "空荷",
+      "渡し船"
+    ]
+  },
+  {
+    "id": "toad-frog-exchange",
+    "family": "transport",
+    "title": "向き付きのカエルが1匹を飛び越える",
+    "problem": "唯一の空きマスがある方向付きの列から、前へ1歩または逆向きの1匹を跳び越して指定列にする最短手順を求める。",
+    "result": "各手で動かす元マス番号列、不能なら `nullopt`",
+    "path": "daily/algorithm/ToadFrogExchange.hpp",
+    "aliases": [
+      "Toads and Frogs",
+      "Shuttle Puzzle",
+      "カエル",
+      "一穴"
+    ]
+  },
+  {
+    "id": "tree-quota-excursion",
+    "family": "transport",
+    "title": "木上の印を必要個数だけ回収して戻る",
+    "problem": "重み付き木の根から歩き、印のある頂点を少なくとも K 個訪れて根に戻る。最小移動距離を求める。",
+    "result": "最小距離、印不足なら `nullopt`",
+    "path": "daily/algorithm/TreeQuotaExcursion.hpp",
+    "aliases": [
+      "quota tree tour",
+      "部分回収",
+      "往復",
+      "木ナップサック"
+    ]
+  },
+  {
+    "id": "snow-boot-walk",
+    "family": "transport",
+    "title": "積雪に合わせ長靴を履き捨てて前進する",
+    "problem": "雪の深さの列と順序付きの長靴に対し、耐雪深と最大歩幅を守って終点に着くために捨てる靴の最少足数を求める。",
+    "result": "最後に使う靴番号、不能なら `nullopt`",
+    "path": "daily/algorithm/SnowBootWalk.hpp",
+    "aliases": [
+      "USACO 2018 February Silver",
+      "Snow Boots",
+      "積雪",
+      "履き替え"
+    ]
+  },
+  {
+    "id": "race-car-commands",
+    "family": "transport",
+    "title": "加速・反転コマンドで目的座標へ到達する",
+    "problem": "座標0・速度+1の車で、速度分進んで倍速にする A、向きを反転して単位速度に戻す R だけで目標へ着く最短命令列を求める。",
+    "result": "最短コマンド文字列",
+    "path": "daily/algorithm/RaceCarCommands.hpp",
+    "aliases": [
+      "LC818",
+      "Race Car",
+      "アクセル",
+      "反転命令"
+    ]
+  },
+  {
+    "id": "road-lane-changes",
+    "family": "transport",
+    "title": "障害物のある多車線道路で横移動を最小化する",
+    "problem": "同方向に続く車線ごとの障害物と開始車線に対し、前進は無料、同じ地点内で開いている任意車線への横移動は1として最少横移動数を求める。",
+    "result": "最少回数、不能なら `nullopt`",
+    "path": "daily/algorithm/RoadLaneChanges.hpp",
+    "aliases": [
+      "LC1824",
+      "Minimum Sideway Jumps",
+      "車線変更",
+      "横移動"
+    ]
+  },
+  {
+    "id": "home-jump-excursion",
+    "family": "transport",
+    "title": "連続後退を禁止した跳躍で家へ帰る",
+    "problem": "非負整数直線上で前進幅 a と後退幅 b が固定され、連続後退と禁止座標への着地を避けて目標座標に着く最少回数を求める。",
+    "result": "最少回数、不能なら `nullopt`",
+    "path": "daily/algorithm/HomeJumpExcursion.hpp",
+    "aliases": [
+      "LC1654",
+      "Minimum Jumps to Reach Home",
+      "飛び越し",
+      "連続後退禁止"
+    ]
+  }
+]

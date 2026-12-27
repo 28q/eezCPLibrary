@@ -1,0 +1,43 @@
+name: Sequence transport VIII
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/TideCauseway.hpp'
+      - 'docs/algorithm/TideCauseway.md'
+      - 'daily/algorithm/RiverStoneRemovals.hpp'
+      - 'docs/algorithm/RiverStoneRemovals.md'
+      - 'daily/algorithm/FlightCouponItinerary.hpp'
+      - 'docs/algorithm/FlightCouponItinerary.md'
+      - 'daily/algorithm/TwoBankFerryQueue.hpp'
+      - 'docs/algorithm/TwoBankFerryQueue.md'
+      - 'daily/algorithm/ToadFrogExchange.hpp'
+      - 'docs/algorithm/ToadFrogExchange.md'
+      - 'daily/algorithm/TreeQuotaExcursion.hpp'
+      - 'docs/algorithm/TreeQuotaExcursion.md'
+      - 'daily/algorithm/SnowBootWalk.hpp'
+      - 'docs/algorithm/SnowBootWalk.md'
+      - 'daily/algorithm/RaceCarCommands.hpp'
+      - 'docs/algorithm/RaceCarCommands.md'
+      - 'daily/algorithm/RoadLaneChanges.hpp'
+      - 'docs/algorithm/RoadLaneChanges.md'
+      - 'daily/algorithm/HomeJumpExcursion.hpp'
+      - 'docs/algorithm/HomeJumpExcursion.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'tests/sequence_transport/batch08.cpp'
+      - 'tests/sequence_transport/check_batch08.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_08.json'
+      - '.github/workflows/sequence-transport-08.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch08.py
