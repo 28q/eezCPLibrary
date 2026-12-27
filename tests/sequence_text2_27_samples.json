@@ -1,0 +1,160 @@
+{
+  "LC3003": {
+    "url": "https://leetcode.com/problems/maximize-the-number-of-partitions-after-operations/",
+    "cases": [
+      [
+        "accca 2",
+        "3"
+      ],
+      [
+        "aabaab 3",
+        "1"
+      ],
+      [
+        "xxyz 1",
+        "4"
+      ]
+    ]
+  },
+  "LC3261": {
+    "url": "https://leetcode.com/problems/count-substrings-that-satisfy-k-constraint-ii/",
+    "cases": [
+      [
+        "0001111 2 1 2 0 6",
+        "26"
+      ],
+      [
+        "010101 1 3 2 0 5 2 1 4 2 2 3",
+        "15 9 3"
+      ]
+    ]
+  },
+  "LC3106": {
+    "url": "https://leetcode.com/problems/lexicographically-smallest-string-after-operations-with-constraint/",
+    "cases": [
+      [
+        "zbbz 3",
+        "aaaz"
+      ],
+      [
+        "xaxcd 4",
+        "aawcd"
+      ],
+      [
+        "lol 0",
+        "lol"
+      ]
+    ]
+  },
+  "LC3361": {
+    "url": "https://leetcode.com/problems/shift-distance-between-two-strings/",
+    "cases": [
+      [
+        "abab baba 26 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 26 1 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+        "2"
+      ],
+      [
+        "leet code 26 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 26 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1",
+        "31"
+      ]
+    ]
+  },
+  "LC2466": {
+    "url": "https://leetcode.com/problems/count-ways-to-build-good-strings/",
+    "cases": [
+      [
+        "3 3 1 1",
+        "8"
+      ],
+      [
+        "2 3 1 2",
+        "5"
+      ]
+    ]
+  },
+  "LC2243": {
+    "url": "https://leetcode.com/problems/calculate-digit-sum-of-a-string/",
+    "cases": [
+      [
+        "11111222223 3",
+        "135"
+      ],
+      [
+        "00000000 3",
+        "000"
+      ]
+    ]
+  },
+  "LC3563": {
+    "url": "https://leetcode.com/problems/lexicographically-smallest-string-after-adjacent-removals/",
+    "cases": [
+      [
+        "abc",
+        "a"
+      ],
+      [
+        "bcda",
+        ""
+      ],
+      [
+        "zdce",
+        "zdce"
+      ]
+    ]
+  },
+  "LC3504": {
+    "url": "https://leetcode.com/problems/longest-palindrome-after-substring-concatenation-ii/",
+    "cases": [
+      [
+        "a a",
+        "2"
+      ],
+      [
+        "abc def",
+        "1"
+      ],
+      [
+        "b aaaa",
+        "4"
+      ],
+      [
+        "abcde ecdba",
+        "5"
+      ]
+    ]
+  },
+  "LC3474": {
+    "url": "https://leetcode.com/problems/lexicographically-smallest-generated-string/",
+    "cases": [
+      [
+        "TFTF ab",
+        "ababa"
+      ],
+      [
+        "TFTF abc",
+        ""
+      ],
+      [
+        "F d",
+        "a"
+      ]
+    ]
+  },
+  "LC3389": {
+    "url": "https://leetcode.com/problems/minimum-operations-to-make-character-frequencies-equal/",
+    "cases": [
+      [
+        "acab",
+        "1"
+      ],
+      [
+        "wddw",
+        "0"
+      ],
+      [
+        "aaabc",
+        "2"
+      ]
+    ]
+  }
+}

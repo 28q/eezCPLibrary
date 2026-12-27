@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-construct-minimum-adjacent-bigram-collision-word",
+    "family": "text",
+    "title": "同じ連続2字を持つ位置対の数が最小となる語を作る",
+    "problem": "長さ $N$ と字種数 $K$ に対し、連続する2字がともに一致する開始位置の対が最も少ない語を構成する。",
+    "result": "最適語の一例",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-construct-minimum-adjacent-bigram-collision-word",
+    "aliases": [
+      "CF1511D",
+      "Min Cost String",
+      "二文字の衝突を均等化",
+      "巡回する有向二文字対"
+    ]
+  },
+  {
+    "id": "text-binary-hole-fill-weighted-ordered-pair-cost",
+    "family": "text",
+    "title": "01と10の部分列の異なる料金を最小化して空欄を埋める",
+    "problem": "0・1・?の列と01・10の各料金に対し、?を二進文字に置換し、異なる文字の順序付き位置対の総料金を最小化する。",
+    "result": "最少料金と完成語",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-binary-hole-fill-weighted-ordered-pair-cost",
+    "aliases": [
+      "CF1411D",
+      "Grime Zoo",
+      "自由ビットの順序付きペア費用",
+      "ワイルドカードの反転対"
+    ]
+  },
+  {
+    "id": "text-palindrome-from-subsequence-of-short-word-pieces",
+    "family": "text",
+    "title": "短語列から順序を保って連結し非空回文を作る",
+    "problem": "長さ1〜3の英小文字列が順に並ぶ。一部の語を選んでその順に全文連結したとき、回文になる非空の選び方を求める。",
+    "result": "採用する語の元添字列、または不可能",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-palindrome-from-subsequence-of-short-word-pieces",
+    "aliases": [
+      "CF1628B",
+      "Peculiar Movie Preferences",
+      "1〜3文字の語を順に選ぶ回文",
+      "非隣接の短語連結"
+    ]
+  },
+  {
+    "id": "text-adjacent-swaps-minimize-sum-of-neighbor-numerals",
+    "family": "text",
+    "title": "隣接交換の予算内で隣接2桁の十進値の和を最小化する",
+    "problem": "二進語から、隣り合う2桁をそれぞれ十進数として読んだ総和を考える。指定回数以下の隣接交換後の最小値を求める。",
+    "result": "最小総和・達成語・使用交換数",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-adjacent-swaps-minimize-sum-of-neighbor-numerals",
+    "aliases": [
+      "CF1691C",
+      "Sum of Substrings",
+      "隣接二桁の数値和",
+      "端に1を運ぶ予算"
+    ]
+  },
+  {
+    "id": "text-flip-all-but-one-fixed-rounds-lex-maximum",
+    "family": "text",
+    "title": "毎回1位置だけ除く全反転をちょうど指定回数行って辞書最大にする",
+    "problem": "二進語と回数 $K$ に対し、毎回1位置を選んでその位置以外を全て反転し、ちょうど $K$ 回後の辞書順最大語を求める。",
+    "result": "最大語と各位置を除外する回数",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-flip-all-but-one-fixed-rounds-lex-maximum",
+    "aliases": [
+      "CF1659B",
+      "Bit Flipping",
+      "1点を除く全反転",
+      "除外回数の配分"
+    ]
+  },
+  {
+    "id": "text-replace-to-equal-positive-frequency-in-fixed-length-word",
+    "family": "text",
+    "title": "同じ長さを保つ点置換だけで全文の正頻度を平坦にする",
+    "problem": "英小文字列の好きな位置を別の文字に置き換え、現れる全ての文字の出現回数を等しくする最小置換数と語を求める。",
+    "result": "最少置換回数・完成語",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-replace-to-equal-positive-frequency-in-fixed-length-word",
+    "aliases": [
+      "CF1781C",
+      "Equal Frequencies",
+      "等頻度への最少点置換",
+      "長さ固定の文字頻度修復"
+    ]
+  },
+  {
+    "id": "text-count-paired-words-with-one-absent-and-all-others-odd",
+    "family": "text",
+    "title": "連結すると1種だけ欠けて残り全種が奇数個になる語の組を数える",
+    "problem": "固定アルファベット上の語列に対し、異なる2位置を選び、連結内にちょうど1種だけ現れず他の各文字が奇数回ずつ現れる組を数える。",
+    "result": "各位置対を一度だけ数えた総数",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-count-paired-words-with-one-absent-and-all-others-odd",
+    "aliases": [
+      "CF1800F",
+      "Dasha and Nightmares",
+      "一文字欠損と全奇数の連結",
+      "二語の出現・偶奇マスク"
+    ]
+  },
+  {
+    "id": "text-count-substrings-frequency-bounded-by-distinct-kinds",
+    "family": "text",
+    "title": "各文字頻度が区間自身の字種数以下の連続区間を数える",
+    "problem": "文字列に対し、その区間内で最も多い文字の個数が、その区間に存在する異なる文字の数以下である非空連続区間を数える。",
+    "result": "条件を満たす全区間数",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-count-substrings-frequency-bounded-by-distinct-kinds",
+    "aliases": [
+      "CF1748B",
+      "Diverse Substrings",
+      "最大頻度と異字数の比較",
+      "字種数二乗に限定した窓"
+    ]
+  },
+  {
+    "id": "text-all-distinct-bit-flip-sizes-that-can-palindromize",
+    "family": "text",
+    "title": "相異なる何位置を一度ずつ反転すれば回文を作れるか全て求める",
+    "problem": "二進列に対し、相異なるちょうど $k$ 個の位置を1回ずつ反転した語が回文になり得るかを、全ての $k$ について求める。",
+    "result": "0から元長までの各反転数の可否",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-all-distinct-bit-flip-sizes-that-can-palindromize",
+    "aliases": [
+      "CF1867B",
+      "XOR Palindromes",
+      "回文を作る全反転個数",
+      "鏡位置対の偶奇プロファイル"
+    ]
+  },
+  {
+    "id": "text-next-decimal-palindrome-with-digit-equal-to-frequency",
+    "family": "text",
+    "title": "各使用桁がその数字と同じ回数現れる次の十進回文を求める",
+    "problem": "非負整数の十進表記に対し、現れる各桁 $d$ がちょうど $d$ 回使われる回文のうち、入力を厳密に超える最小の数を求める。",
+    "result": "次の数の十進表記、または存在しない",
+    "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
+    "anchor": "text-next-decimal-palindrome-with-digit-equal-to-frequency",
+    "aliases": [
+      "LC3646",
+      "Next Special Palindrome Number",
+      "自己指定桁頻度の回文",
+      "桁集合ごとの次の数"
+    ]
+  }
+]
