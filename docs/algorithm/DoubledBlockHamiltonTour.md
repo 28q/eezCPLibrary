@@ -17,7 +17,21 @@ documentation_of: ../../daily/algorithm/DoubledBlockHamiltonTour.hpp
 #include <cassert>
 int main() {
     using namespace eez::daily::board;
-    auto p=doubled_block_hamilton_tour({"11","01"}); assert(p && p->size()==12);
+    Bits blocks;
+    blocks.emplace_back("11");
+    blocks.emplace_back("01");
+    auto p = doubled_block_hamilton_tour(blocks);
+    assert(p && p->size() == 12);
+    int row = 0, col = 0;
+    bool visited[4][4] = {};
+    for (char step : *p) {
+        assert(row >= 0 && row < 4 && col >= 0 && col < 4);
+        assert(blocks[row / 2][col / 2] == '1' && !visited[row][col]);
+        visited[row][col] = true;
+        row += (step == 'S') - (step == 'N');
+        col += (step == 'E') - (step == 'W');
+    }
+    assert(row == 0 && col == 0);
 }
 ~~~
 {% endraw %}
