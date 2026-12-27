@@ -95,7 +95,11 @@
       "expected-random-preorder-station-time",
       "largest-root-rank-by-leaf-permutation",
       "heaviest-road-path-frequency",
-      "compatible-line-colors-on-station-bags"
+      "compatible-line-colors-on-station-bags",
+      "fibonacci-station-territory-cuts",
+      "maximum-length-terminal-pairing",
+      "root-return-budget-full-tree-tour",
+      "tree-path-station-mex-profile"
     ]
   },
   {
@@ -300,7 +304,12 @@
       "exact-count-station-lamp-edge-flips",
       "proportional-team-merge-win-counts",
       "neighbor-broadcast-label-history",
-      "most-balanced-one-way-stations"
+      "most-balanced-one-way-stations",
+      "simultaneous-directed-trip-demands",
+      "two-hub-degree-budget-road-tree",
+      "road-closures-with-prize-collection",
+      "uniform-cost-road-region-merges",
+      "first-connecting-road-prefix-for-station-band"
     ]
   },
   {
@@ -375,7 +384,8 @@
       "max-disjoint-two-road-excursions",
       "time-and-weight-increasing-road-chain",
       "flat-fare-local-taxi-relays",
-      "smallest-concatenated-road-number"
+      "smallest-concatenated-road-number",
+      "shortest-commute-passenger-coverage"
     ]
   },
   {
