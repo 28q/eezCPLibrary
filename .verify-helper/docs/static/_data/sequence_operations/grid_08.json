@@ -1,0 +1,132 @@
+[
+  {
+    "id": "adversarial-compass-survival",
+    "family": "grid",
+    "title": "対戦型の盤面移動で生存を保証する開始領域",
+    "problem": "縦 H、横 W の盤で、各手番に攻撃側が指定方向へ押すか見送り、防御側が別の指定方向へ戻すか見送る。途中で盤外に出ないことを防御側が保証できる開始位置を求める。",
+    "result": "全開始セルの可否を半開矩形1個で返す。",
+    "path": "daily/algorithm/AdversarialCompassSurvival.hpp",
+    "aliases": [
+      "押し合いゲーム",
+      "AGC033 B",
+      "LRUD game"
+    ]
+  },
+  {
+    "id": "connected-ink-intersection",
+    "family": "grid",
+    "title": "連結な二枚のインク盤の共通部分",
+    "problem": "境界が白い二値盤 P に対し、それぞれの黒マス集合が上下左右に連結で、黒マスの共通部分がちょうど P となる二枚を構成する。",
+    "result": "連結な二値盤を2枚返す。",
+    "path": "daily/algorithm/ConnectedInkIntersection.hpp",
+    "aliases": [
+      "AGC004 C",
+      "AND of rectangles",
+      "二枚の連結図形"
+    ]
+  },
+  {
+    "id": "negative-window-positive-total",
+    "family": "grid",
+    "title": "全体の和は正、すべての部分長方形の和は負",
+    "problem": "H\\times W の整数盤で、全体和を正、すべての連続 a\\times b 領域の和を負にする値の配置を求める。",
+    "result": "整数盤、または不可能を返す。",
+    "path": "daily/algorithm/NegativeWindowPositiveTotal.hpp",
+    "aliases": [
+      "AGC016 C",
+      "positive total negative subrectangle",
+      "負の窓"
+    ]
+  },
+  {
+    "id": "two-color-island-count-canvas",
+    "family": "grid",
+    "title": "二色の島の個数を指定した盤面構成",
+    "problem": "正整数 A,B と幅 W に対し、白の四近傍連結成分がちょうど A 個、黒がちょうど B 個の盤を構成する。",
+    "result": "指定した幅の構成例を1枚返す。",
+    "path": "daily/algorithm/TwoColorIslandCountCanvas.hpp",
+    "aliases": [
+      "ABC092 D",
+      "ARC093 D",
+      "二色の連結成分構成"
+    ]
+  },
+  {
+    "id": "row-column-erase-count",
+    "family": "grid",
+    "title": "行・列を消して黒マスをちょうど K 個残す方法数",
+    "problem": "二値盤から任意の行と列をそれぞれ選んで消す。残った黒マスが K 個になる削除集合の個数を求める。",
+    "result": "削除集合の個数を指定した法で返す。",
+    "path": "daily/algorithm/RowColumnEraseCount.hpp",
+    "aliases": [
+      "ABC173 C",
+      "H and V",
+      "行列削除の全探索"
+    ]
+  },
+  {
+    "id": "maximum-heads-line-flips",
+    "family": "grid",
+    "title": "行・列の裏返しで表を最多にする",
+    "problem": "一行または一列をまとめて反転できる硬貨盤に対し、表の枚数の最大値と、それを実現する反転を求める。",
+    "result": "最大枚数と選択した行・列の添字。",
+    "path": "daily/algorithm/MaximumHeadsLineFlips.hpp",
+    "aliases": [
+      "JOI おせんべい",
+      "Osenbei",
+      "最大表枚数"
+    ]
+  },
+  {
+    "id": "sticky-magnet-grid",
+    "family": "grid",
+    "title": "磁石に隣接すると停止する盤の到達範囲",
+    "problem": "磁石 `#` と床 `.` の盤で、磁石に上下左右から隣接する床に入ると以後動けない。任意の出発点から何マスに到達できるかを求める。",
+    "result": "開始点別の可達数、二点の可達判定、全体の最大数。",
+    "path": "daily/algorithm/StickyMagnetGrid.hpp",
+    "aliases": [
+      "ABC351 D",
+      "Grid and Magnet",
+      "磁石 停止セル"
+    ]
+  },
+  {
+    "id": "two-distance-lattice-selection",
+    "family": "grid",
+    "title": "二種類の平方距離を避ける格子点選択",
+    "problem": "2N\\times 2N の格子点から、選んだどの二点間の距離の二乗も D_1,D_2 のいずれにもならないように N^2 点を選ぶ。",
+    "result": "禁止距離を避ける異なる格子点をちょうどN²個。",
+    "path": "daily/algorithm/TwoDistanceLatticeSelection.hpp",
+    "aliases": [
+      "AGC025 D",
+      "Choosing points",
+      "二つの禁止距離"
+    ]
+  },
+  {
+    "id": "obstacle-bishop-route",
+    "family": "grid",
+    "title": "障害物付き盤のビショップ最短路と着地点列の数",
+    "problem": "斜め四方向に壁の直前までの任意の正の距離だけ滑れる。二点の間の最少移動回数と、最短の着地点列の個数を求める。",
+    "result": "最短回数、最短着地列の個数、着地点列の一例。",
+    "path": "daily/algorithm/ObstacleBishopRoute.hpp",
+    "aliases": [
+      "ABC246 E",
+      "Bishop 2",
+      "bishop shortest route count"
+    ]
+  },
+  {
+    "id": "three-rectangle-one-cover",
+    "family": "grid",
+    "title": "黒マスを非交差の三長方形で覆う最小面積",
+    "problem": "二値盤で全黒マスを覆い、各一個以上の黒マスを含む互いに重ならない軸平行長方形をちょうど三つ選び、面積和を最小化する。",
+    "result": "最小面積和とそれを実現する三矩形。",
+    "path": "daily/algorithm/ThreeRectangleOneCover.hpp",
+    "aliases": [
+      "LeetCode 3197",
+      "Three non-overlapping rectangles",
+      "三矩形被覆"
+    ]
+  }
+]

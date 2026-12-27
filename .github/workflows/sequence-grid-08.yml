@@ -1,0 +1,48 @@
+name: Sequence operations – grid batch 08
+on:
+  pull_request:
+    paths:
+      - "daily/algorithm/AdversarialCompassSurvival.hpp"
+      - "daily/algorithm/ConnectedInkIntersection.hpp"
+      - "daily/algorithm/NegativeWindowPositiveTotal.hpp"
+      - "daily/algorithm/TwoColorIslandCountCanvas.hpp"
+      - "daily/algorithm/RowColumnEraseCount.hpp"
+      - "daily/algorithm/MaximumHeadsLineFlips.hpp"
+      - "daily/algorithm/StickyMagnetGrid.hpp"
+      - "daily/algorithm/TwoDistanceLatticeSelection.hpp"
+      - "daily/algorithm/ObstacleBishopRoute.hpp"
+      - "daily/algorithm/ThreeRectangleOneCover.hpp"
+      - "docs/algorithm/AdversarialCompassSurvival.md"
+      - "docs/algorithm/ConnectedInkIntersection.md"
+      - "docs/algorithm/NegativeWindowPositiveTotal.md"
+      - "docs/algorithm/TwoColorIslandCountCanvas.md"
+      - "docs/algorithm/RowColumnEraseCount.md"
+      - "docs/algorithm/MaximumHeadsLineFlips.md"
+      - "docs/algorithm/StickyMagnetGrid.md"
+      - "docs/algorithm/TwoDistanceLatticeSelection.md"
+      - "docs/algorithm/ObstacleBishopRoute.md"
+      - "docs/algorithm/ThreeRectangleOneCover.md"
+      - "daily/algorithm/detail/board_maze_cells.inc"
+      - "daily/algorithm/detail/grid_operation_base.inc"
+      - "tests/sequence_grid_08.cpp"
+      - "tests/sequence_grid_08_examples.py"
+      - ".verify-helper/docs/static/_data/sequence_operations/grid_08.json"
+      - ".github/workflows/sequence-grid-08.yml"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive state-graph oracles, witness replay, and public examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 tests/sequence_grid_08.cpp -o /tmp/grid-check
+          /tmp/grid-check
+          python3 tests/sequence_grid_08_examples.py

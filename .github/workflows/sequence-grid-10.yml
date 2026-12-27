@@ -1,0 +1,49 @@
+name: Sequence operations – grid batch 10
+on:
+  pull_request:
+    paths:
+      - "daily/algorithm/FashionModelUpgrades.hpp"
+      - "daily/algorithm/FallingBallChutes.hpp"
+      - "daily/algorithm/SeededAlphabetRectangles.hpp"
+      - "daily/algorithm/SolidRectangleColumnShuffle.hpp"
+      - "daily/algorithm/CascadeTriangleToggle.hpp"
+      - "daily/algorithm/NeighborSignMaximum.hpp"
+      - "daily/algorithm/PursuitBoundaryEscape.hpp"
+      - "daily/algorithm/TwinHarvestDescent.hpp"
+      - "daily/algorithm/PalindromicCrosswordFill.hpp"
+      - "daily/algorithm/RectangularDigMilestones.hpp"
+      - "docs/algorithm/FashionModelUpgrades.md"
+      - "docs/algorithm/FallingBallChutes.md"
+      - "docs/algorithm/SeededAlphabetRectangles.md"
+      - "docs/algorithm/SolidRectangleColumnShuffle.md"
+      - "docs/algorithm/CascadeTriangleToggle.md"
+      - "docs/algorithm/NeighborSignMaximum.md"
+      - "docs/algorithm/PursuitBoundaryEscape.md"
+      - "docs/algorithm/TwinHarvestDescent.md"
+      - "docs/algorithm/PalindromicCrosswordFill.md"
+      - "docs/algorithm/RectangularDigMilestones.md"
+      - "daily/algorithm/detail/board_maze_cells.inc"
+      - "daily/graph/BipartiteMatching.hpp"
+      - "daily/algorithm/detail/grid_operation_base.inc"
+      - "tests/sequence_grid_10.cpp"
+      - "tests/sequence_grid_10_examples.py"
+      - ".verify-helper/docs/static/_data/sequence_operations/grid_10.json"
+      - ".github/workflows/sequence-grid-10.yml"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive state-graph oracles, witness replay, and public examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 tests/sequence_grid_10.cpp -o /tmp/grid-check
+          /tmp/grid-check
+          python3 tests/sequence_grid_10_examples.py

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "gomoku-last-placement",
+    "family": "grid",
+    "title": "五目並べの盤面が合法な着手列から到達可能か",
+    "problem": "空の盤から交互に一石ずつ置き、先に縦横斜めに K 個以上連ねた時点で終了する。与えられた盤に至る合法な履歴を求める。",
+    "result": "合法な一連の着手または不可能。",
+    "path": "daily/algorithm/GomokuLastPlacement.hpp",
+    "aliases": [
+      "ARC012 C",
+      "五目並べチェッカー",
+      "Gomoku reachability"
+    ]
+  },
+  {
+    "id": "global-pipe-maze",
+    "family": "grid",
+    "title": "盤全体を回転する配管迷路の最短操作列",
+    "problem": "通路の口が描かれた各マスを上下左右に進むか、全マスの口を一斉に時計回りに90度回せる。始点から終点までの最少操作列を求める。",
+    "result": "回転と移動からなる最短列。",
+    "path": "daily/algorithm/GlobalPipeMaze.hpp",
+    "aliases": [
+      "CF676D",
+      "Theseus and labyrinth",
+      "回転配管迷路"
+    ]
+  },
+  {
+    "id": "two-marble-tilt",
+    "family": "grid",
+    "title": "二つの玉を同時に傾け赤だけを穴に落とす",
+    "problem": "壁、穴、赤玉、青玉の盤を一方向に傾けると両方の玉が止まるまで転がる。指定した手数以内で、青玉を落とさず赤玉を落とす最短列を求める。",
+    "result": "範囲内の最短傾斜列・不可能・資源上限を区別。",
+    "path": "daily/algorithm/TwoMarbleTilt.hpp",
+    "aliases": [
+      "BOJ13460",
+      "Marble Escape 2",
+      "二玉傾斜パズル"
+    ]
+  },
+  {
+    "id": "white-monotone-rectangle-route",
+    "family": "grid",
+    "title": "長方形を反転して白い単調路を作る最少回数",
+    "problem": "二値盤の長方形を任意に選び全セルを反転する。左上から右下まで白マスだけを右・下に進めるようにする最少操作列を求める。",
+    "result": "最小回数分の反転矩形と白い経路。",
+    "path": "daily/algorithm/WhiteMonotoneRectangleRoute.hpp",
+    "aliases": [
+      "AGC043 A",
+      "Range Flip Find Route",
+      "矩形反転"
+    ]
+  },
+  {
+    "id": "periodic-checker-alignment",
+    "family": "grid",
+    "title": "周期的な市松模様を平行移動して色指定を最多に満たす",
+    "problem": "整数格子上の点とその希望色、ブロック辺長 K に対し、K\\times K ブロックの市松模様をずらして、合致する点を最大にする。",
+    "result": "最大達成数と平行移動量。",
+    "path": "daily/algorithm/PeriodicCheckerAlignment.hpp",
+    "aliases": [
+      "ARC089 D",
+      "Checker",
+      "周期格子の色合わせ"
+    ]
+  },
+  {
+    "id": "gravity-four-history",
+    "family": "grid",
+    "title": "重力つき四目並べの合法な投入履歴",
+    "problem": "空の盤で先手・後手が交互に列を選び、石を底へ落とす。縦横斜めの四連で即終了する規則の下、目標盤を作れるかを判定する。",
+    "result": "可能な投入順・不可能・状態数上限。",
+    "path": "daily/algorithm/GravityFourHistory.hpp",
+    "aliases": [
+      "Connect Four",
+      "重力四目並べ",
+      "合法局面復元"
+    ]
+  },
+  {
+    "id": "diagonal-mirror-repair",
+    "family": "grid",
+    "title": "斜線を最少枚数だけ入れ替えて格子頂点を接続",
+    "problem": "各セルに `/` または逆スラッシュの一本の斜線がある。指定した二つの格子頂点を斜線伝いにつなぐために、最少何枚を反転すべきか求める。",
+    "result": "最少反転セルと接続する頂点列。",
+    "path": "daily/algorithm/DiagonalMirrorRepair.hpp",
+    "aliases": [
+      "Switch the Lamp",
+      "対角線反転",
+      "0-1 BFS 回路修理"
+    ]
+  },
+  {
+    "id": "equal-chip-waffle-cuts",
+    "family": "grid",
+    "title": "全ての長方形に同じ個数のチップが入る格子切断",
+    "problem": "二値盤を R 個の水平帯と C 個の垂直帯に切り、RC 個全ての非空長方形に等しい黒マス数を含められるかを判定する。",
+    "result": "均等に分ける行・列の切れ目、または不可能。",
+    "path": "daily/algorithm/EqualChipWaffleCuts.hpp",
+    "aliases": [
+      "Google Code Jam Waffle Choppers",
+      "ワッフル分割",
+      "均等なチップ"
+    ]
+  },
+  {
+    "id": "binary-seed-flood-distance",
+    "family": "grid",
+    "title": "種を含む連結成分の色替えで全盤を統一する",
+    "problem": "二値盤で種を一箇所固定し、その時点で種と同色・四近傍連結な全セルを反対色へ変える。盤全体が一つの成分になる最少手数を求める。",
+    "result": "最少手数と加入セル数の時系列。",
+    "path": "daily/algorithm/BinarySeedFloodDistance.hpp",
+    "aliases": [
+      "binary flood-it",
+      "二色フラッド",
+      "種成分反転"
+    ]
+  },
+  {
+    "id": "sudoku-nine-completion",
+    "family": "grid",
+    "title": "9×9 数独の解の有無と一意性",
+    "problem": "与えられた9×9の数字盤の空所を埋め、各行、列、3×3ブロックで1～9が一度ずつ現れるようにする。解なし・唯一・複数を判定する。",
+    "result": "一意性と解例、または未確定。",
+    "path": "daily/algorithm/SudokuNineCompletion.hpp",
+    "aliases": [
+      "Sudoku 9x9",
+      "数独 一意解",
+      "ナンバープレース"
+    ]
+  }
+]

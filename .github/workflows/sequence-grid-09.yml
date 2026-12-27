@@ -1,0 +1,48 @@
+name: Sequence operations – grid batch 09
+on:
+  pull_request:
+    paths:
+      - "daily/algorithm/GomokuLastPlacement.hpp"
+      - "daily/algorithm/GlobalPipeMaze.hpp"
+      - "daily/algorithm/TwoMarbleTilt.hpp"
+      - "daily/algorithm/WhiteMonotoneRectangleRoute.hpp"
+      - "daily/algorithm/PeriodicCheckerAlignment.hpp"
+      - "daily/algorithm/GravityFourHistory.hpp"
+      - "daily/algorithm/DiagonalMirrorRepair.hpp"
+      - "daily/algorithm/EqualChipWaffleCuts.hpp"
+      - "daily/algorithm/BinarySeedFloodDistance.hpp"
+      - "daily/algorithm/SudokuNineCompletion.hpp"
+      - "docs/algorithm/GomokuLastPlacement.md"
+      - "docs/algorithm/GlobalPipeMaze.md"
+      - "docs/algorithm/TwoMarbleTilt.md"
+      - "docs/algorithm/WhiteMonotoneRectangleRoute.md"
+      - "docs/algorithm/PeriodicCheckerAlignment.md"
+      - "docs/algorithm/GravityFourHistory.md"
+      - "docs/algorithm/DiagonalMirrorRepair.md"
+      - "docs/algorithm/EqualChipWaffleCuts.md"
+      - "docs/algorithm/BinarySeedFloodDistance.md"
+      - "docs/algorithm/SudokuNineCompletion.md"
+      - "daily/algorithm/detail/board_maze_cells.inc"
+      - "daily/algorithm/detail/grid_operation_base.inc"
+      - "tests/sequence_grid_09.cpp"
+      - "tests/sequence_grid_09_examples.py"
+      - ".verify-helper/docs/static/_data/sequence_operations/grid_09.json"
+      - ".github/workflows/sequence-grid-09.yml"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive state-graph oracles, witness replay, and public examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 tests/sequence_grid_09.cpp -o /tmp/grid-check
+          /tmp/grid-check
+          python3 tests/sequence_grid_09_examples.py
