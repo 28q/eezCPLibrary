@@ -3,6 +3,16 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/FirstRoadPrefixForStationBand.hpp
+    title: "\u9023\u756A\u306E\u5168\u99C5\u9593\u3092\u884C\u304D\u6765\u3067\u304D\
+      \u308B\u6700\u521D\u306E\u9053\u8DEF\u958B\u901A\u6642\u70B9"
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_27.cpp
+    title: tests/sequence_transport/batch2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_27.cpp
+    title: tests/sequence_transport/official2_27.cpp
+  - icon: ':warning:'
     path: tests/union_history.cpp
     title: tests/union_history.cpp
   _extendedVerifiedWith: []
@@ -108,7 +118,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/UnionHistory.hpp
   requiredBy:
+  - daily/algorithm/FirstRoadPrefixForStationBand.hpp
   - tests/union_history.cpp
+  - tests/sequence_transport/batch2_27.cpp
+  - tests/sequence_transport/official2_27.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

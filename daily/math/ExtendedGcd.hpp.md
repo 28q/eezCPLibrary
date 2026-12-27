@@ -3,6 +3,14 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
+    title: "\u7121\u4F5C\u70BA\u306A\u9053\u8DEF\u306E\u4E21\u7AEF\u3092\u5E73\u5747\
+      \u5316\u3059\u308B\u53CD\u5FA9\u5F8C\u306E\u671F\u5F85\u91CF"
+  - icon: ':warning:'
+    path: daily/algorithm/RandomTerminalPairingComponentMean.hpp
+    title: "\u5404\u99C5\u306E\u4E8C\u8272\u7AEF\u5B50\u3092\u7121\u4F5C\u70BA\u306B\
+      \u4E00\u5BFE\u4E00\u63A5\u7D9A\u3057\u305F\u3068\u304D\u306E\u6210\u5206\u6570"
+  - icon: ':warning:'
     path: daily/algorithm/ThreeNoteExactCount.hpp
     title: "\u4E09\u7A2E\u985E\u306E\u984D\u9762\u3067\u7DCF\u984D\u3068\u5408\u8A08\
       \u679A\u6570\u3092\u540C\u6642\u306B\u5408\u308F\u305B\u308B"
@@ -166,6 +174,12 @@ data:
     path: tests/quadratic_extension.cpp
     title: tests/quadratic_extension.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_29.cpp
+    title: tests/sequence_transport/batch2_29.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_29.cpp
+    title: tests/sequence_transport/official2_29.cpp
+  - icon: ':warning:'
     path: tests/unified_field_extension.cpp
     title: tests/unified_field_extension.cpp
   - icon: ':warning:'
@@ -256,6 +270,8 @@ data:
   - daily/fps/PrimeFieldPolynomialRoots.hpp
   - daily/fps/ModFPS.hpp
   - daily/algorithm/ThreeNoteExactCount.hpp
+  - daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
+  - daily/algorithm/RandomTerminalPairingComponentMean.hpp
   - daily/math/ChineseRemainder.hpp
   - daily/math/FieldExtension.hpp
   - daily/math/LinearDiophantineBox.hpp
@@ -308,6 +324,8 @@ data:
   - tests/daily_series_and_factorization.cpp
   - tests/daily_temporal_rank_ranges.cpp
   - tests/daily_pade_approximant.cpp
+  - tests/sequence_transport/batch2_29.cpp
+  - tests/sequence_transport/official2_29.cpp
   - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
   - tests/daily_dimer_svd_and_annealing.cpp

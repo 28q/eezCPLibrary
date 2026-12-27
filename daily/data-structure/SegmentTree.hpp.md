@@ -16,6 +16,14 @@ data:
     title: "\u5168\u533A\u9593\u306B\u4E00\u5EA6\u3060\u3051\u73FE\u308C\u308B\u5024\
       \u3092\u4F5C\u308B\u6700\u5C11\u70B9\u7F6E\u63DB"
   - icon: ':warning:'
+    path: daily/algorithm/AlternatingDepthSubtreeCredits.hpp
+    title: "\u914D\u9001\u6728\u306E\u4E0B\u6D41\u3067\u4E16\u4EE3\u3054\u3068\u306B\
+      \u5897\u6E1B\u304C\u53CD\u8EE2\u3059\u308B\u52A0\u7B97"
+  - icon: ':warning:'
+    path: daily/algorithm/DownstreamFillUpstreamDrain.hpp
+    title: "\u679D\u4E0B\u5168\u8CAF\u6C34\u69FD\u306E\u5145\u586B\u3068\u6839\u65B9\
+      \u5411\u306E\u6392\u6C34"
+  - icon: ':warning:'
     path: daily/algorithm/DuplicatePenaltyPartition.hpp
     title: "\u91CD\u8907\u3057\u305F\u5024\u3092\u5168\u51FA\u73FE\u5206\u6570\u3048\
       \u308B\u6599\u91D1\u3067\u5217\u3092\u6700\u5C0F\u8CBB\u7528\u5206\u5272\u3059\
@@ -24,6 +32,10 @@ data:
     path: daily/algorithm/DynamicNondecreasingSubarrayCount.hpp
     title: "\u4E00\u70B9\u66F4\u65B0\u3057\u306A\u304C\u3089\u6307\u5B9A\u533A\u9593\
       \u5185\u306E\u975E\u6E1B\u5C11\u90E8\u5206\u5217\u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/EditableDownwardAndDepotRoads.hpp
+    title: "\u4E0B\u308A\u9053\u8DEF\u3068\u5404\u99C5\u304B\u3089\u306E\u76F4\u884C\
+      \u5E30\u9084\u8DEF\u306E\u904B\u8CC3\u66F4\u65B0"
   - icon: ':warning:'
     path: daily/algorithm/EqualExtremeThreeBlockCuts.hpp
     title: "\u5DE6\u53F3\u306E\u6700\u5927\u5024\u3068\u4E2D\u592E\u306E\u6700\u5C0F\
@@ -36,6 +48,14 @@ data:
     path: daily/algorithm/FibonacciArgumentRangeShifts.hpp
     title: "\u6DFB\u5B57\u5217\u3078\u533A\u9593\u52A0\u7B97\u3057\u3066\u30D5\u30A3\
       \u30DC\u30CA\u30C3\u30C1\u5024\u306E\u533A\u9593\u548C\u3092\u7B54\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/FirstRoadPrefixForStationBand.hpp
+    title: "\u9023\u756A\u306E\u5168\u99C5\u9593\u3092\u884C\u304D\u6765\u3067\u304D\
+      \u308B\u6700\u521D\u306E\u9053\u8DEF\u958B\u901A\u6642\u70B9"
+  - icon: ':warning:'
+    path: daily/algorithm/MaximumStrictIntervalCrossings.hpp
+    title: "\u771F\u306B\u4EA4\u5DEE\u3059\u308B\u65E2\u77E5\u533A\u9593\u304C\u6700\
+      \u591A\u3068\u306A\u308B\u4E00\u533A\u9593\u3092\u9078\u3076"
   - icon: ':warning:'
     path: daily/algorithm/NandFoldSubarrayIndex.hpp
     title: "\u5DE6\u304B\u3089 NAND \u3092\u7573\u3093\u3067 1 \u306B\u306A\u308B\u90E8\
@@ -61,6 +81,18 @@ data:
     title: "\u6DF1\u3055\u512A\u5148\u756A\u53F7\u306E\u7BC4\u56F2\u3092\u6307\u5B9A\
       \u3057\u305F\u6700\u5BC4\u308A\u7D42\u7AEF\u99C5"
   - icon: ':warning:'
+    path: daily/algorithm/RangeAddPairedDotIndex.hpp
+    title: "\u4E8C\u5217\u3078\u306E\u533A\u9593\u52A0\u7B97\u5F8C\u306B\u533A\u9593\
+      \u5185\u7A4D\u3092\u7167\u4F1A\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/RightwardHigherMeetingIndex.hpp
+    title: "\u4E8C\u3064\u306E\u51FA\u767A\u4F4D\u7F6E\u304B\u3089\u53F3\u306E\u9AD8\
+      \u3044\u5834\u6240\u3078\u79FB\u3063\u3066\u4F1A\u3048\u308B\u6700\u5DE6\u70B9"
+  - icon: ':warning:'
+    path: daily/algorithm/RoadClosuresAndPrizeCollection.hpp
+    title: "\u9053\u8DEF\u306E\u9589\u9396\u4E2D\u306B\u5230\u9054\u53EF\u80FD\u306A\
+      \u6700\u5927\u666F\u54C1\u3092\u4E00\u5EA6\u305A\u3064\u53D6\u308A\u51FA\u3059"
+  - icon: ':warning:'
     path: daily/algorithm/RoundedBlockPenaltySubarray.hpp
     title: "\u4E00\u5B9A\u9577\u3054\u3068\u306E\u5207\u4E0A\u3052\u8AB2\u91D1\u3092\
       \u5F15\u3044\u305F\u6700\u9069\u9023\u7D9A\u533A\u9593\u3092\u6C42\u3081\u308B"
@@ -69,6 +101,10 @@ data:
     title: "\u6307\u5B9A\u533A\u9593\u3060\u3051\u3092\u4E00\u5EA6\u305A\u3064\u6E1B\
       \u3089\u3057\u3066\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u3092\
       \u5E83\u3052\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/SignedIntervalHitRewards.hpp
+    title: "\u4E00\u70B9\u4EE5\u4E0A\u3092\u9078\u3093\u3060\u533A\u9593\u306E\u7B26\
+      \u53F7\u4ED8\u304D\u5831\u916C\u3092\u6700\u5927\u306B\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/SubarraySumMinusPeak.hpp
     title: "\u533A\u9593\u548C\u304B\u3089\u6700\u5927\u8981\u7D20\u4E00\u500B\u3092\
@@ -262,11 +298,38 @@ data:
     path: tests/sequence_transforms/range2_31.cpp
     title: tests/sequence_transforms/range2_31.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_34.cpp
+    title: tests/sequence_transforms/range2_34.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_35.cpp
+    title: tests/sequence_transforms/range2_35.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_36.cpp
+    title: tests/sequence_transforms/range2_36.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/batch2_21.cpp
     title: tests/sequence_transport/batch2_21.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_25.cpp
+    title: tests/sequence_transport/batch2_25.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_27.cpp
+    title: tests/sequence_transport/batch2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_28.cpp
+    title: tests/sequence_transport/batch2_28.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_21.cpp
     title: tests/sequence_transport/official2_21.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_25.cpp
+    title: tests/sequence_transport/official2_25.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_27.cpp
+    title: tests/sequence_transport/official2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_28.cpp
+    title: tests/sequence_transport/official2_28.cpp
   - icon: ':warning:'
     path: tests/two_resource_order.cpp
     title: tests/two_resource_order.cpp
@@ -390,22 +453,31 @@ data:
   - benchmarks/rectangle_intersection_components.cpp
   - benchmarks/dominance_downset.cpp
   - benchmarks/two_resource_order.cpp
+  - daily/algorithm/AlternatingDepthSubtreeCredits.hpp
   - daily/algorithm/PreorderBandNearestLeaf.hpp
   - daily/algorithm/NandFoldSubarrayIndex.hpp
+  - daily/algorithm/SignedIntervalHitRewards.hpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
   - daily/algorithm/PermutationScheduledTransformations.hpp
+  - daily/algorithm/RoadClosuresAndPrizeCollection.hpp
   - daily/algorithm/AllIntervalsSingletonRepairs.hpp
   - daily/algorithm/RoundedBlockPenaltySubarray.hpp
   - daily/algorithm/UniformSingleOverwriteExpectation.hpp
+  - daily/algorithm/FirstRoadPrefixForStationBand.hpp
+  - daily/algorithm/EditableDownwardAndDepotRoads.hpp
   - daily/algorithm/FibonacciArgumentRangeShifts.hpp
+  - daily/algorithm/RightwardHigherMeetingIndex.hpp
   - daily/algorithm/DuplicatePenaltyPartition.hpp
   - daily/algorithm/SubarraySumMinusPeak.hpp
+  - daily/algorithm/DownstreamFillUpstreamDrain.hpp
   - daily/algorithm/EqualExtremeThreeBlockCuts.hpp
+  - daily/algorithm/RangeAddPairedDotIndex.hpp
   - daily/algorithm/DynamicNondecreasingSubarrayCount.hpp
   - daily/algorithm/FallingHorizontalBars.hpp
   - daily/algorithm/NarrowWeightIntervalCover.hpp
   - daily/algorithm/ToggleDetourDfsRootCounts.hpp
   - daily/algorithm/OccurrenceSpanPartition.hpp
+  - daily/algorithm/MaximumStrictIntervalCrossings.hpp
   - daily/algorithm/SelectableIntervalSpread.hpp
   - daily/tree/TreePathSubpathExtrema.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
@@ -435,7 +507,10 @@ data:
   - tests/sequence_transforms/range2_28.cpp
   - tests/sequence_transforms/range2_31.cpp
   - tests/sequence_transforms/range2_18.cpp
+  - tests/sequence_transforms/range2_36.cpp
   - tests/sequence_transforms/range2_14.cpp
+  - tests/sequence_transforms/range2_35.cpp
+  - tests/sequence_transforms/range2_34.cpp
   - tests/sequence_transforms/range2_29.cpp
   - tests/sequence_transforms/range2_19.cpp
   - tests/sequence_transforms/range2_23.cpp
@@ -455,8 +530,14 @@ data:
   - tests/daily_axis_aligned_square_coverage.cpp
   - tests/daily_temporal_rank_ranges.cpp
   - tests/two_resource_order.cpp
+  - tests/sequence_transport/official2_25.cpp
   - tests/sequence_transport/batch2_21.cpp
+  - tests/sequence_transport/batch2_28.cpp
+  - tests/sequence_transport/official2_28.cpp
   - tests/sequence_transport/official2_21.cpp
+  - tests/sequence_transport/batch2_25.cpp
+  - tests/sequence_transport/batch2_27.cpp
+  - tests/sequence_transport/official2_27.cpp
   - tests/daily_version_bits_and_intervals.cpp
   - tests/daily_tree_path_subpath_extrema.cpp
   - tests/sequence_perm2_02.cpp

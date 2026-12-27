@@ -1,0 +1,107 @@
+[
+  {
+    "id": "gap-limited-subsequence-sum",
+    "family": "range",
+    "title": "選ぶ位置の間隔に上限がある最大部分列和",
+    "problem": "整数列から空でない部分列を選び、連続して選ぶ添字の差を $K$ 以下とする。要素和を最大化する添字列を求める。",
+    "result": "最大和と元の添字列。空入力なら nullopt。",
+    "path": "daily/algorithm/GapLimitedSubsequenceSum.hpp",
+    "aliases": [
+      "LC1425",
+      "Constrained Subsequence Sum",
+      "ジャンプ長上限の最大部分列和"
+    ]
+  },
+  {
+    "id": "nonempty-subsequence-dot-product",
+    "family": "range",
+    "title": "二列の同じ長さの非空部分列どうしの内積を最大化する",
+    "problem": "二つの整数列から、それぞれ同じ正の長さの部分列を選ぶ。対応位置の積の総和の最大値を求める。",
+    "result": "最大内積を int64_t で返す。どちらかの列が空なら nullopt、真の最大値が表現不能なら overflow_error。",
+    "path": "daily/algorithm/NonemptySubsequenceDotProduct.hpp",
+    "aliases": [
+      "LC1458",
+      "Max Dot Product of Two Subsequences",
+      "順序を守った重み積のマッチング"
+    ]
+  },
+  {
+    "id": "two-target-sum-shortest-ranges",
+    "family": "range",
+    "title": "同じ目標和を持つ素な二区間の長さの和を最小にする",
+    "problem": "符号付き整数列から、和がともに指定値になる二つの重ならない非空連続区間を選び、長さの合計を最小化する。",
+    "result": "二区間を左から半開区間で返す。実現不能なら nullopt。",
+    "path": "daily/algorithm/TwoTargetSumShortestRanges.hpp",
+    "aliases": [
+      "LC1477",
+      "Find Two Non-overlapping Sub-arrays Each With Target Sum",
+      "二区間の長さ最小"
+    ]
+  },
+  {
+    "id": "smaller-side-split-rewards",
+    "family": "range",
+    "title": "小さい和の側を残す分割ゲームの最大総得点",
+    "problem": "正整数列を二つの非空区間に切り、和の小さい側を残してその和を得点に加える。同点時は好きな側を残す。これを繰り返す最大総得点を求める。",
+    "result": "最終得点の最大値を int64_t で返す。要素数が 1 以下なら 0。",
+    "path": "daily/algorithm/SmallerSideSplitRewards.hpp",
+    "aliases": [
+      "LC1563",
+      "Stone Game V",
+      "軽い側を取り続ける区間分割"
+    ]
+  },
+  {
+    "id": "capped-slope-building-peak",
+    "family": "range",
+    "title": "高さ上限と隣接差制約のもとで最も高くできる位置を求める",
+    "problem": "最初の高さが 0、隣接する整数高さの差が高々 1 の非負列に、いくつかの位置の上限が与えられる。到達可能な最大の高さと位置を求める。",
+    "result": "最大高さと 0 始まりの達成位置。全列を作らず、位置数が大きくても制約数に比例した領域を使う。",
+    "path": "daily/algorithm/CappedSlopeBuildingPeak.hpp",
+    "aliases": [
+      "LC1840",
+      "Maximum Building Height",
+      "隣接差1の建物制限"
+    ]
+  },
+  {
+    "id": "subarray-length-sum-budget",
+    "family": "range",
+    "title": "長さと総和の積がしきい値未満の区間数を求める",
+    "problem": "非負整数列の非空連続区間に対し、区間長と区間和の積を得点とする。得点がしきい値未満になる区間の総数を求める。",
+    "result": "条件を満たす区間数を int64_t で返す。等号では数えない。",
+    "path": "daily/algorithm/SubarrayLengthSumBudget.hpp",
+    "aliases": [
+      "LC2302",
+      "Count Subarrays With Score Less Than K",
+      "長さ掛ける総和の予算"
+    ]
+  },
+  {
+    "id": "subarray-value-gap-components",
+    "family": "range",
+    "title": "全区間の異なる値を整列したときの飛び越しを合計する",
+    "problem": "各非空連続区間の異なる値だけを整列し、隣り合う値の差が 1 より大きい箇所の数を得点とする。全区間についてこの得点を合計する。",
+    "result": "64 ビットの得点和。結果が表現不能なら overflow_error。",
+    "path": "daily/algorithm/SubarrayValueGapComponents.hpp",
+    "aliases": [
+      "LC2763",
+      "Sum of Imbalance Numbers of All Subarrays",
+      "部分区間の値連結成分数"
+    ]
+  },
+  {
+    "id": "adjacent-increasing-run-pair",
+    "family": "range",
+    "title": "隣接する同じ長さの二つの狭義増加区間を最長化する",
+    "problem": "整数列から、同じ長さで互いに隣接する狭義増加な二つの連続区間を選ぶ。実現できる最大の区間長と開始位置を求める。",
+    "result": "最適長 $k$ と左区間の開始位置。二要素に満たない場合は長さ 0。",
+    "path": "daily/algorithm/AdjacentIncreasingRunPair.hpp",
+    "aliases": [
+      "LC3350",
+      "LC3349",
+      "Adjacent Increasing Subarrays Detection II",
+      "切れ目をまたぐ二本の連続増加列"
+    ]
+  }
+]

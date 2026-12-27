@@ -10,6 +10,30 @@ data:
     title: "\u4EFB\u610F\u306E\u5B50\u5B6B\u3078\u6709\u6599\u3067\u4E57\u308A\u7D99\
       \u304E\u8449\u3078\u5230\u9054\u3059\u308B\u6700\u5C0F\u8CBB\u7528"
   - icon: ':warning:'
+    path: daily/algorithm/AlternatingDepthSubtreeCredits.hpp
+    title: "\u914D\u9001\u6728\u306E\u4E0B\u6D41\u3067\u4E16\u4EE3\u3054\u3068\u306B\
+      \u5897\u6E1B\u304C\u53CD\u8EE2\u3059\u308B\u52A0\u7B97"
+  - icon: ':warning:'
+    path: daily/algorithm/DownstreamFillUpstreamDrain.hpp
+    title: "\u679D\u4E0B\u5168\u8CAF\u6C34\u69FD\u306E\u5145\u586B\u3068\u6839\u65B9\
+      \u5411\u306E\u6392\u6C34"
+  - icon: ':warning:'
+    path: daily/algorithm/EditableDownwardAndDepotRoads.hpp
+    title: "\u4E0B\u308A\u9053\u8DEF\u3068\u5404\u99C5\u304B\u3089\u306E\u76F4\u884C\
+      \u5E30\u9084\u8DEF\u306E\u904B\u8CC3\u66F4\u65B0"
+  - icon: ':warning:'
+    path: daily/algorithm/FarthestTourAfterStationExclusions.hpp
+    title: "\u8907\u6570\u99C5\u3092\u901A\u884C\u6B62\u3081\u306B\u3057\u305F\u6728\
+      \u3067\u306E\u6700\u9060\u884C\u7A0B"
+  - icon: ':warning:'
+    path: daily/algorithm/HistoricalUpwardDocumentItineraries.hpp
+    title: "\u89AA\u304C\u9806\u6B21\u6C7A\u307E\u308B\u68EE\u306E\u767A\u9001\u6642\
+      \u70B9\u306E\u6587\u66F8\u7D4C\u8DEF"
+  - icon: ':warning:'
+    path: daily/algorithm/MaximumDistanceTerminalPairing.hpp
+    title: "\u5168\u65C5\u5BA2\u306E\u5BFE\u3092\u7D50\u3076\u6728\u4E0A\u7D4C\u8DEF\
+      \u9577\u306E\u7DCF\u548C\u6700\u5927\u5316"
+  - icon: ':warning:'
     path: daily/algorithm/OneStepLiftsToCommonRootRoute.hpp
     title: "\u5404\u99C5\u3092\u4E00\u6BB5\u307E\u3067\u4E0A\u3052\u3066\u4E00\u672C\
       \u306E\u9996\u90FD\u884C\u304D\u8DEF\u7DDA\u306B\u305D\u308D\u3048\u308B"
@@ -18,9 +42,28 @@ data:
     title: "\u6DF1\u3055\u512A\u5148\u756A\u53F7\u306E\u7BC4\u56F2\u3092\u6307\u5B9A\
       \u3057\u305F\u6700\u5BC4\u308A\u7D42\u7AEF\u99C5"
   - icon: ':warning:'
+    path: daily/algorithm/SameGenerationAncestorCohorts.hpp
+    title: "\u540C\u3058\u4E16\u4EE3\u3067\u6307\u5B9A\u4EE3\u6570\u306E\u7956\u5148\
+      \u3092\u5171\u6709\u3059\u308B\u99C5\u306E\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/SameLineTerminalDistanceTotals.hpp
+    title: "\u540C\u4E00\u8DEF\u7DDA\u30B0\u30EB\u30FC\u30D7\u306E\u99C5\u5BFE\u8DDD\
+      \u96E2\u3092\u8272\u3054\u3068\u306B\u5408\u8A08"
+  - icon: ':warning:'
     path: daily/algorithm/ToggleDetourDfsRootCounts.hpp
     title: "\u8FC2\u56DE\u9053\u8DEF\u306E\u958B\u9589\u5F8C\u3082\u5143\u306E\u6728\
       \u3092\u6DF1\u3055\u512A\u5148\u3067\u5F97\u3089\u308C\u308B\u8D77\u70B9\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/TreePathStationMexProfile.hpp
+    title: "\u5358\u7D14\u8DEF\u4E0A\u306E\u99C5\u756A\u53F7 MEX \u5225\u306E\u65C5\
+      \u7A0B\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/TwoTreeChainAntichainStations.hpp
+    title: "\u4E00\u65B9\u306E\u8DEF\u7DDA\u56F3\u3067\u6839\u9053\u30FB\u4ED6\u65B9\
+      \u3067\u5225\u679D\u3068\u306A\u308B\u6700\u5927\u99C5\u96C6\u5408"
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportRootIndex.hpp
+    title: daily/algorithm/detail/TransportRootIndex.hpp
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_21.cpp
     title: tests/sequence_transport/batch2_21.cpp
@@ -28,11 +71,35 @@ data:
     path: tests/sequence_transport/batch2_22.cpp
     title: tests/sequence_transport/batch2_22.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_25.cpp
+    title: tests/sequence_transport/batch2_25.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_27.cpp
+    title: tests/sequence_transport/batch2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_28.cpp
+    title: tests/sequence_transport/batch2_28.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_29.cpp
+    title: tests/sequence_transport/batch2_29.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_21.cpp
     title: tests/sequence_transport/official2_21.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/official2_22.cpp
     title: tests/sequence_transport/official2_22.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_25.cpp
+    title: tests/sequence_transport/official2_25.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_27.cpp
+    title: tests/sequence_transport/official2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_28.cpp
+    title: tests/sequence_transport/official2_28.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_29.cpp
+    title: tests/sequence_transport/official2_29.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -80,14 +147,33 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/TransportPreorder.hpp
   requiredBy:
+  - daily/algorithm/detail/TransportRootIndex.hpp
+  - daily/algorithm/FarthestTourAfterStationExclusions.hpp
+  - daily/algorithm/AlternatingDepthSubtreeCredits.hpp
   - daily/algorithm/PreorderBandNearestLeaf.hpp
+  - daily/algorithm/TreePathStationMexProfile.hpp
+  - daily/algorithm/HistoricalUpwardDocumentItineraries.hpp
+  - daily/algorithm/SameGenerationAncestorCohorts.hpp
+  - daily/algorithm/EditableDownwardAndDepotRoads.hpp
+  - daily/algorithm/DownstreamFillUpstreamDrain.hpp
+  - daily/algorithm/MaximumDistanceTerminalPairing.hpp
+  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
+  - daily/algorithm/TwoTreeChainAntichainStations.hpp
   - daily/algorithm/AffineDescendantJumpToLeaf.hpp
   - daily/algorithm/OneStepLiftsToCommonRootRoute.hpp
   - daily/algorithm/ToggleDetourDfsRootCounts.hpp
+  - tests/sequence_transport/official2_25.cpp
   - tests/sequence_transport/official2_22.cpp
+  - tests/sequence_transport/batch2_29.cpp
   - tests/sequence_transport/batch2_21.cpp
   - tests/sequence_transport/batch2_22.cpp
+  - tests/sequence_transport/batch2_28.cpp
+  - tests/sequence_transport/official2_28.cpp
   - tests/sequence_transport/official2_21.cpp
+  - tests/sequence_transport/batch2_25.cpp
+  - tests/sequence_transport/batch2_27.cpp
+  - tests/sequence_transport/official2_29.cpp
+  - tests/sequence_transport/official2_27.cpp
   timestamp: '2026-12-27 17:29:11+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -271,7 +271,7 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 
 - **API:** `cyclic_successor_expansion_histogram(s,rounds,widths,mod)`。幅は0以上26以下、法は正のuint32。幅0は消滅。
 - **根拠:** 各文字の寄与は置換前の他の位置と独立なので個数ベクトルに26行の遷移行列を右から掛ける。二進累乗で展開回数だけ合成する。
-- **計算量:** $O(N+26^3\\log(T+2))$ 時間、$O(26^2)$ 空間。
+- **計算量:** $O(N+26^3\log(T+2))$ 時間、$O(26^2)$ 空間。
 
 <a id="text-pack-disjoint-equal-ends-length-floor"></a>
 
@@ -301,7 +301,7 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 
 - **API:** `parse_shortest_novel_phrases(s); expand_novel_phrase_parse(parse)`。0は空語、各親IDは子より小さい。文字はバイト単位。
 - **根拠:** 現在の語句IDから次の文字を足す枝があれば既出なので継続し、なければ新たな最短片となる。各登録片の親を戻って逆に読めば元の順序を復元できる。
-- **計算量:** 登録片数 $D$ に対し構築 $O(N\\log(D+2))$ 時間・$O(D)$ 空間、展開は出力長に線形。
+- **計算量:** 登録片数 $D$ に対し構築 $O(N\log(D+2))$ 時間・$O(D)$ 空間、展開は出力長に線形。
 
 <a id="text-adjacent-lcp-maximum-after-individual-word-removal"></a>
 
@@ -341,7 +341,7 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 
 - **API:** `first_mark_round_covering_substrings(n,order,need)`。重複した印は変化なし。閾値0は0回、初回操作は1回。
 - **根拠:** 追加した印を初めて含む区間は、左の直前の印と右の直後の印の間で両端を選ぶ区間だけ。左右の選択肢数の積を加算し、閾値を超えるかは先に除算比較する。
-- **計算量:** 操作数 $Q$ に対し $O(Q\\log(Q+2))$ 時間、$O(Q)$ 空間。
+- **計算量:** 操作数 $Q$ に対し $O(Q\log(Q+2))$ 時間、$O(Q)$ 空間。
 
 <a id="text-longest-positive-equal-frequency-ternary-factor"></a>
 
@@ -351,7 +351,7 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 
 - **API:** `longest_balanced_ternary_factor(s,alphabet="abc")`。異なる3バイトを指定。空列は空区間。
 - **根拠:** 1字種ならラン、2字種なら残りの字で分断して二つの頻度の差が等しい接頭辞対、3字種なら二つの独立な差がともに等しい接頭辞対を取る。それぞれの状態が最初に現れた位置からの長さを比較する。
-- **計算量:** $O(N\\log N)$ 時間、$O(N)$ 空間。
+- **計算量:** $O(N\log N)$ 時間、$O(N)$ 空間。
 
 <a id="text-least-palindromic-rearrangement-above-comparison-word"></a>
 

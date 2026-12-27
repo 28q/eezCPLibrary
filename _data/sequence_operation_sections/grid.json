@@ -35,7 +35,8 @@
       "plus-silhouette-cover",
       "ordered-stripe-repainting",
       "single-cell-emblem-repair",
-      "red-pivot-line-erasure"
+      "red-pivot-line-erasure",
+      "line-height-mowing"
     ]
   },
   {
@@ -73,7 +74,8 @@
       "nonnegative-row-column-summands",
       "exact-patch-class-grid",
       "boundary-max-color-histogram",
-      "row-band-window-counts"
+      "row-band-window-counts",
+      "ordered-matrix-rank-index"
     ]
   },
   {
@@ -152,7 +154,12 @@
       "slippery-stepping-rows",
       "smoke-blocked-delivery-tours",
       "maze-diameter-witness",
-      "skybridge-stair-index"
+      "skybridge-stair-index",
+      "fire-shelter-departure",
+      "visited-cell-skip-walk",
+      "rectangular-hole-survival",
+      "compass-arrow-retention",
+      "doubled-block-hamilton-tour"
     ]
   },
   {
@@ -203,7 +210,12 @@
       "masking-tape-regions",
       "triangular-nail-union",
       "repeated-patrol-unit-squares",
-      "manhattan-budget-lattice-points"
+      "manhattan-budget-lattice-points",
+      "fertile-pyramid-inventory",
+      "overlay-island-containment",
+      "strict-grid-peak-search",
+      "straight-archipelago-spanning",
+      "lipschitz-raise-closure"
     ]
   },
   {
@@ -239,7 +251,9 @@
       "uncovered-domino-objectives",
       "equal-line-domino-touches",
       "ordered-skewer-packing",
-      "square-rampart-inventory"
+      "square-rampart-inventory",
+      "greedy-checker-square-peeling",
+      "rectangle-minimum-cut-reward"
     ]
   },
   {
@@ -291,7 +305,11 @@
       "distinct-margin-maximum-board",
       "prescribed-line-minorities",
       "three-cube-overlap-volumes",
-      "corner-tile-cube-assemblies"
+      "corner-tile-cube-assemblies",
+      "axis-corner-triangle-count",
+      "supported-letter-assembly",
+      "pascal-sum-trail",
+      "arithmetic-center-completion"
     ]
   },
   {
@@ -344,7 +362,13 @@
       "nested-rectangle-stamp-duel",
       "rainbow-rotation-groups",
       "alternating-walk-exit",
-      "overwriting-rook-stream"
+      "overwriting-rook-stream",
+      "cat-mouse-food-race",
+      "rolling-stone-chutes",
+      "sightline-elimination-rounds",
+      "triangular-painting-duel",
+      "layered-diamond-landing",
+      "blocked-line-split-game"
     ]
   },
   {
@@ -397,7 +421,13 @@
       "orthoconvex-altitude-partition",
       "alternating-rook-digit-words",
       "monotone-marked-edge-moments",
-      "hex-diameter-subset-count"
+      "hex-diameter-subset-count",
+      "city-store-subset-median",
+      "single-depot-cover-radius",
+      "row-range-rectangle",
+      "double-arm-elbow-plots",
+      "cornerless-balanced-blade",
+      "directional-market-location"
     ]
   },
   {

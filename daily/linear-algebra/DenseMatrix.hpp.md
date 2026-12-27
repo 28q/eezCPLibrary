@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
+    title: "\u7121\u4F5C\u70BA\u306A\u9053\u8DEF\u306E\u4E21\u7AEF\u3092\u5E73\u5747\
+      \u5316\u3059\u308B\u53CD\u5FA9\u5F8C\u306E\u671F\u5F85\u91CF"
+  - icon: ':warning:'
     path: daily/fps/ReedSolomonDecode.hpp
     title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\
       \u9805\u5F0F\u5FA9\u5143"
@@ -25,6 +29,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_29.cpp
+    title: tests/sequence_transport/batch2_29.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_29.cpp
+    title: tests/sequence_transport/official2_29.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
@@ -106,10 +116,13 @@ data:
   path: daily/linear-algebra/DenseMatrix.hpp
   requiredBy:
   - daily/fps/ReedSolomonDecode.hpp
+  - daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
   - daily/linear-algebra/FieldLinearSystem.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_certificates_and_digits.cpp
+  - tests/sequence_transport/batch2_29.cpp
+  - tests/sequence_transport/official2_29.cpp
   - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

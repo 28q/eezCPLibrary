@@ -1,0 +1,119 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportPreorder.hpp
+    title: daily/algorithm/detail/TransportPreorder.hpp
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportTree.hpp
+    title: daily/algorithm/detail/TransportTree.hpp
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/algorithm/FarthestTourAfterStationExclusions.hpp
+    title: "\u8907\u6570\u99C5\u3092\u901A\u884C\u6B62\u3081\u306B\u3057\u305F\u6728\
+      \u3067\u306E\u6700\u9060\u884C\u7A0B"
+  - icon: ':warning:'
+    path: daily/algorithm/SameGenerationAncestorCohorts.hpp
+    title: "\u540C\u3058\u4E16\u4EE3\u3067\u6307\u5B9A\u4EE3\u6570\u306E\u7956\u5148\
+      \u3092\u5171\u6709\u3059\u308B\u99C5\u306E\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/SameLineTerminalDistanceTotals.hpp
+    title: "\u540C\u4E00\u8DEF\u7DDA\u30B0\u30EB\u30FC\u30D7\u306E\u99C5\u5BFE\u8DDD\
+      \u96E2\u3092\u8272\u3054\u3068\u306B\u5408\u8A08"
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_28.cpp
+    title: tests/sequence_transport/batch2_28.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_29.cpp
+    title: tests/sequence_transport/batch2_29.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_28.cpp
+    title: tests/sequence_transport/official2_28.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_29.cpp
+    title: tests/sequence_transport/official2_29.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportRootIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/detail/TransportRootIndex.hpp
+  bundledCode: "#line 2 \"daily/algorithm/detail/TransportRootIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportRootIndex.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/TransportPreorder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportPreorder.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/TransportTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportTree.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::transport_detail\
+    \ {\nusing U = std::uint64_t;\ninline U add(U a,U b) {\n    if (b>std::numeric_limits<U>::max()-a)\
+    \ throw std::overflow_error(\"transport total\");\n    return a+b;\n}\ninline\
+    \ int size(std::size_t n) {\n    if (n>static_cast<std::size_t>(std::numeric_limits<int>::max()))\
+    \ throw std::length_error(\"transport size\");\n    return static_cast<int>(n);\n\
+    }\ninline void check(bool ok) { if (!ok) throw std::invalid_argument(\"invalid\
+    \ transport input\"); }\ninline void bits(std::span<const int> a) { for(int x:a)\
+    \ check(x==0 || x==1); }\nstruct Tree {\n    int root=-1,n;\n    std::vector<std::vector<int>>\
+    \ child;\n    std::vector<int> order,depth;\n    explicit Tree(std::span<const\
+    \ int> p):n(size(p.size())),child(n),depth(n) {\n        for(int v=0;v<n;++v)\
+    \ {\n            if(p[v]==-1) {check(root==-1);root=v;}\n            else {check(0<=p[v]\
+    \ && p[v]<n && v!=p[v]);child[p[v]].push_back(v);}\n        }\n        check(root>=0);\
+    \ order.push_back(root);\n        for(std::size_t i=0;i<order.size();++i) for(int\
+    \ u:child[order[i]]) {\n            depth[u]=depth[order[i]]+1; order.push_back(u);\n\
+    \        }\n        check(order.size()==p.size());\n    }\n};\n}\n#line 4 \"daily/algorithm/detail/TransportPreorder.hpp\"\
+    \n#include <utility>\nnamespace eez::daily::transport_detail {\nstruct Preorder{\n\
+    \    std::vector<int> first,past,at;\n    explicit Preorder(const Tree& t):first(t.n),past(t.n){\n\
+    \        std::vector<std::pair<int,bool>> stack{{t.root,false}};while(!stack.empty()){auto[v,exit]=stack.back();stack.pop_back();\n\
+    \            if(exit){past[v]=static_cast<int>(at.size());continue;}first[v]=static_cast<int>(at.size());at.push_back(v);stack.emplace_back(v,true);\n\
+    \            for(auto it=t.child[v].rbegin();it!=t.child[v].rend();++it)stack.emplace_back(*it,false);}\n\
+    \    }\n    bool contains(int a,int b) const{return first[a]<=first[b] && first[b]<past[a];}\n\
+    };\n}\n#line 4 \"daily/algorithm/detail/TransportRootIndex.hpp\"\n#include <bit>\n\
+    \nnamespace eez::daily::transport_detail {\n// Rooted order, subtree intervals,\
+    \ LCA and upward jumps in a single index.\nstruct RootIndex {\n    Tree tree;Preorder\
+    \ po;std::vector<std::vector<int>> up;\n    explicit RootIndex(std::span<const\
+    \ int> p):tree(p),po(tree){\n        up.emplace_back(p.begin(),p.end());up[0][tree.root]=tree.root;\n\
+    \        for(int j=1;j<static_cast<int>(std::bit_width(unsigned(tree.n)));++j){\n\
+    \            const auto& prev=up.back();std::vector<int> a(tree.n);\n        \
+    \    for(int i=0;i<tree.n;++i)a[i]=prev[prev[i]];\n            up.push_back(std::move(a));\n\
+    \        }\n    }\n    int jump(int u,int k)const{for(int j=0;k;++j,k>>=1)if(k&1)u=up[j][u];return\
+    \ u;}\n    int lca(int a,int b)const{if(po.contains(a,b))return a;if(po.contains(b,a))return\
+    \ b;\n        for(int i=size(up.size());i-->0;)if(!po.contains(up[i][a],b))a=up[i][a];\n\
+    \        return up[0][a];}\n    int distance(int a,int b)const{int p=lca(a,b);return\
+    \ (tree.depth[a]-tree.depth[p])+(tree.depth[b]-tree.depth[p]);}\n};\n} // namespace\
+    \ eez::daily::transport_detail\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/detail/TransportRootIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportRootIndex.hpp.html\n\
+    #include \"TransportPreorder.hpp\"\n#include <bit>\n\nnamespace eez::daily::transport_detail\
+    \ {\n// Rooted order, subtree intervals, LCA and upward jumps in a single index.\n\
+    struct RootIndex {\n    Tree tree;Preorder po;std::vector<std::vector<int>> up;\n\
+    \    explicit RootIndex(std::span<const int> p):tree(p),po(tree){\n        up.emplace_back(p.begin(),p.end());up[0][tree.root]=tree.root;\n\
+    \        for(int j=1;j<static_cast<int>(std::bit_width(unsigned(tree.n)));++j){\n\
+    \            const auto& prev=up.back();std::vector<int> a(tree.n);\n        \
+    \    for(int i=0;i<tree.n;++i)a[i]=prev[prev[i]];\n            up.push_back(std::move(a));\n\
+    \        }\n    }\n    int jump(int u,int k)const{for(int j=0;k;++j,k>>=1)if(k&1)u=up[j][u];return\
+    \ u;}\n    int lca(int a,int b)const{if(po.contains(a,b))return a;if(po.contains(b,a))return\
+    \ b;\n        for(int i=size(up.size());i-->0;)if(!po.contains(up[i][a],b))a=up[i][a];\n\
+    \        return up[0][a];}\n    int distance(int a,int b)const{int p=lca(a,b);return\
+    \ (tree.depth[a]-tree.depth[p])+(tree.depth[b]-tree.depth[p]);}\n};\n} // namespace\
+    \ eez::daily::transport_detail\n"
+  dependsOn:
+  - daily/algorithm/detail/TransportPreorder.hpp
+  - daily/algorithm/detail/TransportTree.hpp
+  isVerificationFile: false
+  path: daily/algorithm/detail/TransportRootIndex.hpp
+  requiredBy:
+  - daily/algorithm/FarthestTourAfterStationExclusions.hpp
+  - daily/algorithm/SameGenerationAncestorCohorts.hpp
+  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
+  - tests/sequence_transport/batch2_29.cpp
+  - tests/sequence_transport/batch2_28.cpp
+  - tests/sequence_transport/official2_28.cpp
+  - tests/sequence_transport/official2_29.cpp
+  timestamp: '2026-12-27 18:00:57+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/detail/TransportRootIndex.hpp
+layout: document
+redirect_from:
+- /library/daily/algorithm/detail/TransportRootIndex.hpp
+- /library/daily/algorithm/detail/TransportRootIndex.hpp.html
+title: daily/algorithm/detail/TransportRootIndex.hpp
+---

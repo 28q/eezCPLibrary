@@ -87,7 +87,31 @@
       "limited-special-station-type-count",
       "noncollinear-three-stop-tree-trips",
       "exact-step-tree-stop-witness",
-      "largest-other-town-trip-expense"
+      "largest-other-town-trip-expense",
+      "consecutive-mark-limited-leaf-arrivals",
+      "most-increasing-tour-stops",
+      "two-tree-chain-antichain-stations",
+      "one-unrepaired-road-capital-plans",
+      "expected-random-preorder-station-time",
+      "largest-root-rank-by-leaf-permutation",
+      "heaviest-road-path-frequency",
+      "compatible-line-colors-on-station-bags",
+      "fibonacci-station-territory-cuts",
+      "maximum-length-terminal-pairing",
+      "root-return-budget-full-tree-tour",
+      "tree-path-station-mex-profile",
+      "same-generation-ancestor-cohorts",
+      "downstream-fill-upstream-drain",
+      "farthest-tour-after-station-exclusions",
+      "binary-cargo-subtree-reshuffle-cost",
+      "historical-upward-document-itineraries",
+      "editable-random-three-stop-perimeter",
+      "rewind-clock-station-cover-tour",
+      "alternating-depth-subtree-credits",
+      "hypothetical-single-line-fare-paths",
+      "tree-service-neighborhood-size-distribution",
+      "same-line-terminal-distance-totals",
+      "limited-disjoint-prize-rail-paths"
     ]
   },
   {
@@ -122,7 +146,9 @@
       "favorite-neighbor-circle-invites",
       "no-wait-brewing-line-starts",
       "fair-front-requeue-survival",
-      "ordered-train-coupling-yard"
+      "ordered-train-coupling-yard",
+      "best-arrival-before-window-close",
+      "tied-interview-server-possibilities"
     ]
   },
   {
@@ -177,7 +203,8 @@
       "downstream-leaf-load-cap",
       "subtree-coin-decay-harvest",
       "one-time-coins-directed-tour",
-      "minimum-frustration-delivery-order"
+      "minimum-frustration-delivery-order",
+      "best-no-worse-gift-redistribution"
     ]
   },
   {
@@ -205,7 +232,8 @@
       "shortest-parity-visit-profile",
       "adversarial-prize-erasure-tree-descent",
       "alternating-tree-path-median-game",
-      "leashed-pair-required-tree-tour"
+      "leashed-pair-required-tree-tour",
+      "alternating-monotone-marble-game"
     ]
   },
   {
@@ -288,7 +316,20 @@
       "single-road-break-pair-loss",
       "exact-count-station-lamp-edge-flips",
       "proportional-team-merge-win-counts",
-      "neighbor-broadcast-label-history"
+      "neighbor-broadcast-label-history",
+      "most-balanced-one-way-stations",
+      "simultaneous-directed-trip-demands",
+      "two-hub-degree-budget-road-tree",
+      "road-closures-with-prize-collection",
+      "uniform-cost-road-region-merges",
+      "first-connecting-road-prefix-for-station-band",
+      "single-road-removals-for-two-zones",
+      "acyclic-functional-road-reversals",
+      "network-with-prescribed-two-hop-pair-count",
+      "interval-induced-forest-component-total",
+      "random-road-endpoint-load-averaging",
+      "random-paired-terminal-component-expectation",
+      "monotone-successor-station-labelings"
     ]
   },
   {
@@ -356,7 +397,15 @@
       "one-cycle-network-simple-itineraries",
       "zero-fare-road-for-delivery-list",
       "mounted-station-rendezvous",
-      "longest-link-between-disjoint-networks"
+      "longest-link-between-disjoint-networks",
+      "editable-downward-and-depot-roads",
+      "two-mandatory-stops-pair-count",
+      "safe-road-addition-count",
+      "max-disjoint-two-road-excursions",
+      "time-and-weight-increasing-road-chain",
+      "flat-fare-local-taxi-relays",
+      "smallest-concatenated-road-number",
+      "shortest-commute-passenger-coverage"
     ]
   },
   {
@@ -387,7 +436,8 @@
       "arrow-line-population",
       "toggle-portal-line-crossing",
       "uniform-jump-power-to-reach-all",
-      "deadline-chick-overtake-assists"
+      "deadline-chick-overtake-assists",
+      "implicit-binary-station-navigation"
     ]
   }
 ]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-maximize-minimum-letter-run-in-wildcard-word",
+    "family": "text",
+    "title": "各文字に保証される最長単色ランの最小値を最大化する",
+    "problem": "$K$ 種の文字と?から成る語で各?を1字に決める。全種類について最長単色ランを求めたとき、その最小値が最大になる埋め方を求める。",
+    "result": "最大の保証長と完成語",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-maximize-minimum-letter-run-in-wildcard-word",
+    "aliases": [
+      "CF1550E",
+      "Stringforces",
+      "全種類の単色ランを同時確保",
+      "ワイルドカード区間割当"
+    ]
+  },
+  {
+    "id": "text-equal-rows-through-prefix-suffix-swaps",
+    "family": "text",
+    "title": "先頭列の接頭辞と次列の接尾辞を同長交換して二列を一致させる",
+    "problem": "等長の英小文字列 $A,B$ で、$A$ の先頭と $B$ の末尾を同じ長さだけ交換できる。到達可能な共通語を一つ求める。",
+    "result": "共通語、または不可能",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-equal-rows-through-prefix-suffix-swaps",
+    "aliases": [
+      "CF1730D",
+      "Prefixes and Suffixes",
+      "二行の異なる側を交換",
+      "鏡位置を組にした前方反転"
+    ]
+  },
+  {
+    "id": "text-compute-right-associative-unit-arrow-order",
+    "family": "text",
+    "title": "単位型と右結合の関数型から型の階数を求める",
+    "problem": "単位型 ()、括弧、矢印 -> から成る記法に対し、単位型の階数を0、関数型を $\\max(\\mathrm{ord}(A)+1,\\mathrm{ord}(B))$ とした階数を求める。",
+    "result": "階数、構文不正ならなし",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-compute-right-associative-unit-arrow-order",
+    "aliases": [
+      "CF1578H",
+      "Higher Order Functions",
+      "右結合矢印と括弧",
+      "関数型の階数"
+    ]
+  },
+  {
+    "id": "text-adjacent-reorder-equal-letter-batch-promotions",
+    "family": "text",
+    "title": "自由な隣接交換と等字の一括昇格で目標語に到達する",
+    "problem": "英小文字列2本と幅 $k$ に対し、任意の隣接交換と同字が並ぶ幅 $k$ 区間の1段昇格で、一方を他方へ変えられるかを求める。",
+    "result": "到達可否と文字ごとの必要な昇格バッチ数",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-adjacent-reorder-equal-letter-batch-promotions",
+    "aliases": [
+      "CF1451C",
+      "String Equality",
+      "同じ字k個を次字へ",
+      "隣接交換と文字在庫繰越"
+    ]
+  },
+  {
+    "id": "text-least-deque-word-by-fixed-order-block-insertion",
+    "family": "text",
+    "title": "順番に来る単語を一つずつ両端のどちらかへ挿し最小語を作る",
+    "problem": "語片列に対し、入力順で各片全体を現在語の先頭または末尾に置いたときの辞書順最小の最終語を求める。",
+    "result": "最終語と各段階の挿入側",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-least-deque-word-by-fixed-order-block-insertion",
+    "aliases": [
+      "CF2180B",
+      "Ashmal",
+      "語片を前後に付ける",
+      "固定到着順の辞書最小連結"
+    ]
+  },
+  {
+    "id": "text-force-equal-nearest-marker-distances",
+    "family": "text",
+    "title": "全ての空点を最寄りの二標識から等距離にする最少追加を求める",
+    "problem": "二種類の文字から成る列に対し、他方を標識へ置換できる。標識が2個以上あり、各非標識位置から最も近い2標識までの距離が等しくなる最少置換を求める。",
+    "result": "置換数と完成列、長さ不足は不可能",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-force-equal-nearest-marker-distances",
+    "aliases": [
+      "CF2178B",
+      "Impost or Sus",
+      "最近傍2標識の等距離",
+      "一方向だけの標識追加"
+    ]
+  },
+  {
+    "id": "text-literal-template-separating-two-from-third",
+    "family": "text",
+    "title": "位置ごとの一致・不一致の文字指定で二語を通し第三語を拒否する",
+    "problem": "等長の英小文字列 $A,B,C$ に対し、各位置で1字の完全一致または特定字以外を指定するテンプレートを作り、前二語を受理し第三語だけを拒否する。",
+    "result": "具体的な大小英字テンプレート、または存在しない",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-literal-template-separating-two-from-third",
+    "aliases": [
+      "CF1922A",
+      "Tricky Template",
+      "2語と1語を分ける文字指定",
+      "位置独立の否定リテラル"
+    ]
+  },
+  {
+    "id": "text-count-words-from-uniform-source-literal-a-replacements",
+    "family": "text",
+    "title": "aだけの語から1字を固定語へ置換して得る相異語数を分類する",
+    "problem": "aを $N$ 個並べた語で、aの一つを同じ固定の非空語 $T$ に繰り返し置換できる。到達語が無限か、有限なら何通りかを求める。",
+    "result": "無限フラグ、有限なら厳密個数を2の指数で返す",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-count-words-from-uniform-source-literal-a-replacements",
+    "aliases": [
+      "CF1674C",
+      "Infinite Replacement",
+      "aの同一語展開の有限無限",
+      "固定非空置換の相異語数"
+    ]
+  },
+  {
+    "id": "text-fewest-equal-width-palindromes-by-bag-permutation",
+    "family": "text",
+    "title": "同じ長さの回文に分けられるよう全文字を並べ替え最少個数を求める",
+    "problem": "文字列の全ての文字を自由に並べ替え、同じ正の長さの回文だけに分割する。片数を最小にする分割を一つ求める。",
+    "result": "最少個数の等長回文列",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-fewest-equal-width-palindromes-by-bag-permutation",
+    "aliases": [
+      "CF883H",
+      "Palindromic Cut",
+      "等長回文への頻度分配",
+      "中心のためにペアを分ける"
+    ]
+  },
+  {
+    "id": "text-rotate-one-subsequence-to-form-identical-binary-twins",
+    "family": "text",
+    "title": "一つの部分列を1回転して全位置を同一な二部分列に分割する",
+    "problem": "二進列で増加順に選んだ位置の値だけを右へ1循環させる。その後、全位置を読み取る語が同じになる2本の部分列へ分割する手順を求める。",
+    "result": "回転位置列と2つの分割位置列、または不可能",
+    "path": "daily/string/WordCompositionAndRailRepairs.hpp",
+    "anchor": "text-rotate-one-subsequence-to-form-identical-binary-twins",
+    "aliases": [
+      "CF1736D",
+      "Equal Binary Subsequences",
+      "一部位置の巡回後に双子列を作る",
+      "各隣接ペアを等値にする構成"
+    ]
+  }
+]

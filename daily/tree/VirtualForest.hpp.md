@@ -7,6 +7,10 @@ data:
       \u3059\u308B Heavy-Light \u5206\u89E3"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/SameLineTerminalDistanceTotals.hpp
+    title: "\u540C\u4E00\u8DEF\u7DDA\u30B0\u30EB\u30FC\u30D7\u306E\u99C5\u5BFE\u8DDD\
+      \u96E2\u3092\u8272\u3054\u3068\u306B\u5408\u8A08"
+  - icon: ':warning:'
     path: daily/algorithm/SeparateMarkedTreeStations.hpp
     title: "\u6307\u5B9A\u99C5\u3092\u6B8B\u3057\u3066\u4E92\u3044\u306B\u884C\u304D\
       \u6765\u3067\u304D\u306A\u304F\u3059\u308B\u6700\u5C11\u306E\u4E2D\u7D99\u99C5\
@@ -19,8 +23,14 @@ data:
     path: tests/sequence_transport/batch2_13.cpp
     title: tests/sequence_transport/batch2_13.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_29.cpp
+    title: tests/sequence_transport/batch2_29.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_13.cpp
     title: tests/sequence_transport/official2_13.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_29.cpp
+    title: tests/sequence_transport/official2_29.cpp
   - icon: ':warning:'
     path: tests/tree_path_coverage_index.cpp
     title: tests/tree_path_coverage_index.cpp
@@ -221,12 +231,15 @@ data:
   isVerificationFile: false
   path: daily/tree/VirtualForest.hpp
   requiredBy:
+  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
   - daily/algorithm/SeparateMarkedTreeStations.hpp
   - daily/tree/TreePathCoverageIndex.hpp
   - verify/custom/tree_path_coverage_index.cpp
   - verify/custom/virtual_forest.cpp
   - tests/tree_path_coverage_index.cpp
   - tests/virtual_forest.cpp
+  - tests/sequence_transport/batch2_29.cpp
+  - tests/sequence_transport/official2_29.cpp
   - tests/sequence_transport/official2_13.cpp
   - tests/sequence_transport/batch2_13.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

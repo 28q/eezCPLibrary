@@ -148,6 +148,10 @@ data:
     title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\u5165\
       \u3059\u308B\u6700\u5C0F\u56DE\u6570"
   - icon: ':warning:'
+    path: daily/algorithm/SubarrayResidueEndingSums.hpp
+    title: "\u5168\u533A\u9593\u306E\u8981\u7D20\u548C\u306E\u5270\u4F59\u3092\u53F3\
+      \u7AEF\u5225\u306B\u5408\u8A08\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/SubarraySumIndex.hpp
     title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
       \u7D71\u8A08"
@@ -375,6 +379,9 @@ data:
     path: tests/sequence_transforms/range2_28.cpp
     title: tests/sequence_transforms/range2_28.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_35.cpp
+    title: tests/sequence_transforms/range2_35.cpp
+  - icon: ':warning:'
     path: tests/single_element_relocation.cpp
     title: tests/single_element_relocation.cpp
   _extendedVerifiedWith:
@@ -532,6 +539,7 @@ data:
   - daily/algorithm/PermutationExtendedProcesses.hpp
   - daily/algorithm/SingleElementRelocation.hpp
   - daily/algorithm/ColumnAddRowResetQueries.hpp
+  - daily/algorithm/SubarrayResidueEndingSums.hpp
   - daily/algorithm/PermutationConstraintCompletion.hpp
   - daily/algorithm/RatedIntervalIncrementBatch.hpp
   - daily/algorithm/SubarraySumIndex.hpp
@@ -569,6 +577,7 @@ data:
   - tests/daily_interval_majority_mo.cpp
   - tests/sequence_transforms/range2_27.cpp
   - tests/sequence_transforms/range2_28.cpp
+  - tests/sequence_transforms/range2_35.cpp
   - tests/sequence_perm2_02_samples.cpp
   - tests/daily_offline_subarray_aggregate_bands.cpp
   - tests/sequence_perm2_08_samples.cpp

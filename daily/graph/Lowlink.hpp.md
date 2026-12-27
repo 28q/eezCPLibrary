@@ -11,6 +11,10 @@ data:
     title: "\u4E8C\u99C5\u9593\u3067\u907F\u3051\u3088\u3046\u306E\u306A\u3044\u9053\
       \u8DEF\u306E\u6700\u5927\u672C\u6570"
   - icon: ':warning:'
+    path: daily/algorithm/SimultaneousDirectedTripDemands.hpp
+    title: "\u5168\u3066\u306E\u6307\u5B9A\u65C5\u7A0B\u3092\u540C\u6642\u306B\u5B9F\
+      \u73FE\u3059\u308B\u9053\u8DEF\u306E\u4E00\u65B9\u901A\u884C\u5316"
+  - icon: ':warning:'
     path: daily/algorithm/SingleRoadBreakPairLoss.hpp
     title: "\u4E00\u672C\u9053\u8DEF\u306E\u901A\u884C\u6B62\u3081\u3067\u5206\u304B\
       \u308C\u308B\u99C5\u5BFE\u3092\u6700\u5927\u5316"
@@ -52,11 +56,17 @@ data:
     path: tests/sequence_transport/batch2_23.cpp
     title: tests/sequence_transport/batch2_23.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_27.cpp
+    title: tests/sequence_transport/batch2_27.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_22.cpp
     title: tests/sequence_transport/official2_22.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/official2_23.cpp
     title: tests/sequence_transport/official2_23.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_27.cpp
+    title: tests/sequence_transport/official2_27.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
@@ -173,6 +183,7 @@ data:
   requiredBy:
   - daily/algorithm/SingleRoadBreakPairLoss.hpp
   - daily/algorithm/IslandDisconnectPlan.hpp
+  - daily/algorithm/SimultaneousDirectedTripDemands.hpp
   - daily/algorithm/MostUnavoidableRoadsBetweenStations.hpp
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
@@ -187,6 +198,8 @@ data:
   - tests/sequence_transport/official2_23.cpp
   - tests/sequence_transport/batch2_22.cpp
   - tests/sequence_transport/batch2_23.cpp
+  - tests/sequence_transport/batch2_27.cpp
+  - tests/sequence_transport/official2_27.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

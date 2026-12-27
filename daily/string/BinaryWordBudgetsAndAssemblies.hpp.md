@@ -340,7 +340,7 @@ title: "\u4E8C\u9032\u8A9E\u306E\u64CD\u4F5C\u4E88\u7B97\u30FB\u77ED\u8A9E\u306E
 
 - **API:** `palindrome_from_ordered_short_pieces(words)`。同一位置は1回、順序の並べ替えは不可。
 - **根拠:** 単語自身が回文なら終わり。そうでなければ長さは2か3。回文となる列の先頭語と末尾語は短い方の長さだけ鏡で一致し、長さの差は高々1なのでこの2語だけでも回文になる。既出短語の辞書を引き、反転や1字長い候補を試す。
-- **計算量:** 語数 $M$ として $O(26M\\log(M+2))$ 時間、$O(M)$ 空間。
+- **計算量:** 語数 $M$ として $O(26M\log(M+2))$ 時間、$O(M)$ 空間。
 
 <a id="text-adjacent-swaps-minimize-sum-of-neighbor-numerals"></a>
 
@@ -380,7 +380,7 @@ title: "\u4E8C\u9032\u8A9E\u306E\u64CD\u4F5C\u4E88\u7B97\u30FB\u77ED\u8A9E\u306E
 
 - **API:** `count_word_pairs_missing_one_with_odd_counts(words,alphabet=26)`。aから順に2〜26種を使用。各ペアの順序は区別しない。
 - **根拠:** 欠ける文字を固定し、その文字が元から一度もない語だけを走査する。必要な奇数集合と現在の奇数集合の対称差が相手の奇数集合なので、そのマスクの以前の個数を足す。欠ける文字は一意で重複計数しない。
-- **計算量:** 総文字長 $L$・語数 $M$・字種数 $K$ で $O(L+KM\\log(M+2))$ 時間、$O(M)$ 空間。
+- **計算量:** 総文字長 $L$・語数 $M$・字種数 $K$ で $O(L+KM\log(M+2))$ 時間、$O(M)$ 空間。
 
 <a id="text-count-substrings-frequency-bounded-by-distinct-kinds"></a>
 
@@ -410,7 +410,7 @@ title: "\u4E8C\u9032\u8A9E\u306E\u64CD\u4F5C\u4E88\u7B97\u30FB\u77ED\u8A9E\u306E
 
 - **API:** `next_palindromic_decimal_with_self_counted_digits(bound)`。先行0は数として無視する。上限値の精度に依存しない。0の桁は使用できない。
 - **根拠:** 1〜9の使用有無を決めれば在庫が一意に決まる。奇数枚の桁が2種以上なら回文は不可能。同長では既存の比較語を超える最小回文並べ替えを再利用し、長ければ左半分を昇順に並べた最小候補を使う。全候補を数値順に比較する。
-- **計算量:** $O(N+2^9\\cdot256\\cdot45)$ 時間、入力以外は固定上限の補助空間。
+- **計算量:** $O(N+2^9\cdot256\cdot45)$ 時間、入力以外は固定上限の補助空間。
 
 ## 使用例
 

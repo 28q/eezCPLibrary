@@ -19,6 +19,10 @@ data:
       \u308B\u6599\u91D1\u3067\u5217\u3092\u6700\u5C0F\u8CBB\u7528\u5206\u5272\u3059\
       \u308B"
   - icon: ':warning:'
+    path: daily/algorithm/EditableDownwardAndDepotRoads.hpp
+    title: "\u4E0B\u308A\u9053\u8DEF\u3068\u5404\u99C5\u304B\u3089\u306E\u76F4\u884C\
+      \u5E30\u9084\u8DEF\u306E\u904B\u8CC3\u66F4\u65B0"
+  - icon: ':warning:'
     path: daily/algorithm/FallingHorizontalBars.hpp
     title: "\u540C\u6642\u306B\u843D\u4E0B\u3059\u308B\u6A2A\u68D2\u306E\u505C\u6B62\
       \u884C"
@@ -26,6 +30,10 @@ data:
     path: daily/algorithm/FibonacciArgumentRangeShifts.hpp
     title: "\u6DFB\u5B57\u5217\u3078\u533A\u9593\u52A0\u7B97\u3057\u3066\u30D5\u30A3\
       \u30DC\u30CA\u30C3\u30C1\u5024\u306E\u533A\u9593\u548C\u3092\u7B54\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/MaximumStrictIntervalCrossings.hpp
+    title: "\u771F\u306B\u4EA4\u5DEE\u3059\u308B\u65E2\u77E5\u533A\u9593\u304C\u6700\
+      \u591A\u3068\u306A\u308B\u4E00\u533A\u9593\u3092\u9078\u3076"
   - icon: ':warning:'
     path: daily/algorithm/NarrowWeightIntervalCover.hpp
     title: "\u91CD\u307F\u306E\u5E45\u3092\u6700\u5C0F\u5316\u3057\u3066\u7AEF\u304B\
@@ -43,10 +51,18 @@ data:
     title: "\u6DF1\u3055\u512A\u5148\u756A\u53F7\u306E\u7BC4\u56F2\u3092\u6307\u5B9A\
       \u3057\u305F\u6700\u5BC4\u308A\u7D42\u7AEF\u99C5"
   - icon: ':warning:'
+    path: daily/algorithm/RangeAddPairedDotIndex.hpp
+    title: "\u4E8C\u5217\u3078\u306E\u533A\u9593\u52A0\u7B97\u5F8C\u306B\u533A\u9593\
+      \u5185\u7A4D\u3092\u7167\u4F1A\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/SelectableIntervalSpread.hpp
     title: "\u6307\u5B9A\u533A\u9593\u3060\u3051\u3092\u4E00\u5EA6\u305A\u3064\u6E1B\
       \u3089\u3057\u3066\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u3092\
       \u5E83\u3052\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/SignedIntervalHitRewards.hpp
+    title: "\u4E00\u70B9\u4EE5\u4E0A\u3092\u9078\u3093\u3060\u533A\u9593\u306E\u7B26\
+      \u53F7\u4ED8\u304D\u5831\u916C\u3092\u6700\u5927\u306B\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/ToggleDetourDfsRootCounts.hpp
     title: "\u8FC2\u56DE\u9053\u8DEF\u306E\u958B\u9589\u5F8C\u3082\u5143\u306E\u6728\
@@ -124,11 +140,23 @@ data:
     path: tests/sequence_transforms/range2_22.cpp
     title: tests/sequence_transforms/range2_22.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_35.cpp
+    title: tests/sequence_transforms/range2_35.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_36.cpp
+    title: tests/sequence_transforms/range2_36.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/batch2_21.cpp
     title: tests/sequence_transport/batch2_21.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_25.cpp
+    title: tests/sequence_transport/batch2_25.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_21.cpp
     title: tests/sequence_transport/official2_21.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_25.cpp
+    title: tests/sequence_transport/official2_25.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
@@ -329,14 +357,18 @@ data:
   - fast/optimization/DominanceDownset.hpp
   - benchmarks/dominance_downset.cpp
   - daily/algorithm/PreorderBandNearestLeaf.hpp
+  - daily/algorithm/SignedIntervalHitRewards.hpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
   - daily/algorithm/AllIntervalsSingletonRepairs.hpp
+  - daily/algorithm/EditableDownwardAndDepotRoads.hpp
   - daily/algorithm/FibonacciArgumentRangeShifts.hpp
   - daily/algorithm/DuplicatePenaltyPartition.hpp
+  - daily/algorithm/RangeAddPairedDotIndex.hpp
   - daily/algorithm/FallingHorizontalBars.hpp
   - daily/algorithm/NarrowWeightIntervalCover.hpp
   - daily/algorithm/ToggleDetourDfsRootCounts.hpp
   - daily/algorithm/OccurrenceSpanPartition.hpp
+  - daily/algorithm/MaximumStrictIntervalCrossings.hpp
   - daily/algorithm/SelectableIntervalSpread.hpp
   - daily/tree/TreePathSubpathExtrema.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
@@ -346,7 +378,9 @@ data:
   - tests/sequence_transforms/range2_16.cpp
   - tests/sequence_transforms/range2_22.cpp
   - tests/sequence_transforms/range2_18.cpp
+  - tests/sequence_transforms/range2_36.cpp
   - tests/sequence_transforms/range2_14.cpp
+  - tests/sequence_transforms/range2_35.cpp
   - tests/sequence_transforms/range2_19.cpp
   - tests/sequence_perm2_02_samples.cpp
   - tests/daily_profiles_and_bounded_partitions.cpp
@@ -355,8 +389,10 @@ data:
   - tests/sequence_grid2_02.cpp
   - tests/dominance_downset.cpp
   - tests/daily_axis_aligned_square_coverage.cpp
+  - tests/sequence_transport/official2_25.cpp
   - tests/sequence_transport/batch2_21.cpp
   - tests/sequence_transport/official2_21.cpp
+  - tests/sequence_transport/batch2_25.cpp
   - tests/daily_version_bits_and_intervals.cpp
   - tests/daily_tree_path_subpath_extrema.cpp
   - tests/sequence_perm2_02.cpp

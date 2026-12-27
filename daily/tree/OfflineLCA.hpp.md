@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/HypotheticalSingleLineFarePaths.hpp
+    title: "\u4E00\u3064\u306E\u8DEF\u7DDA\u8272\u3060\u3051\u5358\u4FA1\u3092\u5909\
+      \u3048\u305F\u3068\u304D\u306E\u6728\u4E0A\u904B\u8CC3"
+  - icon: ':warning:'
     path: daily/algorithm/IndependentTreeTripDiscounts.hpp
     title: "\u96A3\u63A5\u3057\u306A\u3044\u90FD\u5E02\u306B\u5272\u5F15\u3092\u9069\
       \u7528\u3057\u3066\u6728\u306E\u5168\u65C5\u7A0B\u3092\u6700\u5B89\u306B\u3059\
@@ -12,6 +16,14 @@ data:
     title: "\u88DC\u7D66\u5730\u70B9\u306E\u9593\u3092\u4F55\u5EA6\u3067\u3082\u6E80\
       \u5145\u96FB\u3057\u306A\u304C\u3089\u79FB\u52D5\u3059\u308B\u6700\u5C0F\u96FB\
       \u6C60\u5BB9\u91CF"
+  - icon: ':warning:'
+    path: daily/algorithm/SimultaneousDirectedTripDemands.hpp
+    title: "\u5168\u3066\u306E\u6307\u5B9A\u65C5\u7A0B\u3092\u540C\u6642\u306B\u5B9F\
+      \u73FE\u3059\u308B\u9053\u8DEF\u306E\u4E00\u65B9\u901A\u884C\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/SingleRoadRemovalsForTwoZones.hpp
+    title: "\u9053\u8DEF\u3092\u4E00\u672C\u3060\u3051\u5916\u3057\u3066\u4E8C\u90E8\
+      \u306B\u5206\u3051\u3089\u308C\u308B\u5168\u5019\u88DC"
   - icon: ':warning:'
     path: daily/algorithm/SwapRearrangement.hpp
     title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
@@ -39,11 +51,29 @@ data:
     path: tests/sequence_transport/batch2_13.cpp
     title: tests/sequence_transport/batch2_13.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_27.cpp
+    title: tests/sequence_transport/batch2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_28.cpp
+    title: tests/sequence_transport/batch2_28.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_29.cpp
+    title: tests/sequence_transport/batch2_29.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_09.cpp
     title: tests/sequence_transport/official2_09.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/official2_13.cpp
     title: tests/sequence_transport/official2_13.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_27.cpp
+    title: tests/sequence_transport/official2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_28.cpp
+    title: tests/sequence_transport/official2_28.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_29.cpp
+    title: tests/sequence_transport/official2_29.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
@@ -123,16 +153,25 @@ data:
   requiredBy:
   - daily/algorithm/SwapRearrangement.hpp
   - daily/algorithm/IndependentTreeTripDiscounts.hpp
+  - daily/algorithm/HypotheticalSingleLineFarePaths.hpp
   - daily/algorithm/RechargingStationCapacity.hpp
+  - daily/algorithm/SingleRoadRemovalsForTwoZones.hpp
+  - daily/algorithm/SimultaneousDirectedTripDemands.hpp
   - daily/tree/OfflineTreePathPositions.hpp
   - tests/daily_swap_rearrangement.cpp
   - tests/daily_sequence_judge_samples.cpp
   - tests/daily_graph_witnesses.cpp
   - tests/daily_graph_queries_and_order.cpp
   - tests/sequence_transport/official2_09.cpp
+  - tests/sequence_transport/batch2_29.cpp
+  - tests/sequence_transport/batch2_28.cpp
+  - tests/sequence_transport/official2_28.cpp
   - tests/sequence_transport/batch2_09.cpp
+  - tests/sequence_transport/batch2_27.cpp
+  - tests/sequence_transport/official2_29.cpp
   - tests/sequence_transport/official2_13.cpp
   - tests/sequence_transport/batch2_13.cpp
+  - tests/sequence_transport/official2_27.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

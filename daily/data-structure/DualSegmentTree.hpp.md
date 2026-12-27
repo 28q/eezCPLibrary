@@ -7,6 +7,14 @@ data:
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/AlternatingDepthSubtreeCredits.hpp
+    title: "\u914D\u9001\u6728\u306E\u4E0B\u6D41\u3067\u4E16\u4EE3\u3054\u3068\u306B\
+      \u5897\u6E1B\u304C\u53CD\u8EE2\u3059\u308B\u52A0\u7B97"
+  - icon: ':warning:'
+    path: daily/algorithm/DownstreamFillUpstreamDrain.hpp
+    title: "\u679D\u4E0B\u5168\u8CAF\u6C34\u69FD\u306E\u5145\u586B\u3068\u6839\u65B9\
+      \u5411\u306E\u6392\u6C34"
+  - icon: ':warning:'
     path: daily/algorithm/UniformSingleOverwriteExpectation.hpp
     title: "\u533A\u9593\u306E\u4E00\u8981\u7D20\u3092\u4E00\u69D8\u306B\u9078\u3076\
       \u4E0A\u66F8\u304D\u5F8C\u306E\u671F\u5F85\u5024"
@@ -16,6 +24,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transforms/range2_30.cpp
     title: tests/sequence_transforms/range2_30.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_28.cpp
+    title: tests/sequence_transport/batch2_28.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_28.cpp
+    title: tests/sequence_transport/official2_28.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
@@ -140,9 +154,13 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DualSegmentTree.hpp
   requiredBy:
+  - daily/algorithm/AlternatingDepthSubtreeCredits.hpp
   - daily/algorithm/UniformSingleOverwriteExpectation.hpp
+  - daily/algorithm/DownstreamFillUpstreamDrain.hpp
   - tests/sequence_transforms/range2_30.cpp
   - tests/daily_standard_structures.cpp
+  - tests/sequence_transport/batch2_28.cpp
+  - tests/sequence_transport/official2_28.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

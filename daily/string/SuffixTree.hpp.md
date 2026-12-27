@@ -7,6 +7,10 @@ data:
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
+    title: "\u5165\u308C\u5B50\u306E\u6587\u5B57\u4EA4\u63DB\u30FB\u90E8\u5206\u5217\
+      \u306E\u4E00\u610F\u6027\u30FB\u518D\u5E30\u8A9E\u306E\u64CD\u4F5C"
+  - icon: ':warning:'
     path: daily/string/ShortestAbsentSubstring.hpp
     title: "\u9023\u7D9A\u90E8\u5206\u6587\u5B57\u5217\u3068\u3057\u3066\u73FE\u308C\
       \u306A\u3044\u6700\u77ED\u8A9E"
@@ -16,6 +20,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_text_indices.cpp
     title: tests/daily_text_indices.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_34.cpp
+    title: tests/sequence_text2_34.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_34_samples.cpp
+    title: tests/sequence_text2_34_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -195,7 +205,10 @@ data:
   path: daily/string/SuffixTree.hpp
   requiredBy:
   - daily/string/ShortestAbsentSubstring.hpp
+  - daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
+  - tests/sequence_text2_34.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - tests/sequence_text2_34_samples.cpp
   - tests/daily_text_indices.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

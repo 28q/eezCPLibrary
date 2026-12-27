@@ -6,6 +6,10 @@ data:
     path: benchmarks/small_alphabet_range_lis.cpp
     title: benchmarks/small_alphabet_range_lis.cpp
   - icon: ':warning:'
+    path: daily/algorithm/LongestIncreasingParticipation.hpp
+    title: "\u5404\u6DFB\u5B57\u304C\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\u306B\
+      \u542B\u307E\u308C\u308B\u304B\u3092\u5168\u4EF6\u5206\u985E\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/LongestMonotoneSubsequenceCount.hpp
     title: "\u6700\u9577\u5358\u8ABF\u90E8\u5206\u5217\u306E\u9577\u3055\u3068\u500B\
       \u6570"
@@ -29,6 +33,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_35.cpp
+    title: tests/sequence_transforms/range2_35.cpp
   - icon: ':warning:'
     path: tests/single_element_relocation.cpp
     title: tests/single_element_relocation.cpp
@@ -96,10 +103,12 @@ data:
   requiredBy:
   - benchmarks/small_alphabet_range_lis.cpp
   - daily/algorithm/LongestMonotoneSubsequenceCount.hpp
+  - daily/algorithm/LongestIncreasingParticipation.hpp
   - daily/algorithm/SingleElementRelocation.hpp
   - daily/data-structure/SmallAlphabetRangeLIS.hpp
   - tests/daily_small_alphabet_range_lis.cpp
   - tests/daily_sequence.cpp
+  - tests/sequence_transforms/range2_35.cpp
   - tests/single_element_relocation.cpp
   - tests/daily_sequence_judge_samples.cpp
   - tests/daily_temporal_and_subarray_order.cpp

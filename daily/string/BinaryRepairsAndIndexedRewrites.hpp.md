@@ -230,7 +230,7 @@ title: "\u5C40\u6240\u7DE8\u96C6\u306E\u6700\u77ED\u624B\u9806\u30FB\u6587\u5B57
 
 - **API:** `AlternatingRunDeletionIndex(s); assign(i,c); min_erases(l,r)`。任意バイトに対応。最少削除数の問合せ自体は本文を変更しない。
 - **根拠:** 同字ランからは高々1字しか残せず各ランの先頭を残せば最適。答えは隣接同字の辺数なので、その指標をFenwick木に載せる。点の変更で変化し得る辺は両側の2本だけ。
-- **計算量:** 構築 $O(N\\log N)$、更新・照会 $O(\\log N)$、空間 $O(N)$。
+- **計算量:** 構築 $O(N\log N)$、更新・照会 $O(\log N)$、空間 $O(N)$。
 
 <a id="text-single-bit-raise-adjacent-pair-reset-plan"></a>
 
@@ -300,7 +300,7 @@ title: "\u5C40\u6240\u7DE8\u96C6\u306E\u6700\u77ED\u624B\u9806\u30FB\u6587\u5B57
 
 - **API:** `count_words_glued_at_unlike_odd_runs(n,mod)`。空語は生成しない。$N$ はuint64、法は正のuint32。
 - **根拠:** 新しい境界でランは融合しないので各ラン長が奇数であることが必要十分。最初の字を決めれば語と奇数の順序付き和が一対一。先頭の項が1ならそれを除き、3以上なら2減らすとFibonacci漸化式になる。2次行列の累乗で計算する。
-- **計算量:** $O(\\log(N+2))$ 時間、$O(1)$ 空間。
+- **計算量:** $O(\log(N+2))$ 時間、$O(1)$ 空間。
 
 <a id="text-priority-close-equal-letter-merges"></a>
 
@@ -310,7 +310,7 @@ title: "\u5C40\u6240\u7DE8\u96C6\u306E\u6700\u77ED\u624B\u9806\u30FB\u6587\u5B57
 
 - **API:** `merge_leftmost_close_equal_letters(s,k)`。英小文字。距離は元添字の差でなく現在残っている字の位置差。
 - **根拠:** 各左端では同字の次出現だけ調べればよい。生存数をFenwick木で持つ。1削除で距離が縮む各字種の連続同字対は、その位置をまたぐ1対だけなので各字種の直前出現の候補だけ更新し、最小の有効左端を取り続ける。
-- **計算量:** $O(26N\\log N)$ 時間、$O(N+26)$ 空間。
+- **計算量:** $O(26N\log N)$ 時間、$O(N+26)$ 空間。
 
 <a id="text-disjoint-single-use-wildcard-rewrite-cover"></a>
 

@@ -12,6 +12,10 @@ data:
     path: daily/string/BurrowsWheelerTransform.hpp
     title: "Burrows\u2013Wheeler\u5909\u63DB\u3068\u9006\u5909\u63DB"
   - icon: ':warning:'
+    path: daily/string/ConstrainedWordBagsAndPrefixes.hpp
+    title: "\u56DE\u6587\u63A5\u982D\u8F9E\u306E\u69CB\u6210\u30FB\u6587\u5B57\u306E\
+      \u914D\u5206\u30FB\u6D88\u53BB\u3068\u751F\u5B58"
+  - icon: ':warning:'
     path: daily/string/CyclicSubstringIndex.hpp
     title: "\u5DE1\u56DE\u30B7\u30D5\u30C8\u306E\u8F9E\u66F8\u9806\u3068\u5468\u671F\
       \u5217\u3067\u306E\u7167\u5408"
@@ -43,6 +47,10 @@ data:
     title: "K \u672C\u4EE5\u4E0A\u306E\u6587\u5B57\u5217\u306B\u5171\u901A\u3059\u308B\
       \u6700\u9577\u90E8\u5206\u6587\u5B57\u5217"
   - icon: ':warning:'
+    path: daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
+    title: "\u5165\u308C\u5B50\u306E\u6587\u5B57\u4EA4\u63DB\u30FB\u90E8\u5206\u5217\
+      \u306E\u4E00\u610F\u6027\u30FB\u518D\u5E30\u8A9E\u306E\u64CD\u4F5C"
+  - icon: ':warning:'
     path: daily/string/NonOverlappingRepeat.hpp
     title: "\u91CD\u306A\u3089\u306A\u3044\u6700\u9577\u306E\u7E70\u308A\u8FD4\u3057\
       \u90E8\u5206\u5217"
@@ -51,9 +59,17 @@ data:
     title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4\
       \u30C9\u30FB\u8A9E\u306E\u7565\u8A18"
   - icon: ':warning:'
+    path: daily/string/OrderedWordChoiceAndRotationProfiles.hpp
+    title: "\u8A9E\u672D\u306E\u9078\u629E\u30FB\u56DE\u8EE2\u306E\u6BD4\u8F03\u30FB\
+      \u52D5\u7684\u306A\u6574\u5217\u90E8\u5206\u8A9E"
+  - icon: ':warning:'
     path: daily/string/PeriodicSubstringQueries.hpp
     title: "\u9023\u7D9A\u533A\u9593\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\
       \u4E00\u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
+  - icon: ':warning:'
+    path: daily/string/RankedWordFamiliesAndRhymePlans.hpp
+    title: "\u30E9\u30F3\u8A00\u8A9E\u306E\u62BD\u51FA\u30FB\u8A9E\u9806\u306E\u9078\
+      \u629E\u30FB\u62BC\u97FB\u306E\u7D44\u5408\u305B"
   - icon: ':warning:'
     path: daily/string/ReferenceSubstringCover.hpp
     title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u9023\u7D9A\u533A\u9593\u306B\u3088\
@@ -161,6 +177,30 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_24_samples.cpp
     title: tests/sequence_text2_24_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_32.cpp
+    title: tests/sequence_text2_32.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_32_samples.cpp
+    title: tests/sequence_text2_32_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_33.cpp
+    title: tests/sequence_text2_33.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_33_samples.cpp
+    title: tests/sequence_text2_33_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_34.cpp
+    title: tests/sequence_text2_34.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_34_samples.cpp
+    title: tests/sequence_text2_34_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_35.cpp
+    title: tests/sequence_text2_35.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_35_samples.cpp
+    title: tests/sequence_text2_35_samples.cpp
   - icon: ':warning:'
     path: tests/suffix_index.cpp
     title: tests/suffix_index.cpp
@@ -357,7 +397,10 @@ data:
   - daily/string/SuffixTree.hpp
   - daily/string/RepeatedSubstringProfile.hpp
   - daily/string/DistinctSubstringIndex.hpp
+  - daily/string/RankedWordFamiliesAndRhymePlans.hpp
   - daily/string/BurrowsWheelerTransform.hpp
+  - daily/string/ConstrainedWordBagsAndPrefixes.hpp
+  - daily/string/OrderedWordChoiceAndRotationProfiles.hpp
   - daily/string/ShortestAbsentSubstring.hpp
   - daily/string/HammingMatching.hpp
   - daily/string/SubstringDocumentFrequency.hpp
@@ -365,6 +408,7 @@ data:
   - daily/string/PeriodicSubstringQueries.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
   - daily/string/MultiStringCommonSubstring.hpp
+  - daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
   - daily/string/UniqueSubstringIndex.hpp
   - daily/string/LZFactorization.hpp
   - daily/string/ReferenceSubstringCover.hpp
@@ -373,17 +417,25 @@ data:
   - daily/string/NonOverlappingRepeat.hpp
   - daily/string/FMIndex.hpp
   - tests/sequence_text2_17.cpp
+  - tests/sequence_text2_33.cpp
+  - tests/sequence_text2_35.cpp
   - tests/daily_document_unique_substrings.cpp
   - tests/daily_text_arithmetic_and_cyclic.cpp
   - tests/daily_substring_queries.cpp
   - tests/suffix_index.cpp
   - tests/daily_nonoverlapping_repeat.cpp
   - tests/daily_string_matching.cpp
+  - tests/sequence_text2_33_samples.cpp
   - tests/offline_distinct_substring_ranges.cpp
   - tests/min_cost_backcopy_parse.cpp
   - tests/daily_substring_document_frequency.cpp
   - tests/fixed_string_operations_02.cpp
+  - tests/sequence_text2_34.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - tests/sequence_text2_34_samples.cpp
+  - tests/sequence_text2_35_samples.cpp
+  - tests/sequence_text2_32.cpp
+  - tests/sequence_text2_32_samples.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/sequence_text2_17_samples.cpp
   - tests/periodic_substring_queries_example.cpp

@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/BestNoWorseGiftRedistribution.hpp
+    title: "\u8AB0\u3082\u5143\u3088\u308A\u60AA\u304F\u306A\u3089\u306A\u3044\u914D\
+      \u308A\u76F4\u3057\u3067\u5404\u4EBA\u304C\u5F97\u3046\u308B\u6700\u9AD8\u54C1"
+  - icon: ':warning:'
     path: daily/algorithm/FloodSeedCompletion.hpp
     title: "\u6709\u5411\u4F1D\u64AD\u3092\u76EE\u6A19\u96C6\u5408\u3067\u6B62\u3081\
       \u308B\u6700\u5C11\u7740\u706B\u70B9"
@@ -91,11 +95,17 @@ data:
     path: tests/sequence_transport/batch2_18.cpp
     title: tests/sequence_transport/batch2_18.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_25.cpp
+    title: tests/sequence_transport/batch2_25.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_05.cpp
     title: tests/sequence_transport/official2_05.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/official2_18.cpp
     title: tests/sequence_transport/official2_18.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_25.cpp
+    title: tests/sequence_transport/official2_25.cpp
   - icon: ':warning:'
     path: tests/twosat_assumptions.cpp
     title: tests/twosat_assumptions.cpp
@@ -191,6 +201,7 @@ data:
   - daily/logic/TwoSat.hpp
   - daily/algorithm/OneTimeCoinsDirectedTour.hpp
   - daily/algorithm/SingleReversedArcRoundtrip.hpp
+  - daily/algorithm/BestNoWorseGiftRedistribution.hpp
   - daily/algorithm/FloodSeedCompletion.hpp
   - daily/graph/DirectedWalkPeriod.hpp
   - daily/graph/DirectedReachabilityBatch.hpp
@@ -209,10 +220,12 @@ data:
   - tests/twosat_assumptions.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_queries_and_order.cpp
+  - tests/sequence_transport/official2_25.cpp
   - tests/sequence_transport/official2_05.cpp
   - tests/sequence_transport/batch2_05.cpp
   - tests/sequence_transport/official2_18.cpp
   - tests/sequence_transport/batch07.cpp
+  - tests/sequence_transport/batch2_25.cpp
   - tests/sequence_transport/batch2_18.cpp
   - tests/daily_directed_core.cpp
   - tests/daily_directed_walk_period.cpp

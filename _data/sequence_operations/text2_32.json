@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-prescribed-distinct-palindrome-counts-at-prefixes",
+    "family": "text",
+    "title": "複数の接頭辞で異なる回文の個数を指定して語を作る",
+    "problem": "長さと接頭辞長ごとの条件に対し、各指定接頭辞に含まれる相異なる非空回文部分文字列の数が指定値になる英小文字列を構成する。",
+    "result": "完成語、または不可能",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-prescribed-distinct-palindrome-counts-at-prefixes",
+    "aliases": [
+      "CF1823D",
+      "Unique Palindromes",
+      "各接頭辞の回文種類数",
+      "回文増分の指定"
+    ]
+  },
+  {
+    "id": "text-count-binary-factors-with-all-positions-palindromically-covered",
+    "family": "text",
+    "title": "各位置が長さ2以上の回文に覆われる二進区間の数を求める",
+    "problem": "2種類の文字からなる語で、区間内の各位置がその区間に完全に含まれる長さ2以上の回文の一部になっている区間の数を求める。",
+    "result": "条件を満たす非空区間の総数",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-count-binary-factors-with-all-positions-palindromically-covered",
+    "aliases": [
+      "CF1238D",
+      "AB-string",
+      "全位置の回文被覆",
+      "二進ラン境界での除外数"
+    ]
+  },
+  {
+    "id": "text-shortest-ternary-factor-with-strict-dominant-designated-letter",
+    "family": "text",
+    "title": "指定字が他の各字より多い長さ2以上の最短区間を求める",
+    "problem": "3文字アルファベットの語で、第1字が残り2種類のそれぞれより厳密に多い長さ2以上の連続区間のうち、最短のものを求める。",
+    "result": "最短半開区間。なければなし",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-shortest-ternary-factor-with-strict-dominant-designated-letter",
+    "aliases": [
+      "CF1605C",
+      "Dominant Character",
+      "二つのライバルに別々に勝つ",
+      "7文字以内の優勢区間"
+    ]
+  },
+  {
+    "id": "text-reorder-bag-to-pack-two-fixed-literal-words",
+    "family": "text",
+    "title": "並べ替え後に二種類の指定語の非重複コピーを合計最多にする",
+    "problem": "文字在庫と固定の非空語 $X,Y$ に対し、全在庫を並べ替えて、互いに位置が重ならない $X,Y$ のコピーの個数を合計最大にする。",
+    "result": "各語の採用数と全文字を使った完成語",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-reorder-bag-to-pack-two-fixed-literal-words",
+    "aliases": [
+      "CF551B",
+      "ZgukistringZ",
+      "二語のコピーを同じ文字袋から製造",
+      "非重複語パッキング"
+    ]
+  },
+  {
+    "id": "text-maximize-opposite-case-pairs-by-case-changes",
+    "family": "text",
+    "title": "大文字小文字の変更予算内で対応する文字ペアを最多にする",
+    "problem": "大小英字列と予算に対し、予算以下の大小変換後に同じ字母の大文字と小文字を重複なく対応づけたペアの最大数を求める。",
+    "result": "最大ペア数と変換位置",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-maximize-opposite-case-pairs-by-case-changes",
+    "aliases": [
+      "CF1800B",
+      "Count the Number of Pairs",
+      "大文字小文字の非重複ペア",
+      "文字ケース変更予算"
+    ]
+  },
+  {
+    "id": "text-repeatedly-strip-longest-prefix-found-later",
+    "family": "text",
+    "title": "後方にも現れる最長接頭辞を繰り返し消す全手順を求める",
+    "problem": "現在語の先頭と、その後方の任意位置から始まる語で一致する最長の非空部分を先頭から消す。消せなくなるまでの各消去と一致先を求める。",
+    "result": "元添字での消去区間・同じ語の後方開始位置・最終接尾辞の開始点",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-repeatedly-strip-longest-prefix-found-later",
+    "aliases": [
+      "CF1654B",
+      "Prefix Removals",
+      "後方コピーの最長接頭辞消去",
+      "重なりを許す消去証人"
+    ]
+  },
+  {
+    "id": "text-allocate-equal-width-words-minimizing-order-statistic",
+    "family": "text",
+    "title": "文字在庫を等幅の複数語に分け、指定順位の語を最小にする",
+    "problem": "全ての文字を幅 $L$ の $N$ 語に分配し、完成語を整列した際の第 $K$ 語が辞書順最小になる割当を求める。",
+    "result": "実際の整列済み語列、在庫数が合わなければなし",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-allocate-equal-width-words-minimizing-order-statistic",
+    "aliases": [
+      "CF1267L",
+      "Lexicography",
+      "固定幅語への文字分配",
+      "第K語の最小化"
+    ]
+  },
+  {
+    "id": "text-split-two-role-bit-columns-into-complementary-balanced-halves",
+    "family": "text",
+    "title": "二つの役割ビット列から、互いに補集合の等人数組で件数をそろえる",
+    "problem": "2本の同長ビット列で、ちょうど半数の添字を選ぶ。選択側の第1列の1数が非選択側の第2列の1数に等しい選び方を求める。",
+    "result": "選択した0始まりの添字列、または不可能",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-split-two-role-bit-columns-into-complementary-balanced-halves",
+    "aliases": [
+      "CF1138B",
+      "Circus",
+      "2役割の補集合配属",
+      "等人数で担当資格件数を一致"
+    ]
+  },
+  {
+    "id": "text-minimize-last-survivor-mandatory-digit-swap-then-pop",
+    "family": "text",
+    "title": "必ず異なる2桁を交換して末尾を落とす操作で最後の1桁を最小化する",
+    "problem": "十進語で、2桁以上ある間は異なる2位置を必ず交換した後に末尾を1桁削除する。最後の1桁として得られる最小値を求める。",
+    "result": "最小の生存桁",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-minimize-last-survivor-mandatory-digit-swap-then-pop",
+    "aliases": [
+      "CF1684A",
+      "Digit Minimization",
+      "強制交換と末尾削除",
+      "最後の十進桁"
+    ]
+  },
+  {
+    "id": "text-palindrome-via-exact-single-alphabet-step-everywhere",
+    "family": "text",
+    "title": "全ての文字をちょうど1段だけ動かして回文を作る",
+    "problem": "各英小文字をアルファベットで一つ前または一つ後の文字へ必ず変える。全文が回文になる変更があれば一例を求める。",
+    "result": "回文の完成語、または不可能",
+    "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
+    "anchor": "text-palindrome-via-exact-single-alphabet-step-everywhere",
+    "aliases": [
+      "CF1027A",
+      "Palindromic Twist",
+      "全位置を厳密一段移動",
+      "両端の許可字集合"
+    ]
+  }
+]

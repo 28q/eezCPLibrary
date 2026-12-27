@@ -41,9 +41,15 @@ data:
     ,capture_output=True,text=True,check=True)\n                if slug==\"abc284_f\"\
     \ and sout.strip()!=\"-1\":\n                    n,original=sin.split();word,cut=result.stdout.split();cut=int(cut)\n\
     \                    assert len(word)==int(n) and 0<=cut<=int(n) and word[:cut]+word[::-1]+word[cut:]==original\n\
-    \                elif result.stdout.split()!=sout.split():raise AssertionError((slug,sin,sout,result.stdout))\n\
-    \                count+=1\nprint(f\"{len(guides)} authored example programs and\
-    \ {count} official samples passed\")\n"
+    \                elif slug==\"arc127_b\":\n                    n,width=map(int,sin.split());\
+    \ words=result.stdout.split()\n                    assert len(words)==len(set(words))==3*n\n\
+    \                    assert all(len(w)==width and set(w)<=set(\"012\") for w in\
+    \ words)\n                    assert all(column.count(c)==n for column in zip(*words)\
+    \ for c in \"012\")\n                    assert max(words)==max(sout.split())\
+    \  # compare optimal objective, not witness order\n                elif result.stdout.split()!=sout.split():raise\
+    \ AssertionError((slug,sin,sout,result.stdout))\n                count+=1\nprint(f\"\
+    {len(guides)} authored example programs and {count} official samples passed\"\
+    )\n"
   dependsOn: []
   isVerificationFile: false
   path: tests/sequence_text2_examples.py

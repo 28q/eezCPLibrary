@@ -10,6 +10,10 @@ data:
     path: daily/algorithm/SkybridgeStairIndex.hpp
     title: "\u9AD8\u5C64\u8857\u306E\u7A7A\u4E2D\u901A\u8DEF\u3092\u4F7F\u3046\u968E\
       \u6BB5\u306E\u6700\u5C11\u6BB5\u6570\u3092\u4E8C\u70B9\u9593\u3067\u5F15\u304F"
+  - icon: ':warning:'
+    path: daily/algorithm/StraightArchipelagoSpanning.hpp
+    title: "\u5168\u3066\u306E\u5CF6\u3092\u9577\u3055\u4E8C\u4EE5\u4E0A\u306E\u76F4\
+      \u7DDA\u6A4B\u3067\u6700\u5C0F\u7DCF\u8DDD\u96E2\u306B\u7D50\u3076"
   - icon: ':heavy_check_mark:'
     path: daily/graph/GraphAlgorithms.hpp
     title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
@@ -36,6 +40,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_grid2_26_samples.cpp
     title: tests/sequence_grid2_26_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_27.cpp
+    title: tests/sequence_grid2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_27_samples.cpp
+    title: tests/sequence_grid2_27_samples.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
@@ -135,6 +145,7 @@ data:
   isVerificationFile: false
   path: daily/graph/KruskalForest.hpp
   requiredBy:
+  - daily/algorithm/StraightArchipelagoSpanning.hpp
   - daily/algorithm/SkybridgeStairIndex.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
   - daily/graph/GraphAlgorithms.hpp
@@ -144,6 +155,8 @@ data:
   - tests/sequence_grid2_26.cpp
   - tests/sequence_grid2_26_samples.cpp
   - tests/daily_graph_constrained_spanning.cpp
+  - tests/sequence_grid2_27.cpp
+  - tests/sequence_grid2_27_samples.cpp
   - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

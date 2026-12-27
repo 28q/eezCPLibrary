@@ -1,0 +1,93 @@
+[
+  {
+    "id": "distinct-adjacent-sum-outcomes",
+    "family": "range",
+    "title": "隣接和への併合で得られる異なる結果列を数える",
+    "problem": "整数列の隣接する二要素をその和に置き換える操作を任意回行う。操作順ではなく、結果に残る整数列の種類数を求める。",
+    "result": "指定した正の法で結果列の個数を返す。空列の結果は空列の一通り。",
+    "path": "daily/algorithm/DistinctAdjacentSumOutcomes.hpp",
+    "aliases": [
+      "ABC230F",
+      "Predilection",
+      "加算併合結果の重複を除いて数える"
+    ]
+  },
+  {
+    "id": "longest-increasing-participation",
+    "family": "range",
+    "title": "各添字が最長増加部分列に含まれるかを全件分類する",
+    "problem": "整数列について、各要素を最長狭義増加部分列の「どれにも使えない」「一部に使える」「必ず使う」に分類する。",
+    "result": "最長長、各添字の状態（0,1,2）、終点としたときの増加列長を返す。",
+    "path": "daily/algorithm/LongestIncreasingParticipation.hpp",
+    "aliases": [
+      "ABC354F",
+      "Useless for LIS",
+      "全LISの必須要素と使われない位置"
+    ]
+  },
+  {
+    "id": "range-add-paired-dot-index",
+    "family": "range",
+    "title": "二列への区間加算後に区間内積を照会する",
+    "problem": "同じ長さの二整数列に別々の区間加算を繰り返す。任意の半開区間について、対応する要素どうしの積の和を求める。",
+    "result": "一操作で二列それぞれの増分を与えられる。区間内積は指定した正の法で返す。",
+    "path": "daily/algorithm/RangeAddPairedDotIndex.hpp",
+    "aliases": [
+      "ABC357F",
+      "Two Sequence Queries",
+      "区間加算つき要素積和"
+    ]
+  },
+  {
+    "id": "subarray-residue-ending-sums",
+    "family": "range",
+    "title": "全区間の要素和の剰余を右端別に合計する",
+    "problem": "整数列と正の法 $M$ が与えられる。各非空連続区間の要素和の非負剰余を、区間の右端ごとに合計する。",
+    "result": "各右端ごとの正確な整数和を int64_t で返す。全区間の和はこの列の合計であり、再度 $M$ で割るわけではない。",
+    "path": "daily/algorithm/SubarrayResidueEndingSums.hpp",
+    "aliases": [
+      "ABC378E",
+      "Mod Sigma Problem",
+      "全区間のmod和を足す"
+    ]
+  },
+  {
+    "id": "best-affine-pick-order",
+    "family": "range",
+    "title": "指定個数の一次関数を並べて合成値を最大化する",
+    "problem": "整数係数の関数 $f_i(x)=a_i x+b_i$ から異なる $K$ 個を選び、好きな順に初期値 1 に適用する。得られる最大値を求める。",
+    "result": "最大値。選ぶ個数が候補数を超える場合は nullopt、真の答えが int64_t に収まらなければ overflow_error。",
+    "path": "daily/algorithm/BestAffinePickOrder.hpp",
+    "aliases": [
+      "ABC366F",
+      "Maximum Composition",
+      "一次写像の部分集合・適用順最適化"
+    ]
+  },
+  {
+    "id": "signed-interval-hit-rewards",
+    "family": "range",
+    "title": "一点以上を選んだ区間の符号付き報酬を最大にする",
+    "problem": "列上の位置を任意個選ぶ。指定された各区間に選ばれた位置が一つでもあれば、その区間の報酬を一度得る。負の報酬を含めた総得点を最大化する。",
+    "result": "最大報酬と達成する選択位置列を返す。何も選ばなくてもよい。",
+    "path": "daily/algorithm/SignedIntervalHitRewards.hpp",
+    "aliases": [
+      "AtCoder DP W",
+      "Intervals",
+      "区間をヒットすると一度だけ得点"
+    ]
+  },
+  {
+    "id": "interval-weight-exact-knapsack",
+    "family": "range",
+    "title": "各品物の重量を整数区間から選んで目標重量を満たす",
+    "problem": "品物ごとに重量の上下限と価値が決まる。選んだ品物の重量を各区間内の整数に調整し、総重量をちょうど $W$ にする最大価値を求める。",
+    "result": "達成できる最大価値を int64_t で返し、不可能なら nullopt。",
+    "path": "daily/algorithm/IntervalWeightExactKnapsack.hpp",
+    "aliases": [
+      "Typical90-037",
+      "Don’t Leave the Spice",
+      "重量可変の区間ナップサック"
+    ]
+  }
+]

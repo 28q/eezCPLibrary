@@ -17,6 +17,10 @@ data:
       \u306E\u5E30\u9084\u8DEF\u3092\u8FFD\u52A0\u3057\u3066\u6700\u5C0F\u5230\u9054\
       \u756A\u53F7\u3092\u5F97\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/SameLineTerminalDistanceTotals.hpp
+    title: "\u540C\u4E00\u8DEF\u7DDA\u30B0\u30EB\u30FC\u30D7\u306E\u99C5\u5BFE\u8DDD\
+      \u96E2\u3092\u8272\u3054\u3068\u306B\u5408\u8A08"
+  - icon: ':warning:'
     path: daily/algorithm/SeparateMarkedTreeStations.hpp
     title: "\u6307\u5B9A\u99C5\u3092\u6B8B\u3057\u3066\u4E92\u3044\u306B\u884C\u304D\
       \u6765\u3067\u304D\u306A\u304F\u3059\u308B\u6700\u5C11\u306E\u4E2D\u7D99\u99C5\
@@ -172,6 +176,9 @@ data:
     path: tests/sequence_transport/batch2_13.cpp
     title: tests/sequence_transport/batch2_13.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_29.cpp
+    title: tests/sequence_transport/batch2_29.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_02.cpp
     title: tests/sequence_transport/official2_02.cpp
   - icon: ':warning:'
@@ -180,6 +187,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_13.cpp
     title: tests/sequence_transport/official2_13.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_29.cpp
+    title: tests/sequence_transport/official2_29.cpp
   - icon: ':warning:'
     path: tests/spanning_forest_sensitivity.cpp
     title: tests/spanning_forest_sensitivity.cpp
@@ -360,6 +370,7 @@ data:
   - benchmarks/cactus_vertex_failures.cpp
   - daily/algorithm/AncestorReturnPasses.hpp
   - daily/algorithm/TemporaryTreeShortcutWalk.hpp
+  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
   - daily/algorithm/SignedTreeItinerary.hpp
   - daily/algorithm/SeparateMarkedTreeStations.hpp
   - daily/tree/DynamicTreeMatching.hpp
@@ -403,7 +414,9 @@ data:
   - tests/daily_all_root_tree_inversions.cpp
   - tests/sequence_transport/batch2_01.cpp
   - tests/sequence_transport/batch2_02.cpp
+  - tests/sequence_transport/batch2_29.cpp
   - tests/sequence_transport/batch2_06.cpp
+  - tests/sequence_transport/official2_29.cpp
   - tests/sequence_transport/official2_02.cpp
   - tests/sequence_transport/official2_13.cpp
   - tests/sequence_transport/official2_06.cpp
