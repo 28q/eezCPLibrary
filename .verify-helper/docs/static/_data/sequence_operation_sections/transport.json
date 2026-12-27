@@ -125,7 +125,11 @@
       "subtree-depth-rearrangeable-station-labels",
       "centers-of-all-rooted-depot-subtrees",
       "maximum-disjoint-whole-depot-subtrees",
-      "root-shortcut-coverage-within-two-hops"
+      "root-shortcut-coverage-within-two-hops",
+      "conditional-tree-cycle-length-between-terminals",
+      "smallest-diameter-network-with-given-leaves",
+      "radius-limited-service-forest-cuts",
+      "prune-to-uniform-leaf-depth"
     ]
   },
   {
@@ -226,7 +230,9 @@
       "concave-fare-reassignment-loss",
       "circular-capacity-unit-handoff-loss",
       "minimum-total-minimax-freight-pairing",
-      "spacetime-one-shot-pickups"
+      "spacetime-one-shot-pickups",
+      "shared-continuous-charger-runtime",
+      "work-to-pay-directed-itinerary"
     ]
   },
   {
@@ -362,7 +368,9 @@
       "mutual-reach-depot-installations",
       "single-company-connectivity-query-counts",
       "fewest-successor-edits-for-one-root",
-      "shortest-cycle-of-overlapping-route-masks"
+      "shortest-cycle-of-overlapping-route-masks",
+      "spanning-network-with-unit-price-upgrades",
+      "cycle-with-least-bottleneck-edge"
     ]
   },
   {
@@ -446,7 +454,9 @@
       "cyclic-journey-counts-with-sparse-exits",
       "earliest-arrivals-backward-time-flights",
       "minimum-reversals-cost-to-orient-ring",
-      "all-pairs-journey-totals-after-retirements"
+      "all-pairs-journey-totals-after-retirements",
+      "bounded-length-collective-inspection-walks",
+      "lowest-station-threshold-for-long-walk"
     ]
   },
   {
