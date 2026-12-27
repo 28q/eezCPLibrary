@@ -1,0 +1,199 @@
+{
+  "construct-2d-grid-matching-graph-layout": {
+    "url": "https://leetcode.cn/problems/construct-2d-grid-matching-graph-layout/",
+    "cases": [
+      [
+        "4\n4 2\n0 1\n0 2\n1 3\n2 3\n2 2\n3 1\n2 0",
+        "OK"
+      ],
+      [
+        "5\n4 2\n0 1\n1 3\n2 3\n2 4\n1 5\n4 2 3 1 0",
+        "OK"
+      ],
+      [
+        "9\n12 2\n0 1\n0 4\n0 5\n1 7\n2 3\n2 4\n2 5\n3 6\n4 6\n4 7\n6 8\n7 8\n3 3\n8 6 3\n7 4 2\n1 0 5",
+        "OK"
+      ]
+    ],
+    "official_outputs": [
+      [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          4,
+          2,
+          3,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          3
+        ],
+        [
+          7,
+          4,
+          2
+        ],
+        [
+          1,
+          0,
+          5
+        ]
+      ]
+    ]
+  },
+  "select-cells-in-grid-with-maximum-score": {
+    "url": "https://leetcode.cn/problems/select-cells-in-grid-with-maximum-score/",
+    "cases": [
+      [
+        "3 3\n1 2 3\n4 3 2\n1 1 1",
+        "8"
+      ],
+      [
+        "2 3\n8 7 6\n8 3 2",
+        "15"
+      ]
+    ]
+  },
+  "maximum-value-sum-by-placing-three-rooks-ii": {
+    "url": "https://leetcode.cn/problems/maximum-value-sum-by-placing-three-rooks-ii/",
+    "cases": [
+      [
+        "3 4\n-3 1 1 1\n-3 1 -3 1\n-3 2 1 1",
+        "4"
+      ],
+      [
+        "3 3\n1 2 3\n4 5 6\n7 8 9",
+        "15"
+      ],
+      [
+        "3 3\n1 1 1\n1 1 1\n1 1 1",
+        "3"
+      ]
+    ],
+    "same_examples_at": "https://leetcode.cn/problems/maximum-value-sum-by-placing-three-rooks-i/"
+  },
+  "maximum-score-from-grid-operations": {
+    "url": "https://leetcode.cn/problems/maximum-score-from-grid-operations/",
+    "cases": [
+      [
+        "5 5\n0 0 0 0 0\n0 0 3 0 0\n0 1 0 0 0\n5 0 0 3 0\n0 0 0 0 2",
+        "11"
+      ],
+      [
+        "5 5\n10 9 0 0 15\n7 1 0 8 0\n5 20 0 11 0\n0 0 0 1 2\n8 12 1 10 3",
+        "94"
+      ]
+    ]
+  },
+  "disconnect-path-in-a-binary-matrix-by-at-most-one-flip": {
+    "url": "https://leetcode.cn/problems/disconnect-path-in-a-binary-matrix-by-at-most-one-flip/",
+    "cases": [
+      [
+        "3 3\n1 1 1\n1 0 0\n1 1 1",
+        "1"
+      ],
+      [
+        "3 3\n1 1 1\n1 0 1\n1 1 1",
+        "0"
+      ]
+    ]
+  },
+  "execution-of-all-suffix-instructions-staying-in-a-grid": {
+    "url": "https://leetcode.cn/problems/execution-of-all-suffix-instructions-staying-in-a-grid/",
+    "cases": [
+      [
+        "3\n2 0 1\nRRDDLU",
+        "1 5 4 3 1 0"
+      ],
+      [
+        "2\n2 1 1\nLURD",
+        "4 1 0 0"
+      ],
+      [
+        "1\n2 0 0\nLRUD",
+        "0 0 0 0"
+      ]
+    ]
+  },
+  "number-of-valid-move-combinations-on-chessboard": {
+    "url": "https://leetcode.cn/problems/number-of-valid-move-combinations-on-chessboard/",
+    "cases": [
+      [
+        "1 rook\n1 2\n1 1",
+        "15"
+      ],
+      [
+        "1 queen\n1 2\n1 1",
+        "22"
+      ],
+      [
+        "1 bishop\n1 2\n4 3",
+        "12"
+      ]
+    ]
+  },
+  "maximize-grid-happiness": {
+    "url": "https://leetcode.cn/problems/maximize-grid-happiness/",
+    "cases": [
+      [
+        "2\n3\n1\n2",
+        "240"
+      ],
+      [
+        "3\n1\n2\n1",
+        "260"
+      ],
+      [
+        "2\n2\n4\n0",
+        "240"
+      ]
+    ]
+  },
+  "pyramid-transition-matrix": {
+    "url": "https://leetcode.cn/problems/pyramid-transition-matrix/",
+    "cases": [
+      [
+        "BCD\n4 BCC CDE CEA FFF",
+        "1"
+      ],
+      [
+        "AAAA\n5 AAB AAC BCD BBE DEF",
+        "0"
+      ]
+    ]
+  },
+  "count-routes-to-climb-a-rectangular-grid": {
+    "url": "https://leetcode.cn/problems/count-routes-to-climb-a-rectangular-grid/",
+    "cases": [
+      [
+        "2 .. #.\n1",
+        "2"
+      ],
+      [
+        "2 .. #.\n2",
+        "4"
+      ],
+      [
+        "1 #\n750",
+        "0"
+      ],
+      [
+        "1 ..\n1",
+        "4"
+      ]
+    ]
+  }
+}

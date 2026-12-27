@@ -1,0 +1,238 @@
+{
+  "minimum-operations-to-write-the-letter-y-on-a-grid": {
+    "url": "https://leetcode.cn/problems/minimum-operations-to-write-the-letter-y-on-a-grid/",
+    "cases": [
+      [
+        "3 3\n1 2 2\n1 1 0\n0 1 0",
+        "3"
+      ],
+      [
+        "5 5\n0 1 0 1 0\n2 1 0 1 2\n2 2 2 0 1\n2 2 2 2 2\n2 1 2 2 2",
+        "12"
+      ]
+    ]
+  },
+  "maximize-area-of-square-hole-in-grid": {
+    "url": "https://leetcode.cn/problems/maximize-area-of-square-hole-in-grid/",
+    "cases": [
+      [
+        "2\n1\n2 2 3\n1 2",
+        "4"
+      ],
+      [
+        "1\n1\n1 2\n1 2",
+        "4"
+      ],
+      [
+        "2\n3\n2 2 3\n2 2 4",
+        "4"
+      ]
+    ]
+  },
+  "minimum-absolute-difference-in-sliding-submatrix": {
+    "url": "https://leetcode.cn/problems/minimum-absolute-difference-in-sliding-submatrix/",
+    "cases": [
+      [
+        "2 2\n1 8\n3 -2\n2",
+        "2"
+      ],
+      [
+        "1 2\n3 -1\n1",
+        "0 0"
+      ],
+      [
+        "2 3\n1 -2 3\n2 3 5\n2",
+        "1 2"
+      ]
+    ]
+  },
+  "check-if-grid-can-be-cut-into-sections": {
+    "url": "https://leetcode.cn/problems/check-if-grid-can-be-cut-into-sections/",
+    "cases": [
+      [
+        "5\n4 4\n1 0 5 2\n0 2 2 4\n3 2 5 3\n0 4 4 5",
+        "1"
+      ],
+      [
+        "4\n4 4\n0 0 1 1\n2 0 3 4\n0 2 2 3\n3 0 4 3",
+        "1"
+      ],
+      [
+        "4\n5 4\n0 2 2 4\n1 0 3 2\n2 2 3 4\n3 0 4 2\n3 2 4 4",
+        "0"
+      ]
+    ]
+  },
+  "count-cells-in-overlapping-horizontal-and-vertical-substrings": {
+    "url": "https://leetcode.cn/problems/count-cells-in-overlapping-horizontal-and-vertical-substrings/",
+    "cases": [
+      [
+        "5 4\na a c c\nb b b c\na a b a\nc a a c\na a b a\nabaca",
+        "1"
+      ],
+      [
+        "4 4\nc a a a\na a b a\nb b a a\na a b a\naba",
+        "4"
+      ],
+      [
+        "1 1\na\na",
+        "1"
+      ]
+    ]
+  },
+  "maximum-consistent-columns-in-a-grid": {
+    "url": "https://leetcode.cn/problems/maximum-consistent-columns-in-a-grid/",
+    "cases": [
+      [
+        "1 3\n-2 0 3\n2",
+        "2"
+      ],
+      [
+        "2 3\n1 -1 1\n2 2 2\n1",
+        "2"
+      ],
+      [
+        "1 2\n-5 5\n9",
+        "1"
+      ]
+    ]
+  },
+  "walking-robot-simulation-ii": {
+    "url": "https://leetcode.cn/problems/walking-robot-simulation-ii/",
+    "cases": [
+      [
+        "6 3 9\nstep 2\nstep 2\ngetPos \ngetDir \nstep 2\nstep 1\nstep 4\ngetPos \ngetDir ",
+        "4 0 East 1 2 West"
+      ]
+    ],
+    "official_output": [
+      null,
+      null,
+      null,
+      [
+        4,
+        0
+      ],
+      "East",
+      null,
+      null,
+      null,
+      [
+        1,
+        2
+      ],
+      "West"
+    ]
+  },
+  "separate-squares-i": {
+    "url": "https://leetcode.cn/problems/separate-squares-i/",
+    "cases": [
+      [
+        "2 3\n0 0 1\n2 2 1\n1.0",
+        "OK"
+      ],
+      [
+        "2 3\n0 0 2\n1 1 1\n1.16667",
+        "OK"
+      ]
+    ],
+    "official_outputs": [
+      1.0,
+      1.16667
+    ]
+  },
+  "separate-squares-ii": {
+    "url": "https://leetcode.cn/problems/separate-squares-ii/",
+    "cases": [
+      [
+        "2 3\n0 0 1\n2 2 1\n1.0",
+        "OK"
+      ],
+      [
+        "2 3\n0 0 2\n1 1 1\n1.0",
+        "OK"
+      ]
+    ],
+    "official_outputs": [
+      1.0,
+      1.0
+    ]
+  },
+  "create-grid-with-exactly-one-path": {
+    "url": "https://leetcode.cn/problems/create-grid-with-exactly-one-path/",
+    "cases": [
+      [
+        "2\n3\n2 ..# #..",
+        "OK"
+      ],
+      [
+        "3\n3\n3 ..# #.. ##.",
+        "OK"
+      ],
+      [
+        "1\n4\n1 ....",
+        "OK"
+      ]
+    ],
+    "official_outputs": [
+      [
+        "..#",
+        "#.."
+      ],
+      [
+        "..#",
+        "#..",
+        "##."
+      ],
+      [
+        "...."
+      ]
+    ]
+  },
+  "create-grid-with-exactly-k-paths-i": {
+    "url": "https://leetcode.cn/problems/create-grid-with-exactly-k-paths-i/",
+    "cases": [
+      [
+        "2\n3\n2\n2 ... #..",
+        "OK"
+      ],
+      [
+        "3\n3\n4\n3 ..# ... #..",
+        "OK"
+      ],
+      [
+        "1\n4\n2\n0 ",
+        "OK"
+      ]
+    ],
+    "official_outputs": [
+      [
+        "...",
+        "#.."
+      ],
+      [
+        "..#",
+        "...",
+        "#.."
+      ],
+      []
+    ]
+  },
+  "count-good-integers-on-a-grid-path": {
+    "url": "https://leetcode.cn/problems/count-good-integers-on-a-grid-path/",
+    "cases": [
+      [
+        "8\n10\nDDDRRR",
+        "2"
+      ],
+      [
+        "123456789\n123456790\nDDRRDR",
+        "1"
+      ],
+      [
+        "1288561398769758\n1288561398769758\nRRRDDD",
+        "0"
+      ]
+    ]
+  }
+}
