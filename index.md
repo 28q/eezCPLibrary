@@ -10511,6 +10511,10 @@ data:
       title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
         \u8DEF"
     - icon: ':warning:'
+      path: daily/graph/Tournament.hpp
+      title: "\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u8FBA\u64CD\u4F5C\u30FB\u5F37\
+        \u9023\u7D50\u6210\u5206\u30FB\u5230\u9054\u5224\u5B9A"
+    - icon: ':warning:'
       path: daily/graph/TournamentHamiltonian.hpp
       title: "\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u30CF\u30DF\u30EB\u30C8\u30F3\
         \u8DEF\u30FB\u9589\u8DEF"
@@ -15908,6 +15912,9 @@ data:
     - icon: ':warning:'
       path: tests/tour_forest.cpp
       title: tests/tour_forest.cpp
+    - icon: ':warning:'
+      path: tests/tournament.cpp
+      title: tests/tournament.cpp
     - icon: ':warning:'
       path: tests/travel_beats.cpp
       title: tests/travel_beats.cpp

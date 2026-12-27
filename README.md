@@ -27,6 +27,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | 用途 | 普段使い（`daily/`） | 速度特化・専門機能（`fast/`） |
 | --- | --- | --- |
 | グラフの共通テンプレート | [重み・向き・辺 ID・入力・CSR・誘導部分グラフ](docs/graph/Graph.md)・[探索・経路復元・連結性・全域森](docs/graph/GraphAlgorithms.md)・[負辺最短路・全点対最短路・フローへの接続](docs/graph/GraphAdapters.md) | — |
+| トーナメント | [辺操作・指定サイズの路と閉路・最短路・強連結成分](docs/graph/Tournament.md)・[ハミルトン路・閉路](docs/graph/TournamentHamiltonian.md) | — |
 | 998244353 の畳み込み | [`daily/convolution/ntt998.hpp`](daily/convolution/ntt998.hpp)・[逐次畳み込み](docs/convolution/RelaxedConvolution.md) | [`fast/convolution/ntt998.hpp`](fast/convolution/ntt998.hpp) |
 | 約数畳み込み | [GCD・LCM 畳み込み](docs/convolution/DivisorConvolution.md) | — |
 | 部分集合畳み込み | [部分集合畳み込み](docs/convolution/subset_convolution.md) | [集合べき級数と集合分割](docs/convolution/set_partitions.md) |
