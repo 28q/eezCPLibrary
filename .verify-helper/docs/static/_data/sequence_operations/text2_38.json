@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-advance-parity-directed-leftmost-digit-pair",
+    "family": "text",
+    "title": "左端の47を添字の偶奇で書き換えたK回後を求める",
+    "problem": "十進語の左端の47を、開始位置（1始まり）が奇なら44、偶なら77にする。存在しない場合は何もしない。K回後の語を求める。",
+    "result": "Kステップ後の語",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-advance-parity-directed-leftmost-digit-pair",
+    "aliases": [
+      "CF121B",
+      "Lucky Transformation",
+      "左端47の高速書換え",
+      "偶奇依存の二周期"
+    ]
+  },
+  {
+    "id": "text-longest-factor-with-vowel-to-consonant-bound",
+    "family": "text",
+    "title": "母音数が子音数の二倍以下の最長区間と個数を求める",
+    "problem": "英字列の非空部分文字列のうち、母音数が子音数の二倍以下のものについて、最大長とその長さの開始位置数を求める。",
+    "result": "最大長・個数、該当なしは両方0",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-longest-factor-with-vowel-to-consonant-bound",
+    "aliases": [
+      "CF137E",
+      "Last Chance",
+      "母音子音の比率",
+      "最長音比率区間の個数"
+    ]
+  },
+  {
+    "id": "text-reletter-original-coverage-maximizing-preferred-symbol",
+    "family": "text",
+    "title": "禁止辞書が覆う字だけを必ず変え、指定文字を最大化する",
+    "problem": "英字語の大小を無視して辞書語の全出現を見つける。被覆された各字は大小を保ち別の字へ一回変更し、そのほかは変えない。指定文字の個数が最大、次に辞書順最小となる結果を求める。",
+    "result": "変更済みの語",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-reletter-original-coverage-maximizing-preferred-symbol",
+    "aliases": [
+      "CF95A",
+      "Hockey",
+      "ケース保存置換",
+      "禁止辞書の元の被覆"
+    ]
+  },
+  {
+    "id": "text-read-target-from-exactly-two-disjoint-source-factors",
+    "family": "text",
+    "title": "順番を保つちょうど二個の非空区間で目標語を読む",
+    "problem": "元語から二つの非空な非重複区間を順に選んで連結する。目標語と一致する場合、その元位置を求める。",
+    "result": "二つの半開区間、なければなし",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-read-target-from-exactly-two-disjoint-source-factors",
+    "aliases": [
+      "CF149E",
+      "Martian Strings",
+      "語を二つの窓で読む",
+      "途中を飛ばす二語片の抽出"
+    ]
+  },
+  {
+    "id": "text-longest-factor-free-of-a-forbidden-dictionary",
+    "family": "text",
+    "title": "辞書の語を一つも含まない最長の連続区間を求める",
+    "problem": "バイト列と非空語からなる禁止辞書に対して、どの禁止語も部分文字列として含まない最長の区間を求める。",
+    "result": "最長区間、同長なら最左",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-longest-factor-free-of-a-forbidden-dictionary",
+    "aliases": [
+      "CF79C",
+      "Beaver",
+      "禁止パターンなし最長窓",
+      "辞書マッチしない範囲"
+    ]
+  },
+  {
+    "id": "text-identify-all-single-erasure-indices-for-word-match",
+    "family": "text",
+    "title": "一文字消すと目標と一致する全位置を区間で返す",
+    "problem": "二語に対し、最初の語の一文字を削除して後者と一致する元位置を全て求める。",
+    "result": "削除可能添字の半開区間、該当なしならなし",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-identify-all-single-erasure-indices-for-word-match",
+    "aliases": [
+      "CF39J",
+      "Spelling Check",
+      "余分な一文字の全候補位置",
+      "削除添字の連続区間"
+    ]
+  },
+  {
+    "id": "text-maximin-palindromes-from-a-shared-letter-stock",
+    "family": "text",
+    "title": "文字袋からK個の回文を取り最短長を最大化する",
+    "problem": "入力文字袋から使わない文字があってよいとしてK個の非空回文を作る。最短長が最大になる構成を求める。",
+    "result": "同じ最適長のK語、文字不足ならなし",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-maximin-palindromes-from-a-shared-letter-stock",
+    "aliases": [
+      "CF1624D",
+      "Palindromes Coloring",
+      "共通在庫の回文配分",
+      "最大最短回文長"
+    ]
+  },
+  {
+    "id": "text-largest-even-decimal-after-one-digit-exchange",
+    "family": "text",
+    "title": "奇数の二桁を一度交換して作る最大の偶数を求める",
+    "problem": "先頭ゼロのない正の奇数の桁列について、相異なる二位置を一回だけ交換して得られる最大の偶数を求める。",
+    "result": "最大の桁列、不可能ならなし",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-largest-even-decimal-after-one-digit-exchange",
+    "aliases": [
+      "CF508B",
+      "Anton and currency you all know",
+      "一度の桁交換で最大偶数",
+      "末尾の偶数化"
+    ]
+  },
+  {
+    "id": "text-substring-diversity-frequency-histogram",
+    "family": "text",
+    "title": "出現する文字種類数別に全区間の個数をまとめる",
+    "problem": "各 $k$ に対し、ちょうど $k$ 種の文字を含む非空部分文字列の個数を位置別に求める。",
+    "result": "種類数を添字とする個数（添字0は0）",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-substring-diversity-frequency-histogram",
+    "aliases": [
+      "CF386C",
+      "Diverse Substrings",
+      "部分文字列の文字種類数分布",
+      "distinct文字数ヒストグラム"
+    ]
+  },
+  {
+    "id": "text-apply-many-centered-word-reversals-by-left-boundaries",
+    "family": "text",
+    "title": "同一中心を持つ多数の区間反転をまとめて適用する",
+    "problem": "元語と左端の列を与え、各左端から対称な右端までの区間を順に逆転する。全操作後の語を求める。",
+    "result": "反転済みの語",
+    "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
+    "anchor": "text-apply-many-centered-word-reversals-by-left-boundaries",
+    "aliases": [
+      "CF525B",
+      "Pasha and String",
+      "同心区間のバッチ反転",
+      "鏡位置交換の累積偶奇"
+    ]
+  }
+]

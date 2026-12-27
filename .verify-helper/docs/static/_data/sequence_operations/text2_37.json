@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-one-nonempty-complement-window-for-palindrome",
+    "family": "text",
+    "title": "非空区間を一度だけ反転して回文にする",
+    "problem": "二進語の一つの非空区間で全ビットを反転する。回文になる区間を一つ求める。",
+    "result": "反転区間、なければなし",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-one-nonempty-complement-window-for-palindrome",
+    "aliases": [
+      "CF1789B",
+      "Serval and Inversion Magic",
+      "一回区間反転で回文",
+      "鏡位置不一致区間"
+    ]
+  },
+  {
+    "id": "text-shortest-single-erase-equalizing-two-letter-counts",
+    "family": "text",
+    "title": "二文字の個数が等しくなる最短の連続消去を求める",
+    "problem": "二文字からなる語から一つの区間を消し、残った二文字の出現数を等しくする。最短の消去区間を求める。",
+    "result": "最短の半開区間（空区間、全消去も含む）",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-shortest-single-erase-equalizing-two-letter-counts",
+    "aliases": [
+      "CF2145C",
+      "Monocarp's String",
+      "一括削除で二色均衡",
+      "頻度差の修正"
+    ]
+  },
+  {
+    "id": "text-count-anagrams-confining-each-symbol-to-one-index-parity",
+    "family": "text",
+    "title": "各文字が一方の添字偶奇だけに現れる並べ替えを数える",
+    "problem": "種類別個数に対し、同一文字の全出現位置が同じ偶奇となる相異なる並べ替えの数を求める。",
+    "result": "個数（法998244353）",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-count-anagrams-confining-each-symbol-to-one-index-parity",
+    "aliases": [
+      "CF2086D",
+      "Even String",
+      "偶奇分割アナグラム",
+      "種類単位の席割当"
+    ]
+  },
+  {
+    "id": "text-dynamic-minimum-swaps-for-ordered-interval-concatenation",
+    "family": "text",
+    "title": "点反転後に区間連結語を最大にする最少交換数を求める",
+    "problem": "二進語に区間のリストを固定する。各点反転後、列挙順に区間を連結した語を、元語の任意交換で辞書順最大にする最少交換数を求める。",
+    "result": "各時点の最少交換数（交換自体は行わない）",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-dynamic-minimum-swaps-for-ordered-interval-concatenation",
+    "aliases": [
+      "CF1847D",
+      "Professor Higashikata",
+      "範囲初出順の並べ替え",
+      "動的な区間連結語の最大化"
+    ]
+  },
+  {
+    "id": "text-count-word-pairs-with-a-palindromic-combined-inventory",
+    "family": "text",
+    "title": "まとめた文字在庫から回文を作れる語の組数を数える",
+    "problem": "語リストから異なる二項目を選ぶ。両方の全文字を自由に並べ替えて回文にできる添字対の個数を求める。",
+    "result": "無順序添字対数",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-count-word-pairs-with-a-palindromic-combined-inventory",
+    "aliases": [
+      "CF1045I",
+      "Palindrome Pairs by Parity",
+      "結合文字袋の回文可否",
+      "奇数頻度一種類以下のペア"
+    ]
+  },
+  {
+    "id": "text-common-one-insertion-completions-of-two-distinct-words",
+    "family": "text",
+    "title": "異なる二語を各一字挿入で同じにする全補完を求める",
+    "problem": "相異なる等長二語にそれぞれ一字を追加する。両方から得られる共通の完成語を重複なく列挙する。",
+    "result": "0〜2個の完成語",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-common-one-insertion-completions-of-two-distinct-words",
+    "aliases": [
+      "CF533E",
+      "Correcting Mistakes",
+      "共通の一文字挿入結果",
+      "二語の補完集合の交差"
+    ]
+  },
+  {
+    "id": "text-count-disjoint-interval-families-each-containing-a-pattern",
+    "family": "text",
+    "title": "どの区間も指定語を含む非重複区間族を数える",
+    "problem": "本文に対して一つ以上の非空区間を互いに交わらないように選ぶ。全区間が指定リテラルを内部に含む区間族の数を求める。",
+    "result": "個数（法1000000007）",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-count-disjoint-interval-families-each-containing-a-pattern",
+    "aliases": [
+      "CF494B",
+      "Obsessive String",
+      "パターンを含む区間族",
+      "被覆語付き分割数"
+    ]
+  },
+  {
+    "id": "text-best-disjoint-literal-copies-by-exact-deletion-budget",
+    "family": "text",
+    "title": "削除数ごとに非重複で作れる指定語の最大個数を求める",
+    "problem": "元の語からちょうどd個の文字を消す。残る語で重ならずに出現する指定語の最大個数を、全てのdに対して求める。",
+    "result": "削除数0からNまでの最適個数",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-best-disjoint-literal-copies-by-exact-deletion-budget",
+    "aliases": [
+      "CF476E",
+      "Dreamoon and Strings",
+      "削除予算別の語片数",
+      "削除して非重複コピーを作る"
+    ]
+  },
+  {
+    "id": "text-minimum-digit-edit-cost-for-k-equal-places",
+    "family": "text",
+    "title": "同一数字を指定個数以上にする最小費用の十進語を求める",
+    "problem": "十進語の各桁を別の数字に変え、変化量の絶対値を払う。少なくともK桁を同じ数字にする最小費用と、同費用で辞書順最小の結果を求める。",
+    "result": "最小費用と結果語、桁不足ならなし",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-minimum-digit-edit-cost-for-k-equal-places",
+    "aliases": [
+      "CF118C",
+      "Fancy Number",
+      "同一桁K個への最安変更",
+      "変更費と辞書順の同時最適化"
+    ]
+  },
+  {
+    "id": "text-find-factor-with-even-number-of-distinct-substrings",
+    "family": "text",
+    "title": "相異なる部分文字列が偶数個の区間を一つ求める",
+    "problem": "元語の非空区間で、その区間が持つ相異なる非空部分文字列数が偶数となるものを求める。",
+    "result": "条件を満たす区間、なければなし",
+    "path": "daily/string/IntervalAndInventoryWordRepairs.hpp",
+    "anchor": "text-find-factor-with-even-number-of-distinct-substrings",
+    "aliases": [
+      "CF2039B",
+      "Shohag Loves Strings",
+      "部分語種類数の偶奇",
+      "三字以内の構成証拠"
+    ]
+  }
+]
