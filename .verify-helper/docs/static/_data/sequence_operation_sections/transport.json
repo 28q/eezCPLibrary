@@ -87,7 +87,13 @@
       "limited-special-station-type-count",
       "noncollinear-three-stop-tree-trips",
       "exact-step-tree-stop-witness",
-      "largest-other-town-trip-expense"
+      "largest-other-town-trip-expense",
+      "consecutive-mark-limited-leaf-arrivals",
+      "most-increasing-tour-stops",
+      "two-tree-chain-antichain-stations",
+      "one-unrepaired-road-capital-plans",
+      "expected-random-preorder-station-time",
+      "largest-root-rank-by-leaf-permutation"
     ]
   },
   {
@@ -122,7 +128,9 @@
       "favorite-neighbor-circle-invites",
       "no-wait-brewing-line-starts",
       "fair-front-requeue-survival",
-      "ordered-train-coupling-yard"
+      "ordered-train-coupling-yard",
+      "best-arrival-before-window-close",
+      "tied-interview-server-possibilities"
     ]
   },
   {
@@ -176,7 +184,8 @@
       "downstream-leaf-load-cap",
       "subtree-coin-decay-harvest",
       "one-time-coins-directed-tour",
-      "minimum-frustration-delivery-order"
+      "minimum-frustration-delivery-order",
+      "best-no-worse-gift-redistribution"
     ]
   },
   {
@@ -355,7 +364,8 @@
       "one-cycle-network-simple-itineraries",
       "zero-fare-road-for-delivery-list",
       "mounted-station-rendezvous",
-      "longest-link-between-disjoint-networks"
+      "longest-link-between-disjoint-networks",
+      "editable-downward-and-depot-roads"
     ]
   },
   {
