@@ -31,7 +31,7 @@
     "id": "three-corner-board-flips",
     "family": "grid",
     "title": "2×2 の四隅のうち三つを反転する",
-    "problem": "二値盤面 P,Q に対し、隣接する 2\\times2 正方形の四セルのうち、異なる三セルを同時に反転して P を Q にする。",
+    "problem": "二値盤面 P,Q に対し、隣接する $2\\times2$ 正方形の四セルのうち、異なる三セルを同時に反転して P を Q にする。",
     "result": "到達判定・反転操作列",
     "path": "daily/algorithm/ThreeCornerBoardFlips.hpp",
     "aliases": [

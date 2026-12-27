@@ -55,7 +55,7 @@
     "id": "periodic-checker-alignment",
     "family": "grid",
     "title": "周期的な市松模様を平行移動して色指定を最多に満たす",
-    "problem": "整数格子上の点とその希望色、ブロック辺長 K に対し、K\\times K ブロックの市松模様をずらして、合致する点を最大にする。",
+    "problem": "整数格子上の点とその希望色、ブロック辺長 K に対し、$K\\times K$ ブロックの市松模様をずらして、合致する点を最大にする。",
     "result": "最大達成数と平行移動量。",
     "path": "daily/algorithm/PeriodicCheckerAlignment.hpp",
     "aliases": [

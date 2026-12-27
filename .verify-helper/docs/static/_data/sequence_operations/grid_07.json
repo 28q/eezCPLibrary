@@ -129,7 +129,7 @@
     "id": "white-square-line-gain",
     "family": "grid",
     "title": "白い正方形を一枚置いて真白な行・列を最大化する",
-    "problem": "二値盤面の盤内に K\\times K の白い正方形を一枚置き、覆ったセルをすべて 0 にする。全セルが 0 の行数と列数の和の最大値を求める。",
+    "problem": "二値盤面の盤内に $K\\times K$ の白い正方形を一枚置き、覆ったセルをすべて 0 にする。全セルが 0 の行数と列数の和の最大値を求める。",
     "result": "最大の行列数・配置左上",
     "path": "daily/algorithm/WhiteSquareLineGain.hpp",
     "aliases": [

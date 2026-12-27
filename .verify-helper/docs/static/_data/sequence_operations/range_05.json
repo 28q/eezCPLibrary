@@ -24,7 +24,10 @@
       "区間在庫",
       "単位加算減算",
       "境界需給",
-      "min cost range steps"
+      "min cost range steps",
+      "個数制限",
+      "使用回数 上限",
+      "区間加算 回数制限"
     ]
   },
   {

@@ -6,3 +6,7 @@
 4. リポジトリのルートで `python3 .verify-helper/docs/check-operation-catalog.py` を実行する。公開前に Documentation site CI が実際のJekyll出力・リンク先・例・ホーム検索索引まで照合する。PR専用の `preview_missing.py` は生成済みメタデータが遅れても原稿からガイドを検証できるようにするだけで、verifyや公開の合格扱いは変更しない。
 
 C++例の二重の開き中括弧は空白で分けるか、コードフェンス全体を Liquid の raw/endraw で保護する。Markdown表のTeXでは、生の縦棒を `\lvert`、`\rvert`、`\mid` などに置き換える。
+
+カタログの `problem`・`result` は Markdown として表示する。数式は `$...$` で囲み、API名・戻り値はバッククォートでコードとして記す。TeXコマンドを数式の外に置かない。小分類には任意の `description` を付け、操作・制約の意味を説明できる。
+
+検索語はカード自身の題名・説明・戻り値・ID・パス・`aliases` から取得する。分類名だけの一致で、その分類の全カードを検索結果にしない。日本語・英語の同義語は `sequence-operation-text.js` に定義し、特定の問題だけに当てはまる言い換えは、そのカードの `aliases` に加える。

@@ -10,14 +10,16 @@
       "CF1710A",
       "Color the Picture",
       "縦縞 横縞",
-      "塗料在庫"
+      "塗料在庫",
+      "個数制限",
+      "色ごとの塗料の個数"
     ]
   },
   {
     "id": "visible-abcboard",
     "family": "grid",
     "title": "最初に見える文字から ABC 盤面を構成する",
-    "problem": "3\\le N\\le5 の正方形に A,B,C を各行各列にちょうど一個ずつ配置する。左から見た各行、上から見た各列の最初の文字が指定どおりになる盤面を求める。",
+    "problem": "$3\\le N\\le5$ の正方形に A,B,C を各行各列にちょうど一個ずつ配置する。左から見た各行、上から見た各列の最初の文字が指定どおりになる盤面を求める。",
     "result": "可能性・配置例",
     "path": "daily/algorithm/VisibleABCBoard.hpp",
     "aliases": [
@@ -31,7 +33,7 @@
     "id": "three-polyomino-tiling",
     "family": "grid",
     "title": "三枚のポリオミノを回して 4×4 の目標に敷く",
-    "problem": "4\\times4 で表した三枚のポリオミノに対し、個別の九十度回転と平行移動だけで、指定したセル群をちょうど一度ずつ埋める配置を求める。反転不可。",
+    "problem": "$4\\times4$ で表した三枚のポリオミノに対し、個別の九十度回転と平行移動だけで、指定したセル群をちょうど一度ずつ埋める配置を求める。反転不可。",
     "result": "到達判定・回転と平行移動",
     "path": "daily/algorithm/ThreePolyominoTiling.hpp",
     "aliases": [
@@ -45,7 +47,7 @@
     "id": "diagonal-palette-assignment",
     "family": "grid",
     "title": "斜めの剰余類ごとに異なる色を割り当てる",
-    "problem": "整数色の盤面、色変換費用、正整数 K に対し、(i+j)\\bmod K の等しいセルを同色にし、異なる剰余類には別色を割り当てる最小費用を求める。",
+    "problem": "整数色の盤面、色変換費用、正整数 K に対し、$(i+j)\\bmod K$ の等しいセルを同色にし、異なる剰余類には別色を割り当てる最小費用を求める。",
     "result": "最小費用・類ごとの色",
     "path": "daily/algorithm/DiagonalPaletteAssignment.hpp",
     "aliases": [
