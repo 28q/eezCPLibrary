@@ -99,7 +99,15 @@
       "fibonacci-station-territory-cuts",
       "maximum-length-terminal-pairing",
       "root-return-budget-full-tree-tour",
-      "tree-path-station-mex-profile"
+      "tree-path-station-mex-profile",
+      "same-generation-ancestor-cohorts",
+      "downstream-fill-upstream-drain",
+      "farthest-tour-after-station-exclusions",
+      "binary-cargo-subtree-reshuffle-cost",
+      "historical-upward-document-itineraries",
+      "editable-random-three-stop-perimeter",
+      "rewind-clock-station-cover-tour",
+      "alternating-depth-subtree-credits"
     ]
   },
   {
@@ -309,7 +317,9 @@
       "two-hub-degree-budget-road-tree",
       "road-closures-with-prize-collection",
       "uniform-cost-road-region-merges",
-      "first-connecting-road-prefix-for-station-band"
+      "first-connecting-road-prefix-for-station-band",
+      "single-road-removals-for-two-zones",
+      "acyclic-functional-road-reversals"
     ]
   },
   {
