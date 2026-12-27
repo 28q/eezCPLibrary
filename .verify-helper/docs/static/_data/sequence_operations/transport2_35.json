@@ -1,0 +1,142 @@
+[
+  {
+    "id": "conditional-tree-cycle-length-between-terminals",
+    "family": "transport",
+    "title": "二駅を含む閉路ができた条件下での平均巡回長",
+    "problem": "木に異なる二駅を一様に選んで一辺を追加する。指定した二駅が新しい閉路の両方に含まれると分かっているとき、その閉路長の期待値を求める。",
+    "result": "指定二駅を含むときの平均閉路長",
+    "path": "daily/algorithm/ConditionalTreeCycleLength.hpp",
+    "aliases": [
+      "CF629E",
+      "Famil Door and Roads",
+      "二駅を含む新しい閉路",
+      "条件付き巡回長の期待値"
+    ]
+  },
+  {
+    "id": "spanning-network-with-unit-price-upgrades",
+    "family": "transport",
+    "title": "単価別の値下げ予算を使って最安の全域路線を選ぶ",
+    "problem": "各候補道路の基本費と一単位値下げに必要な予算、全予算が与えられる。基本費は負まで下げられる。全駅を結ぶ木を選んだ後の最少総費用と値下げ対象を求める。",
+    "result": "値下げ後の最安総費用、採用路線と値下げ先",
+    "path": "daily/algorithm/UnitUpgradeSpanningRoadNetwork.hpp",
+    "aliases": [
+      "CF733F",
+      "Drivers Dissatisfaction",
+      "全域木と値下げ予算",
+      "道路別の削減単価"
+    ]
+  },
+  {
+    "id": "shared-continuous-charger-runtime",
+    "family": "transport",
+    "title": "単一の充電器を時間配分して全装置を動かせる限界時間",
+    "problem": "各装置の正の消費速度と初期蓄電量、任意に時間配分できる共通の充電速度が与えられる。全装置を同時に動かし続けられる時間の上限を求める。",
+    "result": "稼働限界の既約分数、または無制限",
+    "path": "daily/algorithm/SharedChargerOperatingTime.hpp",
+    "aliases": [
+      "CF772A",
+      "Voltage Keepsake",
+      "共有充電器",
+      "稼働限界を有理数で求める"
+    ]
+  },
+  {
+    "id": "smallest-diameter-network-with-given-leaves",
+    "family": "transport",
+    "title": "葉の駅数を指定して直径が最小の木状網をつくる",
+    "problem": "駅数 $N$ と葉の数 $K$ が与えられる。葉がちょうど $K$ 駅である木のうち直径が最小のものを構成し、その直径を返す。",
+    "result": "実現可能な最小直径と最適な辺集合",
+    "path": "daily/algorithm/MinDiameterFixedLeafNetwork.hpp",
+    "aliases": [
+      "CF827B",
+      "High Load",
+      "指定葉数の最小直径",
+      "均等な長さの分枝"
+    ]
+  },
+  {
+    "id": "radius-limited-service-forest-cuts",
+    "family": "transport",
+    "title": "どの駅も指定距離以内で窓口に届くように最多の路線を外す",
+    "problem": "木、サービス窓口がある駅、距離上限が与えられる。全駅が残した路線だけでいずれかの窓口へ上限以内に到達可能という条件のもと、最大数の辺を取り除く。",
+    "result": "距離制約を保つ最多の削除親辺、または不能",
+    "path": "daily/algorithm/RadiusLimitedServiceForestCuts.hpp",
+    "aliases": [
+      "CF796D",
+      "Police Stations",
+      "窓口圏の切り分け",
+      "複数始点BFSの被覆"
+    ]
+  },
+  {
+    "id": "bounded-length-collective-inspection-walks",
+    "family": "transport",
+    "title": "複数の短い点検歩行で全駅を少なくとも一度訪れる",
+    "problem": "連結無向路線網と点検員数 $K$ が与えられる。全駅を訪問する $K$ 本の歩行を構成し、各本の記録駅数を $\\lceil2N/K\\rceil$ 以下にする。",
+    "result": "全駅の被覆と各歩行の長さ上限を満たす K 本の駅列",
+    "path": "daily/algorithm/BoundedCollectiveInspectionWalks.hpp",
+    "aliases": [
+      "CF781C",
+      "Underground Lab",
+      "全駅を覆う短い歩行",
+      "DFS巡回の分担"
+    ]
+  },
+  {
+    "id": "equidistant-depot-candidates-for-two-terminals",
+    "family": "transport",
+    "title": "二駅から等距離となる拠点候補数を木上で照会",
+    "problem": "木と駅対に対する照会が与えられる。各照会について、その二駅からの距離が等しくなる拠点候補の数を求める。",
+    "result": "二つの指定駅までの距離が等しい駅数",
+    "path": "daily/algorithm/EquidistantDepotCandidateCounts.hpp",
+    "aliases": [
+      "CF519E",
+      "A and B and Lecture Rooms",
+      "二駅から等距離の頂点数",
+      "パス中点の横枝"
+    ]
+  },
+  {
+    "id": "lowest-station-threshold-for-long-walk",
+    "family": "transport",
+    "title": "必要な駅数だけ歩ける最少の駅重み上限",
+    "problem": "駅に値が付いた有向網が与えられる。通過する駅値の最大ができるだけ小さいように、任意の始点からちょうど $K$ 駅を記録した歩行を選ぶときの最小上限を求める。",
+    "result": "実現できる最小の駅値上限、または不能",
+    "path": "daily/algorithm/LowestThresholdLongStationWalk.hpp",
+    "aliases": [
+      "CF1679D",
+      "Toss a Coin to Your Graph",
+      "重み上限内の長い歩行",
+      "閉路または最長DAG経路"
+    ]
+  },
+  {
+    "id": "cycle-with-least-bottleneck-edge",
+    "family": "transport",
+    "title": "最も軽い辺を含められる単純周回を復元する",
+    "problem": "重み付き単純無向網が与えられる。全ての単純閉路を対象に、閉路上の最小辺重みが可能な限り小さい閉路を一つ求める。",
+    "result": "最小にできる辺重みと、周回する駅列・道路列",
+    "path": "daily/algorithm/LeastEdgeSimpleRoadCycle.hpp",
+    "aliases": [
+      "CF1927F",
+      "Microcycle",
+      "橋でない最軽辺",
+      "最小辺重みの周回"
+    ]
+  },
+  {
+    "id": "work-to-pay-directed-itinerary",
+    "family": "transport",
+    "title": "途中駅の仕事で運賃を貯める最少勤務回数",
+    "problem": "各駅の一回当たりの収入、片道の運賃、初期所持金が与えられる。今いる駅で何度でも働けるとき、指定した二駅間を移動するのに必要な最少勤務回数を求める。",
+    "result": "目的地に着くための最少勤務回数、または到達不能",
+    "path": "daily/algorithm/WorkFundedDirectedItinerary.hpp",
+    "aliases": [
+      "CF1801D",
+      "The way home",
+      "運賃を稼ぐ",
+      "各地の収入レート"
+    ]
+  }
+]
