@@ -84,7 +84,10 @@
       "root-credit-by-descendant-levies",
       "toggle-complete-station-path",
       "lexicographically-strong-connected-retention",
-      "limited-special-station-type-count"
+      "limited-special-station-type-count",
+      "noncollinear-three-stop-tree-trips",
+      "exact-step-tree-stop-witness",
+      "largest-other-town-trip-expense"
     ]
   },
   {
@@ -117,7 +120,9 @@
       "cyclic-timetable-task-span",
       "semester-capped-prerequisite-plan",
       "favorite-neighbor-circle-invites",
-      "no-wait-brewing-line-starts"
+      "no-wait-brewing-line-starts",
+      "fair-front-requeue-survival",
+      "ordered-train-coupling-yard"
     ]
   },
   {
@@ -170,7 +175,8 @@
       "recharging-station-capacity",
       "downstream-leaf-load-cap",
       "subtree-coin-decay-harvest",
-      "one-time-coins-directed-tour"
+      "one-time-coins-directed-tour",
+      "minimum-frustration-delivery-order"
     ]
   },
   {
@@ -278,7 +284,10 @@
       "toggle-detour-dfs-root-counts",
       "most-unavoidable-roads-between-stations",
       "minimum-acyclic-road-calendar",
-      "single-road-break-pair-loss"
+      "single-road-break-pair-loss",
+      "exact-count-station-lamp-edge-flips",
+      "proportional-team-merge-win-counts",
+      "neighbor-broadcast-label-history"
     ]
   },
   {
@@ -345,7 +354,8 @@
       "stacked-return-ticket-postcode-tour",
       "one-cycle-network-simple-itineraries",
       "zero-fare-road-for-delivery-list",
-      "mounted-station-rendezvous"
+      "mounted-station-rendezvous",
+      "longest-link-between-disjoint-networks"
     ]
   },
   {
