@@ -1,0 +1,105 @@
+{
+  "mex": {
+    "url": "https://cses.fi/problemset/task/3419",
+    "cases": [
+      [
+        "5",
+        "0 1 2 3 4\n1 0 3 2 5\n2 3 0 1 6\n3 2 1 0 7\n4 5 6 7 0"
+      ]
+    ]
+  },
+  "mexq": {
+    "url": "https://cses.fi/problemset/task/1157",
+    "cases": [
+      [
+        "3 5",
+        "6"
+      ]
+    ]
+  },
+  "color": {
+    "url": "https://cses.fi/problemset/task/3311",
+    "cases": [
+      [
+        "3 4\nAAAA\nBBBB\nCCDD",
+        "VALID"
+      ]
+    ],
+    "reference_output": "CDCD\nDCDC\nABAB",
+    "comparison": "constructive witness checker"
+  },
+  "cut": {
+    "url": "https://cses.fi/problemset/task/1744",
+    "cases": [
+      [
+        "3 5",
+        "3"
+      ]
+    ]
+  },
+  "trap": {
+    "url": "https://cses.fi/problemset/task/1078",
+    "cases": [
+      [
+        "3 1\n2 2",
+        "2"
+      ]
+    ]
+  },
+  "two": {
+    "url": "https://cses.fi/problemset/task/2429",
+    "cases": [
+      [
+        "5\n.....\n..AB.\n.....\nB....\n...A.",
+        "16"
+      ]
+    ]
+  },
+  "knightq": {
+    "url": "https://cses.fi/problemset/task/3218",
+    "cases": [
+      [
+        "4\n1 1\n2 3\n4 1\n42 1337",
+        "0\n1\n3\n669"
+      ]
+    ]
+  },
+  "tour": {
+    "url": "https://cses.fi/problemset/task/1689",
+    "cases": [
+      [
+        "2 1",
+        "VALID"
+      ]
+    ],
+    "reference_output": "8 1 10 13 6 3 20 17\n11 14 7 2 19 16 23 4\n26 9 12 15 24 5 18 21\n49 58 25 28 51 22 33 30\n40 27 50 59 32 29 52 35\n57 48 41 44 37 34 31 62\n42 39 46 55 60 63 36 53\n47 56 43 38 45 54 61 64",
+    "comparison": "constructive witness checker"
+  },
+  "orbit": {
+    "url": "https://cses.fi/problemset/task/2210",
+    "cases": [
+      [
+        "4",
+        "16456"
+      ]
+    ]
+  },
+  "robots": {
+    "url": "https://cses.fi/problemset/task/1726",
+    "cases": [
+      [
+        "10",
+        "23.120740"
+      ]
+    ]
+  },
+  "bishops": {
+    "url": "https://cses.fi/problemset/task/2176",
+    "cases": [
+      [
+        "5 4",
+        "2728"
+      ]
+    ]
+  }
+}

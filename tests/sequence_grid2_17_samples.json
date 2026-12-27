@@ -1,0 +1,108 @@
+{
+  "hop": {
+    "url": "https://usaco.org/index.php?page=viewproblem2&cpid=532",
+    "cases": [
+      [
+        "4 4 4\n1 1 1 1\n1 3 2 1\n1 2 4 1\n1 1 1 1",
+        "5"
+      ]
+    ]
+  },
+  "rep": {
+    "url": "https://usaco.org/index.php?page=viewproblem2&cpid=1065",
+    "cases": [
+      [
+        "10 1\n##########\n#........#\n#S.......#\n#........#\n##########\n#S....S..#\n##########\n##########\n##########\n##########",
+        "15"
+      ],
+      [
+        "10 2\n##########\n#.#......#\n#.#......#\n#S.......#\n#.#......#\n#.#......#\n##########\n##########\n##########\n##########",
+        "28"
+      ],
+      [
+        "10 2\n##########\n#.S#.....#\n#..#.....#\n#S.......#\n#..#.....#\n#..#.....#\n##########\n##########\n##########\n##########",
+        "10"
+      ]
+    ]
+  },
+  "flow": {
+    "url": "https://usaco.org/index.php?page=viewproblem2&cpid=1279",
+    "cases": [
+      [
+        "2\nRR 1\nDD 10\n100 500\n4\n1 1\n1 1\n1 1\n2 1",
+        "602\n701\n602\n701\n1501"
+      ]
+    ]
+  },
+  "cheese": {
+    "url": "https://usaco.org/index.php?page=viewproblem2&cpid=1444",
+    "cases": [
+      [
+        "2 5\n0 0 0\n1 1 1\n0 1 0\n1 0 0\n1 1 0",
+        "0\n0\n1\n2\n5"
+      ]
+    ]
+  },
+  "pcl": {
+    "url": "https://usaco.org/index.php?page=viewproblem2&cpid=740",
+    "cases": [
+      [
+        "4\nABBC\nBBBC\nAABB\nABBC",
+        "2"
+      ]
+    ]
+  },
+  "visit": {
+    "url": "https://usaco.org/index.php?page=viewproblem2&cpid=717",
+    "cases": [
+      [
+        "4 2\n30 92 36 10\n38 85 60 16\n41 13 5 68\n20 97 13 80",
+        "31"
+      ]
+    ]
+  },
+  "neko": {
+    "url": "https://codeforces.com/problemset/problem/1292/A",
+    "cases": [
+      [
+        "5 5\n2 3\n1 4\n2 4\n2 3\n1 4",
+        "Yes\nNo\nNo\nNo\nYes"
+      ]
+    ]
+  },
+  "balance": {
+    "url": "https://codeforces.com/problemset/problem/1371/D",
+    "cases": [
+      [
+        "4\n2 2\n3 8\n1 0\n4 16",
+        "VALID"
+      ]
+    ],
+    "reference_output": [
+      "0\n10\n01\n2\n111\n111\n101\n0\n0\n0\n1111\n1111\n1111\n1111"
+    ],
+    "comparison": "constructive witness checker"
+  },
+  "odd": {
+    "url": "https://codeforces.com/problemset/problem/1391/D",
+    "cases": [
+      [
+        "3 3\n101\n001\n110",
+        "2"
+      ],
+      [
+        "7 15\n000100001010010\n100111010110001\n101101111100100\n010000111111010\n111010010100001\n000011001111101\n111111011010011",
+        "-1"
+      ]
+    ]
+  },
+  "gravity": {
+    "url": "https://usaco.org/index.php?page=viewproblem2&cpid=282",
+    "cases": [
+      [
+        "5 5\n#####\n#...#\n#...D\n#C...\n##.##",
+        "3"
+      ]
+    ]
+  }
+}

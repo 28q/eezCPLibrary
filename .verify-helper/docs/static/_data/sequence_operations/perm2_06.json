@@ -1,0 +1,352 @@
+[
+  {
+    "id": "inversions-after-all-value-modular-shifts",
+    "family": "perm",
+    "title": "値の剰余平行移動ごとの転倒数",
+    "problem": "長さ N の剰余列 A と法 M が与えられる。各 k=0,…,M−1 に対し値を一括で (A[i]+k) mod M に置き換えた列の転倒数を求める。",
+    "result": "各シフトの転倒数（64ビット）。",
+    "path": "daily/algorithm/PermutationInversionProfiles.hpp",
+    "anchor": "inversions-after-all-value-modular-shifts",
+    "aliases": [
+      "value cyclic shift inversion profile rotated inversions",
+      "剰余 値 回転 転倒数 全シフト",
+      "ABC396F"
+    ]
+  },
+  {
+    "id": "count-distinct-single-window-sort-results",
+    "family": "perm",
+    "title": "一度の固定幅窓ソート後の相異結果数",
+    "problem": "置換 P に対し、長さ K の連続区間を1つ選んでちょうど1回昇順ソートする。結果としてあり得る相異なる置換の個数を求める。",
+    "result": "相異結果数。",
+    "path": "daily/algorithm/PermutationInversionProfiles.hpp",
+    "anchor": "count-distinct-single-window-sort-results",
+    "aliases": [
+      "distinct results one fixed length window sort",
+      "固定幅 区間ソート 相異結果数",
+      "AGC038B"
+    ]
+  },
+  {
+    "id": "sum-inversions-after-optional-swap-schedule",
+    "family": "perm",
+    "title": "選択交換列全体で転倒数総和",
+    "problem": "整数列 A と Q 個の指定位置対が与えられる。順に各指定交換を実行するかスキップする全 2^Q 通りについて最終列の転倒数総和を求める。",
+    "result": "総和 mod 1000000007。重複値を扱う。既定 N≤3000。",
+    "path": "daily/algorithm/PermutationInversionProfiles.hpp",
+    "anchor": "sum-inversions-after-optional-swap-schedule",
+    "aliases": [
+      "optional swap sequence inversion sum random swaps",
+      "交換 選択 確率 転倒数 総和",
+      "AGC030D"
+    ]
+  },
+  {
+    "id": "sum-inversions-with-position-upper-bounds",
+    "family": "perm",
+    "title": "各位置上限を満たす置換の転倒数総和",
+    "problem": "各位置の上限 A[i] が与えられる。1,…,N の置換 P のうち全位置で P[i]≤A[i] を満たすものについて転倒数の総和を求める。",
+    "result": "総和 mod 1000000007。A[i] の許容範囲は0,…,N。",
+    "path": "daily/algorithm/PermutationInversionProfiles.hpp",
+    "anchor": "sum-inversions-with-position-upper-bounds",
+    "aliases": [
+      "bounded permutation inversion sum position upper limits",
+      "各位置 上限 順列 転倒数 総和",
+      "AGC023E"
+    ]
+  },
+  {
+    "id": "maximum-single-use-distant-inversion-swaps",
+    "family": "perm",
+    "title": "距離制約と交換一度限りの最大逆転交換",
+    "problem": "置換 P の逆転対 i<j で j−i≥K を満たす場合にだけ交換できる。各位置対は高々1回しか選べない。この条件で操作数を最大にする手順を求める。",
+    "result": "最大操作数を達成する交換列。既定 N≤5000。",
+    "path": "daily/algorithm/PermutationInversionProfiles.hpp",
+    "anchor": "maximum-single-use-distant-inversion-swaps",
+    "aliases": [
+      "maximum distant inversion swaps single use edge",
+      "距離 K 以上 逆転 交換 一度限り 最大 回数",
+      "ARC180B"
+    ]
+  },
+  {
+    "id": "count-optimal-first-arbitrary-swaps",
+    "family": "perm",
+    "title": "最小任意交換整列の初手にできる交換個数",
+    "problem": "置換 P を任意2位置の交換で最小手数で昇順にする。その最短手順の初手となり得る相異なる位置対を数える。",
+    "result": "候補数（64ビット）。整列済みなら0。",
+    "path": "daily/algorithm/PermutationInversionProfiles.hpp",
+    "anchor": "count-optimal-first-arbitrary-swaps",
+    "aliases": [
+      "minimum sort first transposition choices cycle size",
+      "最短 任意交換 初手 選択肢 個数",
+      "ABC436E"
+    ]
+  },
+  {
+    "id": "count-odd-inversions-under-monotone-bounds",
+    "family": "perm",
+    "title": "非減少上限の各項範囲内で奇数転倒数になる列数",
+    "problem": "非減少正整数列 A に対して、1≤B[i]≤A[i] を満たす整数列 B のうち転倒数が奇数のものを数える。",
+    "result": "個数 mod 998244353。各項上限は同じでなくてよい。",
+    "path": "daily/algorithm/PermutationInversionProfiles.hpp",
+    "anchor": "count-odd-inversions-under-monotone-bounds",
+    "aliases": [
+      "count odd inversion arrays monotone bounds",
+      "転倒数 奇数 非減少 上限 整数列 個数",
+      "ARC231E"
+    ]
+  },
+  {
+    "id": "avoid-contiguous-smallest-label-sets",
+    "family": "perm",
+    "title": "指定の小さい値集合が連続しない辞書順最小置換",
+    "problem": "N と禁止サイズの集合 K が与えられる。各 k∈K について最小 k 値のすべてが連続区間に収まることを禁止し、辞書順最小の置換を求める。",
+    "result": "辞書順最小置換、または nullopt。",
+    "path": "daily/algorithm/PermutationConstrainedConstructs.hpp",
+    "anchor": "avoid-contiguous-smallest-label-sets",
+    "aliases": [
+      "good permutation avoid contiguous low-label sets",
+      "連続区間 最小 K種類 禁止 辞書最小",
+      "ARC178A"
+    ]
+  },
+  {
+    "id": "sort-by-one-sided-additive-neighbor-swaps",
+    "family": "perm",
+    "title": "右値へ定数加算して左に移す隣接交換整列",
+    "problem": "整数列 A と正整数 K が与えられる。隣接2値 (x,y) を (y+K,x) に変える操作で非減少列にできるか判定する。",
+    "result": "可否と圧縮交換手順（同位置の連続回数、総回数）。N≥3 の手数は最小とは限らない。",
+    "path": "daily/algorithm/PermutationConstrainedConstructs.hpp",
+    "anchor": "sort-by-one-sided-additive-neighbor-swaps",
+    "aliases": [
+      "add and swap left augmented adjacent pair sort",
+      "右値 定数加算 隣接交換 整列",
+      "ARC187A"
+    ]
+  },
+  {
+    "id": "recolor-to-allow-different-color-adjacent-sort",
+    "family": "perm",
+    "title": "異色隣接交換で整列可能にする最小再着色費用",
+    "problem": "置換 P と各位置の色 C（1,…,N）が与えられる。異なる色の隣接項だけを交換して整列できるように、一部の色を変更する。元の色の値を費用として総費用を最小化する。",
+    "result": "最小費用と各項の新色。",
+    "path": "daily/algorithm/PermutationConstrainedConstructs.hpp",
+    "anchor": "recolor-to-allow-different-color-adjacent-sort",
+    "aliases": [
+      "recolor unlock different color adjacent sorting slime",
+      "異色 隣接交換 同色 順序 再着色 最小費用",
+      "ARC206B"
+    ]
+  },
+  {
+    "id": "count-permutations-from-previous-smaller-positions",
+    "family": "perm",
+    "title": "すべての直前小要素位置から置換を数える",
+    "problem": "各位置 i について、その左側で値が P[i] より小さい最大の添字 prev[i] を指定する（存在しない場合−1）。この条件を満たす置換の個数を求める。",
+    "result": "可否、個数 mod 998244353、具体例。",
+    "path": "daily/algorithm/PermutationConstrainedConstructs.hpp",
+    "anchor": "count-permutations-from-previous-smaller-positions",
+    "aliases": [
+      "previous smaller index permutation descriptor count",
+      "直前 小さい要素 Cartesian 木 順列 復元 個数",
+      "ARC186B"
+    ]
+  },
+  {
+    "id": "sort-via-prefix-extrema-swaps",
+    "family": "perm",
+    "title": "接頭辞記録最大/最小だけを交換して整列",
+    "problem": "置換 P で自身までの接頭辞の最大値または最小値となっている2位置だけを任意交換できる。昇順にできるか判定し手順を求める。",
+    "result": "可否と高々 N(N−1)/2 回の交換列。既定 N≤300、最大1000。",
+    "path": "daily/algorithm/PermutationConstrainedConstructs.hpp",
+    "anchor": "sort-via-prefix-extrema-swaps",
+    "aliases": [
+      "prefix minimum maximum records swap sorting",
+      "接頭辞 記録 最小 最大 同士 交換 整列",
+      "AGC080C"
+    ]
+  },
+  {
+    "id": "recover-brackets-from-extreme-balanced-reading-orders",
+    "family": "perm",
+    "title": "正しい括弧列を読む辞書順両端順列から原括弧列復元",
+    "problem": "偶数長の2置換 P,Q が与えられる。未知括弧列 S を添字の順に読むと正しい括弧列となる置換のうち、P が辞書式最小、Q が辞書式最大となるような S を求める。",
+    "result": "条件を満たす括弧列、または nullopt。",
+    "path": "daily/algorithm/PermutationConstrainedConstructs.hpp",
+    "anchor": "recover-brackets-from-extreme-balanced-reading-orders",
+    "aliases": [
+      "bracket and permutation extreme balanced index orders reconstruction",
+      "括弧列 読み出し順 辞書順 最小 最大 復元",
+      "ARC141C"
+    ]
+  },
+  {
+    "id": "minimum-fixed-cardinality-modular-increments-to-permutation",
+    "family": "perm",
+    "title": "指定個数ずつ剰余加算して置換化する最小回数",
+    "problem": "長さ N の剰余列 A に対し、毎回ちょうど M 個の相異なる位置を選んで1 mod Nを加える。全剰余が相異なる置換になる最小回数を求める。",
+    "result": "最小ラウンド数と各元位置の加算総回数、または nullopt。N≤1000000、1≤M<N。",
+    "path": "daily/algorithm/PermutationConstrainedConstructs.hpp",
+    "anchor": "minimum-fixed-cardinality-modular-increments-to-permutation",
+    "aliases": [
+      "exact M positions modular increment make permutation",
+      "指定個数 剰余 同時 加算 置換化 最小手数",
+      "ARC169D"
+    ]
+  },
+  {
+    "id": "count-reorders-by-divisible-neighbor-sum-swaps",
+    "family": "perm",
+    "title": "隣接和が指定整数の倍数となる交換の相異結果数",
+    "problem": "整数列 A と正整数 K に対し、隣接2値の和がKで割り切れる場合のみその2項を交換できる。到達できる相異なる列の個数を求める。",
+    "result": "個数 mod 998244353。負値、重複値も扱う。",
+    "path": "daily/algorithm/PermutationOrbitCounting.hpp",
+    "anchor": "count-reorders-by-divisible-neighbor-sum-swaps",
+    "aliases": [
+      "divisible sum adjacent swaps number of valid arrays",
+      "隣接和 倍数 交換 到達個数 剰余",
+      "ARC223B"
+    ]
+  },
+  {
+    "id": "sum-permutation-order-powers",
+    "family": "perm",
+    "title": "全置換の反復周期のK乗総和",
+    "problem": "N と非負整数 K が与えられる。各置換 P を繰り返し適用して初めて恒等になる正の回数を L(P) とし、全置換について L(P)^K を足す。",
+    "result": "総和 mod 998244353。N≤50。",
+    "path": "daily/algorithm/PermutationOrbitCounting.hpp",
+    "anchor": "sum-permutation-order-powers",
+    "aliases": [
+      "sum permutation order powers cycle partition",
+      "置換 周期 位数 K乗 総和 サイクル分割",
+      "ABC226F"
+    ]
+  },
+  {
+    "id": "count-even-edge-swap-orbit-after-diameter",
+    "family": "perm",
+    "title": "指定辺の十分大きい偶数回交換で得られる相異列数",
+    "problem": "N 項の列と許可される無向位置対が与えられる。許可辺での交換を厳密に偶数 T 回（T≥2N²）行ったときの相異なる列の個数を求める。",
+    "result": "個数 mod 998244353。許可辺がなければ0。",
+    "path": "daily/algorithm/PermutationOrbitCounting.hpp",
+    "anchor": "count-even-edge-swap-orbit-after-diameter",
+    "aliases": [
+      "Googol swaps saturated even length graph swaps distinct results",
+      "無向辺 交換 巨大偶数回 到達列 個数",
+      "ABC470F"
+    ]
+  },
+  {
+    "id": "count-permutation-neighbor-fixed-difference-histogram",
+    "family": "perm",
+    "title": "絶対隣接差Mの個数分布",
+    "problem": "N と正整数 M が与えられる。各置換の隣接2値の絶対差がMである箇所の個数をKとし、すべての K=0,…,N−1 について置換数を求める。",
+    "result": "個数分布 mod 998244353。既定 N≤250000。",
+    "path": "daily/algorithm/PermutationOrbitCounting.hpp",
+    "anchor": "count-permutation-neighbor-fixed-difference-histogram",
+    "aliases": [
+      "ABS permutation count histogram adjacent difference NTT",
+      "絶対隣接差 M 個数分布 NTT 順列",
+      "ARC140F"
+    ]
+  },
+  {
+    "id": "count-three-label-reorders-within-adjacent-swap-budget",
+    "family": "perm",
+    "title": "3種類ラベルで隣接交換予算内の全相異結果数",
+    "problem": "0,1,2 の3種類のラベル列 A が与えられる。隣接交換を高々K回行って作れる相異なる列の個数を求める。",
+    "result": "厳密個数（64ビット）。N≤30。",
+    "path": "daily/algorithm/PermutationOrbitCounting.hpp",
+    "anchor": "count-three-label-reorders-within-adjacent-swap-budget",
+    "aliases": [
+      "three labels count adjacent swap ball",
+      "3種類 文字 隣接交換 予算 相異結果数",
+      "ABC227E"
+    ]
+  },
+  {
+    "id": "count-three-label-reorders-within-arbitrary-swap-budget",
+    "family": "perm",
+    "title": "3種類ラベルで任意交換予算内の全相異結果数",
+    "problem": "0,1,2 の3種類のラベル列 A が与えられる。相異なる任意2位置の交換を高々K回行って作れる相異なる列を数える。",
+    "result": "個数 mod 998244353。0≤K≤100。",
+    "path": "daily/algorithm/PermutationOrbitCounting.hpp",
+    "anchor": "count-three-label-reorders-within-arbitrary-swap-budget",
+    "aliases": [
+      "three labels count arbitrary swap ball",
+      "3種類 文字 任意交換 予算 相異結果数",
+      "ARC168C"
+    ]
+  },
+  {
+    "id": "count-single-use-tree-edge-swap-permutations",
+    "family": "perm",
+    "title": "木の各辺を一度まで使う交換の全結果数",
+    "problem": "N 頂点の木に相異なる N 個の駒を置く。辺を選んで両端駒を交換し、その辺を削除する操作を任意回数行う。最終配置の相異個数を求める。",
+    "result": "個数 mod 998244353。既定 N≤3000。",
+    "path": "daily/algorithm/PermutationOrbitCounting.hpp",
+    "anchor": "count-single-use-tree-edge-swap-permutations",
+    "aliases": [
+      "tree single use edge swap distinct permutation count",
+      "木 各辺 1度 交換 最終配置 個数",
+      "ARC171C"
+    ]
+  },
+  {
+    "id": "maximize-timed-adjacent-swap-target-rewards",
+    "family": "perm",
+    "title": "各時刻高々1隣接交換で報酬目標置換を訪問",
+    "problem": "初期置換は昇順。各時刻 i で高々1隣接交換をした後、指定目標 P[i] と一致すれば報酬 C[i] を得られる。全時刻を処理して得られる最大報酬を求める。",
+    "result": "最大報酬（64ビット）と訪問目標の時刻列。0≤置換長L≤30。",
+    "path": "daily/algorithm/PermutationAdversarialPaths.hpp",
+    "anchor": "maximize-timed-adjacent-swap-target-rewards",
+    "aliases": [
+      "swapping game timed target permutation rewards",
+      "時系列 目標置換 隣接交換 報酬 最大",
+      "ARC213A"
+    ]
+  },
+  {
+    "id": "minimax-coprime-adjacent-swap-arrangement",
+    "family": "perm",
+    "title": "自由並べ替え後の互いに素隣接交換ゲーム",
+    "problem": "正整数列 A が与えられる。先手は自由に並べ替え、後手はGCDが1の隣接2項を何度でも交換して辞書順最大化する。その最悪結果を辞書順最小にする値列を求める。",
+    "result": "最適双方プレイでの最終列。既定 N≤2000。",
+    "path": "daily/algorithm/PermutationAdversarialPaths.hpp",
+    "anchor": "minimax-coprime-adjacent-swap-arrangement",
+    "aliases": [
+      "minimax rearranging coprime adjacent swaps gcd graph",
+      "互いに素 隣接交換 敵対的 辞書順 minimax",
+      "AGC010E"
+    ]
+  },
+  {
+    "id": "max-two-deque-end-transfers-to-increasing-order",
+    "family": "perm",
+    "title": "両端から両端へ移す狭義増加列の最大長",
+    "problem": "整数列 A と空列 B がある。A の先頭または末尾を1項取り出し、B の先頭または末尾へ挿入できる。B を最終的に狭義増加に保てる最大操作数を求める。",
+    "result": "最大移動数。操作列の復元は行わない。",
+    "path": "daily/algorithm/PermutationAdversarialPaths.hpp",
+    "anchor": "max-two-deque-end-transfers-to-increasing-order",
+    "aliases": [
+      "two deques sorting longest transfers",
+      "デック 両端 取り出し 挿入 狭義増加 最大回数",
+      "ARC221C"
+    ]
+  },
+  {
+    "id": "min-cost-lis-under-local-inversion-thresholds",
+    "family": "perm",
+    "title": "先行大値個数の下限違反を最小化するLIS長分布",
+    "problem": "各位置 i の閾値 A[i]（0≤A[i]≤i）が与えられる。置換 P で、iより前のP[i]より大きい項数がA[i]未満ならその位置の費用を1とする。各目標LIS長 k=1,…,N 以上を実現する最小総費用を求める。",
+    "result": "全LIS長についての最小違反位置数。",
+    "path": "daily/algorithm/PermutationAdversarialPaths.hpp",
+    "anchor": "min-cost-lis-under-local-inversion-thresholds",
+    "aliases": [
+      "LIS inversion thresholds min cost all lengths",
+      "LIS 先行 転倒数 下限 違反 最小費用",
+      "ARC180E"
+    ]
+  }
+]

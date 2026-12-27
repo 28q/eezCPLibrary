@@ -52,7 +52,14 @@
       "earliest-exact-unbloomed-gap",
       "cyclic-full-pile-sowing",
       "pair-endpoint-window-spectrum",
-      "selectable-interval-decrement-spread"
+      "selectable-interval-decrement-spread",
+      "one-outlier-unit-step-subarray-sums",
+      "one-subrange-scaled-best-subarray",
+      "point-bonus-subarray-spectrum",
+      "decreasing-length-rising-sum-chains",
+      "maximum-retained-nonnegative-intervals",
+      "alternating-weighted-disjoint-subarray-chain",
+      "single-aligned-segment-swap-best-row-total"
     ]
   },
   {
@@ -83,7 +90,14 @@
       "equal-endpoint-repaint-outcome-count",
       "one-solid-block-weighted-repainting",
       "immutable-subrange-copy-view",
-      "editable-run-fold-statistics"
+      "editable-run-fold-statistics",
+      "limited-blue-stroke-maximum-penalty",
+      "charged-neighbor-painting-seeds",
+      "independent-segments-exactly-once",
+      "omit-two-paints-max-covered",
+      "mex-overwrite-maximum-sum-witness",
+      "ranked-maximal-paint-run-scores",
+      "bounded-replacements-common-mirror-sum"
     ]
   },
   {
@@ -108,7 +122,10 @@
       "indexed-increasing-subrange-increments",
       "left-fed-water-tank-first-arrivals",
       "minimum-gap-carry-raises",
-      "neighbor-ranking-minimum-rewards"
+      "neighbor-ranking-minimum-rewards",
+      "priced-raises-for-unequal-neighbors",
+      "neighbor-supported-peak-fill-count",
+      "least-expansion-for-total-pair-overlap"
     ]
   },
   {
@@ -141,7 +158,14 @@
       "forbidden-block-sum-splits",
       "ranked-block-sum-cut-profit",
       "ordered-job-peak-partition",
-      "duplicate-penalty-block-partition"
+      "duplicate-penalty-block-partition",
+      "maximize-minimum-block-mex",
+      "choose-product-collapse-for-maximum-sum",
+      "longest-common-sum-coarsening",
+      "distinct-minimum-collapse-outcomes",
+      "minimum-within-block-occurrence-spans",
+      "lexicographic-maximum-prefix-mex-cuts",
+      "contiguous-partition-sums-maximum-and"
     ]
   },
   {
@@ -186,7 +210,12 @@
       "skipped-trap-suffix-surcharge",
       "isolated-intersecting-interval-pairs",
       "closed-interval-coverage-depth-pruning",
-      "no-consecutive-skip-mean-median"
+      "no-consecutive-skip-mean-median",
+      "length-coded-subsequence-blocks",
+      "single-erasure-nondecreasing-gcd-chain",
+      "remove-leftmost-longest-run-trace",
+      "repeated-rank-multiple-erasures",
+      "one-swap-neighbor-pair-drain"
     ]
   },
   {
@@ -218,7 +247,20 @@
       "single-edit-hill-valley-minimum",
       "stride-chain-monotone-repair",
       "whole-array-absolute-fold-zero",
-      "independent-edit-good-subarray-count"
+      "independent-edit-good-subarray-count",
+      "fill-to-prescribed-maximum-subarray",
+      "strict-increase-decrease-two-coloring",
+      "top-sum-subsequence-position-queries",
+      "all-intervals-have-singleton-repairs",
+      "prefix-maximum-agreement-all-intervals",
+      "increasing-window-retention-repair-totals",
+      "nondecreasing-by-point-doublings",
+      "binary-heap-neighbor-sequence-completion",
+      "color-two-subsequences-run-extremes",
+      "subsequence-two-sided-rank-quotas",
+      "dynamic-nondecreasing-subarray-census",
+      "one-point-repair-longest-rising-run",
+      "subsequence-bottleneck-on-one-parity"
     ]
   },
   {
@@ -246,7 +288,13 @@
       "periodic-prefix-harvest-resets",
       "coming-of-age-stone-gifts",
       "length-multiple-range-alignment",
-      "two-end-replacement-total-minimum"
+      "two-end-replacement-total-minimum",
+      "append-and-repeat-point-index",
+      "range-shift-fibonacci-arguments",
+      "flattened-subarray-sum-row-queries",
+      "two-sided-length-block-decoding",
+      "parallel-power-round-order-repair",
+      "insert-separators-to-block-zero-sums"
     ]
   },
   {
@@ -271,7 +319,12 @@
       "line-delivery-price-updates",
       "decreasing-speed-train-groups",
       "dynamic-farthest-aisle-seat",
-      "increase-antenna-radii-line-cover"
+      "increase-antenna-radii-line-cover",
+      "declining-marginal-track-rewards",
+      "insert-required-values-least-variation",
+      "ordered-signed-steps-minimum-span",
+      "narrowest-weight-band-connected-cover",
+      "forward-visits-with-parity-change-toll"
     ]
   },
   {
@@ -314,7 +367,14 @@
       "promotion-chain-saving-days",
       "cyclic-increasing-day-vacation",
       "expiring-capacity-appointment-batches",
-      "cyclic-duel-no-loss-no-repeat"
+      "cyclic-duel-no-loss-no-repeat",
+      "deadline-decaying-event-rewards",
+      "budgeted-winter-mode-switches",
+      "floor-quotient-point-growth-prizes",
+      "odd-even-watering-equal-heights",
+      "prefix-fruit-paid-coverage",
+      "least-cost-nonoverlap-exact-total-length",
+      "ordered-bundles-cheapest-item-cashback"
     ]
   }
 ]

@@ -1,0 +1,123 @@
+{
+  "CF868D": {
+    "url": "https://codeforces.com/problemset/problem/868/D",
+    "cases": [
+      [
+        "5\n01\n10\n101\n11111\n0\n3\n1 2\n6 5\n4 4",
+        "1\n2\n0"
+      ]
+    ]
+  },
+  "CF1366G": {
+    "url": "https://codeforces.com/problemset/problem/1366/G",
+    "cases": [
+      [
+        "a.ba.b.\nabb",
+        "2"
+      ],
+      [
+        ".bbac..a.c.cd\nbacd",
+        "3"
+      ],
+      [
+        "c..code..c...o.d.de\ncode",
+        "3"
+      ]
+    ]
+  },
+  "CF1336C": {
+    "url": "https://codeforces.com/problemset/problem/1336/C",
+    "cases": [
+      [
+        "abab\nba",
+        "12"
+      ],
+      [
+        "defineintlonglong\nsignedmain",
+        "0"
+      ],
+      [
+        "rotator\nrotator",
+        "4"
+      ],
+      [
+        "cacdcdbbbb\nbdcaccdbbb",
+        "24"
+      ]
+    ]
+  },
+  "CF1202E": {
+    "url": "https://codeforces.com/problemset/problem/1202/E",
+    "cases": [
+      [
+        "aaabacaa\n2\na\naa",
+        "5"
+      ],
+      [
+        "aaabacaa\n4\na\na\na\nb",
+        "33"
+      ]
+    ]
+  },
+  "CF1149B": {
+    "url": "https://codeforces.com/problemset/problem/1149/B",
+    "cases": [
+      [
+        "6 8\nabdabc\n+ 1 a\n+ 1 d\n+ 2 b\n+ 2 c\n+ 3 a\n+ 3 b\n+ 1 c\n- 2",
+        "YES\nYES\nYES\nYES\nYES\nYES\nNO\nYES"
+      ],
+      [
+        "6 8\nabbaab\n+ 1 a\n+ 2 a\n+ 3 a\n+ 1 b\n+ 2 b\n+ 3 b\n- 1\n+ 2 z",
+        "YES\nYES\nYES\nYES\nYES\nNO\nYES\nNO"
+      ]
+    ]
+  },
+  "CF1301C": {
+    "url": "https://codeforces.com/problemset/problem/1301/C",
+    "cases": [
+      [
+        "5\n3 1\n3 2\n3 3\n4 0\n5 2",
+        "4\n5\n6\n0\n12"
+      ]
+    ]
+  },
+  "CF1411E": {
+    "url": "https://codeforces.com/problemset/problem/1411/E",
+    "cases": [
+      [
+        "2 -1\nba",
+        "Yes"
+      ],
+      [
+        "3 -7\nabc",
+        "No"
+      ],
+      [
+        "7 -475391\nqohshra",
+        "Yes"
+      ]
+    ]
+  },
+  "CF1422E": {
+    "url": "https://codeforces.com/problemset/problem/1422/E",
+    "cases": [
+      [
+        "abcdd",
+        "3 abc\n2 bc\n1 c\n0 \n1 d"
+      ],
+      [
+        "abbcdddeaaffdfouurtytwoo",
+        "18 abbcd...tw\n17 bbcdd...tw\n16 bcddd...tw\n15 cddde...tw\n14 dddea...tw\n13 ddeaa...tw\n12 deaad...tw\n11 eaadf...tw\n10 aadfortytw\n9 adfortytw\n8 dfortytw\n9 fdfortytw\n8 dfortytw\n7 fortytw\n6 ortytw\n5 rtytw\n6 urtytw\n5 rtytw\n4 tytw\n3 ytw\n2 tw\n1 w\n0 \n1 o"
+      ]
+    ]
+  },
+  "CF1363F": {
+    "url": "https://codeforces.com/problemset/problem/1363/F",
+    "cases": [
+      [
+        "6\n1\na\na\n2\nab\nba\n3\nabc\ncab\n3\nabc\ncba\n4\nabab\nbaba\n4\nabcc\naabc",
+        "0\n1\n1\n2\n1\n-1"
+      ]
+    ]
+  }
+}

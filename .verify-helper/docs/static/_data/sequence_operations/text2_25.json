@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-factor-universality-after-word-concatenations",
+    "family": "text",
+    "title": "既存の二進語を連結するたび全パターンが出る最大長を求める",
+    "problem": "初期二進語と、以前の二語を連結して追加する操作列に対し、各新語に長さ $k$ の全二進語が連続部分文字列として現れる最大 $k$ を求める。",
+    "result": "各連結操作後の最大長の列",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-factor-universality-after-word-concatenations",
+    "aliases": [
+      "CF868D",
+      "Huge Strings",
+      "連結での二進部分語網羅",
+      "展開しない全パターン検査"
+    ]
+  },
+  {
+    "id": "text-skip-minimum-keys-for-stack-output",
+    "family": "text",
+    "title": "バックスペース付き入力の一部を飛ばして表示を一致させる",
+    "problem": "英小文字キーと末尾消去キーからなる列に対し、空表示で消去することなく、目標語を表示するため無視すべきキーの最少個数を求める。",
+    "result": "最少スキップ数、または不可能",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-skip-minimum-keys-for-stack-output",
+    "aliases": [
+      "CF1366G",
+      "Construct the String",
+      "バックスペース入力の最少欠落",
+      "中和キー列の圧縮"
+    ]
+  },
+  {
+    "id": "text-count-deque-prefix-target-histories",
+    "family": "text",
+    "title": "前後への1文字追加で目標が接頭辞になる操作履歴を数える",
+    "problem": "元語を先頭から0文字以上使用し、読むたびにデックの前か後ろへ追加するとき、完成語が指定接頭辞を持つ操作列の個数を求める。",
+    "result": "使った長さ・追加側を区別する履歴数（指定法）",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-count-deque-prefix-target-histories",
+    "aliases": [
+      "CF1336C",
+      "Kaavi and Magic Spell",
+      "両端追加の接頭辞成立数",
+      "構築位置の区間DP"
+    ]
+  },
+  {
+    "id": "text-count-adjacent-dictionary-word-pairs-at-boundaries",
+    "family": "text",
+    "title": "辞書二語が隣り合って現れる出現数を境界別に求める",
+    "problem": "本文と辞書に対し、各切れ目で左の辞書語の末尾と右の辞書語の先頭が接する順序対の個数を求める。",
+    "result": "本文の全切れ目に対する順序対の個数",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-count-adjacent-dictionary-word-pairs-at-boundaries",
+    "aliases": [
+      "CF1202E",
+      "You Are Given Some Strings",
+      "辞書2語の連接回数",
+      "全境界の左右一致の積"
+    ]
+  },
+  {
+    "id": "text-three-editable-disjoint-subsequence-words",
+    "family": "text",
+    "title": "3語の末尾を編集しながら本文の重ならない部分列にできるか求める",
+    "problem": "固定本文と、三つの目標語への末尾追加・末尾削除列に対し、三語を本文内で相互に位置を共有しない部分列として同時に取れるか逐次求める。",
+    "result": "編集後ごとの厳密な可否",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-three-editable-disjoint-subsequence-words",
+    "aliases": [
+      "CF1149B",
+      "Three Religions",
+      "編集可能な三本の埋込み",
+      "3色部分列の末尾更新"
+    ]
+  },
+  {
+    "id": "text-arrange-ones-to-maximize-covered-factors",
+    "family": "text",
+    "title": "1の在庫を配置して1を含む部分区間を最多にする",
+    "problem": "長さ $N$ と1の個数 $m$ に対し二進語を自由に作るとき、少なくとも一つ1を含む非空連続部分区間の最大個数を求める。",
+    "result": "最大個数、必要なら最適語の例",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-arrange-ones-to-maximize-covered-factors",
+    "aliases": [
+      "CF1301C",
+      "Ayoub's Function",
+      "全0区間を最少化する配置",
+      "1を置いて窓を被覆"
+    ]
+  },
+  {
+    "id": "text-poman-subtract-left-parenthesization-signs",
+    "family": "text",
+    "title": "左値を引く二分割の括弧付けで指定値を作る",
+    "problem": "英字を順に $1,2,4,\\ldots$ とし、隣接した式の左・右値を「右から左を引く」で結合する。文字順のまま括弧付けして目標値を得られるか求める。",
+    "result": "可能なら各元文字の寄与の符号、不可能なら空のoptional",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-poman-subtract-left-parenthesization-signs",
+    "aliases": [
+      "CF1411E",
+      "Poman Numbers",
+      "左部分式を減算する括弧付け",
+      "2冪の加減算式"
+    ]
+  },
+  {
+    "id": "text-least-suffixes-after-one-round-of-equal-pair-deletions",
+    "family": "text",
+    "title": "隣接同字対の一斉削除で各接尾辞を辞書順最小化する",
+    "problem": "語の各接尾辞に対し、元々隣り合う同字対を互いに重ならないよう選んで一斉に消した後の辞書順最小語を求める。",
+    "result": "各最小語の長さ・接頭辞・末尾2字を得る共有索引",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-least-suffixes-after-one-round-of-equal-pair-deletions",
+    "aliases": [
+      "CF1422E",
+      "Minlexes",
+      "一斉同字対削除の最小接尾辞",
+      "同字ランの偶奇選択"
+    ]
+  },
+  {
+    "id": "text-rearrange-to-maximize-palindromic-factor-count",
+    "family": "text",
+    "title": "全文を並べ替えて回文部分文字列の出現数を最大化する",
+    "problem": "語の全ての文字を任意に並べ替え、回文となる連続部分区間の個数を最大化する。",
+    "result": "最大値と、それを達成する辞書順最小の並べ方",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-rearrange-to-maximize-palindromic-factor-count",
+    "aliases": [
+      "CF1063A",
+      "Oh Those Palindromes",
+      "回文の出現総数を最大にする並替え",
+      "等文字ブロック配置"
+    ]
+  },
+  {
+    "id": "text-minimum-right-rotations-to-repeated-letter-target",
+    "family": "text",
+    "title": "任意区間を右へ1回転する最少回数で目標語に一致させる",
+    "problem": "二語に対し、元語の任意の区間を1つ右へ循環させる操作を繰り返し、目標語に一致させる最少手数を求める。",
+    "result": "最少回数、または不可能",
+    "path": "daily/string/WordProgramEditPlans.hpp",
+    "anchor": "text-minimum-right-rotations-to-repeated-letter-target",
+    "aliases": [
+      "CF1363F",
+      "Rotating Substrings",
+      "片方向切り出し挿入の距離",
+      "重複文字の右回転最短"
+    ]
+  }
+]

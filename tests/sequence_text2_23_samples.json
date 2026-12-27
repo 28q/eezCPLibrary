@@ -1,0 +1,107 @@
+{
+  "CF1131E": {
+    "url": "https://codeforces.com/problemset/problem/1131/E",
+    "cases": [
+      [
+        "3\na\nb\na",
+        "3"
+      ],
+      [
+        "2\nbnn\na",
+        "1"
+      ]
+    ]
+  },
+  "CF1303E": {
+    "url": "https://codeforces.com/problemset/problem/1303/E",
+    "cases": [
+      [
+        "4\nababcd\nabcba\na\nb\ndefi\nfed\nxyz\nx",
+        "YES\nNO\nNO\nYES"
+      ]
+    ]
+  },
+  "CF1290B": {
+    "url": "https://codeforces.com/problemset/problem/1290/B",
+    "cases": [
+      [
+        "aaaaa\n3\n1 1\n2 4\n5 5",
+        "Yes\nNo\nYes"
+      ],
+      [
+        "aabbbbbbc\n6\n1 2\n2 4\n2 2\n1 9\n5 7\n3 5",
+        "No\nYes\nYes\nYes\nNo\nNo"
+      ]
+    ]
+  },
+  "CF2121E": {
+    "url": "https://codeforces.com/problemset/problem/2121/E",
+    "cases": [
+      [
+        "14\n1 1\n2 3\n4 6\n15 16\n17 19\n199 201\n899 999\n1990 2001\n6309 6409\n12345 12501\n19987 20093\n746814 747932\n900990999 900991010\n999999999 999999999",
+        "2\n1\n0\n3\n2\n2\n1\n3\n3\n4\n3\n5\n12\n18"
+      ]
+    ]
+  },
+  "CF2242D": {
+    "url": "https://codeforces.com/problemset/problem/2242/D",
+    "cases": [
+      [
+        "3\n5147\n44441\n2194\n5602\n123450\n012345",
+        "2\n-1\n5"
+      ]
+    ]
+  },
+  "CF1348C": {
+    "url": "https://codeforces.com/problemset/problem/1348/C",
+    "cases": [
+      [
+        "6\n4 2\nbaba\n5 2\nbaacb\n5 3\nbaacb\n5 3\naaaaa\n6 4\naaxxzz\n7 1\nphoenix",
+        "ab\nabbc\nb\naa\nx\nehinopx"
+      ]
+    ]
+  },
+  "CF1051E": {
+    "url": "https://codeforces.com/problemset/problem/1051/E",
+    "cases": [
+      [
+        "135\n1\n15",
+        "2"
+      ],
+      [
+        "10000\n0\n9",
+        "1"
+      ]
+    ]
+  },
+  "CF724D": {
+    "url": "https://codeforces.com/problemset/problem/724/D",
+    "cases": [
+      [
+        "3\ncbabc",
+        "a"
+      ],
+      [
+        "2\nabcab",
+        "aab"
+      ],
+      [
+        "3\nbcabcbaccba",
+        "aaabb"
+      ]
+    ]
+  },
+  "CF900E": {
+    "url": "https://codeforces.com/problemset/problem/900/E",
+    "cases": [
+      [
+        "5\nbb?a?\n1",
+        "2"
+      ],
+      [
+        "9\nab??ab???\n3",
+        "2"
+      ]
+    ]
+  }
+}

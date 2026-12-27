@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-gap-multiplication-longest-runs",
+    "family": "text",
+    "title": "全ての隙間への語の挿入を反復した後の最長ランを求める",
+    "problem": "語の列に対し、空語から始め、各段で現在の全ての文字の間と両端へ次の語を挿入した結果の、各文字の最長連続長を求める。",
+    "result": "英小文字26種類の最長ラン長",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-gap-multiplication-longest-runs",
+    "aliases": [
+      "CF1131E",
+      "String Multiplication",
+      "全隙間への語の挿入",
+      "文字列積のラン長"
+    ]
+  },
+  {
+    "id": "text-split-two-erased-subsequences-to-target",
+    "family": "text",
+    "title": "取り除いた部分列を2回分つないで目標を作れるか求める",
+    "problem": "元語から部分列を選んで除き、取り出した順に右へ連結する。高々2回の取り出しで目標語を作れるか求める。",
+    "result": "可能な目標内の切れ目1つ、または不可能",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-split-two-erased-subsequences-to-target",
+    "aliases": [
+      "CF1303E",
+      "Erase Subsequences",
+      "2回の部分列取り出し",
+      "互いに素な二段の埋込み"
+    ]
+  },
+  {
+    "id": "text-irreducible-anagram-interval-witness",
+    "family": "text",
+    "title": "真の接頭辞で一度も文字袋が一致しないアナグラムを構成する",
+    "problem": "固定語の各指定区間に対し、元と文字袋が同じだが、真の非空接頭辞では一度も文字袋が元と一致しない並べ替えを求める。",
+    "result": "高々2組の交換位置、または不可能",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-irreducible-anagram-interval-witness",
+    "aliases": [
+      "CF1290B",
+      "Irreducible Anagrams",
+      "分解不能なアナグラム",
+      "全ての中間接頭辞を不一致にする"
+    ]
+  },
+  {
+    "id": "text-minimum-two-endpoint-digit-agreements",
+    "family": "text",
+    "title": "上下限との同一桁数の和を最小にする区間内表記を求める",
+    "problem": "等幅の十進表記 $L\\le R$ に対し、$L\\le X\\le R$ で、XとLの同一桁数およびXとRの同一桁数の合計を最小化する。",
+    "result": "最小値と同点で最小のX",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-minimum-two-endpoint-digit-agreements",
+    "aliases": [
+      "CF2121E",
+      "Sponsor of Your Problems",
+      "上下限への桁一致費用",
+      "両端Hamming一致最小"
+    ]
+  },
+  {
+    "id": "text-longest-common-adjacent-modulo-digit-merge",
+    "family": "text",
+    "title": "隣接2桁の和の下1桁への結合で作れる最長共通語を求める",
+    "problem": "二つの十進語に対し、各語で隣接2桁を和の下1桁にまとめる操作を繰り返したとき、一致可能な最大長を求める。",
+    "result": "共通結果の最大長、または不可能",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-longest-common-adjacent-modulo-digit-merge",
+    "aliases": [
+      "CF2242D",
+      "Two Digit Strings",
+      "共通の桁結合列",
+      "累積桁和の剰余LCS"
+    ]
+  },
+  {
+    "id": "text-minimax-inventory-distribution-into-words",
+    "family": "text",
+    "title": "全ての文字を非空語に配り最大の語を辞書順で最小化する",
+    "problem": "文字袋と個数 $K$ に対し、全ての文字を $K$ 個の非空語に配って各語を並べ替え、その中の辞書順最大語を可能な限り小さくする。",
+    "result": "最適な語の列とその最大語、または不可能",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-minimax-inventory-distribution-into-words",
+    "aliases": [
+      "CF1348C",
+      "Phoenix and Distribution",
+      "辞書順minimax文字分配",
+      "複数語に在庫を配る"
+    ]
+  },
+  {
+    "id": "text-split-decimal-into-bounded-pieces",
+    "family": "text",
+    "title": "十進語を指定数値範囲の整数表記に分ける方法を数える",
+    "problem": "十進語と上下限の十進表記に対し、各片に先頭0がなく数値が閉区間内である連続分割の個数を求める。",
+    "result": "切れ目の選び方の個数を指定法で返す",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-split-decimal-into-bounded-pieces",
+    "aliases": [
+      "CF1051E",
+      "Vasya and Big Integers",
+      "上下限つき十進分割",
+      "長大整数の桁境界比較"
+    ]
+  },
+  {
+    "id": "text-least-sorted-bag-hitting-each-window",
+    "family": "text",
+    "title": "各一定幅区間に選択位置を置き整列した選択文字列を最小化する",
+    "problem": "文字列と幅 $m$ に対し、全ての長さ $m$ 区間から少なくとも1位置が選ばれるようにし、選んだ文字を昇順にした語を辞書順で最小化する。",
+    "result": "最小語と元の選択添字",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-least-sorted-bag-hitting-each-window",
+    "aliases": [
+      "CF724D",
+      "Dense Subsequence",
+      "窓を刺す最小文字袋",
+      "整列後辞書順の被覆"
+    ]
+  },
+  {
+    "id": "text-disjoint-alternating-template-fill-cost",
+    "family": "text",
+    "title": "固定幅の交互語を最多配置し必要な穴埋め数を最少にする",
+    "problem": "a・b・疑問符の語に対し、aで始まる長さ $m$ の交互語を互いに重ならない位置へ最多配置し、使用する疑問符の個数を最小化する。",
+    "result": "必要な最少修復数と最多の開始位置列",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-disjoint-alternating-template-fill-cost",
+    "aliases": [
+      "CF900E",
+      "Maximum Questions",
+      "交互テンプレートの非交差配置",
+      "最多の出現と最少穴埋め"
+    ]
+  },
+  {
+    "id": "text-balance-ternary-by-inserting-third-between-neighbors",
+    "family": "text",
+    "title": "異なる隣接2字の間に残る1字を挿入して3種類を等数にする",
+    "problem": "三文字語に対し、異なる隣接二文字に挟まれた隙間へ第三の文字を挿入する操作で、三種類の個数を等しくする。",
+    "result": "元の長さの2倍以下の挿入位置・文字列、または不可能",
+    "path": "daily/string/WordSplicesAndWindowCovers.hpp",
+    "anchor": "text-balance-ternary-by-inserting-third-between-neighbors",
+    "aliases": [
+      "CF2092D",
+      "Mishkin Energizer",
+      "三色の不足字挿入",
+      "隣接辺を保つ等数化"
+    ]
+  }
+]
