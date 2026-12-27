@@ -1,0 +1,109 @@
+{
+  "UVa10706": {
+    "url": "https://onlinejudge.org/external/107/10706.pdf",
+    "cases": [
+      [
+        "2\n8\n3",
+        "2\n2"
+      ]
+    ]
+  },
+  "UVa1262": {
+    "url": "https://onlinejudge.org/external/12/1262.pdf",
+    "cases": [
+      [
+        "3\n1\nAYGSU\nDOMRA\nCPFAS\nXBODG\nWDYPK\nPRXWO\nCBOPT\n\n\nDOSBG\nGTRAR\nAPMMS\nWSXNU\nEFGHI\n5\nAYGSU\nDOMRA\nCPFAS\nXBODG\nWDYPK\nPRXWO\nCBOPT\nDOSBG\nGTRAR\nAPMMS\nWSXNU\nEFGHI\n64\nFGHIJ\nEFGHI\nDEFGH\nCDEFG\nBCDEF\nABCDE\nWBXDY\nUWYXZ\nXXZFG\nYYFYH\nEZWZI\nZGHIJ",
+        "ABGAG\nABGPS\nNO"
+      ]
+    ]
+  },
+  "UVa10260": {
+    "url": "https://onlinejudge.org/external/102/10260.pdf",
+    "cases": [
+      [
+        "KHAWN\nPFISTER\nBOBBY",
+        "25\n1236\n11"
+      ]
+    ]
+  },
+  "UVa10361": {
+    "url": "https://onlinejudge.org/external/103/10361.pdf",
+    "cases": [
+      [
+        "3\nein kind haelt seinen <schn>abel <n>ur\nwenn es haengt an der ...\nweil wir zu spaet zur <>oma <k>amen\nverpassten wir das ...\n<d>u <b>ist\n...",
+        "ein kind haelt seinen schnabel nur\nwenn es haengt an der nabel schnur\nweil wir zu spaet zur oma kamen\nverpassten wir das koma amen\ndu bist\nbu dist"
+      ]
+    ]
+  },
+  "UVa10393": {
+    "url": "https://onlinejudge.org/external/103/10393.pdf",
+    "cases": [
+      [
+        "5 5\n6 7 8 9 10\nthe\nstewardesses\nhave\nfunny\nhair\n3 18\n7 8 9\nwax\nwaxed\nwaxen\nwaxer\nwaxers\nwaxes\nwaxing\nwaxy\nwe\nwear\nwearable\nwearer\nwearing\nwears\nweave\nweaver\nweaves\nweaving",
+        "1\nstewardesses\n4\nwaxers\nwearer\nweaver\nweaves"
+      ]
+    ]
+  },
+  "UVa10188": {
+    "url": "https://onlinejudge.org/external/101/10188.pdf",
+    "cases": [
+      [
+        "2\nThe answer is: 10\nThe answer is: 5\n2\nThe answer is: 10\nThe answer is: 5\n0",
+        "Run #1: Accepted"
+      ],
+      [
+        "2\nThe answer is: 10\nThe answer is: 5\n2\nThe answer is: 10\nThe answer is: 15\n0",
+        "Run #1: Wrong Answer"
+      ],
+      [
+        "3\nInput Set #1: YES\nInput Set #2: NO\nInput Set #3: NO\n3\nInput Set #0: YES\nInput Set #1: NO\nInput Set #2: NO\n0",
+        "Run #1: Wrong Answer"
+      ],
+      [
+        "1\n1 0 1 0\n1\n1010\n0",
+        "Run #1: Presentation Error"
+      ],
+      [
+        "1\nThe judges are mean!\n1\nThe judges are good!\n0",
+        "Run #1: Presentation Error"
+      ]
+    ],
+    "fixture_note": "Official runs 1,2,4,5,6 separately. Omitted run 3: PDF extraction loses its distinguishing whitespace; whitespace cases are covered independently."
+  },
+  "UVa11340": {
+    "url": "https://onlinejudge.org/external/113/11340.pdf",
+    "cases": [
+      [
+        "1\n7\na 3\nW 10\nA 100\n, 10\nk 7\n. 3\nI 13\n7\nACM International Collegiate Programming Contest (abbreviated\nas ACM-ICPC or just ICPC) is an annual multi-tiered competition\namong the universities of the world. The ICPC challenges students\nto set ever higher standards of excellence for themselves\nthrough competition that rewards team work, problem analysis,\nand rapid software development.\nFrom Wikipedia.",
+        "3.74$"
+      ]
+    ]
+  },
+  "UVa537": {
+    "url": "https://onlinejudge.org/external/5/537.pdf",
+    "cases": [
+      [
+        "3\nIf the voltage is U=200V and the current is I=4.5A, which power is generated?\nA light-bulb yields P=100W and the voltage is U=220V. Compute the current, please.\nbla bla bla lightning strike I=2A bla bla bla P=2.5MW bla bla voltage?",
+        "Problem #1\nP=900.00W\n\nProblem #2\nI=0.45A\n\nProblem #3\nU=1250000.00V"
+      ]
+    ]
+  },
+  "UVa10093": {
+    "url": "https://onlinejudge.org/external/100/10093.pdf",
+    "cases": [
+      [
+        "3\n5\nA",
+        "4\n6\n11"
+      ]
+    ]
+  },
+  "AoC2023D12": {
+    "url": "https://adventofcode.com/2023/day/12",
+    "cases": [
+      [
+        "???.### 1,1,3\n.??..??...?##. 1,1,3\n?#?#?#?#?#?#?#? 1,3,1,6\n????.#...#... 4,1,1\n????.######..#####. 1,6,5\n?###???????? 3,2,1",
+        "21"
+      ]
+    ]
+  }
+}

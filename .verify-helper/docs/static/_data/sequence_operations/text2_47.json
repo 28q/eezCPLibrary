@@ -1,0 +1,157 @@
+[
+  {
+    "id": "text-sum-word-frequency-products-over-dictionary-phrases",
+    "family": "text",
+    "title": "辞書語の連結で文字頻度の積の総和を求める",
+    "problem": "文字頻度を変数とする単項式のリストに対し、辞書から重複を許してd語選んだ全ての句での評価値の和をdごとに求める。",
+    "result": "1語からK語までの法10009の集計",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-sum-word-frequency-products-over-dictionary-phrases",
+    "aliases": [
+      "GCJ-2009-round-3-alphabetomials",
+      "Alphabetomials",
+      "辞書句の文字頻度多項式",
+      "単項式の位置部分集合",
+      "alphabetomials"
+    ]
+  },
+  {
+    "id": "text-minimize-shared-vocabulary-of-two-sentence-languages",
+    "family": "text",
+    "title": "文を二言語に割り振り両方に現れる単語数を最小化する",
+    "problem": "文の単語リストと、異なる言語だと確定した先頭の二文を与える。他の各文を丸ごといずれかに分類したとき、両言語に現れる異語の最小数を求める。",
+    "result": "最小の共通語彙数",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-minimize-shared-vocabulary-of-two-sentence-languages",
+    "aliases": [
+      "GCJ-2015-round-2-bilingual",
+      "Bilingual Code Jam",
+      "文単位の語彙分割",
+      "単語頂点の最小カット",
+      "bilingual"
+    ]
+  },
+  {
+    "id": "text-find-dictionary-words-with-endpoints-fixed-and-interior-scrambled",
+    "family": "text",
+    "title": "両端以外を並べ替えた形で本文に現れる辞書語を求める",
+    "problem": "辞書語の最初と最後の字を固定し内部のみ並べ替える。本文中にいずれかのこの形で連続出現するかを各語について判定する。",
+    "result": "辞書の元順に並んだ真偽値",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-find-dictionary-words-with-endpoints-fixed-and-interior-scrambled",
+    "aliases": [
+      "KS-2018-round-a-scrambled-words",
+      "Scrambled Words",
+      "端固定アナグラム部分語",
+      "内側の文字頻度による照合",
+      "scrambled_words"
+    ]
+  },
+  {
+    "id": "text-unrank-binary-words-with-short-interval-popcounts",
+    "family": "text",
+    "title": "短い各区間の1の個数を指定してK番目の二進列を構成する",
+    "problem": "長さNと複数の短区間ごとの1の正確な個数を与える。全条件を同時に満たす二進列を辞書順に並べたときのK番目を求める。",
+    "result": "該当する二進列、または個数不足",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-unrank-binary-words-with-short-interval-popcounts",
+    "aliases": [
+      "KS-2018-round-b-sherlock-and-the-bit-strings",
+      "Sherlock and the Bit Strings",
+      "短区間ビット数の順位復元",
+      "直近ビットの飽和DP",
+      "sherlock_and_the_bit_strings"
+    ]
+  },
+  {
+    "id": "text-expect-palindromes-along-random-single-erasures",
+    "family": "text",
+    "title": "一字ずつランダムに削除する途中で回文に出会う期待回数を求める",
+    "problem": "毎回残る位置から一様に一つ選び、空語まで削除する。各削除の直後にできる語が回文の回数の期待値を求める。",
+    "result": "期待値の法1000000007での値",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-expect-palindromes-along-random-single-erasures",
+    "aliases": [
+      "KS-2022-round-c-palindromic-deletions",
+      "Palindromic Deletions",
+      "ランダム消去の回文スナップショット",
+      "長さ別の添字付き回文部分列数",
+      "palindromic_deletions"
+    ]
+  },
+  {
+    "id": "text-enumerate-single-stack-transcriptions-between-words",
+    "family": "text",
+    "title": "一つのスタックで指定語を出力する全ての入出力手順を列挙する",
+    "problem": "入力語を左からスタックに取り入れ、末尾から出力できる。指定語になる入出力操作列を辞書順で全て列挙する。",
+    "result": "各手順を受け取るコールバック",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-enumerate-single-stack-transcriptions-between-words",
+    "aliases": [
+      "UVa732",
+      "Anagrams by Stack",
+      "スタック経由の全文字転記",
+      "push pop 手順列挙"
+    ]
+  },
+  {
+    "id": "text-align-ragged-token-lines-with-minimal-padding",
+    "family": "text",
+    "title": "行ごとの単語列を最少の空白で縦に揃える",
+    "problem": "単語数が異なってよい複数行を与える。各行のj番目の語を共通の最小開始列に揃え、行末空白を作らず整形する。",
+    "result": "整形した行の列",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-align-ragged-token-lines-with-minimal-padding",
+    "aliases": [
+      "UVa1593",
+      "Alignment of Code",
+      "不揃いな列の最小空白整形",
+      "トークンの縦位置"
+    ]
+  },
+  {
+    "id": "text-recode-postfix-tree-as-reverse-breadth-first",
+    "family": "text",
+    "title": "後置記法の二分構文木を逆幅優先列に変換する",
+    "problem": "小文字を葉、大文字を二項演算子とする後置記法を与える。これを構文木にして根からの幅優先順を逆にした記号列に変換する。",
+    "result": "変換後の記号列",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-recode-postfix-tree-as-reverse-breadth-first",
+    "aliases": [
+      "UVa11234",
+      "Expressions UVa",
+      "後置の逆レベル順",
+      "スタック表現からキュー表現"
+    ]
+  },
+  {
+    "id": "text-rank-lines-by-whole-ascii-keyword-occurrences",
+    "family": "text",
+    "title": "独立した単語としてのキーワード出現数が最大の行を選ぶ",
+    "problem": "指定キーワードと複数の文を与える。英字以外で区切って大文字小文字を同一視し、キーワードが現れる延べ回数が最大の行を全て求める。",
+    "result": "同点を保つ入力行番号",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-rank-lines-by-whole-ascii-keyword-occurrences",
+    "aliases": [
+      "UVa409",
+      "Excuses Excuses",
+      "キーワード最多の行",
+      "単語境界の大文字小文字無視"
+    ]
+  },
+  {
+    "id": "text-lay-out-sorted-names-column-major-with-a-line-cap",
+    "family": "text",
+    "title": "幅制限に収まる最多列で名前を縦順に整列する",
+    "problem": "名前一覧と行幅、列間隔を与える。名前を辞書順にし、縦に読み進める順で、共通列幅と最多列数を満たす表に配置する。",
+    "result": "行末空白のない出力行",
+    "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
+    "anchor": "text-lay-out-sorted-names-column-major-with-a-line-cap",
+    "aliases": [
+      "UVa400",
+      "Unix ls",
+      "辞書順の縦配置",
+      "端末幅に収まるファイル名表"
+    ]
+  }
+]

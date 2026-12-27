@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-select-digit-in-growing-prefix-number-tape",
+    "family": "text",
+    "title": "1からkまでの数字列をkごとに重ねたテープで指定桁を求める",
+    "problem": "各kについて1,2,…,kの十進表記を連結した群を作り、その群をkの昇順に連結する。巨大なテープの指定位置にある数字を求める。",
+    "result": "該当する十進数字",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-select-digit-in-growing-prefix-number-tape",
+    "aliases": [
+      "UVa10706",
+      "Number Sequence UVa10706",
+      "十進接頭列の反復連結",
+      "二層の位置探索"
+    ]
+  },
+  {
+    "id": "text-unrank-word-in-intersection-of-column-alphabets",
+    "family": "text",
+    "title": "二つの表の各列で共通する文字から作るK番目の語を求める",
+    "problem": "幅が等しい二つの文字表から、各列で両方に一度以上現れる文字を一つずつ選ぶ。異なる結果を辞書順に並べた第K語を求める。",
+    "result": "指定順位の語、存在しなければなし",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-unrank-word-in-intersection-of-column-alphabets",
+    "aliases": [
+      "UVa1262",
+      "Password UVa1262",
+      "列別文字の共通集合",
+      "混合基数からの単語復元"
+    ]
+  },
+  {
+    "id": "text-encode-uppercase-word-by-consonant-sound-runs",
+    "family": "text",
+    "title": "子音クラスの連続をまとめて英単語の音の数字列を作る",
+    "problem": "英大文字語を指定の六つの子音クラスに写し、隣り合う同じクラスは一つにまとめる。母音などの無音クラスは区切るが出力しない。",
+    "result": "音のクラス数字列",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-encode-uppercase-word-by-consonant-sound-runs",
+    "aliases": [
+      "UVa10260",
+      "Soundex UVa",
+      "子音クラスの縮約",
+      "無音字による連続の分割"
+    ]
+  },
+  {
+    "id": "text-cross-two-marked-phrase-spans-into-a-second-line",
+    "family": "text",
+    "title": "二つの印付き断片を交差させて指定の後半行を構成する",
+    "problem": "二つの非交差な山括弧部分を含む第一文と、省略記号で終わる第二文に対し、印を外した第一文と指定順に断片を入れ替えた第二文を求める。",
+    "result": "括弧を除いた行と完成した行",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-cross-two-marked-phrase-spans-into-a-second-line",
+    "aliases": [
+      "UVa10361",
+      "Automatic Poetry",
+      "Schuttelreim",
+      "印付き二断片の交換テンプレート"
+    ]
+  },
+  {
+    "id": "text-select-longest-typeable-words-by-available-finger-keysets",
+    "family": "text",
+    "title": "使える指の担当キーだけで打てる最長の語をすべて選ぶ",
+    "problem": "指と担当するキー集合の対応表、使用不能な指、語一覧を与える。使えるキーだけで入力できる最長語を重複なく辞書順に返す。",
+    "result": "同点をすべて含む最長語リスト",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-select-longest-typeable-words-by-available-finger-keysets",
+    "aliases": [
+      "UVa10393",
+      "The One-Handed Typist",
+      "使用不能な指とキー",
+      "最長の入力可能単語"
+    ]
+  },
+  {
+    "id": "text-compare-full-report-and-its-decimal-digit-stream",
+    "family": "text",
+    "title": "二つの提出文を行完全一致・数字のみ一致・数字不一致に分ける",
+    "problem": "正解行列と比較行列を与える。行境界を含め完全に同じか、全文字から十進数字だけを取り出した列は同じか、そのいずれでもないかを返す。",
+    "result": "相互排他的な三通りの判定",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-compare-full-report-and-its-decimal-digit-stream",
+    "aliases": [
+      "UVa10188",
+      "Automated Judge Script",
+      "全文一致と数字列一致",
+      "静的出力比較"
+    ]
+  },
+  {
+    "id": "text-sum-publication-cost-per-literal-byte",
+    "family": "text",
+    "title": "文字単価表から複数行の原稿料の正確な合計を求める",
+    "problem": "各バイトの非負整数単価と文章の各行を入力する。行境界そのものを除く全ての文字について単価を足し合わせた総額を求める。",
+    "result": "64ビットに収まる整数の総額、超過ならなし",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-sum-publication-cost-per-literal-byte",
+    "aliases": [
+      "UVa11340",
+      "Newspaper",
+      "空白も含む字単価集計",
+      "文字頻度の料金表"
+    ]
+  },
+  {
+    "id": "text-complete-two-si-prefixed-power-voltage-current-fields",
+    "family": "text",
+    "title": "文章中のSI接頭辞付き2量から欠けた電気量を求める",
+    "problem": "文章にP、U、Iのうち異なる二項目を値・単位付きで埋め込む。接頭辞を基準単位に直し、固定の関係式 $P=UI$ から残り一量を求める。",
+    "result": "不足していた量の記号、単位、数値",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-complete-two-si-prefixed-power-voltage-current-fields",
+    "aliases": [
+      "UVa537",
+      "Artificial Intelligence PUI",
+      "埋込みの電力量フィールド",
+      "milli kilo megaの換算"
+    ]
+  },
+  {
+    "id": "text-find-smallest-base-with-radix-minus-one-divisibility",
+    "family": "text",
+    "title": "数字記号が固定の長い整数で基数−1に割り切れる最小基数を求める",
+    "problem": "0..9、大文字、小文字を0..61の固定の桁とした整数を与える。これが正しい表記であり、その値を基数−1が割り切る最小の基数を求める。",
+    "result": "2..62の最小基数、またはなし",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-find-smallest-base-with-radix-minus-one-divisibility",
+    "aliases": [
+      "UVa10093",
+      "An Easy Problem UVa10093",
+      "基数マイナス1の桁和",
+      "多倍長を避ける基数選択"
+    ]
+  },
+  {
+    "id": "text-count-wildcard-rows-with-prescribed-damaged-run-lengths",
+    "family": "text",
+    "title": "欠損マスを埋めて指定通りの連続区間長が並ぶ方法を数える",
+    "problem": "健全・故障・不明の一次元列と、故障部分の極大連続区間の長さを順に指定する。不明を二通りに埋めてその長さ列ちょうどを実現する方法数を求める。",
+    "result": "64ビットの正確な個数、超過ならなし",
+    "path": "daily/string/DecimalTapeAndTextReports.hpp",
+    "anchor": "text-count-wildcard-rows-with-prescribed-damaged-run-lengths",
+    "aliases": [
+      "AoC2023-D12",
+      "Hot Springs",
+      "一次元ノノグラムの充填数",
+      "故障run長の連続条件"
+    ]
+  }
+]

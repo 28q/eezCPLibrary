@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-inflect-literal-dictionary-plurals-with-exceptions",
+    "family": "text",
+    "title": "例外辞書と優先順位付きの語尾規則で複数形を作る",
+    "problem": "英小文字の単語と例外の単複対応を与える。例外、子音+y、指定の語尾、その他の優先順で固定規則の複数形を返す。",
+    "result": "変換後の語",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-inflect-literal-dictionary-plurals-with-exceptions",
+    "aliases": [
+      "UVa11233",
+      "Deli Deli",
+      "複数形の例外辞書",
+      "子音yの語尾書換"
+    ]
+  },
+  {
+    "id": "text-validate-nested-capacity-token-records",
+    "family": "text",
+    "title": "開閉する容器の番号と直接の子の総容量を検査する",
+    "problem": "負数を同じ絶対値の容器の開始、正数を終了とする非空の記録を与える。正しく入れ子になり、各容器の直接の子の容量和がその容量未満かを判定する。",
+    "result": "最初に否定できる添字、末尾の不足位置、または適正",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-validate-nested-capacity-token-records",
+    "aliases": [
+      "UVa11111",
+      "Generalized Matrioshkas",
+      "容量付きの括弧文法",
+      "直接の子だけを合計"
+    ]
+  },
+  {
+    "id": "text-batch-reshelve-returned-titles-by-current-predecessor",
+    "family": "text",
+    "title": "返却された本を著者順で戻すための直前の本を順に求める",
+    "problem": "著者・書名で並ぶ蔵書と、貸出・返却・再配置の記録を与える。再配置のたび、返却置場の各本を正しく置くための直前の本を求める。",
+    "result": "再配置順と各本の挿入先、先頭ならなし",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-batch-reshelve-returned-titles-by-current-predecessor",
+    "aliases": [
+      "UVa230",
+      "Borrowers",
+      "返却棚と著者順の復元",
+      "逐次挿入の直前書名"
+    ]
+  },
+  {
+    "id": "text-index-document-lines-for-fixed-boolean-word-queries",
+    "family": "text",
+    "title": "単語照会の文書条件と表示行を分けて索引する",
+    "problem": "文書ごとの行列に対し、指定単語・両方・いずれか・不含を照会する。条件を満たす文書の該当行を、否定なら文書全行を求める。",
+    "result": "文書番号から重複しない昇順の行番号への写像",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-index-document-lines-for-fixed-boolean-word-queries",
+    "aliases": [
+      "UVa1597",
+      "Searching the Web",
+      "文書ANDと表示行OR",
+      "英単語の転置索引"
+    ]
+  },
+  {
+    "id": "text-histogram-word-lengths-with-line-break-hyphenation",
+    "family": "text",
+    "title": "行末ハイフンでつながる語を含め英字数の分布を求める",
+    "problem": "複数行の文章で、語中のハイフンとアポストロフィを数えず、行末ハイフンは次行に繋ぐ。各語長が何回現れるかを求める。",
+    "result": "正の語長から出現回数への昇順写像",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-histogram-word-lengths-with-line-break-hyphenation",
+    "aliases": [
+      "UVa10293",
+      "Word Length and Frequency",
+      "行またぎのハイフネーション",
+      "約物を除いた単語長"
+    ]
+  },
+  {
+    "id": "text-minimize-alternating-name-values-with-per-class-caps",
+    "family": "text",
+    "title": "母音・子音の交互列で評価値と辞書順を最小にする",
+    "problem": "英大文字の各値をAから周期9の1..9とし、母音・子音は別の使用上限を持つ。母音始まりの交互列で両群の総値を最小化し、同点で辞書最小にする。",
+    "result": "最適な名前列",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-minimize-alternating-name-values-with-per-class-caps",
+    "aliases": [
+      "UVa10785",
+      "The Mad Numerologist",
+      "母音子音の別上限と値",
+      "交互名の辞書最適化"
+    ]
+  },
+  {
+    "id": "text-replay-fixed-target-letter-guess-record",
+    "family": "text",
+    "title": "決まった答えと入力履歴から文字当ての最初の終局を求める",
+    "problem": "答えの語と全推測文字を入力し、同じ字の再入力は無視する。すべての文字種を開いたか、外れ種類の上限に達したか、どちらの時点でもないかを求める。",
+    "result": "結果、消費した推測数、異なる誤推測数",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-replay-fixed-target-letter-guess-record",
+    "aliases": [
+      "UVa489",
+      "Hangman Judge",
+      "文字当ての履歴リプレイ",
+      "重複推測を無視した終局"
+    ]
+  },
+  {
+    "id": "text-create-keyword-in-context-title-index",
+    "family": "text",
+    "title": "キーワードの出現ごとに前後の書名を示す索引を作る",
+    "problem": "書名一覧と除外語集合に対し、除外語でない各語の出現をキーワード順に並べ、その位置だけを大文字にした元書名を添える。",
+    "result": "書名番号・字区間・表示行の索引",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-create-keyword-in-context-title-index",
+    "aliases": [
+      "UVa123",
+      "Searching Quickly",
+      "KWIC",
+      "文脈付きキーワード索引"
+    ]
+  },
+  {
+    "id": "text-find-rows-agreeing-in-two-table-fields",
+    "family": "text",
+    "title": "表の異なる二行で一致する二列を証拠付きで検出する",
+    "problem": "文字列の長方形テーブルで、異なる二つの行と二つの列を取り、二行の値が両列でそれぞれ一致する例を求める。",
+    "result": "二行・二列の添字、またはなし",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-find-rows-agreeing-in-two-table-fields",
+    "aliases": [
+      "UVa1592",
+      "Database NEERC",
+      "二列組の一意性違反",
+      "レコードの重複証拠"
+    ]
+  },
+  {
+    "id": "text-minimize-width-of-overlapping-height-two-strips",
+    "family": "text",
+    "title": "横滑りできる二本の歯形を厚さ3に収める最短幅を求める",
+    "problem": "各位置の厚さが1か2の二本の帯を与える。一方を整数だけ左右にずらし、重なる厚さの和が各位置で3以下になる配置の最小の外幅を求める。",
+    "result": "最小幅とそれを与える整数シフト",
+    "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
+    "anchor": "text-minimize-width-of-overlapping-height-two-strips",
+    "aliases": [
+      "UVa1588",
+      "Kickdown",
+      "二つの歯形を噛み合わせる",
+      "厚さ制約付きの最短結合"
+    ]
+  }
+]

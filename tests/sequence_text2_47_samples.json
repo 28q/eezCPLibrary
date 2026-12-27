@@ -1,0 +1,92 @@
+{
+  "alphabetomials": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2009/round_3/alphabetomials/problem_statement",
+    "cases": [
+      [
+        "2\nehw+hwww 5\n6\nwhere\nwhen\nwhat\nwhether\nwho\nwhose\na+e+i+o+u 3\n4\napple\norange\nwatermelon\nbanana",
+        "Case #1: 15 1032 7522 6864 253\nCase #2: 12 96 576"
+      ]
+    ]
+  },
+  "bilingual": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2015/round_2/bilingual/problem_statement",
+    "cases": [
+      [
+        "4\n2\nhe loves to eat baguettes\nil aime manger des baguettes\n4\na b c d e\nf g h i j\na b c i j\nf g h d e\n4\nhe drove into a cul de sac\nelle a conduit sa voiture\nil a conduit dans un cul de sac\nil mange pendant que il conduit sa voiture\n6\nadieu joie de vivre je ne regrette rien\nadieu joie de vivre je ne regrette rien\na b c d e\nf g h i j\na b c i j\nf g h d e",
+        "Case #1: 1\nCase #2: 4\nCase #3: 3\nCase #4: 8"
+      ]
+    ]
+  },
+  "scrambled_words": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/kickstart/2018/round_a/scrambled_words/problem_statement",
+    "cases": [
+      [
+        "1\n5\naxpaj apxaj dnrbt pjxdn abd\na a 50 1 1 1 30",
+        "Case #1: 4"
+      ]
+    ]
+  },
+  "sherlock_and_the_bit_strings": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/kickstart/2018/round_b/sherlock_and_the_bit_strings/problem_statement",
+    "cases": [
+      [
+        "2\n3 1 2\n2 2 1\n3 1 1\n2 2 0",
+        "Case #1: 011\nCase #2: 000"
+      ]
+    ]
+  },
+  "palindromic_deletions": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/kickstart/2022/round_c/palindromic_deletions/problem_statement",
+    "cases": [
+      [
+        "2\n2\nab\n3\naba",
+        "Case #1: 2\nCase #2: 333333338"
+      ]
+    ]
+  },
+  "UVa732": {
+    "url": "https://onlinejudge.org/external/7/732.pdf",
+    "cases": [
+      [
+        "madam\nadamm\nbahama\nbahama\nlong\nshort\neric\nrice",
+        "[\ni i i i o o o i o o\ni i i i o o o o i o\ni i o i o i o i o o\ni i o i o i o o i o\n]\n[\ni o i i i o o i i o o o\ni o i i i o o o i o i o\ni o i o i o i i i o o o\ni o i o i o i o i o i o\n]\n[\n]\n[\ni i o i o i o o\n]"
+      ]
+    ]
+  },
+  "UVa1593": {
+    "url": "https://onlinejudge.org/external/15/1593.pdf",
+    "cases": [
+      [
+        "  start:  integer;    // begins here\nstop: integer; //  ends here\n s:  string;\nc:   char; // temp",
+        "start: integer; // begins here\nstop:  integer; // ends   here\ns:     string;\nc:     char;    // temp"
+      ]
+    ]
+  },
+  "UVa11234": {
+    "url": "https://onlinejudge.org/external/112/11234.pdf",
+    "cases": [
+      [
+        "2\nxyPzwIM\nabcABdefgCDEF",
+        "wzyxIPM\ngfCecbDdAaEBF"
+      ]
+    ]
+  },
+  "UVa409": {
+    "url": "https://onlinejudge.org/external/4/409.pdf",
+    "cases": [
+      [
+        "5 3\ndog\nate\nhomework\ncanary\ndied\nMy dog ate my homework.\nCan you believe my dog died after eating my canary... AND MY HOMEWORK?\nThis excuse is so good that it contain 0 keywords.\n6 5\nsuperhighway\ncrazy\nthermonuclear\nbedroom\nwar\nbuilding\nI am having a superhighway built in my bedroom.\nI am actually crazy.\n1234567890.....,,,,,0987654321?????!!!!!!\nThere was a thermonuclear war!\nI ate my dog, my canary, and my homework ... note outdated keywords?",
+        "Excuse Set #1\nCan you believe my dog died after eating my canary... AND MY HOMEWORK?\n\nExcuse Set #2\nI am having a superhighway built in my bedroom.\nThere was a thermonuclear war!"
+      ]
+    ]
+  },
+  "UVa400": {
+    "url": "https://onlinejudge.org/external/4/400.pdf",
+    "cases": [
+      [
+        "10\ntiny\n2short4me\nvery_long_file_name\nshorter\nsize-1\nsize2\nsize3\nmuch_longer_name\n12345678.123\nmid_size_name\n12\nWeaser\nAlfalfa\nStimey\n\n\nBuckwheat\nPorky\nJoe\nDarla\nCotton\nButch\nFroggy\nMrs_Crabapple\nP.D.\n19\nMr._French\nJody\nBuffy\nSissy\nKeith\nDanny\nLori\nChris\nShirley\nMarsha\nJan\nCindy\nCarol\nMike\nGreg\nPeter\nBobby\nAlice\nRuben",
+        "------------------------------------------------------------\n12345678.123           size-1\n2short4me              size2\nmid_size_name          size3\nmuch_longer_name      tiny\nshorter                very_long_file_name\n------------------------------------------------------------\nAlfalfa         Cotton          Joe            Porky\nBuckwheat       Darla           Mrs_Crabapple Stimey\nButch           Froggy          P.D.           Weaser\n------------------------------------------------------------\nAlice        Chris        Jan         Marsha      Ruben\nBobby        Cindy        Jody        Mike        Shirley\nBuffy        Danny        Keith       Mr._French Sissy\nCarol        Greg         Lori        Peter"
+      ]
+    ]
+  }
+}
