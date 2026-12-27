@@ -113,7 +113,9 @@
       "same-line-terminal-distance-totals",
       "limited-disjoint-prize-rail-paths",
       "leaf-joined-depot-star-partition",
-      "connected-tree-regions-with-monochrome-leaves"
+      "connected-tree-regions-with-monochrome-leaves",
+      "bracket-path-attendance-purchases",
+      "leaf-departures-until-target-station"
     ]
   },
   {
@@ -151,7 +153,9 @@
       "ordered-train-coupling-yard",
       "best-arrival-before-window-close",
       "tied-interview-server-possibilities",
-      "turnaround-two-depot-train-stocks"
+      "turnaround-two-depot-train-stocks",
+      "cyclic-group-capacity-rides",
+      "priority-prefix-service-lineup"
     ]
   },
   {
@@ -207,7 +211,9 @@
       "subtree-coin-decay-harvest",
       "one-time-coins-directed-tour",
       "minimum-frustration-delivery-order",
-      "best-no-worse-gift-redistribution"
+      "best-no-worse-gift-redistribution",
+      "concave-fare-reassignment-loss",
+      "circular-capacity-unit-handoff-loss"
     ]
   },
   {
@@ -333,7 +339,8 @@
       "random-road-endpoint-load-averaging",
       "random-paired-terminal-component-expectation",
       "monotone-successor-station-labelings",
-      "unique-farthest-labeled-network-count"
+      "unique-farthest-labeled-network-count",
+      "irredundant-positive-road-metric"
     ]
   },
   {
@@ -411,7 +418,8 @@
       "smallest-concatenated-road-number",
       "shortest-commute-passenger-coverage",
       "line-shortcut-distance-histogram",
-      "fixed-length-journeys-with-forbidden-roads"
+      "fixed-length-journeys-with-forbidden-roads",
+      "one-way-transfer-exit-on-line"
     ]
   },
   {
@@ -447,7 +455,9 @@
       "circular-one-time-prize-walk-balance",
       "cyclic-successor-walk-prize-budget",
       "vine-reach-with-inherited-swing",
-      "last-visitors-to-circular-stations"
+      "last-visitors-to-circular-stations",
+      "limited-late-section-accelerations",
+      "no-passing-constant-cruise-speed"
     ]
   }
 ]
