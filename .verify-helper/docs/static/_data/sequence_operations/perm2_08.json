@@ -1,0 +1,355 @@
+[
+  {
+    "id": "fixation-times-under-unfixed-index-rotation",
+    "family": "perm",
+    "title": "未正位置のみを循環させた各位置の固定時刻",
+    "problem": "置換 P で P[i]=i でない全位置を並べ、各時刻でその位置列の値を同時に右へ単位循環させる。一度正位置になれば以後は固定し、各位置が初めて確定する時刻を求める。",
+    "result": "各位置の固定時刻（最初から固定なら0）。",
+    "path": "daily/algorithm/PermutationExtendedProcesses.hpp",
+    "anchor": "fixation-times-under-unfixed-index-rotation",
+    "aliases": [
+      "permutation sorting unfixed positions cyclic right rotation fixation time",
+      "未正位置 循環 回転 固定 時刻",
+      "CF1896E"
+    ]
+  },
+  {
+    "id": "binary-inversion-profile-under-bidirectional-bubble-sweeps",
+    "family": "perm",
+    "title": "左右指定の全列バブル掃引の各段階転倒数",
+    "problem": "二値列 A と方向列 S が与えられる。1なら左から右、0なら右から左へ全隣接辺を1回ずつ走査し、逆転対を交換する。初期と各全列掃引後の転倒数を求める。",
+    "result": "Q+1 個の転倒数（64ビット）。",
+    "path": "daily/algorithm/PermutationExtendedProcesses.hpp",
+    "anchor": "binary-inversion-profile-under-bidirectional-bubble-sweeps",
+    "aliases": [
+      "binary bubble sort inversions forward reverse sweep profile",
+      "二値列 バブル 左右 掃引 転倒数",
+      "CF2259F"
+    ]
+  },
+  {
+    "id": "max-subarray-after-global-index-xor-swaps",
+    "family": "perm",
+    "title": "添字XORの全対応交換後の最大区間和",
+    "problem": "長さ 2^B の整数列 A に対し、各クエリで指定ビット k の異なる位置 i と i xor 2^k を全て同時交換する。各時点の空区間を許した最大連続区間和を求める。",
+    "result": "初期・更新後の最大和または任意XOR maskの照会。既定B≤18、上限24。",
+    "path": "daily/algorithm/PermutationExtendedProcesses.hpp",
+    "anchor": "max-subarray-after-global-index-xor-swaps",
+    "aliases": [
+      "swap maximum block xor index permutation max subarray sum",
+      "添字 XOR 同時交換 最大連続区間和",
+      "CF1716E"
+    ]
+  },
+  {
+    "id": "minimum-whole-label-moves-to-ends-sort",
+    "family": "perm",
+    "title": "同じ値の全出現を先頭か末尾へ動かす最小整列",
+    "problem": "整数列 A でラベル x を選び、その全出現をまとめて先頭または末尾へ移す。非減少整列に必要な最小手数を求める。",
+    "result": "最小操作列。各操作は値と前後方向。",
+    "path": "daily/algorithm/PermutationExtendedProcesses.hpp",
+    "anchor": "minimum-whole-label-moves-to-ends-sort",
+    "aliases": [
+      "sequence sorting move all occurrences selected label front back",
+      "同値 全出現 先頭 末尾 移動 整列 最短",
+      "CF1223D"
+    ]
+  },
+  {
+    "id": "binary-nonincreasing-subsequence-sorting-game",
+    "family": "perm",
+    "title": "非増加部分列を整列する二値列ゲームの勝ち手",
+    "problem": "二値列 A で、先手から交互に非増加部分列を選びその値を昇順化する。列を厳密に変化させる手のみ合法とし、動けない側が負ける。勝者と先手の勝ち手を求める。",
+    "result": "先手必勝なら選ぶ添字列、後手必勝なら nullopt。",
+    "path": "daily/algorithm/PermutationExtendedProcesses.hpp",
+    "anchor": "binary-nonincreasing-subsequence-sorting-game",
+    "aliases": [
+      "binary sorting game nonincreasing subsequence winning move",
+      "二値列 ゲーム 非増加 部分列 ソート 必勝",
+      "CF2190A"
+    ]
+  },
+  {
+    "id": "restore-permutation-from-disjoint-pair-extrema",
+    "family": "perm",
+    "title": "離散隣接2項の最小または最大から辞書最小置換復元",
+    "problem": "N 個の指定値 B が与えられる。長さ2Nの置換で各離散ペア (P[2i],P[2i+1]) の最小値（または最大値）が B[i] となる辞書順最小置換を求める。",
+    "result": "具体例または nullopt。minimum=true なら最小値指定、falseなら最大値指定。",
+    "path": "daily/algorithm/PermutationAdditionalReconstructions.hpp",
+    "anchor": "restore-permutation-from-disjoint-pair-extrema",
+    "aliases": [
+      "restore permutation disjoint pair extrema lexicographic minimum",
+      "離散隣接ペア 最小 最大 復元",
+      "CF1315C",
+      "CF1759G"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-neighbor-gaps-two-to-four",
+    "family": "perm",
+    "title": "隣接絶対差が2以上4以下の置換構成",
+    "problem": "長さ N の置換で各隣接2値の絶対差が2以上4以下になる配置を求める。",
+    "result": "具体例、または nullopt。N=1は空の隣接条件を満たす。",
+    "path": "daily/algorithm/PermutationAdditionalReconstructions.hpp",
+    "anchor": "construct-permutation-with-neighbor-gaps-two-to-four",
+    "aliases": [
+      "special permutation neighbor absolute gaps 2 to 4",
+      "隣接絶対差 2以上4以下 構成",
+      "CF1352G"
+    ]
+  },
+  {
+    "id": "all-splits-into-two-standard-permutations",
+    "family": "perm",
+    "title": "2つの標準置換の連結に分割できる全境界",
+    "problem": "整数列 A を2個の非空連続区間へ分割する。それぞれが長さに対応する0,…,長さ−1の置換になる全分割位置を求める。",
+    "result": "昇順の分割境界列。",
+    "path": "daily/algorithm/PermutationAdditionalReconstructions.hpp",
+    "anchor": "all-splits-into-two-standard-permutations",
+    "aliases": [
+      "double standard permutation concatenation split boundaries",
+      "二置換 連結 分割 全境界",
+      "CF1330B"
+    ]
+  },
+  {
+    "id": "recover-permutation-from-last-opposite-threshold-pointers",
+    "family": "perm",
+    "title": "値境界の反対側の直前出現から置換と境界を復元",
+    "problem": "1,…,N の置換と未知閾値Kに対し各値xより前に出現した値のうちx≤Kと反対側の最後の値を記録する。無ければ低側不足は0、高側不足はN+1。この記録から置換とKを求める。",
+    "result": "1始まり置換と閾値、または nullopt。",
+    "path": "daily/algorithm/PermutationAdditionalReconstructions.hpp",
+    "anchor": "recover-permutation-from-last-opposite-threshold-pointers",
+    "aliases": [
+      "permutation addicts previous opposite threshold pointers",
+      "値閾値 反対側 最終先行値 順列 復元",
+      "CF1738D"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-prescribed-inverted-subarray-count",
+    "family": "perm",
+    "title": "逆転を含む区間の個数を指定する置換構成",
+    "problem": "長さ N の置換において転倒対を1個以上含む連続区間の総個数がちょうど K となるような置換を求める。",
+    "result": "具体例または nullopt。既定N≤100、上限300。",
+    "path": "daily/algorithm/PermutationAdditionalReconstructions.hpp",
+    "anchor": "construct-permutation-with-prescribed-inverted-subarray-count",
+    "aliases": [
+      "inversion value permutation exact inverted subarrays construct",
+      "転倒を含む 区間 個数 指定置換",
+      "CF2145D"
+    ]
+  },
+  {
+    "id": "count-permutations-from-recursive-split-maxima",
+    "family": "perm",
+    "title": "連続区間の分割履歴にある左右最大値から元置換数",
+    "problem": "未知の置換を最初1区間とし、現在の区間1個を非空の左右へ分割するたびに左右の最大値を記録する。その履歴を実現できる元置換の個数を求める。",
+    "result": "個数 mod 998244353。左右最大値0始まり。",
+    "path": "daily/algorithm/PermutationAdditionalReconstructions.hpp",
+    "anchor": "count-permutations-from-recursive-split-maxima",
+    "aliases": [
+      "splittable permutations recursive split maxima history count",
+      "分割履歴 左右 最大値 元置換 個数",
+      "CF1976E"
+    ]
+  },
+  {
+    "id": "count-colored-gravity-sort-preimages",
+    "family": "perm",
+    "title": "色付き高さ順列の重力整列を同じ積層にする元列数",
+    "problem": "高さが1,…,Nの置換であるN行に、各行指定色の石を高さ個数だけ左詰めに置く。下方向へ重力で落とした各列の色順序が同じになる高さ置換と行色列の組数を求める。",
+    "result": "個数 mod 998244353。APIで高さは0始まり、石個数は高さ+1。",
+    "path": "daily/algorithm/PermutationAdditionalReconstructions.hpp",
+    "anchor": "count-colored-gravity-sort-preimages",
+    "aliases": [
+      "colored gravity sand sort permutation preimages run product",
+      "色 高さ 重力 整列 逆像 数え上げ",
+      "CF2064E"
+    ]
+  },
+  {
+    "id": "minimum-relocations-with-inserted-marker-budgets",
+    "family": "perm",
+    "title": "挿入マーカーに隣接する項だけ移動して整列",
+    "problem": "置換 P に対し、K個までの固定マーカーを任意位置に挿入できる。マーカーに隣接した値のみを任意位置へ再挿入し、最後はマーカーを捨てて整列する。全K=1,…,Nについて最小移動数を求める。",
+    "result": "各Kの最小移動数。既定N≤2000、上限4000。",
+    "path": "daily/algorithm/PermutationConstrainedSortingCosts.hpp",
+    "anchor": "minimum-relocations-with-inserted-marker-budgets",
+    "aliases": [
+      "ball sorting inserted zero markers relocation min moves each budget",
+      "マーカー 0 挿入 隣接 再挿入 最小移動",
+      "CF1839D"
+    ]
+  },
+  {
+    "id": "weighted-two-group-permutation-separation",
+    "family": "perm",
+    "title": "切断後の振り分け変更費用を最小にする値区分",
+    "problem": "置換 P を非空の接頭辞・接尾辞の2群に分けた後、各項を指定費用で他方へ移せる。最終的に左群の全値が右群の全値より小さい状態へする最小費用を求める（最終一方空も可）。",
+    "result": "最小費用、初期切断境界、最終左群の値個数。",
+    "path": "daily/algorithm/PermutationConstrainedSortingCosts.hpp",
+    "anchor": "weighted-two-group-permutation-separation",
+    "aliases": [
+      "permutation separation weighted partition transfer threshold",
+      "置換 切断 左右 群 値 閾値 振分 最小費用",
+      "CF1295E"
+    ]
+  },
+  {
+    "id": "minimum-quadratic-cost-one-prefix-one-suffix-sort",
+    "family": "perm",
+    "title": "接頭辞・接尾辞ソートを各高々一度使う最小二乗費用",
+    "problem": "整数列 A を長さLの接頭辞・接尾辞ソートで整列する。各種類は高々1回、費用はソート長の二乗。実行順序と長さを選んで総費用を最小化する。",
+    "result": "最小費用、接頭辞・接尾辞長（0なら省略）と実行順。",
+    "path": "daily/algorithm/PermutationConstrainedSortingCosts.hpp",
+    "anchor": "minimum-quadratic-cost-one-prefix-one-suffix-sort",
+    "aliases": [
+      "selection sort one prefix suffix minimum squared cost",
+      "接頭辞 接尾辞 ソート 各一回 二乗 費用 最小",
+      "CF2041M"
+    ]
+  },
+  {
+    "id": "inversions-of-dyadic-product-permutations",
+    "family": "perm",
+    "title": "奇数置換と2冪置換の直積展開列の転倒数",
+    "problem": "奇数1,3,…,2N−1の置換 P と0,…,K−1の置換 Q が与えられる。各i,jに対して長さNKの列 A[iK+j]=P[i]·2^Q[j] を作るときの転倒数を求める。",
+    "result": "転倒数 mod 998244353。巨大な展開列を作らない。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "inversions-of-dyadic-product-permutations",
+    "aliases": [
+      "dyadic product permutation inversion count",
+      "奇数 指数 2冪 直積 展開 転倒数",
+      "CF1917D"
+    ]
+  },
+  {
+    "id": "count-full-sum-windows-in-lex-permutation-concatenation",
+    "family": "perm",
+    "title": "全辞書順置換の連結中で標準置換総和と等しい窓個数",
+    "problem": "1,…,N の全置換を辞書順に連結した巨大列のうち、長さNの連続区間の和が N(N+1)/2 となるものを数える。",
+    "result": "個数 mod。長さn!Nの列は生成しない。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "count-full-sum-windows-in-lex-permutation-concatenation",
+    "aliases": [
+      "permutation concatenation lexicographic full sum windows count",
+      "全置換 辞書順 連結 固定長 和 個数",
+      "CF1091D"
+    ]
+  },
+  {
+    "id": "count-concatenated-cyclic-permutation-blocks",
+    "family": "perm",
+    "title": "循環置換ブロック連結の位置禁止条件下で相異列数",
+    "problem": "任意の正整数sに対して1,…,sの循環回転列を末尾に連結できる。最終長Nで各禁止位置・値条件に従う相異列の個数を数える。",
+    "result": "個数 mod 998244353。禁止対は0始まり位置と1始まり値。既定N≤100。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "count-concatenated-cyclic-permutation-blocks",
+    "aliases": [
+      "appending cyclic permutations distinct words forbidden entries",
+      "循環置換 ブロック 連結 禁止位置 相異列数",
+      "CF2124F1"
+    ]
+  },
+  {
+    "id": "count-permutation-index-product-divisibility-pairs",
+    "family": "perm",
+    "title": "値の積が添字の積で割り切れる対の個数",
+    "problem": "1始まりの添字と値を持つ置換 P に対して i<j かつ i·j が P[i]·P[j] を割り切る添字対数を求める。",
+    "result": "64ビットの個数。APIの置換値0始まり。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "count-permutation-index-product-divisibility-pairs",
+    "aliases": [
+      "permutation problem index value product divisibility pairs",
+      "置換 添字 値 積 整除 対数",
+      "CF1986G1",
+      "CF1986G2"
+    ]
+  },
+  {
+    "id": "count-value-sum-intervals-allowing-permutation-sort",
+    "family": "perm",
+    "title": "値和が区間内の交換で整列できる全閾値対数",
+    "problem": "1,…,N の置換に対して L≤x+y≤R を満たす異なる2値 x,y だけ交換できる。1≤L≤R≤2N のうち昇順整列できる閾値対を数える。",
+    "result": "個数（64ビット）。置換値はAPIでは0始まり。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "count-value-sum-intervals-allowing-permutation-sort",
+    "aliases": [
+      "cat fox swaps count allowed sum intervals sort",
+      "値和 交換 閾値 区間 L R 個数 整列",
+      "CF1973E"
+    ]
+  },
+  {
+    "id": "count-binary-single-shuffle-with-exact-ones",
+    "family": "perm",
+    "title": "1をK個含む一区間を自由整列して得られる相異二値列数",
+    "problem": "二値列 A に対し、1をちょうどK個含む連続区間を1つ選んで高々1回自由に並べ替えられる。相異なる結果列を数える。",
+    "result": "個数 mod 998244353。K=0または該当区間なしでは1。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "count-binary-single-shuffle-with-exact-ones",
+    "aliases": [
+      "shuffle binary substring exactly k ones distinct outputs",
+      "二値列 1 K個 区間 シャッフル 相異列数",
+      "CF1622D"
+    ]
+  },
+  {
+    "id": "count-subsequences-partitionable-into-two-increasing-rails",
+    "family": "perm",
+    "title": "2非減少部分列へ分割できる部分列の個数",
+    "problem": "整数列 A の各部分列を、2本の非減少部分列に分割可能か判定し、そのような添字部分列を数える（空も含む）。",
+    "result": "個数 mod 1000000007。既定N≤3000、上限5000。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "count-subsequences-partitionable-into-two-increasing-rails",
+    "aliases": [
+      "inversion graph coloring count good subsequences two monotone chains",
+      "逆転グラフ 二色塗り 二本 非減少 部分列 個数",
+      "CF2143D1",
+      "CF2143D2"
+    ]
+  },
+  {
+    "id": "sum-disjoint-permutation-window-packing-over-all-words",
+    "family": "perm",
+    "title": "全K値列で取れる互いに素の置換区間数の最大総和",
+    "problem": "長さN、値1,…,Kの全整数列について、1,…,Kの置換である長さK区間を互いに重ならないように最大個数選ぶ。その最大個数の全列総和を求める。",
+    "result": "総和 mod 998244353。既定N≤4000。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "sum-disjoint-permutation-window-packing-over-all-words",
+    "aliases": [
+      "non intersecting subpermutations all words maximum window packing sum",
+      "全K値列 置換窓 区間 非重複 最大数 総和",
+      "CF1861E"
+    ]
+  },
+  {
+    "id": "count-lex-inversion-order-disagreeing-permutation-pairs",
+    "family": "perm",
+    "title": "辞書順と転倒数の大小関係が反対になる置換対数",
+    "problem": "長さNの置換2つ P,Q に対し、Pが辞書順でQより小さく、転倒数はPの方が厳密に大きい順序付き組数を求める。",
+    "result": "個数 mod。合成数も可。既定N≤50、上限100。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "count-lex-inversion-order-disagreeing-permutation-pairs",
+    "aliases": [
+      "abnormal permutation pairs lex order inversion disagreement",
+      "置換 対 辞書順 転倒数 反対 個数",
+      "CF1542E1"
+    ]
+  },
+  {
+    "id": "sum-consecutive-value-subsegments-over-all-permutations",
+    "family": "perm",
+    "title": "全置換の値域連続区間の個数総和",
+    "problem": "長さNの全置換について、非空区間[l,r) 内の最大値−最小値が r−l−1 となる区間を数え、その総和を求める。",
+    "result": "総和 mod。合成数も可。",
+    "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",
+    "anchor": "sum-consecutive-value-subsegments-over-all-permutations",
+    "aliases": [
+      "new year permutation framed segments consecutive values total count",
+      "全置換 区間 値域 連続 最大最小 差 個数",
+      "CF1284C"
+    ]
+  }
+]
