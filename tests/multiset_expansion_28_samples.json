@@ -1,0 +1,169 @@
+{
+  "609D": {
+    "source": "https://codeforces.com/problemset/problem/609/D",
+    "cases": [
+      [
+        "5 4 2 2\n1 2 3 2 1\n3 2 1 2 3\n1 1\n2 1\n1 2\n2 2\n",
+        "3\n"
+      ],
+      [
+        "4 3 2 200\n69 70 71 72\n104 105 106 107\n1 1\n2 2\n1 2\n",
+        "-1\n"
+      ],
+      [
+        "4 3 1 1000000000\n900000 910000 940000 990000\n990000 999000 999900 999990\n1 87654\n2 76543\n1 65432\n",
+        "-1\n"
+      ]
+    ],
+    "encoding": "Nonunique official answer: normalize objective/feasibility; replay all returned choices and validate constraints."
+  },
+  "620D": {
+    "source": "https://codeforces.com/problemset/problem/620/D",
+    "cases": [
+      [
+        "5\n5 4 3 2 1\n4\n1 1 1 1\n",
+        "1\n"
+      ],
+      [
+        "5\n1 2 3 4 5\n1\n15\n",
+        "0\n"
+      ],
+      [
+        "5\n1 2 3 4 5\n4\n1 2 3 4\n",
+        "1\n"
+      ]
+    ],
+    "encoding": "Nonunique official answer: normalize objective/feasibility; replay all returned choices and validate constraints."
+  },
+  "651A": {
+    "source": "https://codeforces.com/problemset/problem/651/A",
+    "cases": [
+      [
+        "3 5\n",
+        "6\n"
+      ],
+      [
+        "4 4\n",
+        "5\n"
+      ]
+    ]
+  },
+  "734C": {
+    "source": "https://codeforces.com/problemset/problem/734/C",
+    "cases": [
+      [
+        "20 3 2\n10 99\n2 4 3\n20 10 40\n4 15\n10 80\n",
+        "20\n"
+      ],
+      [
+        "20 3 2\n10 99\n2 4 3\n200 100 400\n4 15\n100 800\n",
+        "200\n"
+      ]
+    ]
+  },
+  "1598B": {
+    "source": "https://codeforces.com/problemset/problem/1598/B",
+    "cases": [
+      [
+        "2\n4\n1 0 0 1 0\n0 1 0 0 1\n0 0 0 1 0\n0 1 0 1 0\n2\n0 0 0 1 0\n0 0 0 1 0\n",
+        "YES\nNO\n"
+      ]
+    ]
+  },
+  "735C": {
+    "source": "https://codeforces.com/problemset/problem/735/C",
+    "cases": [
+      [
+        "2\n",
+        "1\n"
+      ],
+      [
+        "3\n",
+        "2\n"
+      ],
+      [
+        "4\n",
+        "2\n"
+      ],
+      [
+        "10\n",
+        "4\n"
+      ]
+    ]
+  },
+  "549C": {
+    "source": "https://codeforces.com/problemset/problem/549/C",
+    "cases": [
+      [
+        "3 1\n1 2 1\n",
+        "Stannis\n"
+      ],
+      [
+        "3 1\n2 2 1\n",
+        "Daenerys\n"
+      ],
+      [
+        "6 3\n5 20 12 7 14 101\n",
+        "Stannis\n"
+      ]
+    ]
+  },
+  "1621B": {
+    "source": "https://codeforces.com/problemset/problem/1621/B",
+    "cases": [
+      [
+        "3\n2\n2 4 20\n7 8 22\n2\n5 11 42\n5 11 42\n6\n1 4 4\n5 8 9\n7 8 7\n2 10 252\n1 11 271\n1 10 1\n",
+        "20\n42\n42\n42\n4\n13\n11\n256\n271\n271\n"
+      ]
+    ]
+  },
+  "545D": {
+    "source": "https://codeforces.com/problemset/problem/545/D",
+    "cases": [
+      [
+        "5\n15 2 1 5 3\n",
+        "4\n"
+      ]
+    ]
+  },
+  "1574B": {
+    "source": "https://codeforces.com/problemset/problem/1574/B",
+    "cases": [
+      [
+        "3\n2 2 1 0\n1 1 1 1\n1 2 3 2\n",
+        "YES\nNO\nYES\n"
+      ]
+    ]
+  },
+  "749D": {
+    "source": "https://codeforces.com/problemset/problem/749/D",
+    "cases": [
+      [
+        "6\n1 10\n2 100\n3 1000\n1 10000\n2 100000\n3 1000000\n3\n1 3\n2 2 3\n2 1 2\n",
+        "2 100000\n1 10\n3 1000\n"
+      ],
+      [
+        "3\n1 10\n2 100\n1 1000\n2\n2 1 2\n2 2 3\n",
+        "0 0\n1 10\n"
+      ]
+    ]
+  },
+  "808C": {
+    "source": "https://codeforces.com/problemset/problem/808/C",
+    "cases": [
+      [
+        "2 10\n8 7\n",
+        "1\n"
+      ],
+      [
+        "4 4\n1 1 1 1\n",
+        "1\n"
+      ],
+      [
+        "3 10\n9 8 10\n",
+        "0\n"
+      ]
+    ],
+    "encoding": "Nonunique official answer: normalize objective/feasibility; replay all returned choices and validate constraints."
+  }
+}
