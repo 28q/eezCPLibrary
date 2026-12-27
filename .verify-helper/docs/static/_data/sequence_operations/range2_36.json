@@ -1,0 +1,107 @@
+[
+  {
+    "id": "dice-subset-target-probability",
+    "family": "range",
+    "title": "独立な出目を選んで目標和を作れる確率",
+    "problem": "面数の異なる公平なサイコロを独立に振る。出目の部分集合で指定した総和を作れる確率を求める。作り方が複数でもその出目列は一度だけ数える。",
+    "result": "確率を 998244353 上で返す。空部分集合を許すので目標 0 の確率は 1。",
+    "path": "daily/algorithm/DiceSubsetTargetProbability.hpp",
+    "aliases": [
+      "ABC310F",
+      "Make 10 Again",
+      "出目の部分和の存在確率"
+    ]
+  },
+  {
+    "id": "maximum-strict-interval-crossings",
+    "family": "range",
+    "title": "真に交差する既知区間が最多となる一区間を選ぶ",
+    "problem": "整数範囲 $[0,B]$ の内側で一区間 $[l,r]$ を選ぶ。既知区間と端点の順番が厳密な交互になる個数を最大化し、同率なら $(l,r)$ の辞書順最小を求める。",
+    "result": "最大個数と両端。端点の一致・包含・離れている場合はいずれも交差とみなさない。",
+    "path": "daily/algorithm/MaximumStrictIntervalCrossings.hpp",
+    "aliases": [
+      "ABC360F",
+      "InterSections",
+      "区間の厳密交差を最大化する新規端点"
+    ]
+  },
+  {
+    "id": "cooldown-batch-shipping-wait",
+    "family": "range",
+    "title": "発送間隔と積載上限を守って注文の待ち時間総和を最小化する",
+    "problem": "発注時刻が昇順の注文列が与えられる。一度に最大 $K$ 件を発送し、次の発送まで最低 $X$ 時間待つ。総待ち時間の最小値を求める。",
+    "result": "最小総待ち時間を int64_t で返す。発送時刻は注文到着時刻より遅くてもよい。",
+    "path": "daily/algorithm/CooldownBatchShippingWait.hpp",
+    "aliases": [
+      "ABC374F",
+      "Shipping",
+      "発送のクールダウンとまとめ配送"
+    ]
+  },
+  {
+    "id": "forbidden-interval-containment-counts",
+    "family": "range",
+    "title": "禁止区間を丸ごと含まない区間数と一件解除の効果",
+    "problem": "位置列と禁止区間列から、いずれの禁止区間も完全には含まない非空連続区間の数を求める。さらに各禁止区間だけを一つ解除したときに何個増えるかを求める。",
+    "result": "元の区間数、一件解除後に得られる最大数、各禁止区間の解除で増える区間数。",
+    "path": "daily/algorithm/ForbiddenIntervalContainmentCounts.hpp",
+    "aliases": [
+      "ABC377D",
+      "LC3480",
+      "Many Segments 2",
+      "Maximize Subarrays After Removing One Conflicting Pair"
+    ]
+  },
+  {
+    "id": "recovery-gate-meal-selection",
+    "family": "range",
+    "title": "回復料理を挟む制約のもとで順序付き料理の総価値を最大化する",
+    "problem": "食べるか見送るかを順番に選ぶ。注意が必要な料理を取ると、次に同種を取る前に回復料理を食べなければならない。取った料理の価値合計を最大にする。",
+    "result": "最大価値と、それを達成する料理の添字の列を返す。",
+    "path": "daily/algorithm/RecoveryGateMealSelection.hpp",
+    "aliases": [
+      "ABC306D",
+      "Poisonous Full-Course",
+      "二状態の順序付き食事計画"
+    ]
+  },
+  {
+    "id": "balanced-three-team-transfers",
+    "family": "range",
+    "title": "重み合計を三チームで揃える最少移籍数",
+    "problem": "各人の元チームと非負整数の強さが与えられる。一人を他チームへ動かす費用を 1 として、三チームの強さの総和を等しくする最少移籍人数を求める。",
+    "result": "最少移籍人数。不可能なら nullopt。",
+    "path": "daily/algorithm/BalancedThreeTeamTransfers.hpp",
+    "aliases": [
+      "ABC375E",
+      "3 Team Division",
+      "元の所属を壊さない均等分割"
+    ]
+  },
+  {
+    "id": "marked-triple-mex-distribution",
+    "family": "range",
+    "title": "M・E・X の順に選んだ三つ組の MEX 分布を求める",
+    "problem": "ラベル M,E,X と値 0,1,2 を持つ列から、この順にラベルが並ぶ三つの添字を選ぶ。三つの値に含まれない最小の非負整数ごとの個数と、その総和を求める。",
+    "result": "MEX が 0,1,2,3 となる各個数と MEX 総和を int64_t で返す。収まらないときは overflow_error。",
+    "path": "daily/algorithm/MarkedTripleMexDistribution.hpp",
+    "aliases": [
+      "ABC308E",
+      "MEX",
+      "三種類のラベル付き部分列のmex和"
+    ]
+  },
+  {
+    "id": "marked-random-swap-law",
+    "family": "range",
+    "title": "無作為な二位置交換後の一マーカーの分布と期待位置",
+    "problem": "一列の指定位置に一つマーカーがある。二つの位置を独立に一様抽出し、同位置なら何もせず、それ以外なら交換する操作を $K$ 回行う。マーカーの位置分布と期待位置を求める。",
+    "result": "開始点に残る確率、各指定他点にいる確率、0 始まりの期待位置を法 998244353 上で返す。",
+    "path": "daily/algorithm/MarkedRandomSwapLaw.hpp",
+    "aliases": [
+      "ABC360E",
+      "Random Swaps of Balls",
+      "標識付きボールのランダム交換"
+    ]
+  }
+]

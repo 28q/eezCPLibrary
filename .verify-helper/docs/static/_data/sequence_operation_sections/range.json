@@ -64,7 +64,13 @@
       "trim-to-maximize-sum-minus-rounded-charge",
       "interval-majority-activation-times",
       "every-window-minimum-label",
-      "even-position-reversal-gain"
+      "even-position-reversal-gain",
+      "two-target-sum-shortest-ranges",
+      "subarray-length-sum-budget",
+      "independent-range-clear-prefix",
+      "signed-interval-hit-rewards",
+      "maximum-strict-interval-crossings",
+      "forbidden-interval-containment-counts"
     ]
   },
   {
@@ -137,7 +143,8 @@
       "count-unit-range-raises-with-unique-ends",
       "unit-decreases-for-k-strict-peaks",
       "budget-limited-horizontal-tower-slices",
-      "window-histogram-advertisement"
+      "window-histogram-advertisement",
+      "capped-slope-building-peak"
     ]
   },
   {
@@ -184,7 +191,9 @@
       "distinct-block-partition-prefixes",
       "equal-extreme-three-block-cuts",
       "four-block-sum-spread",
-      "square-cost-sequence-partition"
+      "square-cost-sequence-partition",
+      "smaller-side-split-rewards",
+      "distinct-adjacent-sum-outcomes"
     ]
   },
   {
@@ -296,7 +305,17 @@
       "subarray-sum-minus-peak",
       "knockout-winner-rule-index",
       "product-equals-paired-sum-count",
-      "first-candidate-vote-transfer"
+      "first-candidate-vote-transfer",
+      "gap-limited-subsequence-sum",
+      "nonempty-subsequence-dot-product",
+      "subarray-value-gap-components",
+      "adjacent-increasing-run-pair",
+      "half-subtract-array-budget",
+      "cyclic-unequal-neighbor-colors",
+      "longest-increasing-participation",
+      "best-affine-pick-order",
+      "recovery-gate-meal-selection",
+      "marked-triple-mex-distribution"
     ]
   },
   {
@@ -338,7 +357,10 @@
       "subarray-minimum-times-sum-total",
       "joint-prefix-maximum-average",
       "common-remainder-longest-range",
-      "repeated-prefix-duplicate-maximum-sum"
+      "repeated-prefix-duplicate-maximum-sum",
+      "range-add-paired-dot-index",
+      "subarray-residue-ending-sums",
+      "dice-subset-target-probability"
     ]
   },
   {
@@ -374,7 +396,9 @@
       "site-stride-hop-counts",
       "narrow-road-push-sequence",
       "forced-stop-seller-removal",
-      "exterior-seat-arrival-maximum"
+      "exterior-seat-arrival-maximum",
+      "rightward-higher-meeting-index",
+      "marked-random-swap-law"
     ]
   },
   {
@@ -435,7 +459,13 @@
       "closing-time-last-job-choice",
       "rising-load-deadline-schedule",
       "prefix-quest-unlock-rewards",
-      "sequential-attribute-checks"
+      "sequential-attribute-checks",
+      "growing-stock-reset-deadline",
+      "audience-and-role-assignment",
+      "tree-local-two-color-baskets",
+      "interval-weight-exact-knapsack",
+      "cooldown-batch-shipping-wait",
+      "balanced-three-team-transfers"
     ]
   }
 ]

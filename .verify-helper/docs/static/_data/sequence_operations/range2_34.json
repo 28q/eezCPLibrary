@@ -1,0 +1,94 @@
+[
+  {
+    "id": "growing-stock-reset-deadline",
+    "family": "range",
+    "title": "増加後に一点をリセットして総量をしきい値以下にする最初の時刻",
+    "problem": "非負の初期量と毎秒の増分が各位置に与えられる。各秒に全量が増えた後、一位置を 0 にできる。総量がしきい値以下になる最少秒数を求める。",
+    "result": "時刻 0 を含む最少秒数。不可能なら nullopt。",
+    "path": "daily/algorithm/GrowingStockResetDeadline.hpp",
+    "aliases": [
+      "LC2809",
+      "Minimum Time to Make Array Sum At Most x",
+      "個別成長と一点リセット"
+    ]
+  },
+  {
+    "id": "rightward-higher-meeting-index",
+    "family": "range",
+    "title": "二つの出発位置から右の高い場所へ移って会える最左点",
+    "problem": "列の各位置から、自分より右かつ値が厳密に大きい位置に何度でも移れる。二つの出発位置から共に到達できる最左位置を、値の一点変更も許して求める。",
+    "result": "到達可能な最左の添字。不可能なら -1。同じ位置から出発すればそこが答え。",
+    "path": "daily/algorithm/RightwardHigherMeetingIndex.hpp",
+    "aliases": [
+      "LC2940",
+      "Find Building Where Alice and Bob Can Meet",
+      "右向き上昇ジャンプ合流"
+    ]
+  },
+  {
+    "id": "independent-range-clear-prefix",
+    "family": "range",
+    "title": "区間内の各点を独立に減らして全要素を 0 にできる最短指示列",
+    "problem": "非負整数列と区間指示列が与えられる。一つの指示は、区間内の各点を独立に 0 以上指定上限以下だけ減らせる。全要素を 0 にできる最短の指示接頭辞を求める。",
+    "result": "必要な指示件数。既に 0 なら 0、全件でも不足なら nullopt。",
+    "path": "daily/algorithm/IndependentRangeClearPrefix.hpp",
+    "aliases": [
+      "LC3356",
+      "LC3355",
+      "Zero Array Transformation II",
+      "区間ごとの各点別減算予算"
+    ]
+  },
+  {
+    "id": "half-subtract-array-budget",
+    "family": "range",
+    "title": "切り上げ半減と条件付き定数減算の回数上限で配列和を最小化する",
+    "problem": "非負列の各項に、切り上げ半減と $K$ 以上なら $K$ 減らす操作を、それぞれその項に一度まで適用できる。操作ごとの全体回数上限を守って総和を最小にする。",
+    "result": "操作後の最小総和を int64_t で返す。両方使える項では順序も選ぶ。",
+    "path": "daily/algorithm/HalfSubtractArrayBudget.hpp",
+    "aliases": [
+      "LC3366",
+      "Minimum Array Sum",
+      "半減と減算の二予算"
+    ]
+  },
+  {
+    "id": "audience-and-role-assignment",
+    "family": "range",
+    "title": "異なる役割の担当者と一般枠の参加者を同時に選ぶ",
+    "problem": "各候補に一般枠の価値と役割別の価値が与えられる。各役割に一人ずつ異なる候補を配し、残った候補から最大 $K$ 人を一般枠に選んで合計価値を最大化する。",
+    "result": "最大価値。必要な役割を埋められなければ nullopt。",
+    "path": "daily/algorithm/AudienceAndRoleAssignment.hpp",
+    "aliases": [
+      "CF1316E",
+      "Team Building",
+      "選手役割と観客枠の同時配属"
+    ]
+  },
+  {
+    "id": "cyclic-unequal-neighbor-colors",
+    "family": "range",
+    "title": "円周で値が異なる隣人を異色にする最少彩色",
+    "problem": "円周上のラベル列を彩色し、隣接ラベルが異なる箇所の両端だけに異色を要求する。使う色数を最小化し、実際の彩色を求める。",
+    "result": "最少色数と 0 始まりの色番号列。元ラベルが同じ隣人を異色にしてもよい。",
+    "path": "daily/algorithm/CyclicUnequalNeighborColors.hpp",
+    "aliases": [
+      "CF1328D",
+      "Carousel",
+      "輪のラベル境界の最少色数"
+    ]
+  },
+  {
+    "id": "tree-local-two-color-baskets",
+    "family": "range",
+    "title": "単色または同一産地の果実で定数個の籠を最大化する",
+    "problem": "産地ごとの赤・青の個数と、籠一個のサイズ $K$ が与えられる。単色なら産地を混ぜてよく、二色を含む籠は一産地のみとする。作れる籠数の最大値を求める。",
+    "result": "満杯にできる籠の最大数を int64_t で返す。余りは捨ててよい。",
+    "path": "daily/algorithm/TreeLocalTwoColorBaskets.hpp",
+    "aliases": [
+      "CF1348E",
+      "Phoenix and Berries",
+      "産地制約付き二色詰め"
+    ]
+  }
+]
