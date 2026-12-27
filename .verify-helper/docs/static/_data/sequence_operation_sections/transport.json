@@ -115,7 +115,10 @@
       "leaf-joined-depot-star-partition",
       "connected-tree-regions-with-monochrome-leaves",
       "bracket-path-attendance-purchases",
-      "leaf-departures-until-target-station"
+      "leaf-departures-until-target-station",
+      "expected-unmarked-hubs-in-seed-subtree",
+      "largest-uniform-two-level-depot",
+      "partition-stations-into-equal-vertex-paths"
     ]
   },
   {
@@ -213,7 +216,8 @@
       "minimum-frustration-delivery-order",
       "best-no-worse-gift-redistribution",
       "concave-fare-reassignment-loss",
-      "circular-capacity-unit-handoff-loss"
+      "circular-capacity-unit-handoff-loss",
+      "minimum-total-minimax-freight-pairing"
     ]
   },
   {
@@ -340,7 +344,11 @@
       "random-paired-terminal-component-expectation",
       "monotone-successor-station-labelings",
       "unique-farthest-labeled-network-count",
-      "irredundant-positive-road-metric"
+      "irredundant-positive-road-metric",
+      "reachable-contact-candidates-after-exclusions",
+      "single-road-additions-preserving-bipartiteness",
+      "interval-hub-network-spanning-cost",
+      "minimum-station-closures-for-prefix-reach"
     ]
   },
   {
@@ -419,7 +427,9 @@
       "shortest-commute-passenger-coverage",
       "line-shortcut-distance-histogram",
       "fixed-length-journeys-with-forbidden-roads",
-      "one-way-transfer-exit-on-line"
+      "one-way-transfer-exit-on-line",
+      "dag-route-total-benefit-to-price",
+      "cyclic-journey-counts-with-sparse-exits"
     ]
   },
   {

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "expected-unmarked-hubs-in-seed-subtree",
+    "family": "transport",
+    "title": "ランダムな選択駅を結ぶ木で中継だけに使う駅数の期待値",
+    "problem": "木の各駅を独立に確率二分の一で選ぶ。選択駅を全てつなぐ最小部分木に含まれる未選択駅の個数の期待値を求める。",
+    "result": "未選択の中継駅数の期待値（法 1000000007）",
+    "path": "daily/algorithm/ExpectedUnmarkedSeedHubs.hpp",
+    "aliases": [
+      "ABC149F",
+      "Surrounded Nodes",
+      "白頂点の期待個数",
+      "ランダム端末のSteiner木"
+    ]
+  },
+  {
+    "id": "reachable-contact-candidates-after-exclusions",
+    "family": "transport",
+    "title": "既接続と禁止相手を除いた到達圏内の新規接続候補",
+    "problem": "無向の既接続ペアと新規接続を認めないペアが与えられる。各地点について、既接続網をたどって到達でき、直接には未接続で禁止でもない別地点の数を求める。",
+    "result": "各地点の新規接続候補数",
+    "path": "daily/algorithm/ReachableContactCandidates.hpp",
+    "aliases": [
+      "ABC157D",
+      "Friend Suggestions",
+      "ブロック除外",
+      "同一成分の接続候補"
+    ]
+  },
+  {
+    "id": "single-road-additions-preserving-bipartiteness",
+    "family": "transport",
+    "title": "二部性を保って一本だけ新設できる道路の本数",
+    "problem": "単純無向グラフが与えられる。存在しない一本を追加した後も二部グラフであるような順序なし頂点対の数を求める。",
+    "result": "条件を保つ新設可能辺の個数",
+    "path": "daily/algorithm/BipartiteSingleRoadAdditions.hpp",
+    "aliases": [
+      "ABC282D",
+      "Make Bipartite 2",
+      "二部性を保つ新設辺",
+      "成分の二色反転"
+    ]
+  },
+  {
+    "id": "dag-route-total-benefit-to-price",
+    "family": "transport",
+    "title": "前向き路線における総便益対総費用比の最大化",
+    "problem": "番号の増加方向に進む各区間の便益と正の費用が与えられる。指定駅間の経路の総便益を総費用で割った最大値を求める。",
+    "result": "最大比の近似値、または到達不能",
+    "path": "daily/algorithm/DagTotalBenefitPriceRoute.hpp",
+    "aliases": [
+      "ABC324F",
+      "Beautiful Path",
+      "総便益費用比",
+      "前向き路線の比率最適化"
+    ]
+  },
+  {
+    "id": "interval-hub-network-spanning-cost",
+    "family": "transport",
+    "title": "各駅区間に一様費用で接続する中継駅を含む最小網",
+    "problem": "並んだ駅と複数の中継駅が与えられる。各中継駅が対応する区間内の全駅へ一定費用で接続できるとき、全駅と全中継駅を結ぶ最小費用を求める。",
+    "result": "最小総費用、または網を連結にできない",
+    "path": "daily/algorithm/IntervalHubSpanningCost.hpp",
+    "aliases": [
+      "ABC364F",
+      "Range Connect MST",
+      "区間中継駅",
+      "暗黙の二部最小全域木"
+    ]
+  },
+  {
+    "id": "cyclic-journey-counts-with-sparse-exits",
+    "family": "transport",
+    "title": "少数の追加出口を持つ順方向環状線の指定手数の旅程数",
+    "problem": "順方向の環状線に追加の片道出口が与えられる。指定駅からちょうど $K$ 回移動したときの旅程数を各終点について求める。",
+    "result": "各駅に終わる旅程の個数の剰余",
+    "path": "daily/algorithm/SparseExitCircularJourneys.hpp",
+    "aliases": [
+      "ABC372F",
+      "Teleporting Takahashi 2",
+      "環状線の追加辺",
+      "円環シフトDP"
+    ]
+  },
+  {
+    "id": "minimum-total-minimax-freight-pairing",
+    "family": "transport",
+    "title": "道路最大負担の最小値を費用とする全配送対の割り当て",
+    "problem": "重み付き無向網と同数の出荷札・受取札が与えられる。一組の費用を「経路上の最大辺重みの最小値」として、全札を一対一に対応させる最少総費用を求める。",
+    "result": "全札の最少合計費用、または割当不能",
+    "path": "daily/algorithm/BottleneckFreightPairing.hpp",
+    "aliases": [
+      "ABC383E",
+      "Sum of Max Matching",
+      "最小ボトルネック費用マッチング",
+      "輸送札の成分併合"
+    ]
+  },
+  {
+    "id": "largest-uniform-two-level-depot",
+    "family": "transport",
+    "title": "同じ枝数と同じ葉数の二段路線網を木から残す",
+    "problem": "木の中に、中心から $x$ 本の枝を出し、各枝にちょうど $y$ 枚の葉を付けた部分木を残す。正の $x,y$ を選んで残せる駅数の最大値と中心を求める。",
+    "result": "残せる最大駅数と中心・枝数・各枝の葉数",
+    "path": "daily/algorithm/UniformTwoLevelDepotTree.hpp",
+    "aliases": [
+      "ABC385E",
+      "Snowflake Tree",
+      "雪の結晶の木",
+      "等幅等分岐の二段木"
+    ]
+  },
+  {
+    "id": "partition-stations-into-equal-vertex-paths",
+    "family": "transport",
+    "title": "全駅を同じ駅数の頂点素な路線に分割",
+    "problem": "木と正の $K$ が与えられる。全駅を、それぞれちょうど $K$ 個の駅を通る互いに頂点素な単純路に分割できるか判定し、可能なら分割を一つ求める。",
+    "result": "ちょうど K 駅ずつの路線一覧、または分割不能",
+    "path": "daily/algorithm/EqualVertexPathPartition.hpp",
+    "aliases": [
+      "ABC397E",
+      "Path Decomposition of a Tree",
+      "頂点素な等駅数パス",
+      "木を同人数の道に分割"
+    ]
+  },
+  {
+    "id": "minimum-station-closures-for-prefix-reach",
+    "family": "transport",
+    "title": "到達駅を番号の先頭区間と一致させる最少閉鎖数",
+    "problem": "無向網が与えられる。全ての $k$ に対して、駅 $0$ から到達できる駅集合が先頭 $k$ 駅とちょうど一致するように閉鎖する駅数の最小値を求める。",
+    "result": "各接頭辞ごとの最少閉鎖数（不可能なら −1）",
+    "path": "daily/algorithm/StationClosuresForPrefixReach.hpp",
+    "aliases": [
+      "ABC401E",
+      "Reachable Set",
+      "到達駅の接頭辞",
+      "境界駅の最少閉鎖"
+    ]
+  }
+]
