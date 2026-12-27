@@ -5,7 +5,7 @@
 using namespace eez::daily;
 using S=std::string;using U=std::uint64_t;static U checks;
 template<class F>static void words(S alphabet,int n,F f,S s={}){f(s);if(n)for(char c:alphabet)words(alphabet,n-1,f,s+c);}
-static bool dyck(S s){int b=0;for(char c:s){b+=c=='('?1:-1;if(b<0)return false;}return b==0;}
+static bool dyck(std::string_view s){int b=0;for(char c:s){b+=c=='('?1:-1;if(b<0)return false;}return b==0;}
 static void edits(){
     words("ABC",7,[](S s){std::map<S,int> ways;int longest=0;S best=s;
         for(unsigned mask=0;mask<(1u<<s.size());++mask){S sub;std::vector<int> ix;for(int i=0;i<int(s.size());++i)if(mask>>i&1){sub+=s[i];ix.push_back(i);}
@@ -36,7 +36,7 @@ static void games(){
     words("abc",7,[](S s){auto win=[&](auto&& self,S w)->bool{for(char c:S("abc"))if(s.find(w+c)!=s.npos&&!self(self,w+c))return true;return false;};
         S first;for(char c:S("abc"))if(s.find(c)!=s.npos&&!win(win,S(1,c)))first+=c;assert(winning_first_letters_in_substring_game(s)==first);++checks;});
     for(int n=0;n<=7;++n){std::map<S,int> cls;std::vector<S> all;auto gen=[&](auto&& self,S s,int a,int b)->void{if(a==n&&b==n){all.push_back(s);return;}if(a<n)self(self,s+"(",a+1,b);if(b<a)self(self,s+")",a,b+1);};gen(gen,"",0,0);
-        for(auto& start:all)if(!cls.contains(start)){std::vector<S>q{start};cls[start]=0;for(std::size_t k=0;k<q.size();++k){auto s=q[k];for(std::size_t l=0;l<s.size();++l)for(auto r=l+2;r<=s.size();r+=2){S w=s.substr(l,r-l);if(!dyck(w))continue;std::reverse(w.begin(),w.end());for(auto& c:w)c=c=='('?')':'(';auto v=s.substr(0,l)+w+s.substr(r);if(!cls.contains(v)){cls[v]=0;q.push_back(v);}}}for(auto& s:q)cls[s]=int(q.size());}
+        for(auto& start:all)if(!cls.contains(start)){std::vector<S>q{start};cls[start]=0;for(std::size_t k=0;k<q.size();++k){auto s=q[k];for(std::size_t l=0;l<s.size();++l)for(auto r=l+2;r<=s.size();r+=2){if(!dyck(std::string_view(s).substr(l,r-l)))continue;S v=s;std::reverse(v.begin()+l,v.begin()+r);for(auto i=l;i<r;++i)v[i]=v[i]=='('?')':'(';if(!cls.contains(v)){cls[v]=0;q.push_back(v);}}}for(auto& s:q)cls[s]=int(q.size());}
         for(auto& s:all){assert(count_balanced_factor_mirror_words(s)==cls[s]);++checks;}}
 }
 int main(){edits();constructions();games();std::cout<<checks<<" independent checks\n";}
