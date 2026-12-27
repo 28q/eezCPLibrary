@@ -1,0 +1,159 @@
+[
+  {
+    "id": "bag-first-genre-reward-shopping",
+    "family": "multiset",
+    "title": "各ジャンルの初購入に加点がある買い物の満足度を最大にする",
+    "problem": "商品には価格、満足度、ジャンルがあり、予算内で各商品を1回まで買える。購入した各ジャンルについて一度ずつ共通ボーナス $K$ を得る。",
+    "result": "得られる最大満足度を求める",
+    "path": "daily/algorithm/FirstGenreShoppingReward.hpp",
+    "aliases": [
+      "ABC383F",
+      "diversity shopping",
+      "初購入 ジャンル ボーナス 買い物"
+    ]
+  },
+  {
+    "id": "bag-public-lower-card-exchange",
+    "family": "multiset",
+    "title": "小さい場札を任意に拾える捨て札ゲームの勝者を判定する",
+    "problem": "二人の手札と共通の場札はすべて公開されている。手番では手札を一枚場に捨て、もともと場にあったそれより小さい札を任意で一枚取る。",
+    "result": "空の手札で手番を迎えた方が負けるとき、先手が必勝かを返す",
+    "path": "daily/algorithm/PublicLowerCardExchange.hpp",
+    "aliases": [
+      "ABC380F",
+      "exchange game public lower card",
+      "手札 場札 捨てる ゲーム"
+    ]
+  },
+  {
+    "id": "bag-two-machine-stage-quota",
+    "family": "multiset",
+    "title": "各工程に二機種から設備を買い、最も遅い工程の能力を最大化する",
+    "problem": "各工程には能力と価格の違う二機種の設備があり、いずれも何台でも導入できる。工程の能力はその工程に買った設備能力の和。",
+    "result": "全工程を通す共通処理能力の予算内での最大値を求める",
+    "path": "daily/algorithm/TwoMachineStageQuota.hpp",
+    "aliases": [
+      "ABC374E",
+      "sensor optimization two machine production",
+      "工程 能力 二機種 購入 最小最大"
+    ]
+  },
+  {
+    "id": "bag-pair-floor-quotients",
+    "family": "multiset",
+    "title": "全ての異なる添字対について大きい値を小さい値で割った整数商の総和を求める",
+    "problem": "正整数の列 $A$ が与えられる。相異なる添字の無順序対ごとに大きい値を小さい値で割り、小数点以下を切り捨てる。",
+    "result": "得られた商の総和を求める",
+    "path": "daily/algorithm/PairFloorQuotientSum.hpp",
+    "aliases": [
+      "ABC356E",
+      "sum of pair floored quotients",
+      "床関数 大小の商 組の和"
+    ]
+  },
+  {
+    "id": "bag-optimal-division-service",
+    "family": "multiset",
+    "title": "決まった数で割る方法とダイスで割る方法から期待支払額を最小にする",
+    "problem": "残数 $n$ に対し、料金 $X$ で $A$ による床除算、または料金 $Y$ で一様六面ダイスの出目による床除算ができる。",
+    "result": "残数を0にするまでの最小期待支払額を求める",
+    "path": "daily/algorithm/OptimalDivisionServices.hpp",
+    "aliases": [
+      "ABC350E",
+      "towards zero dice expected cost",
+      "床除算 ダイス 期待料金"
+    ]
+  },
+  {
+    "id": "bag-destructive-color-box-unions",
+    "family": "multiset",
+    "title": "箱の全品を別箱に移して移動先の色数を答える",
+    "problem": "各箱には初め一個ずつ色付きの品がある。操作は箱 $a$ の全商品を箱 $b$ に移し、元の箱を空にする。",
+    "result": "各移動直後の移動先の異なる色数を求める",
+    "path": "daily/algorithm/DestructiveColorBoxUnions.hpp",
+    "aliases": [
+      "ABC329F",
+      "colored ball add merge boxes small to large",
+      "色数 箱 全品移動 空にする"
+    ]
+  },
+  {
+    "id": "bag-die-product-hit-chance",
+    "family": "multiset",
+    "title": "出目を順に掛けて初めて目標以上になった値が目標自身である確率を求める",
+    "problem": "積を1から始め、目標 $n$ 以上になるまで一様六面ダイスの出目を掛ける。",
+    "result": "停止時の積がちょうど $n$ である確率を法998244353で返す",
+    "path": "daily/algorithm/DieProductHitChance.hpp",
+    "aliases": [
+      "ABC300E",
+      "dice product 3 hit chance",
+      "サイコロ 積 目標 到達確率"
+    ]
+  },
+  {
+    "id": "bag-finite-reroll-stop-value",
+    "family": "multiset",
+    "title": "残りの振り直しを失う代わりに出目を確定できるゲームの最適期待得点を求める",
+    "problem": "同じ確率で選ばれる面得点の列と、ダイスを振れる最大回数がある。各回の出目を見て確定するか、捨ててもう一度振るか選ぶ。最後の出目は確定させる。",
+    "result": "最適な停止方針の期待得点と、残り回数ごとの継続価値を返す",
+    "path": "daily/algorithm/FiniteRerollStoppingValue.hpp",
+    "aliases": [
+      "ABC266E",
+      "throwing the die optimal stopping",
+      "ダイス 振り直し 見送り 期待値",
+      "Kick Start 2018 Lucky Dip"
+    ]
+  },
+  {
+    "id": "bag-campaign-speaker-swings",
+    "family": "multiset",
+    "title": "訪問地の支持票を移して新規票も加え、過半差を逆転する最少訪問数を求める",
+    "problem": "各地域 $i$ は初め相手に $A_i$ 票を与える。訪問するとそれらが自分に移り、さらに自分に $B_i$ 票入る。",
+    "result": "自分の得票を相手より厳密に多くする最少訪問数の訪問先を返す",
+    "path": "daily/algorithm/CampaignSpeakerSwings.hpp",
+    "aliases": [
+      "ABC187D",
+      "choose me campaign speeches",
+      "街頭演説 支持票の移動 新規票"
+    ]
+  },
+  {
+    "id": "bag-no-other-listed-divisors",
+    "family": "multiset",
+    "title": "他のどの入力値でも割り切れない品の添字を列挙する",
+    "problem": "正整数列が与えられる。ある添字の値が、別の添字の値の倍数ならその品を除く。同じ値が二回あれば両方を除く。",
+    "result": "除かれなかった元の添字を昇順に返す",
+    "path": "daily/algorithm/NoOtherListedDivisors.hpp",
+    "aliases": [
+      "ABC170D",
+      "not divisible listed elements",
+      "倍数 他の入力値 重複除外"
+    ]
+  },
+  {
+    "id": "bag-swiss-gesture-tournament",
+    "family": "multiset",
+    "title": "各ラウンド直前の順位順に二人ずつ対戦させて最終順位を求める",
+    "problem": "偶数人の各ラウンドのじゃんけんの手が与えられる。隣接順位同士で対戦し、勝者に1点、引き分けは双方0点。次の順位は勝数降順、同点は元番号昇順。",
+    "result": "最終の順位順に元番号と勝数を返す",
+    "path": "daily/algorithm/SwissGestureTournament.hpp",
+    "aliases": [
+      "ABC222C",
+      "swiss-system tournament RPS",
+      "勝数 順位 隣接組 スイス式"
+    ]
+  },
+  {
+    "id": "bag-capacity-box-jewel-packing",
+    "family": "multiset",
+    "title": "容量の異なる箱に互いに別の品を一つずつ入れて価値の合計を最大にする",
+    "problem": "品には重さと価値があり、各品は高々一度使える。異なる容量の各箱に容量以下の重さの品を高々一つ入れる。",
+    "result": "価値の最大合計と各箱の品番号を求める",
+    "path": "daily/algorithm/CapacityBoxJewelPacking.hpp",
+    "aliases": [
+      "ABC195D",
+      "shipping center capacity jewel thief BOJ1202",
+      "箱一つに一品 価値順 容量 最大"
+    ]
+  }
+]

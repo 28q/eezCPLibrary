@@ -1,0 +1,156 @@
+{
+  "arc095_b": {
+    "source": "https://atcoder.jp/contests/abc094/tasks/arc095_b?lang=en",
+    "cases": [
+      [
+        "5\r\n6 9 4 2 11\n",
+        "11 6\n"
+      ],
+      [
+        "2\r\n100 0\n",
+        "100 0\n"
+      ]
+    ]
+  },
+  "uva11566": {
+    "source": "https://onlinejudge.org/external/115/11566.pdf",
+    "cases": [
+      [
+        "3 10 5 2\n6 7 5 6 9\n10 9 10 10 8\n0 0 0 0",
+        "16.00"
+      ]
+    ]
+  },
+  "uva11389": {
+    "source": "https://onlinejudge.org/external/113/11389.pdf",
+    "cases": [
+      [
+        "2 20 5\n10 15\n10 15\n2 20 5\n10 10\n10 10\n0 0 0",
+        "50\n0"
+      ]
+    ]
+  },
+  "cses1728": {
+    "source": "https://cses.fi/problemset/task/1728",
+    "cases": [
+      [
+        "3\n5 2 7",
+        "1.057143"
+      ]
+    ]
+  },
+  "cses2208": {
+    "source": "https://cses.fi/problemset/task/2208",
+    "cases": [
+      [
+        "3\n3\n1 2 3\n2\n2 2\n4\n5 5 4 5",
+        "first\nsecond\nfirst"
+      ]
+    ]
+  },
+  "lemonade": {
+    "source": "https://usaco.org/index.php?page=viewproblem2&cpid=835",
+    "cases": [
+      [
+        "5\n7 1 400 2 2",
+        "3"
+      ]
+    ]
+  },
+  "backforth": {
+    "source": "https://usaco.org/index.php?page=viewproblem2&cpid=857",
+    "cases": [
+      [
+        "1 1 1 1 1 1 1 1 1 2\n5 5 5 5 5 5 5 5 5 5",
+        "5"
+      ]
+    ]
+  },
+  "knigs": {
+    "source": "https://open.kattis.com/problems/knigsoftheforest",
+    "cases": [
+      [
+        "2 4\n2013 2\n2011 1\n2011 3\n2014 4\n2012 6",
+        "2013"
+      ],
+      [
+        "2 4\n2011 1\n2013 2\n2012 4\n2011 5\n2014 3",
+        "unknown"
+      ]
+    ]
+  },
+  "lc3075": {
+    "source": "https://leetcode.com/problems/maximize-happiness-of-selected-children/",
+    "cases": [
+      [
+        "3 2 1 2 3",
+        "4"
+      ],
+      [
+        "4 2 1 1 1 1",
+        "1"
+      ],
+      [
+        "4 1 2 3 4 5",
+        "5"
+      ]
+    ],
+    "encoding": "Official arguments flattened; exchange-price step is 0 for LC1518 and 1 for LC3100."
+  },
+  "lc3266": {
+    "source": "https://leetcode.com/problems/final-array-state-after-k-multiplication-operations-ii/",
+    "cases": [
+      [
+        "5 5 2 2 1 3 5 6",
+        "8 4 6 5 6"
+      ],
+      [
+        "2 2 1000000 100000 2000",
+        "999999307 999999993"
+      ]
+    ],
+    "encoding": "Official arguments flattened; exchange-price step is 0 for LC1518 and 1 for LC3100."
+  },
+  "lc2233": {
+    "source": "https://leetcode.com/problems/maximum-product-after-k-increments/",
+    "cases": [
+      [
+        "2 5 0 4",
+        "20"
+      ],
+      [
+        "4 2 6 3 3 2",
+        "216"
+      ]
+    ],
+    "encoding": "Official arguments flattened; exchange-price step is 0 for LC1518 and 1 for LC3100."
+  },
+  "lc1518": {
+    "source": "https://leetcode.com/problems/water-bottles/",
+    "cases": [
+      [
+        "9 3 0",
+        "13"
+      ],
+      [
+        "15 4 0",
+        "19"
+      ]
+    ],
+    "encoding": "Official arguments flattened; exchange-price step is 0 for LC1518 and 1 for LC3100."
+  },
+  "lc3100": {
+    "source": "https://leetcode.com/problems/water-bottles-ii/",
+    "cases": [
+      [
+        "13 6 1",
+        "15"
+      ],
+      [
+        "10 3 1",
+        "13"
+      ]
+    ],
+    "encoding": "Official arguments flattened; exchange-price step is 0 for LC1518 and 1 for LC3100."
+  }
+}
