@@ -1,0 +1,142 @@
+[
+  {
+    "id": "network-with-prescribed-two-hop-pair-count",
+    "family": "transport",
+    "title": "ちょうど二駅間隔の対が指定数になる道路網の構成",
+    "problem": "駅数 N と K に対し、距離がちょうど 2 の順序なし駅対が K 個となる単純連結無向道路網を一つ構成する。",
+    "result": "条件を満たす道路リストまたは不可能。",
+    "path": "daily/algorithm/PrescribedTwoHopPairNetwork.hpp",
+    "aliases": [
+      "ABC131E",
+      "距離2の駅対数を指定",
+      "Friendships",
+      "exact two hop pairs construction"
+    ]
+  },
+  {
+    "id": "hypothetical-single-line-fare-paths",
+    "family": "transport",
+    "title": "一つの路線色だけ単価を変えたときの木上運賃",
+    "problem": "色と長さ付きの木の道路について、一つの色の全道路長を仮に同じ値に替えたときの二駅間距離を照会ごとに求める。",
+    "result": "各照会で該当色だけ運賃を置き換えた場合の、指定二駅間の総額。",
+    "path": "daily/algorithm/HypotheticalSingleLineFarePaths.hpp",
+    "aliases": [
+      "ABC133F",
+      "色別仮運賃",
+      "Colorful Tree",
+      "hypothetical line replacement"
+    ]
+  },
+  {
+    "id": "interval-induced-forest-component-total",
+    "family": "transport",
+    "title": "連番駅が誘導する区画の連結成分数の総和",
+    "problem": "駅番号順の連続区間ごとにその駅間の道路だけを残す。元の道路網が森のとき、全区間の連結成分数の総和を求める。",
+    "result": "終端駅別の全区間成分数和と総計。",
+    "path": "daily/algorithm/IntervalInducedForestComponentTotal.hpp",
+    "aliases": [
+      "ABC173F",
+      "連番区間の誘導森林",
+      "Intervals on Tree",
+      "sum of interval induced components"
+    ]
+  },
+  {
+    "id": "random-road-endpoint-load-averaging",
+    "family": "transport",
+    "title": "無作為な道路の両端を平均化する反復後の期待量",
+    "problem": "毎回一様独立に道路を選び、両端の積荷量を二駅の平均値に更新する。K 回後の各駅の期待値を法の下で求める。",
+    "result": "指定回数の平均化後の各駅の期待量（剰余）。",
+    "path": "daily/algorithm/RandomRoadEndpointLoadAveraging.hpp",
+    "aliases": [
+      "ABC199F",
+      "無作為辺の平均化",
+      "Graph Smoothing",
+      "random edge averaging expectation"
+    ]
+  },
+  {
+    "id": "tree-service-neighborhood-size-distribution",
+    "family": "transport",
+    "title": "拠点とその隣によってカバーされる駅数の分布",
+    "problem": "木の各駅に拠点を置くか選ぶ。拠点自身かその隣に当たる駅がちょうど k 個になる拠点集合の個数を、全ての k について求める。",
+    "result": "拠点またはその隣にある駅がちょうど k 個となる選び方の分布。",
+    "path": "daily/algorithm/TreeServiceNeighborhoodDistribution.hpp",
+    "aliases": [
+      "ABC207F",
+      "隣接カバー数別の拠点集合",
+      "Tree Patrolling",
+      "station service neighborhood count"
+    ]
+  },
+  {
+    "id": "implicit-binary-station-navigation",
+    "family": "transport",
+    "title": "途中の駅番号が巨大になる二分木移動の終点整理",
+    "problem": "駅 x の左右の子を 2x,2x+1 とする無限木上で、親・左・右への指示列を実行した終点を求める。",
+    "result": "途中の巨大な頂点番号を構築せずに得る終点番号。",
+    "path": "daily/algorithm/ImplicitBinaryStationNavigation.hpp",
+    "aliases": [
+      "ABC243D",
+      "無限二分木の上下左右",
+      "Moves on Binary Tree",
+      "cancel binary navigation"
+    ]
+  },
+  {
+    "id": "same-line-terminal-distance-totals",
+    "family": "transport",
+    "title": "同一路線グループの駅対距離を色ごとに合計",
+    "problem": "重み付き木の各駅にグループ名がある。両端のグループが同じ駅対について、その木上距離の総和をグループごとに求める。",
+    "result": "各色の全端点対距離の合計。",
+    "path": "daily/algorithm/SameLineTerminalDistanceTotals.hpp",
+    "aliases": [
+      "ABC359G",
+      "同色端点距離の総和",
+      "Sum of Tree Distance",
+      "same color distances virtual tree"
+    ]
+  },
+  {
+    "id": "random-paired-terminal-component-expectation",
+    "family": "transport",
+    "title": "各駅の二色端子を無作為に一対一接続したときの成分数",
+    "problem": "駅に付いた赤端子と青端子を一様な全単射で結ぶ。同じ駅同士も結べるとき、出来た無向網の連結成分数の期待値を求める。",
+    "result": "一様な端子の対応でできる連結成分数の期待値を 998244353 で表した値。",
+    "path": "daily/algorithm/RandomTerminalPairingComponentMean.hpp",
+    "aliases": [
+      "ABC321G",
+      "端子全単射の連結成分期待値",
+      "Electric Circuit",
+      "random red blue cable components"
+    ]
+  },
+  {
+    "id": "monotone-successor-station-labelings",
+    "family": "transport",
+    "title": "後継駅で値を下げない全駅への段階割当数",
+    "problem": "各駅の後継駅と段階数 M がある。各駅の段階が後継駅の段階以下となるよう 1 から M を割り振る方法の個数を求める。",
+    "result": "全後継関係で単調になる駅ラベル付けの個数の剰余。",
+    "path": "daily/algorithm/MonotoneSuccessorStationLabelings.hpp",
+    "aliases": [
+      "ABC387F",
+      "関数グラフ単調ラベル",
+      "Count Arrays",
+      "nondecreasing successor assignment"
+    ]
+  },
+  {
+    "id": "limited-disjoint-prize-rail-paths",
+    "family": "transport",
+    "title": "重複しない高々 K 本の木上行程で回収する駅価値",
+    "problem": "駅に価値を持つ木から、共通駅のない単純路を高々 K 本選ぶ。通過する全駅の価値の総和の最大値を求める。",
+    "result": "選べる路の本数に上限がある場合の最大回収価値。",
+    "path": "daily/algorithm/LimitedVertexDisjointPrizePaths.hpp",
+    "aliases": [
+      "ABC416F",
+      "頂点素な高々K本の路",
+      "Paint Tree 2",
+      "prize weighted disjoint tree paths"
+    ]
+  }
+]
