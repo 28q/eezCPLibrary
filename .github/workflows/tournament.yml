@@ -1,0 +1,26 @@
+name: Tournament Graph
+on:
+  pull_request:
+    paths:
+      - "daily/graph/Tournament.hpp"
+      - "daily/graph/TournamentHamiltonian.hpp"
+      - "docs/graph/Tournament.md"
+      - "tests/tournament.cpp"
+      - ".github/workflows/tournament.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tournament:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/tournament.cpp -o /tmp/tournament
+          /tmp/tournament
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/Tournament.md | sed '1d;$d' > /tmp/tournament-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/tournament-example.cpp -o /tmp/tournament-example
+          /tmp/tournament-example
