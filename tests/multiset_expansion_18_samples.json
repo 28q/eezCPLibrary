@@ -1,0 +1,146 @@
+{
+  "incremental_house_of_pancakes": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2020/round_2/incremental_house_of_pancakes/problem_statement/incremental_house_of_pancakes_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2020/round_2/incremental_house_of_pancakes/problem_statement/incremental_house_of_pancakes_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3\n1 2\n2 2\n8 11\n",
+        "Case #1: 1 1 1\nCase #2: 2 1 0\nCase #3: 5 0 4\n"
+      ]
+    ]
+  },
+  "edgy_baking": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2018/round_1a/edgy_baking/problem_statement/edgy_baking_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2018/round_1a/edgy_baking/problem_statement/edgy_baking_sample_ts1_output.txt",
+    "cases": [
+      [
+        "1 7\n1 1\n",
+        "6.828427\n"
+      ],
+      [
+        "2 920\n50 120\n50 120\n",
+        "920.000000\n"
+      ],
+      [
+        "1 32\n7 4\n",
+        "32.000000\n"
+      ],
+      [
+        "3 240\n10 20\n20 30\n30 10\n",
+        "240.000000\n"
+      ]
+    ],
+    "rel_tol": 1e-07,
+    "encoding": "Public numbered samples split for independent floating-point checks."
+  },
+  "story_of_seasons": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2022/round_f/story_of_seasons/problem_statement/story_of_seasons_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2022/round_f/story_of_seasons/problem_statement/story_of_seasons_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2\n5 4 1\n1 2 3\n1 3 10\n1 4 5\n1 2 2\n5 1 1\n1 1 1\n",
+        "Case #1: 18\nCase #2: 1\n"
+      ]
+    ]
+  },
+  "combination_lock": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2020/round_g/combination_lock/problem_statement/combination_lock_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2020/round_g/combination_lock/problem_statement/combination_lock_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2\n3 5\n2 3 4\n4 10\n2 9 3 8\n",
+        "Case #1: 2\nCase #2: 8\n"
+      ]
+    ]
+  },
+  "closest_pick": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2021/round_1c/closest_pick/problem_statement/closest_pick_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2021/round_1c/closest_pick/problem_statement/closest_pick_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3 10\n1 3 7\n",
+        "0.5\n"
+      ],
+      [
+        "4 10\n4 1 7 3\n",
+        "0.4\n"
+      ],
+      [
+        "4 3\n1 2 3 2\n",
+        "0.0\n"
+      ],
+      [
+        "4 4\n1 2 4 2\n",
+        "0.25\n"
+      ]
+    ],
+    "rel_tol": 1e-07,
+    "encoding": "Public numbered samples split for independent floating-point checks."
+  },
+  "food_stalls": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_d/food_stalls/problem_statement/food_stalls_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_d/food_stalls/problem_statement/food_stalls_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3\n2 4\n1 2 3 10\n100 70 80 20\n1 5\n150 300 301 400 700\n8 35 26 5 2\n6 7\n22 21 20 23 26 25 24\n10 10 10 10 10 10 10\n",
+        "Case #1: 178\nCase #2: 62\nCase #3: 82\n"
+      ]
+    ]
+  },
+  "toys": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2020/round_e/toys/problem_statement/toys_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2020/round_e/toys/problem_statement/toys_sample_ts1_output.txt",
+    "cases": [
+      [
+        "4\n1\n5 1\n2\n5 10\n10 3\n3\n30 17\n5 10\n10 3\n3\n5 10\n5 10\n5 11\n",
+        "Case #1: 5 0\nCase #2: INDEFINITELY 0\nCase #3: INDEFINITELY 1\nCase #4: 25 0\n"
+      ]
+    ]
+  },
+  "understudies": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam_to_io/2017/code_jam_to_io_for_women/understudies/problem_statement/problem.html",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam_to_io/2017/code_jam_to_io_for_women/understudies/problem_statement/problem.html",
+    "cases": [
+      [
+        "2\n0.2500 0.5000 0.5000 0.2500\n",
+        "0.765625\n"
+      ],
+      [
+        "3\n0.0000 0.0000 0.0000 0.0009 0.0013 0.1776\n",
+        "1.000000\n"
+      ],
+      [
+        "1\n1.0000 0.1234\n",
+        "0.876600\n"
+      ]
+    ],
+    "rel_tol": 1e-07,
+    "encoding": "Public numbered samples split for independent floating-point checks."
+  },
+  "granks": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2015/round_c/granks/problem_statement/granks_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2015/round_c/granks/problem_statement/granks_sample_ts1_output.txt",
+    "cases": [
+      [
+        "1\n2\n1000 500\n6\n5 BOLT GAY\n4 GAY BOLT\n1 GAY TIANBING\n1 GAY PEIMENG\n1 TIANBING LARRY\n1 PEIMENG LARRY\n2\n",
+        "Case #1:\n1: BOLT\n2: GAY\n3: PEIMENG\n3: TIANBING\n5: LARRY\n"
+      ]
+    ]
+  },
+  "vote": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2016/round_d/vote/problem_statement/vote_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2016/round_d/vote/problem_statement/vote_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2 1\n",
+        "0.33333333\n"
+      ],
+      [
+        "1 0\n",
+        "1.00000000\n"
+      ]
+    ],
+    "rel_tol": 1e-07,
+    "encoding": "Public numbered samples split for independent floating-point checks."
+  }
+}

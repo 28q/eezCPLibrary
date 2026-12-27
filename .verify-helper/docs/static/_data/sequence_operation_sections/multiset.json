@@ -30,7 +30,15 @@
       "bag-no-other-listed-divisors",
       "bag-whole-decimal-product-pairs",
       "bag-changing-two-list-pair-sums",
-      "bag-independent-draw-inversions"
+      "bag-independent-draw-inversions",
+      "bag-daily-career-percentages",
+      "bag-best-event-season-rankings",
+      "bag-strict-ballot-lead-fraction",
+      "bag-opponent-adjusted-sports-ratings",
+      "bag-multiplicative-index-triples",
+      "bag-target-dice-group-rerolls",
+      "bag-anchored-subset-gcd-ceilings",
+      "bag-pair-addition-digit-sum-total"
     ]
   },
   {
@@ -69,7 +77,9 @@
       "bag-swiss-gesture-tournament",
       "bag-truthful-and-claimed-weight-duels",
       "bag-best-binomial-card-pair",
-      "bag-overtime-route-pairs"
+      "bag-overtime-route-pairs",
+      "bag-asymmetric-teaching-pairs",
+      "bag-understudy-role-pairing"
     ]
   },
   {
@@ -111,7 +121,14 @@
       "bag-balanced-two-slot-chambers",
       "bag-fresh-batch-service-orders",
       "bag-three-custom-rod-orders",
-      "bag-patience-line-minimum"
+      "bag-patience-line-minimum",
+      "bag-reserved-seat-promotions",
+      "bag-equal-serving-piece-cuts",
+      "bag-image-group-median-prize",
+      "bag-isosceles-trapezoid-sticks",
+      "bag-surprising-jury-totals",
+      "bag-rounded-survey-shares",
+      "bag-distinct-two-resource-bundles"
     ]
   },
   {
@@ -146,7 +163,8 @@
       "bag-synchronous-cookie-exchange",
       "bag-limited-card-replacements",
       "bag-repeat-minimum-multipliers",
-      "bag-maximum-increment-product"
+      "bag-maximum-increment-product",
+      "bag-cyclic-dial-consensus"
     ]
   },
   {
@@ -185,7 +203,12 @@
       "bag-shopping-offer-baskets",
       "bag-optimal-division-service",
       "bag-greedy-cash-machine",
-      "bag-yum-cha-table-order"
+      "bag-yum-cha-table-order",
+      "bag-flexible-day-fare-passes",
+      "bag-capped-menu-pair-total",
+      "bag-universal-expense-ceiling",
+      "bag-quadratic-vendor-budget",
+      "bag-exact-two-bundle-factory"
     ]
   },
   {
@@ -232,7 +255,14 @@
       "bag-rental-market-listings",
       "bag-doubling-ticket-chance",
       "bag-four-day-pail-exchanges",
-      "bag-rising-empty-bottle-cost"
+      "bag-rising-empty-bottle-cost",
+      "bag-distinct-pack-collector",
+      "bag-upgrade-cookie-farms",
+      "bag-bulk-deadline-seed-planting",
+      "bag-renewable-activity-energy",
+      "bag-periodic-stock-consumption-bounds",
+      "bag-common-ink-quota",
+      "bag-two-color-jewel-descent"
     ]
   },
   {
@@ -309,7 +339,23 @@
       "bag-minimum-forbidden-pair-sum",
       "bag-running-reward-thresholds",
       "bag-fading-happiness-selections",
-      "bag-annual-strongest-retirement"
+      "bag-annual-strongest-retirement",
+      "bag-exposed-cylinder-syrup",
+      "bag-mentor-rating-ceilings",
+      "bag-fractional-two-activity-frontier",
+      "bag-time-decaying-energy-stones",
+      "bag-bisected-rectangle-perimeters",
+      "bag-two-closest-raffle-picks",
+      "bag-warehouse-stall-selection",
+      "bag-three-ingredient-approval",
+      "bag-even-committee-tie",
+      "bag-stage-quota-admissions",
+      "bag-lead-trump-trick-winner",
+      "bag-strict-feature-dominance",
+      "bag-two-taste-meal-stopping",
+      "bag-bottleneck-times-sum-selection",
+      "bag-best-average-cardinality-window",
+      "bag-increment-budget-subset-and"
     ]
   },
   {
@@ -340,7 +386,9 @@
       "bag-public-lower-card-exchange",
       "bag-pancake-parallel-eating",
       "bag-residue-three-stone-duel",
-      "bag-parallel-unit-takeaway"
+      "bag-parallel-unit-takeaway",
+      "bag-increasing-two-pile-orders",
+      "bag-recurring-toy-playtime"
     ]
   }
 ]
