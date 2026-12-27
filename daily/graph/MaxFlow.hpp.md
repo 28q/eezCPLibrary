@@ -11,9 +11,17 @@ data:
     title: "\u96A3\u63A5\u4E8C\u30DE\u30B9\u3078\u306E\u540C\u6642\u52A0\u7B97\u3067\
       \u4E00\u81F4\u3055\u305B\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/DownwardCascadeSelection.hpp
+    title: "\u6A2A\u3068\u4E0B\u306B\u9023\u9396\u3057\u3066\u6D88\u3048\u308B\u76E4\
+      \u3067\u6B8B\u308B\u7B26\u53F7\u548C\u3092\u6700\u5927\u5316\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/ExamSeatingLayout.hpp
     title: "\u6A2A\u30FB\u659C\u3081\u306B\u96A3\u63A5\u3057\u306A\u3044\u5EA7\u5E2D\
       \u914D\u7F6E\u3092\u6700\u5927\u5316\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/MandatoryDominoWitness.hpp
+    title: "\u6307\u5B9A\u30BB\u30EB\u3092\u5FC5\u305A\u30C9\u30DF\u30CE\u3067\u8986\
+      \u3046\u6DF7\u5408\u6577\u304D\u8A70\u3081\u3092\u69CB\u6210\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/MaximumZebraNeighbors.hpp
     title: "\u672A\u78BA\u5B9A\u30BB\u30EB\u3092\u5857\u308A\u96A3\u308A\u5408\u3046\
@@ -32,9 +40,18 @@ data:
       \u3089\u6700\u5C11\u4F55\u500B\u3092\u5916\u305B\u3070\u4E8C\u5730\u70B9\u3092\
       \u5206\u96E2\u3067\u304D\u308B\u304B"
   - icon: ':warning:'
+    path: daily/algorithm/SignedRowColumnCollection.hpp
+    title: "\u8CA0\u306E\u30BB\u30EB\u3067\u4EA4\u5DEE\u305B\u305A\u884C\u3068\u5217\
+      \u306E\u548C\u96C6\u5408\u306E\u5F97\u70B9\u3092\u6700\u5927\u5316\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/SingleRoundStockDelivery.hpp
     title: "\u914D\u9054\u3092\u4E2D\u7D99\u305B\u305A1\u30E9\u30A6\u30F3\u30C9\u3067\
       \u5728\u5EAB\u3092\u5408\u308F\u305B\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/SquaredNeighborLabelFill.hpp
+    title: "\u65E2\u77E5\u306E\u5024\u3092\u4FDD\u3061\u96A3\u63A5\u5DEE\u306E\u4E8C\
+      \u4E57\u548C\u304C\u6700\u5C0F\u306E\u30E9\u30D9\u30EB\u76E4\u3092\u6C42\u3081\
+      \u308B"
   - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteWeightedVertexCover.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
@@ -123,6 +140,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_grid2_19_samples.cpp
     title: tests/sequence_grid2_19_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_20.cpp
+    title: tests/sequence_grid2_20.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_20_samples.cpp
+    title: tests/sequence_grid2_20_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_22.cpp
+    title: tests/sequence_grid2_22.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_22_samples.cpp
+    title: tests/sequence_grid2_22_samples.cpp
   - icon: ':warning:'
     path: tests/sequence_grid_05.cpp
     title: tests/sequence_grid_05.cpp
@@ -274,6 +303,7 @@ data:
   requiredBy:
   - tests/daily_minimum_cost_disjoint_paths.cpp
   - tests/sequence_perm2_04_samples.cpp
+  - tests/sequence_grid2_20.cpp
   - tests/sequence_grid2_13_samples.cpp
   - tests/sequence_text2_12_samples.cpp
   - tests/daily_bounded_outdegree_orientation.cpp
@@ -282,15 +312,18 @@ data:
   - tests/sequence_grid2_19_samples.cpp
   - tests/sequence_grid_05.cpp
   - tests/graph_template.cpp
+  - tests/sequence_grid2_20_samples.cpp
   - tests/daily_bipartite_tools.cpp
   - tests/sequence_perm2_04.cpp
   - tests/sequence_text2_12.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp
   - tests/daily_classic_graph.cpp
+  - tests/sequence_grid2_22.cpp
   - tests/daily_graph_games_and_forests.cpp
   - tests/sequence_grid_06.cpp
   - tests/daily_graph_pareto_and_moments.cpp
   - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/sequence_grid2_22_samples.cpp
   - tests/sequence_grid2_19.cpp
   - tests/daily_structured_graph.cpp
   - tests/daily_minimum_weight_vertex_separator.cpp
@@ -307,12 +340,16 @@ data:
   - daily/string/WordCatalogAndIntervals.hpp
   - daily/algorithm/DominoUnitAdditionPlan.hpp
   - daily/algorithm/PermutationStructuralOptimization.hpp
+  - daily/algorithm/MandatoryDominoWitness.hpp
+  - daily/algorithm/SquaredNeighborLabelFill.hpp
+  - daily/algorithm/SignedRowColumnCollection.hpp
   - daily/algorithm/ExamSeatingLayout.hpp
   - daily/algorithm/RectangleTokenAssignments.hpp
   - daily/algorithm/RookStoneCut.hpp
   - daily/algorithm/AnonymousDeadlineRouting.hpp
   - daily/algorithm/MaximumZebraNeighbors.hpp
   - daily/algorithm/SingleRoundStockDelivery.hpp
+  - daily/algorithm/DownwardCascadeSelection.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

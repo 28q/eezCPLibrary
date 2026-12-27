@@ -9,6 +9,10 @@ data:
     path: benchmarks/cactus_vertex_failures.cpp
     title: benchmarks/cactus_vertex_failures.cpp
   - icon: ':warning:'
+    path: daily/algorithm/SingleToggleComponentProfile.hpp
+    title: "\u4EFB\u610F\u306E\u4E00\u30DE\u30B9\u3092\u53CD\u8EE2\u3057\u305F\u5F8C\
+      \u306E\u9023\u7D50\u6210\u5206\u6570\u3092\u5168\u3066\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/graph/CactusConvexFlow.hpp
     title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u51F8\u8CBB\u7528\u30D5\u30ED\u30FC"
   - icon: ':warning:'
@@ -44,6 +48,12 @@ data:
   - icon: ':warning:'
     path: tests/fast_cactus_vertex_failure_index.cpp
     title: tests/fast_cactus_vertex_failure_index.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_20.cpp
+    title: tests/sequence_grid2_20.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_20_samples.cpp
+    title: tests/sequence_grid2_20_samples.cpp
   - icon: ':warning:'
     path: verify/custom/cactus_convex_flow.cpp
     title: verify/custom/cactus_convex_flow.cpp
@@ -207,7 +217,9 @@ data:
   path: daily/graph/BlockCutForest.hpp
   requiredBy:
   - tests/daily_cactus_independent_set.cpp
+  - tests/sequence_grid2_20.cpp
   - tests/cactus_distance_extrema.cpp
+  - tests/sequence_grid2_20_samples.cpp
   - tests/block_cut_forest.cpp
   - tests/cactus_path_fold.cpp
   - tests/fast_cactus_vertex_failure_index.cpp
@@ -221,6 +233,7 @@ data:
   - daily/graph/CactusPathFold.hpp
   - daily/graph/CactusConvexFlow.hpp
   - daily/graph/CactusIndependentSet.hpp
+  - daily/algorithm/SingleToggleComponentProfile.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -11,6 +11,11 @@ data:
     title: "\u5728\u5EAB\u3068\u4FA1\u683C\u306E\u3042\u308B\u533A\u9593 \xB11 \u64CD\
       \u4F5C\u3092\u8CFC\u5165\u3059\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/UncoveredDominoObjectives.hpp
+    title: "\u30C9\u30DF\u30CE\u304C\u8986\u308F\u306A\u3044\u30DE\u30B9\u306E\u7DCF\
+      \u548C\u30FB\u6392\u4ED6\u7684\u8AD6\u7406\u548C\u3092\u6700\u5927\u5316\u3059\
+      \u308B"
+  - icon: ':warning:'
     path: daily/graph/BipartiteMinimumWeightEdgeCover.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
       \u8FBA\u88AB\u8986 (BipartiteMinimumWeightEdgeCover)"
@@ -45,6 +50,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_grid2_07.cpp
     title: tests/sequence_grid2_07.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_20.cpp
+    title: tests/sequence_grid2_20.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_20_samples.cpp
+    title: tests/sequence_grid2_20_samples.cpp
   - icon: ':warning:'
     path: tests/sequence_transforms/range_05.cpp
     title: tests/sequence_transforms/range_05.cpp
@@ -193,7 +204,9 @@ data:
   requiredBy:
   - tests/daily_minimum_cost_disjoint_paths.cpp
   - tests/daily_graph_toolbox.cpp
+  - tests/sequence_grid2_20.cpp
   - tests/graph_template.cpp
+  - tests/sequence_grid2_20_samples.cpp
   - tests/sequence_transforms/range_05.cpp
   - tests/daily_bipartite_minimum_weight_edge_cover.cpp
   - tests/sequence_grid2_07.cpp
@@ -203,6 +216,7 @@ data:
   - daily/graph/MinimumCostDisjointPaths.hpp
   - daily/graph/WeightedDAGPathCover.hpp
   - daily/algorithm/StockedPricedIntervalSteps.hpp
+  - daily/algorithm/UncoveredDominoObjectives.hpp
   - daily/algorithm/ScoredMarginCells.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

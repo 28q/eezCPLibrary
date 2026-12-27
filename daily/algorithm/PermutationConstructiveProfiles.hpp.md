@@ -17,11 +17,21 @@ data:
       \u9593\u548C\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/PermutationRankAndMergePlans.hpp
+    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\
+      \u306B\u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
+  - icon: ':warning:'
     path: tests/sequence_perm2_04.cpp
     title: tests/sequence_perm2_04.cpp
   - icon: ':warning:'
     path: tests/sequence_perm2_04_samples.cpp
     title: tests/sequence_perm2_04_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_05.cpp
+    title: tests/sequence_perm2_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_05_samples.cpp
+    title: tests/sequence_perm2_05_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -170,7 +180,10 @@ data:
   path: daily/algorithm/PermutationConstructiveProfiles.hpp
   requiredBy:
   - tests/sequence_perm2_04_samples.cpp
+  - tests/sequence_perm2_05.cpp
   - tests/sequence_perm2_04.cpp
+  - tests/sequence_perm2_05_samples.cpp
+  - daily/algorithm/PermutationRankAndMergePlans.hpp
   timestamp: '2026-12-27 03:04:30+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

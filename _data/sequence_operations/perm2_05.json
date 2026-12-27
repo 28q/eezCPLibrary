@@ -1,0 +1,353 @@
+[
+  {
+    "id": "count-cyclic-sliding-window-sort-preimages",
+    "family": "perm",
+    "title": "巡回窓ソート後の順列の逆像数",
+    "problem": "長さ N の置換に対して、開始位置 0,1,… を円環上で進めながら幅 M の連続窓を昇順ソートする操作を K 回行う。到達先 Q を指定し、元の置換の個数を求める。",
+    "result": "正の法 mod での個数。K は64ビット符号なし整数。",
+    "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
+    "anchor": "count-cyclic-sliding-window-sort-preimages",
+    "aliases": [
+      "cyclic sliding window sort preimages",
+      "巡回 窓ソート 逆像 数え上げ",
+      "ARC149E"
+    ]
+  },
+  {
+    "id": "online-comparator-network-sorted-input-count",
+    "family": "perm",
+    "title": "比較交換列で整列する入力順列数をオンラインに数える",
+    "problem": "小さい N に対して、相異なる2位置 i<j の値を大小順に並べ直す比較交換器が順次追加される。各時点で全比較交換を順に実行すると昇順になる置換の数を求める。",
+    "result": "N≤15。初期と各追加後の厳密な個数（64ビット）。",
+    "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
+    "anchor": "online-comparator-network-sorted-input-count",
+    "aliases": [
+      "online comparator network count sorted permutations",
+      "比較交換器 列 ソーティングネットワーク ソート 個数",
+      "ARC160F"
+    ]
+  },
+  {
+    "id": "minimum-swaps-across-only-correct-positions",
+    "family": "perm",
+    "title": "内側がすべて正位置の2項交換で整列",
+    "problem": "置換 P に対し、i<j の厳密な内側の全位置 k で P[k]=k が成立する場合だけ i,j を交換できる。昇順整列に要する最小手数、最小距離費用（各交換 j−i）、および両方を達成する交換列を求める。",
+    "result": "費用2種（64ビット）と交換列。列の出力上限は move_limit、費用だけのAPIは上限なし。",
+    "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
+    "anchor": "minimum-swaps-across-only-correct-positions",
+    "aliases": [
+      "swap across fixed positions restricted swaps",
+      "正位置を挟む 交換 最小手数 距離費用",
+      "ARC225D",
+      "ARC225E"
+    ]
+  },
+  {
+    "id": "least-worst-permutation-block-division",
+    "family": "perm",
+    "title": "相手が最大化する区間再配置の辞書順最小化",
+    "problem": "置換 P を K 個の非空連続区間に分割する。相手は区間の順序を自由に変更して連結列を辞書順最大化する。その最悪結果を辞書順最小にする分割を求める。",
+    "result": "分割の開始添字 K 個と、その分割での最悪連結列。",
+    "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
+    "anchor": "least-worst-permutation-block-division",
+    "aliases": [
+      "minimax lexicographic permutation block division adversary",
+      "区間分割 ブロック 再配置 辞書順 minimax",
+      "ARC114F"
+    ]
+  },
+  {
+    "id": "maximum-rearranged-adjacent-xor-pyramid",
+    "family": "perm",
+    "title": "毎段自由に並べ替える隣接 XOR 三角形の最大値",
+    "problem": "非負64ビット列 A（N≥2）に対して、任意に並べ替えた後で隣接2項の XOR からなる長さ1短い列へ同時に置き換える。残り1項まで繰り返したときの最大値を求める。",
+    "result": "最後の1項の最大値。操作列は返さない。",
+    "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
+    "anchor": "maximum-rearranged-adjacent-xor-pyramid",
+    "aliases": [
+      "rearranged adjacent xor consecutive pyramid maximum",
+      "XOR 隣接 同時 三角形 並べ替え 最大値",
+      "ARC173E"
+    ]
+  },
+  {
+    "id": "count-arbitrary-pair-maxima-constrained-permutations",
+    "family": "perm",
+    "title": "任意添字対の最大値を指定した順列の個数",
+    "problem": "N 項の置換 P に対し、任意の添字対 i,j ごとに max(P[i],P[j])=C を指定する。全制約を満たす置換の個数を数える。",
+    "result": "可否、正の法 mod での個数と具体例。隣接しない任意の添字対、複数制約を扱う。",
+    "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
+    "anchor": "count-arbitrary-pair-maxima-constrained-permutations",
+    "aliases": [
+      "arbitrary pair maximum constraints permutation count graph",
+      "任意辺 最大値 制約 順列 数え上げ",
+      "ARC176C"
+    ]
+  },
+  {
+    "id": "range-threshold-shuffle-result-counts",
+    "family": "perm",
+    "title": "区間内の閾値未満の値だけを並べ替える結果数",
+    "problem": "整数列 A に対し、各独立クエリ (l,r,x) で区間 [l,r) 内の A[i]<x の位置だけを自由に並べ替える。相異なる結果列の個数を求める。",
+    "result": "各クエリの個数 mod 998244353。既定 N,Q≤250000。",
+    "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
+    "anchor": "range-threshold-shuffle-result-counts",
+    "aliases": [
+      "range threshold shuffle multiset permutation Mo algorithm",
+      "区間 値 閾値 並べ替え 場合の数",
+      "ABC405G"
+    ]
+  },
+  {
+    "id": "kth-mismatch-of-two-periodic-distinct-words",
+    "family": "perm",
+    "title": "2つの周期的な相異値列でK回目に不一致となる時刻",
+    "problem": "各周期内で値が相異なる2列 A,B を無限に周期反復する。1始まりの時刻に同じ位置の値を比較し、K 回目に異なる値が現れる時刻を求める。",
+    "result": "64ビット符号なしの時刻、または不一致なしの nullopt。時刻の型超過は overflow_error。",
+    "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
+    "anchor": "kth-mismatch-of-two-periodic-distinct-words",
+    "aliases": [
+      "periodic distinct arrays kth mismatch CRT",
+      "周期列 不一致 K番目 中国剰余定理",
+      "CF1500B"
+    ]
+  },
+  {
+    "id": "count-binary-search-trace-permutations",
+    "family": "perm",
+    "title": "二分探索が指定位置を返す順列の個数",
+    "problem": "長さ N の置換に対し、半開区間で P[mid]≤x なら左端を mid+1 に、そうでなければ右端を mid にする二分探索を行う。返す左端−1 が指定位置で、その位置の値が x となる順列を数える。",
+    "result": "正の法 mod での個数。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "count-binary-search-trace-permutations",
+    "aliases": [
+      "binary search trajectory permutation count",
+      "二分探索 軌跡 指定位置 順列 個数",
+      "CF1436C"
+    ]
+  },
+  {
+    "id": "ranked-layered-almost-sorted-permutation",
+    "family": "perm",
+    "title": "下がり幅1以下の置換の辞書順 K 番目",
+    "problem": "全隣接位置で P[i+1]≥P[i]−1 を満たす長さ N の置換を辞書順に並べ、1始まりの順位 K に対応する置換を求める。",
+    "result": "具体例または順位範囲外の nullopt。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "ranked-layered-almost-sorted-permutation",
+    "aliases": [
+      "kth almost sorted layered permutation descending blocks",
+      "下がり幅 1以下 置換 辞書順 K番目",
+      "CF1508B"
+    ]
+  },
+  {
+    "id": "minimum-arbitrary-swaps-to-one-inversion",
+    "family": "perm",
+    "title": "転倒数がちょうど1となる順列への最小任意交換",
+    "problem": "置換 P に対して相異なる任意2位置を交換し、転倒数が1となる置換へ変換する最小手数を求める。",
+    "result": "目標の逆順境界と最小交換列。N<2 は nullopt。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "minimum-arbitrary-swaps-to-one-inversion",
+    "aliases": [
+      "arbitrary swaps to exactly one inversion",
+      "任意交換 転倒数 1 最小手数",
+      "CF1768D"
+    ]
+  },
+  {
+    "id": "construct-square-index-sum-permutation",
+    "family": "perm",
+    "title": "添字と値の和が平方数になる順列",
+    "problem": "長さ N の置換で、すべての位置 i について i+P[i] が完全平方数となる配置を求める。",
+    "result": "0始まり置換の構成例。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "construct-square-index-sum-permutation",
+    "aliases": [
+      "square permutation index sum perfect square",
+      "位置 値 和 平方数 構成",
+      "CF1713C"
+    ]
+  },
+  {
+    "id": "maximize-distinct-circular-neighbor-gcds",
+    "family": "perm",
+    "title": "円環の隣接最大公約数の種類数を最大化",
+    "problem": "1,…,N の置換を円環に配置し、全隣接辺の両端値の最大公約数を取る。その種類数を最大にする置換を求める。",
+    "result": "1始まり置換の構成例。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "maximize-distinct-circular-neighbor-gcds",
+    "aliases": [
+      "maximize distinct adjacent gcd circular permutation",
+      "円環 隣接 gcd 最大公約数 種類 最大",
+      "CF1858C"
+    ]
+  },
+  {
+    "id": "sort-permutation-with-prescribed-increasing-suffix-adds",
+    "family": "perm",
+    "title": "時刻ごとの増分を接尾辞に加える整列計画",
+    "problem": "0始まり置換 P に対し時刻 t=1,…,N に、任意の非空接尾辞の全値へ t を加える。最終列を昇順にできる接尾辞の開始位置を求める。",
+    "result": "N 回分の開始添字。最小手数を求める問題ではない。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "sort-permutation-with-prescribed-increasing-suffix-adds",
+    "aliases": [
+      "increasing suffix additions permutation sort schedule",
+      "接尾辞 時刻 加算 整列 構成",
+      "CF1746C"
+    ]
+  },
+  {
+    "id": "sort-through-central-insertion-extraction",
+    "family": "perm",
+    "title": "中央への順次挿入と中央取り出しで得られる列",
+    "problem": "元列を末尾から1項ずつ空列の中央へ挿入し、出来上がった列から1項ずつ中央を取り出して出力する。偶数個の中央では左右いずれも選べる。この過程で取得可能な辞書順最小の列と、指定列への可否を求める。",
+    "result": "最小の列。指定列と同じ到達族なら true。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "sort-through-central-insertion-extraction",
+    "aliases": [
+      "central middle insert extract ordering permutation sort",
+      "中央 挿入 取り出し 並べ替え 可否",
+      "CF1674D"
+    ]
+  },
+  {
+    "id": "maximize-resetting-accumulator-permutation",
+    "family": "perm",
+    "title": "閾値でリセットする加算器の最大化",
+    "problem": "1,…,N の順列を使い、初期値 x=0 から順に p を読む。x<p なら x←x+p、それ以外は x←0 とする。最終値を最大化する順列を求める。",
+    "result": "最大値を達成する1始まり置換。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "maximize-resetting-accumulator-permutation",
+    "aliases": [
+      "maximize resetting accumulator permutation construct",
+      "閾値 超過 リセット 累積 最大 構成",
+      "CF1728B"
+    ]
+  },
+  {
+    "id": "sum-inversions-over-reversed-concatenated-permutations",
+    "family": "perm",
+    "title": "順列と逆順の連結に対する転倒数総和",
+    "problem": "長さ N の全置換 P について、P と reverse(P) を連結した長さ 2N の列の転倒数を数え、その総和を求める。",
+    "result": "正の法 mod での総和。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "sum-inversions-over-reversed-concatenated-permutations",
+    "aliases": [
+      "inversion sum concatenated permutation reverse",
+      "逆順 連結 転倒数 総和",
+      "CF1777B"
+    ]
+  },
+  {
+    "id": "count-pair-orders-unsorted-in-both-coordinates",
+    "family": "perm",
+    "title": "2座標のどちらでも非整列なペア順序を数える",
+    "problem": "N 個の添字で区別された整数ペア (a[i],b[i]) を並べ替える。第1座標列も第2座標列も非減少列ではない順番を数える。",
+    "result": "正の法 mod での個数。同じ値のペアでも添字が異なれば区別。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "count-pair-orders-unsorted-in-both-coordinates",
+    "aliases": [
+      "number of permutations unsorted both pair coordinates",
+      "ペア 2座標 非整列 並べ替え 数え上げ",
+      "CF1207D"
+    ]
+  },
+  {
+    "id": "unmerge-competitive-head-selection",
+    "family": "perm",
+    "title": "未整列2列から先頭の小さい方を取る合流の逆問題",
+    "problem": "置換 P と左列の長さ L が与えられる。未整列の2列から毎回先頭値の小さい方を取得し連結した結果が P となる元の2列を求める。",
+    "result": "分解の具体例または nullopt。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "unmerge-competitive-head-selection",
+    "aliases": [
+      "unmerge choose smaller head split permutation",
+      "未整列 マージ 先頭 最小 分解 部分和",
+      "CF1382D"
+    ]
+  },
+  {
+    "id": "minimum-l1-priority-group-reranking",
+    "family": "perm",
+    "title": "優先グループを上位にする最小 L1 再順位付け",
+    "problem": "項目の元順位置換 P と0/1優先フラグが与えられる。全1項目の順位値を全0項目より大きくしたうえで、元順位からの絶対変化和を最小化する新順位置換を求める。",
+    "result": "条件を満たす最適な順位置換。",
+    "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
+    "anchor": "minimum-l1-priority-group-reranking",
+    "aliases": [
+      "minimum l1 reranking priority preference rank constrained",
+      "順位 優先グループ ランク L1 最小",
+      "CF1622B"
+    ]
+  },
+  {
+    "id": "minimum-adjacent-swaps-to-break-bounded-subsequence",
+    "family": "perm",
+    "title": "指定部分列の順序・隣接間隔制約を破る最少交換",
+    "problem": "置換 P と異なる指定ラベル列 X が与えられる。現在位置が X の順で増加し、連続する2ラベルの距離が D 以下という条件を、隣接交換で破る最小手数を求める。",
+    "result": "隣接交換の左添字列、または条件を破れない nullopt。既に違反なら空。",
+    "path": "daily/algorithm/PermutationLocalRearrangementQueries.hpp",
+    "anchor": "minimum-adjacent-swaps-to-break-bounded-subsequence",
+    "aliases": [
+      "break good permutation array distance adjacent swaps",
+      "指定部分列 順序 距離制約 破壊 隣接交換",
+      "CF1778B"
+    ]
+  },
+  {
+    "id": "circular-coprime-successor-erasure-order",
+    "family": "perm",
+    "title": "互いに素の連続2項を検出して後項を循環消去",
+    "problem": "正整数列 A を円環に置き、添字0から順に読み続ける。連続して読んだ2項の GCD が1なら後者を削除し、履歴を空にしてその次から読む。削除の順序を求める。",
+    "result": "削除された元添字の列。未削除項が残る場合もある。",
+    "path": "daily/algorithm/PermutationLocalRearrangementQueries.hpp",
+    "anchor": "circular-coprime-successor-erasure-order",
+    "aliases": [
+      "circular playlist coprime successor deletion process",
+      "円環 gcd 互いに素 消去 順序",
+      "CF1483B"
+    ]
+  },
+  {
+    "id": "restore-binary-array-from-prefix-sort-sums",
+    "family": "perm",
+    "title": "累積した接頭辞ソート列の和から二値列を復元",
+    "problem": "長さ N の二値列 A に対し、各 k=1,…,N で元列の長さ k の接頭辞だけを昇順ソートした列 B[k] を作る。各位置の N 列の総和 S を与え、元の二値列を復元する。",
+    "result": "A または条件不一致の nullopt。",
+    "path": "daily/algorithm/PermutationLocalRearrangementQueries.hpp",
+    "anchor": "restore-binary-array-from-prefix-sort-sums",
+    "aliases": [
+      "binary array inverse prefix sort column totals",
+      "二値列 接頭辞 ソート 総和 復元",
+      "CF1659D"
+    ]
+  },
+  {
+    "id": "minimum-alternating-global-pair-half-swaps",
+    "family": "perm",
+    "title": "全隣接ペア交換と全半列交換の最短整列",
+    "problem": "偶数長の置換に対し、全ペア (0,1),(2,3),… を同時交換する操作 A と、前半・後半を同時交換する操作 B を許す。この2種の操作で整列する最小手数を求める。",
+    "result": "最短操作列（0=A、1=B）または nullopt。",
+    "path": "daily/algorithm/PermutationLocalRearrangementQueries.hpp",
+    "anchor": "minimum-alternating-global-pair-half-swaps",
+    "aliases": [
+      "alternating global pair halves involutions swap sort",
+      "全隣接ペア 半分交換 最短交互操作",
+      "CF1510K"
+    ]
+  },
+  {
+    "id": "minimum-sum-of-prefix-spans-over-reorders",
+    "family": "perm",
+    "title": "接頭辞の最大最小差の総和を最小化する並べ替え",
+    "problem": "整数列 A を任意に並べ替え、非空接頭辞それぞれの最大値−最小値を足した総和を最小化する。",
+    "result": "最小総和と最適列。既定 N≤5000、明示上限は10000まで。",
+    "path": "daily/algorithm/PermutationLocalRearrangementQueries.hpp",
+    "anchor": "minimum-sum-of-prefix-spans-over-reorders",
+    "aliases": [
+      "minimum sum prefix max min spans rearrangement interval DP",
+      "接頭辞 最大最小 差 総和 最小 区間DP",
+      "CF1509C"
+    ]
+  }
+]

@@ -6,8 +6,18 @@ data:
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/MandatoryDominoWitness.hpp
+    title: "\u6307\u5B9A\u30BB\u30EB\u3092\u5FC5\u305A\u30C9\u30DF\u30CE\u3067\u8986\
+      \u3046\u6DF7\u5408\u6577\u304D\u8A70\u3081\u3092\u69CB\u6210\u3059\u308B"
+  - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_20.cpp
+    title: tests/sequence_grid2_20.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_20_samples.cpp
+    title: tests/sequence_grid2_20_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -142,7 +152,10 @@ data:
   isVerificationFile: false
   path: daily/graph/BoundedFlow.hpp
   requiredBy:
+  - tests/sequence_grid2_20.cpp
+  - tests/sequence_grid2_20_samples.cpp
   - tests/daily_structured_graph.cpp
+  - daily/algorithm/MandatoryDominoWitness.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

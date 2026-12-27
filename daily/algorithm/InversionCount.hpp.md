@@ -16,9 +16,21 @@ data:
     title: "\u9806\u5217\u306E\u5230\u9054\u9806\u5E8F\u30FB\u5236\u7D04\u4ED8\u304D\
       \u79FB\u52D5\u30FB\u8CBB\u7528\u6700\u9069\u5316"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationAdvancedProcessQueries.hpp
+    title: "\u9806\u5217\u64CD\u4F5C\u306E\u9006\u50CF\u30FB\u6700\u9069\u533A\u9593\
+      \u5206\u5272\u30FB\u52D5\u7684\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationAdversarialPaths.hpp
+    title: "\u6642\u7CFB\u5217\u76EE\u6A19\u7F6E\u63DB\u30FB\u6575\u5BFE\u7684\u4E26\
+      \u3079\u66FF\u3048\u30FB\u4E21\u7AEF\u8EE2\u9001"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
     title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
       \u679C\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationConstrainedConstructs.hpp
+    title: "\u6307\u5B9A\u6761\u4EF6\u304B\u3089\u306E\u7F6E\u63DB\u69CB\u6210\u30FB\
+      \u5C40\u6240\u4EA4\u63DB\u8A08\u753B"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstraintCounting.hpp
     title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
@@ -27,9 +39,25 @@ data:
     title: "\u7F6E\u63DB\u306E\u5C40\u6240\u89B3\u6E2C\u30FB\u8F9E\u66F8\u9806\u30FB\
       \u5897\u6E1B\u90E8\u5206\u5217\u306E\u69CB\u6210"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationInversionProfiles.hpp
+    title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FB\u5236\u7D04\u4ED8\u304D\u6BD4\u8F03\
+      \u4EA4\u63DB\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationLocalOperationPlans.hpp
     title: "\u5C40\u6240\u4EA4\u63DB\u30FB\u5024\u5909\u5316\u30FB\u63A5\u982D\u8F9E\
       \u6D88\u53BB"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationLocalRearrangementQueries.hpp
+    title: "\u5C40\u6240\u4EA4\u63DB\u30FB\u5FAA\u74B0\u6D88\u53BB\u30FB\u9806\u5E8F\
+      \u306E\u5FA9\u5143\u3068\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationOrbitCounting.hpp
+    title: "\u5C40\u6240\u4EA4\u63DB\u306B\u3088\u308B\u5230\u9054\u7D50\u679C\u3068\
+      \u9806\u5217\u7D71\u8A08\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationRankAndMergePlans.hpp
+    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\
+      \u306B\u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
     title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
@@ -115,6 +143,18 @@ data:
     path: tests/sequence_perm2_04_samples.cpp
     title: tests/sequence_perm2_04_samples.cpp
   - icon: ':warning:'
+    path: tests/sequence_perm2_05.cpp
+    title: tests/sequence_perm2_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_05_samples.cpp
+    title: tests/sequence_perm2_05_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_06.cpp
+    title: tests/sequence_perm2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_06_samples.cpp
+    title: tests/sequence_perm2_06_samples.cpp
+  - icon: ':warning:'
     path: verification/abc332d_row_column_swaps.cpp
     title: verification/abc332d_row_column_swaps.cpp
   _extendedVerifiedWith: []
@@ -180,6 +220,7 @@ data:
   - tests/sequence_perm2_04_samples.cpp
   - tests/daily_fixed_stride_swap_plan.cpp
   - tests/sequence_perm2_01_samples.cpp
+  - tests/sequence_perm2_05.cpp
   - tests/daily_palindrome_adjacent_swaps.cpp
   - tests/daily_sequence_judge_samples.cpp
   - tests/daily_inversion_only_adjacent_swaps.cpp
@@ -187,27 +228,37 @@ data:
   - tests/daily_constrained_adjacent_swaps.cpp
   - tests/sequence_perm2_03_samples.cpp
   - tests/daily_sequence.cpp
+  - tests/sequence_perm2_06_samples.cpp
   - tests/sequence_perm2_04.cpp
   - tests/sequence_perm2_02_samples.cpp
   - tests/daily_palindrome_swap_composition.cpp
   - tests/daily_row_column_swap_distance.cpp
+  - tests/sequence_perm2_05_samples.cpp
   - tests/daily_adjacent_swap_string_distance.cpp
+  - tests/sequence_perm2_06.cpp
   - tests/sequence_perm2_02.cpp
   - daily/string/ConstrainedAdjacentSwaps.hpp
   - daily/string/AdjacentSwapStringDistance.hpp
   - daily/string/PalindromeAdjacentSwaps.hpp
+  - daily/algorithm/PermutationLocalRearrangementQueries.hpp
   - daily/algorithm/PermutationStructuralOptimization.hpp
   - daily/algorithm/PermutationConstructiveProfiles.hpp
+  - daily/algorithm/PermutationAdvancedProcessQueries.hpp
+  - daily/algorithm/PermutationAdversarialPaths.hpp
   - daily/algorithm/PermutationLocalOperationPlans.hpp
+  - daily/algorithm/PermutationConstrainedConstructs.hpp
+  - daily/algorithm/PermutationOrbitCounting.hpp
   - daily/algorithm/PermutationRestrictedMovePlans.hpp
   - daily/algorithm/PermutationConstraintCounting.hpp
   - daily/algorithm/FixedStrideSwapPlan.hpp
   - daily/algorithm/PermutationWeightedCounting.hpp
   - daily/algorithm/PermutationArrangementCounting.hpp
+  - daily/algorithm/PermutationRankAndMergePlans.hpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
   - daily/algorithm/PermutationScheduledTransformations.hpp
   - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
   - daily/algorithm/RowColumnSwapDistance.hpp
+  - daily/algorithm/PermutationInversionProfiles.hpp
   - verification/abc332d_row_column_swaps.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

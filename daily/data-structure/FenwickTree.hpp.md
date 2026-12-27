@@ -36,9 +36,21 @@ data:
     title: "\u533A\u9593\u9577\u3068\u96C6\u7D04\u5024\u3067\u9023\u7D9A\u533A\u9593\
       \u3092\u6570\u3048\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationAdvancedProcessQueries.hpp
+    title: "\u9806\u5217\u64CD\u4F5C\u306E\u9006\u50CF\u30FB\u6700\u9069\u533A\u9593\
+      \u5206\u5272\u30FB\u52D5\u7684\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationAdversarialPaths.hpp
+    title: "\u6642\u7CFB\u5217\u76EE\u6A19\u7F6E\u63DB\u30FB\u6575\u5BFE\u7684\u4E26\
+      \u3079\u66FF\u3048\u30FB\u4E21\u7AEF\u8EE2\u9001"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
     title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
       \u679C\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationConstrainedConstructs.hpp
+    title: "\u6307\u5B9A\u6761\u4EF6\u304B\u3089\u306E\u7F6E\u63DB\u69CB\u6210\u30FB\
+      \u5C40\u6240\u4EA4\u63DB\u8A08\u753B"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstraintCounting.hpp
     title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
@@ -47,9 +59,21 @@ data:
     title: "\u7F6E\u63DB\u306E\u5C40\u6240\u89B3\u6E2C\u30FB\u8F9E\u66F8\u9806\u30FB\
       \u5897\u6E1B\u90E8\u5206\u5217\u306E\u69CB\u6210"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationInversionProfiles.hpp
+    title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FB\u5236\u7D04\u4ED8\u304D\u6BD4\u8F03\
+      \u4EA4\u63DB\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationLocalOperationPlans.hpp
     title: "\u5C40\u6240\u4EA4\u63DB\u30FB\u5024\u5909\u5316\u30FB\u63A5\u982D\u8F9E\
       \u6D88\u53BB"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationLocalRearrangementQueries.hpp
+    title: "\u5C40\u6240\u4EA4\u63DB\u30FB\u5FAA\u74B0\u6D88\u53BB\u30FB\u9806\u5E8F\
+      \u306E\u5FA9\u5143\u3068\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationOrbitCounting.hpp
+    title: "\u5C40\u6240\u4EA4\u63DB\u306B\u3088\u308B\u5230\u9054\u7D50\u679C\u3068\
+      \u9806\u5217\u7D71\u8A08\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationOrderOptimization.hpp
     title: "\u5171\u901A\u306E\u4E26\u3079\u66FF\u3048\u30FB\u53CD\u8EE2\u7D50\u679C\
@@ -58,6 +82,10 @@ data:
     path: daily/algorithm/PermutationOrderQueries.hpp
     title: "\u7F6E\u63DB\u306E\u53CD\u5FA9\u30FB\u9806\u4F4D\u30FB\u533A\u9593\u6574\
       \u5217\u306E\u7167\u4F1A"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationRankAndMergePlans.hpp
+    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\
+      \u306B\u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
     title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
@@ -269,6 +297,18 @@ data:
     path: tests/sequence_perm2_04_samples.cpp
     title: tests/sequence_perm2_04_samples.cpp
   - icon: ':warning:'
+    path: tests/sequence_perm2_05.cpp
+    title: tests/sequence_perm2_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_05_samples.cpp
+    title: tests/sequence_perm2_05_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_06.cpp
+    title: tests/sequence_perm2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_06_samples.cpp
+    title: tests/sequence_perm2_06_samples.cpp
+  - icon: ':warning:'
     path: tests/sequence_text2_15.cpp
     title: tests/sequence_text2_15.cpp
   - icon: ':warning:'
@@ -404,6 +444,7 @@ data:
   - tests/daily_fixed_stride_swap_plan.cpp
   - tests/sequence_perm2_01_samples.cpp
   - tests/daily_standard_structures.cpp
+  - tests/sequence_perm2_05.cpp
   - tests/daily_sequence_judge_samples.cpp
   - tests/sequence_grid2_02.cpp
   - tests/daily_spatial_tools.cpp
@@ -421,6 +462,7 @@ data:
   - tests/daily_sparse_persistent_statistics.cpp
   - tests/daily_manhattan_distance_pairs.cpp
   - tests/daily_offline_dynamic_tree_path_kth.cpp
+  - tests/sequence_perm2_06_samples.cpp
   - tests/offline_distinct_substring_ranges.cpp
   - tests/sequence_perm2_04.cpp
   - tests/active_forest_best_pair.cpp
@@ -429,8 +471,10 @@ data:
   - tests/sequence_text2_15.cpp
   - tests/daily_palindrome_swap_composition.cpp
   - tests/fast_sparse_inversion_edit_index.cpp
+  - tests/sequence_perm2_05_samples.cpp
   - tests/daily_range_queries_and_sets.cpp
   - tests/daily_coverage_and_multisets.cpp
+  - tests/sequence_perm2_06.cpp
   - tests/daily_all_root_tree_inversions.cpp
   - tests/daily_signed_sequence_dp.cpp
   - tests/sequence_perm2_02.cpp
@@ -460,13 +504,18 @@ data:
   - daily/dp/IntervalSumPartitionCount.hpp
   - daily/string/EditableWordSchedules.hpp
   - daily/string/PalindromeRangeCounts.hpp
+  - daily/algorithm/PermutationLocalRearrangementQueries.hpp
   - daily/algorithm/PermutationStructuralOptimization.hpp
   - daily/algorithm/PermutationConstructiveProfiles.hpp
   - daily/algorithm/OfflineRangeInversions.hpp
+  - daily/algorithm/PermutationAdvancedProcessQueries.hpp
   - daily/algorithm/AdjacentTripleRotation.hpp
+  - daily/algorithm/PermutationAdversarialPaths.hpp
   - daily/algorithm/PermutationOrderQueries.hpp
   - daily/algorithm/PermutationLocalOperationPlans.hpp
+  - daily/algorithm/PermutationConstrainedConstructs.hpp
   - daily/algorithm/SubarraySumIndex.hpp
+  - daily/algorithm/PermutationOrbitCounting.hpp
   - daily/algorithm/PermutationOrderOptimization.hpp
   - daily/algorithm/PermutationRestrictedMovePlans.hpp
   - daily/algorithm/PermutationConstraintCounting.hpp
@@ -474,9 +523,11 @@ data:
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
   - daily/algorithm/PermutationWeightedCounting.hpp
   - daily/algorithm/PermutationArrangementCounting.hpp
+  - daily/algorithm/PermutationRankAndMergePlans.hpp
   - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
   - daily/algorithm/SingleElementRelocation.hpp
   - daily/algorithm/ColumnAddRowResetQueries.hpp
+  - daily/algorithm/PermutationInversionProfiles.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -3,6 +3,14 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/CuboidFaceContacts.hpp
+    title: "\u4F53\u7A4D\u306E\u91CD\u306A\u3089\u306A\u3044\u683C\u5B50\u76F4\u65B9\
+      \u4F53\u306E\u63A5\u89E6\u76F8\u624B\u3068\u9762\u7A4D\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/CuboidMultiplicityVolumeProfile.hpp
+    title: "K\u500B\u4EE5\u4E0A\u306E\u76F4\u65B9\u4F53\u3067\u8986\u308F\u308C\u305F\
+      \u7A7A\u9593\u306E\u4F53\u7A4D\u3092\u5168K\u3067\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/geometry/BoxUnionSurfaceArea.hpp
     title: "\u8EF8\u5E73\u884C\u306A3\u6B21\u5143\u76F4\u65B9\u4F53\u306E\u548C\u96C6\
       \u5408\u306E\u8868\u9762\u7A4D"
@@ -12,6 +20,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_curve_and_box.cpp
     title: tests/daily_curve_and_box.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_23.cpp
+    title: tests/sequence_grid2_23.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_23_samples.cpp
+    title: tests/sequence_grid2_23_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -98,8 +112,12 @@ data:
   path: daily/geometry/BoxUnionVolume.hpp
   requiredBy:
   - tests/daily_box_union_surface_area.cpp
+  - tests/sequence_grid2_23_samples.cpp
+  - tests/sequence_grid2_23.cpp
   - tests/daily_curve_and_box.cpp
   - daily/geometry/BoxUnionSurfaceArea.hpp
+  - daily/algorithm/CuboidFaceContacts.hpp
+  - daily/algorithm/CuboidMultiplicityVolumeProfile.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

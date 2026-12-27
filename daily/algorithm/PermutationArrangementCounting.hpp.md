@@ -13,8 +13,32 @@ data:
       \u9593\u548C\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/PermutationAdvancedProcessQueries.hpp
+    title: "\u9806\u5217\u64CD\u4F5C\u306E\u9006\u50CF\u30FB\u6700\u9069\u533A\u9593\
+      \u5206\u5272\u30FB\u52D5\u7684\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationAdversarialPaths.hpp
+    title: "\u6642\u7CFB\u5217\u76EE\u6A19\u7F6E\u63DB\u30FB\u6575\u5BFE\u7684\u4E26\
+      \u3079\u66FF\u3048\u30FB\u4E21\u7AEF\u8EE2\u9001"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationConstrainedConstructs.hpp
+    title: "\u6307\u5B9A\u6761\u4EF6\u304B\u3089\u306E\u7F6E\u63DB\u69CB\u6210\u30FB\
+      \u5C40\u6240\u4EA4\u63DB\u8A08\u753B"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationConstraintCounting.hpp
     title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationInversionProfiles.hpp
+    title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FB\u5236\u7D04\u4ED8\u304D\u6BD4\u8F03\
+      \u4EA4\u63DB\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationOrbitCounting.hpp
+    title: "\u5C40\u6240\u4EA4\u63DB\u306B\u3088\u308B\u5230\u9054\u7D50\u679C\u3068\
+      \u9806\u5217\u7D71\u8A08\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationRankAndMergePlans.hpp
+    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\
+      \u306B\u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
   - icon: ':warning:'
     path: daily/algorithm/PermutationWeightedCounting.hpp
     title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
@@ -37,6 +61,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_perm2_04_samples.cpp
     title: tests/sequence_perm2_04_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_05.cpp
+    title: tests/sequence_perm2_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_05_samples.cpp
+    title: tests/sequence_perm2_05_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_06.cpp
+    title: tests/sequence_perm2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_06_samples.cpp
+    title: tests/sequence_perm2_06_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -203,12 +239,22 @@ data:
   requiredBy:
   - tests/sequence_perm2_03.cpp
   - tests/sequence_perm2_04_samples.cpp
+  - tests/sequence_perm2_05.cpp
   - tests/sequence_perm2_03_samples.cpp
+  - tests/sequence_perm2_06_samples.cpp
   - tests/sequence_perm2_04.cpp
   - tests/sequence_perm2_02_samples.cpp
+  - tests/sequence_perm2_05_samples.cpp
+  - tests/sequence_perm2_06.cpp
   - tests/sequence_perm2_02.cpp
+  - daily/algorithm/PermutationAdvancedProcessQueries.hpp
+  - daily/algorithm/PermutationAdversarialPaths.hpp
+  - daily/algorithm/PermutationConstrainedConstructs.hpp
+  - daily/algorithm/PermutationOrbitCounting.hpp
   - daily/algorithm/PermutationConstraintCounting.hpp
   - daily/algorithm/PermutationWeightedCounting.hpp
+  - daily/algorithm/PermutationRankAndMergePlans.hpp
+  - daily/algorithm/PermutationInversionProfiles.hpp
   timestamp: '2026-12-27 02:17:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

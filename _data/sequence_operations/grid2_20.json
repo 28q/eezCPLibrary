@@ -1,0 +1,134 @@
+[
+  {
+    "id": "border-ray-reversi",
+    "family": "grid",
+    "title": "上端・左端から最初の白石まで黒石を白に変える",
+    "problem": "正方盤の内側を黒、右辺・下辺を白にして開始する。上辺から下へ、または左辺から右へ最初の白石まで黒石を白くする操作を繰り返し、残る黒石数を求める。",
+    "result": "初期値と各操作の残存黒石数。",
+    "path": "daily/algorithm/BorderRayReversi.hpp",
+    "aliases": [
+      "ABC179 F",
+      "Simplified Reversi",
+      "上辺 左辺 挟んで白くする"
+    ]
+  },
+  {
+    "id": "three-ray-queen-path-count",
+    "family": "grid",
+    "title": "壁に遮られる三方向の長い移動で右下に着く経路を数える",
+    "problem": "格子上で右・下・右下へ、壁を通らず好きな正の距離だけ伸びる操作を1手とする。左上から右下へ行く手順数を求める。",
+    "result": "正の指定法での経路数。",
+    "path": "daily/algorithm/ThreeRayQueenPathCount.hpp",
+    "aliases": [
+      "ABC183 E",
+      "Queen on Grid",
+      "三方向クイーン 経路数"
+    ]
+  },
+  {
+    "id": "nested-rectangle-stamp-duel",
+    "family": "grid",
+    "title": "二人が順に長方形を塗るとき残る重みの最適値",
+    "problem": "非負の盤に先手が指定サイズの長方形を一つ塗り、後手が別の指定サイズの長方形を一つ消す。先手は残る総和を最大化し後手は最小化するときの値を求める。",
+    "result": "最適な得点。",
+    "path": "daily/algorithm/NestedRectangleStampDuel.hpp",
+    "aliases": [
+      "ABC228 F",
+      "Stamp Game",
+      "塗る長方形 消す長方形"
+    ]
+  },
+  {
+    "id": "separated-color-rook-counts",
+    "family": "grid",
+    "title": "白黒の飛車が互いを取れない配置を数える",
+    "problem": "長方形盤に同色内で区別しない黒と白の飛車を指定数置く。異色同士が飛車の1手で取り合わない配置数を求める。",
+    "result": "998244353 を法とした配置数。",
+    "path": "daily/algorithm/SeparatedColorRookCounts.hpp",
+    "aliases": [
+      "ABC242 F",
+      "Black and White Rooks",
+      "異色飛車 行列分離"
+    ]
+  },
+  {
+    "id": "signed-row-column-collection",
+    "family": "grid",
+    "title": "負のセルで交差せず行と列の和集合の得点を最大化する",
+    "problem": "整数盤で任意の行と列を選び、その和集合に含まれる値を一度ずつ足す。負のセルの行と列を同時に選ぶことは禁止するとき、最大得点と選択を求める。",
+    "result": "最大得点と選んだ行・列。",
+    "path": "daily/algorithm/SignedRowColumnCollection.hpp",
+    "aliases": [
+      "ABC259 G",
+      "Grid Card Game",
+      "負セル交点禁止 行列選択"
+    ]
+  },
+  {
+    "id": "row-major-wildcard-sort",
+    "family": "grid",
+    "title": "空欄を補い行列を並べ替えて全体を昇順にする",
+    "problem": "非負整数の盤で0は任意の正整数に補える。行全体と列全体をそれぞれ並べ替えた後、行優先に全て非減少とする補完と並べ替えを求める。",
+    "result": "可能なら行順・列順・補完済み盤。不能なら nullopt。",
+    "path": "daily/algorithm/RowMajorWildcardSort.hpp",
+    "aliases": [
+      "ABC277 F",
+      "Sorting a Matrix",
+      "空欄 行順列 列順列"
+    ]
+  },
+  {
+    "id": "mandatory-domino-witness",
+    "family": "grid",
+    "title": "指定セルを必ずドミノで覆う混合敷き詰めを構成する",
+    "problem": "1マス駒でしか覆えないセル、ドミノで必ず覆うセル、自由セルが与えられる。各マスをちょうど1回覆うドミノ・1マス駒の配置を求める。",
+    "result": "可能ならドミノの両端一覧。残りは1マス駒。",
+    "path": "daily/algorithm/MandatoryDominoWitness.hpp",
+    "aliases": [
+      "ABC285 G",
+      "Tatami mandatory cells",
+      "指定セル 必須マッチング"
+    ]
+  },
+  {
+    "id": "down-diagonal-ink-closures",
+    "family": "grid",
+    "title": "下と右下に閉じる塗り足しを数える",
+    "problem": "既に黒いマスを保って任意の床を塗り足す。全ての黒マスの直下・右下も（存在すれば）黒となる完成盤の個数を求める。",
+    "result": "正の指定法での塗り方総数。",
+    "path": "daily/algorithm/DownDiagonalInkClosures.hpp",
+    "aliases": [
+      "ABC311 F",
+      "Yet Another Grid Task",
+      "下斜め閉包 塗り足し"
+    ]
+  },
+  {
+    "id": "single-toggle-component-profile",
+    "family": "grid",
+    "title": "任意の一マスを反転した後の連結成分数を全て求める",
+    "problem": "二値盤に対し、他のマスを保ち一マスだけ0↔1と反転する。1の四近傍連結成分数が各マスの反転によっていくつになるかを求める。",
+    "result": "元の成分数と、各セルを単独反転した場合の成分数の盤。",
+    "path": "daily/algorithm/SingleToggleComponentProfile.hpp",
+    "aliases": [
+      "ABC334 E",
+      "ABC334 G",
+      "Christmas Color Grid",
+      "単点追加削除 成分数分布"
+    ]
+  },
+  {
+    "id": "uncovered-domino-objectives",
+    "family": "grid",
+    "title": "ドミノが覆わないマスの総和・排他的論理和を最大化する",
+    "problem": "整数盤に上下左右の隣接二マスを覆うドミノを重ならないよう任意個置く。覆わなかったセルの総和、または小盤では排他的論理和の最大値を求める。",
+    "result": "選んだ目的での厳密な最大値。",
+    "path": "daily/algorithm/UncoveredDominoObjectives.hpp",
+    "aliases": [
+      "ABC407 D",
+      "ABC407 G",
+      "Domino Covering XOR SUM",
+      "被覆しないマス スコア"
+    ]
+  }
+]
