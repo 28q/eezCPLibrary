@@ -1,0 +1,132 @@
+[
+  {
+    "id": "single-depot-cover-radius",
+    "family": "grid",
+    "title": "配送所を高々一つ増やしたときの最悪配達距離",
+    "problem": "配送所を示す二値盤に対し、空きマス一つまでを配送所に変えた後の、全マスから最寄り配送所までのマンハッタン距離の最大値を最小化する。",
+    "result": "最小半径と、必要なら増設する座標。",
+    "path": "daily/algorithm/SingleDepotCoverRadius.hpp",
+    "aliases": [
+      "Kick Start 2019 Parcels",
+      "単一施設増設 pセンター",
+      "追加 郵便局"
+    ]
+  },
+  {
+    "id": "visited-cell-skip-walk",
+    "family": "grid",
+    "title": "通過済みの連続区間を飛び越える方位命令歩行",
+    "problem": "盤の寸法、出発点と方位命令列に対し、各命令で指定方向の最初の未訪問マスまで飛ぶ。盤外に出ず完走できるかと終点を求める。",
+    "result": "終点。該当方向に未訪問マスがなければ nullopt。",
+    "path": "daily/algorithm/VisitedCellSkipWalk.hpp",
+    "aliases": [
+      "Kick Start 2019 Wiggle Walk",
+      "訪問済みスキップ",
+      "盤上 東西南北 ロボット"
+    ]
+  },
+  {
+    "id": "row-range-rectangle",
+    "family": "grid",
+    "title": "各行の値の振幅が上限内となる最大矩形",
+    "problem": "整数行列と上限 K に対し、含まれる各行で最大値と最小値の差が K 以下となる軸平行部分矩形の最大面積を求める。",
+    "result": "最大面積。行どうしの値の差は制限しない。",
+    "path": "daily/algorithm/RowRangeRectangle.hpp",
+    "aliases": [
+      "Kick Start 2019 Circuit Board",
+      "行ごと 最大 最小 矩形",
+      "厚み 回路基板"
+    ]
+  },
+  {
+    "id": "sightline-elimination-rounds",
+    "family": "grid",
+    "title": "視線上の隣人との比較で同時脱落する競技の総得点",
+    "problem": "正の得点の盤面に対し、上下左右の最寄り生存者の平均より低い参加者を各回同時に脱落させる。誰も脱落しない最終回を含む、生存者の得点和の累計を求める。",
+    "result": "累計と各回の開始時の得点和。",
+    "path": "daily/algorithm/SightlineEliminationRounds.hpp",
+    "aliases": [
+      "Code Jam 2020 Square Dance",
+      "視線 脱落 ダンス",
+      "同時消去 四方向 最近傍"
+    ]
+  },
+  {
+    "id": "supported-letter-assembly",
+    "family": "grid",
+    "title": "すべての下面を支えて色ブロックを積む順序",
+    "problem": "大文字で表された長方形の壁に対し、同じ文字の部分を同時に置き、各マスの直下を床か既設ブロックで支える組立順を求める。",
+    "result": "辞書順最小の組立順。支えが循環するなら nullopt。",
+    "path": "daily/algorithm/SupportedLetterAssembly.hpp",
+    "aliases": [
+      "Kick Start 2020 Stable Wall",
+      "安定した壁 ポリオミノ 支持",
+      "色ブロック 積層順序"
+    ]
+  },
+  {
+    "id": "lipschitz-raise-closure",
+    "family": "grid",
+    "title": "隣同士の高低差を1以内に抑える最少かさ上げ",
+    "problem": "高さの整数盤に対し、マスを1ずつ高くする操作のみで、隣接する全ての高さの差を高々1にする。最少操作数と最終盤を求める。",
+    "result": "一意な最小の最終盤、上昇量の総和。",
+    "path": "daily/algorithm/LipschitzRaiseClosure.hpp",
+    "aliases": [
+      "Kick Start 2021 Rabbit House",
+      "高さの包絡 マンハッタン",
+      "隣接差 かさ上げ"
+    ]
+  },
+  {
+    "id": "double-arm-elbow-plots",
+    "family": "grid",
+    "title": "一方の辺がもう一方の2倍となるL字畑の数",
+    "problem": "二値盤の1の連続列から、同じ端点で直交する2本の線分を選ぶ。両方の長さが2以上で、一方がもう一方のちょうど2倍となる異なる組の数を求める。",
+    "result": "全方向のL字の総数。",
+    "path": "daily/algorithm/DoubleArmElbowPlots.hpp",
+    "aliases": [
+      "Kick Start 2021 L Shaped Plots",
+      "L字 畑 長さ2倍",
+      "二方向 連続長"
+    ]
+  },
+  {
+    "id": "pascal-sum-trail",
+    "family": "grid",
+    "title": "二項係数の和を指定したパスカル三角形の自己回避路",
+    "problem": "整数 N に対し、パスカル三角形の頂点から隣接6方向に進み、同じマスを二度使わず、通る二項係数の総和が N となる500マス以内の道を構成する。",
+    "result": "先頭が (0,0) の座標列。",
+    "path": "daily/algorithm/PascalSumTrail.hpp",
+    "aliases": [
+      "Code Jam 2020 Pascal Walk",
+      "Pascal triangle walk",
+      "二項係数 合計 経路"
+    ]
+  },
+  {
+    "id": "rectangular-hole-survival",
+    "family": "grid",
+    "title": "長方形の穴を避けて右下に到達する確率",
+    "problem": "右か下に等確率で進み、外周で一方しか選べなければ必ずその方向に進むロボットに対し、欠落した長方形を避けて左上から右下へ到達する確率を求める。",
+    "result": "確率の浮動小数近似。",
+    "path": "daily/algorithm/RectangularHoleSurvival.hpp",
+    "aliases": [
+      "Kick Start 2020 Wandering Robot",
+      "矩形穴 歩行 確率",
+      "片方向 落下"
+    ]
+  },
+  {
+    "id": "triangular-painting-duel",
+    "family": "grid",
+    "title": "三角形の部屋で未塗装の隣室を奪い合う二人零和ゲーム",
+    "problem": "辺長 S の三角形を単位三角形の部屋に分けた盤、二人の開始部屋、閉鎖室に対し、交互に空いている隣室へ移動・着色する。動けなければパスし、両者が動けなくなるまでの最適な塗色数の差を求める。",
+    "result": "先手の塗色数から後手の塗色数を引いたミニマックス値。",
+    "path": "daily/algorithm/TriangularPaintingDuel.hpp",
+    "aliases": [
+      "Kick Start 2020 Painters Duel",
+      "三角部屋 色塗り 対戦",
+      "移動不可 パス 面積"
+    ]
+  }
+]

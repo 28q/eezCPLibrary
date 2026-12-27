@@ -1,0 +1,132 @@
+[
+  {
+    "id": "fertile-pyramid-inventory",
+    "family": "grid",
+    "title": "上下両向きの中身が埋まった三角畑を数える",
+    "problem": "二値盤の1だけでできる高さ2以上の二等辺三角形を数える。頂点から1段進むごとに、連続する底辺の幅は2マス増える。上向きと下向きを区別する。",
+    "result": "頂点が上の個数と、頂点が下の個数。",
+    "path": "daily/algorithm/FertilePyramidInventory.hpp",
+    "aliases": [
+      "LC2088",
+      "Count Fertile Pyramids in a Land",
+      "逆ピラミッド 畑 数"
+    ]
+  },
+  {
+    "id": "axis-corner-triangle-count",
+    "family": "grid",
+    "title": "印三つからできる軸に平行な直角三角形を数える",
+    "problem": "印のうち一つを直角の頂点、残り一つをその行上、もう一つを列上に選んでできる異なる直角三角形の数を求める。三点は隣接していなくてよい。",
+    "result": "全三角形の個数。",
+    "path": "daily/algorithm/AxisCornerTriangleCount.hpp",
+    "aliases": [
+      "LC3128",
+      "Right Triangles marked cells",
+      "同じ行と列 直角三角形"
+    ]
+  },
+  {
+    "id": "overlay-island-containment",
+    "family": "grid",
+    "title": "二枚の地図で陸地成分が丸ごと載っているかを調べる",
+    "problem": "同じ形の二値地図を重ねる。二枚目の各四連結な島について、一枚目の一つの島に完全に含まれるかと、対応する陸地の個数を求める。",
+    "result": "二枚目の成分ごとの代表セル・面積・重なる面積。面積と重なりが等しければ包含。",
+    "path": "daily/algorithm/OverlayIslandContainment.hpp",
+    "aliases": [
+      "LC1905",
+      "Count Sub Islands",
+      "島の包含 二枚の地図"
+    ]
+  },
+  {
+    "id": "strict-grid-peak-search",
+    "family": "grid",
+    "title": "隣接値が異なる盤から一つの厳密ピークを探す",
+    "problem": "辺で接する二セルの値が常に異なる整数盤から、盤内の全ての四近傍より厳密に大きいセルを一つ求める。盤外には値がない。",
+    "result": "ピーク座標。空なら nullopt。",
+    "path": "daily/algorithm/StrictGridPeakSearch.hpp",
+    "aliases": [
+      "LC1901",
+      "Find a Peak Element II",
+      "二次元 ピーク探索 二分"
+    ]
+  },
+  {
+    "id": "ordered-matrix-rank-index",
+    "family": "grid",
+    "title": "行・列が整列した行列から重複を含む第 K 要素と順位区間を引く",
+    "problem": "各行・各列が昇順の整数行列から重複も別に数える第 K 小値と、その値が占める順位の区間を求める。",
+    "result": "第K小値と、その値未満・以下の個数。",
+    "path": "daily/algorithm/OrderedMatrixRankIndex.hpp",
+    "aliases": [
+      "LC378",
+      "Kth Smallest Element in a Sorted Matrix",
+      "行列 選択 重複順位"
+    ]
+  },
+  {
+    "id": "cat-mouse-food-race",
+    "family": "grid",
+    "title": "壁迷路のネコとネズミで期限内の餌到達を強制できるか判定する",
+    "problem": "ネズミとネコが交互に、壁を越えずに縦横一直線へそれぞれの上限まで移動する。停止も可。ネコに捕まるかネコが先に餌へ着けば敗北。ネズミ先手で、相手のどの応手に対しても餌に着ける最少の総手数を求める。",
+    "result": "強制できる最少総手数。永久に逃げるだけの場合も −1。",
+    "path": "daily/algorithm/CatMouseFoodRace.hpp",
+    "aliases": [
+      "LC1728",
+      "Cat and Mouse II",
+      "猫とねずみ ゲーム 期限付き逆解析"
+    ]
+  },
+  {
+    "id": "fire-shelter-departure",
+    "family": "grid",
+    "title": "広がる火を避けて避難所へ着ける最遅の出発を求める",
+    "problem": "火は毎分四近傍に広がり、壁を通らない。出発を遅らせてから毎分一歩ずつ避難所へ進む。通常のマスでは火より先に去り、避難所だけ同着を許すとき、最も長く待てる時間を求める。",
+    "result": "到達不可能・有限の最遅時間・任意時間待てる場合を区別。",
+    "path": "daily/algorithm/FireShelterDeparture.hpp",
+    "aliases": [
+      "LC2258",
+      "Escape the Spreading Fire",
+      "火事 安全地帯 同着待ち時間"
+    ]
+  },
+  {
+    "id": "straight-archipelago-spanning",
+    "family": "grid",
+    "title": "全ての島を長さ二以上の直線橋で最小総距離に結ぶ",
+    "problem": "陸の四連結成分を島とする。橋は同じ行か列の二島間の海だけをまっすぐ通り、少なくとも2マスの海を渡る。交差地点で乗り換えない条件で全島を結ぶ橋の最少総長と実際の橋を求める。",
+    "result": "最少総長と陸側両端の列。連結不能なら nullopt。",
+    "path": "daily/algorithm/StraightArchipelagoSpanning.hpp",
+    "aliases": [
+      "BOJ17472",
+      "Making Bridges 2",
+      "列島 直線橋 最小全域木"
+    ]
+  },
+  {
+    "id": "rolling-stone-chutes",
+    "family": "grid",
+    "title": "固定壁と丸石のある落石盤に列から石を追加する",
+    "problem": "指定した列の上端から石を落とす。下が空なら落ち、下が固定壁か盤外なら止まる。下が丸石なら横と斜め下が空いている側へ左優先で転がる。各投入後の停止位置と盤面を求める。",
+    "result": "一個ごとの停止位置、投入口が塞がった場合は nullopt、現在盤。",
+    "path": "daily/algorithm/RollingStoneChutes.hpp",
+    "aliases": [
+      "BOJ3025",
+      "Throwing Stones",
+      "落石 斜面 経路キャッシュ"
+    ]
+  },
+  {
+    "id": "city-store-subset-median",
+    "family": "grid",
+    "title": "残す店舗を選び全住宅から最寄り店までの距離和を最小化する",
+    "problem": "住宅と店舗候補の格子座標、残す店舗数 K に対し、各住宅から最寄りの選択店舗までのマンハッタン距離の総和を最小化する。",
+    "result": "最小距離和と、選んだ店舗の入力番号。",
+    "path": "daily/algorithm/CityStoreSubsetMedian.hpp",
+    "aliases": [
+      "BOJ15686",
+      "Chicken Delivery",
+      "都市 店舗閉鎖 最寄り距離和"
+    ]
+  }
+]
