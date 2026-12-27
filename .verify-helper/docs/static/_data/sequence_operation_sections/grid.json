@@ -40,7 +40,10 @@
       "component-boundary-recolor",
       "painted-skyline-boundary-score",
       "two-region-palette-repaint",
-      "axis-stroke-overlap-count"
+      "axis-stroke-overlap-count",
+      "line-flip-uniform-rectangle",
+      "distinct-black-rectangle-outcomes",
+      "binary-retiling-cost"
     ]
   },
   {
@@ -91,7 +94,11 @@
       "dihedral-patch-enlargement",
       "transparent-dot-folds",
       "infinite-neighborhood-image",
-      "schematic-number-contacts"
+      "schematic-number-contacts",
+      "nonempty-line-projection",
+      "quadrant-half-turn-stream",
+      "swapped-transpose-matrix-view",
+      "cross-diagonal-swap-layout"
     ]
   },
   {
@@ -187,7 +194,16 @@
       "suffix-command-survival",
       "row-hold-climbing-routes",
       "turning-tube-letter-trace",
-      "periodic-blizzard-crossing"
+      "periodic-blizzard-crossing",
+      "splitter-mirror-illumination",
+      "run-bounded-heat-route",
+      "arrow-slope-hiking-trail",
+      "turning-cost-maze-corridor",
+      "one-tunnel-saving-histogram",
+      "wildcard-monotone-trail-union",
+      "forward-knight-arrangements",
+      "ordered-digit-field-route",
+      "upward-activation-grid-route"
     ]
   },
   {
@@ -249,7 +265,8 @@
       "finite-manhattan-territories",
       "asteroid-sight-stations",
       "forest-edge-sight-profile",
-      "rock-shelf-sand-fill"
+      "rock-shelf-sand-fill",
+      "stacked-brick-supports"
     ]
   },
   {
@@ -290,7 +307,8 @@
       "rectangle-minimum-cut-reward",
       "two-by-two-pattern-tiling",
       "removable-divider-square-hole",
-      "parallel-rectangle-section-cuts"
+      "parallel-rectangle-section-cuts",
+      "square-full-side-contact-limit"
     ]
   },
   {
@@ -357,7 +375,14 @@
       "orthogonal-grid-graph-layout",
       "two-type-neighbor-happiness",
       "few-monotone-path-canvas",
-      "crowding-seat-equilibrium"
+      "crowding-seat-equilibrium",
+      "collinear-resonance-marks",
+      "complementary-pin-profiles",
+      "rook-pawn-separation-capacity",
+      "equal-score-path-completion",
+      "unequal-neighbor-rank-canvas",
+      "no-monochrome-corners-palette",
+      "box-lattice-triangle-area"
     ]
   },
   {
@@ -427,7 +452,9 @@
       "cascading-flash-raster",
       "two-phase-torus-traffic",
       "lattice-rope-trace",
-      "rotating-preference-crowd"
+      "rotating-preference-crowd",
+      "warehouse-box-chain-replay",
+      "nested-direction-keypad-costs"
     ]
   },
   {
@@ -495,7 +522,9 @@
       "sliding-distinct-value-gap",
       "square-area-bisector",
       "monotone-digit-path-interval",
-      "empty-band-galaxy-distances"
+      "empty-band-galaxy-distances",
+      "point-quota-bounding-rectangle",
+      "scaled-disk-lattice-count"
     ]
   },
   {
@@ -514,7 +543,8 @@
       "board-dictionary-words",
       "disjoint-letter-permutation-completions",
       "weighted-word-subgrid-density",
-      "dual-scan-pattern-coverage"
+      "dual-scan-pattern-coverage",
+      "mirror-row-letter-selection"
     ]
   }
 ]
