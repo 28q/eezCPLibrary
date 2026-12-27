@@ -136,6 +136,11 @@ data:
     title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
       \u4E26\u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
   - icon: ':warning:'
+    path: daily/algorithm/PrefixTwoDrawMaximum.hpp
+    title: "\u5404\u63A5\u982D\u8F9E\u304B\u3089\u5FA9\u5143\u62BD\u51FA\u3057\u305F\
+      \u4E8C\u5024\u306E\u6700\u5927\u5024\u306E\u671F\u5F85\u5024\u3092\u6C42\u3081\
+      \u308B"
+  - icon: ':warning:'
     path: daily/algorithm/RatedIntervalIncrementBatch.hpp
     title: "\u73FE\u5728\u5024\u304C\u6307\u5B9A\u5E2F\u57DF\u306B\u5165\u308B\u3068\
       \u6607\u683C\u3059\u308B\u66F4\u65B0\u306E\u4E00\u62EC\u9069\u7528"
@@ -148,6 +153,10 @@ data:
     title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\u5165\
       \u3059\u308B\u6700\u5C0F\u56DE\u6570"
   - icon: ':warning:'
+    path: daily/algorithm/SubarrayDistinctSquareProfile.hpp
+    title: "\u5404\u53F3\u7AEF\u3067\u533A\u9593\u306E\u76F8\u7570\u5024\u6570\u306E\
+      \u4E8C\u4E57\u3092\u5408\u8A08\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/SubarrayResidueEndingSums.hpp
     title: "\u5168\u533A\u9593\u306E\u8981\u7D20\u548C\u306E\u5270\u4F59\u3092\u53F3\
       \u7AEF\u5225\u306B\u5408\u8A08\u3059\u308B"
@@ -155,6 +164,14 @@ data:
     path: daily/algorithm/SubarraySumIndex.hpp
     title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
       \u7D71\u8A08"
+  - icon: ':warning:'
+    path: daily/algorithm/SubsequenceEndpointOrderCounts.hpp
+    title: "\u90E8\u5206\u5217\u306E\u4E21\u7AEF\u306E\u5927\u5C0F\u95A2\u4FC2\u5225\
+      \u306B\u9078\u629E\u6570\u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/ThirdPrefixPointIndex.hpp
+    title: "\u70B9\u4EE3\u5165\u5F8C\u306E\u4E00\u6B21\u30FB\u4E8C\u6B21\u30FB\u4E09\
+      \u6B21\u7D2F\u7A4D\u548C\u3092\u307E\u3068\u3081\u3066\u6C42\u3081\u308B"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/OfflineDistinctCount.hpp
     title: "\u9759\u7684\u533A\u9593\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570"
@@ -382,6 +399,18 @@ data:
     path: tests/sequence_transforms/range2_35.cpp
     title: tests/sequence_transforms/range2_35.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_38.cpp
+    title: tests/sequence_transforms/range2_38.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_40.cpp
+    title: tests/sequence_transforms/range2_40.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_42.cpp
+    title: tests/sequence_transforms/range2_42.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_43.cpp
+    title: tests/sequence_transforms/range2_43.cpp
+  - icon: ':warning:'
     path: tests/single_element_relocation.cpp
     title: tests/single_element_relocation.cpp
   _extendedVerifiedWith:
@@ -518,6 +547,7 @@ data:
   - daily/algorithm/PermutationAdditionalStatistics.hpp
   - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
   - daily/algorithm/PermutationOrbitCounting.hpp
+  - daily/algorithm/ThirdPrefixPointIndex.hpp
   - daily/algorithm/PermutationDynamicSortability.hpp
   - daily/algorithm/OfflineRangeInversions.hpp
   - daily/algorithm/PermutationConstraintCounting.hpp
@@ -525,6 +555,7 @@ data:
   - daily/algorithm/PermutationAdversarialPaths.hpp
   - daily/algorithm/PermutationStatisticalCounts.hpp
   - daily/algorithm/PermutationOrderQueries.hpp
+  - daily/algorithm/PrefixTwoDrawMaximum.hpp
   - daily/algorithm/PermutationConstrainedSortingCosts.hpp
   - daily/algorithm/PermutationStructuralOptimization.hpp
   - daily/algorithm/PermutationRestrictedMovePlans.hpp
@@ -545,6 +576,8 @@ data:
   - daily/algorithm/SubarraySumIndex.hpp
   - daily/algorithm/PermutationEndpointObjectives.hpp
   - daily/algorithm/AdjacentTripleRotation.hpp
+  - daily/algorithm/SubarrayDistinctSquareProfile.hpp
+  - daily/algorithm/SubsequenceEndpointOrderCounts.hpp
   - daily/algorithm/PermutationLocalRearrangementQueries.hpp
   - daily/algorithm/PermutationInversionProfiles.hpp
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
@@ -575,7 +608,11 @@ data:
   - tests/daily_adjacent_triple_rotation.cpp
   - tests/daily_spatial_tools.cpp
   - tests/daily_interval_majority_mo.cpp
+  - tests/sequence_transforms/range2_38.cpp
+  - tests/sequence_transforms/range2_40.cpp
+  - tests/sequence_transforms/range2_43.cpp
   - tests/sequence_transforms/range2_27.cpp
+  - tests/sequence_transforms/range2_42.cpp
   - tests/sequence_transforms/range2_28.cpp
   - tests/sequence_transforms/range2_35.cpp
   - tests/sequence_perm2_02_samples.cpp

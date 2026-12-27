@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-three-color-pair-distance",
+    "family": "multiset",
+    "title": "同色ペアは無料、異色ペアは値の差を払うときの全員のペア分けを最小費用にする",
+    "problem": "偶数個の品に三色のいずれかと数値が付く。全品を二個組にし、同色なら費用0、異色なら値の絶対差を払う。",
+    "result": "全ペアの最小合計費用を返す",
+    "path": "daily/algorithm/ThreeColorPairDistance.hpp",
+    "aliases": [
+      "ARC121 B RGB Matching",
+      "free same-color pairs distance other colors",
+      "三色ペア 異色だけ距離"
+    ]
+  },
+  {
+    "id": "bag-third-color-ball-conversions",
+    "family": "multiset",
+    "title": "異色二球を第三色二球に変え、色ごとの単色化最短回数を求める",
+    "problem": "三色の球の個数が与えられる。一手で異なる二色から一球ずつ取り、残り一色の球二個に変える。",
+    "result": "各色を最終色にする最短手数を返し、不可能な色は解なしとする",
+    "path": "daily/algorithm/ThirdColorBallConversions.hpp",
+    "aliases": [
+      "ARC128 B Balls of Three Colors",
+      "replace two distinct colors with third",
+      "三色の球 異色二個 単色化 最少操作"
+    ]
+  },
+  {
+    "id": "bag-maximum-divisibility-antichain-members",
+    "family": "multiset",
+    "title": "1から2Mの候補集合からM個の非整除集合に参加できる各要素を判定する",
+    "problem": "区間 $[1,2M]$ 内の異なる候補整数が与えられる。どの二要素も一方が他方の倍数でない $M$ 個の集合を、候補から選ぶ。",
+    "result": "各元要素について、その要素を含むそのような集合が存在するかを返す",
+    "path": "daily/algorithm/MaximumDivisibilityAntichainMembers.hpp",
+    "aliases": [
+      "ARC141 D Non-divisible Set",
+      "which values lie in maximum divisibility antichain",
+      "非整除集合 最大反鎖 各要素参加可否"
+    ]
+  },
+  {
+    "id": "bag-modular-draft-equality-game",
+    "family": "multiset",
+    "title": "交互に数を取るドラフトで後手が両者の合計を法Mで一致させられるか判定する",
+    "problem": "偶数枚の公開整数カードを先手と後手が一枚ずつ交互に選んで取り切る。両者の合計の剰余が等しいと後手の勝ち、それ以外は先手の勝ち。",
+    "result": "最善手どうしで後手が勝てるかを返す",
+    "path": "daily/algorithm/ModularDraftEqualityGame.hpp",
+    "aliases": [
+      "ARC148 D mod M Game",
+      "modular draft equal sums perfect play",
+      "公開カード ドラフト 合計剰余一致 勝敗"
+    ]
+  },
+  {
+    "id": "bag-divisible-increment-pair",
+    "family": "multiset",
+    "title": "二つの正整数に加算し、後者が前者の倍数となる最小総増加量を求める",
+    "problem": "正整数 $A,B$ にそれぞれ任意の非負整数を足す。二つ目を一つ目の正の倍数にしたい。",
+    "result": "最小の総増加量と二数それぞれの増加量を返す",
+    "path": "daily/algorithm/DivisibleIncrementPair.hpp",
+    "aliases": [
+      "ARC150 B Make Divisible",
+      "minimum additions make multiple",
+      "二整数 加算 倍数化 切上げ商の区間"
+    ]
+  },
+  {
+    "id": "bag-reciprocal-triple-extrema",
+    "family": "multiset",
+    "title": "三要素の和を積で割った有理値の最小・最大を丸めず求める",
+    "problem": "非零整数列から異なる三添字を選び、値 $(x+y+z)/(xyz)$ を評価する。",
+    "result": "最小・最大の両方を既約分数と実現添字で返す",
+    "path": "daily/algorithm/ReciprocalTripleExtrema.hpp",
+    "aliases": [
+      "ARC158 B Sum-Product Ratio",
+      "triple pairwise reciprocals rational extrema",
+      "三数の和を積で割る 厳密分数 極値"
+    ]
+  },
+  {
+    "id": "bag-three-pair-product-bound",
+    "family": "multiset",
+    "title": "三つの積のすべてが上限以下になる正整数の順序三つ組を数える",
+    "problem": "正整数三つ組 $(x,y,z)$ のそれぞれの二要素積が、すべて $N$ 以下であるものを数える。順番を区別し、等値も許す。",
+    "result": "条件を満たす総数を指定法で返す",
+    "path": "daily/algorithm/ThreePairProductBound.hpp",
+    "aliases": [
+      "ARC160 B Triple Pair",
+      "number of ordered triples all pair products bounded",
+      "三組の積上限 順序付き三つ組 個数"
+    ]
+  },
+  {
+    "id": "bag-editable-endpoint-quorum",
+    "family": "multiset",
+    "title": "自由に動かせる左右端の間に指定人数を収める最少単位変更費を求める",
+    "problem": "二つの初期端点 $L,R$ と、参加者ごとの整数位置がある。どの参加者・端点も一回で左右に1動かせる。少なくとも $M$ 人の位置を最終の閉区間内に収めたい。",
+    "result": "最少変更費と、参加者を動かさずにそれを達成する実現端点を返す",
+    "path": "daily/algorithm/EditableEndpointQuorum.hpp",
+    "aliases": [
+      "ARC163 B Favorite Game",
+      "adjust two interval endpoints capture quorum",
+      "左右端を動かし M個を含める 最小変更"
+    ]
+  },
+  {
+    "id": "bag-compulsory-card-flip-draft",
+    "family": "multiset",
+    "title": "一枚反転してから他方が任意の一枚を得る公開カードゲームの最適得点を求める",
+    "problem": "各カードは両面に整数を持ち、すべて指定の面から始まる。最小化側が残る一枚を必ず裏返し、最大化側が任意の一枚を取り、現在の表の整数を得る。全カードで繰り返す。",
+    "result": "双方最善での最大化側の合計得点を返す",
+    "path": "daily/algorithm/CompulsoryCardFlipDraft.hpp",
+    "aliases": [
+      "ARC164 C Reversible Card Game",
+      "forced flip then take minimax score",
+      "二面カード 反転後に選択 最適得点"
+    ]
+  },
+  {
+    "id": "bag-movable-ballot-lead-traces",
+    "family": "multiset",
+    "title": "一票だけを好きな位置に挿せる開票で、途中優勢の発表列の種類数を求める",
+    "problem": "A票・B票が固定順に並び、もう一枚だけ自由な位置に挿入できる。開票ごとにA優勢、B優勢、同点のどれかを発表する。",
+    "result": "挿入位置をすべて変えたときの相異なる発表列の数を返す",
+    "path": "daily/algorithm/MovableBallotLeadTraces.hpp",
+    "aliases": [
+      "ARC172 C Election",
+      "distinct lead traces insert one ballot",
+      "一票の順番 開票速報 優勢列の種類"
+    ]
+  },
+  {
+    "id": "bag-four-balanced-named-teams",
+    "family": "multiset",
+    "title": "四つの名前付き非空チームに分け、二組それぞれの戦力を一致させる割当数を求める",
+    "problem": "各人は正の整数戦力を持つ。全員を四つの区別する非空チームに配り、AとBの戦力合計、CとDの戦力合計をそれぞれ等しくする。",
+    "result": "条件を満たす割当数を指定法で返す",
+    "path": "daily/algorithm/FourBalancedNamedTeams.hpp",
+    "aliases": [
+      "ARC214 C Divide into 4 Teams",
+      "four labeled teams two balance conditions",
+      "四チーム 二組等和 割当数"
+    ]
+  },
+  {
+    "id": "bag-diminishing-attraction-harvest",
+    "family": "multiset",
+    "title": "選んだ在庫の価値が一つ減る手を予算回数だけ行い最大評価を得る",
+    "problem": "各種類の現在価値は非負整数。一手で任意の正価値の種類を選び、現在価値を得てその種類の価値を1減らす。手数は高々 $K$ とする。",
+    "result": "最大獲得額と、元の各種類に使った手数を返す",
+    "path": "daily/algorithm/DiminishingAttractionHarvest.hpp",
+    "aliases": [
+      "ABC216 E Amusement Park",
+      "LC1648 Sell Diminishing-Valued Colored Balls",
+      "減価 在庫の切売り 最大評価"
+    ]
+  }
+]

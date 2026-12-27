@@ -32,6 +32,10 @@ data:
     title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
       \u5FA9\u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
   - icon: ':warning:'
+    path: daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
+    title: "\u8F9E\u66F8\u306B\u3088\u308B\u7BC4\u56F2\u7DE8\u96C6\u30FB\u93E1\u533A\
+      \u9593\u306E\u4E00\u62EC\u53CD\u8EE2\u30FB\u8A9E\u306E\u4E8C\u5206\u62BD\u51FA"
+  - icon: ':warning:'
     path: daily/string/GrammarPatternOccurrences.hpp
     title: "\u9023\u7D50\u6587\u6CD5\u3067\u5727\u7E2E\u3055\u308C\u305F\u5217\u306E\
       \u30D1\u30BF\u30FC\u30F3\u51FA\u73FE\u6570"
@@ -39,6 +43,10 @@ data:
     path: daily/string/GreedyPartitionAndMirrorPrograms.hpp
     title: "1\u5B57\u7DE8\u96C6\u5F8C\u306E\u8CAA\u6B32\u5206\u5272\u30FB\u96A3\u63A5\
       \u6D88\u53BB\u30FB\u4E8C\u8A9E\u56DE\u6587"
+  - icon: ':warning:'
+    path: daily/string/IntervalAndInventoryWordRepairs.hpp
+    title: "\u533A\u9593\u53CD\u8EE2\u30FB\u5728\u5EAB\u306E\u5076\u5947\u30FB\u7834\
+      \u68C4\u4E88\u7B97\u3054\u3068\u306E\u8A9E\u7247\u6570"
   - icon: ':warning:'
     path: daily/string/LeftmostWordCancellation.hpp
     title: "\u56FA\u5B9A\u8A9E\u306E\u5DE6\u7AEF\u51FA\u73FE\u3092\u7E70\u308A\u8FD4\
@@ -66,6 +74,10 @@ data:
   - icon: ':warning:'
     path: daily/string/ShortestCommonSuperstring.hpp
     title: "\u6700\u77ED\u5171\u901A\u8D85\u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: daily/string/StructuredWordRepairsAndRepetitionQueries.hpp
+    title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u8A9E\u306E\u7167\u5408\
+      \u30FB\u898F\u5247\u3092\u6E80\u305F\u3059\u8A9E\u7247\u306E\u8A08\u6570"
   - icon: ':warning:'
     path: daily/string/WildcardEmbeddingsAndShuffles.hpp
     title: "\u7A74\u57CB\u3081\u30FB\u90E8\u5206\u5217\u8FFD\u8A18\u30FB\u4E00\u533A\
@@ -170,6 +182,24 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_27_samples.cpp
     title: tests/sequence_text2_27_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_37.cpp
+    title: tests/sequence_text2_37.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_37_samples.cpp
+    title: tests/sequence_text2_37_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_38.cpp
+    title: tests/sequence_text2_38.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_38_samples.cpp
+    title: tests/sequence_text2_38_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_39.cpp
+    title: tests/sequence_text2_39.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_39_samples.cpp
+    title: tests/sequence_text2_39_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -223,6 +253,7 @@ data:
   - daily/string/WordTrainAndFrontier.hpp
   - daily/string/PlacedPatternsAndDyckChoices.hpp
   - daily/string/GrammarPatternOccurrences.hpp
+  - daily/string/StructuredWordRepairsAndRepetitionQueries.hpp
   - daily/string/EditableWordSchedules.hpp
   - daily/string/WildcardEmbeddingsAndShuffles.hpp
   - daily/string/RunLengthPatternMatching.hpp
@@ -230,6 +261,8 @@ data:
   - daily/string/LeftmostWordCancellation.hpp
   - daily/string/BoundariesAndLetterWindows.hpp
   - daily/string/ShortestCommonSuperstring.hpp
+  - daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
+  - daily/string/IntervalAndInventoryWordRepairs.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
   - daily/string/LetterFrequencyEditProfiles.hpp
   - daily/string/WordPrefixesAndCopyEdits.hpp
@@ -237,10 +270,13 @@ data:
   - daily/string/WordSplicesAndFactors.hpp
   - daily/string/RunLengthIndex.hpp
   - tests/sequence_text2_27_samples.cpp
+  - tests/sequence_text2_38.cpp
   - tests/daily_text_structure.cpp
+  - tests/sequence_text2_37.cpp
   - tests/sequence_text2_26_samples.cpp
   - tests/sequence_text2_22_samples.cpp
   - tests/daily_suffix_front_rotation_walks.cpp
+  - tests/sequence_text2_38_samples.cpp
   - tests/sequence_text2_15.cpp
   - tests/daily_one_interval_rearrangement.cpp
   - tests/sequence_text2_03_samples.cpp
@@ -252,17 +288,20 @@ data:
   - tests/sequence_text2_12_samples.cpp
   - tests/sequence_text2_20.cpp
   - tests/daily_text_toolbox.cpp
+  - tests/sequence_text2_37_samples.cpp
   - tests/sequence_text2_19_samples.cpp
   - tests/daily_string.cpp
   - tests/sequence_text2_10_samples.cpp
   - tests/sequence_text2_10.cpp
   - tests/daily_run_length_index.cpp
   - tests/sequence_text2_20_samples.cpp
+  - tests/sequence_text2_39_samples.cpp
   - tests/sequence_text2_12.cpp
   - tests/daily_text_grammar_and_packing.cpp
   - tests/sequence_text2_27.cpp
   - tests/sequence_text2_16.cpp
   - tests/sequence_text2_19.cpp
+  - tests/sequence_text2_39.cpp
   - tests/sequence_text2_03.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

@@ -37,6 +37,11 @@ data:
     title: "\u4E0B\u308A\u9053\u8DEF\u3068\u5404\u99C5\u304B\u3089\u306E\u76F4\u884C\
       \u5E30\u9084\u8DEF\u306E\u904B\u8CC3\u66F4\u65B0"
   - icon: ':warning:'
+    path: daily/algorithm/EditableHistogramStrokeCost.hpp
+    title: "\u9AD8\u3055\u5909\u66F4\u3092 K \u5217\u307E\u3067\u8A31\u3057\u3066\u30D2\
+      \u30B9\u30C8\u30B0\u30E9\u30E0\u306E\u6A2A\u5857\u308A\u56DE\u6570\u3092\u6700\
+      \u5C0F\u5316\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/EqualExtremeThreeBlockCuts.hpp
     title: "\u5DE6\u53F3\u306E\u6700\u5927\u5024\u3068\u4E2D\u592E\u306E\u6700\u5C0F\
       \u5024\u304C\u63C3\u3046\u4E09\u5206\u5272\u3092\u5217\u6319\u3059\u308B"
@@ -52,6 +57,10 @@ data:
     path: daily/algorithm/FirstRoadPrefixForStationBand.hpp
     title: "\u9023\u756A\u306E\u5168\u99C5\u9593\u3092\u884C\u304D\u6765\u3067\u304D\
       \u308B\u6700\u521D\u306E\u9053\u8DEF\u958B\u901A\u6642\u70B9"
+  - icon: ':warning:'
+    path: daily/algorithm/MaximumSignedSubarrayMinProduct.hpp
+    title: "\u533A\u9593\u6700\u5C0F\u5024\u3068\u533A\u9593\u548C\u306E\u7A4D\u304C\
+      \u6700\u5927\u306B\u306A\u308B\u533A\u9593\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/MaximumStrictIntervalCrossings.hpp
     title: "\u771F\u306B\u4EA4\u5DEE\u3059\u308B\u65E2\u77E5\u533A\u9593\u304C\u6700\
@@ -307,6 +316,12 @@ data:
     path: tests/sequence_transforms/range2_36.cpp
     title: tests/sequence_transforms/range2_36.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_40.cpp
+    title: tests/sequence_transforms/range2_40.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_44.cpp
+    title: tests/sequence_transforms/range2_44.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/batch2_21.cpp
     title: tests/sequence_transport/batch2_21.cpp
   - icon: ':warning:'
@@ -453,7 +468,9 @@ data:
   - benchmarks/rectangle_intersection_components.cpp
   - benchmarks/dominance_downset.cpp
   - benchmarks/two_resource_order.cpp
+  - daily/algorithm/EditableHistogramStrokeCost.hpp
   - daily/algorithm/AlternatingDepthSubtreeCredits.hpp
+  - daily/algorithm/MaximumSignedSubarrayMinProduct.hpp
   - daily/algorithm/PreorderBandNearestLeaf.hpp
   - daily/algorithm/NandFoldSubarrayIndex.hpp
   - daily/algorithm/SignedIntervalHitRewards.hpp
@@ -500,6 +517,8 @@ data:
   - tests/daily_text_edits_and_ladders.cpp
   - tests/daily_clamped_walk.cpp
   - tests/rectangle_intersection_components.cpp
+  - tests/sequence_transforms/range2_40.cpp
+  - tests/sequence_transforms/range2_44.cpp
   - tests/sequence_transforms/range2_30.cpp
   - tests/sequence_transforms/range2_26.cpp
   - tests/sequence_transforms/range2_16.cpp

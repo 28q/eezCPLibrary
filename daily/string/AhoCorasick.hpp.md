@@ -19,6 +19,10 @@ data:
     title: "\u672A\u767B\u9332\u8A9E\u3092\u8FFD\u52A0\u30FB\u524A\u9664\u3067\u304D\
       \u308B\u8F9E\u66F8\u306E\u90E8\u5206\u6587\u5B57\u5217\u7167\u5408"
   - icon: ':warning:'
+    path: daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
+    title: "\u8F9E\u66F8\u306B\u3088\u308B\u7BC4\u56F2\u7DE8\u96C6\u30FB\u93E1\u533A\
+      \u9593\u306E\u4E00\u62EC\u53CD\u8EE2\u30FB\u8A9E\u306E\u4E8C\u5206\u62BD\u51FA"
+  - icon: ':warning:'
     path: daily/string/GappedPattern.hpp
     title: "\u6587\u5B57\u30D6\u30ED\u30C3\u30AF\u3092\u6307\u5B9A\u7BC4\u56F2\u306E\
       \u9593\u9694\u3067\u3064\u306A\u3050\u7167\u5408"
@@ -91,6 +95,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_25_samples.cpp
     title: tests/sequence_text2_25_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_38.cpp
+    title: tests/sequence_text2_38.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_38_samples.cpp
+    title: tests/sequence_text2_38_samples.cpp
   - icon: ':warning:'
     path: tests/weighted_aho_corasick.cpp
     title: tests/weighted_aho_corasick.cpp
@@ -224,6 +234,7 @@ data:
   - daily/string/BoundariesAndLetterWindows.hpp
   - daily/string/DynamicDictionaryOccurrences.hpp
   - daily/string/MinimumPatternWindow.hpp
+  - daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
   - daily/string/GappedPattern.hpp
   - daily/string/DictionarySegmentation.hpp
   - daily/string/WordPrefixesAndCopyEdits.hpp
@@ -233,7 +244,9 @@ data:
   - tests/daily_minimum_pattern_window.cpp
   - tests/fixed_string_operations_06.cpp
   - tests/fixed_string_operations_10.cpp
+  - tests/sequence_text2_38.cpp
   - tests/daily_string_matching.cpp
+  - tests/sequence_text2_38_samples.cpp
   - tests/sequence_text2_25.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   - tests/weighted_aho_corasick.cpp

@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/MatchingHeightPairs.hpp
+    title: "\u4E0A\u4E0B\u306E\u9AD8\u3055\u3092\u524A\u3063\u3066\u5408\u8A08\u3092\
+      \u305D\u308D\u3048\u3001\u4E0A\u5217\u306E\u50BE\u304D\u3082\u6291\u3048\u308B"
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_37.cpp
+    title: tests/sequence_transforms/range2_37.cpp
+  - icon: ':warning:'
     path: tests/sequence_transforms/range_10.cpp
     title: tests/sequence_transforms/range_10.cpp
   _extendedVerifiedWith: []
@@ -58,6 +65,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/AsymmetricSlopeLowering.hpp
   requiredBy:
+  - daily/algorithm/MatchingHeightPairs.hpp
+  - tests/sequence_transforms/range2_37.cpp
   - tests/sequence_transforms/range_10.cpp
   timestamp: '2026-12-25 02:39:24+09:00'
   verificationStatus: LIBRARY_NO_TESTS

@@ -72,7 +72,14 @@
       "text-minimum-rotation-and-letter-repair-to-palindrome",
       "text-first-conflict-of-letter-declarations-in-parenthesis-scopes",
       "text-count-dyck-words-under-balanced-factor-reflections",
-      "text-longest-palindrome-subsequence-after-budgeted-reletters"
+      "text-longest-palindrome-subsequence-after-budgeted-reletters",
+      "text-dyck-word-avoiding-one-bracket-literal",
+      "text-minimum-arbitrary-swaps-to-avoid-all-mirror-equalities",
+      "text-one-nonempty-complement-window-for-palindrome",
+      "text-count-word-pairs-with-a-palindromic-combined-inventory",
+      "text-maximin-palindromes-from-a-shared-letter-stock",
+      "text-minimum-edits-for-semi-palindromic-partition",
+      "text-enumerate-distinct-minimal-parenthesis-erasure-results"
     ]
   },
   {
@@ -124,7 +131,11 @@
       "text-adjacent-swaps-minimize-sum-of-neighbor-numerals",
       "text-next-decimal-palindrome-with-digit-equal-to-frequency",
       "text-minimize-last-survivor-mandatory-digit-swap-then-pop",
-      "text-unrank-bounded-width-positive-binary-words"
+      "text-unrank-bounded-width-positive-binary-words",
+      "text-minimum-digit-edit-cost-for-k-equal-places",
+      "text-advance-parity-directed-leftmost-digit-pair",
+      "text-largest-even-decimal-after-one-digit-exchange",
+      "text-fewest-binary-power-five-word-pieces"
     ]
   },
   {
@@ -159,7 +170,8 @@
       "text-length-filtered-long-press-source-count",
       "text-query-expanded-three-key-display-character",
       "text-nearest-earlier-word-under-end-only-edits",
-      "text-choose-cyclic-alphabet-for-fewest-passes"
+      "text-choose-cyclic-alphabet-for-fewest-passes",
+      "text-count-hyphenated-words-across-text-chunk-boundaries"
     ]
   },
   {
@@ -223,7 +235,16 @@
       "text-count-distinct-roots-of-square-subsequences",
       "text-count-unique-embedding-index-subsequences",
       "text-lex-min-word-under-one-nested-subsequence-mirror",
-      "text-longest-subsequence-of-unique-doubled-letters"
+      "text-longest-subsequence-of-unique-doubled-letters",
+      "text-short-common-superword-of-two-of-three-binaries",
+      "text-wildcard-tandem-maximal-factor-completion",
+      "text-common-prefix-spectrum-of-contiguous-partitions",
+      "text-best-disjoint-literal-copies-by-exact-deletion-budget",
+      "text-read-target-from-exactly-two-disjoint-source-factors",
+      "text-least-anagram-avoiding-an-abc-order-as-subsequence",
+      "text-choose-ranged-digits-absent-as-subsequence",
+      "text-maximize-word-count-on-arithmetic-index-progressions",
+      "text-detect-gapped-reembedding-of-queried-factor"
     ]
   },
   {
@@ -308,7 +329,14 @@
       "text-count-fixed-meter-lines-with-rhyme-classes",
       "text-shortest-aligned-block-separating-labeled-words",
       "text-possible-dictionary-first-under-an-alphabet-order",
-      "text-possible-rank-intervals-of-distinct-anagrams"
+      "text-possible-rank-intervals-of-distinct-anagrams",
+      "text-exact-tiling-by-oriented-ab-and-singletons",
+      "text-common-glob-with-bounded-star-literal-ratio",
+      "text-count-disjoint-interval-families-each-containing-a-pattern",
+      "text-longest-factor-free-of-a-forbidden-dictionary",
+      "text-reorder-all-fixed-width-blocks-to-match-word",
+      "text-split-into-cv-or-cvc-syllables",
+      "text-count-core-words-tiling-with-one-neutral-letter"
     ]
   },
   {
@@ -346,7 +374,8 @@
       "text-construct-minimum-adjacent-bigram-collision-word",
       "text-count-words-from-uniform-source-literal-a-replacements",
       "text-rewrite-unquoted-delimiter-with-positions",
-      "text-letter-counts-of-fibonacci-concatenation-ranges"
+      "text-letter-counts-of-fibonacci-concatenation-ranges",
+      "text-grade-fixed-digit-expression-under-reparenthesization"
     ]
   },
   {
@@ -416,7 +445,17 @@
       "text-maximize-opposite-case-pairs-by-case-changes",
       "text-split-two-role-bit-columns-into-complementary-balanced-halves",
       "text-dynamic-substring-of-globally-sorted-word",
-      "text-burn-one-and-invert-its-left-neighbor"
+      "text-burn-one-and-invert-its-left-neighbor",
+      "text-least-possible-bidirectional-anagram-ceiling",
+      "text-count-anagrams-confining-each-symbol-to-one-index-parity",
+      "text-dynamic-minimum-swaps-for-ordered-interval-concatenation",
+      "text-reletter-original-coverage-maximizing-preferred-symbol",
+      "text-identify-all-single-erasure-indices-for-word-match",
+      "text-apply-many-centered-word-reversals-by-left-boundaries",
+      "text-match-pattern-with-once-per-position-letter-map",
+      "text-anagram-equal-at-prime-multiple-slots",
+      "text-sort-factors-and-delete-to-target-word",
+      "text-mark-one-of-two-mirrored-slots-lexicographically"
     ]
   },
   {
@@ -475,7 +514,15 @@
       "text-count-ternary-factor-pairwise-different-populations",
       "text-survivor-under-successor-stable-partition",
       "text-count-distinct-extractions-with-self-describing-runs",
-      "text-reduce-three-symbol-fission-factors"
+      "text-reduce-three-symbol-fission-factors",
+      "text-construct-word-with-odd-substring-occurrences",
+      "text-shortest-periodic-root-after-one-substitution",
+      "text-shortest-single-erase-equalizing-two-letter-counts",
+      "text-find-factor-with-even-number-of-distinct-substrings",
+      "text-longest-factor-with-vowel-to-consonant-bound",
+      "text-substring-diversity-frequency-histogram",
+      "text-partition-word-into-pieces-with-exact-marker-count",
+      "text-count-distinct-square-substrings-without-hashing"
     ]
   },
   {
@@ -508,7 +555,10 @@
       "text-least-deque-word-by-fixed-order-block-insertion",
       "text-repeatedly-strip-longest-prefix-found-later",
       "text-count-ordered-cross-word-rotation-inequalities",
-      "text-trim-and-reletter-exposed-endpoints"
+      "text-trim-and-reletter-exposed-endpoints",
+      "text-common-one-insertion-completions-of-two-distinct-words",
+      "text-locate-a-repeated-word-in-another-finite-repetition",
+      "text-transfer-two-stack-tops-to-break-equal-neighbors"
     ]
   }
 ]

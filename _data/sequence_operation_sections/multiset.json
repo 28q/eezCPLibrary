@@ -38,7 +38,14 @@
       "bag-multiplicative-index-triples",
       "bag-target-dice-group-rerolls",
       "bag-anchored-subset-gcd-ceilings",
-      "bag-pair-addition-digit-sum-total"
+      "bag-pair-addition-digit-sum-total",
+      "bag-three-pair-product-bound",
+      "bag-movable-ballot-lead-traces",
+      "bag-one-step-occupied-houses",
+      "bag-repeated-frequency-replacement",
+      "bag-shyness-threshold-invitations",
+      "bag-prescribed-mex-xor-bag",
+      "bag-factorial-inventory-payment"
     ]
   },
   {
@@ -79,7 +86,12 @@
       "bag-best-binomial-card-pair",
       "bag-overtime-route-pairs",
       "bag-asymmetric-teaching-pairs",
-      "bag-understudy-role-pairing"
+      "bag-understudy-role-pairing",
+      "bag-three-color-pair-distance",
+      "bag-quotient-pair-removal-score",
+      "bag-paired-bundle-quotients",
+      "bag-equal-quotient-remainder-pairs",
+      "bag-pair-sum-residue-total"
     ]
   },
   {
@@ -128,7 +140,14 @@
       "bag-isosceles-trapezoid-sticks",
       "bag-surprising-jury-totals",
       "bag-rounded-survey-shares",
-      "bag-distinct-two-resource-bundles"
+      "bag-distinct-two-resource-bundles",
+      "bag-four-balanced-named-teams",
+      "bag-whole-pizza-taste-allocation",
+      "bag-nested-quota-groups",
+      "bag-reversible-two-ingredient-kits",
+      "bag-aggregate-scoreline-allocation",
+      "bag-two-domino-label-shelves",
+      "bag-one-item-per-box-relocation"
     ]
   },
   {
@@ -164,7 +183,12 @@
       "bag-limited-card-replacements",
       "bag-repeat-minimum-multipliers",
       "bag-maximum-increment-product",
-      "bag-cyclic-dial-consensus"
+      "bag-cyclic-dial-consensus",
+      "bag-third-color-ball-conversions",
+      "bag-divisible-increment-pair",
+      "bag-editable-endpoint-quorum",
+      "bag-width-two-mean-redistribution",
+      "bag-nearest-divisibility-chain"
     ]
   },
   {
@@ -208,7 +232,10 @@
       "bag-capped-menu-pair-total",
       "bag-universal-expense-ceiling",
       "bag-quadratic-vendor-budget",
-      "bag-exact-two-bundle-factory"
+      "bag-exact-two-bundle-factory",
+      "bag-quantity-dependent-basket",
+      "bag-shared-xor-cost-budget",
+      "bag-homogeneous-unit-thresholds"
     ]
   },
   {
@@ -262,7 +289,11 @@
       "bag-renewable-activity-energy",
       "bag-periodic-stock-consumption-bounds",
       "bag-common-ink-quota",
-      "bag-two-color-jewel-descent"
+      "bag-two-color-jewel-descent",
+      "bag-diminishing-attraction-harvest",
+      "bag-shared-charger-survival",
+      "bag-ordered-lot-type-matching",
+      "bag-parallel-target-mixture"
     ]
   },
   {
@@ -355,7 +386,22 @@
       "bag-two-taste-meal-stopping",
       "bag-bottleneck-times-sum-selection",
       "bag-best-average-cardinality-window",
-      "bag-increment-budget-subset-and"
+      "bag-increment-budget-subset-and",
+      "bag-maximum-divisibility-antichain-members",
+      "bag-reciprocal-triple-extrema",
+      "bag-glued-box-insphere",
+      "bag-two-day-consecutive-study",
+      "bag-independent-range-triangles",
+      "bag-value-midpoint-retained-sums",
+      "bag-pivot-and-or-triple-sum",
+      "bag-single-malted-flavor-preferences",
+      "bag-swiss-bracket-prize-ranks",
+      "bag-forbidden-drink-preferences",
+      "bag-dual-shift-quorum-count",
+      "bag-house-stone-score",
+      "bag-equal-table-draw-schedule",
+      "bag-parallel-shelf-search",
+      "bag-one-shared-gift-shop"
     ]
   },
   {
@@ -388,7 +434,9 @@
       "bag-residue-three-stone-duel",
       "bag-parallel-unit-takeaway",
       "bag-increasing-two-pile-orders",
-      "bag-recurring-toy-playtime"
+      "bag-recurring-toy-playtime",
+      "bag-modular-draft-equality-game",
+      "bag-compulsory-card-flip-draft"
     ]
   }
 ]

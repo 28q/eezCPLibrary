@@ -11,6 +11,10 @@ data:
     title: "\u6587\u5B57\u5217\u5168\u4F53\u3092\u8986\u3046\u63A5\u982D\u8F9E\u306E\
       \u9577\u3055"
   - icon: ':warning:'
+    path: daily/string/TandemAndMirrorWordConstructions.hpp
+    title: "\u93E1\u6620\u3068\u53CD\u5468\u671F\u30FB\u4E8C\u8A9E\u306E\u5171\u6709\
+      \u30FB\u4EA4\u4E92\u8A9E\u7247\u306E\u69CB\u6210"
+  - icon: ':warning:'
     path: daily/string/TandemPrefixDeletionPlan.hpp
     title: "\u63A5\u982D\u8F9E\u304C 2 \u56DE\u7D9A\u304F\u3068\u304D\u3060\u3051\u524D\
       \u534A\u3092\u6D88\u3059"
@@ -46,6 +50,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_23_samples.cpp
     title: tests/sequence_text2_23_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_36.cpp
+    title: tests/sequence_text2_36.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_36_samples.cpp
+    title: tests/sequence_text2_36_samples.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
@@ -82,16 +92,19 @@ data:
   requiredBy:
   - daily/string/WordCatalogAndIntervals.hpp
   - daily/string/TandemPrefixDeletionPlan.hpp
+  - daily/string/TandemAndMirrorWordConstructions.hpp
   - daily/string/WordSplicesAndWindowCovers.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
   - daily/string/PrefixCoverIndex.hpp
   - tests/fixed_string_operations_02.cpp
+  - tests/sequence_text2_36.cpp
   - tests/fixed_string_operations_01.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/sequence_text2_23.cpp
   - tests/sequence_text2_12_samples.cpp
   - tests/sequence_text2_23_samples.cpp
   - tests/daily_string.cpp
+  - tests/sequence_text2_36_samples.cpp
   - tests/sequence_text2_12.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

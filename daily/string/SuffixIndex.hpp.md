@@ -87,6 +87,10 @@ data:
     title: "\u9023\u7D9A\u90E8\u5206\u6587\u5B57\u5217\u3068\u3057\u3066\u73FE\u308C\
       \u306A\u3044\u6700\u77ED\u8A9E"
   - icon: ':warning:'
+    path: daily/string/StructuredWordRepairsAndRepetitionQueries.hpp
+    title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u8A9E\u306E\u7167\u5408\
+      \u30FB\u898F\u5247\u3092\u6E80\u305F\u3059\u8A9E\u7247\u306E\u8A08\u6570"
+  - icon: ':warning:'
     path: daily/string/SubstringConcatenation.hpp
     title: "\u90E8\u5206\u5217\u533A\u9593\u3092\u3064\u306A\u3044\u3060\u4EEE\u60F3\
       \u5217\u306E\u6BD4\u8F03"
@@ -201,6 +205,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_35_samples.cpp
     title: tests/sequence_text2_35_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_39.cpp
+    title: tests/sequence_text2_39.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_39_samples.cpp
+    title: tests/sequence_text2_39_samples.cpp
   - icon: ':warning:'
     path: tests/suffix_index.cpp
     title: tests/suffix_index.cpp
@@ -395,6 +405,7 @@ data:
   - daily/string/WordSamplingAndLocalMoves.hpp
   - daily/string/SubstringConcatenation.hpp
   - daily/string/SuffixTree.hpp
+  - daily/string/StructuredWordRepairsAndRepetitionQueries.hpp
   - daily/string/RepeatedSubstringProfile.hpp
   - daily/string/DistinctSubstringIndex.hpp
   - daily/string/RankedWordFamiliesAndRhymePlans.hpp
@@ -443,9 +454,11 @@ data:
   - tests/periodic_substring_queries.cpp
   - tests/sequence_text2_24.cpp
   - tests/daily_reference_substring_cover.cpp
+  - tests/sequence_text2_39_samples.cpp
   - tests/sequence_text2_24_samples.cpp
   - tests/runs.cpp
   - tests/daily_text_indices.cpp
+  - tests/sequence_text2_39.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
