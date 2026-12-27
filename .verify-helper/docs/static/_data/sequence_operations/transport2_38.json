@@ -1,0 +1,142 @@
+[
+  {
+    "id": "no-passing-downhill-arrival",
+    "family": "transport",
+    "title": "先行車を追い越せない加速走行の最早到着",
+    "problem": "時刻と位置を結ぶ区分線形な先行車の観測列が与えられる。初速 0、指定の加速度上限の下で先行車を追い越さず目的地点へ着く最早時刻を求める。",
+    "result": "指定加速度での最早到着時刻（浮動小数近似）",
+    "path": "daily/algorithm/NoPassingDownhillArrival.hpp",
+    "aliases": [
+      "GCJ2012R1COutOfGas",
+      "Out of Gas",
+      "加速上限と先行車",
+      "追い越し禁止の最早到着"
+    ]
+  },
+  {
+    "id": "construct-exact-sliding-route-count",
+    "family": "transport",
+    "title": "始点から終点までの道数が指定値になる滑り台網",
+    "problem": "頂点数 $N$ と希望する始終点経路数 $M$ が与えられる。平行辺のない有向非巡回網で経路数をちょうど $M$ にする構成を求める。",
+    "result": "指定した経路数を持つ道路列、または実現不能",
+    "path": "daily/algorithm/ExactSlidingRouteCountNetwork.hpp",
+    "aliases": [
+      "GCJ2016R1CSlides",
+      "Slides!",
+      "希望する経路数のDAG",
+      "単純有向網の設計"
+    ]
+  },
+  {
+    "id": "two-stride-ancestor-painting-expectation",
+    "family": "transport",
+    "title": "二種類の祖先ジャンプで塗られる駅数の期待値",
+    "problem": "根付き木で二人が独立一様に出発駅を選ぶ。各自が出発駅と、指定歩幅ずつ根へ戻るたびに到達する駅を塗る。少なくとも一度塗られる駅数の期待値を求める。",
+    "result": "塗られる異なる駅数の期待値。各歩幅の駅別通過元数も取得可能",
+    "path": "daily/algorithm/TwoStrideAncestorPaintingExpectation.hpp",
+    "aliases": [
+      "GS2020DBeautyOfTree",
+      "Beauty of Tree",
+      "異なる歩幅でたどる祖先",
+      "二人が塗る駅数の期待値"
+    ]
+  },
+  {
+    "id": "origin-only-color-outfit-visits",
+    "family": "transport",
+    "title": "原点でのみ装備を替えて色別の地点を巡る最短距離",
+    "problem": "非負の位置と必要装備の色が各訪問先に指定される。装備交換は原点だけで可能。原点発・帰還不要で、指定個数の訪問先を完了する最短移動距離を求める。",
+    "result": "必要個数を回収するための最少の総移動距離",
+    "path": "daily/algorithm/OriginOnlyOutfitColorVisits.hpp",
+    "aliases": [
+      "GS2019CCatchSome",
+      "Catch Some",
+      "原点で色替え",
+      "片道を含む同色回収"
+    ]
+  },
+  {
+    "id": "signed-neighborhood-lighthouse-benefit",
+    "family": "transport",
+    "title": "木の灯台が照らす駅の符号付き価値和最大化",
+    "problem": "木の駅に正負の価値がある。任意の駅へ灯台を置き、その駅と隣駅を照らす。重複を一度だけ数えるとき、照らされる駅の価値和の最大値を求める。",
+    "result": "照明された異なる駅の価値和の最大値",
+    "path": "daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp",
+    "aliases": [
+      "GS2019FSpectatingVillages",
+      "Spectating Villages",
+      "負の価値を含む照明配置",
+      "木上の閉近傍和"
+    ]
+  },
+  {
+    "id": "descending-stops-with-turn-energy",
+    "family": "transport",
+    "title": "降下する行程で向き替え費用を引いた回収点最大化",
+    "problem": "疎な平面上の報酬地点と向き替え費用が与えられる。上昇はできず、水平移動は現在の向きのみ。右向きで左上から出発し、各報酬を一度だけ得る行程の最大純益を求める。",
+    "result": "動く向きの反転費用を引いた最大純益",
+    "path": "daily/algorithm/DescendingStopsWithTurnEnergy.hpp",
+    "aliases": [
+      "GS2022GCuteLittleButterfly",
+      "Cute Little Butterfly",
+      "下降する蝶の旋回ペナルティ",
+      "同じ高度の左右走査"
+    ]
+  },
+  {
+    "id": "level-equalizing-water-containers",
+    "family": "transport",
+    "title": "木状の連通容器で完全に満ちた容器数を照会",
+    "problem": "根を最下段とする木に単位容量の容器がある。水は低い段から同じ高さに均等にたまる。累積投入量ごとに満杯になる容器数を求める。",
+    "result": "投入量から求めた完全に満杯の容器数",
+    "path": "daily/algorithm/LevelEqualizingWaterContainers.hpp",
+    "aliases": [
+      "GS2022FWaterContainerSystem",
+      "Water Container System",
+      "木の連通管の満杯容器",
+      "水位ごとの容量"
+    ]
+  },
+  {
+    "id": "scheduled-corridor-sightseeing",
+    "family": "transport",
+    "title": "定期便の列を乗り継ぎ締切内の観光駅数を最大化",
+    "problem": "順番の決まった各区間に初便時刻・周期・所要時間がある。各出発駅で一度だけ定時間の観光を選べる。最終駅への締切を守って観光できる最多の駅数を求める。",
+    "result": "締切までの最多観光駅数とその最早終着時刻、または到着不能",
+    "path": "daily/algorithm/ScheduledCorridorSightseeing.hpp",
+    "aliases": [
+      "GS2017DSightseeing",
+      "Sightseeing",
+      "定期便と任意の観光",
+      "乗り継ぎ中の最多立寄り"
+    ]
+  },
+  {
+    "id": "threshold-truck-tolls-on-root-road",
+    "family": "transport",
+    "title": "積載量を閾値として帰路にかかる通行料の最大公約数",
+    "problem": "根付き木の道路に重量制限と通行料がある。各注文は指定駅から根へ戻り、積載量が制限以上の道路で通行料を支払う。各注文の料金の最大公約数を求める。",
+    "result": "各注文で支払い対象となる通行料の最大公約数（空なら 0）",
+    "path": "daily/algorithm/ThresholdTruckTollsOnRootRoad.hpp",
+    "aliases": [
+      "GS2021BTruckDelivery",
+      "Truck Delivery",
+      "荷重別の関所料金GCD",
+      "根への路線で発生する料金"
+    ]
+  },
+  {
+    "id": "score-window-connected-road-openings",
+    "family": "transport",
+    "title": "得点範囲を守って隣接駅を開設する有効な順序数",
+    "problem": "各駅に得点と開設直前の許容得点区間がある。最初の駅は自由で、以降は既開設のどれかに隣接する駅を一つずつ開く。合計が目標となる異なる開設順序数を求める。",
+    "result": "目標得点で終了する有効な開設順序の個数",
+    "path": "daily/algorithm/ScoreWindowConnectedRoadOpenings.hpp",
+    "aliases": [
+      "GS2021FGraphTravel",
+      "Graph Travel",
+      "得点窓つきの駅開設順序",
+      "隣接拡張の訪問順を数える"
+    ]
+  }
+]

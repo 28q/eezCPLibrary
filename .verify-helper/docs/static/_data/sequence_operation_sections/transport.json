@@ -138,7 +138,10 @@
       "far-neighbor-connectivity-profile",
       "uniform-layer-branching-depot-center",
       "tree-road-colors-with-exempt-stations",
-      "prefix-fare-covered-by-route-credit"
+      "prefix-fare-covered-by-route-credit",
+      "two-stride-ancestor-painting-expectation",
+      "signed-neighborhood-lighthouse-benefit",
+      "threshold-truck-tolls-on-root-road"
     ]
   },
   {
@@ -179,7 +182,8 @@
       "turnaround-two-depot-train-stocks",
       "cyclic-group-capacity-rides",
       "priority-prefix-service-lineup",
-      "last-uninvited-group-dispatch"
+      "last-uninvited-group-dispatch",
+      "scheduled-corridor-sightseeing"
     ]
   },
   {
@@ -241,7 +245,9 @@
       "minimum-total-minimax-freight-pairing",
       "spacetime-one-shot-pickups",
       "shared-continuous-charger-runtime",
-      "work-to-pay-directed-itinerary"
+      "work-to-pay-directed-itinerary",
+      "origin-only-color-outfit-visits",
+      "level-equalizing-water-containers"
     ]
   },
   {
@@ -384,7 +390,9 @@
       "common-acyclic-road-augmentations",
       "zero-fare-interchange-zone-matrix",
       "complete-directions-without-road-cycles",
-      "retire-single-ring-road-minimize-diameter"
+      "retire-single-ring-road-minimize-diameter",
+      "construct-exact-sliding-route-count",
+      "score-window-connected-road-openings"
     ]
   },
   {
@@ -517,7 +525,9 @@
       "equal-arrival-no-wait-dag-meeting",
       "alternating-expanding-phase-particle-removals",
       "moving-lane-frontline-observation",
-      "jump-and-slide-depth-itinerary"
+      "jump-and-slide-depth-itinerary",
+      "no-passing-downhill-arrival",
+      "descending-stops-with-turn-energy"
     ]
   }
 ]
