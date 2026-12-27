@@ -1,0 +1,142 @@
+[
+  {
+    "id": "meeting-on-separate-road-systems",
+    "family": "transport",
+    "title": "二人が別々の道路網を使うときの最小費用合流地",
+    "problem": "二人に異なる使用可能な有向道路網と出発駅が与えられる。二人の移動費用の和が最小となる合流駅をすべて求める。",
+    "result": "最小総費用と全最適合流駅、または合流不能",
+    "path": "daily/algorithm/SeparateRoadSystemMeetingStations.hpp",
+    "aliases": [
+      "UVA10171",
+      "Meeting Prof. Miguel",
+      "別路線網の最小費用合流",
+      "同点の全合流駅"
+    ]
+  },
+  {
+    "id": "strictly-positive-energy-route",
+    "family": "transport",
+    "title": "全通過駅でエネルギーを正に保ち終点へ着けるか",
+    "problem": "有向網に駅到着時のエネルギー増減がある。所定の初期エネルギーから出発し、途中で一度も 0 以下にならず終点に至れるかを判定する。",
+    "result": "全地点で残量が正の行程の存在判定",
+    "path": "daily/algorithm/StrictlyPositiveEnergyItinerary.hpp",
+    "aliases": [
+      "UVA10557",
+      "XYZZY",
+      "初期体力と正の循環",
+      "全時点で残量正の経路"
+    ]
+  },
+  {
+    "id": "road-cost-plus-largest-station-fee",
+    "family": "transport",
+    "title": "道路費の総和と最大の一駅料金を合わせた最小費用",
+    "problem": "道路ごとの運賃と駅ごとの付加料金が与えられる。各駅対について、道路費の和に経路で最も高い一駅の料金を一度だけ加えた費用の最小値を求める。",
+    "result": "各駅対における最小の道路費＋最高駅料金（到達不能は -1）",
+    "path": "daily/algorithm/RoadCostsPlusLargestStationFee.hpp",
+    "aliases": [
+      "UVA10246",
+      "Asterix and Obelix",
+      "道路和＋最大立寄り料金",
+      "訪問駅の最大料金"
+    ]
+  },
+  {
+    "id": "highest-single-toll-with-trip-budget",
+    "family": "transport",
+    "title": "全行程予算内に含められる最高額の一本道路",
+    "problem": "有向の有料道路網、出発駅、到着駅、総予算が与えられる。予算内の行程に含められる最も高い一回の道路利用料とその道路を求める。",
+    "result": "利用可能な最高料金と最初の該当道路番号、または不可能",
+    "path": "daily/algorithm/HighestSingleTollWithinTripBudget.hpp",
+    "aliases": [
+      "UVA12047",
+      "Highest Paid Toll",
+      "予算に収まる最高の一辺料金",
+      "指定辺を含む旅費"
+    ]
+  },
+  {
+    "id": "interchange-elevators-with-transfer-penalty",
+    "family": "transport",
+    "title": "異なる階に止まるエレベーター間の乗換時間を含む最速移動",
+    "problem": "各エレベーターの停止階と一階当たりの時間が与えられる。同じ階で別のエレベーターに乗り換える固定時間を含め、指定階間の最少移動時間を求める。",
+    "result": "最少の所要時間。停止階どうしがつながらなければ不可能",
+    "path": "daily/algorithm/InterchangeElevatorTravelTime.hpp",
+    "aliases": [
+      "UVA10801",
+      "Lift Hopping",
+      "飛び階エレベータ乗換",
+      "初乗り無料の昇降経路"
+    ]
+  },
+  {
+    "id": "best-additional-service-depot",
+    "family": "transport",
+    "title": "既存拠点に一つだけ加えて最悪のサービス距離を最小化",
+    "problem": "無向道路網と既存拠点が与えられる。一駅を拠点として追加し、各駅から最寄りの拠点への距離の最大値を最小化する。",
+    "result": "最小化した最悪距離と最小番号の新拠点。不可能なら nullopt",
+    "path": "daily/algorithm/BestAdditionalServiceDepot.hpp",
+    "aliases": [
+      "UVA10278",
+      "Fire Station",
+      "既存拠点に一駅追加",
+      "最悪サービス距離の最小化"
+    ]
+  },
+  {
+    "id": "bounded-free-rides-with-intermediate-stop-rules",
+    "family": "transport",
+    "title": "通過駅の種類と一回の距離を制限した無料移動",
+    "problem": "道路と、無料移動中に通過してよい中間駅が与えられる。通常は道路長を支払い、一回の距離上限以内の無料移動を高々指定回数使えるとき、最小支払距離を求める。",
+    "result": "移動回数制のパスを利用した最低支払距離。到達不能なら nullopt",
+    "path": "daily/algorithm/BoundedFreeRidesThroughAllowedStops.hpp",
+    "aliases": [
+      "UVA10269",
+      "Adventure of Super Mario",
+      "中間駅を限る無料パス",
+      "距離制限付き無料ジャンプ"
+    ]
+  },
+  {
+    "id": "different-initial-word-transfer-route",
+    "family": "transport",
+    "title": "同じ頭文字を続けない単語乗換えの最少総文字数",
+    "problem": "二言語間を結ぶ単語が与えられる。連続二語の頭文字を異ならせて出発言語から目的言語に移るとき、使った単語の総文字数の最小値を求める。",
+    "result": "条件を満たす最小総文字数、または接続不能",
+    "path": "daily/algorithm/DifferentInitialWordTransferRoute.hpp",
+    "aliases": [
+      "UVA11492",
+      "Babel",
+      "頭文字を連続させない翻訳経路",
+      "言語間の単語リレー"
+    ]
+  },
+  {
+    "id": "route-excluding-every-shortest-road",
+    "family": "transport",
+    "title": "どの最短行程の道路も使わない最短迂回路",
+    "problem": "正の長さを持つ有向網が与えられる。指定駅間のどれかの最短路に使われる道路をすべて同時に外し、その後の最短距離を求める。",
+    "result": "除外した辺番号とその後の最短距離（ない場合は nullopt）",
+    "path": "daily/algorithm/RouteExcludingEveryShortestRoad.hpp",
+    "aliases": [
+      "UVA12144",
+      "Almost Shortest Path",
+      "全最短路の辺を同時除外",
+      "最短行程に重ならない経路"
+    ]
+  },
+  {
+    "id": "overnight-only-scheduled-transfers",
+    "family": "transport",
+    "title": "昼間の停留を数える夜行便だけの最小宿泊乗継",
+    "problem": "毎日繰り返す時刻表で、夕方から翌朝までに完結する便だけを利用する。指定駅間を結ぶとき、駅で昼間を越して次の夜を待つ回数の最小値を求める。",
+    "result": "次の夜まで待つ回数の最小値、または到達不能",
+    "path": "daily/algorithm/OvernightOnlyScheduledTransfers.hpp",
+    "aliases": [
+      "UVA10187",
+      "From Dusk till Dawn",
+      "夜間のみの列車乗継",
+      "昼間の滞在回数"
+    ]
+  }
+]

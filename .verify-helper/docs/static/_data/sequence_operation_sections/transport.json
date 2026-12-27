@@ -183,7 +183,8 @@
       "cyclic-group-capacity-rides",
       "priority-prefix-service-lineup",
       "last-uninvited-group-dispatch",
-      "scheduled-corridor-sightseeing"
+      "scheduled-corridor-sightseeing",
+      "overnight-only-scheduled-transfers"
     ]
   },
   {
@@ -483,7 +484,15 @@
       "maximum-route-label-multiplicity",
       "last-departure-during-transit-blackout",
       "partition-road-edges-into-two-hop-trips",
-      "budgeted-dag-showplace-itinerary"
+      "budgeted-dag-showplace-itinerary",
+      "meeting-on-separate-road-systems",
+      "strictly-positive-energy-route",
+      "road-cost-plus-largest-station-fee",
+      "highest-single-toll-with-trip-budget",
+      "best-additional-service-depot",
+      "bounded-free-rides-with-intermediate-stop-rules",
+      "different-initial-word-transfer-route",
+      "route-excluding-every-shortest-road"
     ]
   },
   {
@@ -527,7 +536,8 @@
       "moving-lane-frontline-observation",
       "jump-and-slide-depth-itinerary",
       "no-passing-downhill-arrival",
-      "descending-stops-with-turn-energy"
+      "descending-stops-with-turn-energy",
+      "interchange-elevators-with-transfer-penalty"
     ]
   }
 ]
