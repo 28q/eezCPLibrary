@@ -1,0 +1,353 @@
+[
+  {
+    "id": "dynamic-minimum-xor-index-sorting-threshold",
+    "family": "perm",
+    "title": "添字XOR制約付き交換で整列可能な最小閾値の点更新",
+    "problem": "整数列 A に対して、添字 i,j の XOR が K 以下の2位置だけを自由に交換できる。点代入クエリごとに昇順整列を可能にする最小 K を求める。",
+    "result": "初期の閾値と点更新後の閾値。",
+    "path": "daily/algorithm/PermutationDynamicSortability.hpp",
+    "anchor": "dynamic-minimum-xor-index-sorting-threshold",
+    "aliases": [
+      "xor sorting dynamic index xor swap threshold",
+      "添字 XOR 交換 閾値 動的 整列",
+      "CF2247D1",
+      "CF2247D2"
+    ]
+  },
+  {
+    "id": "maximum-value-gap-threshold-sort",
+    "family": "perm",
+    "title": "値差が閾値以上の交換で整列できる最大閾値",
+    "problem": "整数列 A の相異なる2位置にある値 x,y の絶対差が K 以上の場合のみ交換できる。非減少に整列可能となる最大 K を求める。",
+    "result": "最大 K（64ビット）、既に整列済みなら無制限を表す nullopt。",
+    "path": "daily/algorithm/PermutationDynamicSortability.hpp",
+    "anchor": "maximum-value-gap-threshold-sort",
+    "aliases": [
+      "restricted sorting max lower value gap swap threshold",
+      "値差 以上 交換 最大閾値 整列",
+      "CF2187A"
+    ]
+  },
+  {
+    "id": "subarray-perfect-with-one-distance-two-shortcut",
+    "family": "perm",
+    "title": "距離2の交換を一度だけ追加しても最短整列が短縮しない区間",
+    "problem": "置換 P の区間 [l,r) に対し、隣接交換だけで整列する最短手数に比べて、距離2の交換を1手だけ使える場合に厳密に短縮できるかを問い合わせる。",
+    "result": "perfect は短縮不可、shortcut_improves は短縮可。",
+    "path": "daily/algorithm/PermutationDynamicSortability.hpp",
+    "anchor": "subarray-perfect-with-one-distance-two-shortcut",
+    "aliases": [
+      "distance two swap shortcut perfect subarray query decreasing triple",
+      "距離2 交換 一回 隣接 最短 区間 改善",
+      "CF2138B"
+    ]
+  },
+  {
+    "id": "dynamic-independent-modular-addition-sortability",
+    "family": "perm",
+    "title": "剰余加算で整列できるかを点更新と加算幅クエリで判定",
+    "problem": "法 M 内の剰余列 A を保持する。各項に独立して任意回数 K を mod M で加算できるとき、非減少にできるか問い合わせる。点代入は永続、整列操作自体は各照会独立。",
+    "result": "点更新と可否照会。K≥0、M≤10^9。",
+    "path": "daily/algorithm/PermutationDynamicSortability.hpp",
+    "anchor": "dynamic-independent-modular-addition-sortability",
+    "aliases": [
+      "modular sorting dynamic independent increments gcd descents",
+      "剰余 加算 整列 動的 gcd 降下数",
+      "CF2123G"
+    ]
+  },
+  {
+    "id": "dynamic-directional-neighbor-swap-sortability",
+    "family": "perm",
+    "title": "左右矢印の更新ごとに隣接交換整列の可否を判定",
+    "problem": "置換 P と各位置の方向 L/R が与えられる。L の位置では左隣、R の位置では右隣との交換が許可される。矢印を反転する各更新後、P の昇順整列可否を求める。",
+    "result": "sortable と flip(i) の真偽。端の外向き矢印は交換なし。",
+    "path": "daily/algorithm/PermutationDynamicSortability.hpp",
+    "anchor": "dynamic-directional-neighbor-swap-sortability",
+    "aliases": [
+      "dynamic direction arrows adjacent swap sortable",
+      "左右 矢印 反転 隣接交換 整列",
+      "CF2030D"
+    ]
+  },
+  {
+    "id": "count-permutations-from-cut-min-maxima",
+    "family": "perm",
+    "title": "全切断で左右最大の小さい方を指定した置換数",
+    "problem": "長さ N−1 の指定列 A が与えられる。各隣接境界で置換 P の左右を分け、両側最大値のうち小さい方が A[i] となる置換の個数を求める。",
+    "result": "個数 mod 998244353。置換値とA[i]は0始まり。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "count-permutations-from-cut-min-maxima",
+    "aliases": [
+      "permutation cuts min of prefix suffix maxima count",
+      "切断 左右 最大 小さい方 指定 置換数",
+      "CF2249B"
+    ]
+  },
+  {
+    "id": "complete-commuting-partial-permutation",
+    "family": "perm",
+    "title": "指定置換と可換になる欠損置換の辞書順最小補完",
+    "problem": "長さ N の置換 P と、未指定を−1とした部分置換 B が与えられる。全位置で P[B[i]]=B[P[i]] を満たす辞書順最小の完全置換 B を求める。",
+    "result": "最小の補完例、または nullopt。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "complete-commuting-partial-permutation",
+    "aliases": [
+      "permutation commutation partial completion lexicographic minimum",
+      "置換 可換 合成 欠損 補完 辞書順",
+      "CF2237E"
+    ]
+  },
+  {
+    "id": "least-permutation-by-coupled-quartet-swaps",
+    "family": "perm",
+    "title": "隣接4項の前後ペアを同時交換する辞書最小置換",
+    "problem": "置換 P の任意連続4項 (a,b,c,d) を (c,d,a,b) に交換できる。この操作を繰り返して得られる辞書順最小置換を求める。",
+    "result": "辞書順最小の到達置換。N<4では元列。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "least-permutation-by-coupled-quartet-swaps",
+    "aliases": [
+      "quartet swapping coupled parity rails lexicographically smallest",
+      "隣接4項 同時交換 偶奇 辞書最小",
+      "CF2101B"
+    ]
+  },
+  {
+    "id": "repair-permutation-after-progressive-erasure",
+    "family": "perm",
+    "title": "置換の値を順次消した状態で位置値代入による最小復元",
+    "problem": "元置換 P と消失添字列が与えられる。各接頭辞の指定位置の値を欠損とし、位置 i に値 i を書く操作だけで任意の置換に戻す最小回数を求める。",
+    "result": "各消失クエリ後の最小書込数。消失は永続だが復元は独立。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "repair-permutation-after-progressive-erasure",
+    "aliases": [
+      "disappearing permutation identity assignment cycle repair",
+      "置換 消失 位置値 代入 最小復元 サイクル",
+      "CF2086C"
+    ]
+  },
+  {
+    "id": "sort-two-rows-by-crossed-double-column-swaps",
+    "family": "perm",
+    "title": "2列の交差した二重交換で両列を整列",
+    "problem": "長さ N の2列 A,B の全2N値は相異なる。異なる2列番号 i,j を選び A[i]↔B[j] と B[i]↔A[j] を同時交換する。両列を昇順にできるか求める。",
+    "result": "可否と到達可能な整列済み2列。個々の操作列は返さない。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "sort-two-rows-by-crossed-double-column-swaps",
+    "aliases": [
+      "bugged sort crossed double column swaps parity",
+      "二列 交差 二重交換 同時整列 偶奇",
+      "CF2060G"
+    ]
+  },
+  {
+    "id": "kth-permutation-maximizing-subarray-minima-sum",
+    "family": "perm",
+    "title": "全区間最小値総和を最大にするK番目の置換",
+    "problem": "長さ N の全置換について、全非空連続区間の最小値を足した総和が最大となる置換の辞書順 K 番目を求める。",
+    "result": "1始まり順位に対応する置換、または範囲外の nullopt。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "kth-permutation-maximizing-subarray-minima-sum",
+    "aliases": [
+      "ordered permutations kth maximum sum subarray minima",
+      "全区間 最小値 総和 最大 K番目 辞書順",
+      "CF2040C"
+    ]
+  },
+  {
+    "id": "harmonious-distinct-permutations-with-equal-column-sums",
+    "family": "perm",
+    "title": "各列の和が等しいK個の相異なる置換を構成",
+    "problem": "N,K が与えられる。長さ N の1始まり置換を相異なる K 個選び、どの位置でも K 個の値の和が同じになるように構成する。",
+    "result": "K個の置換、または nullopt。出力総項数は output_limit 以下。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "harmonious-distinct-permutations-with-equal-column-sums",
+    "aliases": [
+      "harmonious distinct permutations equal column sums construction",
+      "相異 K置換 列別総和 全列 同一 構成",
+      "CF2034E"
+    ]
+  },
+  {
+    "id": "construct-permutation-for-exact-local-maximum-erosion-rounds",
+    "family": "perm",
+    "title": "隣接の局所最大だけ残し指定回数で1項になる置換",
+    "problem": "置換の各項を同時に検査し、存在する全隣接項より大きい局所最大のみ残す。長さ1になるまで正確に K 回かかる長さ N の置換を求める。",
+    "result": "構成例または nullopt。K=0はN=1のみ。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "construct-permutation-for-exact-local-maximum-erosion-rounds",
+    "aliases": [
+      "exact local maximum erosion round permutation construct",
+      "局所最大 同時 削除 K回 収束 置換構成",
+      "CF1958E"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-prescribed-composition-inversions",
+    "family": "perm",
+    "title": "置換と合成置換の転倒数和が指定値になる置換",
+    "problem": "置換 P と非負整数 K に対し、Q と列 R[i]=Q[P[i]] の両転倒数の和が K になる置換 Q を求める。",
+    "result": "具体例、または nullopt。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "construct-permutation-with-prescribed-composition-inversions",
+    "aliases": [
+      "inversion composition fixed sum permutation construct",
+      "置換 合成 転倒数 和 指定 構成",
+      "CF1951F"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-distinct-modular-prefix-sums",
+    "family": "perm",
+    "title": "全接頭辞剰余和が相異なる置換を構成",
+    "problem": "N が与えられる。1,…,N の置換 P の N 個の非空接頭辞和を mod N で取ると全て相異なるような置換を求める。",
+    "result": "1始まり構成例、または nullopt。",
+    "path": "daily/algorithm/PermutationConstraintCompletion.hpp",
+    "anchor": "construct-permutation-with-distinct-modular-prefix-sums",
+    "aliases": [
+      "super permutation distinct prefix modular sums",
+      "接頭辞 累積和 mod 剰余 相異 置換",
+      "CF1822D"
+    ]
+  },
+  {
+    "id": "sum-shortest-prefix-suffix-sorts-over-all-permutations",
+    "family": "perm",
+    "title": "全置換で指定長の接頭辞・接尾辞ソート最短手数総和",
+    "problem": "長さ 3N の置換を、長さ 2N の接頭辞または接尾辞を昇順ソートする2種類の操作だけで整列する。全置換について最小手数の総和を求める。",
+    "result": "3N より大きい素数 mod での総和。N≤10^6。",
+    "path": "daily/algorithm/PermutationStatisticalCounts.hpp",
+    "anchor": "sum-shortest-prefix-suffix-sorts-over-all-permutations",
+    "aliases": [
+      "partial sorting sum minimum operations all permutations prefix suffix",
+      "接頭辞 接尾辞 固定長 ソート 最短手数 総和",
+      "CF1768E"
+    ]
+  },
+  {
+    "id": "count-bitonic-permutations-with-two-fixed-entries",
+    "family": "perm",
+    "title": "2位置の値が指定された厳密山型置換数",
+    "problem": "2位置 i,j の値をそれぞれ x,y と指定する。最大値まで厳密増加し、その後厳密減少する置換（両側非空）の個数を求める。",
+    "result": "個数 mod 1000000007。添字・値0始まり。",
+    "path": "daily/algorithm/PermutationStatisticalCounts.hpp",
+    "anchor": "count-bitonic-permutations-with-two-fixed-entries",
+    "aliases": [
+      "valid bitonic permutations two fixed entries count",
+      "山型 置換 2位置 指定 値 個数",
+      "CF1763D"
+    ]
+  },
+  {
+    "id": "expected-random-inversion-swaps-to-binary-sort",
+    "family": "perm",
+    "title": "ランダム逆転対交換で二値列を整列する期待操作数",
+    "problem": "二値列 A が与えられる。毎回 i<j を一様に選び、逆転していれば交換する（逆転していなくても1試行と数える）。整列までの試行回数の期待値を求める。",
+    "result": "期待値 mod 998244353。",
+    "path": "daily/algorithm/PermutationStatisticalCounts.hpp",
+    "anchor": "expected-random-inversion-swaps-to-binary-sort",
+    "aliases": [
+      "random binary inversion swaps expected sorting steps",
+      "二値列 ランダム 逆転 交換 整列 期待回数",
+      "CF1753C"
+    ]
+  },
+  {
+    "id": "count-outcomes-after-each-exact-arbitrary-swap-count",
+    "family": "perm",
+    "title": "全手数ごとに任意交換で到達する置換数",
+    "problem": "初期恒等置換から任意2位置の交換を厳密に j 回行う。j=0,…,K のそれぞれで到達できる相異なる置換の個数を求める。",
+    "result": "各個数の素数 mod（mod>2K）。N≤10^9、K≤200。",
+    "path": "daily/algorithm/PermutationStatisticalCounts.hpp",
+    "anchor": "count-outcomes-after-each-exact-arbitrary-swap-count",
+    "aliases": [
+      "baby Ehab permutations exact arbitrary swap reachable counts distribution",
+      "任意交換 正確 手数 到達置換 個数分布",
+      "CF1516E"
+    ]
+  },
+  {
+    "id": "expected-inversions-in-random-partial-permutation-completion",
+    "family": "perm",
+    "title": "部分置換を一様補完したときの期待転倒数",
+    "problem": "各値0,…,N−1が高々1回指定され、未指定を−1とした部分置換を与える。残る値の全補完を等確率として期待転倒数を求める。",
+    "result": "期待値 mod 998244353、不正な部分置換は nullopt。",
+    "path": "daily/algorithm/PermutationStatisticalCounts.hpp",
+    "anchor": "expected-inversions-in-random-partial-permutation-completion",
+    "aliases": [
+      "inversion expectation random incomplete permutation completion",
+      "部分置換 一様補完 期待転倒数",
+      "CF1096F"
+    ]
+  },
+  {
+    "id": "max-sum-by-negating-adjacent-swap",
+    "family": "perm",
+    "title": "隣接交換と両項符号反転で和を最大にする",
+    "problem": "整数列 A の任意隣接2項 (x,y) を (−y,−x) にできる。この操作で到達する列の総和の最大値を求める。",
+    "result": "最大総和と達成列（符号付き64ビット）。",
+    "path": "daily/algorithm/PermutationEndpointObjectives.hpp",
+    "anchor": "max-sum-by-negating-adjacent-swap",
+    "aliases": [
+      "swap and negate adjacent maximum sum",
+      "隣接 swap 同時 符号反転 最大和",
+      "CF2278E"
+    ]
+  },
+  {
+    "id": "minimum-pair-to-two-ends-sort-moves",
+    "family": "perm",
+    "title": "任意2値を小さい方は先頭大きい方は末尾へ移して整列",
+    "problem": "置換 P の任意の2項を取り出し、小さい方を先頭、大きい方を末尾へ差し戻せる。昇順整列の最小手数を求める。",
+    "result": "最小手数の値ペア列。位置ではなく移動する値を返す。",
+    "path": "daily/algorithm/PermutationEndpointObjectives.hpp",
+    "anchor": "minimum-pair-to-two-ends-sort-moves",
+    "aliases": [
+      "min max sort pair to ends minimum moves permutation",
+      "二項 先頭 末尾 小大 移動 最小手数",
+      "CF1792C"
+    ]
+  },
+  {
+    "id": "minimum-l1-with-one-swap-in-second-array",
+    "family": "perm",
+    "title": "Bの任意一交換で2列間の同位置L1を最小化",
+    "problem": "同長整数列 A,B が与えられる。B の2位置を高々1回交換した後の各位置の絶対差の総和を最小化する。",
+    "result": "最小費用（64ビット）と交換する位置対、交換不要なら nullopt。",
+    "path": "daily/algorithm/PermutationEndpointObjectives.hpp",
+    "anchor": "minimum-l1-with-one-swap-in-second-array",
+    "aliases": [
+      "swapping problem one swap absolute differences L1 two arrays",
+      "二列 任意一交換 絶対差 L1 最小",
+      "CF1513F"
+    ]
+  },
+  {
+    "id": "maximize-segment-maxima-partition-with-count",
+    "family": "perm",
+    "title": "全分割で区間最大値和を最大化し個数を数える",
+    "problem": "長さ N の置換 P を K 個の非空連続区間に分割する。各区間の最大値の合計を最大化し、その最適分割の個数を数える。",
+    "result": "最大値合計、個数 mod、最適な半開区間境界列。",
+    "path": "daily/algorithm/PermutationEndpointObjectives.hpp",
+    "anchor": "maximize-segment-maxima-partition-with-count",
+    "aliases": [
+      "permutation partitions maximum segment maxima count",
+      "区間分割 最大値 和 最大 個数",
+      "CF1326C"
+    ]
+  },
+  {
+    "id": "distance-profile-of-moving-each-label-to-front",
+    "family": "perm",
+    "title": "各ラベルを先頭へ移した順序の移動距離総和",
+    "problem": "0,…,N−1 の昇順列から値 t だけを先頭へ移す。各 t について、指定の値訪問列 X の連続2項間の位置距離を足した総和を求める。",
+    "result": "全tの距離総和（64ビット）。元順序は各候補独立。",
+    "path": "daily/algorithm/PermutationEndpointObjectives.hpp",
+    "anchor": "distance-profile-of-moving-each-label-to-front",
+    "aliases": [
+      "special permutations move each value to front travel distance",
+      "値 先頭移動 全候補 訪問列 隣接 距離総和",
+      "CF1234E"
+    ]
+  }
+]
