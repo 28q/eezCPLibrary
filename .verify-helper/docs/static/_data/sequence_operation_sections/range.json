@@ -19,7 +19,8 @@
       "leaf-updates-alternating-or-xor",
       "xor-mask-group-flip",
       "interval-and-preimage",
-      "ternary-majority-leaf-edits"
+      "ternary-majority-leaf-edits",
+      "nand-fold-subarray-index"
     ]
   },
   {
@@ -59,7 +60,8 @@
       "decreasing-length-rising-sum-chains",
       "maximum-retained-nonnegative-intervals",
       "alternating-weighted-disjoint-subarray-chain",
-      "single-aligned-segment-swap-best-row-total"
+      "single-aligned-segment-swap-best-row-total",
+      "trim-to-maximize-sum-minus-rounded-charge"
     ]
   },
   {
@@ -97,7 +99,8 @@
       "omit-two-paints-max-covered",
       "mex-overwrite-maximum-sum-witness",
       "ranked-maximal-paint-run-scores",
-      "bounded-replacements-common-mirror-sum"
+      "bounded-replacements-common-mirror-sum",
+      "endpoint-absolute-difference-overwrite-max"
     ]
   },
   {
@@ -125,7 +128,11 @@
       "neighbor-ranking-minimum-rewards",
       "priced-raises-for-unequal-neighbors",
       "neighbor-supported-peak-fill-count",
-      "least-expansion-for-total-pair-overlap"
+      "least-expansion-for-total-pair-overlap",
+      "bounded-right-supported-point-raises",
+      "count-unit-range-raises-with-unique-ends",
+      "unit-decreases-for-k-strict-peaks",
+      "budget-limited-horizontal-tower-slices"
     ]
   },
   {
@@ -165,7 +172,10 @@
       "distinct-minimum-collapse-outcomes",
       "minimum-within-block-occurrence-spans",
       "lexicographic-maximum-prefix-mex-cuts",
-      "contiguous-partition-sums-maximum-and"
+      "contiguous-partition-sums-maximum-and",
+      "fewest-length-and-spread-bounded-blocks",
+      "partition-by-minimum-owner-reward",
+      "ordinal-divisible-partitions"
     ]
   },
   {
@@ -215,7 +225,12 @@
       "single-erasure-nondecreasing-gcd-chain",
       "remove-leftmost-longest-run-trace",
       "repeated-rank-multiple-erasures",
-      "one-swap-neighbor-pair-drain"
+      "one-swap-neighbor-pair-drain",
+      "divisible-by-selected-rank-subsequences",
+      "sparse-occupied-dyadic-clear-cost",
+      "rightward-trigger-survivor-counts",
+      "adjacent-friendly-pair-erase-histories",
+      "erasure-run-sum-spectrum"
     ]
   },
   {
@@ -260,7 +275,10 @@
       "subsequence-two-sided-rank-quotas",
       "dynamic-nondecreasing-subarray-census",
       "one-point-repair-longest-rising-run",
-      "subsequence-bottleneck-on-one-parity"
+      "subsequence-bottleneck-on-one-parity",
+      "point-double-floor-halve-common-target",
+      "dynamic-longest-almost-increasing-subsequence",
+      "rated-interval-increment-batch"
     ]
   },
   {
@@ -294,7 +312,10 @@
       "flattened-subarray-sum-row-queries",
       "two-sided-length-block-decoding",
       "parallel-power-round-order-repair",
-      "insert-separators-to-block-zero-sums"
+      "insert-separators-to-block-zero-sums",
+      "periodic-prefix-threshold-first-passage",
+      "range-add-monotone-split-minimum-peak",
+      "count-positive-final-overflow-resets"
     ]
   },
   {
@@ -324,7 +345,10 @@
       "insert-required-values-least-variation",
       "ordered-signed-steps-minimum-span",
       "narrowest-weight-band-connected-cover",
-      "forward-visits-with-parity-change-toll"
+      "forward-visits-with-parity-change-toll",
+      "constant-offset-forward-jump-exit-queries",
+      "choose-start-against-adversarial-interval-expansion",
+      "site-stride-hop-counts"
     ]
   },
   {
@@ -374,7 +398,13 @@
       "odd-even-watering-equal-heights",
       "prefix-fruit-paid-coverage",
       "least-cost-nonoverlap-exact-total-length",
-      "ordered-bundles-cheapest-item-cashback"
+      "ordered-bundles-cheapest-item-cashback",
+      "batch-ordered-tasks-by-peak-and-endurance",
+      "temporary-prefix-task-drops-before-each-exam",
+      "monthly-income-constrained-offer-selection",
+      "one-appointment-relocation-max-pre-rest",
+      "capacity-switch-outage-order-index",
+      "two-quota-sensor-cover"
     ],
     "description": "各操作を何回まで使えるか、支払える費用はいくらか、どの日・時刻に実行できるかが指定される問題。道具の「在庫」は、その道具を使える回数を表します。"
   }

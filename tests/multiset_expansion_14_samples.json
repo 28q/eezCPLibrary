@@ -1,0 +1,179 @@
+{
+  "agc014_a": {
+    "source": "https://atcoder.jp/contests/agc014/tasks/agc014_a?lang=en",
+    "cases": [
+      [
+        "4 12 20\n",
+        "3\n"
+      ],
+      [
+        "14 14 14\n",
+        "-1\n"
+      ],
+      [
+        "454 414 444\n",
+        "1\n"
+      ]
+    ]
+  },
+  "agc047_a": {
+    "source": "https://atcoder.jp/contests/agc047/tasks/agc047_a?lang=en",
+    "cases": [
+      [
+        "5\r\n7.5\r\n2.4\r\n17.000000001\r\n17\r\n16.000000000\n",
+        "3\n"
+      ],
+      [
+        "11\r\n0.9\r\n1\r\n1\r\n1.25\r\n2.30000\r\n5\r\n70\r\n0.000000001\r\n9999.999999999\r\n0.999999999\r\n1.000000001\n",
+        "8\n"
+      ]
+    ]
+  },
+  "abc184_d": {
+    "source": "https://atcoder.jp/contests/abc184/tasks/abc184_d?lang=en",
+    "cases": [
+      [
+        "99 99 99\n",
+        "1.000000000\n"
+      ],
+      [
+        "98 99 99\n",
+        "1.331081081\n"
+      ],
+      [
+        "0 0 1\n",
+        "99.000000000\n"
+      ],
+      [
+        "31 41 59\n",
+        "91.835008202\n"
+      ]
+    ],
+    "rel_tol": 1e-08
+  },
+  "abc127_d": {
+    "source": "https://atcoder.jp/contests/abc127/tasks/abc127_d?lang=en",
+    "cases": [
+      [
+        "3 2\r\n5 1 4\r\n2 3\r\n1 5\n",
+        "14\n"
+      ],
+      [
+        "10 3\r\n1 8 5 7 100 4 52 33 13 5\r\n3 10\r\n4 30\r\n1 4\n",
+        "338\n"
+      ],
+      [
+        "3 2\r\n100 100 100\r\n3 99\r\n3 99\n",
+        "300\n"
+      ],
+      [
+        "11 3\r\n1 1 1 1 1 1 1 1 1 1 1\r\n3 1000000000\r\n4 1000000000\r\n3 1000000000\n",
+        "10000000001\n"
+      ]
+    ]
+  },
+  "arc116_b": {
+    "source": "https://atcoder.jp/contests/arc116/tasks/arc116_b?lang=en",
+    "cases": [
+      [
+        "3\r\n2 4 3\n",
+        "63\n"
+      ],
+      [
+        "1\r\n10\n",
+        "100\n"
+      ],
+      [
+        "7\r\n853983 14095 543053 143209 4324 524361 45154\n",
+        "206521341\n"
+      ]
+    ]
+  },
+  "arc111_b": {
+    "source": "https://atcoder.jp/contests/arc111/tasks/arc111_b?lang=en",
+    "cases": [
+      [
+        "4\r\n1 2\r\n1 3\r\n4 2\r\n2 3\n",
+        "4\n"
+      ],
+      [
+        "2\r\n111 111\r\n111 111\n",
+        "1\n"
+      ],
+      [
+        "12\r\n5 2\r\n5 6\r\n1 2\r\n9 7\r\n2 7\r\n5 5\r\n4 2\r\n6 7\r\n2 2\r\n7 8\r\n9 7\r\n1 8\n",
+        "8\n"
+      ]
+    ]
+  },
+  "infinite_house_of_pancakes": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/qualification_round/infinite_house_of_pancakes/problem_statement/infinite_house_of_pancakes_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/qualification_round/infinite_house_of_pancakes/problem_statement/infinite_house_of_pancakes_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3\n1\n3\n4\n1 2 1 2\n1\n4\n",
+        "Case #1: 3\nCase #2: 2\nCase #3: 3\n"
+      ]
+    ]
+  },
+  "deceitful_war": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2014/qualification_round/deceitful_war/problem_statement/deceitful_war_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2014/qualification_round/deceitful_war/problem_statement/deceitful_war_sample_ts1_output.txt",
+    "cases": [
+      [
+        "4\n1\n0.5\n0.6\n2\n0.7 0.2\n0.8 0.3\n3\n0.5 0.1 0.9\n0.6 0.4 0.3\n9\n0.186 0.389 0.907 0.832 0.959 0.557 0.300 0.992 0.899\n0.916 0.728 0.271 0.520 0.700 0.521 0.215 0.341 0.458\n",
+        "Case #1: 0 0\nCase #2: 1 0\nCase #3: 2 1\nCase #4: 8 4\n"
+      ]
+    ]
+  },
+  "uva10149": {
+    "source": "https://onlinejudge.org/external/101/10149.pdf",
+    "cases": [
+      [
+        "1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 2 3 4 5\n1 1 1 1 1\n6 6 6 6 6\n6 6 6 1 1\n1 1 1 2 2\n1 1 1 2 3\n1 2 3 4 5\n1 2 3 4 6\n6 1 2 6 6\n1 4 5 5 5\n5 5 5 5 6\n4 4 4 5 6\n3 1 3 6 3\n2 2 2 4 6\n",
+        "90\n327\n"
+      ]
+    ],
+    "witness_outputs": [
+      "1 2 3 4 5 0 15 0 0 0 25 35 0 0 90\n3 6 9 12 15 30 21 20 26 50 25 35 40 35 327\n"
+    ],
+    "encoding": "The optimum totals are compared; the adapter independently re-scores the returned assignment, since ties are accepted."
+  },
+  "uva10258": {
+    "source": "https://onlinejudge.org/external/102/10258.pdf",
+    "cases": [
+      [
+        "1\n\n1 2 10 I\n3 1 11 C\n1 2 19 R\n1 2 21 C\n1 1 25 C\n",
+        "1 2 66\n3 1 11\n"
+      ]
+    ]
+  },
+  "lc1912": {
+    "source": "https://leetcode.com/problems/design-movie-rental-system/",
+    "encoding": "Official constructor and method calls flattened, printing only query results.",
+    "cases": [
+      [
+        "6 0 1 5 0 2 6 0 3 7 1 1 4 1 2 7 2 1 5 6 S 1 R 0 1 R 1 2 P D 1 2 S 2",
+        "1 0 2\n0 1 1 2\n0 1\n"
+      ]
+    ]
+  },
+  "lc2029": {
+    "source": "https://leetcode.com/problems/stone-game-ix/",
+    "encoding": "Official arguments and booleans as a vector and 0/1.",
+    "cases": [
+      [
+        "2 2 1",
+        "1"
+      ],
+      [
+        "1 2",
+        "0"
+      ],
+      [
+        "5 5 1 2 4 3",
+        "0"
+      ]
+    ]
+  }
+}

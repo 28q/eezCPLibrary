@@ -1,0 +1,95 @@
+[
+  {
+    "id": "point-double-floor-halve-common-target",
+    "family": "range",
+    "title": "倍化と切捨て半減で正整数を同じ値にする最少手数",
+    "problem": "各正整数を個別に二倍、または二で割って切り捨てられる。全要素を同じ正の値にする最少総手数と、その実行方法を求める。",
+    "result": "共通値・最少手数・各点で先に行う半減数と後で行う倍化数。",
+    "path": "daily/algorithm/DoubleFloorHalveMeeting.hpp",
+    "aliases": [
+      "CF558C",
+      "Amr and Chemistry",
+      "倍化と半減の共通到達値"
+    ]
+  },
+  {
+    "id": "constant-offset-forward-jump-exit-queries",
+    "family": "range",
+    "title": "問い合わせごとに全跳躍幅へ定数を足し列外に出るまでを求める",
+    "problem": "正の歩幅を持つ列で、問い合わせごとに開始点と非負の補正 $k$ を受け取る。位置 $i$ から $i+A_i+k$ へ繰り返し飛び、列外へ出るまでの回数を求める。",
+    "result": "各問い合わせの回数と最後に踏む列内の位置。",
+    "path": "daily/algorithm/AdditiveJumpExitBatches.hpp",
+    "aliases": [
+      "CF797E",
+      "Array Queries",
+      "全歩幅補正別の脱出回数"
+    ]
+  },
+  {
+    "id": "divisible-by-selected-rank-subsequences",
+    "family": "range",
+    "title": "残した各値がその選択順位で割り切れる部分列を数える",
+    "problem": "整数列から一部を消し、残った列の第 $j$ 項が $j$ で割り切れるようにする。選ぶ元添字が異なる部分列を、長さ別に数える。",
+    "result": "添字 $j$ に長さ $j$ の個数を格納。添字零は空部分列一通り（法で剰余）。",
+    "path": "daily/algorithm/DivisibleRankSubsequenceCounts.hpp",
+    "aliases": [
+      "CF1061C",
+      "Multiplicity",
+      "選択順位での各項の割切れ"
+    ]
+  },
+  {
+    "id": "sparse-occupied-dyadic-clear-cost",
+    "family": "range",
+    "title": "疎な二冪区間を一括消去または二分して最小費用で空にする",
+    "problem": "長さ $2^H$ の整数区間に点が複数置かれる。空区間の一括処理は $A$、非空は $B$×長さ×点数。二等分して両側を個別処理する選択も許し、最少費用を求める。",
+    "result": "初期区間全体を空にする最小費用。",
+    "path": "daily/algorithm/SparseDyadicClearCost.hpp",
+    "aliases": [
+      "CF1111C",
+      "Creative Snap",
+      "疎な二分割区間の消去費"
+    ]
+  },
+  {
+    "id": "periodic-prefix-threshold-first-passage",
+    "family": "range",
+    "title": "同じ列を反復して累積増加・減少が初めてしきい値に達する時刻",
+    "problem": "有限の整数列を周期的に繰り返して累積和を更新する。増加または減少が指定量に初めて達する時刻を繰り返し問い合わせる。",
+    "result": "到達なら既に終えた完全周期数と、到達周期内の0始まり位置。届かなければ nullopt。",
+    "path": "daily/algorithm/RepeatedPrefixThresholdIndex.hpp",
+    "aliases": [
+      "CF1490G",
+      "CF1141E",
+      "Old Floppy Drive",
+      "Superhero Battle",
+      "周期的な累積和の初到達"
+    ]
+  },
+  {
+    "id": "bounded-right-supported-point-raises",
+    "family": "range",
+    "title": "右隣が自分以上なら一増加できる列の最高到達点を復元する",
+    "problem": "末尾以外で、現在値が右隣以下の位置だけを一増やせる。手数予算内で列の最大値を最大化し、手順を同位置の連続回数で圧縮して求める。",
+    "result": "到達する最大高さ、添字、実行順の (位置,回数) リスト。",
+    "path": "daily/algorithm/RightSupportPeakRaises.hpp",
+    "aliases": [
+      "CF1856C",
+      "To Become Max",
+      "右端基点の坂を作る加算"
+    ]
+  },
+  {
+    "id": "range-add-monotone-split-minimum-peak",
+    "family": "range",
+    "title": "区間加算後に増加列と減少列へ分けるときの最小ピークを得る",
+    "problem": "整数列 $A_i=B_i+C_i$ で $B$ を非減少、$C$ を非増加にする。区間加算のたびに、両列全体の最大値をどこまで下げられるか求める。",
+    "result": "現在の最適最大値。元列や二つの分解列を毎回再計算しない。",
+    "path": "daily/algorithm/RangeAddMonotoneSplitPeak.hpp",
+    "aliases": [
+      "CF1406D",
+      "Three Sequences",
+      "増減二成分分解の上限"
+    ]
+  }
+]
