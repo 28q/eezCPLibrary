@@ -107,7 +107,11 @@
       "historical-upward-document-itineraries",
       "editable-random-three-stop-perimeter",
       "rewind-clock-station-cover-tour",
-      "alternating-depth-subtree-credits"
+      "alternating-depth-subtree-credits",
+      "hypothetical-single-line-fare-paths",
+      "tree-service-neighborhood-size-distribution",
+      "same-line-terminal-distance-totals",
+      "limited-disjoint-prize-rail-paths"
     ]
   },
   {
@@ -319,7 +323,12 @@
       "uniform-cost-road-region-merges",
       "first-connecting-road-prefix-for-station-band",
       "single-road-removals-for-two-zones",
-      "acyclic-functional-road-reversals"
+      "acyclic-functional-road-reversals",
+      "network-with-prescribed-two-hop-pair-count",
+      "interval-induced-forest-component-total",
+      "random-road-endpoint-load-averaging",
+      "random-paired-terminal-component-expectation",
+      "monotone-successor-station-labelings"
     ]
   },
   {
@@ -426,7 +435,8 @@
       "arrow-line-population",
       "toggle-portal-line-crossing",
       "uniform-jump-power-to-reach-all",
-      "deadline-chick-overtake-assists"
+      "deadline-chick-overtake-assists",
+      "implicit-binary-station-navigation"
     ]
   }
 ]
