@@ -61,7 +61,10 @@
       "maximum-retained-nonnegative-intervals",
       "alternating-weighted-disjoint-subarray-chain",
       "single-aligned-segment-swap-best-row-total",
-      "trim-to-maximize-sum-minus-rounded-charge"
+      "trim-to-maximize-sum-minus-rounded-charge",
+      "interval-majority-activation-times",
+      "every-window-minimum-label",
+      "even-position-reversal-gain"
     ]
   },
   {
@@ -100,7 +103,8 @@
       "mex-overwrite-maximum-sum-witness",
       "ranked-maximal-paint-run-scores",
       "bounded-replacements-common-mirror-sum",
-      "endpoint-absolute-difference-overwrite-max"
+      "endpoint-absolute-difference-overwrite-max",
+      "uniform-single-overwrite-expectation"
     ]
   },
   {
@@ -132,7 +136,8 @@
       "bounded-right-supported-point-raises",
       "count-unit-range-raises-with-unique-ends",
       "unit-decreases-for-k-strict-peaks",
-      "budget-limited-horizontal-tower-slices"
+      "budget-limited-horizontal-tower-slices",
+      "window-histogram-advertisement"
     ]
   },
   {
@@ -175,7 +180,11 @@
       "contiguous-partition-sums-maximum-and",
       "fewest-length-and-spread-bounded-blocks",
       "partition-by-minimum-owner-reward",
-      "ordinal-divisible-partitions"
+      "ordinal-divisible-partitions",
+      "distinct-block-partition-prefixes",
+      "equal-extreme-three-block-cuts",
+      "four-block-sum-spread",
+      "square-cost-sequence-partition"
     ]
   },
   {
@@ -230,7 +239,9 @@
       "sparse-occupied-dyadic-clear-cost",
       "rightward-trigger-survivor-counts",
       "adjacent-friendly-pair-erase-histories",
-      "erasure-run-sum-spectrum"
+      "erasure-run-sum-spectrum",
+      "end-removal-product-trace",
+      "dominated-or-block-erase-cost"
     ]
   },
   {
@@ -278,7 +289,14 @@
       "subsequence-bottleneck-on-one-parity",
       "point-double-floor-halve-common-target",
       "dynamic-longest-almost-increasing-subsequence",
-      "rated-interval-increment-batch"
+      "rated-interval-increment-batch",
+      "weighted-outward-seat-assignment",
+      "prefix-capped-increasing-queries",
+      "separated-neighbor-value-walks",
+      "subarray-sum-minus-peak",
+      "knockout-winner-rule-index",
+      "product-equals-paired-sum-count",
+      "first-candidate-vote-transfer"
     ]
   },
   {
@@ -315,7 +333,12 @@
       "insert-separators-to-block-zero-sums",
       "periodic-prefix-threshold-first-passage",
       "range-add-monotone-split-minimum-peak",
-      "count-positive-final-overflow-resets"
+      "count-positive-final-overflow-resets",
+      "contained-subset-sum-spectrum",
+      "subarray-minimum-times-sum-total",
+      "joint-prefix-maximum-average",
+      "common-remainder-longest-range",
+      "repeated-prefix-duplicate-maximum-sum"
     ]
   },
   {
@@ -348,7 +371,10 @@
       "forward-visits-with-parity-change-toll",
       "constant-offset-forward-jump-exit-queries",
       "choose-start-against-adversarial-interval-expansion",
-      "site-stride-hop-counts"
+      "site-stride-hop-counts",
+      "narrow-road-push-sequence",
+      "forced-stop-seller-removal",
+      "exterior-seat-arrival-maximum"
     ]
   },
   {
@@ -405,7 +431,11 @@
       "monthly-income-constrained-offer-selection",
       "one-appointment-relocation-max-pre-rest",
       "capacity-switch-outage-order-index",
-      "two-quota-sensor-cover"
+      "two-quota-sensor-cover",
+      "closing-time-last-job-choice",
+      "rising-load-deadline-schedule",
+      "prefix-quest-unlock-rewards",
+      "sequential-attribute-checks"
     ]
   }
 ]
