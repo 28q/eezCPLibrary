@@ -43,6 +43,12 @@ with tempfile.TemporaryDirectory() as scratch:
                 if slug=="abc284_f" and sout.strip()!="-1":
                     n,original=sin.split();word,cut=result.stdout.split();cut=int(cut)
                     assert len(word)==int(n) and 0<=cut<=int(n) and word[:cut]+word[::-1]+word[cut:]==original
+                elif slug=="arc127_b":
+                    n,width=map(int,sin.split()); words=result.stdout.split()
+                    assert len(words)==len(set(words))==3*n
+                    assert all(len(w)==width and set(w)<=set("012") for w in words)
+                    assert all(column.count(c)==n for column in zip(*words) for c in "012")
+                    assert max(words)==max(sout.split())  # compare optimal objective, not witness order
                 elif result.stdout.split()!=sout.split():raise AssertionError((slug,sin,sout,result.stdout))
                 count+=1
 print(f"{len(guides)} authored example programs and {count} official samples passed")

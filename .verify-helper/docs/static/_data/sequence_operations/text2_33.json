@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-choose-k-word-cards-for-least-free-concatenation",
+    "family": "text",
+    "title": "語札をちょうどK枚選び自由に連結して最小語を作る",
+    "problem": "複数の語札からちょうど $K$ 枚を選び、好きな順に連結して得られる辞書順最小語を求める。",
+    "result": "最小語、札不足ならなし",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-choose-k-word-cards-for-least-free-concatenation",
+    "aliases": [
+      "ABC225F",
+      "String Cards",
+      "カード選択と最小連結",
+      "K個の語片を任意順に組む"
+    ]
+  },
+  {
+    "id": "text-count-ordered-cross-word-rotation-inequalities",
+    "family": "text",
+    "title": "二語の回転を各々選び前者が後者以下になる組数を求める",
+    "problem": "等長二語をそれぞれ独立に巡回させる。左回転量を0から長さ未満まで選んだ全ての順序対のうち、回転後の前者が後者以下となる組数を求める。",
+    "result": "等しい回転を含めた添字対の個数",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-count-ordered-cross-word-rotation-inequalities",
+    "aliases": [
+      "ABC272F",
+      "Two Strings",
+      "二語の巡回シフト対比較",
+      "回転の大小関係の個数"
+    ]
+  },
+  {
+    "id": "text-rewrite-unquoted-delimiter-with-positions",
+    "family": "text",
+    "title": "対になった引用符の外側にある区切り文字だけを置換する",
+    "problem": "文字列の引用符が現れるたび内外を切り替える。外側にある区切り文字を別の文字へ変換し、対象の元位置を求める。",
+    "result": "置換後の語と対象位置列、引用符が閉じなければなし",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-rewrite-unquoted-delimiter-with-positions",
+    "aliases": [
+      "ABC282C",
+      "String Delimiter",
+      "引用保護領域の外で置換",
+      "引用符を残す区切り編集"
+    ]
+  },
+  {
+    "id": "text-initial-all-mismatch-prefix-for-every-shift",
+    "family": "text",
+    "title": "全てのずらし幅について最初の同字衝突までの長さを求める",
+    "problem": "文字列とその非空接尾辞を先頭から重ねる。各ずらし幅について、対応する全ての位置の文字が異なる最長の先頭区間長を求める。",
+    "result": "幅1から $N-1$ の答えの列",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-initial-all-mismatch-prefix-for-every-shift",
+    "aliases": [
+      "ABC285B",
+      "Longest Uncommon Prefix",
+      "ずらした先頭の全位置不一致",
+      "各シフトの最初の衝突"
+    ]
+  },
+  {
+    "id": "text-dynamic-substring-of-globally-sorted-word",
+    "family": "text",
+    "title": "点編集下で指定部分語が全文を整列した語の連続部分か判定する",
+    "problem": "英小文字列への点置換のたび、指定区間の語が全文を同じ文字在庫で昇順整列した語に連続部分として現れるかを判定する。",
+    "result": "各照会の真偽",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-dynamic-substring-of-globally-sorted-word",
+    "aliases": [
+      "ABC285F",
+      "Substring of Sorted String",
+      "全文ソート中の連続区間",
+      "局所単調性と中間字の全包含"
+    ]
+  },
+  {
+    "id": "text-minimum-rotation-and-letter-repair-to-palindrome",
+    "family": "text",
+    "title": "左回転と点置換の料金を合わせて回文にする最安手順を求める",
+    "problem": "語と2種類の料金に対し、左へ1字巡回する操作と1位置を別の文字にする操作を使い、回文になる最少費用を求める。",
+    "result": "最少費用、最初に行う左回転数、完成回文",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-minimum-rotation-and-letter-repair-to-palindrome",
+    "aliases": [
+      "ABC286C",
+      "Rotate and Palindrome",
+      "回転と不一致鏡対の料金",
+      "循環位置を選ぶ回文編集"
+    ]
+  },
+  {
+    "id": "text-minimum-one-word-per-ordered-bag-assembly",
+    "family": "text",
+    "title": "各袋から高々1語を取り出して目標を作る最少使用数を求める",
+    "problem": "順序の決まった語の袋がある。各袋を一度ずつ順に通り、何も使わないか1語を末尾追加する方法で目標語をちょうど作る最少使用数を求める。",
+    "result": "最少数を実現する袋番号・袋内番号列、または不可能",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-minimum-one-word-per-ordered-bag-assembly",
+    "aliases": [
+      "ABC344D",
+      "String Bags",
+      "袋順の語追加",
+      "一袋一語の最短連結"
+    ]
+  },
+  {
+    "id": "text-nearest-earlier-word-under-end-only-edits",
+    "family": "text",
+    "title": "末尾の追加削除で空語または既出語に合わせる最短距離を順に求める",
+    "problem": "語が一つずつ与えられるたび、末尾への1字追加と1字削除で、空語またはそれまでに登録した語のどれかへ変換する最少回数を求める。",
+    "result": "最短距離・選んだ既出語の番号（空語ならなし）・共通接頭辞長",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-nearest-earlier-word-under-end-only-edits",
+    "aliases": [
+      "ABC377G",
+      "Edit to Match",
+      "既出辞書への末尾編集",
+      "接頭辞別の最短既出語"
+    ]
+  },
+  {
+    "id": "text-count-distinct-roots-of-square-subsequences",
+    "family": "text",
+    "title": "2回連結すると部分列に現れる異なる非空語の個数を求める",
+    "problem": "語 $S$ に対し、$TT$ が $S$ の部分列になる相異なる非空語 $T$ の個数を指定法で求める。",
+    "result": "同じ語は添字が異なっても1個として計数",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-count-distinct-roots-of-square-subsequences",
+    "aliases": [
+      "ABC299F",
+      "Square Subsequence",
+      "反復部分列の相異語数",
+      "二重埋め込みの根を数える"
+    ]
+  },
+  {
+    "id": "text-first-conflict-of-letter-declarations-in-parenthesis-scopes",
+    "family": "text",
+    "title": "括弧スコープの文字宣言が初めて競合する位置を返す",
+    "problem": "小文字を現在スコープへの宣言、括弧をスコープの開始と終了として処理する。既に有効な同じ文字をもう一度宣言するか、範囲構文が壊れる最初の箇所を求める。",
+    "result": "エラー位置と、再宣言なら既存宣言の位置。正しければなし",
+    "path": "daily/string/OrderedWordChoiceAndRotationProfiles.hpp",
+    "anchor": "text-first-conflict-of-letter-declarations-in-parenthesis-scopes",
+    "aliases": [
+      "ABC283D",
+      "Scope",
+      "括弧スコープの重複宣言",
+      "寿命つき英文字"
+    ]
+  }
+]
