@@ -140,19 +140,19 @@ data:
   isVerificationFile: false
   path: daily/graph/EulerTrailCover.hpp
   requiredBy:
-  - daily/algorithm/StarSwapPlan.hpp
-  - daily/graph/GraphAlgorithms.hpp
-  - tests/daily_star_swap_plan.cpp
   - tests/graph_template.cpp
   - tests/euler_trail_cover.cpp
+  - tests/daily_star_swap_plan.cpp
+  - daily/graph/GraphAlgorithms.hpp
+  - daily/algorithm/StarSwapPlan.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
-  - verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+  - verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
 documentation_of: daily/graph/EulerTrailCover.hpp
 layout: document
 title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\u6700\

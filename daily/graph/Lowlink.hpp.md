@@ -151,23 +151,23 @@ data:
   isVerificationFile: false
   path: daily/graph/Lowlink.hpp
   requiredBy:
-  - daily/algorithm/IslandDisconnectPlan.hpp
+  - tests/graph_template.cpp
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_graph_queries_and_order.cpp
+  - tests/daily_classic_graph.cpp
+  - tests/sequence_grid_06.cpp
+  - daily/graph/StrongOrientation.hpp
+  - daily/graph/GraphAlgorithms.hpp
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
-  - daily/graph/GraphAlgorithms.hpp
-  - daily/graph/StrongOrientation.hpp
-  - tests/graph_template.cpp
-  - tests/sequence_grid_06.cpp
-  - tests/daily_graph_witnesses.cpp
-  - tests/daily_classic_graph.cpp
-  - tests/daily_graph_queries_and_order.cpp
+  - daily/algorithm/IslandDisconnectPlan.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
 documentation_of: daily/graph/Lowlink.hpp
 layout: document
 title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"

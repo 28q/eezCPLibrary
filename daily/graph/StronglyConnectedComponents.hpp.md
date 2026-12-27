@@ -187,45 +187,45 @@ data:
   isVerificationFile: false
   path: daily/graph/StronglyConnectedComponents.hpp
   requiredBy:
-  - daily/logic/twosat_assumptions.hpp
-  - daily/logic/TwoSat.hpp
-  - daily/algorithm/OneTimeCoinsDirectedTour.hpp
-  - daily/algorithm/SingleReversedArcRoundtrip.hpp
-  - daily/algorithm/FloodSeedCompletion.hpp
-  - daily/graph/DirectedWalkPeriod.hpp
-  - daily/graph/DirectedReachabilityBatch.hpp
-  - daily/graph/DirectedShortestCycles.hpp
-  - daily/graph/StrongConnectivityAugmentation.hpp
-  - daily/graph/DirectedSimpleCycles.hpp
-  - daily/graph/GraphAlgorithms.hpp
-  - daily/graph/DirectedStrongBridges.hpp
-  - daily/graph/ShortestWalkCount.hpp
-  - daily/graph/DulmageMendelsohn.hpp
-  - tests/graph_template.cpp
-  - tests/daily_directed_strong_bridges.cpp
   - tests/daily_directed_shortest_cycles.cpp
-  - tests/daily_bipartite_tools.cpp
-  - tests/daily_graph_cuts_paths_cycles.cpp
-  - tests/twosat_assumptions.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/sequence_transport/official2_05.cpp
-  - tests/sequence_transport/batch2_05.cpp
   - tests/sequence_transport/official2_18.cpp
   - tests/sequence_transport/batch07.cpp
+  - tests/sequence_transport/batch2_05.cpp
   - tests/sequence_transport/batch2_18.cpp
-  - tests/daily_directed_core.cpp
+  - tests/sequence_transport/official2_05.cpp
+  - tests/twosat_assumptions.cpp
+  - tests/graph_template.cpp
+  - tests/daily_bipartite_tools.cpp
   - tests/daily_directed_walk_period.cpp
+  - tests/daily_graph_queries_and_order.cpp
+  - tests/daily_directed_core.cpp
+  - tests/daily_graph_cuts_paths_cycles.cpp
+  - tests/daily_directed_strong_bridges.cpp
+  - daily/logic/twosat_assumptions.hpp
+  - daily/logic/TwoSat.hpp
+  - daily/graph/DirectedWalkPeriod.hpp
+  - daily/graph/DirectedStrongBridges.hpp
+  - daily/graph/GraphAlgorithms.hpp
+  - daily/graph/StrongConnectivityAugmentation.hpp
+  - daily/graph/DirectedReachabilityBatch.hpp
+  - daily/graph/DulmageMendelsohn.hpp
+  - daily/graph/DirectedSimpleCycles.hpp
+  - daily/graph/DirectedShortestCycles.hpp
+  - daily/graph/ShortestWalkCount.hpp
+  - daily/algorithm/FloodSeedCompletion.hpp
+  - daily/algorithm/OneTimeCoinsDirectedTour.hpp
+  - daily/algorithm/SingleReversedArcRoundtrip.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
   - verify/verify-yosupo-graph/yosupo-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
   - verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
 documentation_of: daily/graph/StronglyConnectedComponents.hpp
 layout: document
 title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"

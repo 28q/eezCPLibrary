@@ -642,8 +642,8 @@ data:
   isVerificationFile: false
   path: daily/math/FiniteExtensionField.hpp
   requiredBy:
-  - daily/math/FieldExtension.hpp
   - tests/unified_field_extension.cpp
+  - daily/math/FieldExtension.hpp
   timestamp: '2026-12-22 11:10:06+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

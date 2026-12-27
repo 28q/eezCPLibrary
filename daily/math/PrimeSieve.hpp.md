@@ -92,9 +92,9 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeSieve.hpp
   requiredBy:
-  - daily/math/CoprimeRectangleCounter.hpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
+  - daily/math/CoprimeRectangleCounter.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

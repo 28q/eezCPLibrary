@@ -145,10 +145,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/WaveletRangeSum.hpp
   requiredBy:
+  - tests/daily_ordered_query_structures.cpp
+  - tests/fast_sparse_inversion_edit_index.cpp
   - fast/data-structure/SparseInversionEditIndex.hpp
   - benchmarks/sparse_inversion_edits.cpp
-  - tests/fast_sparse_inversion_edit_index.cpp
-  - tests/daily_ordered_query_structures.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

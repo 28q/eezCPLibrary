@@ -768,19 +768,19 @@ data:
   isVerificationFile: false
   path: daily/fps/PolynomialTools.hpp
   requiredBy:
-  - daily/fps/RationalHadamard.hpp
-  - daily/fps/TridiagonalWalk.hpp
-  - daily/fps/FactoredPartialFractions.hpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/fps/CyclicSeries.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/ContinuedFraction.hpp
+  - tests/daily_factored_partial_fractions.cpp
   - tests/daily_fps_steps.cpp
   - tests/daily_fps_advanced.cpp
-  - tests/daily_factored_partial_fractions.cpp
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/CyclicSeries.hpp
+  - daily/fps/FactoredPartialFractions.hpp
+  - daily/fps/RationalHadamard.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/ContinuedFraction.hpp
+  - daily/fps/TridiagonalWalk.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -276,8 +276,8 @@ data:
   isVerificationFile: false
   path: fast/data-structure/OfflineDistinctSubarrayFolds.hpp
   requiredBy:
-  - benchmarks/offline_distinct_subarray_folds.cpp
   - tests/fast_offline_distinct_subarray_folds.cpp
+  - benchmarks/offline_distinct_subarray_folds.cpp
   timestamp: '2026-12-22 14:34:30+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -2002,9 +2002,9 @@ data:
   isVerificationFile: false
   path: fast/data-structure/HotPivotWaveletMatrix.hpp
   requiredBy:
-  - benchmarks/experimental_hot_pivot_retune.cpp
-  - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
   - tests/experimental_hot_pivot_wavelet_matrix.cpp
+  - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
+  - benchmarks/experimental_hot_pivot_retune.cpp
   timestamp: '2026-12-22 22:48:50+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -112,15 +112,15 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeCombinatorics.hpp
   requiredBy:
+  - tests/daily_small_prime_stirling.cpp
+  - tests/daily_math_fundamentals.cpp
+  - tests/sequence_text2_18.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
+  - tests/sequence_text2_18_samples.cpp
+  - verify/custom/atcoder-dp-y.cpp
   - daily/math/SmallPrimeStirling.hpp
   - daily/math/BinomialPrefixQueries.hpp
   - daily/string/WordCollectionsAndParenthesisPlans.hpp
-  - verify/custom/atcoder-dp-y.cpp
-  - tests/daily_math_fundamentals.cpp
-  - tests/daily_small_prime_stirling.cpp
-  - tests/sequence_text2_18_samples.cpp
-  - tests/daily_integer_and_sparse_tools.cpp
-  - tests/sequence_text2_18.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

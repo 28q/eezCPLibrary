@@ -193,19 +193,19 @@ data:
   isVerificationFile: false
   path: daily/math/PolynomialExtensionField.hpp
   requiredBy:
-  - daily/math/PolynomialExtensionMap.hpp
-  - daily/math/PrimeFieldIrreducibility.hpp
-  - daily/math/QuadraticExtensionRoots.hpp
-  - daily/math/FieldExtension.hpp
-  - daily/math/FiniteExtensionField.hpp
-  - daily/math/FiniteExtensionTransforms.hpp
-  - daily/math/AlgebraicExtension.hpp
-  - tests/polynomial_extension_field.cpp
   - tests/field_extensions_interop.cpp
-  - tests/polynomial_extension_map.cpp
-  - tests/prime_field_irreducibility.cpp
-  - tests/unified_field_extension.cpp
   - tests/finite_extension_transforms.cpp
+  - tests/prime_field_irreducibility.cpp
+  - tests/polynomial_extension_map.cpp
+  - tests/polynomial_extension_field.cpp
+  - tests/unified_field_extension.cpp
+  - daily/math/QuadraticExtensionRoots.hpp
+  - daily/math/AlgebraicExtension.hpp
+  - daily/math/FiniteExtensionTransforms.hpp
+  - daily/math/FiniteExtensionField.hpp
+  - daily/math/PolynomialExtensionMap.hpp
+  - daily/math/FieldExtension.hpp
+  - daily/math/PrimeFieldIrreducibility.hpp
   timestamp: '2026-12-22 03:23:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

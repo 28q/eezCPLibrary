@@ -227,9 +227,9 @@ data:
   isVerificationFile: false
   path: fast/convolution/SetPartitions.hpp
   requiredBy:
-  - fast/graph/HypergraphPotts.hpp
   - tests/hypergraph_potts.cpp
   - tests/set_partitions.cpp
+  - fast/graph/HypergraphPotts.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

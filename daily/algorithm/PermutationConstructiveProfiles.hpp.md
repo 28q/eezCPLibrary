@@ -169,8 +169,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationConstructiveProfiles.hpp
   requiredBy:
-  - tests/sequence_perm2_04.cpp
   - tests/sequence_perm2_04_samples.cpp
+  - tests/sequence_perm2_04.cpp
   timestamp: '2026-12-27 03:04:30+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

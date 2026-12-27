@@ -107,8 +107,8 @@ data:
   isVerificationFile: false
   path: daily/io/fastio.hpp
   requiredBy:
-  - daily/fastio.hpp
   - tests/daily.cpp
+  - daily/fastio.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

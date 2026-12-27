@@ -176,38 +176,38 @@ data:
   isVerificationFile: false
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
-  - daily/algorithm/PermutationWeightedCounting.hpp
-  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
-  - daily/algorithm/PermutationConstraintCounting.hpp
-  - daily/algorithm/PermutationConstructiveProfiles.hpp
-  - daily/algorithm/PermutationAdvancedMoves.hpp
-  - daily/algorithm/PermutationScheduledTransformations.hpp
-  - daily/algorithm/PermutationStructuralOptimization.hpp
-  - daily/algorithm/PermutationRestrictedMovePlans.hpp
-  - daily/algorithm/PermutationArrangementCounting.hpp
-  - daily/algorithm/FixedStrideSwapPlan.hpp
-  - daily/algorithm/RowColumnSwapDistance.hpp
-  - daily/algorithm/PermutationLocalOperationPlans.hpp
-  - daily/string/PalindromeAdjacentSwaps.hpp
-  - daily/string/AdjacentSwapStringDistance.hpp
-  - daily/string/ConstrainedAdjacentSwaps.hpp
-  - tests/daily_palindrome_adjacent_swaps.cpp
-  - tests/sequence_perm2_03_samples.cpp
   - tests/sequence_perm2_03.cpp
-  - tests/daily_adjacent_swap_string_distance.cpp
-  - tests/daily_sequence.cpp
-  - tests/sequence_perm2_02_samples.cpp
-  - tests/daily_inversion_only_adjacent_swaps.cpp
-  - tests/daily_fixed_stride_swap_plan.cpp
-  - tests/daily_sequence_judge_samples.cpp
-  - tests/sequence_perm2_04.cpp
-  - tests/sequence_perm2_01_samples.cpp
-  - tests/daily_constrained_adjacent_swaps.cpp
   - tests/sequence_perm2_04_samples.cpp
+  - tests/daily_fixed_stride_swap_plan.cpp
+  - tests/sequence_perm2_01_samples.cpp
+  - tests/daily_palindrome_adjacent_swaps.cpp
+  - tests/daily_sequence_judge_samples.cpp
+  - tests/daily_inversion_only_adjacent_swaps.cpp
+  - tests/sequence_perm2_01.cpp
+  - tests/daily_constrained_adjacent_swaps.cpp
+  - tests/sequence_perm2_03_samples.cpp
+  - tests/daily_sequence.cpp
+  - tests/sequence_perm2_04.cpp
+  - tests/sequence_perm2_02_samples.cpp
   - tests/daily_palindrome_swap_composition.cpp
   - tests/daily_row_column_swap_distance.cpp
+  - tests/daily_adjacent_swap_string_distance.cpp
   - tests/sequence_perm2_02.cpp
-  - tests/sequence_perm2_01.cpp
+  - daily/string/ConstrainedAdjacentSwaps.hpp
+  - daily/string/AdjacentSwapStringDistance.hpp
+  - daily/string/PalindromeAdjacentSwaps.hpp
+  - daily/algorithm/PermutationStructuralOptimization.hpp
+  - daily/algorithm/PermutationConstructiveProfiles.hpp
+  - daily/algorithm/PermutationLocalOperationPlans.hpp
+  - daily/algorithm/PermutationRestrictedMovePlans.hpp
+  - daily/algorithm/PermutationConstraintCounting.hpp
+  - daily/algorithm/FixedStrideSwapPlan.hpp
+  - daily/algorithm/PermutationWeightedCounting.hpp
+  - daily/algorithm/PermutationArrangementCounting.hpp
+  - daily/algorithm/PermutationAdvancedMoves.hpp
+  - daily/algorithm/PermutationScheduledTransformations.hpp
+  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+  - daily/algorithm/RowColumnSwapDistance.hpp
   - verification/abc332d_row_column_swaps.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

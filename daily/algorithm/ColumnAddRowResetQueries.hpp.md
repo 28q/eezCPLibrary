@@ -59,8 +59,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/ColumnAddRowResetQueries.hpp
   requiredBy:
-  - tests/sequence_grid2_02_samples.cpp
   - tests/sequence_grid2_02.cpp
+  - tests/sequence_grid2_02_samples.cpp
   timestamp: '2026-12-27 02:05:48+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -178,46 +178,46 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/PermutationInput.hpp
   requiredBy:
-  - daily/algorithm/PermutationWeightedCounting.hpp
-  - daily/algorithm/ContestPermutationMoves.hpp
-  - daily/algorithm/OrderingRepairPlans.hpp
-  - daily/algorithm/PermutationConstraintCounting.hpp
-  - daily/algorithm/PermutationConstructiveProfiles.hpp
-  - daily/algorithm/RestrictedPermutationOperations.hpp
-  - daily/algorithm/ContestOrderProfiles.hpp
-  - daily/algorithm/PermutationArrangementPlans.hpp
-  - daily/algorithm/PermutationOrderQueries.hpp
-  - daily/algorithm/PermutationAdvancedMoves.hpp
-  - daily/algorithm/PermutationScheduledTransformations.hpp
-  - daily/algorithm/PermutationStructuralOptimization.hpp
-  - daily/algorithm/PermutationRestrictedMovePlans.hpp
-  - daily/algorithm/ConstrainedArrangementGoals.hpp
-  - daily/algorithm/PermutationOrderOptimization.hpp
-  - daily/algorithm/SmallPermutationMoveDistances.hpp
-  - daily/algorithm/PermutationArrangementCounting.hpp
-  - daily/algorithm/BlockRearrangementPlans.hpp
-  - daily/algorithm/PermutationConstructionPuzzles.hpp
-  - daily/algorithm/GuardedOrderArrangements.hpp
-  - daily/algorithm/SequenceOrderProcesses.hpp
-  - daily/algorithm/PermutationClueRecovery.hpp
-  - daily/algorithm/PermutationLocalOperationPlans.hpp
-  - tests/sequence_perm2_03_samples.cpp
   - tests/sequence_perm2_03.cpp
-  - tests/sequence_transforms/permutation_arrangements.cpp
+  - tests/sequence_perm2_04_samples.cpp
+  - tests/sequence_perm2_01_samples.cpp
+  - tests/sequence_perm2_01.cpp
+  - tests/sequence_perm2_03_samples.cpp
   - tests/sequence_transforms/restricted_permutation_operations.cpp
-  - tests/sequence_transforms/contest_order_profiles.cpp
-  - tests/sequence_transforms/guarded_order_arrangements.cpp
   - tests/sequence_transforms/block_rearrangement_plans.cpp
   - tests/sequence_transforms/contest_permutation_moves.cpp
+  - tests/sequence_transforms/guarded_order_arrangements.cpp
+  - tests/sequence_transforms/contest_order_profiles.cpp
   - tests/sequence_transforms/constrained_arrangement_goals.cpp
   - tests/sequence_transforms/final_permutation_families.cpp
   - tests/sequence_transforms/sequence_order_processes.cpp
-  - tests/sequence_perm2_02_samples.cpp
+  - tests/sequence_transforms/permutation_arrangements.cpp
   - tests/sequence_perm2_04.cpp
-  - tests/sequence_perm2_01_samples.cpp
-  - tests/sequence_perm2_04_samples.cpp
+  - tests/sequence_perm2_02_samples.cpp
   - tests/sequence_perm2_02.cpp
-  - tests/sequence_perm2_01.cpp
+  - daily/algorithm/PermutationStructuralOptimization.hpp
+  - daily/algorithm/PermutationConstructiveProfiles.hpp
+  - daily/algorithm/GuardedOrderArrangements.hpp
+  - daily/algorithm/PermutationClueRecovery.hpp
+  - daily/algorithm/PermutationArrangementPlans.hpp
+  - daily/algorithm/PermutationOrderQueries.hpp
+  - daily/algorithm/PermutationLocalOperationPlans.hpp
+  - daily/algorithm/OrderingRepairPlans.hpp
+  - daily/algorithm/ContestPermutationMoves.hpp
+  - daily/algorithm/ContestOrderProfiles.hpp
+  - daily/algorithm/SequenceOrderProcesses.hpp
+  - daily/algorithm/SmallPermutationMoveDistances.hpp
+  - daily/algorithm/PermutationOrderOptimization.hpp
+  - daily/algorithm/ConstrainedArrangementGoals.hpp
+  - daily/algorithm/PermutationRestrictedMovePlans.hpp
+  - daily/algorithm/PermutationConstraintCounting.hpp
+  - daily/algorithm/PermutationWeightedCounting.hpp
+  - daily/algorithm/PermutationConstructionPuzzles.hpp
+  - daily/algorithm/PermutationArrangementCounting.hpp
+  - daily/algorithm/BlockRearrangementPlans.hpp
+  - daily/algorithm/PermutationAdvancedMoves.hpp
+  - daily/algorithm/PermutationScheduledTransformations.hpp
+  - daily/algorithm/RestrictedPermutationOperations.hpp
   timestamp: '2026-12-25 01:57:24+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

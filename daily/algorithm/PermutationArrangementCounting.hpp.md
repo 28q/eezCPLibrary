@@ -201,14 +201,14 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationArrangementCounting.hpp
   requiredBy:
-  - daily/algorithm/PermutationWeightedCounting.hpp
-  - daily/algorithm/PermutationConstraintCounting.hpp
-  - tests/sequence_perm2_03_samples.cpp
   - tests/sequence_perm2_03.cpp
-  - tests/sequence_perm2_02_samples.cpp
-  - tests/sequence_perm2_04.cpp
   - tests/sequence_perm2_04_samples.cpp
+  - tests/sequence_perm2_03_samples.cpp
+  - tests/sequence_perm2_04.cpp
+  - tests/sequence_perm2_02_samples.cpp
   - tests/sequence_perm2_02.cpp
+  - daily/algorithm/PermutationConstraintCounting.hpp
+  - daily/algorithm/PermutationWeightedCounting.hpp
   timestamp: '2026-12-27 02:17:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

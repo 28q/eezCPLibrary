@@ -111,12 +111,12 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/MatrixKrylov.hpp
   requiredBy:
-  - daily/math/FieldExtension.hpp
-  - daily/math/FiniteExtensionTransforms.hpp
   - tests/daily_q_binomial_and_krylov.cpp
   - tests/field_extensions_interop.cpp
-  - tests/unified_field_extension.cpp
   - tests/finite_extension_transforms.cpp
+  - tests/unified_field_extension.cpp
+  - daily/math/FiniteExtensionTransforms.hpp
+  - daily/math/FieldExtension.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

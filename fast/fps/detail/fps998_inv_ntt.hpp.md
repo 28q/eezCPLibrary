@@ -1155,22 +1155,22 @@ data:
   isVerificationFile: false
   path: fast/fps/detail/fps998_inv_ntt.hpp
   requiredBy:
+  - tests/fast_analytic998.cpp
   - fast/fps/detail/fps998_inv.hpp
   - fast/fps/Analytic998.hpp
   - fast/fps/fps998.hpp
-  - fps/detail/fps998_inv.hpp
-  - fps/detail/fps998_inv_ntt.hpp
-  - fps/fps998.hpp
   - benchmarks/fps_analytic998.cpp
-  - tests/fast_analytic998.cpp
+  - fps/detail/fps998_inv_ntt.hpp
+  - fps/detail/fps998_inv.hpp
+  - fps/fps998.hpp
   timestamp: '2026-12-21 17:05:02+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
-  - verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
+  - verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-log.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp
-  - verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
+  - verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
+  - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
 documentation_of: fast/fps/detail/fps998_inv_ntt.hpp
 layout: document
 title: "fast FPS \u9006\u5143\u306E\u5185\u90E8\u5909\u63DB\u30AB\u30FC\u30CD\u30EB"
