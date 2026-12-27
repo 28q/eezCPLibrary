@@ -1,0 +1,43 @@
+name: Sequence transport IX
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/LineHarvestBudget.hpp'
+      - 'docs/algorithm/LineHarvestBudget.md'
+      - 'daily/algorithm/BicycleSwitchRoute.hpp'
+      - 'docs/algorithm/BicycleSwitchRoute.md'
+      - 'daily/algorithm/TwoCurrencyCommute.hpp'
+      - 'docs/algorithm/TwoCurrencyCommute.md'
+      - 'daily/algorithm/RoadSignRemoval.hpp'
+      - 'docs/algorithm/RoadSignRemoval.md'
+      - 'daily/algorithm/WeightLimitedBridgeQueue.hpp'
+      - 'docs/algorithm/WeightLimitedBridgeQueue.md'
+      - 'daily/algorithm/PriorityTurnstile.hpp'
+      - 'docs/algorithm/PriorityTurnstile.md'
+      - 'daily/algorithm/TreeQuarantineCut.hpp'
+      - 'docs/algorithm/TreeQuarantineCut.md'
+      - 'daily/algorithm/ReflectingRobotAnnihilation.hpp'
+      - 'docs/algorithm/ReflectingRobotAnnihilation.md'
+      - 'daily/algorithm/SwitchLitRoomAccess.hpp'
+      - 'docs/algorithm/SwitchLitRoomAccess.md'
+      - 'daily/algorithm/AirportGateDocking.hpp'
+      - 'docs/algorithm/AirportGateDocking.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'tests/sequence_transport/batch09.cpp'
+      - 'tests/sequence_transport/check_batch09.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_09.json'
+      - '.github/workflows/sequence-transport-09.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch09.py
