@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-longest-leg-majority-removal",
+    "family": "multiset",
+    "title": "最長の脚が全体の過半数になるよう、脚を取り除く費用を最小にする",
+    "problem": "各脚に長さと取り外し費用がある。少なくとも一本を残し、残した最長の長さを持つ脚が残存本数の半分を厳密に超えるようにする。",
+    "result": "最小費用と達成する最長の長さを返し、空なら解なし",
+    "path": "daily/algorithm/LongestLegMajorityRemoval.hpp",
+    "aliases": [
+      "CF557C Arthur and Table",
+      "weighted removal strict majority of longest length",
+      "最長脚を過半数にする 除去費用"
+    ]
+  },
+  {
+    "id": "bag-fancy-denomination-payment",
+    "family": "multiset",
+    "title": "二つの額面の通常コインで不足する分を補い、ちょうど支払う追加コイン枚数を最小化する",
+    "problem": "額面1と $K$ の通常コインが所定枚数あり、同じ二額面の追加コインを無制限に使える。釣り銭なしで指定額を支払う。",
+    "result": "必要な追加枚数と、支払う1額面・$K$ 額面の総枚数を返す",
+    "path": "daily/algorithm/FancyDenominationPayment.hpp",
+    "aliases": [
+      "CF1860B Fancy Coins",
+      "buy additional coins two denominations exact amount",
+      "通常コイン追加 二額面 釣銭なし 最小枚数"
+    ]
+  },
+  {
+    "id": "bag-mex-removal-cost-path",
+    "family": "multiset",
+    "title": "一要素を取り除いた後のMEXを毎回支払うとき、袋を空にする最小費用を求める",
+    "problem": "非負整数の袋から一つ取り除くたび、取り除いた直後の最小未出現値を費用に足す。全要素を消す。",
+    "result": "最小費用と、MEXを厳密に下げるために全て消す種類の順序を返す",
+    "path": "daily/algorithm/MexRemovalCostPath.hpp",
+    "aliases": [
+      "CF1875D Jellyfish and Mex",
+      "delete multiset minimize post deletion mex sum",
+      "MEX除去最適化 直線最小値DP"
+    ]
+  },
+  {
+    "id": "bag-synchronized-half-period",
+    "family": "multiset",
+    "title": "開始時刻が異なる同周期の点灯器すべてがオンになる最初の区間を求める",
+    "problem": "各装置は指定された整数時刻に点灯し、その後は $K$ 時刻オン、$K$ 時刻オフを繰り返す。全装置設置後の整数時刻を考える。",
+    "result": "全装置が点灯する最初の閉区間を返す、存在しなければ解なし",
+    "path": "daily/algorithm/SynchronizedHalfPeriod.hpp",
+    "aliases": [
+      "CF1993C Light Switches",
+      "synchronized periodic half duty windows",
+      "点灯オフ周期 同時オン 最初の時間帯"
+    ]
+  },
+  {
+    "id": "bag-prebid-alternating-draft",
+    "family": "multiset",
+    "title": "交互指名の前に後手が値を増やせるとき、先手の取り分優位を最小化する",
+    "problem": "共通評価の非負整数品を二人が一個ずつ交互に取り、先手は取り分の差を最大化、後手は最小化する。ゲーム前に後手は評価値を合計 $K$ まで増やせる。",
+    "result": "最終差の最小値と達成する元添字別の増加量を返す",
+    "path": "daily/algorithm/PrebidAlternatingDraft.hpp",
+    "aliases": [
+      "CF2004C Splitting Items",
+      "raise item values before alternating draft",
+      "交互選択前の値上げ 予算 後手の取り分"
+    ]
+  },
+  {
+    "id": "bag-universal-triangle-copies",
+    "family": "multiset",
+    "title": "任意の三要素が三角形を作るよう、他要素の値をコピーする回数を最小化する",
+    "problem": "正整数列で、各操作では一位置へ別の位置の現在値をコピーできる。相異なる任意の三位置の値が非退化三角形を作ることを要求する。",
+    "result": "最少回数で達成するコピー先とコピー元の元添字を返す",
+    "path": "daily/algorithm/UniversalTriangleCopies.hpp",
+    "aliases": [
+      "CF2032C Trinity",
+      "copy values every triple forms a triangle",
+      "全三要素 三角不等式 値コピー 最少回数"
+    ]
+  },
+  {
+    "id": "bag-bag-separation-threshold",
+    "family": "multiset",
+    "title": "一方の最小値を他方の最大値以上にする最小単位変更数を求める",
+    "problem": "二つの整数袋の各要素に対して1ずつ増減できる。上側の袋の全値が下側の袋の全値以上になるようにする。",
+    "result": "最小変更数と、上側を下から・下側を上から切りそろえる共通の閾値を返す",
+    "path": "daily/algorithm/BagSeparationThreshold.hpp",
+    "aliases": [
+      "CF439D Devu and his Brother",
+      "increase upper bag decrease lower bag separating threshold",
+      "二つの袋を値域分離 最小単位変更"
+    ]
+  },
+  {
+    "id": "bag-maximum-larger-numerator-remainder",
+    "family": "multiset",
+    "title": "分子が分母以上となる袋内の二値を選び、余りを最大化する",
+    "problem": "明示された正整数の袋から分子・分母を選ぶ。同じ要素を二度用いてよいが、分子は分母以上でなければならない。",
+    "result": "整数除算の余りの最大値と、それを達成する分子・分母を返す。空なら解なし",
+    "path": "daily/algorithm/MaximumLargerNumeratorRemainder.hpp",
+    "aliases": [
+      "CF484B Maximum Value",
+      "maximum ordered remainder numerator at least divisor",
+      "任意二値の最大剰余 分子以上 制約"
+    ]
+  },
+  {
+    "id": "bag-two-and-three-point-line",
+    "family": "multiset",
+    "title": "シュート距離を二点・三点に分け、得点差が最大になるラインを選ぶ",
+    "problem": "二チームの成功したシュート距離を与える。非負の整数距離 $D$ までを2点、これより遠ければ3点とする。",
+    "result": "第一チームの得点差を最大化し、同差なら第一得点を最大化する。閾値と両得点を返す",
+    "path": "daily/algorithm/TwoAndThreePointLine.hpp",
+    "aliases": [
+      "CF493C Vasya and Basketball",
+      "basketball score threshold maximize advantage",
+      "シュート距離 得点差 二点三点の境界"
+    ]
+  },
+  {
+    "id": "bag-bug-budget-line-allocation",
+    "family": "multiset",
+    "title": "ちょうど指定行数を担当者に配り、誤り総数が上限内となる配分数を求める",
+    "problem": "担当者 $i$ が書く一行には必ず $a_i$ 個の誤りがある。担当者ごとの非負の行数を選び、総行数を指定値に合わせる。",
+    "result": "誤りが上限以下となる異なる担当行数ベクトルの個数を指定法で返す。行の並び順は区別しない",
+    "path": "daily/algorithm/BugBudgetLineAllocation.hpp",
+    "aliases": [
+      "CF543A Writing Code",
+      "programmer line allocation bug budget",
+      "担当別行数 誤り上限 非負配分の計数"
+    ]
+  },
+  {
+    "id": "bag-balanced-playlist-quota",
+    "family": "multiset",
+    "title": "対象全員の登場回数の最小値を最大にし、変更曲数を最少にする",
+    "problem": "放送表の各枠に一人の歌手番号がある。対象 $1,\\ldots,M$ のどの人の登場回数もできるだけ多くするため、各枠の番号を別の任意の番号へ変更できる。",
+    "result": "最小登場回数の最大値と、その回数を達成する最少の変更（位置と新番号）を返す",
+    "path": "daily/algorithm/BalancedPlaylistQuota.hpp",
+    "aliases": [
+      "CF723C Polycarp at the Radio",
+      "max minimum target artist frequencies minimum changes",
+      "登場回数下限を均等化 最少の番号置換"
+    ]
+  },
+  {
+    "id": "bag-compatible-port-purchases",
+    "family": "multiset",
+    "title": "専用端子と共用端子を持つ設備に、最多数の機器を最少費用で取り付ける",
+    "problem": "各機器は一つの規格の端子を一つ使い、一度だけ買える。規格ごとの専用端子数と、どの規格でも使える共用端子数を与える。",
+    "result": "設置台数を最大にし、同じ台数の中で合計代金を最小にする。購入添字と使用する端子種別を返す",
+    "path": "daily/algorithm/CompatiblePortPurchases.hpp",
+    "aliases": [
+      "CF762B USB vs PS/2",
+      "dedicated and universal ports cheapest maximum device matching",
+      "専用枠と共用枠 規格別 最多機器 最安調達"
+    ]
+  }
+]

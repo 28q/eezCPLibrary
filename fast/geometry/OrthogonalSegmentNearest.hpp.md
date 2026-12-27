@@ -374,8 +374,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/OrthogonalSegmentNearest.hpp
   requiredBy:
-  - benchmarks/orthogonal_segment_nearest.cpp
   - tests/orthogonal_segment_nearest.cpp
+  - benchmarks/orthogonal_segment_nearest.cpp
   timestamp: '2026-12-22 14:21:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

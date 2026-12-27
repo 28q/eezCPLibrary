@@ -45,8 +45,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/ArithmeticCenterCompletion.hpp
   requiredBy:
-  - tests/sequence_grid2_29.cpp
   - tests/sequence_grid2_29_samples.cpp
+  - tests/sequence_grid2_29.cpp
   timestamp: '2026-12-27 17:55:14+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

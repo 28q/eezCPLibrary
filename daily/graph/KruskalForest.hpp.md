@@ -145,28 +145,28 @@ data:
   isVerificationFile: false
   path: daily/graph/KruskalForest.hpp
   requiredBy:
-  - daily/algorithm/StraightArchipelagoSpanning.hpp
-  - daily/algorithm/SkybridgeStairIndex.hpp
-  - daily/graph/MinimumSpanningForestCount.hpp
-  - daily/graph/GraphAlgorithms.hpp
-  - daily/graph/KBestSpanningTrees.hpp
   - tests/daily_graph_optimal_certificates.cpp
-  - tests/graph_template.cpp
-  - tests/sequence_grid2_26.cpp
   - tests/sequence_grid2_26_samples.cpp
-  - tests/daily_graph_constrained_spanning.cpp
+  - tests/standard_trees_undirected.cpp
+  - tests/graph_template.cpp
   - tests/sequence_grid2_27.cpp
   - tests/sequence_grid2_27_samples.cpp
-  - tests/standard_trees_undirected.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/sequence_grid2_26.cpp
+  - daily/graph/KBestSpanningTrees.hpp
+  - daily/graph/GraphAlgorithms.hpp
+  - daily/graph/MinimumSpanningForestCount.hpp
+  - daily/algorithm/SkybridgeStairIndex.hpp
+  - daily/algorithm/StraightArchipelagoSpanning.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
-  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
 documentation_of: daily/graph/KruskalForest.hpp
 layout: document
 title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\

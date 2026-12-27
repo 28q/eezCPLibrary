@@ -270,10 +270,10 @@ data:
   isVerificationFile: false
   path: daily/algorithm/UnitRangeAdditionTransform.hpp
   requiredBy:
-  - daily/algorithm/LengthCappedRangeIncrement.hpp
   - tests/daily_fixed_step_range_addition.cpp
-  - tests/daily_length_capped_range_increment.cpp
   - tests/daily_unit_range_addition_transform.cpp
+  - tests/daily_length_capped_range_increment.cpp
+  - daily/algorithm/LengthCappedRangeIncrement.hpp
   timestamp: '2026-12-24 01:28:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -78,9 +78,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/PolygonSimplicity.hpp
   requiredBy:
-  - daily/geometry/MinimumCostPolygonTriangulation.hpp
-  - tests/daily_minimum_cost_polygon_triangulation.cpp
   - tests/daily_geometry_checks.cpp
+  - tests/daily_minimum_cost_polygon_triangulation.cpp
+  - daily/geometry/MinimumCostPolygonTriangulation.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

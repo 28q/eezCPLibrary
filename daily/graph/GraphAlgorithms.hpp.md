@@ -580,8 +580,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
 documentation_of: daily/graph/GraphAlgorithms.hpp
 layout: document
 title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\u5FA9\

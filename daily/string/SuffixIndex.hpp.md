@@ -47,6 +47,10 @@ data:
     title: "K \u672C\u4EE5\u4E0A\u306E\u6587\u5B57\u5217\u306B\u5171\u901A\u3059\u308B\
       \u6700\u9577\u90E8\u5206\u6587\u5B57\u5217"
   - icon: ':warning:'
+    path: daily/string/NamedWordPrefixesAndBoundaryPlans.hpp
+    title: "\u8F9E\u66F8\u540D\u306E\u77ED\u7E2E\u30FB\u6307\u5B9A\u4E00\u81F4\u9806\
+      \u30FB\u7D42\u7AEF\u4F4D\u7F6E\u3064\u304D\u8A55\u4FA1"
+  - icon: ':warning:'
     path: daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
     title: "\u5165\u308C\u5B50\u306E\u6587\u5B57\u4EA4\u63DB\u30FB\u90E8\u5206\u5217\
       \u306E\u4E00\u610F\u6027\u30FB\u518D\u5E30\u8A9E\u306E\u64CD\u4F5C"
@@ -211,6 +215,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_39_samples.cpp
     title: tests/sequence_text2_39_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_43.cpp
+    title: tests/sequence_text2_43.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_43_samples.cpp
+    title: tests/sequence_text2_43_samples.cpp
   - icon: ':warning:'
     path: tests/suffix_index.cpp
     title: tests/suffix_index.cpp
@@ -397,75 +407,78 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
-  - fast/string/MinCostBackcopyParse.hpp
+  - tests/daily_string_matching.cpp
+  - tests/sequence_text2_17.cpp
+  - tests/sequence_text2_35_samples.cpp
+  - tests/daily_substring_document_frequency.cpp
+  - tests/daily_reference_substring_cover.cpp
+  - tests/sequence_text2_33.cpp
+  - tests/daily_text_toolbox.cpp
+  - tests/periodic_substring_queries_example.cpp
+  - tests/sequence_text2_34_samples.cpp
+  - tests/daily_text_arithmetic_and_cyclic.cpp
+  - tests/daily_text_indices.cpp
+  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - tests/sequence_text2_43.cpp
+  - tests/offline_distinct_substring_ranges.cpp
+  - tests/daily_nonoverlapping_repeat.cpp
+  - tests/daily_text_cover_and_fuzzy.cpp
+  - tests/sequence_text2_32_samples.cpp
+  - tests/sequence_text2_32.cpp
+  - tests/sequence_text2_24_samples.cpp
+  - tests/sequence_text2_35.cpp
+  - tests/suffix_index.cpp
+  - tests/sequence_text2_39.cpp
+  - tests/sequence_text2_33_samples.cpp
+  - tests/sequence_text2_43_samples.cpp
+  - tests/daily_substring_queries.cpp
+  - tests/min_cost_backcopy_parse.cpp
+  - tests/sequence_text2_17_samples.cpp
+  - tests/sequence_text2_24.cpp
+  - tests/daily_document_unique_substrings.cpp
+  - tests/sequence_text2_34.cpp
+  - tests/sequence_text2_39_samples.cpp
+  - tests/periodic_substring_queries.cpp
+  - tests/fixed_string_operations_02.cpp
+  - tests/runs.cpp
   - fast/string/OfflineDistinctSubstringRanges.hpp
+  - fast/string/MinCostBackcopyParse.hpp
   - benchmarks/offline_distinct_substring_ranges.cpp
   - benchmarks/min_cost_backcopy_parse.cpp
-  - daily/string/OneWayCopyAndRunGrammar.hpp
-  - daily/string/WordSamplingAndLocalMoves.hpp
-  - daily/string/SubstringConcatenation.hpp
-  - daily/string/SuffixTree.hpp
   - daily/string/StructuredWordRepairsAndRepetitionQueries.hpp
-  - daily/string/RepeatedSubstringProfile.hpp
-  - daily/string/DistinctSubstringIndex.hpp
   - daily/string/RankedWordFamiliesAndRhymePlans.hpp
-  - daily/string/BurrowsWheelerTransform.hpp
-  - daily/string/ConstrainedWordBagsAndPrefixes.hpp
-  - daily/string/OrderedWordChoiceAndRotationProfiles.hpp
-  - daily/string/ShortestAbsentSubstring.hpp
-  - daily/string/HammingMatching.hpp
-  - daily/string/SubstringDocumentFrequency.hpp
-  - daily/string/CyclicSubstringIndex.hpp
-  - daily/string/PeriodicSubstringQueries.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
-  - daily/string/MultiStringCommonSubstring.hpp
-  - daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
-  - daily/string/UniqueSubstringIndex.hpp
-  - daily/string/LZFactorization.hpp
-  - daily/string/ReferenceSubstringCover.hpp
-  - daily/string/Runs.hpp
-  - daily/string/DocumentUniqueSubstrings.hpp
-  - daily/string/NonOverlappingRepeat.hpp
+  - daily/string/DistinctSubstringIndex.hpp
   - daily/string/FMIndex.hpp
-  - tests/sequence_text2_17.cpp
-  - tests/sequence_text2_33.cpp
-  - tests/sequence_text2_35.cpp
-  - tests/daily_document_unique_substrings.cpp
-  - tests/daily_text_arithmetic_and_cyclic.cpp
-  - tests/daily_substring_queries.cpp
-  - tests/suffix_index.cpp
-  - tests/daily_nonoverlapping_repeat.cpp
-  - tests/daily_string_matching.cpp
-  - tests/sequence_text2_33_samples.cpp
-  - tests/offline_distinct_substring_ranges.cpp
-  - tests/min_cost_backcopy_parse.cpp
-  - tests/daily_substring_document_frequency.cpp
-  - tests/fixed_string_operations_02.cpp
-  - tests/sequence_text2_34.cpp
-  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
-  - tests/sequence_text2_34_samples.cpp
-  - tests/sequence_text2_35_samples.cpp
-  - tests/sequence_text2_32.cpp
-  - tests/sequence_text2_32_samples.cpp
-  - tests/daily_text_cover_and_fuzzy.cpp
-  - tests/sequence_text2_17_samples.cpp
-  - tests/periodic_substring_queries_example.cpp
-  - tests/daily_text_toolbox.cpp
-  - tests/periodic_substring_queries.cpp
-  - tests/sequence_text2_24.cpp
-  - tests/daily_reference_substring_cover.cpp
-  - tests/sequence_text2_39_samples.cpp
-  - tests/sequence_text2_24_samples.cpp
-  - tests/runs.cpp
-  - tests/daily_text_indices.cpp
-  - tests/sequence_text2_39.cpp
+  - daily/string/PeriodicSubstringQueries.hpp
+  - daily/string/SuffixTree.hpp
+  - daily/string/NonOverlappingRepeat.hpp
+  - daily/string/SubstringConcatenation.hpp
+  - daily/string/ReferenceSubstringCover.hpp
+  - daily/string/CyclicSubstringIndex.hpp
+  - daily/string/NamedWordPrefixesAndBoundaryPlans.hpp
+  - daily/string/MultiStringCommonSubstring.hpp
+  - daily/string/ShortestAbsentSubstring.hpp
+  - daily/string/RepeatedSubstringProfile.hpp
+  - daily/string/HammingMatching.hpp
+  - daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
+  - daily/string/BurrowsWheelerTransform.hpp
+  - daily/string/LZFactorization.hpp
+  - daily/string/DocumentUniqueSubstrings.hpp
+  - daily/string/OrderedWordChoiceAndRotationProfiles.hpp
+  - daily/string/WordSamplingAndLocalMoves.hpp
+  - daily/string/ConstrainedWordBagsAndPrefixes.hpp
+  - daily/string/OneWayCopyAndRunGrammar.hpp
+  - daily/string/SubstringDocumentFrequency.hpp
+  - daily/string/Runs.hpp
+  - daily/string/UniqueSubstringIndex.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
+  - verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
   - verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
   - verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp
-  - verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
+  - verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
 documentation_of: daily/string/SuffixIndex.hpp
 layout: document
 title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\u8F9E\

@@ -118,10 +118,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/UnionHistory.hpp
   requiredBy:
-  - daily/algorithm/FirstRoadPrefixForStationBand.hpp
-  - tests/union_history.cpp
   - tests/sequence_transport/batch2_27.cpp
   - tests/sequence_transport/official2_27.cpp
+  - tests/union_history.cpp
+  - daily/algorithm/FirstRoadPrefixForStationBand.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

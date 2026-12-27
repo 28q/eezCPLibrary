@@ -47,8 +47,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/IndependentRangeTriangles.hpp
   requiredBy:
-  - tests/multiset_expansion_22_samples.cpp
   - tests/multiset_expansion_22.cpp
+  - tests/multiset_expansion_22_samples.cpp
   timestamp: '2026-12-27 18:11:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

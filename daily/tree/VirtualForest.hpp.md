@@ -7,6 +7,10 @@ data:
       \u3059\u308B Heavy-Light \u5206\u89E3"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/MonochromeLeafTreeRegions.hpp
+    title: "\u672B\u7AEF\u99C5\u304C\u3059\u3079\u3066\u540C\u3058\u8272\u306E\u9023\
+      \u7D50\u306A\u6A39\u72B6\u8DEF\u7DDA\u533A"
+  - icon: ':warning:'
     path: daily/algorithm/SameLineTerminalDistanceTotals.hpp
     title: "\u540C\u4E00\u8DEF\u7DDA\u30B0\u30EB\u30FC\u30D7\u306E\u99C5\u5BFE\u8DDD\
       \u96E2\u3092\u8272\u3054\u3068\u306B\u5408\u8A08"
@@ -26,11 +30,17 @@ data:
     path: tests/sequence_transport/batch2_29.cpp
     title: tests/sequence_transport/batch2_29.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_30.cpp
+    title: tests/sequence_transport/batch2_30.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_13.cpp
     title: tests/sequence_transport/official2_13.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/official2_29.cpp
     title: tests/sequence_transport/official2_29.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_30.cpp
+    title: tests/sequence_transport/official2_30.cpp
   - icon: ':warning:'
     path: tests/tree_path_coverage_index.cpp
     title: tests/tree_path_coverage_index.cpp
@@ -231,17 +241,20 @@ data:
   isVerificationFile: false
   path: daily/tree/VirtualForest.hpp
   requiredBy:
-  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
-  - daily/algorithm/SeparateMarkedTreeStations.hpp
-  - daily/tree/TreePathCoverageIndex.hpp
-  - verify/custom/tree_path_coverage_index.cpp
-  - verify/custom/virtual_forest.cpp
-  - tests/tree_path_coverage_index.cpp
-  - tests/virtual_forest.cpp
-  - tests/sequence_transport/batch2_29.cpp
-  - tests/sequence_transport/official2_29.cpp
   - tests/sequence_transport/official2_13.cpp
+  - tests/sequence_transport/batch2_30.cpp
   - tests/sequence_transport/batch2_13.cpp
+  - tests/sequence_transport/official2_29.cpp
+  - tests/sequence_transport/official2_30.cpp
+  - tests/sequence_transport/batch2_29.cpp
+  - tests/virtual_forest.cpp
+  - tests/tree_path_coverage_index.cpp
+  - verify/custom/virtual_forest.cpp
+  - verify/custom/tree_path_coverage_index.cpp
+  - daily/tree/TreePathCoverageIndex.hpp
+  - daily/algorithm/SeparateMarkedTreeStations.hpp
+  - daily/algorithm/MonochromeLeafTreeRegions.hpp
+  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

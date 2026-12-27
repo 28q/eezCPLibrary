@@ -47,8 +47,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MazeDiameterWitness.hpp
   requiredBy:
-  - tests/sequence_grid2_26.cpp
   - tests/sequence_grid2_26_samples.cpp
+  - tests/sequence_grid2_26.cpp
   timestamp: '2026-12-27 17:31:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

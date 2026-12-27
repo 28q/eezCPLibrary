@@ -138,11 +138,11 @@ data:
   isVerificationFile: false
   path: daily/graph/SmallTerminalTJoin.hpp
   requiredBy:
+  - tests/sequence_transport/batch05.cpp
+  - tests/sequence_transforms/range_05.cpp
+  - tests/daily_small_terminal_t_join.cpp
   - daily/algorithm/UndirectedStreetInspection.hpp
   - daily/algorithm/PricedIntervalToggles.hpp
-  - tests/daily_small_terminal_t_join.cpp
-  - tests/sequence_transforms/range_05.cpp
-  - tests/sequence_transport/batch05.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

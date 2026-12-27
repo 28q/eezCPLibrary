@@ -1,0 +1,107 @@
+[
+  {
+    "id": "circular-neighbor-consensus",
+    "family": "range",
+    "title": "円環で隣の値を同期コピーして全体を同じ値にする",
+    "problem": "整数の円環が与えられる。毎ラウンド、全点が同時に自分または左右隣の直前の値を選ぶ。各出現値ごとに、円環全体をその値にする最短ラウンド数を求める。",
+    "result": "値の昇順で (value, rounds) を返す。",
+    "path": "daily/algorithm/CircularNeighborConsensus.hpp",
+    "aliases": [
+      "LC2808",
+      "Minimum Seconds to Equalize a Circular Array",
+      "円環 同期伝播 最短"
+    ]
+  },
+  {
+    "id": "ordered-difference-product-triplet",
+    "family": "range",
+    "title": "順序付き三点で前二点の差と末尾値の積を最大化する",
+    "problem": "整数列に対して、$i<j<k$ を満たす三点の得点 $(a_i-a_j)a_k$ の最大値と添字を求める。",
+    "result": "同点なら辞書順最小の 0 始まり添字を返す。",
+    "path": "daily/algorithm/OrderedDifferenceProductTriplet.hpp",
+    "aliases": [
+      "LC2874",
+      "LC2873",
+      "Maximum Value of an Ordered Triplet II",
+      "順序付き三つ組 差の積"
+    ]
+  },
+  {
+    "id": "equal-maximum-endpoint-intervals",
+    "family": "range",
+    "title": "両端の値がともに区間最大となる区間を右端別に数える",
+    "problem": "整数列に対し、左右の端点がともに区間の最大値である連続区間の個数を、右端ごとに求める。",
+    "result": "右端を含む長さ 1 の区間も数える。総数は出力列の 64 ビット和。",
+    "path": "daily/algorithm/EqualMaximumEndpointIntervals.hpp",
+    "aliases": [
+      "LC3113",
+      "Find the Number of Subarrays Where Boundary Elements Are Maximum",
+      "等しい境界 区間最大"
+    ]
+  },
+  {
+    "id": "subarray-distinct-count-order",
+    "family": "range",
+    "title": "全連続区間の相異数を小さい順に選ぶ",
+    "problem": "整数列の各非空区間に含まれる相異なる値の個数を並べる。しきい値以下の区間数、および小さい順で指定順位の相異数を求める。",
+    "result": "count_at_most(k) は件数、kth(rank) は 1 始まり順位に対応する相異数。",
+    "path": "daily/algorithm/SubarrayDistinctCountOrder.hpp",
+    "aliases": [
+      "LC3134",
+      "Find the Median of the Uniqueness Array",
+      "区間 distinct 中央値 順位"
+    ]
+  },
+  {
+    "id": "doubling-stair-walk-counts",
+    "family": "range",
+    "title": "倍増する上り幅と単発の下りで指定段に止まる手順数",
+    "problem": "1 段目から始める。上りは順に $1,2,4,\\ldots$ 段、下りは 1 段で連続不可、負段へは降りられない。整数 $K$ 段目で止まる異なる手順数を求める。",
+    "result": "途中で同じ段に着いても止まらず続行してよい。0 手で終了する経路を含む。",
+    "path": "daily/algorithm/DoublingStairWalkCounts.hpp",
+    "aliases": [
+      "LC3154",
+      "Find Number of Ways to Reach the K-th Stair",
+      "倍増ジャンプ 階段 経路数"
+    ]
+  },
+  {
+    "id": "unit-difference-subsequence-totals",
+    "family": "range",
+    "title": "隣接値の差が常に1の部分列の個数と要素総和",
+    "problem": "整数列から添字を順序通りに選ぶ。隣り合う選択値の差の絶対値が常に 1 となる非空部分列について、個数と各部分列の要素和の総和を求める。",
+    "result": "count と sum をいずれも $10^9+7$ で割った非負剰余として返す。",
+    "path": "daily/algorithm/UnitDifferenceSubsequenceTotals.hpp",
+    "aliases": [
+      "LC3351",
+      "Sum of Good Subsequences",
+      "隣接差 1 部分列 重み総和"
+    ]
+  },
+  {
+    "id": "subset-minimum-spacing-sum",
+    "family": "range",
+    "title": "指定個数の全選び方について最小の値間隔を合計する",
+    "problem": "整数列から相異なる $K$ 添字を選ぶ。選んだ値の全ペアの差の絶対値の最小を、その選び方全体で合計する。",
+    "result": "答えを $10^9+7$ で割った値。",
+    "path": "daily/algorithm/SubsetMinimumSpacingSum.hpp",
+    "aliases": [
+      "LC3098",
+      "Find the Sum of Subsequence Powers",
+      "組合せ 最小絶対差の総和"
+    ]
+  },
+  {
+    "id": "one-squared-term-max-subarray",
+    "family": "range",
+    "title": "一点だけ二乗して連続区間の和を最大化する",
+    "problem": "整数列で一点を選びその値を二乗する。その点を含む非空の連続区間のうち、区間和が最大のものを求める。",
+    "result": "最大和、半開区間 [l,r)、二乗した添字を返す。",
+    "path": "daily/algorithm/OneSquaredTermMaxSubarray.hpp",
+    "aliases": [
+      "LC1746",
+      "Maximum Subarray Sum After One Operation",
+      "一点二乗 最大部分和"
+    ]
+  }
+]

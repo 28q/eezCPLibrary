@@ -13,6 +13,10 @@ data:
     title: "\u8907\u6570\u99C5\u3092\u901A\u884C\u6B62\u3081\u306B\u3057\u305F\u6728\
       \u3067\u306E\u6700\u9060\u884C\u7A0B"
   - icon: ':warning:'
+    path: daily/algorithm/MonochromeLeafTreeRegions.hpp
+    title: "\u672B\u7AEF\u99C5\u304C\u3059\u3079\u3066\u540C\u3058\u8272\u306E\u9023\
+      \u7D50\u306A\u6A39\u72B6\u8DEF\u7DDA\u533A"
+  - icon: ':warning:'
     path: daily/algorithm/SameGenerationAncestorCohorts.hpp
     title: "\u540C\u3058\u4E16\u4EE3\u3067\u6307\u5B9A\u4EE3\u6570\u306E\u7956\u5148\
       \u3092\u5171\u6709\u3059\u308B\u99C5\u306E\u6570"
@@ -27,11 +31,17 @@ data:
     path: tests/sequence_transport/batch2_29.cpp
     title: tests/sequence_transport/batch2_29.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_30.cpp
+    title: tests/sequence_transport/batch2_30.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_28.cpp
     title: tests/sequence_transport/official2_28.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/official2_29.cpp
     title: tests/sequence_transport/official2_29.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_30.cpp
+    title: tests/sequence_transport/official2_30.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -100,13 +110,16 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/TransportRootIndex.hpp
   requiredBy:
-  - daily/algorithm/FarthestTourAfterStationExclusions.hpp
-  - daily/algorithm/SameGenerationAncestorCohorts.hpp
-  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
+  - tests/sequence_transport/batch2_30.cpp
+  - tests/sequence_transport/official2_29.cpp
+  - tests/sequence_transport/official2_28.cpp
+  - tests/sequence_transport/official2_30.cpp
   - tests/sequence_transport/batch2_29.cpp
   - tests/sequence_transport/batch2_28.cpp
-  - tests/sequence_transport/official2_28.cpp
-  - tests/sequence_transport/official2_29.cpp
+  - daily/algorithm/MonochromeLeafTreeRegions.hpp
+  - daily/algorithm/FarthestTourAfterStationExclusions.hpp
+  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
+  - daily/algorithm/SameGenerationAncestorCohorts.hpp
   timestamp: '2026-12-27 18:00:57+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

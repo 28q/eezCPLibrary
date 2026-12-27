@@ -247,11 +247,11 @@ data:
   isVerificationFile: false
   path: daily/string/WordMorphismsAndCutProfiles.hpp
   requiredBy:
-  - daily/string/BinaryWordBudgetsAndAssemblies.hpp
-  - tests/sequence_text2_30.cpp
-  - tests/sequence_text2_28_samples.cpp
   - tests/sequence_text2_28.cpp
   - tests/sequence_text2_30_samples.cpp
+  - tests/sequence_text2_30.cpp
+  - tests/sequence_text2_28_samples.cpp
+  - daily/string/BinaryWordBudgetsAndAssemblies.hpp
   timestamp: '2026-12-27 17:25:41+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

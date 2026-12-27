@@ -273,8 +273,8 @@ data:
   isVerificationFile: false
   path: daily/string/GreedyPartitionAndMirrorPrograms.hpp
   requiredBy:
-  - tests/sequence_text2_27_samples.cpp
   - tests/sequence_text2_27.cpp
+  - tests/sequence_text2_27_samples.cpp
   timestamp: '2026-12-27 17:25:41+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

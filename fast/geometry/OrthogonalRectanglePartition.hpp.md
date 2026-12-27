@@ -192,8 +192,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/OrthogonalRectanglePartition.hpp
   requiredBy:
-  - benchmarks/orthogonal_rectangle_partition.cpp
   - tests/orthogonal_rectangle_partition.cpp
+  - benchmarks/orthogonal_rectangle_partition.cpp
   timestamp: '2026-12-22 13:43:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

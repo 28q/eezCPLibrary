@@ -281,8 +281,8 @@ data:
   isVerificationFile: false
   path: fast/optimization/WeightedIntervalOverlap.hpp
   requiredBy:
-  - benchmarks/weighted_interval_overlap.cpp
   - tests/weighted_interval_overlap.cpp
+  - benchmarks/weighted_interval_overlap.cpp
   timestamp: '2026-12-22 12:15:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

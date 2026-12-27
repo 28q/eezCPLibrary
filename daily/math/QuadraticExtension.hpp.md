@@ -96,11 +96,11 @@ data:
   isVerificationFile: false
   path: daily/math/QuadraticExtension.hpp
   requiredBy:
+  - tests/field_extensions_interop.cpp
+  - tests/quadratic_extension.cpp
+  - tests/unified_field_extension.cpp
   - daily/math/QuadraticExtensionRoots.hpp
   - daily/math/FieldExtension.hpp
-  - tests/quadratic_extension.cpp
-  - tests/field_extensions_interop.cpp
-  - tests/unified_field_extension.cpp
   timestamp: '2026-12-22 03:23:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

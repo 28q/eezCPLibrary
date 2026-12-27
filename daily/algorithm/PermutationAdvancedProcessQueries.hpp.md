@@ -234,14 +234,14 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationAdvancedProcessQueries.hpp
   requiredBy:
-  - daily/algorithm/PermutationOrbitCounting.hpp
+  - tests/sequence_perm2_05.cpp
+  - tests/sequence_perm2_06_samples.cpp
+  - tests/sequence_perm2_05_samples.cpp
+  - tests/sequence_perm2_06.cpp
   - daily/algorithm/PermutationAdversarialPaths.hpp
   - daily/algorithm/PermutationConstrainedConstructs.hpp
+  - daily/algorithm/PermutationOrbitCounting.hpp
   - daily/algorithm/PermutationInversionProfiles.hpp
-  - tests/sequence_perm2_05_samples.cpp
-  - tests/sequence_perm2_05.cpp
-  - tests/sequence_perm2_06.cpp
-  - tests/sequence_perm2_06_samples.cpp
   timestamp: '2026-12-27 17:07:48+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

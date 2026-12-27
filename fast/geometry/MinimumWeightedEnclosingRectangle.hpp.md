@@ -214,8 +214,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/MinimumWeightedEnclosingRectangle.hpp
   requiredBy:
-  - benchmarks/minimum_weighted_enclosing_rectangle.cpp
   - tests/minimum_weighted_enclosing_rectangle.cpp
+  - benchmarks/minimum_weighted_enclosing_rectangle.cpp
   timestamp: '2026-12-22 14:21:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

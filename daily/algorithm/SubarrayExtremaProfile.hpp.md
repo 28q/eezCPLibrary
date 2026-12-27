@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/HistogramAnchorRectangles.hpp
+    title: "\u6307\u5B9A\u3057\u305F\u5404\u68D2\u3092\u5FC5\u305A\u542B\u3080\u6700\
+      \u5927\u9577\u65B9\u5F62\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/MaximumSignedSubarrayMinProduct.hpp
     title: "\u533A\u9593\u6700\u5C0F\u5024\u3068\u533A\u9593\u548C\u306E\u7A4D\u304C\
       \u6700\u5927\u306B\u306A\u308B\u533A\u9593\u3092\u6C42\u3081\u308B"
@@ -12,6 +16,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transforms/range2_44.cpp
     title: tests/sequence_transforms/range2_44.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_52.cpp
+    title: tests/sequence_transforms/range2_52.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -117,9 +124,11 @@ data:
   isVerificationFile: false
   path: daily/algorithm/SubarrayExtremaProfile.hpp
   requiredBy:
-  - daily/algorithm/MaximumSignedSubarrayMinProduct.hpp
   - tests/sequence_transforms/range2_44.cpp
+  - tests/sequence_transforms/range2_52.cpp
   - tests/daily_subarray_extrema_profile.cpp
+  - daily/algorithm/HistogramAnchorRectangles.hpp
+  - daily/algorithm/MaximumSignedSubarrayMinProduct.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

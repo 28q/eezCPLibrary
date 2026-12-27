@@ -1,0 +1,101 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportTree.hpp
+    title: daily/algorithm/detail/TransportTree.hpp
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_32.cpp
+    title: tests/sequence_transport/batch2_32.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_32.cpp
+    title: tests/sequence_transport/official2_32.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/ExpectedUnmarkedSeedHubs.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/ExpectedUnmarkedSeedHubs.hpp
+  bundledCode: "#line 2 \"daily/algorithm/ExpectedUnmarkedSeedHubs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/ExpectedUnmarkedSeedHubs.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/TransportTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportTree.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::transport_detail\
+    \ {\nusing U = std::uint64_t;\ninline U add(U a,U b) {\n    if (b>std::numeric_limits<U>::max()-a)\
+    \ throw std::overflow_error(\"transport total\");\n    return a+b;\n}\ninline\
+    \ int size(std::size_t n) {\n    if (n>static_cast<std::size_t>(std::numeric_limits<int>::max()))\
+    \ throw std::length_error(\"transport size\");\n    return static_cast<int>(n);\n\
+    }\ninline void check(bool ok) { if (!ok) throw std::invalid_argument(\"invalid\
+    \ transport input\"); }\ninline void bits(std::span<const int> a) { for(int x:a)\
+    \ check(x==0 || x==1); }\nstruct Tree {\n    int root=-1,n;\n    std::vector<std::vector<int>>\
+    \ child;\n    std::vector<int> order,depth;\n    explicit Tree(std::span<const\
+    \ int> p):n(size(p.size())),child(n),depth(n) {\n        for(int v=0;v<n;++v)\
+    \ {\n            if(p[v]==-1) {check(root==-1);root=v;}\n            else {check(0<=p[v]\
+    \ && p[v]<n && v!=p[v]);child[p[v]].push_back(v);}\n        }\n        check(root>=0);\
+    \ order.push_back(root);\n        for(std::size_t i=0;i<order.size();++i) for(int\
+    \ u:child[order[i]]) {\n            depth[u]=depth[order[i]]+1; order.push_back(u);\n\
+    \        }\n        check(order.size()==p.size());\n    }\n};\n}\n#line 4 \"daily/algorithm/ExpectedUnmarkedSeedHubs.hpp\"\
+    \n\nnamespace eez::daily {\nstruct ExpectedUnmarkedSeedHubs {\n    static int\
+    \ expectation(std::span<const int> p){\n        transport_detail::Tree t(p);constexpr\
+    \ std::int64_t mod=1000000007;std::vector<std::int64_t> powers(std::size_t(t.n)+1,1);\n\
+    \        std::int64_t inv=1;for(int i=0;i<t.n;++i){powers[std::size_t(i)+1]=2*powers[i]%mod;inv=inv*((mod+1)/2)%mod;}\n\
+    \        std::vector<int> sub(t.n,1);for(auto it=t.order.rbegin();it!=t.order.rend();++it)if(p[*it]>=0)sub[p[*it]]+=sub[*it];\n\
+    \        std::int64_t sum=0;for(int i=0;i<t.n;++i){std::int64_t ways=powers[t.n-1]-1-(powers[t.n-sub[i]]-1);\n\
+    \            for(int j:t.child[i])ways-=powers[sub[j]]-1;\n            sum=(sum+ways)%mod;}\n\
+    \        return int((sum+mod)%mod*inv%mod);\n    }\n};\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/ExpectedUnmarkedSeedHubs.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/ExpectedUnmarkedSeedHubs.hpp.html\n\
+    #include \"detail/TransportTree.hpp\"\n\nnamespace eez::daily {\nstruct ExpectedUnmarkedSeedHubs\
+    \ {\n    static int expectation(std::span<const int> p){\n        transport_detail::Tree\
+    \ t(p);constexpr std::int64_t mod=1000000007;std::vector<std::int64_t> powers(std::size_t(t.n)+1,1);\n\
+    \        std::int64_t inv=1;for(int i=0;i<t.n;++i){powers[std::size_t(i)+1]=2*powers[i]%mod;inv=inv*((mod+1)/2)%mod;}\n\
+    \        std::vector<int> sub(t.n,1);for(auto it=t.order.rbegin();it!=t.order.rend();++it)if(p[*it]>=0)sub[p[*it]]+=sub[*it];\n\
+    \        std::int64_t sum=0;for(int i=0;i<t.n;++i){std::int64_t ways=powers[t.n-1]-1-(powers[t.n-sub[i]]-1);\n\
+    \            for(int j:t.child[i])ways-=powers[sub[j]]-1;\n            sum=(sum+ways)%mod;}\n\
+    \        return int((sum+mod)%mod*inv%mod);\n    }\n};\n} // namespace eez::daily\n"
+  dependsOn:
+  - daily/algorithm/detail/TransportTree.hpp
+  isVerificationFile: false
+  path: daily/algorithm/ExpectedUnmarkedSeedHubs.hpp
+  requiredBy:
+  - tests/sequence_transport/official2_32.cpp
+  - tests/sequence_transport/batch2_32.cpp
+  timestamp: '2026-12-27 18:35:28+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/ExpectedUnmarkedSeedHubs.hpp
+layout: document
+title: "\u30E9\u30F3\u30C0\u30E0\u306A\u9078\u629E\u99C5\u3092\u7D50\u3076\u6728\u3067\
+  \u4E2D\u7D99\u3060\u3051\u306B\u4F7F\u3046\u99C5\u6570\u306E\u671F\u5F85\u5024"
+---
+
+## 問題
+
+木の各駅を独立に確率二分の一で選ぶ。選択駅を全てつなぐ最小部分木に含まれる未選択駅の個数の期待値を求める。
+
+## API
+
+`expectation(parent)` に根を `-1` とする親配列を渡す。独立公平選択の期待値を $10^9+7$ 上で返す。選択駅がゼロまたは一駅の時、中継数はゼロ。
+
+## 計算量
+
+時間・空間 $O(N)$。
+
+## なぜ正しいか
+
+頂点 $v$ が中継になるのは、$v$ が未選択で、$v$ を削除した後の二つ以上の成分に選択駅がある場合に限る。そのような選び方は $2^{N-1}-1-\sum_C(2^{|C|}-1)$ 通り。これを各頂点で足して全選び方 $2^N$ で割る。成分サイズは根付き木の部分木サイズで得る。
+
+## 使用例
+
+{% raw %}
+~~~cpp
+#include "daily/algorithm/ExpectedUnmarkedSeedHubs.hpp"
+#include <cassert>
+int main() {
+    using namespace eez::daily;
+    std::vector<int> p{-1,0,1};assert(ExpectedUnmarkedSeedHubs::expectation(p)==125000001);
+}
+~~~
+{% endraw %}

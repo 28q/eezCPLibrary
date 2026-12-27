@@ -1,0 +1,142 @@
+[
+  {
+    "id": "concave-fare-reassignment-loss",
+    "family": "transport",
+    "title": "距離逓減運賃で乗降記録を割り当て直した総額の差",
+    "problem": "前向きの路線と乗客群の乗降駅が与えられる。駅ごとの乗降人数を変えずに乗車駅と降車駅を対応させ直すとき、元の運賃総額と最小総額の差を求める。",
+    "result": "総運賃の差（指定法での剰余）",
+    "path": "daily/algorithm/ConcaveFareReassignmentLoss.hpp",
+    "aliases": [
+      "GCJ2013R2A",
+      "Ticket Swapping",
+      "距離逓減運賃",
+      "乗降履歴の最少費用対応"
+    ]
+  },
+  {
+    "id": "cyclic-group-capacity-rides",
+    "family": "transport",
+    "title": "乗車後に列の末尾へ戻る団体の延べ輸送人数",
+    "problem": "正の団体人数の列、定員、運行回数が与えられる。毎回、先頭から乗れるだけの団体を載せ、降車後に同順で列の末尾に戻す。途中で団体を分割しない場合の延べ輸送人数を求める。",
+    "result": "延べ輸送人数と次便の先頭団体",
+    "path": "daily/algorithm/CyclicGroupCapacityRides.hpp",
+    "aliases": [
+      "GCJ2010QC",
+      "Theme Park",
+      "団体の循環乗車",
+      "FIFOの再乗車"
+    ]
+  },
+  {
+    "id": "limited-late-section-accelerations",
+    "family": "transport",
+    "title": "一斉解禁後に選んだ区間だけを倍速にする最短所要時間",
+    "problem": "順番に通る区間の長さ、速度変更の解禁時刻、変更できる区間数上限が与えられる。解禁後の選んだ区間だけ速度を二倍にするとき、全区間を通過する最短時間を求める。",
+    "result": "最短所要時間の二倍（半整数まで正確）",
+    "path": "daily/algorithm/LateSectionAccelerations.hpp",
+    "aliases": [
+      "GCJ2011R1CB",
+      "Space Emergency",
+      "区間途中で解禁",
+      "一部区間の所要時間短縮"
+    ]
+  },
+  {
+    "id": "no-passing-constant-cruise-speed",
+    "family": "transport",
+    "title": "前の走者を追い越さない最大一定速度",
+    "problem": "終点、各先行走者の初期位置と上限速度が与えられる。先行者は追い付けば減速する。最後尾が終点まで一定速度で走って一度も追い越さない場合の最大速度を有理数で求める。",
+    "result": "最大速度の既約な分子・分母、または上限なし",
+    "path": "daily/algorithm/NoPassingCruiseSpeed.hpp",
+    "aliases": [
+      "GCJ2017R1BA",
+      "Steed 2 Cruise Control",
+      "合流する先行走者",
+      "追越し禁止の巡航速度"
+    ]
+  },
+  {
+    "id": "bracket-path-attendance-purchases",
+    "family": "transport",
+    "title": "全勝ち上がり経路で欠席枠を守る最少観戦費",
+    "problem": "完全二分トーナメントの試合価格と、各参加者の許容欠席数が与えられる。どの勝敗でも各参加者の試合欠席枠を満たすよう試合券を前もって買う最小費用を求める。",
+    "result": "全ての勝ち上がり方に備えた最小購入額",
+    "path": "daily/algorithm/BracketPathAttendancePurchases.hpp",
+    "aliases": [
+      "GCJ2010R2B",
+      "World Cup 2010",
+      "進出に備えた試合券",
+      "葉別クォータ"
+    ]
+  },
+  {
+    "id": "irredundant-positive-road-metric",
+    "family": "transport",
+    "title": "全駅間の距離表を実現する最少総延長の道路網",
+    "problem": "対称な整数距離表が与えられる。正の長さの無向道路で表の全距離を実現できるか判定し、可能なら道路の総延長が最小となる網を求める。",
+    "result": "最少総延長と全ての不可欠道路、または実現不能",
+    "path": "daily/algorithm/IrredundantPositiveRoadMetric.hpp",
+    "aliases": [
+      "ABC074D",
+      "Restoring Road Network",
+      "距離行列の実現",
+      "必要な道路"
+    ]
+  },
+  {
+    "id": "leaf-departures-until-target-station",
+    "family": "transport",
+    "title": "指定駅を葉として外すまでの最少廃駅数",
+    "problem": "木の葉を一駅ずつ取り除き、孤立駅も最後に取り除ける。指定駅を取り除くまでに必要な廃駅数の最小値を各候補駅について求める。",
+    "result": "各対象駅を取り除くまでの最少廃駅数",
+    "path": "daily/algorithm/LeafDeparturesUntilTarget.hpp",
+    "aliases": [
+      "ABC333D",
+      "Erase Leaves",
+      "標的駅を葉にする",
+      "指定頂点の削除"
+    ]
+  },
+  {
+    "id": "one-way-transfer-exit-on-line",
+    "family": "transport",
+    "title": "全輸送に共通する片道転送出口の最適位置",
+    "problem": "数直線上の複数の輸送元と配送先が与えられる。原点から一つの共通出口まで無料の片道転送を使えるとき、各荷物を直送するか転送するかを選んだ総移動距離の最小値と出口位置を求める。",
+    "result": "全配送の最少移動距離と出口座標の例",
+    "path": "daily/algorithm/OneWayTransferExitOnLine.hpp",
+    "aliases": [
+      "USACO2018FEBSILVERTELEPORTATION",
+      "Teleportation",
+      "共有のワープ出口",
+      "片道転送の配置"
+    ]
+  },
+  {
+    "id": "priority-prefix-service-lineup",
+    "family": "transport",
+    "title": "優先度順の作業列をできる限り保つ駅の処理順",
+    "problem": "駅番号列で与えられた複数の処理順条件が優先順に並ぶ。矛盾せず採用できる先頭条件の最大数と、その条件を守る辞書順最小の全駅処理順を求める。",
+    "result": "採用可能な先頭条件数と全駅の最小順",
+    "path": "daily/algorithm/PriorityPrefixServiceLineup.hpp",
+    "aliases": [
+      "USACO2018OPENGOLDMILKORDER",
+      "Milking Order",
+      "優先接頭辞のトポロジカル順序",
+      "列の先行制約"
+    ]
+  },
+  {
+    "id": "circular-capacity-unit-handoff-loss",
+    "family": "transport",
+    "title": "円環上で指定方向に一単位ずつ送った後の残量",
+    "problem": "容量まで満たされた容器が円環上に並ぶ。各容器は毎分、空でなければ指定した隣へ一単位を同時に送り、受取後の容量超過分は失われる。指定時間後の全残量を求める。",
+    "result": "指定時間後に残る総量",
+    "path": "daily/algorithm/CircularCapacityUnitHandoffs.hpp",
+    "aliases": [
+      "USACO2024FEBBRONZEMILKEXCHANGE",
+      "Milk Exchange",
+      "容量つき同期移送",
+      "円環の残量"
+    ]
+  }
+]

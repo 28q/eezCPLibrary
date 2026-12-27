@@ -81,9 +81,9 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MonotoneNeighbors.hpp
   requiredBy:
-  - daily/geometry/BinaryGridRectangles.hpp
   - tests/daily_sequence.cpp
   - tests/daily_grid_and_lattice.cpp
+  - daily/geometry/BinaryGridRectangles.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

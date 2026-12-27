@@ -86,10 +86,10 @@ data:
   isVerificationFile: false
   path: daily/dp/BitsetSubsetSum.hpp
   requiredBy:
-  - daily/algorithm/FourDirectionPrescribedJumps.hpp
-  - tests/daily_exact_math.cpp
-  - tests/sequence_transport/batch2_06.cpp
   - tests/sequence_transport/official2_06.cpp
+  - tests/sequence_transport/batch2_06.cpp
+  - tests/daily_exact_math.cpp
+  - daily/algorithm/FourDirectionPrescribedJumps.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

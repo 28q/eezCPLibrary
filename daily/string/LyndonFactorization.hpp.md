@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/WordMultiplicityAndEditingProfiles.hpp
+    title: "\u6587\u5B57\u306E\u91CD\u8907\u5EA6\u30FB\u533A\u9593\u306E\u6570\u3048\
+      \u4E0A\u3052\u3068\u7DE8\u96C6\u7BC4\u56F2"
+  - icon: ':warning:'
     path: tests/daily_string_combinatorial.cpp
     title: tests/daily_string_combinatorial.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_41.cpp
+    title: tests/sequence_text2_41.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_41_samples.cpp
+    title: tests/sequence_text2_41_samples.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp
@@ -59,7 +69,10 @@ data:
   isVerificationFile: false
   path: daily/string/LyndonFactorization.hpp
   requiredBy:
+  - tests/sequence_text2_41_samples.cpp
+  - tests/sequence_text2_41.cpp
   - tests/daily_string_combinatorial.cpp
+  - daily/string/WordMultiplicityAndEditingProfiles.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

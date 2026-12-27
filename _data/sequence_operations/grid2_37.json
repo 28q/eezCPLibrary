@@ -1,0 +1,132 @@
+[
+  {
+    "id": "splitter-mirror-illumination",
+    "family": "grid",
+    "title": "反射鏡と分岐器の盤で光が一度でも届くセルを求める",
+    "problem": "空・斜め鏡・縦横の分岐器の盤で、指定セルへ入る光の進行方向から出発する。鏡は直角に反射し、分岐器は向きが合わない光だけを2本へ分ける。照らされる領域を求める。",
+    "result": "各セルの入射方向のビット集合と到達セル数。",
+    "path": "daily/algorithm/SplitterMirrorIllumination.hpp",
+    "aliases": [
+      "AoC2023D16",
+      "The Floor Will Be Lava",
+      "鏡 スプリッタ 分岐 光路"
+    ]
+  },
+  {
+    "id": "run-bounded-heat-route",
+    "family": "grid",
+    "title": "直進区間の上下限を守って通過コストを最小化する",
+    "problem": "各セルに非負コストがある盤で四近傍を進む。向きの即時反転は不可、曲がるまで・最後に停止するまでの全直進区間の長さはL以上U以下とする。始点を除き進入ごとのコスト総和を最小化する。",
+    "result": "最小総和。到達不能は nullopt。始点と終点が同じなら空経路。",
+    "path": "daily/algorithm/RunBoundedHeatRoute.hpp",
+    "aliases": [
+      "AoC2023D17",
+      "Clumsy Crucible",
+      "直進制限 熱損失 下限 上限"
+    ]
+  },
+  {
+    "id": "stacked-brick-supports",
+    "family": "grid",
+    "title": "三次元レンガを沈降させて直接支持と安全な取り除きを求める",
+    "problem": "整列した軸平行な整数直方体のレンガは、地面z=0と他のレンガを通り抜けず真下に落ちる。安定後の高さ、直接支えるレンガの集合、どの一個なら残りが一つも動かないかを求める。",
+    "result": "入力順の底・天井高さと支持元ID、安全に除去可能なID。",
+    "path": "daily/algorithm/StackedBrickSupports.hpp",
+    "aliases": [
+      "AoC2023D22",
+      "Sand Slabs",
+      "三次元積層 支持グラフ 安全な除去"
+    ]
+  },
+  {
+    "id": "arrow-slope-hiking-trail",
+    "family": "grid",
+    "title": "斜面の向きに従い同じセルを二度踏まない最長山道を求める",
+    "problem": "壁・平地・矢印からなる盤で、矢印セルを出るときはその方向にだけ進む。始点から終点までセルを再訪しない道の最長歩数を求める。",
+    "result": "到達できれば最長歩数。不可能なら nullopt。分岐数の上限超過は不可能とは区別して例外を返す。",
+    "path": "daily/algorithm/ArrowSlopeHikingTrail.hpp",
+    "aliases": [
+      "AoC2023D23",
+      "A Long Walk",
+      "矢印坂道 最長単純路 廊下圧縮"
+    ]
+  },
+  {
+    "id": "collinear-resonance-marks",
+    "family": "grid",
+    "title": "同じ記号の二点を一間隔だけ外挿した共鳴位置を求める",
+    "problem": "同じ記号を持つセルの組P,Qごとに、PとQを結ぶ間隔をそのまま外側へ延長して2P−Q、2Q−Pを印とする。盤内で少なくとも一つの組の印となるセル集合を求める。",
+    "result": "重複のない印のマスクと総数。別の記号のセルに重なる印も含む。",
+    "path": "daily/algorithm/CollinearResonanceMarks.hpp",
+    "aliases": [
+      "AoC2024D08",
+      "Resonant Collinearity",
+      "格子外挿 アンテナ 反節"
+    ]
+  },
+  {
+    "id": "warehouse-box-chain-replay",
+    "family": "grid",
+    "title": "与えた移動列で倉庫の箱の連鎖押しを再生する",
+    "problem": "壁・床・1セル箱・作業駒の長方形を与える。駒は指示方向に進み、箱列はその直後が床の場合だけ全体を一マス押す。命令後の倉庫と押し操作数を求める。",
+    "result": "最終盤、駒位置、少なくとも一箱が動いた命令数。最短手探索ではない。",
+    "path": "daily/algorithm/WarehouseBoxChainReplay.hpp",
+    "aliases": [
+      "AoC2024D15",
+      "Warehouse Woes",
+      "倉庫の連続箱押し 命令再生"
+    ]
+  },
+  {
+    "id": "turning-cost-maze-corridor",
+    "family": "grid",
+    "title": "回頭・前進に別コストを持つ迷路の全最適経路の通過域を求める",
+    "problem": "壁迷路で開始方向を指定し、左右90度回転または前方一歩という操作でゴールへ進む。費用最小値と、いずれかの最適経路が訪れるセルの集合を求める。",
+    "result": "最小費用と全最適経路上のセルの和集合。到達不能なら nullopt。",
+    "path": "daily/algorithm/TurningCostMazeCorridor.hpp",
+    "aliases": [
+      "AoC2024D16",
+      "Reindeer Maze",
+      "向き付き迷路 全最短路の和集合"
+    ]
+  },
+  {
+    "id": "one-tunnel-saving-histogram",
+    "family": "grid",
+    "title": "壁抜け移動を一回許すと短縮される始終セル対を時間差別に数える",
+    "problem": "壁迷路で一度だけ連続K歩以内を壁の有無に関係なく動き、その前後は床上の四近傍だけを進む。各壁抜けの開始・終了床セルの順序対ごとに最短時間を求め、元の道より正に短縮される対を分類する。",
+    "result": "元の最短歩数と、節約歩数ごとの順序付きセル対数。元の道が無い場合は nullopt。",
+    "path": "daily/algorithm/OneTunnelSavingHistogram.hpp",
+    "aliases": [
+      "AoC2024D20",
+      "Race Condition",
+      "一回の壁抜け 短縮ペア数"
+    ]
+  },
+  {
+    "id": "nested-direction-keypad-costs",
+    "family": "grid",
+    "title": "固定の方向キー盤を多段につないだときの最少押下数を求める",
+    "problem": "下段の数値盤を0個以上の方向キー盤を経由して操作し、与えた既知の数字列とAを入力する。方向は移動、Aは現在キーの押下で、穴へは進めない。最上段の人によるボタン押下数の最小を求める。",
+    "result": "指定された目標文字列の最少押下数。盤面配置は固定で、未知入力を推定する機能はない。",
+    "path": "daily/algorithm/NestedDirectionKeypadCosts.hpp",
+    "aliases": [
+      "AoC2024D21",
+      "Keypad Conundrum",
+      "多段方向キーパッド 押下コスト"
+    ]
+  },
+  {
+    "id": "complementary-pin-profiles",
+    "family": "grid",
+    "title": "上端・下端から伸びるピンの形状対で重ならない組を数える",
+    "problem": "同じ寸法の0/1断面図で、上端が1・下端が0で連続ピンが下へ伸びる上型と、その上下逆の下型を与える。平行移動や回転をせず重ねて、どの列でもピンが重ならない上型・下型の組を数える。",
+    "result": "図面の入力順で可能な相手数、全組数。列に空洞があるなど規格外の図面は拒否。",
+    "path": "daily/algorithm/ComplementaryPinProfiles.hpp",
+    "aliases": [
+      "AoC2024D25",
+      "Code Chronicle",
+      "ピン形状の高さプロファイル 相補ペア"
+    ]
+  }
+]

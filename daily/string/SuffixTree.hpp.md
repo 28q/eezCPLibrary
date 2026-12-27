@@ -7,6 +7,10 @@ data:
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/NamedWordPrefixesAndBoundaryPlans.hpp
+    title: "\u8F9E\u66F8\u540D\u306E\u77ED\u7E2E\u30FB\u6307\u5B9A\u4E00\u81F4\u9806\
+      \u30FB\u7D42\u7AEF\u4F4D\u7F6E\u3064\u304D\u8A55\u4FA1"
+  - icon: ':warning:'
     path: daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
     title: "\u5165\u308C\u5B50\u306E\u6587\u5B57\u4EA4\u63DB\u30FB\u90E8\u5206\u5217\
       \u306E\u4E00\u610F\u6027\u30FB\u518D\u5E30\u8A9E\u306E\u64CD\u4F5C"
@@ -26,6 +30,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_34_samples.cpp
     title: tests/sequence_text2_34_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_43.cpp
+    title: tests/sequence_text2_43.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_43_samples.cpp
+    title: tests/sequence_text2_43_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -204,12 +214,15 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixTree.hpp
   requiredBy:
-  - daily/string/ShortestAbsentSubstring.hpp
-  - daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
-  - tests/sequence_text2_34.cpp
-  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   - tests/sequence_text2_34_samples.cpp
   - tests/daily_text_indices.cpp
+  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - tests/sequence_text2_43.cpp
+  - tests/sequence_text2_43_samples.cpp
+  - tests/sequence_text2_34.cpp
+  - daily/string/NamedWordPrefixesAndBoundaryPlans.hpp
+  - daily/string/ShortestAbsentSubstring.hpp
+  - daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

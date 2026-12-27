@@ -1,0 +1,106 @@
+[
+  {
+    "id": "common-east-building-visibility",
+    "family": "range",
+    "title": "二つの観測点の両方から見える右側の建物数",
+    "problem": "高さ列に対し、建物は自分との間にそれより高い建物がなければ見える。二点 $l<r$ の指定ごとに、$r$ より右で両方から見える建物数を求める。",
+    "result": "count(l,r) は 0 始まりの観測点を使う。",
+    "path": "daily/algorithm/CommonEastBuildingVisibility.hpp",
+    "aliases": [
+      "ABC379F",
+      "Buildings 2",
+      "二地点 可視建物 弱い最高記録"
+    ]
+  },
+  {
+    "id": "threshold-dealer-stopping-policy",
+    "family": "range",
+    "title": "ディーラーの停止条件とバースト上限から最適停止方針を求める",
+    "problem": "公平な $D$ 面サイコロの目を加えるゲームで、ディーラーは $L$ 点以上で停止する。自分は $N$ 点超過で負け、そうでなければ相手の超過または自分の厳密な高得点で勝つ。各点数での最大勝率と停止・続行を求める。",
+    "result": "win[s] は自分が s 点での勝率、stop[s] は停止を選んでよいか。",
+    "path": "daily/algorithm/ThresholdDealerStoppingPolicy.hpp",
+    "aliases": [
+      "ABC342F",
+      "Black Jack",
+      "サイコロ 最適停止 勝率"
+    ]
+  },
+  {
+    "id": "independent-pack-waiting-times",
+    "family": "range",
+    "title": "独立なカードを含むパックから必要枚数を引くまでの期待個数",
+    "problem": "各カードが当たりである確率が与えられる。同じ構成のパックを何度も開け、当たりの累計が $1,\\ldots,T$ 枚に達するまでの期待開封数を求める。",
+    "result": "e[t] は t 枚以上集めるまでの期待値。0 枚は 0、当たり得ない正の目標なら正の無限大。",
+    "path": "daily/algorithm/IndependentPackWaitingTimes.hpp",
+    "aliases": [
+      "ABC382E",
+      "Expansion Packs",
+      "独立ベルヌーイ パック 待ち時間"
+    ]
+  },
+  {
+    "id": "rotating-monochrome-box-intake",
+    "family": "range",
+    "title": "円環の各始点から単色箱を埋めて受け入れる個数を求める",
+    "problem": "色列を任意の位置から一周読む。到着した色を同色の空き箱、なければ未使用箱、どちらもなければ廃棄とする。容量 $K$ の単色箱 $M$ 個で受け入れる個数を全始点について求める。",
+    "result": "出力 i は元の i 番目を先頭にしたときの個数。",
+    "path": "daily/algorithm/RotatingMonochromeBoxIntake.hpp",
+    "aliases": [
+      "ABC337F",
+      "Usual Color Ball Problems",
+      "循環 単色箱 受入数"
+    ]
+  },
+  {
+    "id": "subarray-sum-power-totals",
+    "family": "range",
+    "title": "すべての区間和の指定冪を右端別に合計する",
+    "problem": "整数列と非負整数 $K$ が与えられる。右端ごとに、そこまでの全非空連続区間の和の $K$ 乗を足した値を求める。",
+    "result": "出力 [r] は右端 r を含む総和を $998244353$ で割った値。$K=0$ では各区間を 1 と数える。",
+    "path": "daily/algorithm/SubarraySumPowerTotals.hpp",
+    "aliases": [
+      "ABC399F",
+      "Range Power Sum",
+      "区間和の冪 総和 モーメント"
+    ]
+  },
+  {
+    "id": "ranked-three-array-pair-products",
+    "family": "range",
+    "title": "三列から選ぶ三値の対積和を大きい順に選ぶ",
+    "problem": "非負整数列 $A,B,C$ から一要素ずつ選んだ三値を $x,y,z$ とする。得点 $xy+yz+zx$ が大きい順の $K$ 番目と、対応する三添字を求める。",
+    "result": "K は 1 始まり。同点は添字の組ごとに数え、同点内の順序は規定しない。",
+    "path": "daily/algorithm/RankedThreeArrayPairProducts.hpp",
+    "aliases": [
+      "ABC391F",
+      "K-th Largest Triplet",
+      "三列 対積和 K番目"
+    ]
+  },
+  {
+    "id": "circular-maximin-cut-participation",
+    "family": "range",
+    "title": "円環の分割片の最小重みを最大にし、使える切れ目を求める",
+    "problem": "非負重みの円環を $K$ 個の非空な連続片に分ける。各片の重みの最小を最大化し、最適な分け方のどれかで使える切れ目をすべて求める。",
+    "result": "minimum は最適値、can_start[i] は要素 i の直前を最適解の境界にできるか。",
+    "path": "daily/algorithm/CircularMaximinCutParticipation.hpp",
+    "aliases": [
+      "ABC370F",
+      "Cake Division",
+      "円環 最小片最大化 最適切れ目"
+    ]
+  },
+  {
+    "id": "pair-sum-odd-part-totals",
+    "family": "range",
+    "title": "全添字対の和から2の因子を除いた奇数部分を合計する",
+    "problem": "正の 32 ビット整数列に対し、すべての $i\\le j$ で $a_i+a_j$ を奇数になるまで 2 で割った値を求め、合計する。",
+    "result": "対角の i=j を一度ずつ含む uint64_t の厳密な総和。",
+    "path": "daily/algorithm/PairSumOddPartTotals.hpp",
+    "aliases": [
+      "ABC384F",
+      "Double Sum 2",
+      "ペア和 奇数部分 二進付値"
+    ]
+  }
+]

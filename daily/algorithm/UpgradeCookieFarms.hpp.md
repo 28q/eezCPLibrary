@@ -39,8 +39,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/UpgradeCookieFarms.hpp
   requiredBy:
-  - tests/multiset_expansion_17_samples.cpp
   - tests/multiset_expansion_17.cpp
+  - tests/multiset_expansion_17_samples.cpp
   timestamp: '2026-12-27 17:38:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

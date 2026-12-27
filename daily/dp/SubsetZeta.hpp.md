@@ -53,9 +53,9 @@ data:
   isVerificationFile: false
   path: daily/dp/SubsetZeta.hpp
   requiredBy:
-  - daily/convolution/SubsetIntersectionHistogram.hpp
-  - tests/daily_dp_toolkit.cpp
   - tests/daily_quadratic_rank_and_symmetric.cpp
+  - tests/daily_dp_toolkit.cpp
+  - daily/convolution/SubsetIntersectionHistogram.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

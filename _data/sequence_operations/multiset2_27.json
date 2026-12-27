@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-square-sum-stack-prefix",
+    "family": "multiset",
+    "title": "連番の球を決まった数の柱に順に積み、隣同士の和が平方数になる最長接頭辞を求める",
+    "problem": "球1,2,3,…をこの順に置く。空の柱への配置は自由、空でない柱では上に載せる球とその直下の球の和が完全平方数でなければならない。",
+    "result": "置ける最大番号と、そこまで実現する各柱の球番号列を返す",
+    "path": "daily/algorithm/SquareSumStackPrefix.hpp",
+    "aliases": [
+      "UVa10276 Hanoi Tower Troubles Again",
+      "square sum adjacent balls pillar cover",
+      "連番球 平方和 柱への積み分け 最長接頭辞"
+    ]
+  },
+  {
+    "id": "bag-strength-limited-turtle-stack",
+    "family": "multiset",
+    "title": "各部品の自重を含んだ耐荷重を守って、積める部品数を最大化する",
+    "problem": "各部品の重さと、自分を含めて支えられる総重量が与えられる。任意の部分集合を自由な順序で一本の塔に積む。",
+    "result": "全ての部品の耐荷重を満たす最大段数を返す",
+    "path": "daily/algorithm/StrengthLimitedTurtleStack.hpp",
+    "aliases": [
+      "UVa10154 Weights and Measures",
+      "stack turtles own weight strength maximum height",
+      "自重込みの耐荷重 積み重ね 最大段数"
+    ]
+  },
+  {
+    "id": "bag-daily-receipt-extrema",
+    "family": "multiset",
+    "title": "追加された伝票と前日残高から最大・最小の二枚を精算し続ける",
+    "problem": "営業日ごとに伝票を追加する。その時点で残っている伝票の最大額と最小額を一枚ずつ除き、その差を支払う。残りは翌日に持ち越す。",
+    "result": "日別の支払差と総額を返す。精算時に伝票が二枚未満なら解なし",
+    "path": "daily/algorithm/DailyReceiptExtrema.hpp",
+    "aliases": [
+      "UVa11136 Hoax or what",
+      "daily receipt min max withdrawal rollover",
+      "伝票 持ち越し 最大最小を毎日精算"
+    ]
+  },
+  {
+    "id": "bag-modal-course-bundles",
+    "family": "multiset",
+    "title": "履修順を区別せず科目の組合せを集計し、一番人気の組合せに属する人数を求める",
+    "problem": "各人の選んだ科目リストを与える。科目の順序、同じリスト内の同じ科目の重複は無視して組合せを比較する。",
+    "result": "最多の履修人数、その人数で並んだ組合せの一覧、それらに属する人数の合計を返す",
+    "path": "daily/algorithm/ModalCourseBundles.hpp",
+    "aliases": [
+      "UVa11286 Conformity",
+      "popular course combinations count ties",
+      "科目の組合せ 順不同 同率最多 集計"
+    ]
+  },
+  {
+    "id": "bag-balanced-bag-nesting",
+    "family": "multiset",
+    "title": "大きさが厳密に増える入れ子にして外袋数を最少にし、次に最大深さを最少にする",
+    "problem": "大きさが一つの整数で表される袋を全て使い、同じ大きさを重ねずに小さい袋を大きい袋に順に入れる。",
+    "result": "第一に外袋数、第二に最深の入れ子の長さを最小化する分割を元添字で返す",
+    "path": "daily/algorithm/BalancedBagNesting.hpp",
+    "aliases": [
+      "UVa11100 The Trip 2007",
+      "minimum nesting chains balanced maximum length",
+      "一次元の袋 入れ子本数と最大深さの同時最適化"
+    ]
+  },
+  {
+    "id": "bag-rounded-trip-reimbursements",
+    "family": "multiset",
+    "title": "最終負担を一セント以内にそろえる旅行精算で、お金を動かす総量を最小化する",
+    "problem": "各人の支払済み額を最小通貨単位の非負整数で与える。任意の二人間で、整数額の精算を行う。",
+    "result": "最終負担の差を高々1にするときの最小移動金額と、達成できる各人の最終負担を返す",
+    "path": "daily/algorithm/RoundedTripReimbursements.hpp",
+    "aliases": [
+      "UVa10137 The Trip",
+      "cent rounding expense equalization minimum transferred",
+      "旅費精算 端数一セント 送金総額最小"
+    ]
+  },
+  {
+    "id": "bag-least-overpay-distinct-notes",
+    "family": "multiset",
+    "title": "各紙幣を一度だけ使い、価格以上の最小支払額とその最少枚数を求める",
+    "problem": "正の額面の紙幣が一枚ずつ与えられる。お釣りは出ず、価格以上であれば購入できる。",
+    "result": "支払額を最小化し、その額を実現する最少枚数を返す。不足なら解なし",
+    "path": "daily/algorithm/LeastOverpayDistinctNotes.hpp",
+    "aliases": [
+      "UVa11517 Exact Change",
+      "single-use notes minimum overpayment then bill count",
+      "有限枚の紙幣 お釣りなし 最少超過"
+    ]
+  },
+  {
+    "id": "bag-passing-course-hour-allocation",
+    "family": "multiset",
+    "title": "全科目を合格させた上で、総勉強時間の範囲内で得点和を最大化する",
+    "problem": "各科目について、1時間以上の各勉強時間に対応する得点と、全体で使える時間が与えられる。",
+    "result": "各科目で最低点以上を取り、得点和が最大となる配分とその和を返す。無理なら解なし",
+    "path": "daily/algorithm/PassingCourseHourAllocation.hpp",
+    "aliases": [
+      "UVa11341 Term Strategy",
+      "study hours minimum pass all subjects",
+      "全科目合格 配分 勉強時間 平均点"
+    ]
+  },
+  {
+    "id": "bag-unit-or-halving-work-fees",
+    "family": "multiset",
+    "title": "一件ずつ削減または切捨て半減してちょうど目標件数にする最小料金",
+    "problem": "仕事が $N$ 件あり、一件削減と現在件数の切捨て半減に別々の非負固定費用がかかる。",
+    "result": "目標 $M$ 件にする最小料金と、最適解の単位削減・半減の使用回数を返す",
+    "path": "daily/algorithm/UnitOrHalvingWorkFees.hpp",
+    "aliases": [
+      "UVa10670 Work Reduction",
+      "agency fee unit removal or floor halve",
+      "仕事削減 半減と定額単位削除"
+    ]
+  },
+  {
+    "id": "bag-adversarial-card-supplement",
+    "family": "multiset",
+    "title": "どんなカードの対応でも指定勝数を保証する、最小の追加札を求める",
+    "problem": "相手の $N$ 枚、自分の $N-1$ 枚、デッキ最大値が与えられる。未使用の一枚を手札に追加し、一対一で比較する。",
+    "result": "どの対応に対しても指定勝数以上になる最小の追加札を返す。存在しなければ解なし",
+    "path": "daily/algorithm/AdversarialCardSupplement.hpp",
+    "aliases": [
+      "UVa12247 Jollo",
+      "guaranteed card wins under adversarial pairing smallest unused rank",
+      "確定勝数 最悪対応 追加カード"
+    ]
+  },
+  {
+    "id": "bag-rotating-priority-print-order",
+    "family": "multiset",
+    "title": "高優先度が残る間は先頭を末尾に回す印刷キューの完了順を求める",
+    "problem": "優先度つきジョブが順に並ぶ。先頭が今の最高優先度なら印刷し、それ以外は列末尾へ回す。",
+    "result": "全ジョブの実行順と各ジョブの完了順位を返す",
+    "path": "daily/algorithm/RotatingPriorityPrintOrder.hpp",
+    "aliases": [
+      "UVa12100 Printer Queue",
+      "cyclic print queue priorities completion order",
+      "最高優先度 循環待ち行列 印刷順"
+    ]
+  },
+  {
+    "id": "bag-distinct-table-team-seating",
+    "family": "multiset",
+    "title": "同じチームの参加者を別々の卓につける席割りを構成する",
+    "problem": "各チームの人数と、各卓に座れる人数の上限が与えられる。同じチームから同じ卓には一人まで配置できる。",
+    "result": "全員が座れるかを判定し、可能なら各チームが使う卓を返す",
+    "path": "daily/algorithm/DistinctTableTeamSeating.hpp",
+    "aliases": [
+      "UVa10249 The Grand Dinner",
+      "seat each team at distinct tables with capacities",
+      "同一チーム別卓 定員付き席割り"
+    ]
+  }
+]

@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/PermutationRankPlacement.hpp
+    title: "\u5358\u4E00\u30B5\u30A4\u30AF\u30EB\u5272\u5F53\u30FB\u5C0F\u898F\u6A21\
+      \u9806\u4F4D\u5DEE\u5206\u914D\u7F6E"
+  - icon: ':warning:'
     path: daily/algorithm/StarSwapPlan.hpp
     title: "\u6307\u5B9A\u3057\u305F 1 \u4F4D\u7F6E\u3092\u7D4C\u7531\u3059\u308B\u6700\
       \u77ED\u4EA4\u63DB\u5217\uFF08\u91CD\u8907\u53EF\uFF09"
@@ -20,6 +24,12 @@ data:
   - icon: ':warning:'
     path: tests/graph_template.cpp
     title: tests/graph_template.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_10.cpp
+    title: tests/sequence_perm2_10.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_10_samples.cpp
+    title: tests/sequence_perm2_10_samples.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
@@ -140,19 +150,22 @@ data:
   isVerificationFile: false
   path: daily/graph/EulerTrailCover.hpp
   requiredBy:
-  - daily/algorithm/StarSwapPlan.hpp
-  - daily/graph/GraphAlgorithms.hpp
-  - tests/daily_star_swap_plan.cpp
   - tests/graph_template.cpp
   - tests/euler_trail_cover.cpp
+  - tests/sequence_perm2_10_samples.cpp
+  - tests/daily_star_swap_plan.cpp
+  - tests/sequence_perm2_10.cpp
+  - daily/graph/GraphAlgorithms.hpp
+  - daily/algorithm/PermutationRankPlacement.hpp
+  - daily/algorithm/StarSwapPlan.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
-  - verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+  - verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
 documentation_of: daily/graph/EulerTrailCover.hpp
 layout: document
 title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\u6700\

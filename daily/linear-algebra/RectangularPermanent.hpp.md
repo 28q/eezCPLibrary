@@ -113,8 +113,8 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/RectangularPermanent.hpp
   requiredBy:
-  - verify/custom/rectangular_permanent.cpp
   - tests/rectangular_permanent.cpp
+  - verify/custom/rectangular_permanent.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

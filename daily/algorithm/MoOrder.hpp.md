@@ -18,6 +18,10 @@ data:
     title: "\u70B9\u5909\u66F4\u5C65\u6B74\u3068\u5024\u57DF\u3092\u6307\u5B9A\u3059\
       \u308B\u533A\u9593\u6700\u983B\u5024"
   - icon: ':warning:'
+    path: daily/algorithm/RangeDisjointPairTripleStats.hpp
+    title: "\u533A\u9593\u5185\u3067\u4F5C\u308C\u308B\u540C\u5024\u30DA\u30A2\u306E\
+      \u6700\u5927\u6570\u3068\u540C\u5024\u4E09\u70B9\u7D44\u306E\u6570"
+  - icon: ':warning:'
     path: daily/data-structure/OfflineRangeMinGap.hpp
     title: "\u533A\u9593\u5185\u306E\u4E8C\u8981\u7D20\u306E\u6700\u5C0F\u5DEE\u3068\
       \u4F4D\u7F6E"
@@ -39,6 +43,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_partition_and_order.cpp
     title: tests/daily_partition_and_order.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_50.cpp
+    title: tests/sequence_transforms/range2_50.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
@@ -95,17 +102,19 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoOrder.hpp
   requiredBy:
-  - daily/algorithm/OfflineRangeInversions.hpp
-  - daily/algorithm/OfflineRangeModeByValue.hpp
-  - daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
-  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
-  - daily/data-structure/OfflineRangeMinGap.hpp
-  - tests/daily_offline_range_mode_by_value.cpp
   - tests/daily_interval_majority_mo.cpp
+  - tests/sequence_transforms/range2_50.cpp
+  - tests/daily_offline_range_mode_by_value.cpp
+  - tests/daily_offline_range_absolute_differences.cpp
   - tests/daily_offline_range_frequency_profile.cpp
   - tests/daily_allocation_and_retro.cpp
-  - tests/daily_offline_range_absolute_differences.cpp
   - tests/daily_partition_and_order.cpp
+  - daily/data-structure/OfflineRangeMinGap.hpp
+  - daily/algorithm/OfflineRangeInversions.hpp
+  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
+  - daily/algorithm/OfflineRangeModeByValue.hpp
+  - daily/algorithm/RangeDisjointPairTripleStats.hpp
+  - daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

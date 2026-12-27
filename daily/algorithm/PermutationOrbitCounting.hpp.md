@@ -169,8 +169,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationOrbitCounting.hpp
   requiredBy:
-  - tests/sequence_perm2_06.cpp
   - tests/sequence_perm2_06_samples.cpp
+  - tests/sequence_perm2_06.cpp
   timestamp: '2026-12-27 17:07:48+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

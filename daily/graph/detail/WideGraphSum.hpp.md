@@ -59,11 +59,11 @@ data:
   isVerificationFile: false
   path: daily/graph/detail/WideGraphSum.hpp
   requiredBy:
-  - daily/algorithm/NeighborUnitTransfer.hpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily_neighbor_unit_transfer.cpp
   - daily/tree/SignedMaximumTreePath.hpp
   - daily/graph/KBestSpanningTrees.hpp
-  - tests/daily_neighbor_unit_transfer.cpp
-  - tests/daily_graph_constrained_spanning.cpp
+  - daily/algorithm/NeighborUnitTransfer.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

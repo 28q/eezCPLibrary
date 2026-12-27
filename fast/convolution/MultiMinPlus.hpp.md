@@ -323,8 +323,8 @@ data:
   isVerificationFile: false
   path: fast/convolution/MultiMinPlus.hpp
   requiredBy:
-  - benchmarks/multi_min_plus.cpp
   - tests/multi_min_plus.cpp
+  - benchmarks/multi_min_plus.cpp
   timestamp: '2026-12-22 11:34:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

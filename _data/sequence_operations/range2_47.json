@@ -1,0 +1,94 @@
+[
+  {
+    "id": "inversion-budget-partition-counts",
+    "family": "range",
+    "title": "各区間の転倒数に上限を設けた分割を数える",
+    "problem": "整数列を非空の連続区間に分割し、各区間内の転倒数を $K$ 以下にする。各接頭辞について分割の個数を求める。",
+    "result": "結果の添字 i は先頭 i 項の分割数で、法は $10^9+7$。空の接頭辞は 1 通り。",
+    "path": "daily/algorithm/InversionBudgetPartitionCounts.hpp",
+    "aliases": [
+      "典型90 089",
+      "Partitions and Inversions",
+      "転倒数制限 連続区間分割"
+    ]
+  },
+  {
+    "id": "single-machine-deadline-reward",
+    "family": "range",
+    "title": "所要時間と締切が異なる仕事から期限内報酬を最大化する",
+    "problem": "各仕事の所要時間、締切、完了報酬が与えられる。一台で同時に一件まで、時刻 0 から中断なしで処理するとき、締切内で終わる仕事の報酬の和を最大化する。",
+    "result": "最大報酬と最も早い完了時刻、そのときの仕事番号順（0 始まり）を返す。",
+    "path": "daily/algorithm/SingleMachineDeadlineReward.hpp",
+    "aliases": [
+      "典型90 011",
+      "Gravy Jobs",
+      "重み付き締切スケジューリング"
+    ]
+  },
+  {
+    "id": "touching-segment-set-counts",
+    "family": "range",
+    "title": "端点の共有だけを許す線分集合を本数別に数える",
+    "problem": "一直線に並ぶ $N$ 点から、両端が異なる線分を選ぶ。異なる線分の内部が重ならず、端点の共有は許すとき、選んだ本数ごとの集合数を求める。",
+    "result": "0 本から kmax 本までの件数を $10^9+7$ で割って返す。",
+    "path": "daily/algorithm/TouchingSegmentSetCounts.hpp",
+    "aliases": [
+      "LC1621",
+      "Number of Sets of K Non-Overlapping Line Segments",
+      "端点共有 線分配置"
+    ]
+  },
+  {
+    "id": "equal-value-index-distances",
+    "family": "range",
+    "title": "同じ値を持つ全位置までの距離を各位置で合計する",
+    "problem": "整数列に対して、各 $i$ と同じ値を持つ全添字 $j$ への距離 $|i-j|$ の和を求める。",
+    "result": "入力順で各位置の距離和を int64_t で返す。",
+    "path": "daily/algorithm/EqualValueIndexDistances.hpp",
+    "aliases": [
+      "LC2121",
+      "LC2615",
+      "Intervals Between Identical Elements",
+      "等値位置 添字距離和"
+    ]
+  },
+  {
+    "id": "delayed-sharing-cohorts",
+    "family": "range",
+    "title": "一定期間だけ毎日一人に知らせる集団の人数推移を求める",
+    "problem": "初日に一人が情報を得る。知った日から $D$ 日後に毎日一人に知らせ始め、$F$ 日後に忘れてその日から知らせない。各日の新規人数、伝える人数、まだ覚えている人数を求める。",
+    "result": "各日を {newly_informed, active, informed} として順に返す。件数は $10^9+7$ で割る。",
+    "path": "daily/algorithm/DelayedSharingCohorts.hpp",
+    "aliases": [
+      "LC2327",
+      "Number of People Aware of a Secret",
+      "共有開始 忘却 世代数"
+    ]
+  },
+  {
+    "id": "closest-capped-sum-index",
+    "family": "range",
+    "title": "全要素を同じ上限で切り詰めて目標和に近づける",
+    "problem": "非負整数列に対し、各要素を $\\min(a_i,c)$ に置き換える。複数の目標和それぞれについて、変更後の和が最も近い非負整数上限 $c$ を求める。",
+    "result": "closest(target) は上限と実際の和、sum(cap) は指定上限での和。",
+    "path": "daily/algorithm/ClosestCappedSumIndex.hpp",
+    "aliases": [
+      "LC1300",
+      "Sum of Mutated Array Closest to Target",
+      "クリップ 上限選択 目標和"
+    ]
+  },
+  {
+    "id": "fixed-extrema-window-starts",
+    "family": "range",
+    "title": "最小値と最大値が指定値に一致する区間の左端をまとめる",
+    "problem": "整数列と下限 $L$、上限 $H$ に対して、各右端で区間最小値が $L$、区間最大値が $H$ に等しい全左端を求める。",
+    "result": "右端を含む各位置 i に対して、合法な左端の整数範囲 [first,second) を返す。各幅を足せば全件数。",
+    "path": "daily/algorithm/FixedExtremaWindowStarts.hpp",
+    "aliases": [
+      "LC2444",
+      "Count Subarrays With Fixed Bounds",
+      "区間最小値と最大値の指定 左端集合"
+    ]
+  }
+]

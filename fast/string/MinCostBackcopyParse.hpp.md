@@ -151,8 +151,8 @@ data:
   isVerificationFile: false
   path: fast/string/MinCostBackcopyParse.hpp
   requiredBy:
-  - benchmarks/min_cost_backcopy_parse.cpp
   - tests/min_cost_backcopy_parse.cpp
+  - benchmarks/min_cost_backcopy_parse.cpp
   timestamp: '2026-12-22 12:26:59+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

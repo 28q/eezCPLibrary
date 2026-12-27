@@ -25,7 +25,8 @@
       "minimum-path-parallel-swap-rounds",
       "minimum-adjacent-swaps-to-mountain-order",
       "minimum-two-row-adjacent-swaps-for-lex-comparison",
-      "minimum-adjacent-swaps-to-break-bounded-subsequence"
+      "minimum-adjacent-swaps-to-break-bounded-subsequence",
+      "minimum-different-color-adjacent-swap-cost-to-sort"
     ]
   },
   {
@@ -69,7 +70,9 @@
       "subarray-perfect-with-one-distance-two-shortcut",
       "dynamic-directional-neighbor-swap-sortability",
       "least-permutation-by-coupled-quartet-swaps",
-      "sort-two-rows-by-crossed-double-column-swaps"
+      "sort-two-rows-by-crossed-double-column-swaps",
+      "minimum-synchronous-value-fixing-two-permutations",
+      "sort-by-each-original-inversion-position-swap"
     ]
   },
   {
@@ -103,7 +106,9 @@
       "largest-reverse-and-block-reorder-once",
       "minimum-fixed-width-reversal-schedule",
       "maximum-endpoint-difference-after-one-segment-rotation",
-      "least-worst-permutation-block-division"
+      "least-worst-permutation-block-division",
+      "minimum-single-item-tail-moves-for-contiguous-colors",
+      "synchronous-pivot-block-swap-sort-two-permutations"
     ]
   },
   {
@@ -143,7 +148,11 @@
       "dynamic-independent-modular-addition-sortability",
       "repair-permutation-after-progressive-erasure",
       "fixation-times-under-unfixed-index-rotation",
-      "binary-inversion-profile-under-bidirectional-bubble-sweeps"
+      "binary-inversion-profile-under-bidirectional-bubble-sweeps",
+      "lexicographic-permutation-advance-range-sum",
+      "xor-index-point-update-range-sum",
+      "dynamic-inversion-code-permutation-rank",
+      "minimum-sort-around-excluded-pivot"
     ]
   },
   {
@@ -160,7 +169,11 @@
       "complete-chords-for-maximum-crossings",
       "assign-directed-values-to-permutation-slots",
       "maximize-satisfied-gift-wishes-without-self",
-      "minimum-l1-priority-group-reranking"
+      "minimum-l1-priority-group-reranking",
+      "longest-initial-label-double-identical-permutation",
+      "sort-by-rightward-three-index-difference-assignment",
+      "parity-pair-copy-sort-plan",
+      "possible-ranks-from-pairwise-rank-differences"
     ]
   },
   {
@@ -197,7 +210,13 @@
       "construct-permutation-with-prescribed-composition-inversions",
       "construct-permutation-with-distinct-modular-prefix-sums",
       "construct-permutation-with-neighbor-gaps-two-to-four",
-      "construct-permutation-with-prescribed-inverted-subarray-count"
+      "construct-permutation-with-prescribed-inverted-subarray-count",
+      "lex-maximum-mountain-relabel-without-extra-inversions",
+      "construct-even-window-balanced-permutation",
+      "arrange-by-nondecreasing-neighbor-absolute-differences",
+      "permutation-with-few-pairwise-coprime-triples",
+      "construct-permutation-with-two-allowed-cycle-lengths",
+      "construct-longest-xor-step-gray-permutation"
     ]
   },
   {
@@ -232,7 +251,9 @@
       "restore-permutation-from-disjoint-pair-extrema",
       "all-splits-into-two-standard-permutations",
       "recover-permutation-from-last-opposite-threshold-pointers",
-      "count-permutations-from-recursive-split-maxima"
+      "count-permutations-from-recursive-split-maxima",
+      "permutation-from-complete-pair-order-matrix",
+      "lex-max-stack-sortable-prefix-completion"
     ]
   },
   {
@@ -310,7 +331,23 @@
       "count-subsequences-partitionable-into-two-increasing-rails",
       "sum-disjoint-permutation-window-packing-over-all-words",
       "count-lex-inversion-order-disagreeing-permutation-pairs",
-      "sum-consecutive-value-subsegments-over-all-permutations"
+      "sum-consecutive-value-subsegments-over-all-permutations",
+      "sum-minimum-signed-permutation-inversions-by-fixed-value",
+      "expected-final-value-under-uniform-affine-op-order",
+      "count-permutations-with-exact-record-position-lists",
+      "count-inversions-of-unfolded-ordered-dag-dfs",
+      "count-permutations-under-expiring-label-swap-strength",
+      "kth-permutation-label-in-two-adic-order",
+      "count-sequences-by-inserting-current-inversion-count",
+      "count-bubble-sweep-preimages-from-partial-inversion-code",
+      "count-permutations-by-diagonal-prefix-square-overlap",
+      "count-simple-interval-free-permutations",
+      "count-rearrangements-with-bounded-adjacent-drop",
+      "sum-squared-inversions-over-partial-permutation-completions",
+      "count-ordered-one-position-swap-matchings-for-binary-target",
+      "count-standard-permutation-subarrays",
+      "count-permutation-segments-with-endpoint-sum-maximum",
+      "geometric-scaling-increasing-window-count-profile"
     ]
   },
   {
@@ -367,7 +404,20 @@
       "binary-nonincreasing-subsequence-sorting-game",
       "minimum-relocations-with-inserted-marker-budgets",
       "weighted-two-group-permutation-separation",
-      "minimum-quadratic-cost-one-prefix-one-suffix-sort"
+      "minimum-quadratic-cost-one-prefix-one-suffix-sort",
+      "misere-left-smaller-permutation-game",
+      "permutation-value-multiple-jump-normal-game",
+      "maximum-stay-or-cycle-step-reward",
+      "first-decrement-and-swap-normal-game",
+      "maximum-prefix-difference-weighted-inversions",
+      "sum-all-subarray-unit-span-sort-costs",
+      "minimum-positive-reflection-sorted-tail",
+      "maximum-permutation-dot-product-minus-largest-term",
+      "minimum-integer-segment-multiplications-to-strict-order",
+      "minimum-binary-sort-cost-with-cheap-adjacent-swap",
+      "ascending-versus-descending-unlock-permutation-game",
+      "maximize-alternating-and-or-permutation-fold",
+      "maximum-matches-after-forced-forward-swaps"
     ]
   }
 ]

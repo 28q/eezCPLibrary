@@ -56,6 +56,10 @@ data:
     title: "\u56FA\u5B9A\u4F4D\u7F6E\u5FAA\u74B0\u30FB\u5168\u65B9\u5411\u30D0\u30D6\
       \u30EB\u30FB\u30E9\u30D9\u30EB\u79FB\u52D5"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationInsertionCounting.hpp
+    title: "\u633F\u5165\u64CD\u4F5C\u30FB\u90E8\u5206\u8EE2\u5012\u8868\u30FB\u7F6E\
+      \u63DB\u7D71\u8A08\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationInversionProfiles.hpp
     title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FB\u5236\u7D04\u4ED8\u304D\u6BD4\u8F03\
       \u4EA4\u63DB\u306E\u6570\u3048\u4E0A\u3052"
@@ -64,6 +68,10 @@ data:
     title: "\u5C40\u6240\u4EA4\u63DB\u306B\u3088\u308B\u5230\u9054\u7D50\u679C\u3068\
       \u9806\u5217\u7D71\u8A08\u306E\u500B\u6570"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationOrderExpectation.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D\u8EE2\u5012\u6700\u5C0F\u30FB\u64CD\u4F5C\u9806\
+      \u671F\u5F85\u5024\u30FB\u5C55\u958B\u5217\u96C6\u8A08"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationRankAndMergePlans.hpp
     title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\
       \u306B\u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
@@ -71,6 +79,10 @@ data:
     path: daily/algorithm/PermutationStatisticalCounts.hpp
     title: "\u6700\u77ED\u64CD\u4F5C\u56DE\u6570\u5206\u5E03\u3068\u90E8\u5206\u7F6E\
       \u63DB\u306E\u671F\u5F85\u8EE2\u5012\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationTwoTrackProcesses.hpp
+    title: "\u540C\u6642\u30E9\u30D9\u30EB\u78BA\u5B9A\u30FB\u4E8C\u5217\u5206\u5272\
+      \u30FB\u7F6E\u63DB\u30B2\u30FC\u30E0"
   - icon: ':warning:'
     path: daily/algorithm/PermutationWeightedCounting.hpp
     title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
@@ -117,6 +129,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_perm2_08_samples.cpp
     title: tests/sequence_perm2_08_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_09.cpp
+    title: tests/sequence_perm2_09.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_09_samples.cpp
+    title: tests/sequence_perm2_09_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_10.cpp
+    title: tests/sequence_perm2_10.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_10_samples.cpp
+    title: tests/sequence_perm2_10_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -281,36 +305,43 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationArrangementCounting.hpp
   requiredBy:
-  - daily/algorithm/PermutationRankAndMergePlans.hpp
-  - daily/algorithm/PermutationWeightedCounting.hpp
-  - daily/algorithm/PermutationAdditionalStatistics.hpp
-  - daily/algorithm/PermutationOrbitCounting.hpp
-  - daily/algorithm/PermutationDynamicSortability.hpp
-  - daily/algorithm/PermutationConstraintCounting.hpp
-  - daily/algorithm/PermutationAdversarialPaths.hpp
-  - daily/algorithm/PermutationStatisticalCounts.hpp
-  - daily/algorithm/PermutationConstrainedSortingCosts.hpp
-  - daily/algorithm/PermutationAdditionalReconstructions.hpp
-  - daily/algorithm/PermutationAdvancedProcessQueries.hpp
-  - daily/algorithm/PermutationConstrainedConstructs.hpp
-  - daily/algorithm/PermutationExtendedProcesses.hpp
-  - daily/algorithm/PermutationConstraintCompletion.hpp
-  - daily/algorithm/PermutationEndpointObjectives.hpp
-  - daily/algorithm/PermutationInversionProfiles.hpp
-  - tests/sequence_perm2_03_samples.cpp
-  - tests/sequence_perm2_03.cpp
-  - tests/sequence_perm2_02_samples.cpp
-  - tests/sequence_perm2_08_samples.cpp
   - tests/sequence_perm2_07_samples.cpp
-  - tests/sequence_perm2_07.cpp
-  - tests/sequence_perm2_05_samples.cpp
-  - tests/sequence_perm2_05.cpp
-  - tests/sequence_perm2_06.cpp
-  - tests/sequence_perm2_04.cpp
-  - tests/sequence_perm2_08.cpp
+  - tests/sequence_perm2_03.cpp
   - tests/sequence_perm2_04_samples.cpp
-  - tests/sequence_perm2_02.cpp
+  - tests/sequence_perm2_05.cpp
+  - tests/sequence_perm2_07.cpp
+  - tests/sequence_perm2_03_samples.cpp
   - tests/sequence_perm2_06_samples.cpp
+  - tests/sequence_perm2_04.cpp
+  - tests/sequence_perm2_10_samples.cpp
+  - tests/sequence_perm2_02_samples.cpp
+  - tests/sequence_perm2_05_samples.cpp
+  - tests/sequence_perm2_08_samples.cpp
+  - tests/sequence_perm2_08.cpp
+  - tests/sequence_perm2_09.cpp
+  - tests/sequence_perm2_10.cpp
+  - tests/sequence_perm2_06.cpp
+  - tests/sequence_perm2_09_samples.cpp
+  - tests/sequence_perm2_02.cpp
+  - daily/algorithm/PermutationInsertionCounting.hpp
+  - daily/algorithm/PermutationAdvancedProcessQueries.hpp
+  - daily/algorithm/PermutationExtendedProcesses.hpp
+  - daily/algorithm/PermutationStatisticalCounts.hpp
+  - daily/algorithm/PermutationAdversarialPaths.hpp
+  - daily/algorithm/PermutationDynamicSortability.hpp
+  - daily/algorithm/PermutationAdditionalReconstructions.hpp
+  - daily/algorithm/PermutationConstrainedConstructs.hpp
+  - daily/algorithm/PermutationEndpointObjectives.hpp
+  - daily/algorithm/PermutationTwoTrackProcesses.hpp
+  - daily/algorithm/PermutationOrbitCounting.hpp
+  - daily/algorithm/PermutationConstraintCounting.hpp
+  - daily/algorithm/PermutationAdditionalStatistics.hpp
+  - daily/algorithm/PermutationWeightedCounting.hpp
+  - daily/algorithm/PermutationRankAndMergePlans.hpp
+  - daily/algorithm/PermutationConstrainedSortingCosts.hpp
+  - daily/algorithm/PermutationOrderExpectation.hpp
+  - daily/algorithm/PermutationConstraintCompletion.hpp
+  - daily/algorithm/PermutationInversionProfiles.hpp
   timestamp: '2026-12-27 02:17:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

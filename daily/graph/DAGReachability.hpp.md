@@ -113,10 +113,10 @@ data:
   isVerificationFile: false
   path: daily/graph/DAGReachability.hpp
   requiredBy:
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_constructive_graph.cpp
   - benchmarks/path_cover_reachability.cpp
   - daily/graph/PosetChainDecomposition.hpp
-  - tests/daily_constructive_graph.cpp
-  - tests/daily_graph_optimal_certificates.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

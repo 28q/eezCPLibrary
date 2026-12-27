@@ -11,6 +11,10 @@ data:
     title: "\u6709\u5411\u4F1D\u64AD\u3092\u76EE\u6A19\u96C6\u5408\u3067\u6B62\u3081\
       \u308B\u6700\u5C11\u7740\u706B\u70B9"
   - icon: ':warning:'
+    path: daily/algorithm/MutuallyReachableDepotInstallations.hpp
+    title: "\u76F8\u4E92\u5230\u9054\u3067\u304D\u308B\u99C5\u3092\u8986\u3046\u6700\
+      \u5C0F\u8CBB\u7528\u306E\u62E0\u70B9\u914D\u7F6E\u3068\u5834\u5408\u306E\u6570"
+  - icon: ':warning:'
     path: daily/algorithm/OneTimeCoinsDirectedTour.hpp
     title: "\u518D\u8A2A\u3067\u304D\u308B\u6709\u5411\u9053\u8DEF\u3067\u4E00\u5EA6\
       \u9650\u308A\u306E\u91D1\u8CA8\u3092\u6700\u5927\u56DE\u53CE"
@@ -98,6 +102,9 @@ data:
     path: tests/sequence_transport/batch2_25.cpp
     title: tests/sequence_transport/batch2_25.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_34.cpp
+    title: tests/sequence_transport/batch2_34.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_05.cpp
     title: tests/sequence_transport/official2_05.cpp
   - icon: ':warning:'
@@ -106,6 +113,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_25.cpp
     title: tests/sequence_transport/official2_25.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_34.cpp
+    title: tests/sequence_transport/official2_34.cpp
   - icon: ':warning:'
     path: tests/twosat_assumptions.cpp
     title: tests/twosat_assumptions.cpp
@@ -197,48 +207,51 @@ data:
   isVerificationFile: false
   path: daily/graph/StronglyConnectedComponents.hpp
   requiredBy:
-  - daily/logic/twosat_assumptions.hpp
-  - daily/logic/TwoSat.hpp
-  - daily/algorithm/OneTimeCoinsDirectedTour.hpp
-  - daily/algorithm/SingleReversedArcRoundtrip.hpp
-  - daily/algorithm/BestNoWorseGiftRedistribution.hpp
-  - daily/algorithm/FloodSeedCompletion.hpp
-  - daily/graph/DirectedWalkPeriod.hpp
-  - daily/graph/DirectedReachabilityBatch.hpp
-  - daily/graph/DirectedShortestCycles.hpp
-  - daily/graph/StrongConnectivityAugmentation.hpp
-  - daily/graph/DirectedSimpleCycles.hpp
-  - daily/graph/GraphAlgorithms.hpp
-  - daily/graph/DirectedStrongBridges.hpp
-  - daily/graph/ShortestWalkCount.hpp
-  - daily/graph/DulmageMendelsohn.hpp
-  - tests/graph_template.cpp
-  - tests/daily_directed_strong_bridges.cpp
   - tests/daily_directed_shortest_cycles.cpp
-  - tests/daily_bipartite_tools.cpp
-  - tests/daily_graph_cuts_paths_cycles.cpp
-  - tests/twosat_assumptions.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/sequence_transport/official2_25.cpp
-  - tests/sequence_transport/official2_05.cpp
-  - tests/sequence_transport/batch2_05.cpp
+  - tests/sequence_transport/official2_34.cpp
   - tests/sequence_transport/official2_18.cpp
+  - tests/sequence_transport/official2_25.cpp
   - tests/sequence_transport/batch07.cpp
   - tests/sequence_transport/batch2_25.cpp
+  - tests/sequence_transport/batch2_34.cpp
+  - tests/sequence_transport/batch2_05.cpp
   - tests/sequence_transport/batch2_18.cpp
-  - tests/daily_directed_core.cpp
+  - tests/sequence_transport/official2_05.cpp
+  - tests/twosat_assumptions.cpp
+  - tests/graph_template.cpp
+  - tests/daily_bipartite_tools.cpp
   - tests/daily_directed_walk_period.cpp
+  - tests/daily_graph_queries_and_order.cpp
+  - tests/daily_directed_core.cpp
+  - tests/daily_graph_cuts_paths_cycles.cpp
+  - tests/daily_directed_strong_bridges.cpp
+  - daily/logic/twosat_assumptions.hpp
+  - daily/logic/TwoSat.hpp
+  - daily/graph/DirectedWalkPeriod.hpp
+  - daily/graph/DirectedStrongBridges.hpp
+  - daily/graph/GraphAlgorithms.hpp
+  - daily/graph/StrongConnectivityAugmentation.hpp
+  - daily/graph/DirectedReachabilityBatch.hpp
+  - daily/graph/DulmageMendelsohn.hpp
+  - daily/graph/DirectedSimpleCycles.hpp
+  - daily/graph/DirectedShortestCycles.hpp
+  - daily/graph/ShortestWalkCount.hpp
+  - daily/algorithm/FloodSeedCompletion.hpp
+  - daily/algorithm/OneTimeCoinsDirectedTour.hpp
+  - daily/algorithm/SingleReversedArcRoundtrip.hpp
+  - daily/algorithm/MutuallyReachableDepotInstallations.hpp
+  - daily/algorithm/BestNoWorseGiftRedistribution.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
   - verify/verify-yosupo-graph/yosupo-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
   - verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
 documentation_of: daily/graph/StronglyConnectedComponents.hpp
 layout: document
 title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"

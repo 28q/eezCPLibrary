@@ -128,11 +128,11 @@ data:
   isVerificationFile: false
   path: daily/math/BinaryExtensionField.hpp
   requiredBy:
-  - daily/math/FieldExtension.hpp
-  - daily/math/BinaryFieldAffinePlan.hpp
   - tests/daily_dyadic_field_and_cover.cpp
   - tests/binary_field_affine_plan.cpp
   - tests/unified_field_extension.cpp
+  - daily/math/BinaryFieldAffinePlan.hpp
+  - daily/math/FieldExtension.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
