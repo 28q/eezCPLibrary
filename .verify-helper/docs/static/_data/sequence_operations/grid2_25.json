@@ -1,0 +1,132 @@
+[
+  {
+    "id": "single-cell-emblem-repair",
+    "family": "grid",
+    "title": "一マスだけ塗り替えて 2×2 紋章の出現を最多にする",
+    "problem": "文字盤と 2×2 の紋章に対し、一マスを一文字に変えるか何もせず、完全一致する窓の数を最大化する。重なる出現も別々に数える。",
+    "result": "元の一致数・最良の一致数・改善する変更。",
+    "path": "daily/algorithm/SingleCellEmblemRepair.hpp",
+    "aliases": [
+      "JOI2014本選 A",
+      "JOI Emblem",
+      "紋章 一点修正"
+    ]
+  },
+  {
+    "id": "triangular-nail-union",
+    "family": "grid",
+    "title": "三角格子に重ねた同向きの正三角形が覆う釘を数える",
+    "problem": "上から r 行目に r+1 個の釘がある。頂点 (r,c)、高さ k の三角形は d 段下の列 c から c+d を覆う。複数の三角形が覆う釘の総数を求める。",
+    "result": "辺上と頂点も含めた和集合サイズ。",
+    "path": "daily/algorithm/TriangularNailUnion.hpp",
+    "aliases": [
+      "JOI2012本選 D",
+      "Nails rubber triangle",
+      "三角格子の被覆"
+    ]
+  },
+  {
+    "id": "sparse-axis-switch-mansion",
+    "family": "grid",
+    "title": "全扉の開く軸を切り替えられる巨大屋敷を最短で抜ける",
+    "problem": "格子内では縦か横の一方にだけ進める。指定した部屋だけで1手使って軸を交換できる。縦移動で左上から出発し右下へ着く最少手数を求める。",
+    "result": "最短手数。到達不能なら −1。",
+    "path": "daily/algorithm/SparseAxisSwitchMansion.hpp",
+    "aliases": [
+      "JOI2013本選 C",
+      "Modern Mansion",
+      "巨大格子 縦横切替"
+    ]
+  },
+  {
+    "id": "square-rampart-inventory",
+    "family": "grid",
+    "title": "周縁だけが通る正方形城壁をまとめて数える",
+    "problem": "障害マスと最小辺長 L に対し、障害が外周に載らない辺長 L 以上の全正方形を数える。内部には障害があってもよい。",
+    "result": "条件に合う配置数。",
+    "path": "daily/algorithm/SquareRampartInventory.hpp",
+    "aliases": [
+      "JOI2015本選 E",
+      "Rampart square borders",
+      "正方形 枠だけ 数え上げ"
+    ]
+  },
+  {
+    "id": "orthoconvex-altitude-partition",
+    "family": "grid",
+    "title": "行と列で連続な二地域に分けて最大標高差を最小化する",
+    "problem": "標高盤を空でない二つの四連結地域に分ける。各行・列でも各地域が連続する。各地域内の標高差のうち大きい方を最小化する。",
+    "result": "最小の最大標高差。二マスに満たなければ nullopt。",
+    "path": "daily/algorithm/OrthoconvexAltitudePartition.hpp",
+    "aliases": [
+      "JOI2017本選 C",
+      "Kingdom of JOIOI",
+      "直交凸二分割 標高差"
+    ]
+  },
+  {
+    "id": "alternating-walk-exit",
+    "family": "grid",
+    "title": "南東の矢印を反転しながら歩く第 K 回の出口を求める",
+    "problem": "各マスに東または南の初期矢印がある。毎回左上から歩き、矢印に従い進んだ直後にその矢印を反転する。盤外に出たら次の回を始める。第 K 回の出口を求める。",
+    "result": "最初に盤外となるマスの0始まり座標。",
+    "path": "daily/algorithm/AlternatingWalkExit.hpp",
+    "aliases": [
+      "JOI2009本選 D",
+      "rotor walk east south",
+      "散歩 矢印反転 N回目"
+    ]
+  },
+  {
+    "id": "boundary-max-color-histogram",
+    "family": "grid",
+    "title": "上・左の最大色を伝播する巨大盤の色別面積を求める",
+    "problem": "一列目と一行目の色番号を固定し、内部を上と左の色の大きい方で埋める。全マスを展開せず、各色の出現数を求める。",
+    "result": "昇順の色番号→個数の表。",
+    "path": "daily/algorithm/BoundaryMaxColorHistogram.hpp",
+    "aliases": [
+      "JOI2025本選 A",
+      "Grid Coloring boundary max",
+      "最大伝播 色頻度"
+    ]
+  },
+  {
+    "id": "slippery-stepping-rows",
+    "family": "grid",
+    "title": "一行飛ばし回数を制限して滑る石の川を最少危険で渡る",
+    "problem": "各行の石に列座標と滑り度がある。次行へのジャンプのほか、高々 K 回だけ二行進める。石同士の危険度は滑り度の和×列差の絶対値、岸の発着は0。総危険度を最小化する。",
+    "result": "最少危険度。渡れないなら nullopt。",
+    "path": "daily/algorithm/SlipperySteppingRows.hpp",
+    "aliases": [
+      "JOI2008本選 D",
+      "River crossing slippery stones",
+      "ぴょんぴょん川渡り"
+    ]
+  },
+  {
+    "id": "smoke-blocked-delivery-tours",
+    "family": "grid",
+    "title": "配達済みの家が通行を塞ぐ直進巡回の順序数を求める",
+    "problem": "教会から同じ行か列へ直進して未配達の家に降りる。未配達の家や教会は飛び越せるが、配達済みの家は飛び越せない。全ての家を一度ずつ訪問して教会に戻る順序を数える。",
+    "result": "配達順序数。探索打ち切りは例外。",
+    "path": "daily/algorithm/SmokeBlockedDeliveryTours.hpp",
+    "aliases": [
+      "JOI2010予選 F",
+      "方向音痴のトナカイ",
+      "smoke blocked rook tour"
+    ]
+  },
+  {
+    "id": "repeated-patrol-unit-squares",
+    "family": "grid",
+    "title": "同じ散歩を K 日続けて四頂点を通った単位区画を数える",
+    "problem": "東西南北の移動列を K 回、前の終点から続ける。始点を含めて訪れた点で四頂点が全て覆われる単位正方形を、重複なく数える。",
+    "result": "四頂点を全て訪れた単位区画数。",
+    "path": "daily/algorithm/RepeatedPatrolUnitSquares.hpp",
+    "aliases": [
+      "JOI2016本選 D",
+      "Territory repeated patrol",
+      "犬の縄張り 四頂点"
+    ]
+  }
+]

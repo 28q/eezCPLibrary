@@ -1,0 +1,136 @@
+{
+  "abc365_f": {
+    "url": "https://atcoder.jp/contests/abc365/tasks/abc365_f?lang=en",
+    "cases": [
+      [
+        "7\r\n1 5\r\n3 3\r\n1 3\r\n1 1\r\n1 4\r\n2 4\r\n3 5\r\n3\r\n1 4 6 3\r\n1 4 1 1\r\n7 5 1 5",
+        "10\r\n3\r\n14"
+      ],
+      [
+        "12\r\n1 1000000000\r\n1000000000 1000000000\r\n1 1000000000\r\n1 1\r\n1 1000000000\r\n1000000000 1000000000\r\n1 1000000000\r\n1 1\r\n1 1000000000\r\n1000000000 1000000000\r\n1 1000000000\r\n1 1\r\n1\r\n1 1 12 1",
+        "6000000005"
+      ],
+      [
+        "10\r\n1694 7483\r\n3396 5566\r\n2567 6970\r\n1255 3799\r\n2657 3195\r\n3158 8007\r\n3368 8266\r\n1447 6359\r\n5365 8614\r\n3141 7245\r\n15\r\n3 3911 6 4694\r\n7 5850 10 4641\r\n1 5586 6 4808\r\n2 3401 8 2676\r\n3 3023 6 6923\r\n8 4082 3 6531\r\n6 3216 7 6282\r\n8 5121 8 3459\r\n8 4388 1 6339\r\n6 6001 3 6771\r\n10 5873 8 5780\r\n1 6512 6 6832\r\n8 5345 7 4975\r\n10 4010 8 2355\r\n7 5837 9 6279",
+        "2218\r\n1212\r\n4009\r\n1077\r\n3903\r\n4228\r\n3067\r\n1662\r\n4344\r\n6385\r\n95\r\n6959\r\n371\r\n4367\r\n444"
+      ]
+    ]
+  },
+  "joi2017yo_e": {
+    "url": "https://atcoder.jp/contests/joi2017yo/tasks/joi2017yo_e?lang=en",
+    "cases": [
+      [
+        "3 3\n2 9 4\n7 5 3\n6 1 8",
+        "4"
+      ],
+      [
+        "3 5\n5 3 8 2 14\n9 10 4 1 13\n12 7 11 6 15",
+        "4"
+      ]
+    ]
+  },
+  "joi2016yo_c": {
+    "url": "https://atcoder.jp/contests/joi2016yo/tasks/joi2016yo_c?lang=en",
+    "cases": [
+      [
+        "4 5\nWRWRW\nBWRWB\nWRWRW\nRWBWR",
+        "11"
+      ],
+      [
+        "6 14\nWWWWWWWWWWWWWW\nWBBBWWRRWWBBBW\nWWBWWRRRRWWBWW\nBWBWWRRRRWWBWW\nWBBWWWRRWWBBBW\nWWWWWWWWWWWWWW",
+        "44"
+      ]
+    ]
+  },
+  "joi2018ho_c": {
+    "url": "https://atcoder.jp/contests/joi2018ho/tasks/joi2018ho_c?lang=en",
+    "cases": [
+      [
+        "3 4\nRGWR\nGRGG\nRGWW",
+        "3"
+      ],
+      [
+        "4 4\nRGWR\nGRRG\nWGGW\nWWWR",
+        "4"
+      ],
+      [
+        "5 5\nRGRGW\nGRRGW\nWGGWR\nRWRGW\nRGWGW",
+        "6"
+      ]
+    ]
+  },
+  "joi2008ho_e": {
+    "url": "https://atcoder.jp/contests/joi2008ho/tasks/joi2008ho_e?lang=en",
+    "cases": [
+      [
+        "15 6\n10\n1 4 5 6\n2 1 4 5\n1 0 5 1\n6 1 7 5\n7 5 9 6\n7 0 9 2\n9 1 10 5\n11 0 14 1\n12 1 13 5\n11 5 14 6",
+        "5"
+      ]
+    ]
+  },
+  "boj1445": {
+    "url": "https://acmicpc.net/problem/1445",
+    "cases": [
+      [
+        "6 6\n......\ng..F..\n......\n..g...\n......\n...S.g",
+        "0 0"
+      ]
+    ]
+  },
+  "boj1600": {
+    "url": "https://acmicpc.net/problem/1600",
+    "cases": [
+      [
+        "1\n4 4\n0 0 0 0\n1 0 0 0\n0 0 1 0\n0 1 0 0",
+        "4"
+      ],
+      [
+        "2\n5 2\n0 0 1 1 0\n0 0 1 1 0",
+        "-1"
+      ]
+    ]
+  },
+  "boj21609": {
+    "url": "https://acmicpc.net/problem/21609",
+    "cases": [
+      [
+        "5 3\n2 2 -1 3 1\n3 3 2 0 -1\n0 0 0 1 2\n-1 3 1 3 2\n0 3 2 2 1",
+        "77"
+      ],
+      [
+        "6 4\n2 3 1 0 -1 2\n2 -1 4 1 3 3\n3 0 4 2 2 1\n-1 4 -1 2 3 4\n3 -1 4 2 0 3\n1 2 2 2 2 1",
+        "125"
+      ],
+      [
+        "4 3\n1 1 1 3\n3 2 3 3\n1 2 -1 3\n-1 -1 1 1",
+        "33"
+      ]
+    ]
+  },
+  "lc2397": {
+    "url": "https://leetcode.cn/problems/maximum-rows-covered-by-columns/",
+    "cases": [
+      [
+        "4 3 2\n000\n101\n011\n001",
+        "3"
+      ],
+      [
+        "2 1 1\n1\n0",
+        "2"
+      ]
+    ]
+  },
+  "lc3418": {
+    "url": "https://leetcode.com/problems/maximum-amount-of-money-robot-can-earn/",
+    "cases": [
+      [
+        "3 3\n0 1 -1\n1 -2 3\n2 -3 4",
+        "8"
+      ],
+      [
+        "2 3\n10 10 10\n10 10 10",
+        "40"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "joi2014ho1": {
+    "url": "https://atcoder.jp/contests/joi2014ho/tasks/joi2014ho1?lang=en",
+    "cases": [
+      [
+        "3 5\nJOIJO\nIJOOO\nIIJIJ\nJO\nIJ",
+        "3"
+      ],
+      [
+        "2 6\nJOJOJO\nOJOJOJ\nOJ\nJO",
+        "2"
+      ],
+      [
+        "2 2\nJI\nIJ\nJJ\nJJ",
+        "0"
+      ]
+    ]
+  },
+  "joi2012ho4": {
+    "url": "https://atcoder.jp/contests/joi2012ho/tasks/joi2012ho4?lang=en",
+    "cases": [
+      [
+        "5 2\n2 2 1\n2 1 3",
+        "12"
+      ]
+    ]
+  },
+  "joi2013ho3": {
+    "url": "https://atcoder.jp/contests/joi2013ho/tasks/joi2013ho3?lang=en",
+    "cases": [
+      [
+        "3 2 1\n1 2",
+        "4"
+      ],
+      [
+        "3 2 1\n2 1",
+        "-1"
+      ],
+      [
+        "8 9 15\n3 1\n3 2\n3 7\n3 8\n1 1\n4 5\n4 3\n5 6\n5 8\n6 3\n6 2\n7 5\n8 9\n8 6\n8 5",
+        "25"
+      ]
+    ]
+  },
+  "joi2015ho_e": {
+    "url": "https://atcoder.jp/contests/joi2015ho/tasks/joi2015ho_e?lang=en",
+    "cases": [
+      [
+        "5 5 3 2\n2 2\n4 3",
+        "4"
+      ],
+      [
+        "7 8 4 3\n2 2\n3 7\n6 5",
+        "13"
+      ],
+      [
+        "4000 4000 1234 4\n1161 3028\n596 1892\n3731 2606\n702 1530",
+        "7050792912"
+      ]
+    ]
+  },
+  "joi2017ho_c": {
+    "url": "https://atcoder.jp/contests/joi2017ho/tasks/joi2017ho_c?lang=en",
+    "cases": [
+      [
+        "4 4\n1 12 6 11\n11 10 2 14\n10 1 9 20\n4 17 19 10",
+        "11"
+      ],
+      [
+        "8 6\n23 23 10 11 16 21\n15 26 19 28 19 20\n25 26 28 16 15 11\n11 8 19 11 15 24\n14 19 15 14 24 11\n10 8 11 7 6 14\n23 5 19 23 17 17\n18 11 21 14 20 16",
+        "18"
+      ]
+    ]
+  },
+  "joi2009ho_d": {
+    "url": "https://atcoder.jp/contests/joi2009ho/tasks/joi2009ho_d?lang=en",
+    "cases": [
+      [
+        "3 4 3\n1 0 1 1\n0 1 0 0\n1 0 1 0",
+        "1 5"
+      ]
+    ]
+  },
+  "joi2025ho_a": {
+    "url": "https://atcoder.jp/contests/joi2025ho/tasks/joi2025ho_a?lang=en",
+    "cases": [
+      [
+        "3\n5 2 5\n5 3 1",
+        "5 4"
+      ],
+      [
+        "3\n1 7 8\n1 3 5",
+        "8 3"
+      ],
+      [
+        "4\n2 1 2 1\n2 1 1 2",
+        "2 10"
+      ]
+    ]
+  },
+  "joi2008ho_d": {
+    "url": "https://atcoder.jp/contests/joi2008ho/tasks/joi2008ho_d?lang=en",
+    "cases": [
+      [
+        "5 1\n2 1 3 2 2\n1 3 2\n1 1 7\n1 2 1\n1 4 4",
+        "17"
+      ],
+      [
+        "5 0\n2 1 3 2 2\n1 3 2\n1 1 7\n1 2 1\n1 4 4",
+        "40"
+      ]
+    ]
+  },
+  "joi2010yo_f": {
+    "url": "https://atcoder.jp/contests/joi2010yo/tasks/joi2010yo_f?lang=en",
+    "cases": [
+      [
+        "3 2\n1 0 1\n1 0 2",
+        "2"
+      ],
+      [
+        "3 3\n1 1 1\n1 0 1\n1 1 2",
+        "6"
+      ]
+    ]
+  },
+  "joi2016ho_d": {
+    "url": "https://atcoder.jp/contests/joi2016ho/tasks/joi2016ho_d?lang=en",
+    "cases": [
+      [
+        "12 1\nEENWSEEESWWS",
+        "3"
+      ],
+      [
+        "12 2\nEENWSEEESWWS",
+        "7"
+      ],
+      [
+        "7 1\nENNWNNE",
+        "0"
+      ],
+      [
+        "16 5\nWSESSSWWWEEENNNW",
+        "21"
+      ]
+    ]
+  }
+}
