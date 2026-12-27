@@ -29,7 +29,10 @@
       "four-color-grid-derangement",
       "odd-even-square-flips",
       "color-cluster-gravity-chains",
-      "maximum-zebra-neighbors"
+      "maximum-zebra-neighbors",
+      "border-ray-reversi",
+      "squared-neighbor-label-fill",
+      "plus-silhouette-cover"
     ]
   },
   {
@@ -62,7 +65,10 @@
       "half-turn-row-column-order",
       "north-west-mex-grid",
       "square-color-symmetry-classes",
-      "exact-subboard-occurrences"
+      "exact-subboard-occurrences",
+      "row-major-wildcard-sort",
+      "nonnegative-row-column-summands",
+      "exact-patch-class-grid"
     ]
   },
   {
@@ -127,7 +133,13 @@
       "falling-maze-shelter",
       "distinct-alphabet-walk",
       "monotone-wage-journey",
-      "stride-label-grid-distance"
+      "stride-label-grid-distance",
+      "toggle-door-maze-route",
+      "periodic-word-board-walk",
+      "exact-right-edge-maze",
+      "ordered-maze-checkpoints",
+      "spaced-turn-path-count",
+      "longest-thin-ice-trail"
     ]
   },
   {
@@ -167,7 +179,13 @@
       "expanding-robot-footprint",
       "carved-cube-lines",
       "maximal-two-color-patches",
-      "two-row-toggle-corridor"
+      "two-row-toggle-corridor",
+      "single-toggle-component-profile",
+      "downward-cascade-selection",
+      "dihedral-star-clusters",
+      "cuboid-face-contacts",
+      "exterior-hex-facade",
+      "sandcastle-wave-times"
     ]
   },
   {
@@ -198,7 +216,10 @@
       "five-district-balance",
       "stocked-square-cover",
       "guillotine-square-cuts",
-      "three-rectangle-sum-product"
+      "three-rectangle-sum-product",
+      "mandatory-domino-witness",
+      "uncovered-domino-objectives",
+      "equal-line-domino-touches"
     ]
   },
   {
@@ -243,7 +264,13 @@
       "near-regular-one-board",
       "disjoint-cross-product",
       "weighted-elbow-packing",
-      "rectangle-token-assignments"
+      "rectangle-token-assignments",
+      "bitwise-margin-board",
+      "connected-color-quantities",
+      "pinned-regular-binary-board",
+      "distinct-margin-maximum-board",
+      "prescribed-line-minorities",
+      "three-cube-overlap-volumes"
     ]
   },
   {
@@ -292,7 +319,8 @@
       "timed-bulb-garden",
       "orthogonal-peg-solitaire",
       "descending-token-collectors",
-      "priority-scent-walkers"
+      "priority-scent-walkers",
+      "nested-rectangle-stamp-duel"
     ]
   },
   {
@@ -327,7 +355,19 @@
       "rectangle-minimum-sum-product",
       "area-capped-rectangle-ledger",
       "all-lamp-subset-illumination",
-      "manhattan-station-pair"
+      "manhattan-station-pair",
+      "three-ray-queen-path-count",
+      "separated-color-rook-counts",
+      "signed-row-column-collection",
+      "down-diagonal-ink-closures",
+      "two-row-domino-colorings",
+      "numbered-checker-rectangle-sum",
+      "all-direction-label-paths",
+      "target-sum-rectangle-count",
+      "monochromatic-axis-subsets",
+      "saddle-free-grid-permutations",
+      "cuboid-multiplicity-volume-profile",
+      "corner-motif-flag-completions"
     ]
   },
   {

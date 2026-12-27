@@ -1,0 +1,132 @@
+[
+  {
+    "id": "bitwise-margin-board",
+    "family": "grid",
+    "title": "行列別のAND・OR目標に一致する64ビット盤を構成する",
+    "problem": "各行・各列に指定された演算（ビットANDまたはOR）で集約すると指定値になる、符号なし64ビット整数の長方形盤を一つ求める。",
+    "result": "条件を満たす盤、または nullopt。",
+    "path": "daily/algorithm/BitwiseMarginBoard.hpp",
+    "aliases": [
+      "ABC164 F",
+      "I hate Matrix Construction",
+      "行列 AND OR 構成"
+    ]
+  },
+  {
+    "id": "nonnegative-row-column-summands",
+    "family": "grid",
+    "title": "各セルを非負の行値と列値の和に分解する",
+    "problem": "非負整数の長方形に対して各セルが行の値と列の値の和になるような二つの非負整数列を求める。",
+    "result": "行値列・列値列の組。表せない場合は nullopt。",
+    "path": "daily/algorithm/NonnegativeRowColumnSummands.hpp",
+    "aliases": [
+      "ARC115 B",
+      "Plus Matrix",
+      "加法分離 行係数 列係数"
+    ]
+  },
+  {
+    "id": "connected-color-quantities",
+    "family": "grid",
+    "title": "指定個数の各色を連結にして盤を塗り分ける",
+    "problem": "色ごとの正の個数が与えられ、それらの和が盤面積に一致する。各色をちょうどその個数だけ使い、それぞれの色が四連結になる盤を構成する。",
+    "result": "個数と連結性を満たす色番号の盤。",
+    "path": "daily/algorithm/ConnectedColorQuantities.hpp",
+    "aliases": [
+      "ABC069 D",
+      "ARC080 B",
+      "Grid Coloring snake counts"
+    ]
+  },
+  {
+    "id": "two-row-domino-colorings",
+    "family": "grid",
+    "title": "敷き詰め済み二段ドミノを隣接異色に塗る",
+    "problem": "二段盤のドミノの敷き方と色数 K に対し、辺を共有する別々のドミノが異色になる塗り方の数を求める。",
+    "result": "正の指定法での適正彩色数。",
+    "path": "daily/algorithm/TwoRowDominoColorings.hpp",
+    "aliases": [
+      "ABC071 D",
+      "ARC081 B",
+      "Coloring Dominoes"
+    ]
+  },
+  {
+    "id": "pinned-regular-binary-board",
+    "family": "grid",
+    "title": "必須の1を保ち全行・全列に同数の1を置く",
+    "problem": "一辺 N の二値盤に高々 K 個の指定位置がある。指定位置を全て1に保ち、どの行・どの列の1の数もちょうど K 個になる配置を構成する。",
+    "result": "1にする全座標。",
+    "path": "daily/algorithm/PinnedRegularBinaryBoard.hpp",
+    "aliases": [
+      "ARC176 A",
+      "01 Matrix Again",
+      "指定点 k正則 二値行列"
+    ]
+  },
+  {
+    "id": "numbered-checker-rectangle-sum",
+    "family": "grid",
+    "title": "行優先の番号盤から市松模様に残る値の矩形和を得る",
+    "problem": "幅 W でセル番号を行優先に1から振った巨大な盤で、座標和が偶数の値だけを残す。指定された長方形の値の和を求める。",
+    "result": "正の指定法での半開長方形和。",
+    "path": "daily/algorithm/NumberedCheckerRectangleSum.hpp",
+    "aliases": [
+      "ABC269 F",
+      "Numbered Checker",
+      "市松番号盤 矩形総和"
+    ]
+  },
+  {
+    "id": "toggle-door-maze-route",
+    "family": "grid",
+    "title": "スイッチで全扉の開閉を反転しながら最短で進む",
+    "problem": "壁・二種類の扉・スイッチのある格子で、スイッチに入るごと全ての扉の開閉が逆転する。始点から終点までの最少歩数を求める。",
+    "result": "最少歩数。不能なら −1。",
+    "path": "daily/algorithm/ToggleDoorMazeRoute.hpp",
+    "aliases": [
+      "ABC420 D",
+      "Toggle Maze",
+      "スイッチ 開閉扉 最短路"
+    ]
+  },
+  {
+    "id": "distinct-margin-maximum-board",
+    "family": "grid",
+    "title": "全て異なる番号で指定された行最大・列最大を実現する",
+    "problem": "1 から HW をそれぞれ一度ずつ並べ、与えた列が各行の最大値、別の列が各列の最大値になる盤を一つ求める。",
+    "result": "成立する番号盤、または nullopt。",
+    "path": "daily/algorithm/DistinctMarginMaximumBoard.hpp",
+    "aliases": [
+      "ABC433 E",
+      "Max Matrix 2",
+      "相異なる整数 行最大 列最大"
+    ]
+  },
+  {
+    "id": "all-direction-label-paths",
+    "family": "grid",
+    "title": "行先標識の全補完と右下経路の組を数える",
+    "problem": "右・下・両方を許す標識と未指定マスのある盤を与える。各未指定を三種いずれかに決め、許可された方向で左上から右下へ進む経路との組を何通り作れるか求める。",
+    "result": "998244353 を法とした補完と経路の組数。",
+    "path": "daily/algorithm/AllDirectionLabelPaths.hpp",
+    "aliases": [
+      "KEYENCE2021 C",
+      "Robot on Grid",
+      "全ての標識補完 経路"
+    ]
+  },
+  {
+    "id": "periodic-word-board-walk",
+    "family": "grid",
+    "title": "指定語を繰り返し読む経路で終点に着く",
+    "problem": "文字盤の四近傍を歩き、始点から読む文字が指定語を繰り返した無限列の接頭辞になるようにする。終点までの最少歩数を求める。",
+    "result": "最少歩数。不能なら −1。",
+    "path": "daily/algorithm/PeriodicWordBoardWalk.hpp",
+    "aliases": [
+      "ABC308 D",
+      "Snuke Maze",
+      "周期語なぞり 再訪可"
+    ]
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "squared-neighbor-label-fill",
+    "family": "grid",
+    "title": "既知の値を保ち隣接差の二乗和が最小のラベル盤を求める",
+    "problem": "正のラベルが部分的に指定された盤を1から K の整数で埋め、上下左右に隣り合うセルの差の二乗和を最小化する。",
+    "result": "最小費用と完成盤。",
+    "path": "daily/algorithm/SquaredNeighborLabelFill.hpp",
+    "aliases": [
+      "ABC347 G",
+      "Grid Coloring 2",
+      "隣接二乗差 ラベル補完"
+    ]
+  },
+  {
+    "id": "exact-right-edge-maze",
+    "family": "grid",
+    "title": "右端の上下をちょうどKマスの枝なし経路で結ぶ",
+    "problem": "長方形の右上と右下を端点として、ちょうど K マスを一度ずつ通る四近傍路を構成する。経路上の連続マス間だけを開けば、枝のない迷路になる。",
+    "result": "経路座標、または nullopt。",
+    "path": "daily/algorithm/ExactRightEdgeMaze.hpp",
+    "aliases": [
+      "ABC358 F",
+      "Easiest Maze",
+      "経路長指定 迷路構築"
+    ]
+  },
+  {
+    "id": "target-sum-rectangle-count",
+    "family": "grid",
+    "title": "和が指定値になる非空長方形を数える",
+    "problem": "符号付き整数盤と目標値 K に対し、マスの総和がちょうど K になる非空の軸平行長方形の個数を求める。",
+    "result": "一致する長方形の総数。",
+    "path": "daily/algorithm/TargetSumRectangleCount.hpp",
+    "aliases": [
+      "ABC461 D",
+      "LeetCode 1074",
+      "Count Subgrid Sum K",
+      "部分行列和 個数"
+    ]
+  },
+  {
+    "id": "monochromatic-axis-subsets",
+    "family": "grid",
+    "title": "行集合と列集合の直積を単色にして最大化する",
+    "problem": "整数盤から空でない行集合と列集合を選び、交点の値を全て同じにする。選ばれた交点の最大個数と選択集合を求める。",
+    "result": "最大面積・共通値・行と列の添字。",
+    "path": "daily/algorithm/MonochromaticAxisSubsets.hpp",
+    "aliases": [
+      "Typical90 063",
+      "Monochromatic Subgrid",
+      "飛び飛びの行列 単色部分盤"
+    ]
+  },
+  {
+    "id": "saddle-free-grid-permutations",
+    "family": "grid",
+    "title": "行最小かつ列最大のセルがない順列盤を数える",
+    "problem": "1から HW の相異なる整数を長方形に並べる。各セルが「同じ行にもっと小さい値がある」「同じ列にもっと大きい値がある」の少なくとも一方を満たす配置数を求める。",
+    "result": "998244353 を法とした配置数。",
+    "path": "daily/algorithm/SaddleFreeGridPermutations.hpp",
+    "aliases": [
+      "ARC143 B",
+      "Counting Grids",
+      "鞍点なし 順列行列"
+    ]
+  },
+  {
+    "id": "prescribed-line-minorities",
+    "family": "grid",
+    "title": "全行・全列で少数色の個数を指定する",
+    "problem": "二値長方形の各行で少ない方の色を A 個、各列で少ない方の色を B 個とする盤を一つ求める。各線でどちらの色が少ないかは固定しない。",
+    "result": "成立する盤、または nullopt。",
+    "path": "daily/algorithm/PrescribedLineMinorities.hpp",
+    "aliases": [
+      "AGC038 A",
+      "01 Matrix minorities",
+      "行列 少数色数"
+    ]
+  },
+  {
+    "id": "equal-line-domino-touches",
+    "family": "grid",
+    "title": "全ての行列が同じ枚数のドミノに触れる配置を構成する",
+    "problem": "正方盤に重ならないドミノを1枚以上置く。各行・各列に少なくとも1マスが含まれるドミノの枚数を全て等しくする配置を一つ求める。",
+    "result": "各ドミノの両端。不能なら nullopt。",
+    "path": "daily/algorithm/EqualLineDominoTouches.hpp",
+    "aliases": [
+      "AGC041 C",
+      "Domino Quality",
+      "ドミノの行列接触数を均す"
+    ]
+  },
+  {
+    "id": "downward-cascade-selection",
+    "family": "grid",
+    "title": "横と下に連鎖して消える盤で残る符号和を最大化する",
+    "problem": "正負の印と壁がある盤で、一点を選ぶとそこから壁を通らず左・右・下だけで行ける全マスが壁になる。繰り返した後に残る正負の印の合計の最大値を求める。",
+    "result": "最大値と残すマスの配置。",
+    "path": "daily/algorithm/DownwardCascadeSelection.hpp",
+    "aliases": [
+      "ABC472 G",
+      "Cascading Grid",
+      "横下伝播 消去 利益最大化"
+    ]
+  },
+  {
+    "id": "plus-silhouette-cover",
+    "family": "grid",
+    "title": "腕のある十字の和集合として印の集合を再現する",
+    "problem": "二値盤に対して上下左右の腕が同じ正の長さの十字を何枚でも重ね、1のセル集合をちょうど再現できるかを求める。可能なら配置を返す。",
+    "result": "十字の中心と腕長の一覧、または nullopt。最小枚数ではない。",
+    "path": "daily/algorithm/PlusSilhouetteCover.hpp",
+    "aliases": [
+      "CF1015E1",
+      "CF1015E2",
+      "Stars Drawing",
+      "十字和集合 復元"
+    ]
+  },
+  {
+    "id": "dihedral-star-clusters",
+    "family": "grid",
+    "title": "回転・反転・平行移動で一致する星団を同じ種類に分類する",
+    "problem": "二値の星図から8近傍でつながる星団を取り出す。同じ形を回転・鏡映・平行移動した星団に同じ種類番号を割り当てた盤を求める。",
+    "result": "背景0、種類番号1以上の盤。番号は各種類の最初の星の走査順。",
+    "path": "daily/algorithm/DihedralStarClusters.hpp",
+    "aliases": [
+      "IOI 1998 Starry Night",
+      "USACO starry",
+      "星団 D4 同型"
+    ]
+  }
+]
