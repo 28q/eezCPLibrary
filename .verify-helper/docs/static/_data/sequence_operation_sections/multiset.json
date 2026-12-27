@@ -191,6 +191,7 @@
   {
     "id": "stocks",
     "label": "種類別の個数・生産・消費・一斉更新",
+    "description": "同じ種類の品を何個持つかを管理し、配る・作る・消費する・まとめて更新する問題。「在庫」は使える個数の意味で、品の並び順は問いません。",
     "ids": [
       "bag-same-level-carry-moves",
       "bag-monochrome-orders-possible",
@@ -232,8 +233,7 @@
       "bag-doubling-ticket-chance",
       "bag-four-day-pail-exchanges",
       "bag-rising-empty-bottle-cost"
-    ],
-    "description": "同じ種類の品を何個持つかを管理し、配る・作る・消費する・まとめて更新する問題。「在庫」は使える個数の意味で、品の並び順は問いません。"
+    ]
   },
   {
     "id": "selection",

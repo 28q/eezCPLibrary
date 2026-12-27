@@ -354,6 +354,7 @@
   {
     "id": "stock-calendar",
     "label": "回数・費用の上限と日程の制約",
+    "description": "各操作を何回まで使えるか、支払える費用はいくらか、どの日・時刻に実行できるかが指定される問題。道具の「在庫」は、その道具を使える回数を表します。",
     "ids": [
       "minimum-subset-window-coupons",
       "interval-ticket-allocation",
@@ -405,7 +406,6 @@
       "one-appointment-relocation-max-pre-rest",
       "capacity-switch-outage-order-index",
       "two-quota-sensor-cover"
-    ],
-    "description": "各操作を何回まで使えるか、支払える費用はいくらか、どの日・時刻に実行できるかが指定される問題。道具の「在庫」は、その道具を使える回数を表します。"
+    ]
   }
 ]
