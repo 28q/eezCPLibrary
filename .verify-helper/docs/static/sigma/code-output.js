@@ -66,6 +66,8 @@ function assemble(raw,api,types,bridge,body,main,withMain,forward=''){
  return {...api,code:format(source),withMain};
 }
 function sequence(result,mode='fast-nth',withMain=false,functionName){if(result.mode==='samples'&&mode==='direct')throw Error('データ入力には直接計算する元の式がありません。高速モードまたは専用漸化式を選択してください');
+ if(result.modulus&&!['fast-nth','fast-prefix'].includes(mode))throw Error('mod の剰余から厳密値の C++ は生成できません。');
+ const modulus=result.modulus??998244353;
  const sym=symbols(functionName),name=sym.name;
  const fast=mode.startsWith('fast-'),prefix=mode==='fast-prefix',start=fast?(result.fast?.start||0):result.start,ret=prefix?'std::vector<int>':fast?'int':sym.rational,args=prefix||!fast?'int n':'long long n',signature=ret+' '+name+'('+args+')';
  const proven=fast?result.fast?.proven:mode==='direct'||result.g?.proven;
@@ -75,7 +77,7 @@ function sequence(result,mode='fast-nth',withMain=false,functionName){if(result.
  const recurrenceEnd=mode==='recurrence'?C.exactRecurrenceEnd(result):null;
  const recurrenceRange=recurrenceEnd!==null&&result.mode==='samples'?{start,end:recurrenceEnd}:null;
  const exactRange=recurrenceRange||directRange;
- const description=prefix?'Returns a(START)..a(n), inclusive. START = '+start+'.':fast?'Returns a(n) modulo 998244353.'+(stride?strideDomain:start?' n must be at least START = '+start+'.':''):'Returns the exact rational a(n). Use .str() for output.'+(exactRange?' Requires '+start+' <= n <= '+exactRange.end+'.':'')+(recurrenceRange?' Unresolved recurrence poles throw.':'');
+ const description=prefix?'Returns a(START)..a(n), inclusive. START = '+start+'.':fast?'Returns a(n) modulo '+modulus+'.'+(stride?strideDomain:start?' n must be at least START = '+start+'.':''):'Returns the exact rational a(n). Use .str() for output.'+(exactRange?' Requires '+start+' <= n <= '+exactRange.end+'.':'')+(recurrenceRange?' Unresolved recurrence poles throw.':'');
  const valueDomain=fast&&result.fast?.kind==='rational-values'?F.rationalValueDomain(result.fast):null;
  let exampleN=stride?start:fast||exactRange?Math.max(100,start):100;
  const sampleRecurrence=result.mode==='samples'&&(mode==='recurrence'||(fast&&result.fast?.kind==='p-recursive'));
@@ -96,7 +98,7 @@ function sequence(result,mode='fast-nth',withMain=false,functionName){if(result.
   const {train,holdout}=result.gf.validation;
   condition+='\n// Inferred from '+train+' initial terms; checked all '+holdout+' other observed coefficients independently.';
  }
- const comment='// C++17 | '+(fast?'modulo 998244353':'exact rational arithmetic; Boost headers required')+'\n// '+(proven?'PROVEN: identities / definitions / symbolic verification.':'GUESSED: NOT MATHEMATICALLY PROVEN. Finite checks do not establish an identity.')+'\n// Expression: '+commentLine(result.source)+'\n// '+description+condition;
+ const comment='// C++17 | '+(fast?'modulo '+modulus:'exact rational arithmetic; Boost headers required')+'\n// '+(proven?'PROVEN: identities / definitions / symbolic verification.':'GUESSED: NOT MATHEMATICALLY PROVEN. Finite checks do not establish an identity.')+'\n// Expression: '+commentLine(result.source)+'\n// '+description+condition;
  const api={symbols:sym,signature,returnType:ret,args,description,comment,directRange,recurrenceRange,example:prefix?'auto values = ::'+name+'('+exampleN+'); // values[i] = a('+start+' + i)':fast?'int answer = ::'+name+'('+exampleN+');':ret+' answer = ::'+name+'('+exampleN+');\nstd::cout << answer.str();'};
  let raw=fast?F.generate(result,prefix?'prefix':'nth'):(C.generateCompact||C.generate)(result,mode),bridge='',body='',types='',forward='',main='';
  if(fast){bridge=ret+' solve_impl('+args+') { if(n < '+start+') throw std::runtime_error("n is before START");';if(prefix)bridge+='auto values = coefficients(n); std::vector<int> answer; answer.reserve(values.size()); for(auto value : values) answer.push_back(value.v); return answer; }';else bridge+='return coefficient(static_cast<u64>(n)).v; }';body='return '+sym.ns+'::solve_impl(n);';}

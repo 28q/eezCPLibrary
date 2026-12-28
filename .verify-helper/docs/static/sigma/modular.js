@@ -2,13 +2,67 @@
 'use strict';
 const E=root.SigmaEngine||(typeof require!=='undefined'?require('./engine.js'):null),q=E.q;
 const abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a},mod=(a,m)=>(a%m+m)%m;
-function power(a,n,p){let r=1;for(;n;n=Math.floor(n/2),a=a*a%p)if(n%2)r=r*a%p;return r}
+const smallMul=(a,b,p)=>a*b%p;
+function power(a,n,p,mul=smallMul){let r=1;for(;n;n=Math.floor(n/2),a=mul(a,a,p))if(n%2)r=mul(r,a,p);return r}
 function primes(count){let out=[];for(let p=1000003;out.length<count;p+=2){let ok=true;for(let d=3;d*d<=p;d+=2)if(p%d===0){ok=false;break}if(ok)out.push(p)}return out}
 const PRIMES=primes(48);
 function sqrt(n){if(n<2n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));for(;;){let y=(x+n/x)/2n;if(y>=x)return x;x=y}}
 function reconstruct(a,m){const bound=sqrt(m/2n);let r0=m,r1=mod(a,m),s0=0n,s1=1n;while(abs(r1)>bound){if(!r1)return null;let c=r0/r1;[r0,r1]=[r1,r0-c*r1];[s0,s1]=[s1,s0-c*s1]}if(!s1||abs(s1)>bound||gcd(r1,s1)!==1n||mod(r1-a*s1,m)!==0n)return null;return new E.Q(r1,s1)}
-function nullMod(rows,cols,p,deadline){let pivots=[],r=0;for(let c=0;c<cols&&r<rows.length;c++){if(Date.now()>deadline)throw Error('漸化式探索の時間上限です。次数・階数・候補数を下げてください');let k=r;while(k<rows.length&&!rows[k][c])k++;if(k===rows.length)continue;[rows[r],rows[k]]=[rows[k],rows[r]];let row=rows[r],inv=power(row[c],p-2,p);for(let j=c;j<cols;j++)row[j]=row[j]*inv%p;for(let i=r+1;i<rows.length;i++){let f=rows[i][c];if(!f)continue;rows[i][c]=0;for(let j=c+1;j<cols;j++){let x=(rows[i][j]-f*row[j])%p;rows[i][j]=x<0?x+p:x;}}pivots.push(c);r++;}
- if(pivots.length!==cols-1)return null;let free=0;while(pivots.includes(free))free++;const x=new Float64Array(cols);x[free]=1;for(let i=pivots.length-1;i>=0;i--){let c=pivots[i],s=0;for(let j=c+1;j<cols;j++)s=(s+rows[i][j]*x[j])%p;x[c]=s?p-s:0;}return {x,profile:pivots.join(',')};
+// For p <= 2^31-1 split the multiplier into 15-bit limbs. Each product
+// and the sum before reduction stay below 2^53, including for 1e9+7.
+function mulField(a,b,p){
+ if(p<=94906265)return a*b%p;
+ return ((a*(b>>>15)%p)*32768+a*(b&32767))%p;
+}
+function parsePrime(value){
+ const s=String(value).trim(),p=Number(s);
+ if(!/^\d+$/.test(s)||p<2||p>2147483647)throw Error('mod は 2〜2147483647 の素数を入力してください。');
+ for(let d=2;d*d<=p;d++)if(p%d===0)throw Error('mod に合成数は使えません。素数を指定してください。');
+ return p;
+}
+// A common invertible scale can make the congruence much easier to read.
+// Keep centered residues if clearing denominators would inflate coefficients.
+function compactCoefficients(x,P){
+ const center=a=>{a=mod(a,P);return a>P/2n?a-P:a};
+ const original=Array.from(x,a=>center(BigInt(a))),qs=original.map(a=>reconstruct(a,P));
+ if(qs.some(v=>!v))return original;
+ let lcm=1n;
+ for(const v of qs){
+  lcm=lcm/gcd(lcm,v.b)*v.b;
+  if(lcm>P)return original;
+ }
+ const alt=original.map(a=>center(a*lcm));
+ const size=v=>v.reduce((s,t)=>s+abs(t),0n);
+ return size(alt)<size(original)?alt:original;
+}
+function fieldRecurrence(values,start,order,degree,p,deadline){
+ const cols=(order+1)*(degree+1),rows=[];
+ if(values.length-order<cols+2||cols>512||degree>=p)return null;
+ for(let i=0;i<values.length-order;i++){
+  const row=new Float64Array(cols),n=(start+i)%p;
+  for(let j=0;j<=order;j++){
+   let y=values[i+j];
+   for(let k=0;k<=degree;k++){
+    row[j*(degree+1)+k]=y;
+    y=mulField(y,n,p);
+   }
+  }
+  rows.push(row);
+ }
+ const ns=nullMod(rows,cols,p,deadline,mulField);
+ if(!ns)return null;
+ let v=compactCoefficients(ns.x,BigInt(p));
+ if(v.findLast(x=>x!==0n)<0n)v=v.map(x=>-x);
+ const polys=Array.from({length:order+1},(_,j)=>{
+  const row=v.slice(j*(degree+1),(j+1)*(degree+1)).map(q);
+  while(row.length>1&&row.at(-1).zero())row.pop();
+  return row;
+ });
+ if(polys[0].every(c=>c.zero())||polys[order].every(c=>c.zero()))return null;
+ return {order,degree,p:polys,unknowns:cols,proven:false,method:'mod '+p+' 上の連立方程式を解き、同じ法で検算。'};
+}
+function nullMod(rows,cols,p,deadline,mul=smallMul){let pivots=[],r=0;for(let c=0;c<cols&&r<rows.length;c++){if(Date.now()>deadline)throw Error('漸化式探索の時間上限です。次数・階数・候補数を下げてください');let k=r;while(k<rows.length&&!rows[k][c])k++;if(k===rows.length)continue;[rows[r],rows[k]]=[rows[k],rows[r]];let row=rows[r],inv=power(row[c],p-2,p,mul);for(let j=c;j<cols;j++)row[j]=mul(row[j],inv,p);for(let i=r+1;i<rows.length;i++){let f=rows[i][c];if(!f)continue;rows[i][c]=0;for(let j=c+1;j<cols;j++){let x=(rows[i][j]-mul(f,row[j],p))%p;rows[i][j]=x<0?x+p:x;}}pivots.push(c);r++;}
+ if(pivots.length!==cols-1)return null;let free=0;while(pivots.includes(free))free++;const x=new Float64Array(cols);x[free]=1;for(let i=pivots.length-1;i>=0;i--){let c=pivots[i],s=0;for(let j=c+1;j<cols;j++)s=(s+mul(rows[i][j],x[j],p))%p;x[c]=s?p-s:0;}return {x,profile:pivots.join(',')};
 }
 function verify(g,seq,start,predictive=false){
  for(let i=0;i<seq.length-g.order;i++){
@@ -38,5 +92,5 @@ function fit(seq,start,order,degree,options={}){
  }
  return null;
 }
-root.SigmaModular={fit,verify,reconstruct,primes:PRIMES};if(typeof module!=='undefined')module.exports=root.SigmaModular;
+root.SigmaModular={parsePrime,fieldRecurrence,fit,verify,reconstruct,primes:PRIMES};if(typeof module!=='undefined')module.exports=root.SigmaModular;
 })(typeof globalThis!=='undefined'?globalThis:this);
