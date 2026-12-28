@@ -150,7 +150,9 @@
       "uniform-subtree-clearance-rounds",
       "fewest-additional-stations-for-two-centroids",
       "subtree-credits-excluding-future-stations",
-      "minimum-root-supply-with-switchable-square-branches"
+      "minimum-root-supply-with-switchable-square-branches",
+      "tree-trips-by-repeated-exact-distance-jumps",
+      "minimum-leaf-width-subtree-intervals"
     ]
   },
   {
@@ -415,7 +417,11 @@
       "partner-loss-exit-waves",
       "fixed-inheritance-and-member-reachability",
       "guaranteed-precedence-promotion-quotas",
-      "minimum-network-with-terminal-only-stations"
+      "minimum-network-with-terminal-only-stations",
+      "powered-city-count-after-line-removals",
+      "simple-route-through-designated-middle-station",
+      "weighted-link-edits-for-network-relabeling",
+      "insert-points-and-merge-all-closest-city-groups"
     ]
   },
   {
@@ -522,7 +528,9 @@
       "overnight-hotels-with-daily-driving-limit",
       "street-entry-blackouts-by-prior-convoy",
       "lane-change-reach-with-curved-road-lengths",
-      "regrowing-fruit-return-trip-daily-radius"
+      "regrowing-fruit-return-trip-daily-radius",
+      "first-road-prefix-for-exact-length-arrivals",
+      "incremental-airports-and-all-pairs-travel-sum"
     ]
   },
   {
@@ -567,7 +575,9 @@
       "jump-and-slide-depth-itinerary",
       "no-passing-downhill-arrival",
       "descending-stops-with-turn-energy",
-      "interchange-elevators-with-transfer-penalty"
+      "interchange-elevators-with-transfer-penalty",
+      "oriented-segment-plotter-tour",
+      "fastest-feasible-slalom-equipment"
     ]
   }
 ]
