@@ -20,6 +20,11 @@ data:
       \u4E0A\u306B\u9054\u3059\u308B\u6642\u523B\u306E\u5206\u5E03\u3092\u6C42\u3081\
       \u308B"
   - icon: ':warning:'
+    path: daily/algorithm/RandomBoxProductGrowth.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u62BD\u9078\u3067\u7403\u3092\u4E00\u500B\u305A\
+      \u3064\u8FFD\u52A0\u3057\u305F\u5F8C\u306E\u3001\u7BB1\u5185\u500B\u6570\u306E\
+      \u7A4D\u306E\u671F\u5F85\u5024\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
     title: "\u7121\u4F5C\u70BA\u306A\u9053\u8DEF\u306E\u4E21\u7AEF\u3092\u5E73\u5747\
       \u5316\u3059\u308B\u53CD\u5FA9\u5F8C\u306E\u671F\u5F85\u91CF"
@@ -162,6 +167,12 @@ data:
   - icon: ':warning:'
     path: tests/finite_extension_transforms.cpp
     title: tests/finite_extension_transforms.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_29.cpp
+    title: tests/multiset_expansion_29.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_29_samples.cpp
+    title: tests/multiset_expansion_29_samples.cpp
   - icon: ':warning:'
     path: tests/polynomial_extension_field.cpp
     title: tests/polynomial_extension_field.cpp
@@ -322,6 +333,7 @@ data:
   - daily/algorithm/NondecreasingResidueChangeWords.hpp
   - daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
   - daily/algorithm/AlternatingCouponRepeatCosts.hpp
+  - daily/algorithm/RandomBoxProductGrowth.hpp
   - daily/algorithm/RandomTerminalPairingComponentMean.hpp
   - daily/algorithm/OneTwoStepFinishLaw.hpp
   - daily/math/FieldExtension.hpp
@@ -340,6 +352,7 @@ data:
   - tests/daily_alias_bernstein.cpp
   - tests/sequence_transforms/range2_52.cpp
   - tests/daily_fps_shortcuts.cpp
+  - tests/multiset_expansion_29_samples.cpp
   - tests/daily_quadratic_rank_and_symmetric.cpp
   - tests/daily_ring_and_combinatorics.cpp
   - tests/daily_dynamic_tree_distance_moments.cpp
@@ -368,6 +381,7 @@ data:
   - tests/daily_lp_and_euclid.cpp
   - tests/daily_poset_codes_and_cholesky.cpp
   - tests/daily_sparse_and_spectrum.cpp
+  - tests/multiset_expansion_29.cpp
   - tests/unified_field_extension.cpp
   - tests/finite_extension_transforms.cpp
   - tests/daily_series_and_factorization.cpp

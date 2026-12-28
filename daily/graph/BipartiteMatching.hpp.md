@@ -40,6 +40,11 @@ data:
     title: "\u4E88\u7D04\u6E08\u307F\u306E\u4E57\u964D\u3092\u62C5\u5F53\u3059\u308B\
       \u6700\u5C11\u30BF\u30AF\u30B7\u30FC\u53F0\u6570\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/TwoKindConsistentBallots.hpp
+    title: "\u4E00\u65B9\u306E\u7A2E\u985E\u306E\u54C1\u3092\u6B8B\u3057\u4ED6\u65B9\
+      \u3092\u5916\u3059\u4E8C\u6761\u4EF6\u3092\u3001\u540C\u6642\u306B\u6E80\u305F\
+      \u305B\u308B\u6700\u591A\u7968\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/WallBlockedBishopPlacement.hpp
     title: "\u906E\u308B\u58C1\u306E\u3042\u308B\u76E4\u9762\u306B\u30D3\u30B7\u30E7\
       \u30C3\u30D7\u3092\u6700\u5927\u914D\u7F6E\u3059\u308B"
@@ -107,6 +112,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_rooted_tree_pattern_embedding.cpp
     title: tests/daily_rooted_tree_pattern_embedding.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_30.cpp
+    title: tests/multiset_expansion_30.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_30_samples.cpp
+    title: tests/multiset_expansion_30_samples.cpp
   - icon: ':warning:'
     path: tests/orthogonal_rectangle_partition.cpp
     title: tests/orthogonal_rectangle_partition.cpp
@@ -266,6 +277,7 @@ data:
   - daily/algorithm/WallBlockedBishopPlacement.hpp
   - daily/algorithm/MudPlankCover.hpp
   - daily/algorithm/LatinRectangleCompletion.hpp
+  - daily/algorithm/TwoKindConsistentBallots.hpp
   - daily/algorithm/FashionModelUpgrades.hpp
   - daily/algorithm/GraphOneRoundSwaps.hpp
   - daily/algorithm/RookRoundDecomposition.hpp
@@ -292,8 +304,10 @@ data:
   - tests/daily_density_and_scheduling.cpp
   - tests/daily_rooted_tree_pattern_embedding.cpp
   - tests/daily_bipartite_tools.cpp
+  - tests/multiset_expansion_30_samples.cpp
   - tests/orthogonal_segment_matching.cpp
   - tests/sequence_grid_10.cpp
+  - tests/multiset_expansion_30.cpp
   - tests/two_resource_order.cpp
   - tests/sequence_transport/batch07.cpp
   - tests/sequence_transport/batch05.cpp

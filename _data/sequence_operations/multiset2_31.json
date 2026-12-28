@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-review-limited-store-price",
+    "family": "multiset",
+    "title": "悪い評価が上限を超えない共通価格で売上を最大化する",
+    "problem": "各客には好意的に買う上限 $a$ と購入自体の上限 $b$ がある。価格が $a$ より大きく $b$ 以下なら、買うが悪い評価を一件残す。",
+    "result": "悪い評価の上限を守る最大売上と価格、購入人数、悪い評価数を返す",
+    "path": "daily/algorithm/ReviewLimitedStorePrice.hpp",
+    "aliases": [
+      "CF2051E Best Price",
+      "single price budget on negative reviews",
+      "共通価格 低評価制約 販売収益"
+    ]
+  },
+  {
+    "id": "bag-adversarial-free-item-resale",
+    "family": "multiset",
+    "title": "買い手が指定個数を無料で取れる再販売で、仕入れ側の保証利益を最大化する",
+    "problem": "品ごとに仕入れ値と再販売値がある。仕入れる部分集合を選ぶと、買い手はそこから最大 $K$ 個を無料にし、残りを再販売値で引き取る。",
+    "result": "最悪の無料選択に対する最大利益と、仕入品・その一つの最悪無料集合を返す",
+    "path": "daily/algorithm/AdversarialFreeItemResale.hpp",
+    "aliases": [
+      "CF1969D Shop Game",
+      "adversarial free picks buy resell guaranteed profit",
+      "無料取り分は相手が選択 再販 仕入部分集合"
+    ]
+  },
+  {
+    "id": "bag-greedy-jewel-stall-prices",
+    "family": "multiset",
+    "title": "各店で買えるだけ買う人の総購入数を、二店以内の価格設定で指定する",
+    "problem": "予算 $N$ の客は、各店でその価格の品を買えるだけ買い、残金を持って次に進む。各店は正の整数価格で在庫無制限。",
+    "result": "最終購入数を $K$ にする価格列を二店以内で返す。どんな店数でも不可能なら解なし",
+    "path": "daily/algorithm/GreedyJewelStallPrices.hpp",
+    "aliases": [
+      "CF1951D Buying Jewels",
+      "choose stall prices greedy quotient exact item count",
+      "商店の価格構成 買えるだけ買う 総個数指定"
+    ]
+  },
+  {
+    "id": "bag-released-task-attendance",
+    "family": "multiset",
+    "title": "周期的に解禁される課題と登校日の得点から、目標に必要な最少日数を求める",
+    "problem": "日数 $N$。第1日から一定間隔で課題が一つ解禁され、以後の日まで繰り越せる。出席した日は授業点を得て、未完課題を一日上限まで提出できる。",
+    "result": "指定得点に達する最少出席日数を返す。到達不能なら解なし",
+    "path": "daily/algorithm/ReleasedTaskAttendance.hpp",
+    "aliases": [
+      "CF1902B Getting Points",
+      "weekly released tasks attendance lessons rest days",
+      "課題解禁 登校日 授業点 最少出席"
+    ]
+  },
+  {
+    "id": "bag-budget-round-robin-placement",
+    "family": "multiset",
+    "title": "相手間の勝敗は番号順で決まる総当たり戦で、練習予算内の最高順位を求める",
+    "problem": "番号が大きい相手は小さい相手に必ず勝つ。自分は相手ごとの費用を払えばその試合に勝ち、払わなければ負ける。順位は勝数が自分より多い人数+1。",
+    "result": "予算で達成できる最良順位と、勝つ相手の添字を返す",
+    "path": "daily/algorithm/BudgetRoundRobinPlacement.hpp",
+    "aliases": [
+      "CF1783C Yet Another Tournament",
+      "training budget deterministic round robin best standing",
+      "練習費用 総当たり戦 同勝数は同順位"
+    ]
+  },
+  {
+    "id": "bag-captain-boosted-teams",
+    "family": "multiset",
+    "title": "班長の能力を全員が使える試合で、しきい値を厳密に超える班の最大数を求める",
+    "problem": "各人の能力があり、一班の得点は人数と班内の最大能力の積になる。互いに素な任意の班を作り、余った人は参加しなくてよい。",
+    "result": "得点がしきい値を超える最多の班とそのメンバーを返す",
+    "path": "daily/algorithm/CaptainBoostedTeams.hpp",
+    "aliases": [
+      "CF1725B Basketball Together",
+      "team size multiplied by strongest player maximum number",
+      "班長の能力×人数 厳密しきい値 班数最大"
+    ]
+  },
+  {
+    "id": "bag-three-power-weight-divisions",
+    "family": "multiset",
+    "title": "同じ重さを分けずに三階級へ分け、全階級の人数を二冪にする追加人数を最小化する",
+    "problem": "重さで整列した参加者を二つの境界で三階級に分ける。同じ重さの人は同じ階級に入り、空の階級も許す。各階級に新しい人を補充し、最終人数を正の二冪にする。",
+    "result": "最少追加人数と各階級の元人数・追加人数を返す",
+    "path": "daily/algorithm/ThreePowerWeightDivisions.hpp",
+    "aliases": [
+      "CF1626D Martial Arts Tournament",
+      "three ordered bins round each to positive powers of two",
+      "同重分割禁止 三階級 二冪切り上げ"
+    ]
+  },
+  {
+    "id": "bag-first-excess-banknote-amount",
+    "family": "multiset",
+    "title": "割り切り鎖の額面で、最少枚数が指定上限を初めて超える金額を求める",
+    "problem": "最小額面1で、各額面は次の額面の約数である。各額面の紙幣を無限に使える。",
+    "result": "支払に必要な最少枚数が上限を超える最小の正金額と、最適な額面別枚数を返す",
+    "path": "daily/algorithm/FirstExcessBanknoteAmount.hpp",
+    "aliases": [
+      "CF1606C Banknotes",
+      "minimum amount exceeding a coin-count budget mixed radix",
+      "枚数制限では払えない最小額 額面鎖"
+    ]
+  },
+  {
+    "id": "bag-sparse-forbidden-course-menu",
+    "family": "multiset",
+    "title": "隣の品と相容れない組が疎なコースから、全段一品ずつの最安メニューを選ぶ",
+    "problem": "各段に料理候補と料金があり、隣接する二段の間だけに禁止組が列挙される。各段から一つずつ選ぶ。",
+    "result": "禁止組を避ける最小総額と段ごとの選択添字を返す。無理なら解なし",
+    "path": "daily/algorithm/SparseForbiddenCourseMenu.hpp",
+    "aliases": [
+      "CF1487E Cheap Dinner",
+      "layered menu minimum cost sparse forbidden pairs",
+      "コース料理 隣接段の禁止組 疎な不適合"
+    ]
+  },
+  {
+    "id": "bag-three-color-squared-dispersion",
+    "family": "multiset",
+    "title": "三色から一個ずつ選び、三対の差の二乗の総和を最小化する",
+    "problem": "値を持つ品が三色に分かれている。各色から一個ずつ選んだ値を $x,y,z$ とする。",
+    "result": "$(x-y)^2+(y-z)^2+(z-x)^2$ の最小値と選んだ品の三添字を返す。空の色があれば解なし",
+    "path": "daily/algorithm/ThreeColorSquaredDispersion.hpp",
+    "aliases": [
+      "CF1336B Xenia and Colorful Gems",
+      "minimum three-color squared pair differences",
+      "三色一個ずつ 二乗差の総和 最小分散"
+    ]
+  },
+  {
+    "id": "bag-streaming-complete-kits",
+    "family": "multiset",
+    "title": "必要数が種類ごとに決まったキットを、入荷のたびに完成させる",
+    "problem": "各種類の必要個数と、一点ずつ入荷する種類列が与えられる。全部の種類がそろうと即座に一組を作り、使わなかった在庫を繰り越す。",
+    "result": "各入荷直後までに完成したキットの累積個数を返す",
+    "path": "daily/algorithm/StreamingCompleteKits.hpp",
+    "aliases": [
+      "CF1100B Build a Contest",
+      "streaming completion profile unequal recipe quotas",
+      "種類別必要在庫 全揃いラウンド 累積完了数"
+    ]
+  },
+  {
+    "id": "bag-geometric-thematic-contests",
+    "family": "multiset",
+    "title": "別々の分野を使い、一定倍率で増える日別出題数の総和を最大化する",
+    "problem": "各分野の問題在庫が与えられる。各開催日は一つの異なる分野だけを使い、翌日の出題数は前日の正確に $g$ 倍。初日の問題数と日数を選べる。",
+    "result": "使える最多問題数と、日順の分野・使用個数を返す",
+    "path": "daily/algorithm/GeometricThematicContests.hpp",
+    "aliases": [
+      "CF1077E Thematic Contests",
+      "geometric growth distinct category quotas allocation",
+      "毎日倍増 別分野 問題在庫 配分"
+    ]
+  }
+]

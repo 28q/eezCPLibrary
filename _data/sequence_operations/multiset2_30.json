@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-adjacent-gear-ratio-spread",
+    "family": "multiset",
+    "title": "前後の歯車から得られる隣接ギア比の最大倍率を有理数で求める",
+    "problem": "前側と後側の歯数候補から一つずつ選ぶ。得られる相異なる後歯数/前歯数を小さい順に並べる。",
+    "result": "隣り合う二つの比の倍率の最大値を既約分数で返す。異なる比が二つ未満なら解なし",
+    "path": "daily/algorithm/AdjacentGearRatioSpread.hpp",
+    "aliases": [
+      "UVa11242 Tour de France",
+      "adjacent bicycle drive ratio maximum spread",
+      "歯車比 隣の段との差 広さ"
+    ]
+  },
+  {
+    "id": "bag-three-vendor-compatibility-package",
+    "family": "multiset",
+    "title": "三部門から一社ずつ、三つの相互提携条件を満たす最安の組を選ぶ",
+    "problem": "三部門の各業者には料金がある。第一・第二、第二・第三、第三・第一の組ごとに提携可否表が与えられる。",
+    "result": "全三対が提携する組で料金合計最小の三社を返す。ないときは解なし、同額なら添字辞書順",
+    "path": "daily/algorithm/ThreeVendorCompatibilityPackage.hpp",
+    "aliases": [
+      "UVa10662 The Wedding",
+      "three vendors triangle compatibility minimum price",
+      "業者提携 三者共同 最低料金"
+    ]
+  },
+  {
+    "id": "bag-reciprocal-exchange-partners",
+    "family": "multiset",
+    "title": "出発地と希望先が互いに逆の交換相手を全員に一人ずつ割り当てる",
+    "problem": "各人が一つの出発地と一つの希望先を登録する。相手の出発地が自分の希望先であり、逆も同じときだけ二人を組にできる。",
+    "result": "全員をペアにした相手番号を返す。不可能なら解なし",
+    "path": "daily/algorithm/ReciprocalExchangePartners.hpp",
+    "aliases": [
+      "UVa10763 Foreign Exchange",
+      "reciprocal independent exchange student matching",
+      "交換留学 出発地と希望先 相互一致"
+    ]
+  },
+  {
+    "id": "bag-repeated-eight-coin-vend",
+    "family": "multiset",
+    "title": "1・5・10額面で価格8の買物を繰り返し、投入する硬貨の総枚数を最小化する",
+    "problem": "初期財布の額面別個数が与えられる。価格8の品を一個ずつ買い、機械は最少枚数で釣銭を返す。受け取った硬貨も次回以降に使える。",
+    "result": "指定個数を買うのに必要な投入枚数の最小値を返す。資金不足なら解なし",
+    "path": "daily/algorithm/RepeatedEightCoinVend.hpp",
+    "aliases": [
+      "UVa10626 Buying Coke",
+      "price eight vending machine repeated change minimize inserted coins",
+      "お釣り再利用 自動販売機 繰り返し購入"
+    ]
+  },
+  {
+    "id": "bag-two-kind-consistent-ballots",
+    "family": "multiset",
+    "title": "一方の種類の品を残し他方を外す二条件を、同時に満たせる最多票を求める",
+    "problem": "各投票者は二種類のうち一方の品を残し、他種類の品を外すことを要求する。同じ品を残すか外すかは全員に共通。",
+    "result": "矛盾なく全条件を満たせる投票者の最大集合を返す",
+    "path": "daily/algorithm/TwoKindConsistentBallots.hpp",
+    "aliases": [
+      "UVa12168 Cat vs Dog",
+      "compatible keep reject ballots bipartite conflicts",
+      "残す品と外す品 投票の同時充足"
+    ]
+  },
+  {
+    "id": "bag-redundant-subject-staffing",
+    "family": "multiset",
+    "title": "既任を含め、全科目を必要人数以上が担当できる最安の採用を求める",
+    "problem": "教員は担当可能な全科目を兼任できる。必須の既任と追加で雇える候補に給与があり、各科目に必要担当人数が定まる。",
+    "result": "全科目の人数を満たす最小給与総額を返す。達成不可能なら解なし",
+    "path": "daily/algorithm/RedundantSubjectStaffing.hpp",
+    "aliases": [
+      "UVa10817 Headmasters Headache",
+      "minimum cost redundant skill cover mandatory incumbent staff",
+      "教員採用 必須既任 複数科目冗長カバー"
+    ]
+  },
+  {
+    "id": "bag-two-lab-lot-allocation",
+    "family": "multiset",
+    "title": "ロット別の非線形検査料の下で二つの検査所の正確な処理個数を満たす",
+    "problem": "各現場の検体を二つの検査所に振り分ける。各現場・各検査所では、検体個数ごとの合計検査料が表で与えられる。",
+    "result": "第一検査所へちょうど指定個数を送り残りを第二へ送る最小費用と、現場別の個数を返す",
+    "path": "daily/algorithm/TwoLabLotAllocation.hpp",
+    "aliases": [
+      "UVa10086 Test the Rods",
+      "two laboratories exact sample quota nonlinear cost menus",
+      "検体ロット 非線形料金 検査所定員 割当"
+    ]
+  },
+  {
+    "id": "bag-knockout-walkover-rounds",
+    "family": "multiset",
+    "title": "開始前の棄権者を指定し、トーナメントの各回戦に発生する不戦勝数を求める",
+    "problem": "完全二分の固定トーナメント表があり、開始前に一部の番号の選手が棄権する。両方不在なら勝者なし、一方だけなら不戦勝とする。",
+    "result": "各回戦の不戦勝の件数と総数を返す",
+    "path": "daily/algorithm/KnockoutWalkoverRounds.hpp",
+    "aliases": [
+      "UVa1241 Jollybee Tournament",
+      "walkovers absent players fixed seeded bracket",
+      "事前棄権 固定対戦表 回戦別不戦勝"
+    ]
+  },
+  {
+    "id": "bag-at-least-package-price-table",
+    "family": "multiset",
+    "title": "余分な購入を許して各必要個数以上を入手する最安価格表を作る",
+    "problem": "各パックの個数と価格があり、どれも無制限に買える。購入量が需要を超えてもよく、余った品は捨てられる。",
+    "result": "0から指定最大需要までの各最小費用を返す。パックがない場合の正需要は解なし",
+    "path": "daily/algorithm/AtLeastPackagePriceTable.hpp",
+    "aliases": [
+      "UVa10980 Lowest Price in Town",
+      "all quantity thresholds unbounded bulk prices with overbuy",
+      "割引セット 余り可 複数購入 数量別最低価格"
+    ]
+  },
+  {
+    "id": "bag-delayed-supply-batch-commitments",
+    "family": "multiset",
+    "title": "当期生産が次期から使える在庫で、一括要求の成立可否を順に求める",
+    "problem": "初期在庫、各期の入荷量と一括需要が与えられる。期首在庫で需要全量を満たせない場合、要求は取り消され、在庫を消費しない。当期入荷は判定後に届く。",
+    "result": "各要求を満たせたかと、各期末の在庫を返す",
+    "path": "daily/algorithm/DelayedSupplyBatchCommitments.hpp",
+    "aliases": [
+      "UVa11608 No Problem",
+      "delayed arrivals all or nothing per-period inventory",
+      "一括需要 取消不可分 翌期から利用できる入荷"
+    ]
+  },
+  {
+    "id": "bag-spare-chopstick-triple-cost",
+    "family": "multiset",
+    "title": "短い二本の長さ差の二乗を費用とし、予備を含む三本組の総費用を最小化する",
+    "problem": "棒の長さが与えられる。異なる三本 $a\\le b\\le c$ を一組にし、費用を $(a-b)^2$ とする。棒を重複させず指定組数を作る。",
+    "result": "余る棒は自由として、合計費用の最小値を返す。三本組が不足する場合は解なし",
+    "path": "daily/algorithm/SpareChopstickTripleCost.hpp",
+    "aliases": [
+      "UVa10271 Chopsticks",
+      "reserve longer spare per pair squared differences",
+      "予備の最長棒 三本組 差の二乗最小"
+    ]
+  },
+  {
+    "id": "bag-alternating-color-floor-tower",
+    "family": "multiset",
+    "title": "大きさが厳密に減り、隣接する色が異なる塔をできるだけ高くする",
+    "problem": "部品には大きさと任意の色がある。下から上へ大きさが厳密に減り、連続する二段の色が異なるよう任意の部分集合を積む。",
+    "result": "最大段数と、それを実現する下から上への部品番号を返す。大きさが同じ部品は併用できない",
+    "path": "daily/algorithm/AlternatingColorFloorTower.hpp",
+    "aliases": [
+      "UVa11039 Building designing",
+      "strict size alternating colors tower longest chain",
+      "多色の塔 同サイズ禁止 隣接異色"
+    ]
+  }
+]

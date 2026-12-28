@@ -2,6 +2,21 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/algorithm/RoamingOccupancyCount.hpp
+    title: "\u4E00\u90E8\u5C4B\u4E00\u4EBA\u304B\u3089\u3061\u3087\u3046\u3069\u6307\
+      \u5B9A\u56DE\u6570\u79FB\u52D5\u3057\u305F\u5F8C\u306E\u5360\u6709\u6570\u30D9\
+      \u30AF\u30C8\u30EB\u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/TeamSizeConsentSplits.hpp
+    title: "\u5404\u4EBA\u304C\u8A31\u3059\u4EBA\u6570\u533A\u9593\u3092\u5B88\u3063\
+      \u3066\u4E8C\u30C1\u30FC\u30E0\u306B\u5206\u304B\u308C\u308B\u65B9\u6CD5\u3092\
+      \u6570\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/WithoutReplacementColorProfile.hpp
+    title: "\u975E\u5FA9\u5143\u62BD\u51FA\u306E\u500B\u6570\u3054\u3068\u306B\u3001\
+      \u5F97\u3089\u308C\u308B\u8272\u306E\u7A2E\u985E\u6570\u306E\u671F\u5F85\u5024\
+      \u3092\u6C42\u3081\u308B"
   - icon: ':heavy_check_mark:'
     path: daily/math/BinomialPrefixQueries.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
@@ -22,6 +37,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_small_prime_stirling.cpp
     title: tests/daily_small_prime_stirling.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_29.cpp
+    title: tests/multiset_expansion_29.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_29_samples.cpp
+    title: tests/multiset_expansion_29_samples.cpp
   - icon: ':warning:'
     path: tests/sequence_text2_18.cpp
     title: tests/sequence_text2_18.cpp
@@ -112,14 +133,19 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeCombinatorics.hpp
   requiredBy:
+  - daily/algorithm/WithoutReplacementColorProfile.hpp
+  - daily/algorithm/TeamSizeConsentSplits.hpp
+  - daily/algorithm/RoamingOccupancyCount.hpp
   - daily/math/SmallPrimeStirling.hpp
   - daily/math/BinomialPrefixQueries.hpp
   - daily/string/WordCollectionsAndParenthesisPlans.hpp
   - verify/custom/atcoder-dp-y.cpp
+  - tests/multiset_expansion_29_samples.cpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_small_prime_stirling.cpp
   - tests/sequence_text2_18_samples.cpp
   - tests/daily_integer_and_sparse_tools.cpp
+  - tests/multiset_expansion_29.cpp
   - tests/sequence_text2_18.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
