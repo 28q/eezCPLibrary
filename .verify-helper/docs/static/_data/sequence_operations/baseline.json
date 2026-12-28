@@ -227,7 +227,12 @@
     "path": "daily/algorithm/AdjacentTripleRotation.hpp",
     "aliases": [
       "隣り合う3要素を巡回シフト",
-      "adjacent triple rotation"
+      "adjacent triple rotation",
+      "cyclic shifts sorting adjacent triple rotate right",
+      "連続3要素 回転 右 整列",
+      "CF1374F",
+      "隣接3項の右回転だけで整列",
+      "adjacent-triple-right-rotation-sort"
     ]
   },
   {

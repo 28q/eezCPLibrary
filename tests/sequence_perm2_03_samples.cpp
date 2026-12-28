@@ -1,3 +1,4 @@
+#include "../daily/algorithm/PermutationCycleColoringGame.hpp"
 #include "../daily/algorithm/PermutationConstraintCounting.hpp"
 #include "../daily/algorithm/PermutationOrderQueries.hpp"
 #include "../daily/algorithm/PermutationLocalOperationPlans.hpp"
@@ -32,6 +33,7 @@ int main(int argc,char**argv){
     else if(slug=="AGC003C"){std::cin>>n;auto a=read(n),b=a;std::sort(b.begin(),b.end());for(int& x:a)x=int(std::lower_bound(b.begin(),b.end(),x)-b.begin());std::iota(b.begin(),b.end(),0);std::cout<<minimum_paid_adjacent_swaps_with_free_distance_two(a,b);}
     else if(slug=="CF1792D"){std::cin>>t;while(t--){std::cin>>n>>k;std::vector<V> p(n);for(auto& a:p)a=read(k,1);print(maximum_identity_composition_prefixes(p));}}
     else if(slug=="CF1833D"){std::cin>>t;while(t--){std::cin>>n;print(largest_single_reversed_block_reorder(read(n,1)).values,1);}}
+    else if(slug=="CF2276F"){std::cin>>t;while(t--){std::cin>>n>>k;std::cout<<(permutation_cycle_coloring_game_first_wins(read(n,1),k)?"Alice":"Bob")<<'\n';}}
     else if(slug=="CF1374F"){std::cin>>t;while(t--){std::cin>>n;auto a=read(n);auto p=adjacent_triple_right_rotation_sort(a,std::size_t(n)*n);if(p){for(int i:*p)std::rotate(a.begin()+i,a.begin()+i+2,a.begin()+i+3);assert(std::is_sorted(a.begin(),a.end()));}std::cout<<(p?"Yes":"No")<<'\n';}}
     else if(slug=="CF1450D"){std::cin>>t;while(t--){std::cin>>n;for(bool v:permutation_sliding_minimum_profile(read(n,1)))std::cout<<v;std::cout<<'\n';}}
     else if(slug=="LC3193"){std::cin>>n>>k;V exact(n+1,-1);while(k--){int end,num;std::cin>>end>>num;exact[end+1]=num;}std::cout<<count_prefix_inversion_checkpoints(exact,1000000007);}

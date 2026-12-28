@@ -19,7 +19,6 @@
       "position-drift-adjacent-swaps",
       "sort-by-unlocking-adjacent-indices",
       "pack-prescribed-extreme-words",
-      "adjacent-triple-right-rotation-sort",
       "minimum-exact-k-adjacent-swap-packages",
       "minimum-paid-adjacent-swaps-with-free-distance-two",
       "minimum-path-parallel-swap-rounds",
@@ -27,7 +26,8 @@
       "minimum-two-row-adjacent-swaps-for-lex-comparison",
       "minimum-adjacent-swaps-to-break-bounded-subsequence",
       "minimum-different-color-adjacent-swap-cost-to-sort",
-      "minimum-sort-cost-by-nondecreasing-adjacent-edge-prices"
+      "minimum-sort-cost-by-nondecreasing-adjacent-edge-prices",
+      "minimum-variation-under-one-adjacent-swap-round"
     ]
   },
   {
@@ -76,7 +76,9 @@
       "sort-by-each-original-inversion-position-swap",
       "lex-minimum-swap-plan-for-exact-sort-distance",
       "recover-forest-swap-execution-order",
-      "all-position-pair-swaps-once-return-plan"
+      "all-position-pair-swaps-once-return-plan",
+      "permutation-target-reachable-by-bilateral-neighbor-copy",
+      "permutation-cycle-coloring-game"
     ]
   },
   {
@@ -115,7 +117,10 @@
       "synchronous-pivot-block-swap-sort-two-permutations",
       "equal-length-equal-sum-binary-block-swap-plan",
       "equal-sum-variable-length-binary-block-swap-plan",
-      "bounded-segment-reversal-permutation-sort-plan"
+      "bounded-segment-reversal-permutation-sort-plan",
+      "minimum-batched-sorted-subsequence-move-to-end",
+      "ranked-disjoint-reversal-results-under-length-budget",
+      "rolling-residue-window-stable-shuffle"
     ]
   },
   {
@@ -163,7 +168,10 @@
       "prefix-records-to-tail-sort-rounds",
       "extract-repeated-prefix-record-increasing-piles",
       "array-after-fixed-forward-bubble-rounds",
-      "first-hit-target-under-permutation-and-inverse-powers"
+      "first-hit-target-under-permutation-and-inverse-powers",
+      "minimum-deletion-before-descending-stalin-interval-sort",
+      "queue-front-reinsert-by-backward-comparisons-sort",
+      "fixed-divisor-swap-shuffle-position"
     ]
   },
   {
@@ -188,7 +196,9 @@
       "column-swap-plan-to-equalize-two-multisets",
       "lex-min-permutation-by-minimum-point-replacements",
       "construct-third-permutation-avoiding-two-position-labels",
-      "minimum-modulo-conversion-to-standard-permutation"
+      "minimum-modulo-conversion-to-standard-permutation",
+      "maximum-index-value-lcm-permutation",
+      "maximum-distinct-differences-by-permutation-assignment"
     ]
   },
   {
@@ -241,7 +251,14 @@
       "construct-permutation-with-exact-lis-lds-lengths",
       "construct-permutation-with-exact-manhattan-displacement",
       "construct-modular-sum-permutation-triple",
-      "construct-nonzero-array-permuted-by-neighbor-sums"
+      "construct-nonzero-array-permuted-by-neighbor-sums",
+      "construct-permutation-with-many-prime-prefix-ceil-averages",
+      "minimum-sum-of-fixed-window-minima-permutation",
+      "construct-permutation-with-composite-neighbor-sums",
+      "balanced-directional-typewriter-resets-permutation",
+      "construct-divisibility-antichain-of-adjacent-permutation-pairs",
+      "minimize-maximum-window-extrema-sum-permutation",
+      "maximize-minimum-neighbor-gap-permutation"
     ]
   },
   {
@@ -281,7 +298,9 @@
       "lex-max-stack-sortable-prefix-completion",
       "recover-permutation-from-unordered-sorted-ending-segments",
       "lex-min-permutation-from-gap-guarded-predecessor-counts",
-      "permutation-from-greedy-unused-larger-position-code"
+      "permutation-from-greedy-unused-larger-position-code",
+      "maximize-sort-window-length-by-partial-permutation-completion",
+      "construct-permutation-step-lengths-from-circular-leader-walk"
     ]
   },
   {
@@ -390,7 +409,10 @@
       "permutation-lex-rank-and-unrank-uint64",
       "count-derangements-completing-partial-permutation",
       "expected-inversions-after-repeated-random-reversals",
-      "expected-inversions-after-depth-limited-mergesort"
+      "expected-inversions-after-depth-limited-mergesort",
+      "sum-run-counts-over-index-permutations",
+      "dynamic-gcd-restricted-permutation-inversion-sum",
+      "count-permutations-by-small-inversion-and-descent-count"
     ]
   },
   {
@@ -467,7 +489,9 @@
       "longest-common-subsequence-of-many-permutations",
       "shortest-path-by-subarray-endpoint-extrema",
       "minimum-inversions-of-reordering-with-bounded-global-drops",
-      "minimum-weight-cyclic-permutation-order-relative-to-permutation"
+      "minimum-weight-cyclic-permutation-order-relative-to-permutation",
+      "minimum-total-inversions-by-coupled-position-reordering",
+      "single-swap-minimum-standard-permutation-subarrays"
     ]
   }
 ]
