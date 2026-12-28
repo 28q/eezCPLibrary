@@ -1,0 +1,106 @@
+[
+  {
+    "id": "bag-distinct-axis-item-triples",
+    "family": "multiset",
+    "title": "選んだ三品のうち、少なくとも片方の属性が全品で異なる選び方を数える",
+    "problem": "相異なる二属性の組 $(x_i,y_i)$ を持つ品から、相異なる添字を三つ選ぶ。",
+    "result": "三つの第一属性が相異なるか、三つの第二属性が相異なる選び方を重複なしで数える",
+    "path": "daily/algorithm/DistinctAxisItemTriples.hpp",
+    "aliases": [
+      "CF1598D Training Session",
+      "triple with a rainbow coordinate",
+      "三品の属性 片軸相異なる"
+    ]
+  },
+  {
+    "id": "bag-dominated-skill-roster",
+    "family": "multiset",
+    "title": "全員に技能集合を包含する仲間がいる最大得点の班を選ぶ",
+    "problem": "各人に64種類以内の技能集合と非負得点がある。本人以外の班員がその技能をすべて持つことを全員に要求する。",
+    "result": "条件を満たす全ての班に含まれ得る人の添字と、その全員を採用した最大得点を返す",
+    "path": "daily/algorithm/DominatedSkillRoster.hpp",
+    "aliases": [
+      "CF1210B Marcin and Training Camp",
+      "roster where every skill mask has a distinct dominator",
+      "技能集合 包含者を全員が持つ"
+    ]
+  },
+  {
+    "id": "bag-salary-band-median-budget",
+    "family": "multiset",
+    "title": "各人の給与帯と総予算に従い、給与の中央値を最大化する",
+    "problem": "奇数人それぞれに下限・上限を持つ整数を割り当てる。合計は予算以下とする。",
+    "result": "中央値の最大値、または最低総額も払えない場合は解なしを返す",
+    "path": "daily/algorithm/SalaryBandMedianBudget.hpp",
+    "aliases": [
+      "CF1251D Salary Changing",
+      "maximum median under individual bands and total budget",
+      "個別給与帯 中央値 最大予算"
+    ]
+  },
+  {
+    "id": "bag-terrain-level-relocation-cost",
+    "family": "multiset",
+    "title": "追加・除去・列間移動に費用がある柱を最小費用で等高化する",
+    "problem": "各柱の高さと、一単位の追加・除去・他の柱への移動の三つの費用が与えられる。",
+    "result": "すべてを同じ高さにする最小費用と、それを達成する最小の高さを返す",
+    "path": "daily/algorithm/TerrainLevelRelocationCost.hpp",
+    "aliases": [
+      "CF1355E Restorer Distance",
+      "unit purchase remove and relocation terrain leveling",
+      "土の追加 廃棄 残土流用"
+    ]
+  },
+  {
+    "id": "bag-nonnegative-rating-project-selection",
+    "family": "multiset",
+    "title": "前提点と正負の増減を持つ仕事から、無理なく完了できる最大件数を求める",
+    "problem": "初期点が与えられ、各仕事は一度まで実行できる。開始時の点はその仕事の下限以上、実行後の点は非負でなければならない。",
+    "result": "自由な順で完了できる最大件数を返す",
+    "path": "daily/algorithm/NonnegativeRatingProjectSelection.hpp",
+    "aliases": [
+      "CF1203F2 Complete the Projects",
+      "reward threshold jobs negative jobs subset",
+      "仕事の前提点 能力減少 最大採用数"
+    ]
+  },
+  {
+    "id": "bag-leftmost-equal-merge-normal-form",
+    "family": "multiset",
+    "title": "最小の重複値の先頭二個を右位置に合併し、停止時の列を求める",
+    "problem": "正整数列で、最小の重複値 $x$ の一個目を消し、二個目を $2x$ に置き換える。この固定規則を重複がなくなるまで反復する。",
+    "result": "残る元添字と値を元の順に返す",
+    "path": "daily/algorithm/LeftmostEqualMergeNormalForm.hpp",
+    "aliases": [
+      "CF962D Merge Equals",
+      "leftmost duplicate carry with surviving indices",
+      "最小重複の二個を右位置に併合"
+    ]
+  },
+  {
+    "id": "bag-ternary-contest-pair-score",
+    "family": "multiset",
+    "title": "三段階の札を一対一に対戦させ、符号付き得点を最大化する",
+    "problem": "双方に0,1,2の札が与えられる。札 $x,y$ の対戦で $x>y$ なら $xy$ 点、同値なら0点、それ以外は $-xy$ 点を得る。",
+    "result": "一対一の全組合せのうち最大の合計点を返す",
+    "path": "daily/algorithm/TernaryContestPairScore.hpp",
+    "aliases": [
+      "CF1401B Ternary Sequence",
+      "signed ternary score optimal bijection",
+      "三種類の手 全割当の最大得点"
+    ]
+  },
+  {
+    "id": "bag-three-label-timed-playlists",
+    "family": "multiset",
+    "title": "三種のラベルを連続させず、指定時間ちょうどの再生順を数える",
+    "problem": "正の長さと三値の分類を持つ相異なる曲が与えられる。各曲を高々一度使い、同じ分類を隣にせずに並べる。",
+    "result": "総時間が指定値に等しい列の数を指定法で返す（時間0は空列一つ）",
+    "path": "daily/algorithm/ThreeLabelTimedPlaylists.hpp",
+    "aliases": [
+      "CF1185G1 Playlist for Polycarp",
+      "three genres ordered playlist exact duration",
+      "三種の曲 総時間 同分類の連続禁止"
+    ]
+  }
+]

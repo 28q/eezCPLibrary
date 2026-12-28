@@ -5,6 +5,8 @@ documentation_of: ../../daily/algorithm/CustomerOffsetStoreRevenue.hpp
 
 客ごとの基礎評価 $B_i$ と商品ごとの評価 $C_j$ があり、売価が $B_i+C_j$ 以下なら客はその商品を一個買う。 各商品に独立な価格を付けるときの最大売上と、そのときの価格・購入人数を返す。
 
+カタログでは同じ問題を重複計上せず、[商品価値を一律加えた購入上限から売上最大価格を選ぶ](AdditiveReservationPricing.hpp.html) に統合している。このヘッダ・APIとサンプルは引き続き利用できる。
+
 ## API
 
 `customer_offset_store_revenue(customers,items)`。客20万人以下、評価は非負32ビット。客0人の結果は全て0。

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "bag-double-interval-consensus-split",
+    "family": "multiset",
+    "title": "全区間を二群に分け、群内の共通整数点数の和を最大化する",
+    "problem": "閉整数区間が二本以上与えられる。各区間をどちらか一群に入れ、両方を空でないようにする。",
+    "result": "二つの共通部分に含まれる整数点数の和の最大値を返す",
+    "path": "daily/algorithm/DoubleIntervalConsensusSplit.hpp",
+    "aliases": [
+      "AGC040B Two Contests",
+      "bipartition interval common intersections",
+      "区間を二班 共通点数の合計"
+    ]
+  },
+  {
+    "id": "bag-distinct-approval-ballot-eligibility",
+    "family": "multiset",
+    "title": "各審査員が異なる定数個に加点するとき、入選できる候補を判定する",
+    "problem": "初期点が与えられ、各審査員がちょうど $V$ 個の相異なる候補へ一点ずつ加える。同点順位は対象の候補に有利に決めてよい。",
+    "result": "各候補について、ある投票で上位 $P$ に入れるかを元の順に返す",
+    "path": "daily/algorithm/DistinctApprovalBallotEligibility.hpp",
+    "aliases": [
+      "AGC041B Voting Judges",
+      "approval ballots possible top ranks",
+      "一人一票 異なる候補へ複数投票 入賞可能性"
+    ]
+  },
+  {
+    "id": "bag-missing-marked-up-price-rank",
+    "family": "multiset",
+    "title": "一定割合を上乗せして切り捨てた価格に現れない第 $k$ の正整数を求める",
+    "problem": "正の元値 $i$ に対し表示価格は $\\lfloor(D+T)i/D\\rfloor$ となる。",
+    "result": "どの元値からも現れない正整数を小さい順に並べた第 $k$ 項を返す",
+    "path": "daily/algorithm/MissingMarkedUpPriceRank.hpp",
+    "aliases": [
+      "ARC118A Tax Included Price",
+      "missing floor dilated prices rank",
+      "税込価格にない金額 順位"
+    ]
+  },
+  {
+    "id": "bag-lossy-two-account-max-floor",
+    "family": "multiset",
+    "title": "二口間で異なる単位を移し、最小残高を最大化する",
+    "problem": "非負の各残高に対し、異なる一口から $B$ 減らし他口を $A$ 増やす。$0<A\\le B$。",
+    "result": "到達できる最小残高の最大値を返す",
+    "path": "daily/algorithm/LossyTwoAccountMaxFloor.hpp",
+    "aliases": [
+      "ARC144B Gift Tax",
+      "lossy paired unit transfers max minimum",
+      "損失付き振替 全口座の底上げ"
+    ]
+  },
+  {
+    "id": "bag-minimum-color-contact-ring",
+    "family": "multiset",
+    "title": "全色在庫を円に並べ、隣り合う異色の組の種類数を最小化する",
+    "problem": "色付き玉が与えられ、各玉を一回使って円周上に配置する。同色の接触は数えず、同じ異色対は何回接しても一種類とする。",
+    "result": "異色接触の最少種類数と、それを達成する色列を返す",
+    "path": "daily/algorithm/MinimumColorContactRing.hpp",
+    "aliases": [
+      "AGC059B Arrange Your Balls",
+      "fewest distinct circle color adjacencies",
+      "色接触グラフ 円環 木構成"
+    ]
+  },
+  {
+    "id": "bag-expedited-cyclic-service-queue",
+    "family": "multiset",
+    "title": "長大な循環待ち行列で、急ぎ客を先頭へ移しながら応対順を返す",
+    "problem": "番号 $1,\\ldots,P$ の待ち行列で、「先頭を応対し末尾へ戻す」「指定番号を待ち順に無関係に先頭へ移す」を順次実行する。",
+    "result": "応対した番号列を返す",
+    "path": "daily/algorithm/ExpeditedCyclicServiceQueue.hpp",
+    "aliases": [
+      "UVa12207 That is Your Queue",
+      "cyclic service urgent move to front",
+      "待ち行列 先頭優先 末尾へ戻す"
+    ]
+  }
+]
