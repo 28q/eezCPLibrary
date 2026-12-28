@@ -49,7 +49,8 @@
       "priority-color-flood",
       "repeating-frame-palette",
       "target-color-flood-five",
-      "even-neighborhood-completion"
+      "even-neighborhood-completion",
+      "colored-shape-overprint"
     ]
   },
   {
@@ -111,7 +112,8 @@
       "recursive-quadrant-ranks",
       "quarter-turn-polyline-key",
       "rotated-patch-occurrences",
-      "rigid-segment-motion"
+      "rigid-segment-motion",
+      "nested-circular-orbits"
     ]
   },
   {
@@ -228,7 +230,9 @@
       "knight-threat-king-route",
       "consecutive-room-run",
       "directional-toll-deliveries",
-      "single-disk-rope-route"
+      "single-disk-rope-route",
+      "center-return-billiards",
+      "approach-signed-arrow-maze"
     ]
   },
   {
@@ -297,7 +301,8 @@
       "dice-silhouette-pips",
       "fleet-damage-register",
       "persistent-magnified-patch",
-      "cylindrical-other-continents"
+      "cylindrical-other-continents",
+      "filled-polygon-ink-groups"
     ]
   },
   {
@@ -346,7 +351,9 @@
       "two-strip-domino-tromino",
       "polar-edge-jigsaw",
       "equal-area-ribbon-cuts",
-      "adversarial-omino-rectangle"
+      "adversarial-omino-rectangle",
+      "congruent-square-sheet-choice",
+      "overlapping-square-carpets"
     ]
   },
   {
@@ -437,7 +444,9 @@
       "cube-shadow-orientation",
       "equispaced-polyline-stops",
       "lexicographic-garden-coloring",
-      "diagonal-rectangle-successor"
+      "diagonal-rectangle-successor",
+      "tangent-circle-ring-gaps",
+      "morley-trisector-triangle"
     ]
   },
   {
@@ -523,7 +532,8 @@
       "matchstick-square-removal",
       "exposed-disc-pair-removal",
       "compacting-pair-patience",
-      "orthogonal-royal-move-audit"
+      "orthogonal-royal-move-audit",
+      "offset-memory-pair-layouts"
     ]
   },
   {
