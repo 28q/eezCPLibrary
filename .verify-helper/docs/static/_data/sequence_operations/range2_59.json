@@ -1,0 +1,111 @@
+[
+  {
+    "id": "equal-pair-threshold-ends",
+    "family": "range",
+    "title": "同じ値の添字対を所定数含む最短右端と全区間数",
+    "problem": "整数列と $K$ に対し、等しい値の添字対を $K$ 組以上含む非空区間を数え、各左端で最初に成立する右端を求める。",
+    "result": "first_end は半開区間の右端。存在しない左端は −1。count は区間総数。",
+    "path": "daily/algorithm/EqualPairThresholdEnds.hpp",
+    "aliases": [
+      "LC2537",
+      "equal pair threshold windows",
+      "同値ペア個数",
+      "Good Subarrays"
+    ]
+  },
+  {
+    "id": "suffix-or-saturation-widths",
+    "family": "range",
+    "title": "接尾辞の OR が初めて揃う区間幅を全始点で求める",
+    "problem": "非負32ビット列に対し、各左端から得られる最大ビット OR に初めて達する非空連続区間の長さを求める。",
+    "result": "長さ N の最短幅列を返す。ゼロだけの接尾辞でも幅は1。",
+    "path": "daily/algorithm/SuffixOrSaturationWidths.hpp",
+    "aliases": [
+      "LC2411",
+      "suffix OR saturation",
+      "最短OR区間",
+      "Smallest Subarrays With Maximum Bitwise OR"
+    ]
+  },
+  {
+    "id": "distinct-divisibility-budget-windows",
+    "family": "range",
+    "title": "倍数の個数が制限内にある異なる連続値列を数える",
+    "problem": "整数列、正の除数 $P$ と個数上限 $K$ に対し、$P$ の倍数を高々 $K$ 個含む非空連続部分列を値列の重複を除いて数える。",
+    "result": "位置列ではなく、等しい整数の並びを1種類とした個数。",
+    "path": "daily/algorithm/DistinctDivisibilityBudgetWindows.hpp",
+    "aliases": [
+      "LC2261",
+      "K Divisible Elements Subarrays",
+      "倍数制限付き異なる部分配列"
+    ]
+  },
+  {
+    "id": "separated-coprime-roll-sequences",
+    "family": "range",
+    "title": "隣接が互いに素で近接再使用しない出目列を数える",
+    "problem": "長さ $N$ の6面出目列で、隣接二項は互いに素、等しい出目の間隔は3以上となるものを数える。",
+    "result": "結果は 1000000007 で割った余り。",
+    "path": "daily/algorithm/SeparatedCoprimeRollSequences.hpp",
+    "aliases": [
+      "LC2318",
+      "Number of Distinct Roll Sequences",
+      "出目の再使用禁止"
+    ]
+  },
+  {
+    "id": "subsequence-sum-union-bits",
+    "family": "range",
+    "title": "全部分列和のどれかで立つビットの集合を求める",
+    "problem": "非負32ビット列に対し、各位置を高々一度選んで得られる全ての和のビット OR を求める。",
+    "result": "空列は0。結果の型は uint64_t。",
+    "path": "daily/algorithm/SubsequenceSumUnionBits.hpp",
+    "aliases": [
+      "LC2505",
+      "Bitwise OR of All Subsequence Sums",
+      "部分集合和のOR"
+    ]
+  },
+  {
+    "id": "lower-bounded-labeled-bipartitions",
+    "family": "range",
+    "title": "左右の和が別々の下限以上となる分配を数える",
+    "problem": "非負整数列の各項を左か右へ配り、左右の和がそれぞれ $L,R$ 以上となる割当ての個数を求める。",
+    "result": "位置を区別し、結果を 1000000007 で割った余りを返す。",
+    "path": "daily/algorithm/LowerBoundedLabeledBipartitions.hpp",
+    "aliases": [
+      "LC2518",
+      "Number of Great Partitions",
+      "左右の和下限",
+      "labeled bipartitions"
+    ]
+  },
+  {
+    "id": "forward-jump-endpoint-scores",
+    "family": "range",
+    "title": "距離に出発点または到着点の値を掛けた前進得点を最大化する",
+    "problem": "列の先頭から末尾まで添字を狭義増加に選び、各ジャンプの距離に出発点の値を掛ける。最大合計と、そのジャンプ列を求める。到着点基準も選べる。",
+    "result": "score と0始まりの positions を返す。空列は得点0・空経路。",
+    "path": "daily/algorithm/ForwardJumpEndpointScores.hpp",
+    "aliases": [
+      "LC3282",
+      "Reach End of Array With Max Score",
+      "LC3205",
+      "LC3221",
+      "前方ジャンプ得点"
+    ]
+  },
+  {
+    "id": "unequispaced-three-color-triplets",
+    "family": "range",
+    "title": "等間隔でない異色三つ組を中央位置別に数える",
+    "problem": "3色の列から相異なる色の3位置 $i<j<k$ を選び、$j-i\\ne k-j$ となる選び方を各中央位置について求める。",
+    "result": "戻り列の j 番目が中央位置 j の答え。",
+    "path": "daily/algorithm/UnequispacedThreeColorTriplets.hpp",
+    "aliases": [
+      "ABC162D",
+      "RGB Triplets",
+      "不等間隔の異色三つ組"
+    ]
+  }
+]

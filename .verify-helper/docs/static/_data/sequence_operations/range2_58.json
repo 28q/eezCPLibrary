@@ -1,0 +1,98 @@
+[
+  {
+    "id": "and-target-block-end-cost",
+    "family": "range",
+    "title": "各区間のANDが指定列に等しい分割で末尾値の和を最小化する",
+    "problem": "非負整数列を非空区間に分ける。順に各区間のビットANDが指定列に一致するとき、各区間の末尾値の総和の最小と切れ目を求める。",
+    "result": "cost と半開終端 ends、不能なら nullopt。",
+    "path": "daily/algorithm/AndTargetBlockEndCost.hpp",
+    "aliases": [
+      "LC3117",
+      "Minimum Sum of Values by Dividing Array",
+      "AND分割 末尾コスト"
+    ]
+  },
+  {
+    "id": "alternating-residue-sum-subsequence",
+    "family": "range",
+    "title": "隣り合う採用値の和が全て同じ剰余になる最長部分列を求める",
+    "problem": "整数列と法が与えられる。採用した各隣接対の和が全て同じ剰余となる最長の添字部分列を求める。",
+    "result": "residue と選択した indices。長さ1の場合は隣接対の条件は自動的に成立。",
+    "path": "daily/algorithm/AlternatingResidueSumSubsequence.hpp",
+    "aliases": [
+      "LC3202",
+      "LC3201",
+      "Find the Maximum Length of Valid Subsequence",
+      "隣接和 同一剰余 部分列"
+    ]
+  },
+  {
+    "id": "no-repeat-cyclic-score-law",
+    "family": "range",
+    "title": "連続同手を禁止した三すくみの得点差分布を求める",
+    "problem": "相手の手列が与えられる。自分は直前と異なる手を選ぶとき、各最終得点差になる選び方の個数を求める。",
+    "result": "count[offset+d] が得点差 d の個数。正の d を足すと勝ち手列数。",
+    "path": "daily/algorithm/NoRepeatCyclicScoreLaw.hpp",
+    "aliases": [
+      "LC3320",
+      "Count The Number of Winning Sequences",
+      "連続禁止 三すくみ 勝ち数 分布"
+    ]
+  },
+  {
+    "id": "fixed-inventory-run-cap-words",
+    "family": "range",
+    "title": "二値の個数と各値の連長上限を固定して列を数える",
+    "problem": "0と1の総数と、それぞれが連続してよい最大長を与える。両方の連長制約を満たす並べ方を数える。",
+    "result": "指定法での個数。両方0個なら空列の1通り。",
+    "path": "daily/algorithm/FixedInventoryRunCapWords.hpp",
+    "aliases": [
+      "LC3130",
+      "LC3129",
+      "CF118D",
+      "Caesar's Legions",
+      "Find All Possible Stable Binary Arrays",
+      "二値 固定在庫 連長上限"
+    ]
+  },
+  {
+    "id": "clustered-cut-entry-costs",
+    "family": "range",
+    "title": "切れ目の広がりを制限して区間先頭値の総和を最小化する",
+    "problem": "整数列を $K$ 個の非空区間に分け、その先頭値を足す。最初の区間以外の開始位置の最大差が $D$ 以下となる最小値を求める。",
+    "result": "最小 cost、全区間の開始位置 starts。不可能なら nullopt。",
+    "path": "daily/algorithm/ClusteredCutEntryCosts.hpp",
+    "aliases": [
+      "LC3013",
+      "LC3010",
+      "Divide an Array Into Subarrays With Minimum Cost",
+      "先頭値 切れ目の幅"
+    ]
+  },
+  {
+    "id": "dynamic-strict-extrema-counts",
+    "family": "range",
+    "title": "点変更付き区間の内側の厳密な山と谷を数える",
+    "problem": "整数列の一点を変更しながら、指定半開区間の両端を除く位置で、両隣より大きい点と両隣より小さい点を数える。",
+    "result": "query(l,r) の first は山、second は谷。set(i,value) が点代入。",
+    "path": "daily/algorithm/DynamicStrictExtremaCounts.hpp",
+    "aliases": [
+      "LC3187",
+      "Peaks in Array",
+      "動的 極大 極小 山 谷"
+    ]
+  },
+  {
+    "id": "minimum-window-mex-widths",
+    "family": "range",
+    "title": "区間長ごとの最小MEXと実現する左端をすべて求める",
+    "problem": "整数列と区間長 $1,\\ldots,N$ に対し、その長さの連続区間の MEX として可能な最小値と一つの左端を求める。",
+    "result": "出力 [w−1] が mex と left。MEX は不在の最小非負整数。",
+    "path": "daily/algorithm/MinimumWindowMexWidths.hpp",
+    "aliases": [
+      "ABC194E",
+      "Mex Min",
+      "全幅 最小 MEX 不在の間隔"
+    ]
+  }
+]

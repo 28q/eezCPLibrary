@@ -1,0 +1,108 @@
+[
+  {
+    "id": "range-product-residue-profile",
+    "family": "range",
+    "title": "点更新付き区間で積の剰余別に部分区間を数える",
+    "problem": "小さい法と整数列に対して、点を変更しながら任意の半開区間の非空接頭辞・接尾辞・全部分区間の積を剰余別に数える。",
+    "result": "query(l,r) は product, prefix, suffix, windows。set(i,x) は点代入。空区間の部分区間数は0。",
+    "path": "daily/algorithm/RangeProductResidueProfile.hpp",
+    "aliases": [
+      "LC3524",
+      "LC3525",
+      "Find X Value of Array",
+      "積の剰余 小さい法 点更新"
+    ]
+  },
+  {
+    "id": "disjoint-constant-window-repairs",
+    "family": "range",
+    "title": "指定幅の非交差区間をそれぞれ一定値にする最少変更量を求める",
+    "problem": "整数列から長さ $W$ の交わらない区間を $K$ 本選ぶ。それぞれを一定値にするための単位加減算の回数を最小化する。",
+    "result": "最少 cost と、各選択の (start,value) を返す。不可能な本数なら nullopt。",
+    "path": "daily/algorithm/DisjointConstantWindowRepairs.hpp",
+    "aliases": [
+      "LC3505",
+      "LC3422",
+      "Minimum Operations to Make Elements Within K Subarrays Equal",
+      "非交差窓 中央値 変更費用"
+    ]
+  },
+  {
+    "id": "gap-ratio-quadruples",
+    "family": "range",
+    "title": "指定間隔を空けて取った四項の積の等式を数える",
+    "problem": "正整数列から $p<q<r<s$ を選ぶ。各隣接添字の差を $G$ 以上とし、$a_pa_r=a_qa_s$ を満たす組数を求める。",
+    "result": "添字四つ組の個数を uint64 で返す。積自体の乗算は不要。",
+    "path": "daily/algorithm/GapRatioQuadruples.hpp",
+    "aliases": [
+      "LC3404",
+      "Count Special Subsequences",
+      "間隔付き 四項比 積の等式"
+    ]
+  },
+  {
+    "id": "capped-subsequence-extrema-totals",
+    "family": "range",
+    "title": "個数上限付き部分列の最小値・最大値を別々に合計する",
+    "problem": "整数列の非空部分列で長さ $K$ 以下のもの全てに対し、最小値の総和と最大値の総和を求める。",
+    "result": "minimum と maximum を法 1000000007 で返す。同じ値でも異なる添字なら別。",
+    "path": "daily/algorithm/CappedSubsequenceExtremaTotals.hpp",
+    "aliases": [
+      "LC3428",
+      "Maximum and Minimum Sums of at Most Size K Subsequences",
+      "部分列 サイズ上限 最大最小"
+    ]
+  },
+  {
+    "id": "prefix-comparable-three-splits",
+    "family": "range",
+    "title": "隣り合う二区間が接頭辞関係になる三分割を数える",
+    "problem": "整数列を非空の3区間 A,B,C に区切る。A が B の接頭辞、または B が C の接頭辞である分割の個数を求める。",
+    "result": "両方を満たしても1回だけ数える。各分割は切れ目の位置で区別。",
+    "path": "daily/algorithm/PrefixComparableThreeSplits.hpp",
+    "aliases": [
+      "LC3388",
+      "Count Beautiful Splits in an Array",
+      "三分割 接頭辞 Z"
+    ]
+  },
+  {
+    "id": "residue-length-maximum-window",
+    "family": "range",
+    "title": "長さの剰余を指定した連続区間の最大和を求める",
+    "problem": "整数列に対し、長さを $M$ で割った余りが指定値になる非空連続区間のうち、要素和が最大となるものを求める。",
+    "result": "最大 sum と半開区間 [l,r)。可能な長さがなければ nullopt。",
+    "path": "daily/algorithm/ResidueLengthMaximumWindow.hpp",
+    "aliases": [
+      "LC3381",
+      "Maximum Subarray Sum With Length Divisible by K",
+      "区間長 合同条件 最大和"
+    ]
+  },
+  {
+    "id": "escalating-prefix-partition",
+    "family": "range",
+    "title": "区間番号と累積値が単価に入る分割の最小費用を求める",
+    "problem": "二つの非負列と係数 $k$ を与える。第 j 区間が半開区間 [l,r) のとき、費用は（r までの値の累計＋kj）×区間内の重み和。全体を非空区間に分ける最少費用を求める。",
+    "result": "cost と、選んだ全区間の半開終端 ends。区間番号は1始まり。",
+    "path": "daily/algorithm/EscalatingPrefixPartition.hpp",
+    "aliases": [
+      "LC3500",
+      "Minimum Cost to Divide Array Into Subarrays",
+      "段階料金 接頭和 分割"
+    ]
+  },
+  {
+    "id": "minimum-length-segments-max-sum",
+    "family": "range",
+    "title": "各区間長に下限のある非交差K区間の和を最大化する",
+    "problem": "整数列に対し、それぞれの長さが $W$ 以上の非交差区間をちょうど $K$ 本選び、和を最大化する。",
+    "result": "最大 sum と各半開区間 ranges。配置できないとき nullopt。",
+    "path": "daily/algorithm/MinimumLengthSegmentsMaxSum.hpp",
+    "aliases": [
+      "LC3473",
+      "Sum of K Subarrays With Length at Least M",
+      "長さ下限 非交差区間 負数"
+    ]
+  }
+]

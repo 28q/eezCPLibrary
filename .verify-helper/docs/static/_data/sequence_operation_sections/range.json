@@ -26,7 +26,8 @@
       "pairwise-xor-collapse-queries",
       "separated-or-selection-score",
       "selected-subarray-sum-bit-and",
-      "carry-free-window-starts"
+      "carry-free-window-starts",
+      "mismatch-weighted-flip-aggregate"
     ]
   },
   {
@@ -89,7 +90,13 @@
       "activation-run-last-times",
       "fixed-extrema-window-starts",
       "range-disjoint-pair-triple-stats",
-      "weighted-fixed-span-coverage"
+      "weighted-fixed-span-coverage",
+      "singleton-bearing-window-counts",
+      "disjoint-constant-window-repairs",
+      "minimum-length-segments-max-sum",
+      "minimum-window-mex-widths",
+      "equal-pair-threshold-ends",
+      "value-window-presence-counts"
     ]
   },
   {
@@ -174,7 +181,12 @@
       "reversal-variation-maximum",
       "common-east-building-visibility",
       "monotone-increment-window-ends",
-      "histogram-anchor-rectangles"
+      "histogram-anchor-rectangles",
+      "nearly-equal-neighbor-transfers",
+      "best-mean-window-by-start",
+      "visible-skyline-threshold",
+      "dynamic-strict-extrema-counts",
+      "two-global-hole-replacements"
     ]
   },
   {
@@ -231,7 +243,17 @@
       "inversion-budget-partition-counts",
       "touching-segment-set-counts",
       "circular-maximin-cut-participation",
-      "card-flip-visible-sum-costs"
+      "card-flip-visible-sum-costs",
+      "shared-tray-drain-refill-count",
+      "distinct-reward-partition",
+      "dyadic-balanced-allocation",
+      "ordered-phase-segment-assignment",
+      "longest-halving-order-statistic",
+      "prefix-comparable-three-splits",
+      "escalating-prefix-partition",
+      "and-target-block-end-cost",
+      "clustered-cut-entry-costs",
+      "lower-bounded-labeled-bipartitions"
     ]
   },
   {
@@ -295,7 +317,11 @@
       "equal-run-with-deletion-budget",
       "face-run-capped-roll-counts",
       "periodic-duplicate-stack-erasure",
-      "two-front-deck-optimal-play"
+      "two-front-deck-optimal-play",
+      "ordered-nonempty-run-subsequences",
+      "labeled-gap-erasure-list",
+      "five-card-triple-harvest",
+      "distinct-divisibility-budget-windows"
     ]
   },
   {
@@ -393,7 +419,24 @@
       "paired-row-lexicographic-subsequence",
       "repeated-sequence-inversion-counts",
       "lower-median-window-counts",
-      "nondecreasing-residue-change-words"
+      "nondecreasing-residue-change-words",
+      "fixed-color-contact-words",
+      "different-middle-sandwich-triples",
+      "ordered-masked-digit-rows",
+      "one-replacement-lis-prefixes",
+      "periodic-pick-weight-optimum",
+      "four-color-precedence-words",
+      "exact-cost-largest-numeral",
+      "gap-ratio-quadruples",
+      "capped-subsequence-extrema-totals",
+      "alternating-residue-sum-subsequence",
+      "no-repeat-cyclic-score-law",
+      "fixed-inventory-run-cap-words",
+      "separated-coprime-roll-sequences",
+      "unequispaced-three-color-triplets",
+      "batched-quarter-reduction-rounds",
+      "widest-weak-rise-witness",
+      "ratio-bounded-pair-xor"
     ]
   },
   {
@@ -455,7 +498,17 @@
       "pair-sum-odd-part-totals",
       "prefix-value-set-equality",
       "saved-page-stack",
-      "product-sign-interval-profile"
+      "product-sign-interval-profile",
+      "digit-partition-product-prefixes",
+      "dynamic-add-multiply-fold",
+      "ordered-numeral-concatenation-totals",
+      "contained-subarray-total",
+      "progression-subset-sum-intervals",
+      "concatenated-progression-residue",
+      "range-product-residue-profile",
+      "residue-length-maximum-window",
+      "suffix-or-saturation-widths",
+      "subsequence-sum-union-bits"
     ]
   },
   {
@@ -507,7 +560,11 @@
       "threshold-dealer-stopping-policy",
       "right-fusion-distance-total",
       "alternating-dice-finish-race",
-      "one-two-step-finish-law"
+      "one-two-step-finish-law",
+      "two-manhattan-budget-sequences",
+      "circular-residue-destinations",
+      "forward-jump-endpoint-scores",
+      "nearby-pickup-or-fabrication"
     ]
   },
   {
@@ -585,7 +642,10 @@
       "rotating-monochrome-box-intake",
       "fixed-bracket-rating-probabilities",
       "additive-reservation-pricing",
-      "alternating-coupon-repeat-costs"
+      "alternating-coupon-repeat-costs",
+      "repeated-bottle-exchange-plan",
+      "subset-growth-target-time",
+      "fatigue-limited-parallel-work"
     ]
   }
 ]
