@@ -191,7 +191,6 @@
       "smoke-blocked-delivery-tours",
       "maze-diameter-witness",
       "skybridge-stair-index",
-      "fire-shelter-departure",
       "visited-cell-skip-walk",
       "rectangular-hole-survival",
       "compass-arrow-retention",
@@ -252,7 +251,6 @@
       "slime-frontier-growth",
       "slash-fence-regions",
       "retain-k-inland-lakes",
-      "room-switch-illumination",
       "exterior-cheese-melting",
       "monochrome-grid-cycle",
       "thawing-swan-meeting",
@@ -438,7 +436,8 @@
       "regular-polygon-axis-box",
       "cube-shadow-orientation",
       "equispaced-polyline-stops",
-      "lexicographic-garden-coloring"
+      "lexicographic-garden-coloring",
+      "diagonal-rectangle-successor"
     ]
   },
   {
@@ -604,7 +603,8 @@
       "max-monotone-decimal-word",
       "straight-binary-runs",
       "tilted-box-fill",
-      "occupied-rectangle-meeting-home"
+      "occupied-rectangle-meeting-home",
+      "tethered-balloon-ceiling"
     ]
   },
   {

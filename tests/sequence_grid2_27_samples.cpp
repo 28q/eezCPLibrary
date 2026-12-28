@@ -1,3 +1,4 @@
+#include "../daily/algorithm/TetheredBalloonCeiling.hpp"
 #include "../daily/algorithm/FertilePyramidInventory.hpp"
 #include "../daily/algorithm/AxisCornerTriangleCount.hpp"
 #include "../daily/algorithm/OverlayIslandContainment.hpp"
@@ -48,6 +49,19 @@ int main(int argc, char **argv) {
     return 1;
   }
   std::string s = argv[1];
+  if (s == "aoj1190") {
+    std::vector<BalloonAnchor> a(take());
+    for (auto &c : a) {
+      c = {take(), take(), take()};
+    }
+    long double ref;
+    std::cin >> ref;
+    auto z = tethered_balloon_ceiling(a);
+    if (z && std::abs(z->height - ref) < 1e-6L) {
+      std::cout << "OK";
+    }
+    return 0;
+  }
   if (s == "lc2088") {
     auto [u, d] = fertile_pyramid_inventory(bits(mat()));
     std::cout << u + d;

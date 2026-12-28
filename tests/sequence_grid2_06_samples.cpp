@@ -1,3 +1,4 @@
+#include "../daily/algorithm/DiagonalRectangleSuccessor.hpp"
 #include "../daily/algorithm/SelectiveExitBarriers.hpp"
 #include "../daily/algorithm/PrefixEntryBallPushes.hpp"
 #include "../daily/algorithm/RoomSwitchIllumination.hpp"
@@ -24,7 +25,11 @@ int main(int argc, char **argv) {
     return 1;
   }
   std::string id = argv[1];
-  if (id == "cf1365D" || id == "cf2090B") {
+  if (id == "aoj1186") {
+    int h = get(), w = get();
+    auto [u, v] = diagonal_rectangle_successor(h, w);
+    std::cout << u << " " << v;
+  } else if (id == "cf1365D" || id == "cf2090B") {
     int n = get();
     while (n--) {
       int h = get();

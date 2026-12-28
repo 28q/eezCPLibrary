@@ -78,16 +78,16 @@
     ]
   },
   {
-    "id": "fire-shelter-departure",
+    "id": "tethered-balloon-ceiling",
     "family": "grid",
-    "title": "広がる火を避けて避難所へ着ける最遅の出発を求める",
-    "problem": "火は毎分四近傍に広がり、壁を通らない。出発を遅らせてから毎分一歩ずつ避難所へ進む。通常のマスでは火より先に去り、避難所だけ同着を許すとき、最も長く待てる時間を求める。",
-    "result": "到達不可能・有限の最遅時間・任意時間待てる場合を区別。",
-    "path": "daily/algorithm/FireShelterDeparture.hpp",
+    "title": "地面の複数の綱でつながれた気球の最大高度と水平位置を求める",
+    "problem": "平面上の固定点と綱の長さに対し、どの固定点からの三次元距離も綱の長さ以下となる気球の最大高度とその水平位置を求める。",
+    "result": "最適な位置と高度。地面でさえ実現できなければnullopt。",
+    "path": "daily/algorithm/TetheredBalloonCeiling.hpp",
     "aliases": [
-      "LC2258",
-      "Escape the Spreading Fire",
-      "火事 安全地帯 同着待ち時間"
+      "AOJ1190",
+      "Anchored Balloon",
+      "複数の綱 気球 最大高度"
     ]
   },
   {
