@@ -1,0 +1,66 @@
+{
+  "gcj2012r1coutofgas": [
+    {
+      "Input": "3\n1000.000000 2 3\n0.000000 20.500000\n25.000000 1000.000000\n1.00 5.00 9.81\n50.000000 2 2\n0.000000 0.000000\n100000.000000 100.000000\n1.00 1.01\n10000.000000 3 1\n0.000000 0.000000\n10000.000000 0.100000\n10000.100000 100000.000000\n1.00\n",
+      "Output": "Case #1:\n44.7213595\n25.000000\n25.0\nCase #2:\n50000.0\n50000.0\nCase #3:\n10140.974143\n"
+    }
+  ],
+  "gcj2016r1cslides": [
+    {
+      "Input": "3\n5 4\n2 1\n4 20\n",
+      "Output": "Case #1: POSSIBLE\n01001\n00110\n00001\n00101\n00000\nCase #2: POSSIBLE\n01\n00\nCase #3: IMPOSSIBLE\n"
+    }
+  ],
+  "gs2020dbeautyoftree": [
+    {
+      "Input": "3\n8 2 3\n1 1 3 4 4 3 4\n10 3 4\n1 1 1 1 1 1 1 1 1\n4 3 1\n1 2 3\n",
+      "Output": "Case #1: 2.65625\nCase #2: 1.9\nCase #3: 2.875\n"
+    }
+  ],
+  "gs2019ccatchsome": [
+    {
+      "Input": "3\n4 3\n1 2 4 9\n3 3 2 3\n4 3\n1 2 3 4\n1 8 1 8\n6 6\n4 3 3 1 3 10000\n1 2 8 9 5 7\n",
+      "Output": "Case #1: 8\nCase #2: 6\nCase #3: 10028\n"
+    }
+  ],
+  "gs2019fspectatingvillages": [
+    {
+      "Input": "3\n9\n-10 4 -10 8 20 30 -2 -3 7\n1 4\n2 4\n4 3\n9 4\n9 8\n7 5\n6 7\n7 9\n4\n-2 20 20 20\n1 2\n1 3\n1 4\n5\n-5 -10 8 -7 -2\n5 4\n4 3\n3 2\n2 1\n",
+      "Output": "Case #1: 67\nCase #2: 58\nCase #3: 0\n"
+    }
+  ],
+  "gs2022gcutelittlebutterfly": [
+    {
+      "Input": "2\n4 10\n1 1 2\n1 2 2\n2 1 2\n2 2 2\n6 5\n1 1 4\n1 3 1\n3 4 5\n4 3 2\n5 2 1\n3 2 10\n",
+      "Output": "Case #1: 6\nCase #2: 17\n"
+    }
+  ],
+  "gs2022fwatercontainersystem": [
+    {
+      "Input": "2\n1 1\n1\n3 2\n1 2\n1 3\n1\n2\n",
+      "Output": "Case #1: 1\nCase #2: 1\n"
+    },
+    {
+      "Input": "2\n4 4\n1 2\n1 3\n2 4\n3\n3\n3\n3\n5 2\n1 2\n5 3\n3 1\n2 4\n4\n5\n",
+      "Output": "Case #1: 4\nCase #2: 1\n"
+    }
+  ],
+  "gs2017dsightseeing": [
+    {
+      "Input": "4\n4 3 12\n3 2 1\n6 2 2\n1 3 2\n3 2 30\n1 2 27\n3 2 1\n4 1 11\n2 1 2\n4 1 5\n8 2 2\n5 10 5000\n14 27 31\n27 11 44\n30 8 20\n2000 4000 3\n",
+      "Output": "Case #1: 2\nCase #2: 0\nCase #3: IMPOSSIBLE\nCase #4: 4\n"
+    }
+  ],
+  "gs2021btruckdelivery": [
+    {
+      "Input": "2\n7 5\n2 1 2 4\n2 3 7 8\n3 4 6 2\n5 3 9 9\n2 6 1 5\n7 1 5 7\n5 10\n5 8\n4 1\n6 1\n7 6\n3 2\n1 2 2 10\n3 2 3 5\n3 2\n3 3\n",
+      "Output": "Case #1: 1 4 0 5 7\nCase #2: 10 5\n"
+    }
+  ],
+  "gs2021fgraphtravel": [
+    {
+      "Input": "3\n4 3 3\n1 3 1\n1 1 1\n2 4 1\n2 3 1\n0 1\n1 2\n2 3\n4 5 3\n1 3 1\n1 1 1\n2 4 1\n2 3 1\n0 1\n1 2\n2 3\n3 0\n0 2\n4 1 2\n0 4 1\n0 4 1\n0 4 2\n0 4 2\n0 1\n",
+      "Output": "Case #1: 4\nCase #2: 8\nCase #3: 4\n"
+    }
+  ]
+}

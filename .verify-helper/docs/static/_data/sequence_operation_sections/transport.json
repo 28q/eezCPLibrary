@@ -125,7 +125,23 @@
       "subtree-depth-rearrangeable-station-labels",
       "centers-of-all-rooted-depot-subtrees",
       "maximum-disjoint-whole-depot-subtrees",
-      "root-shortcut-coverage-within-two-hops"
+      "root-shortcut-coverage-within-two-hops",
+      "conditional-tree-cycle-length-between-terminals",
+      "smallest-diameter-network-with-given-leaves",
+      "radius-limited-service-forest-cuts",
+      "prune-to-uniform-leaf-depth",
+      "one-reattachment-daily-leaf-distance",
+      "two-pass-tree-painting-tour",
+      "tree-paths-with-one-inspection-stop",
+      "nearest-compatible-upstream-stations",
+      "one-way-class-downgrade-counts",
+      "far-neighbor-connectivity-profile",
+      "uniform-layer-branching-depot-center",
+      "tree-road-colors-with-exempt-stations",
+      "prefix-fare-covered-by-route-credit",
+      "two-stride-ancestor-painting-expectation",
+      "signed-neighborhood-lighthouse-benefit",
+      "threshold-truck-tolls-on-root-road"
     ]
   },
   {
@@ -166,7 +182,9 @@
       "turnaround-two-depot-train-stocks",
       "cyclic-group-capacity-rides",
       "priority-prefix-service-lineup",
-      "last-uninvited-group-dispatch"
+      "last-uninvited-group-dispatch",
+      "scheduled-corridor-sightseeing",
+      "overnight-only-scheduled-transfers"
     ]
   },
   {
@@ -226,7 +244,11 @@
       "concave-fare-reassignment-loss",
       "circular-capacity-unit-handoff-loss",
       "minimum-total-minimax-freight-pairing",
-      "spacetime-one-shot-pickups"
+      "spacetime-one-shot-pickups",
+      "shared-continuous-charger-runtime",
+      "work-to-pay-directed-itinerary",
+      "origin-only-color-outfit-visits",
+      "level-equalizing-water-containers"
     ]
   },
   {
@@ -255,7 +277,8 @@
       "adversarial-prize-erasure-tree-descent",
       "alternating-tree-path-median-game",
       "leashed-pair-required-tree-tour",
-      "alternating-monotone-marble-game"
+      "alternating-monotone-marble-game",
+      "terminating-one-offset-itinerary-edits"
     ]
   },
   {
@@ -362,7 +385,15 @@
       "mutual-reach-depot-installations",
       "single-company-connectivity-query-counts",
       "fewest-successor-edits-for-one-root",
-      "shortest-cycle-of-overlapping-route-masks"
+      "shortest-cycle-of-overlapping-route-masks",
+      "spanning-network-with-unit-price-upgrades",
+      "cycle-with-least-bottleneck-edge",
+      "common-acyclic-road-augmentations",
+      "zero-fare-interchange-zone-matrix",
+      "complete-directions-without-road-cycles",
+      "retire-single-ring-road-minimize-diameter",
+      "construct-exact-sliding-route-count",
+      "score-window-connected-road-openings"
     ]
   },
   {
@@ -446,7 +477,22 @@
       "cyclic-journey-counts-with-sparse-exits",
       "earliest-arrivals-backward-time-flights",
       "minimum-reversals-cost-to-orient-ring",
-      "all-pairs-journey-totals-after-retirements"
+      "all-pairs-journey-totals-after-retirements",
+      "bounded-length-collective-inspection-walks",
+      "lowest-station-threshold-for-long-walk",
+      "three-edge-journey-station-score",
+      "maximum-route-label-multiplicity",
+      "last-departure-during-transit-blackout",
+      "partition-road-edges-into-two-hop-trips",
+      "budgeted-dag-showplace-itinerary",
+      "meeting-on-separate-road-systems",
+      "strictly-positive-energy-route",
+      "road-cost-plus-largest-station-fee",
+      "highest-single-toll-with-trip-budget",
+      "best-additional-service-depot",
+      "bounded-free-rides-with-intermediate-stop-rules",
+      "different-initial-word-transfer-route",
+      "route-excluding-every-shortest-road"
     ]
   },
   {
@@ -487,7 +533,11 @@
       "no-passing-constant-cruise-speed",
       "equal-arrival-no-wait-dag-meeting",
       "alternating-expanding-phase-particle-removals",
-      "moving-lane-frontline-observation"
+      "moving-lane-frontline-observation",
+      "jump-and-slide-depth-itinerary",
+      "no-passing-downhill-arrival",
+      "descending-stops-with-turn-energy",
+      "interchange-elevators-with-transfer-penalty"
     ]
   }
 ]
