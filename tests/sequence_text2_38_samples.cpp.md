@@ -96,7 +96,15 @@ data:
     #line 9 \"daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp\"\n#include <optional>\n\
     #include <span>\n#line 12 \"daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp\"\
     \n#include <string>\n#line 16 \"daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp\"\
-    \nnamespace eez::daily {\ninline std::string advance_leftmost_lucky_digit_rewrite(std::string\
+    \nnamespace eez::daily {\n// A fixed contest format, not an HTML renderer or sanitizer.\n\
+    inline std::string decode_six_named_byte_references(std::string_view text){\n\
+    \    constexpr std::array<std::string_view,6> source{\"&quot;\",\"&apos;\",\"\
+    &amp;\",\"&gt;\",\"&lt;\",\"&frasl;\"};\n    constexpr char dest[6]={char(34),char(39),'&','>','<','/'};\n\
+    \    std::string result;result.reserve(text.size());\n    for(std::size_t i=0;i<text.size();){\n\
+    \        bool match=false;\n        if(text[i]=='&'){\n            for(std::size_t\
+    \ j=0;j<source.size();++j){\n                if(text.substr(i,source[j].size())==source[j]){result+=dest[j];i+=source[j].size();match=true;break;}\n\
+    \            }\n        }\n        if(!match)result+=text[i++];\n    }\n    return\
+    \ result;\n}\n\ninline std::string advance_leftmost_lucky_digit_rewrite(std::string\
     \ s,std::uint64_t k){\n    if(s.find_first_not_of(\"0123456789\")!=s.npos)throw\
     \ std::invalid_argument(\"decimal\");\n    for(std::size_t i=0;k&&i+1<s.size();++i){if(s[i]!='4'||s[i+1]!='7')continue;bool\
     \ even=i%2==0;\n        bool loop=even?(i+2<s.size()&&s[i+2]=='7'):(i&&s[i-1]=='4');if(!loop||k%2)s[even?i+1:i]=even?'4':'7';if(loop)break;--k;\n\
@@ -168,7 +176,8 @@ data:
     \ s;\n}\n} // namespace eez::daily\n#line 2 \"tests/sequence_text2_38_samples.cpp\"\
     \n#include <iostream>\nusing namespace eez::daily;using S=std::string;using Z=std::size_t;\n\
     int main(int argc,char**argv){if(argc!=2)return 2;S op=argv[1],s,t;Z n,k;\nif(op==\"\
-    CF121B\"){std::uint64_t z;std::cin>>n>>z>>s;std::cout<<advance_leftmost_lucky_digit_rewrite(s,z);}\n\
+    LC1410\"){std::getline(std::cin,s);std::cout<<decode_six_named_byte_references(s);}\n\
+    else if(op==\"CF121B\"){std::uint64_t z;std::cin>>n>>z>>s;std::cout<<advance_leftmost_lucky_digit_rewrite(s,z);}\n\
     else if(op==\"CF137E\"){std::cin>>s;auto [l,c]=longest_vowel_limited_factor_count(s);if(l)std::cout<<l<<'\
     \ '<<c;else std::cout<<\"No solution\";}\nelse if(op==\"CF95A\"){std::cin>>n;std::vector<S>w(n);for(auto&\
     \ v:w)std::cin>>v;char c;std::cin>>s>>c;std::cout<<recolor_original_forbidden_letter_coverage(s,w,c);}\n\
@@ -192,7 +201,9 @@ data:
 
     int main(int argc,char**argv){if(argc!=2)return 2;S op=argv[1],s,t;Z n,k;
 
-    if(op=="CF121B"){std::uint64_t z;std::cin>>n>>z>>s;std::cout<<advance_leftmost_lucky_digit_rewrite(s,z);}
+    if(op=="LC1410"){std::getline(std::cin,s);std::cout<<decode_six_named_byte_references(s);}
+
+    else if(op=="CF121B"){std::uint64_t z;std::cin>>n>>z>>s;std::cout<<advance_leftmost_lucky_digit_rewrite(s,z);}
 
     else if(op=="CF137E"){std::cin>>s;auto [l,c]=longest_vowel_limited_factor_count(s);if(l)std::cout<<l<<''
     ''<<c;else std::cout<<"No solution";}
@@ -230,7 +241,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_text2_38_samples.cpp
   requiredBy: []
-  timestamp: '2026-12-27 18:13:23+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_text2_38_samples.cpp

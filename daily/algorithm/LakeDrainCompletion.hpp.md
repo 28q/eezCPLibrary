@@ -6,6 +6,9 @@ data:
     title: daily/algorithm/detail/TransportTree.hpp
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_64.cpp
+    title: tests/sequence_transforms/range2_64.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/batch06.cpp
     title: tests/sequence_transport/batch06.cpp
   _extendedVerifiedWith: []
@@ -89,6 +92,7 @@ data:
   isVerificationFile: false
   path: daily/algorithm/LakeDrainCompletion.hpp
   requiredBy:
+  - tests/sequence_transforms/range2_64.cpp
   - tests/sequence_transport/batch06.cpp
   timestamp: '2026-12-25 02:28:04+09:00'
   verificationStatus: LIBRARY_NO_TESTS

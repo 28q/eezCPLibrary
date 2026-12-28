@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/algorithm/CommonDivisorTreeTrip.hpp
+    title: "\u540C\u3058\u7D04\u6570\u304C\u5168\u99C5\u306B\u901A\u308B\u6700\u9577\
+      \u306E\u6728\u4E0A\u884C\u7A0B"
   - icon: ':heavy_check_mark:'
     path: daily/math/CoprimeRectangleCounter.hpp
     title: "\u4E8C\u3064\u306E\u6574\u6570\u533A\u9593\u306E\u4E92\u3044\u306B\u7D20\
@@ -12,6 +16,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_math_fundamentals.cpp
     title: tests/daily_math_fundamentals.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_41.cpp
+    title: tests/sequence_transport/batch2_41.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_41.cpp
+    title: tests/sequence_transport/official2_41.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
@@ -92,9 +102,12 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeSieve.hpp
   requiredBy:
+  - daily/algorithm/CommonDivisorTreeTrip.hpp
   - daily/math/CoprimeRectangleCounter.hpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
+  - tests/sequence_transport/official2_41.cpp
+  - tests/sequence_transport/batch2_41.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

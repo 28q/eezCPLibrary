@@ -105,6 +105,8 @@ title: "\u7981\u6B62\u30EC\u30B7\u30D4\u3092\u907F\u3051\u3066\u5168\u54E1\u306E
 
 長さ $P$ の二択レシピについて、各客の希望ビット列と販売不可の完全なレシピを与える。客の希望と異なる座標ごとに不満が1増える。 禁止されていない最小不満のレシピと不満総数を返す。同値なら辞書順最小。全候補禁止なら解なし。
 
+カタログでは同じ契約を二度数えず、[禁止候補を避けて不満総数が最小の二進語を作る](../string/WordRepetitionAndSelection.hpp.html#text-unlisted-binary-preference-optimum) に統合している。このページと既存APIは今まで通り利用できる。
+
 ## API
 
 `forbidden_drink_preferences(width,wishes,forbidden)`。明示したビット語のみ、長さ1000まで・禁止語の総長200万まで。

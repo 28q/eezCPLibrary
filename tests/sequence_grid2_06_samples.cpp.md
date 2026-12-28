@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn:
   - icon: ':warning:'
+    path: daily/algorithm/DiagonalRectangleSuccessor.hpp
+    title: "\u5BFE\u89D2\u7DDA\u9577\u3068\u9AD8\u3055\u306E\u9806\u3067\u6A2A\u9577\
+      \u6574\u6570\u9577\u65B9\u5F62\u306E\u76F4\u5F8C\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/ExteriorCheeseMelting.hpp
     title: "\u5916\u6C17\u306B\u4E8C\u8FBA\u4EE5\u4E0A\u89E6\u308C\u305F\u30C1\u30FC\
       \u30BA\u3092\u540C\u6642\u306B\u878D\u304B\u3059"
@@ -40,18 +44,21 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/algorithm/SelectiveExitBarriers.hpp: line 3: #pragma once found in a non-first\
-    \ line\n"
-  code: "#include \"../daily/algorithm/SelectiveExitBarriers.hpp\"\n#include \"../daily/algorithm/PrefixEntryBallPushes.hpp\"\
+    \ daily/algorithm/DiagonalRectangleSuccessor.hpp: line 3: #pragma once found in\
+    \ a non-first line\n"
+  code: "#include \"../daily/algorithm/DiagonalRectangleSuccessor.hpp\"\n#include\
+    \ \"../daily/algorithm/SelectiveExitBarriers.hpp\"\n#include \"../daily/algorithm/PrefixEntryBallPushes.hpp\"\
     \n#include \"../daily/algorithm/RoomSwitchIllumination.hpp\"\n#include \"../daily/algorithm/ExteriorCheeseMelting.hpp\"\
     \n#include \"../daily/algorithm/OrbitingRainClouds.hpp\"\n#include <iostream>\n\
     using namespace eez::daily::board;\nnamespace {\nint get() {\n  int x;\n  std::cin\
     \ >> x;\n  return x;\n}\nBits read(int h) {\n  Bits g(h);\n  for (auto &row :\
     \ g) {\n    std::cin >> row;\n  }\n  return g;\n}\n} // namespace\nint main(int\
     \ argc, char **argv) {\n  if (argc != 2) {\n    return 1;\n  }\n  std::string\
-    \ id = argv[1];\n  if (id == \"cf1365D\" || id == \"cf2090B\") {\n    int n =\
-    \ get();\n    while (n--) {\n      int h = get();\n      get();\n      auto g\
-    \ = read(h);\n      bool ok =\n          id == \"cf1365D\" ? bool(selective_exit_barriers(g))\
+    \ id = argv[1];\n  if (id == \"aoj1186\") {\n    int h = get(), w = get();\n \
+    \   auto [u, v] = diagonal_rectangle_successor(h, w);\n    std::cout << u << \"\
+    \ \" << v;\n  } else if (id == \"cf1365D\" || id == \"cf2090B\") {\n    int n\
+    \ = get();\n    while (n--) {\n      int h = get();\n      get();\n      auto\
+    \ g = read(h);\n      bool ok =\n          id == \"cf1365D\" ? bool(selective_exit_barriers(g))\
     \ : bool(prefix_entry_ball_pushes(g));\n      std::cout << (ok ? \"YES\" : \"\
     NO\") << ' ';\n    }\n  } else if (id == \"boj2638\") {\n    int h = get(), w\
     \ = get();\n    Bits g(h, std::string(w, '0'));\n    for (auto &row : g) {\n \
@@ -75,6 +82,7 @@ data:
     \ : out.lit) {\n      cnt += int(std::count(row.begin(), row.end(), '1'));\n \
     \   }\n    std::cout << cnt;\n  } else {\n    return 2;\n  }\n}\n"
   dependsOn:
+  - daily/algorithm/DiagonalRectangleSuccessor.hpp
   - daily/algorithm/SelectiveExitBarriers.hpp
   - daily/algorithm/PrefixEntryBallPushes.hpp
   - daily/algorithm/RoomSwitchIllumination.hpp
@@ -83,7 +91,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_grid2_06_samples.cpp
   requiredBy: []
-  timestamp: '2026-12-27 02:30:04+09:00'
+  timestamp: '2026-12-28 18:03:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_grid2_06_samples.cpp

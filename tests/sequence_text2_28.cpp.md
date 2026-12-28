@@ -16,7 +16,19 @@ data:
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
     #include <limits>\n#include <iterator>\n#include <map>\n#include <optional>\n\
     #include <set>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\nnamespace eez::daily {\ninline std::array<std::uint32_t,26>\
+    #include <utility>\n#include <vector>\nnamespace eez::daily {\ninline std::optional<std::string>\
+    \ largest_divisible_decimal_palindrome(int n,int k){\n    if(n<1||n>1000000||k<1||k>100000)throw\
+    \ std::invalid_argument(\"palindrome digit count or modulus\");\n    int h=(n+1)/2;\n\
+    \    if(std::int64_t(h+1)*k>16000000)throw std::length_error(\"palindrome remainder\
+    \ table limit\");\n    std::vector<int> p(n,1%k),weight(h);for(int i=1;i<n;++i)p[i]=(10*p[i-1])%k;\n\
+    \    for(int i=0;i<h;++i)weight[i]=(p[n-1-i]+(i==n-1-i?0:p[i]))%k;\n    std::vector<unsigned\
+    \ char> ok(std::size_t(h+1)*k);\n    auto index=[&](int i,int rem){return std::size_t(i)*k+rem;};\n\
+    \    ok[index(h,0)]=1;\n    for(int i=h-1;i>=0;--i){\n        for(int r=0;r<k;++r)if(ok[index(i+1,r)]){\n\
+    \            for(int digit=int(i==0);digit<=9;++digit)ok[index(i,(r+digit*weight[i])%k)]=1;\n\
+    \        }\n    }\n    if(!ok[0])return std::nullopt;\n    std::string result(n,'0');int\
+    \ need=0;\n    for(int i=0;i<h;++i){\n        for(int digit=9;digit>=int(i==0);--digit){\n\
+    \            int rem=(need+k-digit*weight[i]%k)%k;\n            if(ok[index(i+1,rem)]){result[i]=result[n-1-i]=char('0'+digit);need=rem;break;}\n\
+    \        }\n    }\n    return result;\n}\n\ninline std::array<std::uint32_t,26>\
     \ cyclic_successor_expansion_histogram(std::string_view s,std::uint64_t rounds,const\
     \ std::array<unsigned,26>& widths,std::uint32_t mod=1000000007){\n    using V=std::array<std::uint32_t,26>;using\
     \ M=std::array<V,26>;using U=std::uint64_t;if(!mod)throw std::invalid_argument(\"\
@@ -173,8 +185,13 @@ data:
     \ p;do{if(std::equal(bag.begin(),bag.end(),bag.rbegin()))p.push_back(bag);}while(std::next_permutation(bag.begin(),bag.end()));\n\
     \            words(\"abc\",int(n),[&](S t){if(t.size()!=n)return;auto it=std::upper_bound(p.begin(),p.end(),t);std::optional<S>\
     \ target;if(it!=p.end())target=*it;assert(least_palindromic_bag_above_target(bag,t)==target);++checks;});});}\n\
-    }\nint main(){small();assert(!minimize_segment_replace_swap_reverse(\"a\",\"\"\
-    )&&!first_mark_round_covering_substrings(0,{},1));bool threw=false;try{ThreeKeyDisplayIndex\
+    }\nstatic void divisible_palindrome_oracle(){\n    int first=1;for(int n=1;n<=5;++n){\n\
+    \        std::array<std::optional<S>,81> best;\n        for(int x=first;x<10*first;++x){S\
+    \ s=std::to_string(x);if(!std::equal(s.begin(),s.end(),s.rbegin()))continue;for(int\
+    \ k=1;k<=80;++k)if(x%k==0)best[k]=s;}\n        for(int k=1;k<=80;++k){assert(largest_divisible_decimal_palindrome(n,k)==best[k]);++checks;}first*=10;\n\
+    \    }\n    auto big=largest_divisible_decimal_palindrome(100000,9);assert(big&&*big==S(100000,'9'));++checks;\n\
+    }\nint main(){divisible_palindrome_oracle();small();assert(!minimize_segment_replace_swap_reverse(\"\
+    a\",\"\")&&!first_mark_round_covering_substrings(0,{},1));bool threw=false;try{ThreeKeyDisplayIndex\
     \ x(\"a\"+S(64,'#'));}catch(const std::length_error&){threw=true;}assert(threw);std::cout<<checks<<\"\
     \ independent checks\\n\";}\n"
   code: "#include \"../daily/string/WordMorphismsAndCutProfiles.hpp\"\n#include <cassert>\n\
@@ -230,8 +247,13 @@ data:
     \ p;do{if(std::equal(bag.begin(),bag.end(),bag.rbegin()))p.push_back(bag);}while(std::next_permutation(bag.begin(),bag.end()));\n\
     \            words(\"abc\",int(n),[&](S t){if(t.size()!=n)return;auto it=std::upper_bound(p.begin(),p.end(),t);std::optional<S>\
     \ target;if(it!=p.end())target=*it;assert(least_palindromic_bag_above_target(bag,t)==target);++checks;});});}\n\
-    }\nint main(){small();assert(!minimize_segment_replace_swap_reverse(\"a\",\"\"\
-    )&&!first_mark_round_covering_substrings(0,{},1));bool threw=false;try{ThreeKeyDisplayIndex\
+    }\nstatic void divisible_palindrome_oracle(){\n    int first=1;for(int n=1;n<=5;++n){\n\
+    \        std::array<std::optional<S>,81> best;\n        for(int x=first;x<10*first;++x){S\
+    \ s=std::to_string(x);if(!std::equal(s.begin(),s.end(),s.rbegin()))continue;for(int\
+    \ k=1;k<=80;++k)if(x%k==0)best[k]=s;}\n        for(int k=1;k<=80;++k){assert(largest_divisible_decimal_palindrome(n,k)==best[k]);++checks;}first*=10;\n\
+    \    }\n    auto big=largest_divisible_decimal_palindrome(100000,9);assert(big&&*big==S(100000,'9'));++checks;\n\
+    }\nint main(){divisible_palindrome_oracle();small();assert(!minimize_segment_replace_swap_reverse(\"\
+    a\",\"\")&&!first_mark_round_covering_substrings(0,{},1));bool threw=false;try{ThreeKeyDisplayIndex\
     \ x(\"a\"+S(64,'#'));}catch(const std::length_error&){threw=true;}assert(threw);std::cout<<checks<<\"\
     \ independent checks\\n\";}\n"
   dependsOn:
@@ -239,7 +261,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_text2_28.cpp
   requiredBy: []
-  timestamp: '2026-12-27 17:25:41+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_text2_28.cpp

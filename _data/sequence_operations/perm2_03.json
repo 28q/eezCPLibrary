@@ -237,17 +237,17 @@
     ]
   },
   {
-    "id": "adjacent-triple-right-rotation-sort",
+    "id": "permutation-cycle-coloring-game",
     "family": "perm",
-    "title": "隣接3項の右回転だけで整列",
-    "problem": "整数列 A が与えられる。連続する3項だけを右へ単位回転できるとき、昇順に整列可能か判定し、操作例を構成する。",
-    "result": "各回の左端位置、または不可の nullopt。手数上限は既定10000000、超過は length_error。最短保証なし。",
-    "path": "daily/algorithm/PermutationLocalOperationPlans.hpp",
-    "anchor": "adjacent-triple-right-rotation-sort",
+    "title": "同色交換で置換整列できる着色をめぐる二人ゲーム",
+    "problem": "置換PとKが与えられる。各手番で未着色の1〜K要素を一色に塗る。最終状態を同色任意交換で整列できれば先手勝ち、できなければ後手勝ち。両者最善の勝者を求める。",
+    "result": "先手勝利なら true。1≤K≤20。",
+    "path": "daily/algorithm/PermutationCycleColoringGame.hpp",
+    "anchor": "permutation-cycle-coloring-game",
     "aliases": [
-      "cyclic shifts sorting adjacent triple rotate right",
-      "連続3要素 回転 右 整列",
-      "CF1374F"
+      "permutation coloring game monochromatic cycles same color swap",
+      "置換 サイクル 着色 二人ゲーム 勝者",
+      "CF2276F"
     ]
   },
   {

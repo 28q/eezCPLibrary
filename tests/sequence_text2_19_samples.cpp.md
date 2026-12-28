@@ -96,7 +96,16 @@ data:
     \ 11 \"daily/string/BoundariesAndLetterWindows.hpp\"\n#include <map>\n#include\
     \ <optional>\n#line 14 \"daily/string/BoundariesAndLetterWindows.hpp\"\n#include\
     \ <string>\n#line 18 \"daily/string/BoundariesAndLetterWindows.hpp\"\nnamespace\
-    \ eez::daily {\ninline std::pair<std::size_t,std::size_t> shortest_after_matching_end_run_erasures(std::string_view\
+    \ eez::daily {\n\n// Return input positions, not byte values. A same-byte cross\
+    \ swap is legal.\ninline std::optional<std::pair<std::size_t,std::size_t>> one_cross_swap_balancing_alphabets(\n\
+    \        std::string_view a,std::string_view b) {\n    std::array<std::size_t,256>\
+    \ ac{},bc{},ai{},bi{};\n    int ad=0,bd=0;\n    for(std::size_t i=0;i<a.size();++i){unsigned\
+    \ char x=a[i];if(!ac[x]++){ai[x]=i;++ad;}}\n    for(std::size_t i=0;i<b.size();++i){unsigned\
+    \ char x=b[i];if(!bc[x]++){bi[x]=i;++bd;}}\n    for(unsigned x=0;x<256;++x) if(ac[x])\
+    \ {\n        for(unsigned y=0;y<256;++y) if(bc[y]) {\n            bool ok=x==y\
+    \ ? ad==bd : ad-int(ac[x]==1)+int(!ac[y])==bd-int(bc[y]==1)+int(!bc[x]);\n   \
+    \         if(ok)return std::pair{ai[x],bi[y]};\n        }\n    }\n    return std::nullopt;\n\
+    }\ninline std::pair<std::size_t,std::size_t> shortest_after_matching_end_run_erasures(std::string_view\
     \ s){\n    std::size_t l=0,r=s.size();while(r-l>=2&&s[l]==s[r-1]){\n        char\
     \ c=s[l];while(l<r&&s[l]==c)++l;\n        while(l<r&&s[r-1]==c)--r;\n    }return\
     \ {l,r};\n}\ninline std::optional<std::pair<std::size_t,std::size_t>> largest_fragment_among_k_pieces(std::string_view\
@@ -176,7 +185,8 @@ data:
     #include <iostream>\nusing namespace eez::daily;\nint main(int argc,char**argv){\n\
     \    if(argc!=2)return 2;\n    std::string op=argv[1],s,p;std::size_t k;auto read=[](){std::size_t\
     \ n;std::cin>>n;std::vector<std::string> w(n);for(auto& v:w)std::cin>>v;return\
-    \ w;};\n    if(op==\"lc2306\"){std::cout<<count_legal_initial_swap_name_pairs(read());}\n\
+    \ w;};\n    if(op==\"LC2531\"){std::string a,b;std::cin>>a>>b;std::cout<<(one_cross_swap_balancing_alphabets(a,b)?\"\
+    true\":\"false\");}\n    else if(op==\"lc2306\"){std::cout<<count_legal_initial_swap_name_pairs(read());}\n\
     \    else if(op==\"lc3093\"){LongestSuffixDictionaryChoice choice(read());auto\
     \ q=read();for(std::size_t i=0;i<q.size();++i){if(i)std::cout<<' ';std::cout<<*choice.choose(q[i]);}}\n\
     \    else{std::cin>>s;\n        if(op==\"lc1750\"){auto [l,r]=shortest_after_matching_end_run_erasures(s);std::cout<<r-l;}\n\
@@ -193,7 +203,8 @@ data:
     using namespace eez::daily;\nint main(int argc,char**argv){\n    if(argc!=2)return\
     \ 2;\n    std::string op=argv[1],s,p;std::size_t k;auto read=[](){std::size_t\
     \ n;std::cin>>n;std::vector<std::string> w(n);for(auto& v:w)std::cin>>v;return\
-    \ w;};\n    if(op==\"lc2306\"){std::cout<<count_legal_initial_swap_name_pairs(read());}\n\
+    \ w;};\n    if(op==\"LC2531\"){std::string a,b;std::cin>>a>>b;std::cout<<(one_cross_swap_balancing_alphabets(a,b)?\"\
+    true\":\"false\");}\n    else if(op==\"lc2306\"){std::cout<<count_legal_initial_swap_name_pairs(read());}\n\
     \    else if(op==\"lc3093\"){LongestSuffixDictionaryChoice choice(read());auto\
     \ q=read();for(std::size_t i=0;i<q.size();++i){if(i)std::cout<<' ';std::cout<<*choice.choose(q[i]);}}\n\
     \    else{std::cin>>s;\n        if(op==\"lc1750\"){auto [l,r]=shortest_after_matching_end_run_erasures(s);std::cout<<r-l;}\n\
@@ -213,7 +224,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_text2_19_samples.cpp
   requiredBy: []
-  timestamp: '2026-12-27 03:10:17+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_text2_19_samples.cpp

@@ -17,9 +17,17 @@ data:
     title: "\u8907\u6570\u99C5\u3092\u901A\u884C\u6B62\u3081\u306B\u3057\u305F\u6728\
       \u3067\u306E\u6700\u9060\u884C\u7A0B"
   - icon: ':warning:'
+    path: daily/algorithm/GrowingTreeDoubleCentroidDeficit.hpp
+    title: "\u65B0\u99C5\u8FFD\u52A0\u306E\u5404\u6BB5\u968E\u3067\u4E8C\u91CD\u5FC3\
+      \u306B\u3059\u308B\u305F\u3081\u306E\u6700\u5C11\u5897\u8A2D\u6570"
+  - icon: ':warning:'
     path: daily/algorithm/MonochromeLeafTreeRegions.hpp
     title: "\u672B\u7AEF\u99C5\u304C\u3059\u3079\u3066\u540C\u3058\u8272\u306E\u9023\
       \u7D50\u306A\u6A39\u72B6\u8DEF\u7DDA\u533A"
+  - icon: ':warning:'
+    path: daily/algorithm/RootShortcutEccentricityProfile.hpp
+    title: "\u8FFD\u52A0\u8DEF\u306E\u6240\u8981\u6642\u9593\u3054\u3068\u306B\u8D77\
+      \u70B9\u304B\u3089\u306E\u6700\u5927\u8DDD\u96E2\u3092\u6700\u5C0F\u5316"
   - icon: ':warning:'
     path: daily/algorithm/SameGenerationAncestorCohorts.hpp
     title: "\u540C\u3058\u4E16\u4EE3\u3067\u6307\u5B9A\u4EE3\u6570\u306E\u7956\u5148\
@@ -28,6 +36,10 @@ data:
     path: daily/algorithm/SameLineTerminalDistanceTotals.hpp
     title: "\u540C\u4E00\u8DEF\u7DDA\u30B0\u30EB\u30FC\u30D7\u306E\u99C5\u5BFE\u8DDD\
       \u96E2\u3092\u8272\u3054\u3068\u306B\u5408\u8A08"
+  - icon: ':warning:'
+    path: daily/algorithm/TwiceTraversableTreeRewards.hpp
+    title: "\u5BC4\u308A\u9053\u3067\u5831\u916C\u3092\u56DE\u53CE\u3067\u304D\u308B\
+      \u6728\u306E\u4E8C\u99C5\u9593\u306E\u6700\u5927\u5229\u76CA"
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_28.cpp
     title: tests/sequence_transport/batch2_28.cpp
@@ -41,6 +53,9 @@ data:
     path: tests/sequence_transport/batch2_35.cpp
     title: tests/sequence_transport/batch2_35.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_41.cpp
+    title: tests/sequence_transport/batch2_41.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_28.cpp
     title: tests/sequence_transport/official2_28.cpp
   - icon: ':warning:'
@@ -52,6 +67,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_35.cpp
     title: tests/sequence_transport/official2_35.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_41.cpp
+    title: tests/sequence_transport/official2_41.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -121,12 +139,17 @@ data:
   path: daily/algorithm/detail/TransportRootIndex.hpp
   requiredBy:
   - daily/algorithm/FarthestTourAfterStationExclusions.hpp
+  - daily/algorithm/TwiceTraversableTreeRewards.hpp
   - daily/algorithm/ConditionalTreeCycleLength.hpp
   - daily/algorithm/SameGenerationAncestorCohorts.hpp
   - daily/algorithm/SameLineTerminalDistanceTotals.hpp
   - daily/algorithm/MonochromeLeafTreeRegions.hpp
+  - daily/algorithm/GrowingTreeDoubleCentroidDeficit.hpp
+  - daily/algorithm/RootShortcutEccentricityProfile.hpp
   - tests/sequence_transport/official2_35.cpp
+  - tests/sequence_transport/official2_41.cpp
   - tests/sequence_transport/batch2_30.cpp
+  - tests/sequence_transport/batch2_41.cpp
   - tests/sequence_transport/batch2_29.cpp
   - tests/sequence_transport/batch2_28.cpp
   - tests/sequence_transport/official2_28.cpp

@@ -44,6 +44,11 @@ data:
     path: daily/algorithm/StrictGridPeakSearch.hpp
     title: "\u96A3\u63A5\u5024\u304C\u7570\u306A\u308B\u76E4\u304B\u3089\u4E00\u3064\
       \u306E\u53B3\u5BC6\u30D4\u30FC\u30AF\u3092\u63A2\u3059"
+  - icon: ':warning:'
+    path: daily/algorithm/TetheredBalloonCeiling.hpp
+    title: "\u5730\u9762\u306E\u8907\u6570\u306E\u7DB1\u3067\u3064\u306A\u304C\u308C\
+      \u305F\u6C17\u7403\u306E\u6700\u5927\u9AD8\u5EA6\u3068\u6C34\u5E73\u4F4D\u7F6E\
+      \u3092\u6C42\u3081\u308B"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
@@ -71,10 +76,10 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/algorithm/FertilePyramidInventory.hpp: line 3: #pragma once found in a\
+    \ daily/algorithm/TetheredBalloonCeiling.hpp: line 3: #pragma once found in a\
     \ non-first line\n"
-  code: "#include \"../daily/algorithm/FertilePyramidInventory.hpp\"\n#include \"\
-    ../daily/algorithm/AxisCornerTriangleCount.hpp\"\n#include \"../daily/algorithm/OverlayIslandContainment.hpp\"\
+  code: "#include \"../daily/algorithm/TetheredBalloonCeiling.hpp\"\n#include \"../daily/algorithm/FertilePyramidInventory.hpp\"\
+    \n#include \"../daily/algorithm/AxisCornerTriangleCount.hpp\"\n#include \"../daily/algorithm/OverlayIslandContainment.hpp\"\
     \n#include \"../daily/algorithm/StrictGridPeakSearch.hpp\"\n#include \"../daily/algorithm/OrderedMatrixRankIndex.hpp\"\
     \n#include \"../daily/algorithm/CatMouseFoodRace.hpp\"\n#include \"../daily/algorithm/FireShelterDeparture.hpp\"\
     \n#include \"../daily/algorithm/StraightArchipelagoSpanning.hpp\"\n#include \"\
@@ -88,7 +93,11 @@ data:
     \  }\n  return b;\n}\nBits rows(int h) {\n  Bits b(h);\n  for (auto &row : b)\
     \ {\n    std::cin >> row;\n  }\n  return b;\n}\nint main(int argc, char **argv)\
     \ {\n  if (argc != 2) {\n    return 1;\n  }\n  std::string s = argv[1];\n  if\
-    \ (s == \"lc2088\") {\n    auto [u, d] = fertile_pyramid_inventory(bits(mat()));\n\
+    \ (s == \"aoj1190\") {\n    std::vector<BalloonAnchor> a(take());\n    for (auto\
+    \ &c : a) {\n      c = {take(), take(), take()};\n    }\n    long double ref;\n\
+    \    std::cin >> ref;\n    auto z = tethered_balloon_ceiling(a);\n    if (z &&\
+    \ std::abs(z->height - ref) < 1e-6L) {\n      std::cout << \"OK\";\n    }\n  \
+    \  return 0;\n  }\n  if (s == \"lc2088\") {\n    auto [u, d] = fertile_pyramid_inventory(bits(mat()));\n\
     \    std::cout << u + d;\n  } else if (s == \"lc3128\") {\n    std::cout << axis_corner_triangle_count(bits(mat()));\n\
     \  } else if (s == \"lc1905\") {\n    auto a = bits(mat()), b = bits(mat());\n\
     \    int ans = 0;\n    for (auto i : overlay_island_containment(a, b)) {\n   \
@@ -120,6 +129,7 @@ data:
     \       q.push_back({r, c});\n        }\n      }\n    }\n    std::cout << city_store_subset_median(p,\
     \ q, k)->first;\n  } else {\n    return 1;\n  }\n}\n"
   dependsOn:
+  - daily/algorithm/TetheredBalloonCeiling.hpp
   - daily/algorithm/FertilePyramidInventory.hpp
   - daily/algorithm/AxisCornerTriangleCount.hpp
   - daily/algorithm/OverlayIslandContainment.hpp
@@ -135,7 +145,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_grid2_27_samples.cpp
   requiredBy: []
-  timestamp: '2026-12-27 17:55:14+09:00'
+  timestamp: '2026-12-28 18:03:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_grid2_27_samples.cpp

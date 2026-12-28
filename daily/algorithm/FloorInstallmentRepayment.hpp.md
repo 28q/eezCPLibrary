@@ -60,6 +60,8 @@ title: "\u6B8B\u9AD8\u306E\u6574\u6570\u5546\u3068\u6700\u4F4E\u984D\u3067\u8FD4
 
 毎日、残りの元本 $R$ から $\max(M,\lfloor R/X\rfloor)$ を返し、完済したら停止する。分母 $X$ は期間を通して同じ正整数。 期限内に完済できる最大の分母、無上限または不可能を求める。
 
+カタログでは同じ契約を二度数えず、[残量に比例する日次引き落としの最大除数を求める](GroupedQuotaRepayment.hpp.html) に統合している。このページと既存APIは今まで通り利用できる。
+
 ## API
 
 `floor_installment_repayment(principal,days,minimum)` は `Kind::finite` と最大の `divisor`、または `unlimited,impossible` を返す。全入力非負64ビット。元本0は無上限。

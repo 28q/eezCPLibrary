@@ -101,7 +101,11 @@
       "LC3844",
       "Longest Almost-Palindromic Substring",
       "1消去で回文となる部分語",
-      "近似回文の最長区間"
+      "近似回文の最長区間",
+      "text-longest-factor-palindromic-after-exactly-one-erasure",
+      "ちょうど一文字消すと回文になる最長の連続区間を求める",
+      "一字削除可能な最長回文区間",
+      "内部の削除を許す回文窓"
     ]
   },
   {

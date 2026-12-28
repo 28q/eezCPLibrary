@@ -16,7 +16,19 @@ data:
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
     #include <limits>\n#include <iterator>\n#include <map>\n#include <optional>\n\
     #include <set>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\nnamespace eez::daily {\ninline std::array<std::uint32_t,26>\
+    #include <utility>\n#include <vector>\nnamespace eez::daily {\ninline std::optional<std::string>\
+    \ largest_divisible_decimal_palindrome(int n,int k){\n    if(n<1||n>1000000||k<1||k>100000)throw\
+    \ std::invalid_argument(\"palindrome digit count or modulus\");\n    int h=(n+1)/2;\n\
+    \    if(std::int64_t(h+1)*k>16000000)throw std::length_error(\"palindrome remainder\
+    \ table limit\");\n    std::vector<int> p(n,1%k),weight(h);for(int i=1;i<n;++i)p[i]=(10*p[i-1])%k;\n\
+    \    for(int i=0;i<h;++i)weight[i]=(p[n-1-i]+(i==n-1-i?0:p[i]))%k;\n    std::vector<unsigned\
+    \ char> ok(std::size_t(h+1)*k);\n    auto index=[&](int i,int rem){return std::size_t(i)*k+rem;};\n\
+    \    ok[index(h,0)]=1;\n    for(int i=h-1;i>=0;--i){\n        for(int r=0;r<k;++r)if(ok[index(i+1,r)]){\n\
+    \            for(int digit=int(i==0);digit<=9;++digit)ok[index(i,(r+digit*weight[i])%k)]=1;\n\
+    \        }\n    }\n    if(!ok[0])return std::nullopt;\n    std::string result(n,'0');int\
+    \ need=0;\n    for(int i=0;i<h;++i){\n        for(int digit=9;digit>=int(i==0);--digit){\n\
+    \            int rem=(need+k-digit*weight[i]%k)%k;\n            if(ok[index(i+1,rem)]){result[i]=result[n-1-i]=char('0'+digit);need=rem;break;}\n\
+    \        }\n    }\n    return result;\n}\n\ninline std::array<std::uint32_t,26>\
     \ cyclic_successor_expansion_histogram(std::string_view s,std::uint64_t rounds,const\
     \ std::array<unsigned,26>& widths,std::uint32_t mod=1000000007){\n    using V=std::array<std::uint32_t,26>;using\
     \ M=std::array<V,26>;using U=std::uint64_t;if(!mod)throw std::invalid_argument(\"\
@@ -121,7 +133,8 @@ data:
     \ finish(std::move(w));}}\n        if(w.empty())return {};\n        ++left[static_cast<unsigned\
     \ char>(w.back())];w.pop_back();}\n}\n}\n#line 2 \"tests/sequence_text2_28_samples.cpp\"\
     \n#include <iostream>\nusing namespace eez::daily;\nint main(int argc,char**argv){if(argc!=2)return\
-    \ 2;std::string op=argv[1],s,t;std::size_t n,r;\nif(op==\"LC3337\"){std::array<unsigned,26>a;std::cin>>s>>r>>n;if(n!=26)return\
+    \ 2;std::string op=argv[1],s,t;std::size_t n,r;\nif(op==\"LC3260\"){int digits,mod;std::cin>>digits>>mod;std::cout<<largest_divisible_decimal_palindrome(digits,mod).value_or(\"\
+    -\");}\nelse if(op==\"LC3337\"){std::array<unsigned,26>a;std::cin>>s>>r>>n;if(n!=26)return\
     \ 4;for(auto& x:a)std::cin>>x;std::uint64_t count=0;for(auto x:cyclic_successor_expansion_histogram(s,r,a))count+=x;std::cout<<count%1000000007;}\n\
     else if(op==\"LC3557\"){std::cin>>s;std::cout<<pack_same_ends_with_length_floor(s).size();}\n\
     else if(op==\"LC3579\"){std::cin>>s>>t;std::cout<<minimize_segment_replace_swap_reverse(s,t)->cost;}\n\
@@ -145,8 +158,10 @@ data:
     int main(int argc,char**argv){if(argc!=2)return 2;std::string op=argv[1],s,t;std::size_t
     n,r;
 
-    if(op=="LC3337"){std::array<unsigned,26>a;std::cin>>s>>r>>n;if(n!=26)return 4;for(auto&
-    x:a)std::cin>>x;std::uint64_t count=0;for(auto x:cyclic_successor_expansion_histogram(s,r,a))count+=x;std::cout<<count%1000000007;}
+    if(op=="LC3260"){int digits,mod;std::cin>>digits>>mod;std::cout<<largest_divisible_decimal_palindrome(digits,mod).value_or("-");}
+
+    else if(op=="LC3337"){std::array<unsigned,26>a;std::cin>>s>>r>>n;if(n!=26)return
+    4;for(auto& x:a)std::cin>>x;std::uint64_t count=0;for(auto x:cyclic_successor_expansion_histogram(s,r,a))count+=x;std::cout<<count%1000000007;}
 
     else if(op=="LC3557"){std::cin>>s;std::cout<<pack_same_ends_with_length_floor(s).size();}
 
@@ -178,7 +193,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_text2_28_samples.cpp
   requiredBy: []
-  timestamp: '2026-12-27 17:25:41+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_text2_28_samples.cpp

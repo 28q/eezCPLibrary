@@ -27,6 +27,10 @@ data:
     title: "\u672A\u78BA\u5B9A\u30BB\u30EB\u3092\u5857\u308A\u96A3\u308A\u5408\u3046\
       \u7570\u8272\u5BFE\u3092\u6700\u5927\u306B\u3059\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/ParallelWindowServicePlan.hpp
+    title: "\u5404\u5229\u7528\u8005\u306E\u6642\u9593\u7A93\u3068\u5FC5\u8981\u91CF\
+      \u3092\u6E80\u305F\u3059\u4E26\u5217\u30B5\u30FC\u30D3\u30B9\u5272\u5F53"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationStructuralOptimization.hpp
     title: "\u30D6\u30ED\u30C3\u30AF\u30FB\u65B9\u5411\u4ED8\u304D\u56DE\u8EE2\u30FB\
       \u30B5\u30A4\u30AF\u30EB\u9078\u629E\u306E\u6700\u9069\u5316"
@@ -43,6 +47,10 @@ data:
     path: daily/algorithm/SignedRowColumnCollection.hpp
     title: "\u8CA0\u306E\u30BB\u30EB\u3067\u4EA4\u5DEE\u305B\u305A\u884C\u3068\u5217\
       \u306E\u548C\u96C6\u5408\u306E\u5F97\u70B9\u3092\u6700\u5927\u5316\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/SimpleTripViaOneRequiredStation.hpp
+    title: "\u4E2D\u9593\u99C5\u3092\u901A\u308B\u91CD\u8907\u306E\u306A\u3044\u4E8C\
+      \u99C5\u9593\u884C\u7A0B\u306E\u53EF\u5426"
   - icon: ':warning:'
     path: daily/algorithm/SingleRoundStockDelivery.hpp
     title: "\u914D\u9054\u3092\u4E2D\u7D99\u305B\u305A1\u30E9\u30A6\u30F3\u30C9\u3067\
@@ -183,6 +191,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/batch04.cpp
     title: tests/sequence_transport/batch04.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_40.cpp
+    title: tests/sequence_transport/batch2_40.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_43.cpp
+    title: tests/sequence_transport/batch2_43.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_40.cpp
+    title: tests/sequence_transport/official2_40.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_43.cpp
+    title: tests/sequence_transport/official2_43.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
@@ -314,8 +334,10 @@ data:
   - daily/algorithm/SingleRoundStockDelivery.hpp
   - daily/algorithm/DownwardCascadeSelection.hpp
   - daily/algorithm/SquaredNeighborLabelFill.hpp
+  - daily/algorithm/ParallelWindowServicePlan.hpp
   - daily/algorithm/SignedRowColumnCollection.hpp
   - daily/algorithm/ExamSeatingLayout.hpp
+  - daily/algorithm/SimpleTripViaOneRequiredStation.hpp
   - daily/algorithm/RectangleTokenAssignments.hpp
   - daily/algorithm/PermutationStructuralOptimization.hpp
   - daily/algorithm/DominoUnitAdditionPlan.hpp
@@ -357,7 +379,11 @@ data:
   - tests/sequence_perm2_04_samples.cpp
   - tests/daily_classic_graph.cpp
   - tests/sequence_grid2_13.cpp
+  - tests/sequence_transport/batch2_40.cpp
+  - tests/sequence_transport/official2_40.cpp
   - tests/sequence_transport/batch04.cpp
+  - tests/sequence_transport/batch2_43.cpp
+  - tests/sequence_transport/official2_43.cpp
   - tests/sequence_text2_12.cpp
   - tests/sequence_grid2_22.cpp
   - tests/sequence_grid2_19_samples.cpp

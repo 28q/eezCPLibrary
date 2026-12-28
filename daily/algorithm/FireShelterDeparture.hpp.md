@@ -73,6 +73,8 @@ title: "\u5E83\u304C\u308B\u706B\u3092\u907F\u3051\u3066\u907F\u96E3\u6240\u3078
 
 火は毎分四近傍に広がり、壁を通らない。出発を遅らせてから毎分一歩ずつ避難所へ進む。通常のマスでは火より先に去り、避難所だけ同着を許すとき、最も長く待てる時間を求める。
 
+カタログでは一般グラフ向けの[共通操作](EscapeBeforeSpread.hpp.html)に統合した。この盤面専用APIと例は従来どおり利用できる。
+
 ## API
 
 `fire_shelter_departure(board,start,shelter)`。.は床、Fは初期火、#は壁。possible=trueでlatestが空なら無制限。

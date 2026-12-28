@@ -1,0 +1,132 @@
+[
+  {
+    "id": "tangent-circle-ring-gaps",
+    "family": "grid",
+    "title": "円の内側に等円の環を作ったときの半径と中心側・外側のすき間面積を求める",
+    "problem": "半径Rの円に、隣同士が接し外周にも内接する同じ円を等間隔にN個配置する。小円の半径、小円に囲まれた部分と外周側に残る部分の面積を求める。",
+    "result": "小円半径と二種類の未被覆面積。",
+    "path": "daily/algorithm/TangentCircleRingGaps.hpp",
+    "aliases": [
+      "UVa10283",
+      "The Kissing Circles",
+      "等円の環 内側面積"
+    ]
+  },
+  {
+    "id": "center-return-billiards",
+    "family": "grid",
+    "title": "長方形台の中央へ戻る反射回数から初速と角度を求める",
+    "problem": "長方形台の中央から第一象限へ球を送り、指定時間後に中央へ戻す。縦壁・横壁での反射回数を与えて発射角、初速、水平・鉛直速度を求める。",
+    "result": "角度（度）、速さ、各軸速度。",
+    "path": "daily/algorithm/CenterReturnBilliards.hpp",
+    "aliases": [
+      "UVa10387",
+      "Billiard",
+      "中央再来 反射回数"
+    ]
+  },
+  {
+    "id": "nested-circular-orbits",
+    "family": "grid",
+    "title": "入れ子の円軌道を持つ全ての天体の位置を時刻ごとに求める",
+    "problem": "親の中心を回る子、その子を回る孫、という円軌道の列を与える。時刻0に各半径が正のx方向を向くとき、指定時刻で各天体の絶対座標を求める。",
+    "result": "中心から各天体までの座標列。距離は絶対値。",
+    "path": "daily/algorithm/NestedCircularOrbits.hpp",
+    "aliases": [
+      "UVa10466",
+      "How Far?",
+      "入れ子の公転 合成軌道"
+    ]
+  },
+  {
+    "id": "colored-shape-overprint",
+    "family": "grid",
+    "title": "円と正方形の混色印刷から指定点のRGBを求める",
+    "problem": "整数座標の着色円・軸平行正方形を重ねる。いずれかの輪郭上は黒、被覆されなければ白、他は内部図形のRGB成分の平均を四捨五入した色を返す。",
+    "result": "照会点のRGB。面積零の図形にも輪郭がある。",
+    "path": "daily/algorithm/ColoredShapeOverprint.hpp",
+    "aliases": [
+      "UVa10823",
+      "Of Circles and Squares",
+      "輪郭優先 RGBブレンド"
+    ]
+  },
+  {
+    "id": "morley-trisector-triangle",
+    "family": "grid",
+    "title": "隣り合う内角三等分線からモーリーの正三角形を構成する",
+    "problem": "非退化な三角形ABCに対し、辺BC,CA,ABの各々に最も近い両端の内角三等分線の交点を順番に求める。",
+    "result": "内側にできる三角形の三頂点。",
+    "path": "daily/algorithm/MorleyTrisectorTriangle.hpp",
+    "aliases": [
+      "UVa11178",
+      "Morley’s Theorem",
+      "モーリー 正三角形"
+    ]
+  },
+  {
+    "id": "congruent-square-sheet-choice",
+    "family": "grid",
+    "title": "同じ大きさの正方形を指定枚数切り出せる最良の原紙を選ぶ",
+    "problem": "候補の長方形原紙から1枚を選び、同じ向きで辺が紙に平行な正方形をK個、重ならずに切り出す。達成可能な最大辺長が最大の原紙と行列配置を求める。",
+    "result": "原紙の0始まり番号、行・列数、辺長の分数。",
+    "path": "daily/algorithm/CongruentSquareSheetChoice.hpp",
+    "aliases": [
+      "UVa11207",
+      "The Easiest Way",
+      "等大の正方形 原紙選択"
+    ]
+  },
+  {
+    "id": "filled-polygon-ink-groups",
+    "family": "grid",
+    "title": "塗りつぶした多角形が作る連結なインク領域を分類する",
+    "problem": "閉じた単純多角形を全て塗りつぶす。頂点接触・辺共有・包含も接続とみなし、各図形が属する黒い連結領域の番号を求める。",
+    "result": "多角形ごとの連結ラベルと領域数。",
+    "path": "daily/algorithm/FilledPolygonInkGroups.hpp",
+    "aliases": [
+      "UVa11665",
+      "Chinese Ink",
+      "塗りつぶし多角形 接触 包含"
+    ]
+  },
+  {
+    "id": "approach-signed-arrow-maze",
+    "family": "grid",
+    "title": "進入方向別の矢印に従う交差点迷路の最短経路を復元する",
+    "problem": "各交差点には進入方位ごとに左折・直進・右折の許可集合がある。入口で指定された方位へ必ず一歩進んでから、出口に到達する最短交差点列を求める。",
+    "result": "入口と出口を含む最短列、到達不能ならnullopt。",
+    "path": "daily/algorithm/ApproachSignedArrowMaze.hpp",
+    "aliases": [
+      "UVa816",
+      "Abbott’s Revenge",
+      "進入方向別の矢印迷路"
+    ]
+  },
+  {
+    "id": "overlapping-square-carpets",
+    "family": "grid",
+    "title": "傷セルだけを重なり可の正方形で覆う最少枚数と配置を求める",
+    "problem": "二値床の1セル全てを覆い、0セルを一度も覆わないよう、軸平行な整数正方形のカーペットを置く。サイズ自由・重複被覆可の最小枚数と一例を求める。",
+    "result": "正方形の左上と辺長からなる最小被覆。",
+    "path": "daily/algorithm/OverlappingSquareCarpets.hpp",
+    "aliases": [
+      "AOJ1128",
+      "Square Carpets",
+      "重複可最小正方形被覆"
+    ]
+  },
+  {
+    "id": "offset-memory-pair-layouts",
+    "family": "grid",
+    "title": "指定相対位置を満たす神経衰弱のペア配置数を求める",
+    "problem": "長方形盤に同じ札の組を並べる。各組の2マスの差が許可された変位またはその逆であるとき、札名の付け替えを同一視した全マスのペア分割数を求める。",
+    "result": "無名ペア配置の正確な個数。",
+    "path": "daily/algorithm/OffsetMemoryPairLayouts.hpp",
+    "aliases": [
+      "AOJ1103",
+      "Board Arrangements for Concentration Games",
+      "神経衰弱 ペア変位"
+    ]
+  }
+]

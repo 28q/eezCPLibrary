@@ -171,6 +171,7 @@ $P$ の 1 区間を同じ長さの任意文字列に書き換え、各文字の�
 - **API:** `equal_end_peel(P)`。`pair<size_t,size_t>`。両端が違う場合は削れず、長さ 1 の同文字列は空にできない。
 - **根拠:** 両端が一致し異なるランなら、片側のランだけを先に尽くすとそこで止まる。両側のランをすべて同時に削る選択が最も短い候補を含む。全体が一つのランで 2 文字以上なら、二つに分割し全削除できる。
 - **計算量:** 時間 $O(N)$、補助領域 $O(1)$。
+- **関連:** [残す長さだけを返す別API](BoundariesAndLetterWindows.hpp.html#text-erase-uniform-pairs-of-end-blocks)。
 
 <a id="delete-unlike-position-pairs"></a>
 

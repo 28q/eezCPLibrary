@@ -110,14 +110,27 @@ data:
     \ i=0;i<source.size();){if(source[i]==target[i]){++i;continue;}\n        auto\
     \ j=i;while(j<source.size()&&source[j]!=target[j])++j;parts.emplace_back(i,j);i=j;\n\
     \    }return parts;\n}\n// [l,r) with one deletion making a palindrome. A longest\
-    \ interval is returned.\ninline std::pair<int,int> longest_factor_palindromic_after_one_erasure(std::string_view\
-    \ s){\n    int n=multiplicity_detail::length(s);std::vector<unsigned char> pal(n+1,1),near(n+1,1),p2(n+1,1),a2(n+1,1);\n\
-    \    std::pair<int,int> best{0,n?1:0};for(int len=2;len<=n;++len){\n        for(int\
-    \ l=0;l<=n-len;++l){int r=l+len-1;bool eq=s[l]==s[r];auto x=eq&&p2[l+1],y=(eq&&a2[l+1])||pal[l]||pal[l+1];p2[l]=x;a2[l]=y;if(y&&len>best.second-best.first)best={l,r+1};}\n\
+    \ interval is returned.\n\ninline std::vector<std::size_t> longest_common_columns_sorting_each_word(std::span<const\
+    \ std::string> rows) {\n    if(rows.empty())return {};\n    const auto n=rows.front().size();\n\
+    \    for(const auto& row:rows) if(row.size()!=n)throw std::invalid_argument(\"\
+    column deletion needs equal-width rows\");\n    if(!n)return {};\n    std::vector<std::size_t>\
+    \ dp(n,1),back(n,n);\n    std::size_t best=0;\n    for(std::size_t i=0;i<n;++i){\n\
+    \        for(std::size_t j=0;j<i;++j){\n            if(dp[j]+1<=dp[i])continue;\n\
+    \            bool ok=true;\n            for(const auto& row:rows)if(static_cast<unsigned\
+    \ char>(row[j])>static_cast<unsigned char>(row[i])){ok=false;break;}\n       \
+    \     if(ok){dp[i]=dp[j]+1;back[i]=j;}\n        }\n        if(dp[i]>dp[best])best=i;\n\
+    \    }\n    std::vector<std::size_t> out;\n    for(auto i=best;i<n;i=back[i])out.push_back(i);\n\
+    \    std::reverse(out.begin(),out.end());return out;\n}\ninline std::pair<int,int>\
+    \ longest_factor_palindromic_after_one_erasure(std::string_view s){\n    int n=multiplicity_detail::length(s);std::vector<unsigned\
+    \ char> pal(n+1,1),near(n+1,1),p2(n+1,1),a2(n+1,1);\n    std::pair<int,int> best{0,n?1:0};for(int\
+    \ len=2;len<=n;++len){\n        for(int l=0;l<=n-len;++l){int r=l+len-1;bool eq=s[l]==s[r];auto\
+    \ x=eq&&p2[l+1],y=(eq&&a2[l+1])||pal[l]||pal[l+1];p2[l]=x;a2[l]=y;if(y&&len>best.second-best.first)best={l,r+1};}\n\
     \        pal.swap(p2);near.swap(a2);\n    }return best;\n}\n} // namespace eez::daily\n\
     #line 2 \"tests/sequence_text2_41_samples.cpp\"\n#include <iostream>\nusing namespace\
     \ eez::daily;using S=std::string;\nint main(int argc,char** argv){if(argc!=2)return\
-    \ 2;S op=argv[1],s,t;int k;\nif(op==\"LC2842\"){std::cin>>s>>k;auto p=count_best_distinct_letter_extractions(s,k);std::cout<<(p?p->ways:0);}\n\
+    \ 2;S op=argv[1],s,t;int k;\nif(op==\"LC960\"){int n;std::cin>>n;std::vector<S>\
+    \ a(n);for(auto& w:a)std::cin>>w;std::cout<<a.at(0).size()-longest_common_columns_sorting_each_word(a).size();}\n\
+    else if(op==\"LC2842\"){std::cin>>s>>k;auto p=count_best_distinct_letter_extractions(s,k);std::cout<<(p?p->ways:0);}\n\
     else if(op==\"LC2930\"){std::cin>>k;std::array<int,3> need{1,2,1};std::cout<<count_words_covering_letter_inventory(k,26,need);}\n\
     else if(op==\"LC2982\"){std::cin>>s;auto p=longest_uniform_factor_with_k_starts(s,3);std::cout<<(p?p->length:-1);}\n\
     else if(op==\"LC3234\"){std::cin>>s;std::cout<<count_factors_dominating_squared_zeros(s);}\n\
@@ -138,7 +151,9 @@ data:
 
     int main(int argc,char** argv){if(argc!=2)return 2;S op=argv[1],s,t;int k;
 
-    if(op=="LC2842"){std::cin>>s>>k;auto p=count_best_distinct_letter_extractions(s,k);std::cout<<(p?p->ways:0);}
+    if(op=="LC960"){int n;std::cin>>n;std::vector<S> a(n);for(auto& w:a)std::cin>>w;std::cout<<a.at(0).size()-longest_common_columns_sorting_each_word(a).size();}
+
+    else if(op=="LC2842"){std::cin>>s>>k;auto p=count_best_distinct_letter_extractions(s,k);std::cout<<(p?p->ways:0);}
 
     else if(op=="LC2930"){std::cin>>k;std::array<int,3> need{1,2,1};std::cout<<count_words_covering_letter_inventory(k,26,need);}
 
@@ -169,7 +184,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_text2_41_samples.cpp
   requiredBy: []
-  timestamp: '2026-12-27 18:41:14+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_text2_41_samples.cpp

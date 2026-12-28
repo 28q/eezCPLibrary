@@ -30,7 +30,19 @@ data:
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
     #include <limits>\n#include <iterator>\n#include <map>\n#include <optional>\n\
     #include <set>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\nnamespace eez::daily {\ninline std::array<std::uint32_t,26>\
+    #include <utility>\n#include <vector>\nnamespace eez::daily {\ninline std::optional<std::string>\
+    \ largest_divisible_decimal_palindrome(int n,int k){\n    if(n<1||n>1000000||k<1||k>100000)throw\
+    \ std::invalid_argument(\"palindrome digit count or modulus\");\n    int h=(n+1)/2;\n\
+    \    if(std::int64_t(h+1)*k>16000000)throw std::length_error(\"palindrome remainder\
+    \ table limit\");\n    std::vector<int> p(n,1%k),weight(h);for(int i=1;i<n;++i)p[i]=(10*p[i-1])%k;\n\
+    \    for(int i=0;i<h;++i)weight[i]=(p[n-1-i]+(i==n-1-i?0:p[i]))%k;\n    std::vector<unsigned\
+    \ char> ok(std::size_t(h+1)*k);\n    auto index=[&](int i,int rem){return std::size_t(i)*k+rem;};\n\
+    \    ok[index(h,0)]=1;\n    for(int i=h-1;i>=0;--i){\n        for(int r=0;r<k;++r)if(ok[index(i+1,r)]){\n\
+    \            for(int digit=int(i==0);digit<=9;++digit)ok[index(i,(r+digit*weight[i])%k)]=1;\n\
+    \        }\n    }\n    if(!ok[0])return std::nullopt;\n    std::string result(n,'0');int\
+    \ need=0;\n    for(int i=0;i<h;++i){\n        for(int digit=9;digit>=int(i==0);--digit){\n\
+    \            int rem=(need+k-digit*weight[i]%k)%k;\n            if(ok[index(i+1,rem)]){result[i]=result[n-1-i]=char('0'+digit);need=rem;break;}\n\
+    \        }\n    }\n    return result;\n}\n\ninline std::array<std::uint32_t,26>\
     \ cyclic_successor_expansion_histogram(std::string_view s,std::uint64_t rounds,const\
     \ std::array<unsigned,26>& widths,std::uint32_t mod=1000000007){\n    using V=std::array<std::uint32_t,26>;using\
     \ M=std::array<V,26>;using U=std::uint64_t;if(!mod)throw std::invalid_argument(\"\
@@ -139,7 +151,19 @@ data:
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
     #include <limits>\n#include <iterator>\n#include <map>\n#include <optional>\n\
     #include <set>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\nnamespace eez::daily {\ninline std::array<std::uint32_t,26>\
+    #include <utility>\n#include <vector>\nnamespace eez::daily {\ninline std::optional<std::string>\
+    \ largest_divisible_decimal_palindrome(int n,int k){\n    if(n<1||n>1000000||k<1||k>100000)throw\
+    \ std::invalid_argument(\"palindrome digit count or modulus\");\n    int h=(n+1)/2;\n\
+    \    if(std::int64_t(h+1)*k>16000000)throw std::length_error(\"palindrome remainder\
+    \ table limit\");\n    std::vector<int> p(n,1%k),weight(h);for(int i=1;i<n;++i)p[i]=(10*p[i-1])%k;\n\
+    \    for(int i=0;i<h;++i)weight[i]=(p[n-1-i]+(i==n-1-i?0:p[i]))%k;\n    std::vector<unsigned\
+    \ char> ok(std::size_t(h+1)*k);\n    auto index=[&](int i,int rem){return std::size_t(i)*k+rem;};\n\
+    \    ok[index(h,0)]=1;\n    for(int i=h-1;i>=0;--i){\n        for(int r=0;r<k;++r)if(ok[index(i+1,r)]){\n\
+    \            for(int digit=int(i==0);digit<=9;++digit)ok[index(i,(r+digit*weight[i])%k)]=1;\n\
+    \        }\n    }\n    if(!ok[0])return std::nullopt;\n    std::string result(n,'0');int\
+    \ need=0;\n    for(int i=0;i<h;++i){\n        for(int digit=9;digit>=int(i==0);--digit){\n\
+    \            int rem=(need+k-digit*weight[i]%k)%k;\n            if(ok[index(i+1,rem)]){result[i]=result[n-1-i]=char('0'+digit);need=rem;break;}\n\
+    \        }\n    }\n    return result;\n}\n\ninline std::array<std::uint32_t,26>\
     \ cyclic_successor_expansion_histogram(std::string_view s,std::uint64_t rounds,const\
     \ std::array<unsigned,26>& widths,std::uint32_t mod=1000000007){\n    using V=std::array<std::uint32_t,26>;using\
     \ M=std::array<V,26>;using U=std::uint64_t;if(!mod)throw std::invalid_argument(\"\
@@ -252,7 +276,7 @@ data:
   - tests/sequence_text2_28_samples.cpp
   - tests/sequence_text2_28.cpp
   - tests/sequence_text2_30_samples.cpp
-  timestamp: '2026-12-27 17:25:41+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/WordMorphismsAndCutProfiles.hpp
@@ -325,6 +349,8 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 
 <a id="text-one-insert-maximizes-three-letter-embeddings"></a>
 
+互換用の見出しです。この手法は[統合先のガイド](ConstrainedMirrorEdits.hpp.html#text-max-embeddings-one-insert)と同じカタログ項目です。旧APIとこのリンク先は引き続き使えます。
+
 ## 1文字挿入後の指定3文字部分列の出現数を最大化する
 
 文字列と長さ3のパターンに対し、1文字を任意位置に挿入した後のパターンの部分列としての出現数を最大化する。
@@ -363,6 +389,17 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 - **根拠:** 左半分の個数と中心は頻度から定まる。比較語の左と一致する最長の接頭辞を作り、全文を超えられなければ右から初めて増やせる桁を増やし、残りは昇順に埋めて反射する。
 - **計算量:** $O(256N+256)$ 時間、$O(N+256)$ 空間。
 
+<a id="text-largest-divisible-decimal-palindrome"></a>
+
+## 指定桁数の回文で与えた法の倍数となる最大のものを求める
+
+正整数NとKを与える。先頭が0でなく、十進表記がちょうどN桁の回文で、Kの倍数となる最大のものを求める。
+
+- **API:** `largest_divisible_decimal_palindrome(n,k)`。最大の十進表記または不存在。入力は $1\le N\le10^6$、$1\le K\le10^5$、剰余表は1,600万要素まで。
+- **根拠:** 外側からi番目の桁dは対称位置と合わせて既知の重みをもつ（中央は一度だけ）。未決定の桁で作れる剰余の集合を内側から表にして、残りで必要な剰余を実現できる最大のdを順に採用する。辞書順最初の差が数値順を決める。
+- **計算量:** $O(NK)$ 時間・空間。
+- **出典:** [LC3260](https://leetcode.com/problems/find-the-largest-palindrome-divisible-by-k/)。
+
 ## 使用例
 
 ~~~cpp
@@ -370,6 +407,7 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 #include <cassert>
 int main() {
     using namespace eez::daily;
+    assert(largest_divisible_decimal_palindrome(3,5)==std::optional<std::string>("595"));
     std::array<unsigned,26> widths{}; widths[0]=2;
     assert(cyclic_successor_expansion_histogram("a",1,widths)[2]==1);
     assert(pack_same_ends_with_length_floor("abca").size()==1);

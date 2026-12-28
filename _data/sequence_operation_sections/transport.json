@@ -141,7 +141,24 @@
       "prefix-fare-covered-by-route-credit",
       "two-stride-ancestor-painting-expectation",
       "signed-neighborhood-lighthouse-benefit",
-      "threshold-truck-tolls-on-root-road"
+      "threshold-truck-tolls-on-root-road",
+      "root-eccentricity-for-each-shortcut-duration",
+      "twice-traversable-reward-tree-queries",
+      "two-hop-cyclic-tour-of-every-tree-station",
+      "longest-common-divisor-tree-trip",
+      "noncrossing-station-orders-on-a-circle",
+      "uniform-subtree-clearance-rounds",
+      "fewest-additional-stations-for-two-centroids",
+      "subtree-credits-excluding-future-stations",
+      "minimum-root-supply-with-switchable-square-branches",
+      "tree-trips-by-repeated-exact-distance-jumps",
+      "minimum-leaf-width-subtree-intervals",
+      "tree-with-prescribed-root-height-and-diameter",
+      "two-tree-cuts-with-three-equal-signed-loads",
+      "root-path-gcd-with-one-omitted-station",
+      "sum-of-tree-path-label-ranges",
+      "tree-even-degree-vertex-erasure-order",
+      "subtree-most-frequent-label-sums"
     ]
   },
   {
@@ -184,7 +201,9 @@
       "priority-prefix-service-lineup",
       "last-uninvited-group-dispatch",
       "scheduled-corridor-sightseeing",
-      "overnight-only-scheduled-transfers"
+      "overnight-only-scheduled-transfers",
+      "shared-service-windows-with-preemption",
+      "fully-booked-flights-one-leg-per-day"
     ]
   },
   {
@@ -205,7 +224,8 @@
       "parcel-pickup-delivery-tour",
       "two-bank-ferry-queue",
       "weight-limited-bridge-queue",
-      "two-traveler-piggyback"
+      "two-traveler-piggyback",
+      "meeting-hub-roundtrip-flight-window"
     ]
   },
   {
@@ -278,7 +298,9 @@
       "alternating-tree-path-median-game",
       "leashed-pair-required-tree-tour",
       "alternating-monotone-marble-game",
-      "terminating-one-offset-itinerary-edits"
+      "terminating-one-offset-itinerary-edits",
+      "move-piles-exactly-k-ancestors-all-roots",
+      "one-unforced-transition-terminal-stations"
     ]
   },
   {
@@ -393,7 +415,22 @@
       "complete-directions-without-road-cycles",
       "retire-single-ring-road-minimize-diameter",
       "construct-exact-sliding-route-count",
-      "score-window-connected-road-openings"
+      "score-window-connected-road-openings",
+      "one-new-road-all-pairs-travel-saving",
+      "median-transfer-station-over-transit-lines",
+      "finite-or-infinite-road-walk-table",
+      "network-proof-by-shared-identifiers",
+      "long-cycle-or-spaced-station-set",
+      "partner-loss-exit-waves",
+      "fixed-inheritance-and-member-reachability",
+      "guaranteed-precedence-promotion-quotas",
+      "minimum-network-with-terminal-only-stations",
+      "powered-city-count-after-line-removals",
+      "simple-route-through-designated-middle-station",
+      "weighted-link-edits-for-network-relabeling",
+      "insert-points-and-merge-all-closest-city-groups",
+      "unit-fare-raises-for-unique-unchanged-mst",
+      "proper-interval-crossing-network-is-a-tree"
     ]
   },
   {
@@ -492,7 +529,17 @@
       "best-additional-service-depot",
       "bounded-free-rides-with-intermediate-stop-rules",
       "different-initial-word-transfer-route",
-      "route-excluding-every-shortest-road"
+      "route-excluding-every-shortest-road",
+      "forced-daily-flights-with-cyclic-fares",
+      "optional-discount-store-round-trip",
+      "ordinary-routes-with-one-express-ticket",
+      "walking-and-express-subway-lines",
+      "overnight-hotels-with-daily-driving-limit",
+      "street-entry-blackouts-by-prior-convoy",
+      "lane-change-reach-with-curved-road-lengths",
+      "regrowing-fruit-return-trip-daily-radius",
+      "first-road-prefix-for-exact-length-arrivals",
+      "incremental-airports-and-all-pairs-travel-sum"
     ]
   },
   {
@@ -537,7 +584,10 @@
       "jump-and-slide-depth-itinerary",
       "no-passing-downhill-arrival",
       "descending-stops-with-turn-energy",
-      "interchange-elevators-with-transfer-penalty"
+      "interchange-elevators-with-transfer-penalty",
+      "oriented-segment-plotter-tour",
+      "fastest-feasible-slalom-equipment",
+      "alternating-jump-toll-profile-by-first-step"
     ]
   }
 ]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "street-entry-blackouts-by-prior-convoy",
+    "family": "transport",
+    "title": "先行便が通る間だけ進入できない道路の最短時間",
+    "problem": "先行車の通過順と道路の所要時間が与えられる。先行車が道路内にいる間だけ新規進入できず、既に入った車は進める。指定時刻発の最短所要時間を求める。",
+    "result": "指定時刻発の最短所要時間、または到着不能。",
+    "path": "daily/algorithm/ConvoyEntryBlackoutJourney.hpp",
+    "aliases": [
+      "Kattis george",
+      "George",
+      "道路の進入規制",
+      "先行便占有"
+    ]
+  },
+  {
+    "id": "one-unforced-transition-terminal-stations",
+    "family": "transport",
+    "title": "予定外の移動を一度だけ許す自走駒の停止地点",
+    "problem": "各地点で通常は決まった次の駅へ進み、指定がなければ止まる。一度だけ別の有向辺を使ってよいとき、停止し得る全駅を求める。",
+    "result": "停止可能な駅を昇順で返す（空列なら停止不能）。",
+    "path": "daily/algorithm/OneUnforcedMoveTerminals.hpp",
+    "aliases": [
+      "Kattis faultyrobot",
+      "Faulty Robot",
+      "一度だけ予定外の辺",
+      "自走駒の停止"
+    ]
+  },
+  {
+    "id": "minimum-root-supply-with-switchable-square-branches",
+    "family": "transport",
+    "title": "分流と任意の二乗増幅で全末端を満たす最少注入量",
+    "problem": "根から枝ごとの比率で液量が分かれる。一部の枝では分流後の量を任意で二乗できる。全末端で必要量を得る根の最小注入量を求める。",
+    "result": "全ての端点需要を満たす最少の注入量。",
+    "path": "daily/algorithm/SwitchableSquareBranchSupply.hpp",
+    "aliases": [
+      "Kattis mravi",
+      "Mravi",
+      "分流率と二乗増幅",
+      "逆向き必要液量"
+    ]
+  },
+  {
+    "id": "partner-loss-exit-waves",
+    "family": "transport",
+    "title": "初期の取引先の半数を失うと離脱する連鎖",
+    "problem": "初期離脱する地点と無向の提携関係が与えられる。元の相手の半数以上が去ると次の回に離脱する。各地点の最初の離脱回を求める。",
+    "result": "離脱する回を駅別に返す。残留は −1。",
+    "path": "daily/algorithm/PartnerLossDepartureWaves.hpp",
+    "aliases": [
+      "Kattis brexit",
+      "Brexit",
+      "半数離脱の連鎖",
+      "貿易相手の半数"
+    ]
+  },
+  {
+    "id": "lane-change-reach-with-curved-road-lengths",
+    "family": "transport",
+    "title": "カーブの内外差と直線の余裕を考えた最短走行距離",
+    "problem": "直線とカーブを交互に走る多車線道路で、車線変更に必要な直進距離と追加距離が与えられる。両端の指定車線をつなぐ最短走行距離を求める。",
+    "result": "始終点の指定車線を結ぶ最少走行距離。",
+    "path": "daily/algorithm/CurvedHighwayLaneDistance.hpp",
+    "aliases": [
+      "Kattis drivinglanes",
+      "Driving Lanes",
+      "直線でのみ車線変更",
+      "カーブの内外差"
+    ]
+  },
+  {
+    "id": "fully-booked-flights-one-leg-per-day",
+    "family": "transport",
+    "title": "一日一便だけ乗れる客で全定期便を満席にできるか判定",
+    "problem": "日・空港別に新しい乗客と定期便の容量が与えられる。各人は一日高々一便、翌日以降は再搭乗可能。全便を満席にする可否と最初の不足を求める。",
+    "result": "実現可否、または最初の不足日・空港と不足人数。",
+    "path": "daily/algorithm/FullyBookedDailyFlights.hpp",
+    "aliases": [
+      "Kattis traveltheskies",
+      "Travel the Skies",
+      "全便満席",
+      "日の途中で乗継不可"
+    ]
+  },
+  {
+    "id": "fixed-inheritance-and-member-reachability",
+    "family": "transport",
+    "title": "継承とメンバ所有の二関係を別々に照会する",
+    "problem": "公開されたクラス間の継承とメンバ所有辺を与える。指定クラス間で純粋な継承、または所有を一段以上含む型関係が成り立つか求める。",
+    "result": "各始点・終点対の継承可能性と所有可能性を区別する。",
+    "path": "daily/algorithm/InheritanceAndMemberRelations.hpp",
+    "aliases": [
+      "Kattis isahasa",
+      "Is-A? Has-A? Who Knowz-A?",
+      "is-a has-a",
+      "継承と所有"
+    ]
+  },
+  {
+    "id": "regrowing-fruit-return-trip-daily-radius",
+    "family": "transport",
+    "title": "再生待ちの採集地を巡る毎日の最短距離上限",
+    "problem": "道路と採集地点が与えられる。各日必ず一箇所で収穫して自宅に戻り、採集場所ごとに再生待ち日数がある（全地点で共通）。日ごとの最大移動距離を最小化する。",
+    "result": "全日継続できる最小の一日当たり距離上限。",
+    "path": "daily/algorithm/RegrowingCropsDailyReturnRadius.hpp",
+    "aliases": [
+      "Kattis forestfruits",
+      "Forest Fruits",
+      "再収穫クールダウン",
+      "毎日の帰宅距離"
+    ]
+  },
+  {
+    "id": "guaranteed-precedence-promotion-quotas",
+    "family": "transport",
+    "title": "先行関係の下で枠ごとの選抜確定・不可能人数を求める",
+    "problem": "矛盾のない優先関係が与えられる。全員の最善・最悪順位と、各選抜枠で確定する人数・入れない人数を求める。",
+    "result": "全員の順位区間、および枠ごとの確定・不可能人数。",
+    "path": "daily/algorithm/GuaranteedPrecedencePromotionQuotas.hpp",
+    "aliases": [
+      "Kattis promotions",
+      "Promotions",
+      "優先順の選抜人数",
+      "DAG順位幅"
+    ]
+  },
+  {
+    "id": "minimum-network-with-terminal-only-stations",
+    "family": "transport",
+    "title": "中継禁止駅をすべて葉にする最安の回線網を構成",
+    "problem": "無向回線の候補と一部の中継禁止駅を与える。どの禁止駅も他駅間の連絡の中継にならないよう全体を結ぶ最小費用と採用辺を求める。",
+    "result": "最小費用と選んだ回線の入力番号、または不可能。",
+    "path": "daily/algorithm/TerminalOnlyStationNetwork.hpp",
+    "aliases": [
+      "Kattis landline",
+      "Landline",
+      "中継禁止駅",
+      "葉指定の最小全域木"
+    ]
+  }
+]

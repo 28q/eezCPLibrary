@@ -21,6 +21,11 @@ data:
       \u9023\u3092\u542B\u307E\u306A\u3044\u6700\u9577\u90E8\u5206\u5217\u3092\u6C42\
       \u3081\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/CallerStepCircleElimination.hpp
+    title: "\u8AAD\u307F\u624B\u56FA\u6709\u306E\u6B69\u6570\u3067\u6570\u3048\u76F4\
+      \u3059\u5186\u74B0\u304B\u3089\u3001\u5168\u54E1\u306E\u8131\u843D\u9806\u3092\
+      \u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/ChangingCrossPairMaximumSums.hpp
     title: "\u4E8C\u5217\u3092\u70B9\u66F4\u65B0\u3057\u3066\u5168\u4EA4\u5DEE\u30DA\
       \u30A2\u306E\u5927\u304D\u3044\u65B9\u306E\u7DCF\u548C\u3092\u6C42\u3081\u308B"
@@ -159,6 +164,10 @@ data:
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
     title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
       \u63DB\u8A08\u753B"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationRoundAndWeightedTransforms.hpp
+    title: "\u4EA4\u63DB\u30E9\u30A6\u30F3\u30C9\u30FB\u4E21\u96A3\u30B3\u30D4\u30FC\
+      \u30FB\u91CD\u307F\u4ED8\u304D\u6574\u5217"
   - icon: ':warning:'
     path: daily/algorithm/PermutationSearchAndRankCounts.hpp
     title: "\u4E8C\u5206\u63A2\u7D22\u4E00\u4EA4\u63DB\u30FB\u63A5\u982D\u30D0\u30D6\
@@ -378,6 +387,12 @@ data:
     path: tests/fast_sparse_inversion_edit_index.cpp
     title: tests/fast_sparse_inversion_edit_index.cpp
   - icon: ':warning:'
+    path: tests/multiset_expansion_34.cpp
+    title: tests/multiset_expansion_34.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_34_samples.cpp
+    title: tests/multiset_expansion_34_samples.cpp
+  - icon: ':warning:'
     path: tests/offline_distinct_substring_ranges.cpp
     title: tests/offline_distinct_substring_ranges.cpp
   - icon: ':warning:'
@@ -458,6 +473,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_perm2_12_samples.cpp
     title: tests/sequence_perm2_12_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_13.cpp
+    title: tests/sequence_perm2_13.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_13_samples.cpp
+    title: tests/sequence_perm2_13_samples.cpp
   - icon: ':warning:'
     path: tests/sequence_perm2_17.cpp
     title: tests/sequence_perm2_17.cpp
@@ -647,6 +668,8 @@ data:
   - daily/algorithm/PermutationStatisticalCounts.hpp
   - daily/algorithm/PermutationOrderQueries.hpp
   - daily/algorithm/PermutationSearchAndRankCounts.hpp
+  - daily/algorithm/PermutationRoundAndWeightedTransforms.hpp
+  - daily/algorithm/CallerStepCircleElimination.hpp
   - daily/algorithm/PermutationConstrainedOrderOptimization.hpp
   - daily/algorithm/InversionBudgetPartitionCounts.hpp
   - daily/algorithm/PrefixTwoDrawMaximum.hpp
@@ -710,6 +733,7 @@ data:
   - tests/daily_adjacent_triple_rotation.cpp
   - tests/daily_spatial_tools.cpp
   - tests/daily_interval_majority_mo.cpp
+  - tests/multiset_expansion_34_samples.cpp
   - tests/sequence_perm2_12_samples.cpp
   - tests/sequence_transforms/range2_58.cpp
   - tests/sequence_transforms/range2_47.cpp
@@ -728,6 +752,7 @@ data:
   - tests/sequence_perm2_08_samples.cpp
   - tests/daily_equal_distance_tree_vertices.cpp
   - tests/single_element_relocation.cpp
+  - tests/multiset_expansion_34.cpp
   - tests/offline_distinct_substring_ranges.cpp
   - tests/sequence_perm2_07_samples.cpp
   - tests/daily_sparse_persistent_statistics.cpp
@@ -736,6 +761,7 @@ data:
   - tests/daily_inversion_only_adjacent_swaps.cpp
   - tests/sequence_perm2_11_samples.cpp
   - tests/daily_fixed_stride_swap_plan.cpp
+  - tests/sequence_perm2_13_samples.cpp
   - tests/daily_partition_and_order.cpp
   - tests/sequence_perm2_10.cpp
   - tests/sequence_perm2_05_samples.cpp
@@ -752,6 +778,7 @@ data:
   - tests/sequence_perm2_17.cpp
   - tests/sequence_perm2_04.cpp
   - tests/sequence_perm2_08.cpp
+  - tests/sequence_perm2_13.cpp
   - tests/sequence_perm2_11.cpp
   - tests/sequence_grid2_02_samples.cpp
   - tests/daily_plane_and_rook.cpp

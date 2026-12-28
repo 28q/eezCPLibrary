@@ -40,6 +40,10 @@ data:
     title: "\u89AA\u304C\u9806\u6B21\u6C7A\u307E\u308B\u68EE\u306E\u767A\u9001\u6642\
       \u70B9\u306E\u6587\u66F8\u7D4C\u8DEF"
   - icon: ':warning:'
+    path: daily/algorithm/IncrementalClosestCityGroupMerges.hpp
+    title: "\u30AA\u30F3\u30E9\u30A4\u30F3\u306E\u5730\u70B9\u8FFD\u52A0\u3068\u6700\
+      \u77ED\u8DDD\u96E2\u306E\u5168\u6210\u5206\u540C\u6642\u7D50\u5408"
+  - icon: ':warning:'
     path: daily/algorithm/IntervalInducedForestComponentTotal.hpp
     title: "\u9023\u756A\u99C5\u304C\u8A98\u5C0E\u3059\u308B\u533A\u753B\u306E\u9023\
       \u7D50\u6210\u5206\u6570\u306E\u7DCF\u548C"
@@ -91,9 +95,17 @@ data:
       \u30DD\u30FC\u30BF\u30EB\u3092\u5F80\u6765\u53EF\u80FD\u306B\u3059\u308B\u6700\
       \u5C0F\u8CBB\u7528"
   - icon: ':warning:'
+    path: daily/algorithm/PoweredCitiesAfterLineRetirements.hpp
+    title: "\u9014\u4E2D\u306E\u9001\u96FB\u7DDA\u64A4\u53BB\u3054\u3068\u306B\u767A\
+      \u96FB\u6240\u306B\u3064\u306A\u304C\u308B\u90FD\u5E02\u6570"
+  - icon: ':warning:'
     path: daily/algorithm/PricedCliqueRoadGroupPurchases.hpp
     title: "\u30B0\u30EB\u30FC\u30D7\u5185\u306E\u9053\u8DEF\u3092\u540C\u3058\u5358\
       \u4FA1\u3067\u6577\u8A2D\u3059\u308B\u6700\u5C0F\u8CBB\u7528"
+  - icon: ':warning:'
+    path: daily/algorithm/ProperIntervalCrossingTree.hpp
+    title: "\u533A\u9593\u306E\u4EA4\u5DEE\u3060\u3051\u3092\u8FBA\u3068\u3059\u308B\
+      \u30B0\u30E9\u30D5\u306E\u6728\u5224\u5B9A"
   - icon: ':warning:'
     path: daily/algorithm/ProportionalTeamMergeWinCounts.hpp
     title: "\u4EBA\u6570\u6BD4\u4F8B\u306E\u52DD\u7387\u3067\u5408\u4F75\u3092\u7E70\
@@ -111,6 +123,10 @@ data:
     path: daily/algorithm/RoadClosuresAndPrizeCollection.hpp
     title: "\u9053\u8DEF\u306E\u9589\u9396\u4E2D\u306B\u5230\u9054\u53EF\u80FD\u306A\
       \u6700\u5927\u666F\u54C1\u3092\u4E00\u5EA6\u305A\u3064\u53D6\u308A\u51FA\u3059"
+  - icon: ':warning:'
+    path: daily/algorithm/SharedIdentifierTreeWitness.hpp
+    title: "\u5171\u901A\u306E\u6240\u5C5E\u756A\u53F7\u3092\u8A3C\u62E0\u306B\u5168\
+      \u5730\u70B9\u3092\u9023\u7D50\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/SingleCompanyConnectivityCounts.hpp
     title: "\u4E8C\u99C5\u9593\u3092\u4E00\u793E\u306E\u9053\u8DEF\u3060\u3051\u3067\
@@ -141,6 +157,14 @@ data:
     title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
       \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
   - icon: ':warning:'
+    path: daily/algorithm/TerminalOnlyStationNetwork.hpp
+    title: "\u4E2D\u7D99\u7981\u6B62\u99C5\u3092\u3059\u3079\u3066\u8449\u306B\u3059\
+      \u308B\u6700\u5B89\u306E\u56DE\u7DDA\u7DB2\u3092\u69CB\u6210"
+  - icon: ':warning:'
+    path: daily/algorithm/TotalTreePathLabelRange.hpp
+    title: "\u6728\u4E0A\u306E\u5168\u7D4C\u8DEF\u306E\u6700\u5927\u5024\u3068\u6700\
+      \u5C0F\u5024\u306E\u5DEE\u306E\u7DCF\u548C"
+  - icon: ':warning:'
     path: daily/algorithm/TwoExplorerStampThreshold.hpp
     title: "\u4E8C\u5730\u70B9\u304B\u3089\u5408\u308F\u305B\u3066\u6307\u5B9A\u6570\
       \u3092\u8A2A\u554F\u3067\u304D\u308B\u6700\u521D\u306E\u9053\u8DEF\u958B\u901A"
@@ -153,9 +177,17 @@ data:
     title: "\u756A\u53F7\u5DEE\u4E8C\u4E57\u306E\u9053\u8DEF\u3092\u4E8C\u672C\u307E\
       \u3067\u65B0\u8A2D\u3057\u3066\u4E8C\u3064\u306E\u8FB2\u5834\u3092\u7D50\u3076"
   - icon: ':warning:'
+    path: daily/algorithm/TwoThresholdColorSwapCount.hpp
+    title: "\u540C\u8272\u30FB\u7570\u8272\u3067\u91CD\u91CF\u306E\u95BE\u5024\u304C\
+      \u7570\u306A\u308B\u4EA4\u63DB\u5F8C\u306E\u8272\u5217\u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/UniformSuccessorStationColors.hpp
     title: "\u540C\u8272\u99C5\u306E\u5168\u884C\u5148\u304C\u540C\u8272\u3068\u306A\
       \u308B\u6700\u5927\u8272\u6570\u306E\u99C5\u5206\u985E"
+  - icon: ':warning:'
+    path: daily/algorithm/UniqueMstUnitFareRaises.hpp
+    title: "\u6700\u5C0F\u5168\u57DF\u6728\u306E\u91CD\u307F\u3092\u4FDD\u3064\u4E00\
+      \u610F\u5316\u5024\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/algorithm/UnitUpgradeSpanningRoadNetwork.hpp
     title: "\u5358\u4FA1\u5225\u306E\u5024\u4E0B\u3052\u4E88\u7B97\u3092\u4F7F\u3063\
@@ -298,6 +330,12 @@ data:
     path: tests/graph_template.cpp
     title: tests/graph_template.cpp
   - icon: ':warning:'
+    path: tests/multiset_expansion_35.cpp
+    title: tests/multiset_expansion_35.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_35_samples.cpp
+    title: tests/multiset_expansion_35_samples.cpp
+  - icon: ':warning:'
     path: tests/rectangle_intersection_components.cpp
     title: tests/rectangle_intersection_components.cpp
   - icon: ':warning:'
@@ -379,6 +417,18 @@ data:
     path: tests/sequence_transport/batch2_37.cpp
     title: tests/sequence_transport/batch2_37.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_40.cpp
+    title: tests/sequence_transport/batch2_40.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_42.cpp
+    title: tests/sequence_transport/batch2_42.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_43.cpp
+    title: tests/sequence_transport/batch2_43.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_44.cpp
+    title: tests/sequence_transport/batch2_44.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_03.cpp
     title: tests/sequence_transport/official2_03.cpp
   - icon: ':warning:'
@@ -441,6 +491,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_37.cpp
     title: tests/sequence_transport/official2_37.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_40.cpp
+    title: tests/sequence_transport/official2_40.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_42.cpp
+    title: tests/sequence_transport/official2_42.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_43.cpp
+    title: tests/sequence_transport/official2_43.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_44.cpp
+    title: tests/sequence_transport/official2_44.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
@@ -543,11 +605,15 @@ data:
   - benchmarks/edge_range_connectivity.cpp
   - benchmarks/cactus_vertex_failures.cpp
   - data-structure/UnionFind.hpp
+  - daily/algorithm/TwoThresholdColorSwapCount.hpp
   - daily/algorithm/ZeroFareInterchangeZoneMatrix.hpp
   - daily/algorithm/AncestorReturnPasses.hpp
+  - daily/algorithm/TerminalOnlyStationNetwork.hpp
   - daily/algorithm/OneCycleNetworkSimpleItineraries.hpp
   - daily/algorithm/SwapRearrangement.hpp
+  - daily/algorithm/ProperIntervalCrossingTree.hpp
   - daily/algorithm/TwoExplorerStampThreshold.hpp
+  - daily/algorithm/SharedIdentifierTreeWitness.hpp
   - daily/algorithm/StraightArchipelagoSpanning.hpp
   - daily/algorithm/MinimumCableEndRewires.hpp
   - daily/algorithm/MonotoneBinaryTreeRoutes.hpp
@@ -561,14 +627,18 @@ data:
   - daily/algorithm/IntervalInducedForestComponentTotal.hpp
   - daily/algorithm/SingleCompanyConnectivityCounts.hpp
   - daily/algorithm/ProportionalTeamMergeWinCounts.hpp
+  - daily/algorithm/TotalTreePathLabelRange.hpp
   - daily/algorithm/RechargingStationCapacity.hpp
   - daily/algorithm/PricedCliqueRoadGroupPurchases.hpp
   - daily/algorithm/MatrixRankCompression.hpp
   - daily/algorithm/UnitUpgradeSpanningRoadNetwork.hpp
+  - daily/algorithm/UniqueMstUnitFareRaises.hpp
+  - daily/algorithm/PoweredCitiesAfterLineRetirements.hpp
   - daily/algorithm/CommonForestRoadAugmentations.hpp
   - daily/algorithm/OptimalForestDiameterMerges.hpp
   - daily/algorithm/BottleneckFreightPairing.hpp
   - daily/algorithm/UniformSuccessorStationColors.hpp
+  - daily/algorithm/IncrementalClosestCityGroupMerges.hpp
   - daily/algorithm/SummitLevelGoodTreePaths.hpp
   - daily/algorithm/VertexChargeRoadNetwork.hpp
   - daily/algorithm/MonotoneLevelRoadScore.hpp
@@ -606,9 +676,11 @@ data:
   - tests/daily_equal_distance_tree_vertices.cpp
   - tests/fast_forest_portal_distance_index.cpp
   - tests/daily_small_terminal_steiner_forest.cpp
+  - tests/multiset_expansion_35.cpp
   - tests/daily_sequence_judge_samples.cpp
   - tests/daily_solid_and_visibility.cpp
   - tests/daily_standard_structures.cpp
+  - tests/multiset_expansion_35_samples.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/sequence_grid2_26.cpp
   - tests/daily_suffix_prefix_overlap_index.cpp
@@ -621,6 +693,7 @@ data:
   - tests/sequence_transport/batch2_10.cpp
   - tests/sequence_transport/official2_35.cpp
   - tests/sequence_transport/official2_34.cpp
+  - tests/sequence_transport/official2_42.cpp
   - tests/sequence_transport/batch2_24.cpp
   - tests/sequence_transport/batch2_26.cpp
   - tests/sequence_transport/batch2_32.cpp
@@ -629,6 +702,7 @@ data:
   - tests/sequence_transport/official2_09.cpp
   - tests/sequence_transport/batch2_20.cpp
   - tests/sequence_transport/official2_24.cpp
+  - tests/sequence_transport/batch2_44.cpp
   - tests/sequence_transport/official2_20.cpp
   - tests/sequence_transport/batch2_08.cpp
   - tests/sequence_transport/official2_36.cpp
@@ -643,11 +717,16 @@ data:
   - tests/sequence_transport/official2_28.cpp
   - tests/sequence_transport/official2_10.cpp
   - tests/sequence_transport/official2_26.cpp
+  - tests/sequence_transport/batch2_40.cpp
   - tests/sequence_transport/official2_32.cpp
+  - tests/sequence_transport/official2_40.cpp
   - tests/sequence_transport/batch2_35.cpp
+  - tests/sequence_transport/batch2_42.cpp
+  - tests/sequence_transport/official2_44.cpp
   - tests/sequence_transport/official2_18.cpp
   - tests/sequence_transport/official2_33.cpp
   - tests/sequence_transport/batch2_09.cpp
+  - tests/sequence_transport/batch2_43.cpp
   - tests/sequence_transport/batch2_34.cpp
   - tests/sequence_transport/batch2_27.cpp
   - tests/sequence_transport/official2_29.cpp
@@ -656,6 +735,7 @@ data:
   - tests/sequence_transport/batch2_18.cpp
   - tests/sequence_transport/official2_06.cpp
   - tests/sequence_transport/batch2_03.cpp
+  - tests/sequence_transport/official2_43.cpp
   - tests/sequence_transport/batch2_33.cpp
   - tests/sequence_transport/official2_11.cpp
   - tests/sequence_transport/batch2_13.cpp

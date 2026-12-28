@@ -100,7 +100,15 @@ data:
     #line 9 \"daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp\"\n#include <optional>\n\
     #include <span>\n#line 12 \"daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp\"\
     \n#include <string>\n#line 16 \"daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp\"\
-    \nnamespace eez::daily {\ninline std::string advance_leftmost_lucky_digit_rewrite(std::string\
+    \nnamespace eez::daily {\n// A fixed contest format, not an HTML renderer or sanitizer.\n\
+    inline std::string decode_six_named_byte_references(std::string_view text){\n\
+    \    constexpr std::array<std::string_view,6> source{\"&quot;\",\"&apos;\",\"\
+    &amp;\",\"&gt;\",\"&lt;\",\"&frasl;\"};\n    constexpr char dest[6]={char(34),char(39),'&','>','<','/'};\n\
+    \    std::string result;result.reserve(text.size());\n    for(std::size_t i=0;i<text.size();){\n\
+    \        bool match=false;\n        if(text[i]=='&'){\n            for(std::size_t\
+    \ j=0;j<source.size();++j){\n                if(text.substr(i,source[j].size())==source[j]){result+=dest[j];i+=source[j].size();match=true;break;}\n\
+    \            }\n        }\n        if(!match)result+=text[i++];\n    }\n    return\
+    \ result;\n}\n\ninline std::string advance_leftmost_lucky_digit_rewrite(std::string\
     \ s,std::uint64_t k){\n    if(s.find_first_not_of(\"0123456789\")!=s.npos)throw\
     \ std::invalid_argument(\"decimal\");\n    for(std::size_t i=0;k&&i+1<s.size();++i){if(s[i]!='4'||s[i+1]!='7')continue;bool\
     \ even=i%2==0;\n        bool loop=even?(i+2<s.size()&&s[i+2]=='7'):(i&&s[i-1]=='4');if(!loop||k%2)s[even?i+1:i]=even?'4':'7';if(loop)break;--k;\n\
@@ -175,11 +183,18 @@ data:
     #include \"AhoCorasick.hpp\"\n#include \"PrefixFunction.hpp\"\n#include <algorithm>\n\
     #include <array>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\nnamespace eez::daily {\ninline std::string\
-    \ advance_leftmost_lucky_digit_rewrite(std::string s,std::uint64_t k){\n    if(s.find_first_not_of(\"\
-    0123456789\")!=s.npos)throw std::invalid_argument(\"decimal\");\n    for(std::size_t\
-    \ i=0;k&&i+1<s.size();++i){if(s[i]!='4'||s[i+1]!='7')continue;bool even=i%2==0;\n\
-    \        bool loop=even?(i+2<s.size()&&s[i+2]=='7'):(i&&s[i-1]=='4');if(!loop||k%2)s[even?i+1:i]=even?'4':'7';if(loop)break;--k;\n\
+    #include <utility>\n#include <vector>\nnamespace eez::daily {\n// A fixed contest\
+    \ format, not an HTML renderer or sanitizer.\ninline std::string decode_six_named_byte_references(std::string_view\
+    \ text){\n    constexpr std::array<std::string_view,6> source{\"&quot;\",\"&apos;\"\
+    ,\"&amp;\",\"&gt;\",\"&lt;\",\"&frasl;\"};\n    constexpr char dest[6]={char(34),char(39),'&','>','<','/'};\n\
+    \    std::string result;result.reserve(text.size());\n    for(std::size_t i=0;i<text.size();){\n\
+    \        bool match=false;\n        if(text[i]=='&'){\n            for(std::size_t\
+    \ j=0;j<source.size();++j){\n                if(text.substr(i,source[j].size())==source[j]){result+=dest[j];i+=source[j].size();match=true;break;}\n\
+    \            }\n        }\n        if(!match)result+=text[i++];\n    }\n    return\
+    \ result;\n}\n\ninline std::string advance_leftmost_lucky_digit_rewrite(std::string\
+    \ s,std::uint64_t k){\n    if(s.find_first_not_of(\"0123456789\")!=s.npos)throw\
+    \ std::invalid_argument(\"decimal\");\n    for(std::size_t i=0;k&&i+1<s.size();++i){if(s[i]!='4'||s[i+1]!='7')continue;bool\
+    \ even=i%2==0;\n        bool loop=even?(i+2<s.size()&&s[i+2]=='7'):(i&&s[i-1]=='4');if(!loop||k%2)s[even?i+1:i]=even?'4':'7';if(loop)break;--k;\n\
     \    }return s;\n}\ninline std::pair<std::size_t,std::size_t> longest_vowel_limited_factor_count(std::string_view\
     \ s){\n    if(s.size()>std::size_t(std::numeric_limits<std::int64_t>::max()/2))throw\
     \ std::length_error(\"score\");\n    std::vector<std::int64_t> sum{0};std::vector<std::size_t>\
@@ -254,7 +269,7 @@ data:
   requiredBy:
   - tests/sequence_text2_38.cpp
   - tests/sequence_text2_38_samples.cpp
-  timestamp: '2026-12-27 18:13:23+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
@@ -306,6 +321,8 @@ title: "\u8F9E\u66F8\u306B\u3088\u308B\u7BC4\u56F2\u7DE8\u96C6\u30FB\u93E1\u533A
 - **計算量:** $O(N+M)$ 時間・空間（Mは目標長）。
 
 <a id="text-longest-factor-free-of-a-forbidden-dictionary"></a>
+
+互換用の見出しです。この手法は[統合先のガイド](BoundariesAndLetterWindows.hpp.html#text-longest-window-avoiding-any-dictionary-entry)と同じカタログ項目です。旧APIとこのリンク先は引き続き使えます。
 
 ## 辞書の語を一つも含まない最長の連続区間を求める
 
@@ -365,6 +382,17 @@ title: "\u8F9E\u66F8\u306B\u3088\u308B\u7BC4\u56F2\u7DE8\u96C6\u30FB\u93E1\u533A
 - **根拠:** 中心が固定で各反転は対応する鏡位置だけを交換する。外側から進み、ある対を覆う左端数の偶奇だけ管理すれば、各文字を高々一度の交換で配置できる。
 - **計算量:** 操作数Qとして $O(N+Q)$ 時間、$O(N)$ 空間。
 
+<a id="text-decode-six-named-byte-references-once"></a>
+
+## 固定6種の名前付き参照だけを一度展開する
+
+入力のバイト列からセミコロンで終わる指定6種の参照を認識し、対応する一字に置き換えた結果を求める。不明な表記はそのまま残す。
+
+- **API:** `decode_six_named_byte_references(text)`。一度だけ展開したバイト列。認識する名前はamp, quot, apos, lt, gt, fraslだけ。数値参照や一般のHTML解析は対象外。fraslは競技問題の指定どおりASCIIの / にする。
+- **根拠:** 入力だけを左から読み、認識できた参照の長さだけ消費する。各参照は他の参照の接頭辞でなく、生成した一字を再走査しないので入れ子風の表記を二重展開しない。
+- **計算量:** $O(N)$ 時間・出力空間、出力以外の作業領域 $O(1)$。
+- **出典:** [LC1410](https://leetcode.com/problems/html-entity-parser/)。
+
 ## 使用例
 
 ~~~cpp
@@ -372,6 +400,7 @@ title: "\u8F9E\u66F8\u306B\u3088\u308B\u7BC4\u56F2\u7DE8\u96C6\u30FB\u93E1\u533A
 #include <cassert>
 int main() {
     using namespace eez::daily;
+    assert(decode_six_named_byte_references("&amp;lt;")==std::string("&lt;"));
     assert(advance_leftmost_lucky_digit_rewrite("477",100)=="477");
     assert(all_single_erase_positions_for_target("abba","aba")==std::make_optional(std::pair<std::size_t,std::size_t>{1,3}));
     assert(greatest_even_decimal_by_one_swap("527")=="572");

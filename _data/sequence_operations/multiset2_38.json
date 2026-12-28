@@ -1,0 +1,106 @@
+[
+  {
+    "id": "bag-priced-distinct-raises",
+    "family": "multiset",
+    "title": "要素別単価で増加させ、全値を相異なる整数にする最小費用を求める",
+    "problem": "各品は開始値と一単位の増加費を持つ。各値を減らさず、全品に相異なる整数値を割り当てる。",
+    "result": "費用の最小値と各品の終値を返す",
+    "path": "daily/algorithm/PricedDistinctRaises.hpp",
+    "aliases": [
+      "CF1310A Recommendations",
+      "weighted unit increments distinct integer assignment",
+      "要素別単価 値の衝突解消"
+    ]
+  },
+  {
+    "id": "bag-three-coin-contingency-wallet",
+    "family": "multiset",
+    "title": "候補のどの一価格でもちょうど払える、1・2・3円貨の最少枚数を求める",
+    "problem": "価格候補が複数ある。実際に買うのはそのうち一つだけで、財布の硬貨の部分集合を使いお釣りなしで支払う。",
+    "result": "どの候補にも対応する、1・2・3円貨の枚数内訳の一つを返す（総枚数最小）",
+    "path": "daily/algorithm/ThreeCoinContingencyWallet.hpp",
+    "aliases": [
+      "CF1620D Exact Change contingency",
+      "one purchase selected after packing wallet",
+      "三額面 どれか一価格を確実に払う"
+    ]
+  },
+  {
+    "id": "bag-alternating-mix-closest-temperature",
+    "family": "multiset",
+    "title": "二つの温度を交互に一杯ずつ注ぎ、目標平均に最も近くする",
+    "problem": "高温側から、等量を高温・低温の順に交互に注ぐ。1杯以上でいつでも終了できる。",
+    "result": "平均温度と目標の絶対差を最小にする杯数。同率なら少ない方を返す",
+    "path": "daily/algorithm/AlternatingMixClosestTemperature.hpp",
+    "aliases": [
+      "CF1359C Mixing Water",
+      "alternating equal pours nearest mean",
+      "温冷を交互 最も近い温度"
+    ]
+  },
+  {
+    "id": "bag-tricolor-product-pair-packing",
+    "family": "multiset",
+    "title": "三袋の異色要素を二個ずつ組み、積の総和を最大化する",
+    "problem": "三つの袋に非負の値が入っている。別の袋の品を一つずつ組ませると両者の積を得る。未使用品があってよい。",
+    "result": "品を再利用せずに達成できる総得点の最大値を返す",
+    "path": "daily/algorithm/TricolorProductPairPacking.hpp",
+    "aliases": [
+      "CF1398D Colored Rectangles",
+      "weighted three partite pairing product",
+      "三色の異色組 積和 最大化"
+    ]
+  },
+  {
+    "id": "bag-school-team-size-score-profile",
+    "family": "multiset",
+    "title": "学校別の成績から、指定チーム人数ごとの有効得点を一括で求める",
+    "problem": "同じ学校の学生を強い順に $k$ 人ずつチームにする。学校ごとの最後の不足チームは参加できない。",
+    "result": "全 $k=1,\\ldots,N$ に対する参加学生の得点総和を返す",
+    "path": "daily/algorithm/SchoolTeamSizeScoreProfile.hpp",
+    "aliases": [
+      "CF1519C Berland Regional",
+      "school size score profile",
+      "学校別完結チーム 人数別の強さ"
+    ]
+  },
+  {
+    "id": "bag-doubling-roster-total-plan",
+    "family": "multiset",
+    "title": "人数を前日以上二倍以下に増やし、延べ人数を目標にする最短計画を求める",
+    "problem": "初日は一人。翌日の人数は今日の人数以上かつその二倍以下の任意の整数にできる。初日を含む人数総和を $N$ にする。",
+    "result": "日数が最少の、初日を含む人数列を返す",
+    "path": "daily/algorithm/DoublingRosterTotalPlan.hpp",
+    "aliases": [
+      "CF1348D Phoenix and Science",
+      "cumulative population bounded doubling",
+      "延べ人数 日ごと倍増まで 最短日数"
+    ]
+  },
+  {
+    "id": "bag-self-funded-group-pairing",
+    "family": "multiset",
+    "title": "各班の予算が費用を上回るよう、作れる二人以上の班数を最大化する",
+    "problem": "各参加者は費用と予算を一つずつ持つ。参加しない人がいてよい。各班では全員の予算合計が費用合計以上でなければならない。",
+    "result": "二人以上の班の最大数と、それを達成する二人組の元添字列を返す",
+    "path": "daily/algorithm/SelfFundedGroupPairing.hpp",
+    "aliases": [
+      "CF1729D Friends and the Restaurant",
+      "self funded unrestricted groups size at least two",
+      "費用持寄り 二人以上のグループ"
+    ]
+  },
+  {
+    "id": "bag-paid-prefix-permutation-inventory",
+    "family": "multiset",
+    "title": "有料の挿入と削除で正整数の初期区間を一個ずつそろえる",
+    "problem": "多重集合から一要素を一律費用で削除し、任意の正整数を一律費用で挿入できる。最終形はある $m\\ge1$ に対し $1,\\dots,m$ を一つずつ含む。",
+    "result": "最小費用と、その達成形の最小の $m$ を返す",
+    "path": "daily/algorithm/PaidPrefixPermutationInventory.hpp",
+    "aliases": [
+      "CF1810C Make It Permutation",
+      "paid insert erase normalize to complete prefix",
+      "有料の挿入削除 1からの番号 在庫"
+    ]
+  }
+]

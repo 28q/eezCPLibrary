@@ -11,6 +11,10 @@ data:
     title: "\u7D4C\u8DEF\u6700\u5C0F\u8F38\u9001\u91CF\u3092\u7DCF\u8CBB\u7528\u3067\
       \u5272\u3063\u305F\u52B9\u7387\u3092\u6700\u5927\u306B\u3059\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/DiscountStoreRoundTrip.hpp
+    title: "\u4EFB\u610F\u306E\u7279\u58F2\u5E97\u3092\u56DE\u53CE\u3059\u308B\u5F80\
+      \u5FA9\u306E\u6700\u5927\u7D14\u7BC0\u7D04\u984D"
+  - icon: ':warning:'
     path: daily/algorithm/HalfPriceFlightTicket.hpp
     title: "\u7247\u9053\u4FBF\u306E\u4E00\u679A\u3060\u3051\u3092\u534A\u984D\u306B\
       \u3057\u3066\u6700\u5C11\u8CBB\u7528\u3067\u5230\u7740\u3059\u308B"
@@ -19,10 +23,22 @@ data:
     title: "\u5168\u884C\u7A0B\u4E88\u7B97\u5185\u306B\u542B\u3081\u3089\u308C\u308B\
       \u6700\u9AD8\u984D\u306E\u4E00\u672C\u9053\u8DEF"
   - icon: ':warning:'
+    path: daily/algorithm/HotelOvernightDrivingPlan.hpp
+    title: "\u4E00\u65E5\u306E\u8D70\u884C\u4E0A\u9650\u3092\u5B88\u3063\u3066\u30DB\
+      \u30C6\u30EB\u3067\u4F11\u3080\u6700\u5C11\u6CCA\u6570"
+  - icon: ':warning:'
     path: daily/algorithm/InterchangeElevatorTravelTime.hpp
     title: "\u7570\u306A\u308B\u968E\u306B\u6B62\u307E\u308B\u30A8\u30EC\u30D9\u30FC\
       \u30BF\u30FC\u9593\u306E\u4E57\u63DB\u6642\u9593\u3092\u542B\u3080\u6700\u901F\
       \u79FB\u52D5"
+  - icon: ':warning:'
+    path: daily/algorithm/OneExpressTicketRoute.hpp
+    title: "\u666E\u901A\u8DEF\u7DDA\u3068\u4E00\u56DE\u9650\u308A\u306E\u7279\u6025\
+      \u5238\u3067\u6700\u77ED\u884C\u7A0B\u3092\u5FA9\u5143"
+  - icon: ':warning:'
+    path: daily/algorithm/RegrowingCropsDailyReturnRadius.hpp
+    title: "\u518D\u751F\u5F85\u3061\u306E\u63A1\u96C6\u5730\u3092\u5DE1\u308B\u6BCE\
+      \u65E5\u306E\u6700\u77ED\u8DDD\u96E2\u4E0A\u9650"
   - icon: ':warning:'
     path: daily/algorithm/RequiredTransferHubRoutes.hpp
     title: "\u6307\u5B9A\u306E\u4E57\u63DB\u62E0\u70B9\u3092\u7D4C\u7531\u3059\u308B\
@@ -44,6 +60,10 @@ data:
     title: "\u5E30\u8DEF\u3067\u4E00\u7B87\u6240\u306E\u4F11\u61A9\u98DF\u3092\u53D7\
       \u3051\u53D6\u3063\u3066\u8A31\u5BB9\u640D\u5931\u3092\u6E80\u305F\u305B\u308B\
       \u304B"
+  - icon: ':warning:'
+    path: daily/algorithm/TransitTransferStationMedian.hpp
+    title: "\u91CD\u8981\u306A\u4E57\u63DB\u99C5\u9593\u306E\u5E73\u5747\u79FB\u52D5\
+      \u99C5\u6570\u3092\u6700\u5C0F\u306B\u3059\u308B\u99C5"
   - icon: ':warning:'
     path: daily/graph/GraphAdapters.hpp
     title: "\u5171\u901A\u30B0\u30E9\u30D5\u3092\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
@@ -81,6 +101,12 @@ data:
     path: tests/sequence_transport/batch2_39.cpp
     title: tests/sequence_transport/batch2_39.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_40.cpp
+    title: tests/sequence_transport/batch2_40.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_42.cpp
+    title: tests/sequence_transport/batch2_42.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_05.cpp
     title: tests/sequence_transport/official2_05.cpp
   - icon: ':warning:'
@@ -92,6 +118,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_39.cpp
     title: tests/sequence_transport/official2_39.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_40.cpp
+    title: tests/sequence_transport/official2_40.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_42.cpp
+    title: tests/sequence_transport/official2_42.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
@@ -194,15 +226,20 @@ data:
   isVerificationFile: false
   path: daily/graph/ShortestPath.hpp
   requiredBy:
+  - daily/algorithm/DiscountStoreRoundTrip.hpp
   - daily/algorithm/HalfPriceFlightTicket.hpp
   - daily/algorithm/CapacityFeeRouteRatio.hpp
   - daily/algorithm/RouteExcludingEveryShortestRoad.hpp
   - daily/algorithm/RequiredTransferHubRoutes.hpp
   - daily/algorithm/SingleBonusMealReturn.hpp
   - daily/algorithm/BestAdditionalServiceDepot.hpp
+  - daily/algorithm/HotelOvernightDrivingPlan.hpp
   - daily/algorithm/InterchangeElevatorTravelTime.hpp
   - daily/algorithm/SeparateRoadSystemMeetingStations.hpp
+  - daily/algorithm/RegrowingCropsDailyReturnRadius.hpp
   - daily/algorithm/HighestSingleTollWithinTripBudget.hpp
+  - daily/algorithm/OneExpressTicketRoute.hpp
+  - daily/algorithm/TransitTransferStationMedian.hpp
   - daily/algorithm/SharedCommuteShortcut.hpp
   - daily/graph/ShortestPathCriticality.hpp
   - daily/graph/GraphAdapters.hpp
@@ -210,11 +247,15 @@ data:
   - tests/graph_template.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_constrained_spanning.cpp
+  - tests/sequence_transport/official2_42.cpp
   - tests/sequence_transport/batch2_07.cpp
   - tests/sequence_transport/batch2_06.cpp
   - tests/sequence_transport/official2_07.cpp
   - tests/sequence_transport/official2_05.cpp
+  - tests/sequence_transport/batch2_40.cpp
+  - tests/sequence_transport/official2_40.cpp
   - tests/sequence_transport/batch2_05.cpp
+  - tests/sequence_transport/batch2_42.cpp
   - tests/sequence_transport/batch2_39.cpp
   - tests/sequence_transport/official2_39.cpp
   - tests/sequence_transport/official2_06.cpp

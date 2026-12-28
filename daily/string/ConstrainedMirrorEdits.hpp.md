@@ -278,6 +278,8 @@ title: "\u90E8\u5206\u5217\u51FA\u73FE\u30FB\u93E1\u6620\u30FB\u62EC\u5F27\u306E
 
 <a id="text-max-embeddings-one-insert"></a>
 
+任意パターン用のこのAPIに加え、長さ3専用の[別実装と旧API](WordMorphismsAndCutProfiles.hpp.html#text-one-insert-maximizes-three-letter-embeddings)も利用できます。
+
 ## 1文字挿入後の部分列出現数最大化
 
 文字列に1文字を挿入した後の、指定パターンの部分列としての出現数を最大化する。

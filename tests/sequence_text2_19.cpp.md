@@ -96,7 +96,16 @@ data:
     \ 11 \"daily/string/BoundariesAndLetterWindows.hpp\"\n#include <map>\n#include\
     \ <optional>\n#line 14 \"daily/string/BoundariesAndLetterWindows.hpp\"\n#include\
     \ <string>\n#line 18 \"daily/string/BoundariesAndLetterWindows.hpp\"\nnamespace\
-    \ eez::daily {\ninline std::pair<std::size_t,std::size_t> shortest_after_matching_end_run_erasures(std::string_view\
+    \ eez::daily {\n\n// Return input positions, not byte values. A same-byte cross\
+    \ swap is legal.\ninline std::optional<std::pair<std::size_t,std::size_t>> one_cross_swap_balancing_alphabets(\n\
+    \        std::string_view a,std::string_view b) {\n    std::array<std::size_t,256>\
+    \ ac{},bc{},ai{},bi{};\n    int ad=0,bd=0;\n    for(std::size_t i=0;i<a.size();++i){unsigned\
+    \ char x=a[i];if(!ac[x]++){ai[x]=i;++ad;}}\n    for(std::size_t i=0;i<b.size();++i){unsigned\
+    \ char x=b[i];if(!bc[x]++){bi[x]=i;++bd;}}\n    for(unsigned x=0;x<256;++x) if(ac[x])\
+    \ {\n        for(unsigned y=0;y<256;++y) if(bc[y]) {\n            bool ok=x==y\
+    \ ? ad==bd : ad-int(ac[x]==1)+int(!ac[y])==bd-int(bc[y]==1)+int(!bc[x]);\n   \
+    \         if(ok)return std::pair{ai[x],bi[y]};\n        }\n    }\n    return std::nullopt;\n\
+    }\ninline std::pair<std::size_t,std::size_t> shortest_after_matching_end_run_erasures(std::string_view\
     \ s){\n    std::size_t l=0,r=s.size();while(r-l>=2&&s[l]==s[r-1]){\n        char\
     \ c=s[l];while(l<r&&s[l]==c)++l;\n        while(l<r&&s[r-1]==c)--r;\n    }return\
     \ {l,r};\n}\ninline std::optional<std::pair<std::size_t,std::size_t>> largest_fragment_among_k_pieces(std::string_view\
@@ -223,8 +232,16 @@ data:
     \ i=0;i<s.size();++i)for(std::size_t j=i+1;j<=s.size();++j){std::array<unsigned,26>\
     \ f{};bool ok=true;\n        for(auto h=i;h<j;++h){++f[s[h]-'a'];if(h>i&&std::abs(s[h]-s[h-1])>2)ok=false;}for(auto\
     \ x:f)if(x&&x!=k)ok=false;count+=ok;}\n        assert(count_uniform_repetitions_with_local_jumps(s,k)==count);++tests;}});\n\
-    }\nint main(){ranges();dictionaries();pack();std::cout<<tests<<\" independent\
-    \ comparisons\\n\";}\n"
+    }\n\nstatic void cross_swap_oracle(){\n    W input;words(\"abc\",4,[&](const S&\
+    \ s){input.push_back(s);});\n    input.push_back(S(1,static_cast<char>(255)));input.push_back(S(\"\
+    a\\0b\",3));\n    for(const auto& a:input){for(const auto& b:input){\n       \
+    \ auto eq=[](const S& x,const S& y){return std::set<char>(x.begin(),x.end()).size()==std::set<char>(y.begin(),y.end()).size();};\n\
+    \        auto x=a,y=b;bool ok=false;\n        for(std::size_t i=0;i<a.size();++i){for(std::size_t\
+    \ j=0;j<b.size();++j){\n            std::swap(x[i],y[j]);ok|=eq(x,y);std::swap(x[i],y[j]);\n\
+    \        }}\n        auto witness=one_cross_swap_balancing_alphabets(a,b);\n \
+    \       assert(bool(witness)==ok);if(witness){auto [i,j]=*witness;std::swap(x.at(i),y.at(j));assert(eq(x,y));}\n\
+    \        ++tests;\n    }}\n}\nint main(){cross_swap_oracle();ranges();dictionaries();pack();std::cout<<tests<<\"\
+    \ independent comparisons\\n\";}\n"
   code: "#include \"../daily/string/BoundariesAndLetterWindows.hpp\"\n#include <cassert>\n\
     #include <iostream>\n#include <random>\n#include <set>\nusing namespace eez::daily;using\
     \ S=std::string;using W=std::vector<S>;using U=std::uint64_t;static std::size_t\
@@ -276,8 +293,16 @@ data:
     \ i=0;i<s.size();++i)for(std::size_t j=i+1;j<=s.size();++j){std::array<unsigned,26>\
     \ f{};bool ok=true;\n        for(auto h=i;h<j;++h){++f[s[h]-'a'];if(h>i&&std::abs(s[h]-s[h-1])>2)ok=false;}for(auto\
     \ x:f)if(x&&x!=k)ok=false;count+=ok;}\n        assert(count_uniform_repetitions_with_local_jumps(s,k)==count);++tests;}});\n\
-    }\nint main(){ranges();dictionaries();pack();std::cout<<tests<<\" independent\
-    \ comparisons\\n\";}\n"
+    }\n\nstatic void cross_swap_oracle(){\n    W input;words(\"abc\",4,[&](const S&\
+    \ s){input.push_back(s);});\n    input.push_back(S(1,static_cast<char>(255)));input.push_back(S(\"\
+    a\\0b\",3));\n    for(const auto& a:input){for(const auto& b:input){\n       \
+    \ auto eq=[](const S& x,const S& y){return std::set<char>(x.begin(),x.end()).size()==std::set<char>(y.begin(),y.end()).size();};\n\
+    \        auto x=a,y=b;bool ok=false;\n        for(std::size_t i=0;i<a.size();++i){for(std::size_t\
+    \ j=0;j<b.size();++j){\n            std::swap(x[i],y[j]);ok|=eq(x,y);std::swap(x[i],y[j]);\n\
+    \        }}\n        auto witness=one_cross_swap_balancing_alphabets(a,b);\n \
+    \       assert(bool(witness)==ok);if(witness){auto [i,j]=*witness;std::swap(x.at(i),y.at(j));assert(eq(x,y));}\n\
+    \        ++tests;\n    }}\n}\nint main(){cross_swap_oracle();ranges();dictionaries();pack();std::cout<<tests<<\"\
+    \ independent comparisons\\n\";}\n"
   dependsOn:
   - daily/string/BoundariesAndLetterWindows.hpp
   - daily/string/AhoCorasick.hpp
@@ -285,7 +310,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_text2_19.cpp
   requiredBy: []
-  timestamp: '2026-12-27 03:10:17+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_text2_19.cpp

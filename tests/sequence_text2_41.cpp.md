@@ -110,10 +110,21 @@ data:
     \ i=0;i<source.size();){if(source[i]==target[i]){++i;continue;}\n        auto\
     \ j=i;while(j<source.size()&&source[j]!=target[j])++j;parts.emplace_back(i,j);i=j;\n\
     \    }return parts;\n}\n// [l,r) with one deletion making a palindrome. A longest\
-    \ interval is returned.\ninline std::pair<int,int> longest_factor_palindromic_after_one_erasure(std::string_view\
-    \ s){\n    int n=multiplicity_detail::length(s);std::vector<unsigned char> pal(n+1,1),near(n+1,1),p2(n+1,1),a2(n+1,1);\n\
-    \    std::pair<int,int> best{0,n?1:0};for(int len=2;len<=n;++len){\n        for(int\
-    \ l=0;l<=n-len;++l){int r=l+len-1;bool eq=s[l]==s[r];auto x=eq&&p2[l+1],y=(eq&&a2[l+1])||pal[l]||pal[l+1];p2[l]=x;a2[l]=y;if(y&&len>best.second-best.first)best={l,r+1};}\n\
+    \ interval is returned.\n\ninline std::vector<std::size_t> longest_common_columns_sorting_each_word(std::span<const\
+    \ std::string> rows) {\n    if(rows.empty())return {};\n    const auto n=rows.front().size();\n\
+    \    for(const auto& row:rows) if(row.size()!=n)throw std::invalid_argument(\"\
+    column deletion needs equal-width rows\");\n    if(!n)return {};\n    std::vector<std::size_t>\
+    \ dp(n,1),back(n,n);\n    std::size_t best=0;\n    for(std::size_t i=0;i<n;++i){\n\
+    \        for(std::size_t j=0;j<i;++j){\n            if(dp[j]+1<=dp[i])continue;\n\
+    \            bool ok=true;\n            for(const auto& row:rows)if(static_cast<unsigned\
+    \ char>(row[j])>static_cast<unsigned char>(row[i])){ok=false;break;}\n       \
+    \     if(ok){dp[i]=dp[j]+1;back[i]=j;}\n        }\n        if(dp[i]>dp[best])best=i;\n\
+    \    }\n    std::vector<std::size_t> out;\n    for(auto i=best;i<n;i=back[i])out.push_back(i);\n\
+    \    std::reverse(out.begin(),out.end());return out;\n}\ninline std::pair<int,int>\
+    \ longest_factor_palindromic_after_one_erasure(std::string_view s){\n    int n=multiplicity_detail::length(s);std::vector<unsigned\
+    \ char> pal(n+1,1),near(n+1,1),p2(n+1,1),a2(n+1,1);\n    std::pair<int,int> best{0,n?1:0};for(int\
+    \ len=2;len<=n;++len){\n        for(int l=0;l<=n-len;++l){int r=l+len-1;bool eq=s[l]==s[r];auto\
+    \ x=eq&&p2[l+1],y=(eq&&a2[l+1])||pal[l]||pal[l+1];p2[l]=x;a2[l]=y;if(y&&len>best.second-best.first)best={l,r+1};}\n\
     \        pal.swap(p2);near.swap(a2);\n    }return best;\n}\n} // namespace eez::daily\n\
     #line 2 \"tests/sequence_text2_41.cpp\"\n#include <cassert>\n#include <iostream>\n\
     #include <set>\nusing namespace eez::daily;using S=std::string;using Z=std::size_t;static\
@@ -151,8 +162,22 @@ data:
     \ ranges=mismatch_patch_intervals(s,ws[j]);auto v=s;std::vector<int> changed(s.size());Z\
     \ prev=0;bool first=true;for(auto [l,r]:ranges){assert(l<r&&r<=s.size()&&(first||l>prev));first=false;prev=r;for(auto\
     \ k=l;k<r;++k){v[k]=ws[j][k];++changed[k];}}assert(v==ws[j]);for(Z k=0;k<s.size();++k)assert(changed[k]==(s[k]!=ws[j][k]));++checks;}\n\
-    \    }\n}\nint main(){profile();other();std::cout<<checks<<\" independent checks\\\
-    n\";}\n"
+    \    }\n}\n\nstatic void columns_oracle(){\n    auto compare=[](const std::vector<S>&\
+    \ rows){\n        auto ids=longest_common_columns_sorting_each_word(rows);const\
+    \ std::size_t n=rows.empty()?0:rows.front().size();\n        auto fits=[&](const\
+    \ std::vector<std::size_t>& selected){\n            for(const S& row:rows){int\
+    \ previous=-1;for(auto i:selected){int value=static_cast<unsigned char>(row.at(i));if(value<previous)return\
+    \ false;previous=value;}}\n            return true;\n        };\n        std::size_t\
+    \ best=0;\n        for(unsigned m=0;m<(1U<<n);++m){std::vector<std::size_t> cols;for(std::size_t\
+    \ i=0;i<n;++i)if(m&(1U<<i))cols.push_back(i);if(fits(cols))best=std::max(best,cols.size());}\n\
+    \        assert(ids.size()==best&&fits(ids)&&std::is_sorted(ids.begin(),ids.end())&&std::adjacent_find(ids.begin(),ids.end())==ids.end());++checks;\n\
+    \    };\n    compare({});compare({\"\",\"\"});compare({S(\"a\\0b\",3), S{static_cast<char>(255),'a','z'}});\n\
+    \    for(int n=1;n<=4;++n){\n        std::vector<S> rows;words(\"ab\",n,[&](const\
+    \ S& s){if(int(s.size())==n)rows.push_back(s);});\n        for(const auto& a:rows){for(const\
+    \ auto& b:rows){for(const auto& c:rows)compare({a,b,c});}}\n    }\n    bool threw=false;try{longest_common_columns_sorting_each_word(std::vector<S>{\"\
+    a\",\"ab\"});}catch(const std::invalid_argument&){threw=true;}assert(threw);++checks;\n\
+    }\nint main(){columns_oracle();profile();other();std::cout<<checks<<\" independent\
+    \ checks\\n\";}\n"
   code: "#include \"../daily/string/WordMultiplicityAndEditingProfiles.hpp\"\n#include\
     \ <cassert>\n#include <iostream>\n#include <set>\nusing namespace eez::daily;using\
     \ S=std::string;using Z=std::size_t;static Z checks;\ntemplate<class F>static\
@@ -190,15 +215,29 @@ data:
     \ ranges=mismatch_patch_intervals(s,ws[j]);auto v=s;std::vector<int> changed(s.size());Z\
     \ prev=0;bool first=true;for(auto [l,r]:ranges){assert(l<r&&r<=s.size()&&(first||l>prev));first=false;prev=r;for(auto\
     \ k=l;k<r;++k){v[k]=ws[j][k];++changed[k];}}assert(v==ws[j]);for(Z k=0;k<s.size();++k)assert(changed[k]==(s[k]!=ws[j][k]));++checks;}\n\
-    \    }\n}\nint main(){profile();other();std::cout<<checks<<\" independent checks\\\
-    n\";}\n"
+    \    }\n}\n\nstatic void columns_oracle(){\n    auto compare=[](const std::vector<S>&\
+    \ rows){\n        auto ids=longest_common_columns_sorting_each_word(rows);const\
+    \ std::size_t n=rows.empty()?0:rows.front().size();\n        auto fits=[&](const\
+    \ std::vector<std::size_t>& selected){\n            for(const S& row:rows){int\
+    \ previous=-1;for(auto i:selected){int value=static_cast<unsigned char>(row.at(i));if(value<previous)return\
+    \ false;previous=value;}}\n            return true;\n        };\n        std::size_t\
+    \ best=0;\n        for(unsigned m=0;m<(1U<<n);++m){std::vector<std::size_t> cols;for(std::size_t\
+    \ i=0;i<n;++i)if(m&(1U<<i))cols.push_back(i);if(fits(cols))best=std::max(best,cols.size());}\n\
+    \        assert(ids.size()==best&&fits(ids)&&std::is_sorted(ids.begin(),ids.end())&&std::adjacent_find(ids.begin(),ids.end())==ids.end());++checks;\n\
+    \    };\n    compare({});compare({\"\",\"\"});compare({S(\"a\\0b\",3), S{static_cast<char>(255),'a','z'}});\n\
+    \    for(int n=1;n<=4;++n){\n        std::vector<S> rows;words(\"ab\",n,[&](const\
+    \ S& s){if(int(s.size())==n)rows.push_back(s);});\n        for(const auto& a:rows){for(const\
+    \ auto& b:rows){for(const auto& c:rows)compare({a,b,c});}}\n    }\n    bool threw=false;try{longest_common_columns_sorting_each_word(std::vector<S>{\"\
+    a\",\"ab\"});}catch(const std::invalid_argument&){threw=true;}assert(threw);++checks;\n\
+    }\nint main(){columns_oracle();profile();other();std::cout<<checks<<\" independent\
+    \ checks\\n\";}\n"
   dependsOn:
   - daily/string/WordMultiplicityAndEditingProfiles.hpp
   - daily/string/LyndonFactorization.hpp
   isVerificationFile: false
   path: tests/sequence_text2_41.cpp
   requiredBy: []
-  timestamp: '2026-12-27 18:41:14+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_text2_41.cpp

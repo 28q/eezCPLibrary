@@ -12,6 +12,10 @@ data:
     path: daily/algorithm/PermutationConstraintCounting.hpp
     title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationCycleColoringGame.hpp
+    title: "\u7F6E\u63DB\u306E\u30B5\u30A4\u30AF\u30EB\u3092\u4E00\u8272\u306B\u3059\
+      \u308B\u7740\u8272\u30B2\u30FC\u30E0"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationLocalOperationPlans.hpp
     title: "\u5C40\u6240\u4EA4\u63DB\u30FB\u5024\u5909\u5316\u30FB\u63A5\u982D\u8F9E\
       \u6D88\u53BB"
@@ -57,9 +61,10 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/algorithm/PermutationConstraintCounting.hpp: line 3: #pragma once found\
+    \ daily/algorithm/PermutationCycleColoringGame.hpp: line 3: #pragma once found\
     \ in a non-first line\n"
-  code: "#include \"../daily/algorithm/PermutationConstraintCounting.hpp\"\n#include\
+  code: "#include \"../daily/algorithm/PermutationCycleColoringGame.hpp\"\n#include\
+    \ <bit>\n#include \"../daily/algorithm/PermutationConstraintCounting.hpp\"\n#include\
     \ \"../daily/algorithm/PermutationOrderQueries.hpp\"\n#include \"../daily/algorithm/PermutationLocalOperationPlans.hpp\"\
     \n#include \"../daily/algorithm/SmallPermutationMoveDistances.hpp\"\n#include\
     \ <algorithm>\n#include <cassert>\n#include <cstdint>\n#include <deque>\n#include\
@@ -72,10 +77,20 @@ data:
     \ j=i+1;j<len;++j)s+=p[i]>p[j];return s;}\nint roll(std::mt19937& rng,int n){return\
     \ int(rng()%unsigned(n));}\nV random_p(std::mt19937& rng,int n){V p=identity(n);std::shuffle(p.begin(),p.end(),rng);return\
     \ p;}\nV decode(int n,int code,int alphabet){V a(n);for(int& x:a){x=code%alphabet;code/=alphabet;}return\
-    \ a;}\nint ipow(int a,int b){int x=1;while(b--)x*=a;return x;}\nint main(){\n\
-    \    std::mt19937 rng(938217);\n    for(int t=0;t<220;++t) {\n        int n=roll(rng,8);V\
-    \ p=identity(n);\n        std::vector<PrefixThresholdBound> bounds;\n        for(int\
-    \ z=roll(rng,8);z--;){int x=roll(rng,n+1),y=roll(rng,n+1),l=roll(rng,x+1),r=l+roll(rng,x-l+1);bounds.push_back({x,y,l,r});}\n\
+    \ a;}\nint ipow(int a,int b){int x=1;while(b--)x*=a;return x;}\n// Independent\
+    \ minimax on the actual colors of every vertex.\nstatic bool coloring_oracle(const\
+    \ V& p,int k) {\n    int n=int(p.size()),limit=1;V power(n);for(int i=0;i<n;++i){power[i]=limit;limit*=3;}\n\
+    \    std::vector<signed char> memo(2*limit,-1);\n    auto solve=[&](auto&& self,int\
+    \ state,bool first)->bool{\n        auto& cached=memo[2*state+first];if(cached>=0)return\
+    \ cached;\n        V color(n);unsigned white=0;for(int i=0;i<n;++i){color[i]=state/power[i]%3;if(!color[i])white|=1U<<i;}\n\
+    \        if(!white){bool valid=true;for(int i=0;i<n;++i)valid&=color[i]==color[p[i]];cached=valid;return\
+    \ valid;}\n        for(unsigned sub=white;sub;sub=(sub-1)&white)if(std::popcount(sub)<=k){\n\
+    \            int add=0;for(int i=0;i<n;++i)if(sub>>i&1)add+=power[i];\n      \
+    \      for(int c=1;c<=2;++c)if(self(self,state+c*add,!first)==first){cached=first;return\
+    \ first;}\n        }\n        cached=!first;return !first;\n    };return solve(solve,0,true);\n\
+    }\nint main(){\n    std::mt19937 rng(938217);\n    for(int t=0;t<220;++t) {\n\
+    \        int n=roll(rng,8);V p=identity(n);\n        std::vector<PrefixThresholdBound>\
+    \ bounds;\n        for(int z=roll(rng,8);z--;){int x=roll(rng,n+1),y=roll(rng,n+1),l=roll(rng,x+1),r=l+roll(rng,x-l+1);bounds.push_back({x,y,l,r});}\n\
     \        V exact(n+1,-1);for(int z=roll(rng,n+1);z--;){int i=roll(rng,n+1);exact[i]=roll(rng,i*(i-1)/2+1);}\n\
     \        V partial(n,-1);auto random=random_p(rng,n);for(int i=0;i<n;++i)if(roll(rng,3)==0)partial[i]=random[i];\n\
     \        int d=roll(rng,n+2);U c1=0,c2=0,c3=0;\n        do {\n            bool\
@@ -215,12 +230,19 @@ data:
     \        for(int len:plan.erased_lengths){CHECK(len>0&&len<=int(b.size()));CHECK(std::all_of(b.begin(),b.begin()+len,[&](int\
     \ x){return x==b.front();}));b.erase(b.begin(),b.begin()+len);}CHECK(b.empty());\n\
     \    }\n    CHECK(!error_drift_arbitrary_swap_plan({0,0,0},{1,1,1}));\n    CHECK(count_banded_partial_permutations({0,0},1)==0);\n\
-    \    CHECK(!minimum_exact_k_adjacent_swap_packages({0,1},{1,0},2));\n    std::cout<<\"\
-    perm2_03 independent assertions: \"<<checks<<\"\\n\";\n}\n"
+    \    CHECK(!minimum_exact_k_adjacent_swap_packages({0,1},{1,0},2));\n    for(int\
+    \ n=1;n<=8;++n){\n        V parts;\n        auto rec=[&](auto&& self,int left,int\
+    \ low)->void{\n            if(!left){V p;int start=0;for(int len:parts){for(int\
+    \ j=0;j<len;++j)p.push_back(start+(j+1)%len);start+=len;}\n                for(int\
+    \ k=1;k<=n;++k)CHECK(permutation_cycle_coloring_game_first_wins(p,k)==coloring_oracle(p,k));\n\
+    \                return;\n            }\n            for(int x=low;x<=left;++x){parts.push_back(x);self(self,left-x,x);parts.pop_back();}\n\
+    \        };rec(rec,n,1);\n    }\n    std::cout<<\"perm2_03 independent assertions:\
+    \ \"<<checks<<\"\\n\";\n}\n"
   dependsOn:
+  - daily/algorithm/PermutationCycleColoringGame.hpp
+  - daily/algorithm/detail/PermutationInput.hpp
   - daily/algorithm/PermutationConstraintCounting.hpp
   - daily/algorithm/PermutationArrangementCounting.hpp
-  - daily/algorithm/detail/PermutationInput.hpp
   - daily/algorithm/InversionCount.hpp
   - daily/data-structure/FenwickTree.hpp
   - daily/algorithm/PermutationOrderQueries.hpp
@@ -231,7 +253,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_perm2_03.cpp
   requiredBy: []
-  timestamp: '2026-12-27 03:04:30+09:00'
+  timestamp: '2026-12-28 18:10:26+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_perm2_03.cpp

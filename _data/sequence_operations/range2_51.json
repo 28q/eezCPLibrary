@@ -87,7 +87,14 @@
     "aliases": [
       "ABC289G",
       "Shopping in AtCoder store",
-      "一律価格設定 最大売上 商品価値"
+      "一律価格設定 最大売上 商品価値",
+      "bag-customer-offset-store-revenue",
+      "客側と商品側の評価を足した支払上限から、商品別の最適売価と売上を求める",
+      "CustomerOffsetStoreRevenue",
+      "customer_offset_store_revenue",
+      "ABC289G Shopping in AtCoder store",
+      "per-item shift demand price revenue envelope",
+      "支払意思額 商品別価格設定 最大売上"
     ]
   }
 ]

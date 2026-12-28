@@ -10,6 +10,10 @@ data:
     title: "\u884C\u5185\u4EA4\u63DB\u3067\u5404\u5217\u306E\u6700\u5C0F\u5024\u306E\
       \u7DCF\u548C\u3092\u6700\u5C0F\u306B\u3059\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/DiagonalRectangleSuccessor.hpp
+    title: "\u5BFE\u89D2\u7DDA\u9577\u3068\u9AD8\u3055\u306E\u9806\u3067\u6A2A\u9577\
+      \u6574\u6570\u9577\u65B9\u5F62\u306E\u76F4\u5F8C\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/ExteriorCheeseMelting.hpp
     title: "\u5916\u6C17\u306B\u4E8C\u8FBA\u4EE5\u4E0A\u89E6\u308C\u305F\u30C1\u30FC\
       \u30BA\u3092\u540C\u6642\u306B\u878D\u304B\u3059"
@@ -60,9 +64,10 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/algorithm/SelectiveExitBarriers.hpp: line 3: #pragma once found in a non-first\
-    \ line\n"
-  code: "#include \"../daily/algorithm/SelectiveExitBarriers.hpp\"\n#include \"../daily/algorithm/RetainKInlandLakes.hpp\"\
+    \ daily/algorithm/DiagonalRectangleSuccessor.hpp: line 3: #pragma once found in\
+    \ a non-first line\n"
+  code: "#include \"../daily/algorithm/DiagonalRectangleSuccessor.hpp\"\n#include\
+    \ \"../daily/algorithm/SelectiveExitBarriers.hpp\"\n#include \"../daily/algorithm/RetainKInlandLakes.hpp\"\
     \n#include \"../daily/algorithm/RowColumnOrPreimage.hpp\"\n#include \"../daily/algorithm/PrefixEntryBallPushes.hpp\"\
     \n#include \"../daily/algorithm/ColumnMinimumRowAssignment.hpp\"\n#include \"\
     ../daily/algorithm/RoomSwitchIllumination.hpp\"\n#include \"../daily/algorithm/ClippedSpiralWalk.hpp\"\
@@ -223,9 +228,17 @@ data:
     \    std::sort(orig.begin(), orig.end());\n      std::sort(res.begin(), res.end());\n\
     \      ck(orig == res);\n    }\n  }\n  ck(sparse_blocked_square_escape(std::numeric_limits<int>::max(),\
     \ {{1, 0}, {1, 0}}, {0, 0},\n                                  {2147483646, 2147483646}));\n\
-    }\n} // namespace\nint main() {\n  test();\n  std::cout << checks << \" checks\\\
-    n\";\n}\n"
+    }\n} // namespace\nint main() {\n  test();\n  std::vector<std::pair<int, int>>\
+    \ order;\n  for (int h = 1; h < 220; ++h) {\n    for (int w = h + 1; w < 220;\
+    \ ++w) {\n      order.emplace_back(h, w);\n    }\n  }\n  std::sort(order.begin(),\
+    \ order.end(), [](auto a, auto b) {\n    auto key = [](auto p) {\n      auto [h,\
+    \ w] = p;\n      return std::pair{h * h + w * w, h};\n    };\n    return key(a)\
+    \ < key(b);\n  });\n  for (std::size_t i = 0; i + 1 < order.size(); ++i) {\n \
+    \   auto [h, w] = order[i];\n    if (w <= 140) {\n      ck(diagonal_rectangle_successor(h,\
+    \ w) == order[i + 1]);\n    }\n  }\n\n  std::cout << checks << \" checks\\n\"\
+    ;\n}\n"
   dependsOn:
+  - daily/algorithm/DiagonalRectangleSuccessor.hpp
   - daily/algorithm/SelectiveExitBarriers.hpp
   - daily/algorithm/RetainKInlandLakes.hpp
   - daily/algorithm/RowColumnOrPreimage.hpp
@@ -239,7 +252,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_grid2_06.cpp
   requiredBy: []
-  timestamp: '2026-12-27 02:30:04+09:00'
+  timestamp: '2026-12-28 18:03:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_grid2_06.cpp

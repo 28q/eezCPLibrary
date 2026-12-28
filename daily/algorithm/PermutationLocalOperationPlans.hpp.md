@@ -201,6 +201,8 @@ int main() {
 
 ## 隣接3項の右回転だけで整列
 
+このAPIは [AdjacentTripleRotation.hpp](../../daily/algorithm/AdjacentTripleRotation.hpp.html) の目標列を昇順列に固定した便利版。独立操作としては重複するため、検索一覧は一般版へ統合している。旧API・旧アンカーは互換性のため維持する。
+
 整数列 A が与えられる。連続する3項だけを右へ単位回転できるとき、昇順に整列可能か判定し、操作例を構成する。
 
 `adjacent_triple_right_rotation_sort(a,witness_limit=10000000)`：各回の左端位置、または不可の nullopt。手数上限は既定10000000、超過は length_error。最短保証なし。

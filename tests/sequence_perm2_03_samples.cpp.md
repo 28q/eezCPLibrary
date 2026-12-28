@@ -12,6 +12,10 @@ data:
     path: daily/algorithm/PermutationConstraintCounting.hpp
     title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationCycleColoringGame.hpp
+    title: "\u7F6E\u63DB\u306E\u30B5\u30A4\u30AF\u30EB\u3092\u4E00\u8272\u306B\u3059\
+      \u308B\u7740\u8272\u30B2\u30FC\u30E0"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationLocalOperationPlans.hpp
     title: "\u5C40\u6240\u4EA4\u63DB\u30FB\u5024\u5909\u5316\u30FB\u63A5\u982D\u8F9E\
       \u6D88\u53BB"
@@ -53,16 +57,16 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/algorithm/PermutationConstraintCounting.hpp: line 3: #pragma once found\
+    \ daily/algorithm/PermutationCycleColoringGame.hpp: line 3: #pragma once found\
     \ in a non-first line\n"
-  code: "#include \"../daily/algorithm/PermutationConstraintCounting.hpp\"\n#include\
-    \ \"../daily/algorithm/PermutationOrderQueries.hpp\"\n#include \"../daily/algorithm/PermutationLocalOperationPlans.hpp\"\
-    \n#include <cassert>\n#include <iostream>\n#include <string>\nusing namespace\
-    \ eez::daily::arrangement;\nusing V=std::vector<int>;\nstatic V read(int n,int\
-    \ shift=0){V a(n);for(int&x:a){std::cin>>x;x-=shift;}return a;}\nstatic void print(const\
-    \ V&a,int shift=0){for(int x:a)std::cout<<x+shift<<' ';std::cout<<'\\n';}\nint\
-    \ main(int argc,char**argv){\n    if(argc!=2)return 1;\n    std::string slug=argv[1];int\
-    \ n,k,t;\n    if(slug==\"ABC199E\"){std::cin>>n>>k;std::vector<PrefixThresholdBound>\
+  code: "#include \"../daily/algorithm/PermutationCycleColoringGame.hpp\"\n#include\
+    \ \"../daily/algorithm/PermutationConstraintCounting.hpp\"\n#include \"../daily/algorithm/PermutationOrderQueries.hpp\"\
+    \n#include \"../daily/algorithm/PermutationLocalOperationPlans.hpp\"\n#include\
+    \ <cassert>\n#include <iostream>\n#include <string>\nusing namespace eez::daily::arrangement;\n\
+    using V=std::vector<int>;\nstatic V read(int n,int shift=0){V a(n);for(int&x:a){std::cin>>x;x-=shift;}return\
+    \ a;}\nstatic void print(const V&a,int shift=0){for(int x:a)std::cout<<x+shift<<'\
+    \ ';std::cout<<'\\n';}\nint main(int argc,char**argv){\n    if(argc!=2)return\
+    \ 1;\n    std::string slug=argv[1];int n,k,t;\n    if(slug==\"ABC199E\"){std::cin>>n>>k;std::vector<PrefixThresholdBound>\
     \ b;\n        while(k--){int x,y,z;std::cin>>x>>y>>z;b.push_back({x,y,0,z});}\n\
     \        std::cout<<count_prefix_threshold_permutations_exact(n,b);}\n    else\
     \ if(slug==\"ABC468G\"){std::string s;std::cin>>n>>s;V f;for(char c:s)f.push_back(c=='o');std::cout<<count_contiguous_smallest_flags(f);}\n\
@@ -93,8 +97,10 @@ data:
     \    else if(slug==\"CF1792D\"){std::cin>>t;while(t--){std::cin>>n>>k;std::vector<V>\
     \ p(n);for(auto& a:p)a=read(k,1);print(maximum_identity_composition_prefixes(p));}}\n\
     \    else if(slug==\"CF1833D\"){std::cin>>t;while(t--){std::cin>>n;print(largest_single_reversed_block_reorder(read(n,1)).values,1);}}\n\
-    \    else if(slug==\"CF1374F\"){std::cin>>t;while(t--){std::cin>>n;auto a=read(n);auto\
-    \ p=adjacent_triple_right_rotation_sort(a,std::size_t(n)*n);if(p){for(int i:*p)std::rotate(a.begin()+i,a.begin()+i+2,a.begin()+i+3);assert(std::is_sorted(a.begin(),a.end()));}std::cout<<(p?\"\
+    \    else if(slug==\"CF2276F\"){std::cin>>t;while(t--){std::cin>>n>>k;std::cout<<(permutation_cycle_coloring_game_first_wins(read(n,1),k)?\"\
+    Alice\":\"Bob\")<<'\\n';}}\n    else if(slug==\"CF1374F\"){std::cin>>t;while(t--){std::cin>>n;auto\
+    \ a=read(n);auto p=adjacent_triple_right_rotation_sort(a,std::size_t(n)*n);if(p){for(int\
+    \ i:*p)std::rotate(a.begin()+i,a.begin()+i+2,a.begin()+i+3);assert(std::is_sorted(a.begin(),a.end()));}std::cout<<(p?\"\
     Yes\":\"No\")<<'\\n';}}\n    else if(slug==\"CF1450D\"){std::cin>>t;while(t--){std::cin>>n;for(bool\
     \ v:permutation_sliding_minimum_profile(read(n,1)))std::cout<<v;std::cout<<'\\\
     n';}}\n    else if(slug==\"LC3193\"){std::cin>>n>>k;V exact(n+1,-1);while(k--){int\
@@ -102,9 +108,10 @@ data:
     \    else if(slug==\"LC1409\"){std::cin>>n>>k;print(move_to_front_query_ranks(n,read(k,1)).previous_ranks);}\n\
     \    else return 2;\n}\n"
   dependsOn:
+  - daily/algorithm/PermutationCycleColoringGame.hpp
+  - daily/algorithm/detail/PermutationInput.hpp
   - daily/algorithm/PermutationConstraintCounting.hpp
   - daily/algorithm/PermutationArrangementCounting.hpp
-  - daily/algorithm/detail/PermutationInput.hpp
   - daily/algorithm/InversionCount.hpp
   - daily/data-structure/FenwickTree.hpp
   - daily/algorithm/PermutationOrderQueries.hpp
@@ -114,7 +121,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_perm2_03_samples.cpp
   requiredBy: []
-  timestamp: '2026-12-27 03:04:30+09:00'
+  timestamp: '2026-12-28 18:10:26+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_perm2_03_samples.cpp

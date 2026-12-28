@@ -100,7 +100,16 @@ data:
     \ 11 \"daily/string/BoundariesAndLetterWindows.hpp\"\n#include <map>\n#include\
     \ <optional>\n#line 14 \"daily/string/BoundariesAndLetterWindows.hpp\"\n#include\
     \ <string>\n#line 18 \"daily/string/BoundariesAndLetterWindows.hpp\"\nnamespace\
-    \ eez::daily {\ninline std::pair<std::size_t,std::size_t> shortest_after_matching_end_run_erasures(std::string_view\
+    \ eez::daily {\n\n// Return input positions, not byte values. A same-byte cross\
+    \ swap is legal.\ninline std::optional<std::pair<std::size_t,std::size_t>> one_cross_swap_balancing_alphabets(\n\
+    \        std::string_view a,std::string_view b) {\n    std::array<std::size_t,256>\
+    \ ac{},bc{},ai{},bi{};\n    int ad=0,bd=0;\n    for(std::size_t i=0;i<a.size();++i){unsigned\
+    \ char x=a[i];if(!ac[x]++){ai[x]=i;++ad;}}\n    for(std::size_t i=0;i<b.size();++i){unsigned\
+    \ char x=b[i];if(!bc[x]++){bi[x]=i;++bd;}}\n    for(unsigned x=0;x<256;++x) if(ac[x])\
+    \ {\n        for(unsigned y=0;y<256;++y) if(bc[y]) {\n            bool ok=x==y\
+    \ ? ad==bd : ad-int(ac[x]==1)+int(!ac[y])==bd-int(bc[y]==1)+int(!bc[x]);\n   \
+    \         if(ok)return std::pair{ai[x],bi[y]};\n        }\n    }\n    return std::nullopt;\n\
+    }\ninline std::pair<std::size_t,std::size_t> shortest_after_matching_end_run_erasures(std::string_view\
     \ s){\n    std::size_t l=0,r=s.size();while(r-l>=2&&s[l]==s[r-1]){\n        char\
     \ c=s[l];while(l<r&&s[l]==c)++l;\n        while(l<r&&s[r-1]==c)--r;\n    }return\
     \ {l,r};\n}\ninline std::optional<std::pair<std::size_t,std::size_t>> largest_fragment_among_k_pieces(std::string_view\
@@ -183,7 +192,16 @@ data:
     #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
     \ <limits>\n#include <map>\n#include <optional>\n#include <stdexcept>\n#include\
     \ <string>\n#include <string_view>\n#include <utility>\n#include <vector>\nnamespace\
-    \ eez::daily {\ninline std::pair<std::size_t,std::size_t> shortest_after_matching_end_run_erasures(std::string_view\
+    \ eez::daily {\n\n// Return input positions, not byte values. A same-byte cross\
+    \ swap is legal.\ninline std::optional<std::pair<std::size_t,std::size_t>> one_cross_swap_balancing_alphabets(\n\
+    \        std::string_view a,std::string_view b) {\n    std::array<std::size_t,256>\
+    \ ac{},bc{},ai{},bi{};\n    int ad=0,bd=0;\n    for(std::size_t i=0;i<a.size();++i){unsigned\
+    \ char x=a[i];if(!ac[x]++){ai[x]=i;++ad;}}\n    for(std::size_t i=0;i<b.size();++i){unsigned\
+    \ char x=b[i];if(!bc[x]++){bi[x]=i;++bd;}}\n    for(unsigned x=0;x<256;++x) if(ac[x])\
+    \ {\n        for(unsigned y=0;y<256;++y) if(bc[y]) {\n            bool ok=x==y\
+    \ ? ad==bd : ad-int(ac[x]==1)+int(!ac[y])==bd-int(bc[y]==1)+int(!bc[x]);\n   \
+    \         if(ok)return std::pair{ai[x],bi[y]};\n        }\n    }\n    return std::nullopt;\n\
+    }\ninline std::pair<std::size_t,std::size_t> shortest_after_matching_end_run_erasures(std::string_view\
     \ s){\n    std::size_t l=0,r=s.size();while(r-l>=2&&s[l]==s[r-1]){\n        char\
     \ c=s[l];while(l<r&&s[l]==c)++l;\n        while(l<r&&s[r-1]==c)--r;\n    }return\
     \ {l,r};\n}\ninline std::optional<std::pair<std::size_t,std::size_t>> largest_fragment_among_k_pieces(std::string_view\
@@ -268,7 +286,7 @@ data:
   requiredBy:
   - tests/sequence_text2_19_samples.cpp
   - tests/sequence_text2_19.cpp
-  timestamp: '2026-12-27 03:10:17+09:00'
+  timestamp: '2026-12-28 17:49:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/BoundariesAndLetterWindows.hpp
@@ -280,6 +298,8 @@ title: "\u6587\u5B57\u5217\u306E\u4E21\u7AEF\u7DE8\u96C6\u30FB\u8F9E\u66F8\u5236
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
 
 <a id="text-erase-uniform-pairs-of-end-blocks"></a>
+
+互換用の見出しです。現在のカタログでは [統合先の解説](ConstrainedWordErases.hpp.html#uniform-double-ended-peeling) に一本化しています。旧APIとこのリンク先は引き続き使えます。
 
 ## 両端から同じ文字の非空ブロックを消して最短にする
 
@@ -341,6 +361,8 @@ title: "\u6587\u5B57\u5217\u306E\u4E21\u7AEF\u7DE8\u96C6\u30FB\u8F9E\u66F8\u5236
 
 <a id="text-longest-window-avoiding-any-dictionary-entry"></a>
 
+英小文字専用のこのAPIに加え、一般のバイト列向けの[別実装と旧API](ForbiddenWordWindowsAndMirrorBatches.hpp.html#text-longest-factor-free-of-a-forbidden-dictionary)も利用できます。
+
 ## 禁止辞書のいずれも部分語に含まない最長の連続区間を返す
 
 英小文字列と英小文字の禁止語一覧に対し、禁止語を含まない最長の連続部分文字列を求める。
@@ -379,6 +401,17 @@ title: "\u6587\u5B57\u5217\u306E\u4E21\u7AEF\u7DE8\u96C6\u30FB\u8F9E\u66F8\u5236
 - **根拠:** 候補は全長の約数だけ。小さい順に先頭ブロックの頻度を他の各ブロックと比較し、一致した最初の幅を返す。
 - **計算量:** $D$ を長さの約数数として $O(256ND)$ 時間、$O(256)$ 空間。
 
+<a id="text-equalize-distinct-letter-counts-by-one-cross-swap"></a>
+
+## 二語の間で一字ずつ交換し文字種数を等しくする
+
+二つのバイト列から一字ずつ選び、一度だけ交換する。交換後の二列の異なる文字数が等しくなる位置の組を求める。
+
+- **API:** `one_cross_swap_balancing_alphabets(a,b)`。0始まりの位置対。実現不能または一方が空ならなし。同じ値の文字同士の交換も一手。全てのバイト値に対応する。
+- **根拠:** 交換で文字種数が変わるのは、最後の一個を失う種類と、元々なかった種類を得る場合だけ。両語に出現する種類の各組を試し、同字は変化なしとして別に扱う。代表として各字の最初の出現位置を返せばよい。
+- **計算量:** 固定バイト alphabet で $O(N+M+256^2)$ 時間・$O(256)$ 空間。
+- **出典:** [LC2531](https://leetcode.com/problems/make-number-of-distinct-characters-equal/)。
+
 ## 使用例
 
 ~~~cpp
@@ -386,6 +419,7 @@ title: "\u6587\u5B57\u5217\u306E\u4E21\u7AEF\u7DE8\u96C6\u30FB\u8F9E\u66F8\u5236
 #include <cassert>
 int main() {
     using namespace eez::daily;
+    assert(one_cross_swap_balancing_alphabets("abcc","aab"));
     auto r=shortest_after_matching_end_run_erasures("cabaabac"); assert(r.first==r.second);
     assert(largest_fragment_among_k_pieces("dbca",2)->second==3);
     assert(shortest_three_literal_gap_match("xxabca","a","b","c")->first==2);

@@ -44,6 +44,11 @@ data:
     path: daily/algorithm/StrictGridPeakSearch.hpp
     title: "\u96A3\u63A5\u5024\u304C\u7570\u306A\u308B\u76E4\u304B\u3089\u4E00\u3064\
       \u306E\u53B3\u5BC6\u30D4\u30FC\u30AF\u3092\u63A2\u3059"
+  - icon: ':warning:'
+    path: daily/algorithm/TetheredBalloonCeiling.hpp
+    title: "\u5730\u9762\u306E\u8907\u6570\u306E\u7DB1\u3067\u3064\u306A\u304C\u308C\
+      \u305F\u6C17\u7403\u306E\u6700\u5927\u9AD8\u5EA6\u3068\u6C34\u5E73\u4F4D\u7F6E\
+      \u3092\u6C42\u3081\u308B"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
@@ -71,10 +76,10 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/algorithm/FertilePyramidInventory.hpp: line 3: #pragma once found in a\
+    \ daily/algorithm/TetheredBalloonCeiling.hpp: line 3: #pragma once found in a\
     \ non-first line\n"
-  code: "#include \"../daily/algorithm/FertilePyramidInventory.hpp\"\n#include \"\
-    ../daily/algorithm/AxisCornerTriangleCount.hpp\"\n#include \"../daily/algorithm/OverlayIslandContainment.hpp\"\
+  code: "#include \"../daily/algorithm/TetheredBalloonCeiling.hpp\"\n#include \"../daily/algorithm/FertilePyramidInventory.hpp\"\
+    \n#include \"../daily/algorithm/AxisCornerTriangleCount.hpp\"\n#include \"../daily/algorithm/OverlayIslandContainment.hpp\"\
     \n#include \"../daily/algorithm/StrictGridPeakSearch.hpp\"\n#include \"../daily/algorithm/OrderedMatrixRankIndex.hpp\"\
     \n#include \"../daily/algorithm/CatMouseFoodRace.hpp\"\n#include \"../daily/algorithm/FireShelterDeparture.hpp\"\
     \n#include \"../daily/algorithm/StraightArchipelagoSpanning.hpp\"\n#include \"\
@@ -232,8 +237,24 @@ data:
     \ |= 1 << j;\n      }\n      ck(std::popcount(unsigned(mask)) == k && v->first\
     \ == best && score(mask) == best);\n    }\n  }\n}\n} // namespace\nint main()\
     \ {\n  shapes();\n  matrices();\n  cats();\n  fires();\n  islands();\n  chutes();\n\
-    \  stores();\n  std::cout << checks << \" independent checks\\n\";\n}\n"
+    \  stores();\n  std::mt19937 balloon_rng(1190);\n  for (int tc = 0; tc < 500;\
+    \ ++tc) {\n    std::vector<BalloonAnchor> a(1 + balloon_rng() % 7);\n    for (auto\
+    \ &v : a) {\n      v = {int(balloon_rng() % 15) - 7, int(balloon_rng() % 15) -\
+    \ 7, int(balloon_rng() % 11) + 1};\n    }\n    auto eval = [&](long double x,\
+    \ long double y) {\n      long double z = 1e9L;\n      for (auto c : a) {\n  \
+    \      z = std::min(z, c.length * c.length - (x - c.x) * (x - c.x) - (y - c.y)\
+    \ * (y - c.y));\n      }\n      return z;\n    };\n    auto maximize = [](auto\
+    \ fun) {\n      long double lo = -9, hi = 9;\n      for (int i = 0; i < 95; ++i)\
+    \ {\n        auto x = (2 * lo + hi) / 3, y = (lo + 2 * hi) / 3;\n        if (fun(x)\
+    \ < fun(y)) {\n          lo = x;\n        } else {\n          hi = y;\n      \
+    \  }\n      }\n      return fun((lo + hi) / 2);\n    };\n    auto val = maximize([&](auto\
+    \ x) { return maximize([&](auto y) { return eval(x, y); }); });\n    auto z =\
+    \ tethered_balloon_ceiling(a);\n    ck((z && val >= -1e-8L && std::abs(z->height\
+    \ * z->height - val) < 1e-8L &&\n        std::abs(eval(z->x, z->y) - val) < 1e-8L)\
+    \ ||\n       (!z && val < 0));\n  }\n\n  std::cout << checks << \" independent\
+    \ checks\\n\";\n}\n"
   dependsOn:
+  - daily/algorithm/TetheredBalloonCeiling.hpp
   - daily/algorithm/FertilePyramidInventory.hpp
   - daily/algorithm/AxisCornerTriangleCount.hpp
   - daily/algorithm/OverlayIslandContainment.hpp
@@ -249,7 +270,7 @@ data:
   isVerificationFile: false
   path: tests/sequence_grid2_27.cpp
   requiredBy: []
-  timestamp: '2026-12-27 17:55:14+09:00'
+  timestamp: '2026-12-28 18:03:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sequence_grid2_27.cpp

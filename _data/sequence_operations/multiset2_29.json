@@ -78,19 +78,6 @@
     ]
   },
   {
-    "id": "bag-customer-offset-store-revenue",
-    "family": "multiset",
-    "title": "客側と商品側の評価を足した支払上限から、商品別の最適売価と売上を求める",
-    "problem": "客ごとの基礎評価 $B_i$ と商品ごとの評価 $C_j$ があり、売価が $B_i+C_j$ 以下なら客はその商品を一個買う。",
-    "result": "各商品に独立な価格を付けるときの最大売上と、そのときの価格・購入人数を返す",
-    "path": "daily/algorithm/CustomerOffsetStoreRevenue.hpp",
-    "aliases": [
-      "ABC289G Shopping in AtCoder store",
-      "per-item shift demand price revenue envelope",
-      "支払意思額 商品別価格設定 最大売上"
-    ]
-  },
-  {
     "id": "bag-repeated-cookie-top-totals",
     "family": "multiset",
     "title": "ちょうどK個を重複可で選ぶ全多重集合の上位X個の評価合計を求める",
