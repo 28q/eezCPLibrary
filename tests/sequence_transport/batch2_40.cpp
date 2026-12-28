@@ -38,7 +38,7 @@ void windows(){
     using A=ParallelWindowServicePlan;
     for(int z=0;z<650;++z){int n=R(5),m=R(4),t=1+R(5);vector<A::Job> jobs(n);for(auto&[a,b,d]:jobs){a=R(t+1);b=a+R(t-a+1);d=R(4);}
         vector<int> load(t);
-        auto dfs=[&](auto&&self,int i)->bool{if(i==n)return true;auto[a,b,d]=jobs[i];for(int mask=0;mask<(1<<(b-a));++mask)if(popcount(unsigned(mask))==d){
+        auto dfs=[&](auto&&self,int i)->bool{if(i==n)return true;auto[a,b,d]=jobs.at(static_cast<size_t>(i));for(int mask=0;mask<(1<<(b-a));++mask)if(popcount(unsigned(mask))==d){
             bool ok=true;for(int j=a;j<b;++j)if((mask>>(j-a)&1)&&++load[j]>m)ok=false;
             if(ok && self(self,i+1)) return true;
             for(int j=a;j<b;++j)if(mask>>(j-a)&1)--load[j];
