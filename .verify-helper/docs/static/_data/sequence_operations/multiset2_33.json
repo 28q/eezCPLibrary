@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-gift-box-or-upgrade-allocation",
+    "family": "multiset",
+    "title": "箱の品質か追加料金で贈答条件を満たし、満足する人数を最大化する",
+    "problem": "各人に最低価格の品を渡す。品質の足りる箱を一箱使うか、品を指定額まで値上げするとその人が満足する。",
+    "result": "全員の最低価格を支払えるときの最大満足人数を返す。予算不足は解なし",
+    "path": "daily/algorithm/GiftBoxOrUpgradeAllocation.hpp",
+    "aliases": [
+      "CF2182E New Year Gifts",
+      "threshold gift box or paid upgrade",
+      "包装品質 追加支払 満足人数"
+    ]
+  },
+  {
+    "id": "bag-shared-discount-retag-profit",
+    "family": "multiset",
+    "title": "旧値札を転用する一斉割引で、再印刷費を引いた収入を最大化する",
+    "problem": "全商品の価格を同じ整数 $d\\ge2$ で割って切り上げる。旧値札を別商品にも使えるが、不足の値札には固定費用がかかる。",
+    "result": "最大正味収入と、最も小さい最適除数を返す",
+    "path": "daily/algorithm/SharedDiscountRetagProfit.hpp",
+    "aliases": [
+      "CF2144D Price Tags",
+      "reusable stock of price labels",
+      "一斉値下げ 値札の多重集合"
+    ]
+  },
+  {
+    "id": "bag-budget-prefix-record-gifts",
+    "family": "multiset",
+    "title": "配布予算と個別上限を守り、各時点の最高配布数の総和を最大化する",
+    "problem": "順に届く荷の個別上限と総予算 $K$ を与える。各位置に非負整数を配る。",
+    "result": "全接頭辞での最大配布数の合計を最大化した値を返す",
+    "path": "daily/algorithm/BudgetPrefixRecordGifts.hpp",
+    "aliases": [
+      "CF2174B Wishing Cards",
+      "budgeted running maxima",
+      "新記録の高さ 総配布予算"
+    ]
+  },
+  {
+    "id": "bag-common-and-private-round-stock",
+    "family": "multiset",
+    "title": "共有箱と個人箱をすべて空にできる担当の巡回順を数える",
+    "problem": "担当者は自分の順に、共用か自分専用の箱から一つ消費する。途中で手を飛ばさず全在庫を使い切る。",
+    "result": "条件を満たす巡回順の総数を、指定法で返す",
+    "path": "daily/algorithm/CommonAndPrivateRoundStock.hpp",
+    "aliases": [
+      "CF2182D Christmas Tree Decoration",
+      "shared and private round robin resources",
+      "共有在庫 専用箱 巡回順の計数"
+    ]
+  },
+  {
+    "id": "bag-boosted-excluded-median-score",
+    "family": "multiset",
+    "title": "加算できる位置を制限して、一要素とそれを除く下側中央値の和を最大化する",
+    "problem": "非負整数列の印のある位置だけに合計 $K$ 回まで1を加え、一要素を選ぶ。",
+    "result": "選択値と残りの下側中央値の和を最大化した値を返す",
+    "path": "daily/algorithm/BoostedExcludedMedianScore.hpp",
+    "aliases": [
+      "CF1998C Perform Operations to Maximize Score",
+      "eligible updates excluded lower median",
+      "一要素除外の中央値 加算マスク"
+    ]
+  },
+  {
+    "id": "bag-major-minor-stock-queue",
+    "family": "multiset",
+    "title": "多い側・少ない側の在庫を一つ取る二種類の客を全員受け入れられるか判定する",
+    "problem": "二種類の在庫があり、各客は現在の多数側か少数側のどちらか決まった側から一つ取る。同数時には両タイプが異なる側を選ぶ。",
+    "result": "客を並べ替えて全員に渡せるかを返す",
+    "path": "daily/algorithm/MajorMinorStockQueue.hpp",
+    "aliases": [
+      "CF1371C A Cookie for You",
+      "majority minority stock consumers",
+      "少数派選好 多数派選好 来店順"
+    ]
+  },
+  {
+    "id": "bag-removable-coverage-providers",
+    "family": "multiset",
+    "title": "資源別の必要担当人数を保ったまま外せる担当者を全て求める",
+    "problem": "各担当者の受け持つ資源と各資源の必要人数を与える。同じ人の同じ資源への重複登録は一人と数える。",
+    "result": "一人だけ外しても全資源が必要人数に届く担当者番号を返す",
+    "path": "daily/algorithm/RemovableCoverageProviders.hpp",
+    "aliases": [
+      "CF985B Switches and Lamps",
+      "individual redundant coverage providers",
+      "担当一人除外 必要人数維持"
+    ]
+  },
+  {
+    "id": "bag-adaptive-winner-stays-tournament",
+    "family": "multiset",
+    "title": "勝者居残りの試合で次の挑戦者を適応的に選び、指定選手の優勝確率を最大化する",
+    "problem": "選手間の対戦勝率が既知。初戦の二人を選び、以降は結果を見て未出場者を一人ずつ勝者に対戦させる。",
+    "result": "全員が出場した時点で指定選手が優勝する確率の最大を返す",
+    "path": "daily/algorithm/AdaptiveWinnerStaysTournament.hpp",
+    "aliases": [
+      "CF678E Another Sith Tournament",
+      "adaptive challengers winner stays",
+      "勝ち残りの対戦組み 期待値最大化"
+    ]
+  },
+  {
+    "id": "bag-reserved-team-peer-probability",
+    "family": "multiset",
+    "title": "一人を確保したチームに同じ所属の仲間が入る確率を求める",
+    "problem": "指定の一人を確定し、残りは全員から一様に非復元抽出する。所属先別の人数と選抜人数を与える。",
+    "result": "同所属の他の人を少なくとも一人選ぶ確率を返す。チームが組めなければ解なし",
+    "path": "daily/algorithm/ReservedTeamPeerProbability.hpp",
+    "aliases": [
+      "CF107B Basketball Team",
+      "reserved roster drawing a department peer",
+      "所属別の抽選 指定選手と同じ班"
+    ]
+  },
+  {
+    "id": "bag-seeded-two-kind-cloning",
+    "family": "multiset",
+    "title": "二つの複製規則で目標の元品数とコピー数を作れるか求める",
+    "problem": "元品一つから開始。元品からは元品一つとコピー一つを増やせ、コピーからはコピー二つを増やせる。元手は消えず、廃棄できない。",
+    "result": "到達できる場合に、元品規則とコピー規則を使う回数を返す",
+    "path": "daily/algorithm/SeededTwoKindCloning.hpp",
+    "aliases": [
+      "CF922A Cloning Toys",
+      "two stock kinds seed gated clone",
+      "原型とコピー 初回の種"
+    ]
+  },
+  {
+    "id": "bag-incumbent-streak-champion",
+    "family": "multiset",
+    "title": "勝者を先頭に残す列で、初めて指定連勝数に達した人と試合数を求める",
+    "problem": "先頭二人が勝負し、強い人が先頭に残り、負けた人は末尾へ移る。同点なら先頭が勝つ。",
+    "result": "最初に連続 $K$ 勝する人の元番号と、そこまでの試合数を返す",
+    "path": "daily/algorithm/IncumbentStreakChampion.hpp",
+    "aliases": [
+      "CF879B Table Tennis",
+      "LC1535 Find the Winner of an Array Game",
+      "強い方の居残り 敗者を末尾へ"
+    ]
+  },
+  {
+    "id": "bag-unlabeled-circular-group-counts",
+    "family": "multiset",
+    "title": "指定した人数ごとに輪へ分け、回転と同サイズの輪の交換を除いた配置数を求める",
+    "problem": "全員を区別し、各グループの大きさの多重集合を与える。一つの輪の回転、同じ人数の輪の交換は同じ配置として数える。",
+    "result": "厳密整数または指定法での配置数を返す。鏡映は区別する",
+    "path": "daily/algorithm/UnlabeledCircularGroupCounts.hpp",
+    "aliases": [
+      "CF1433E Two Round Dances",
+      "unlabeled groups with cyclic orders prescribed sizes",
+      "輪の大きさの多重集合 円順列"
+    ]
+  }
+]
