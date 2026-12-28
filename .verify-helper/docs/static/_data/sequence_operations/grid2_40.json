@@ -1,0 +1,132 @@
+[
+  {
+    "id": "two-color-knight-hole",
+    "family": "grid",
+    "title": "二色のナイトと空き一マスの5×5盤を十手以内に移す",
+    "problem": "5×5盤に二色のナイトを12個ずつと空き一マスを置く。空きへ通常のナイト跳躍を繰り返して指定の目標盤に移す最小手数を、上限十手以内で求める。",
+    "result": "最小手数。上限内に解なしなら nullopt（永久に不可能とは断定しない）。",
+    "path": "daily/algorithm/TwoColorKnightHole.hpp",
+    "aliases": [
+      "UVa10422",
+      "Knights in FEN",
+      "ナイト穴埋め 双方向探索"
+    ]
+  },
+  {
+    "id": "color-wheel-monocycle",
+    "family": "grid",
+    "title": "前進ごとに接地色が変わる一輪車を指定色でゴールさせる",
+    "problem": "壁付き格子で一輪車の向きと車輪の接地色を与える。左右へその場で90度回転するか前進し、前進だけが色を循環させる。終点へ要求色で着く最短時間を求める。",
+    "result": "最短時間、到達できなければ nullopt。",
+    "path": "daily/algorithm/ColorWheelMonocycle.hpp",
+    "aliases": [
+      "UVa10047",
+      "The Monocycle",
+      "車輪の接地色 向き付き迷路"
+    ]
+  },
+  {
+    "id": "equal-connected-districts",
+    "family": "grid",
+    "title": "等面積分割の色ごとの面積と連結成分数を検算する",
+    "problem": "各セルに地区番号が付いた格子を与える。指定数の全地区が同じ面積を持ち、それぞれ四近傍で連結か検査し、不正な地区を特定する。",
+    "result": "各地区のセル数・成分数、全条件の成否。",
+    "path": "daily/algorithm/EqualConnectedDistricts.hpp",
+    "aliases": [
+      "UVa11110",
+      "Equidivisions",
+      "等分割 地区別連結証明"
+    ]
+  },
+  {
+    "id": "go-area-territory-score",
+    "family": "grid",
+    "title": "囲碁の終局盤で石と一色のみが囲む空点を集計する",
+    "problem": "死石処理の済んだ囲碁盤を与える。各色の石自体と、一色の石だけを境界に持つ空点の四近傍領域を足し、両色の面積得点と中立点を求める。",
+    "result": "黒・白の得点、中立空点数、各空点の所有色。",
+    "path": "daily/algorithm/GoAreaTerritoryScore.hpp",
+    "aliases": [
+      "UVa852",
+      "Deciding victory in Go",
+      "囲碁 面積法 ダメ"
+    ]
+  },
+  {
+    "id": "cyclic-dominance-rounds",
+    "family": "grid",
+    "title": "循環する優先順位で隣のセルを同時に取り込む盤面を求める",
+    "problem": "K色の格子で各ラウンドに色iが四近傍の色(i+1) mod Kを塗り替える。全セルの判定はラウンド開始時の盤面を使う。指定回数後の盤面を返す。",
+    "result": "最終盤と、最初から安定するまでに実際に適用した更新回数（指定回数が上限）。",
+    "path": "daily/algorithm/CyclicDominanceRounds.hpp",
+    "aliases": [
+      "UVa12187",
+      "Brothers",
+      "同期更新 循環優先順位"
+    ]
+  },
+  {
+    "id": "right-wall-visit-profile",
+    "family": "grid",
+    "title": "右手で壁をたどって出発セルに戻るまでの訪問回数を求める",
+    "problem": "壁を1、通路を0とする迷路で、右・直進・左・後退の優先順で行ける方を選ぶ。初めて開始セルに帰るまでの各セルへの進入回数を集計し、孤立・帰還・別の周期を区別する。",
+    "result": "進入数の行列と終了理由。帰還なら最後の開始セル進入も1回。",
+    "path": "daily/algorithm/RightWallVisitProfile.hpp",
+    "aliases": [
+      "UVa556",
+      "Amazing",
+      "右手法 通路訪問度数"
+    ]
+  },
+  {
+    "id": "edge-warning-explorers",
+    "family": "grid",
+    "title": "転落位置に印を残す探査駒の命令列を順に実行する",
+    "problem": "有限長方形格子上で各駒の開始位置・向き・左右回転/前進列を順に与える。境界から落ちた駒は消え、その地点からの以降の盤外前進は方向によらず無効になる。各駒の最終位置と落下を求める。",
+    "result": "各駒の最後の盤内セル、向き、落下フラグ。",
+    "path": "daily/algorithm/EdgeWarningExplorers.hpp",
+    "aliases": [
+      "UVa118",
+      "Mutant Flatworld Explorers",
+      "境界警告 共有する落下位置"
+    ]
+  },
+  {
+    "id": "triangular-field-centers",
+    "family": "grid",
+    "title": "三角形タイルの行優先通番から重心と重心間距離を求める",
+    "problem": "単位正三角形を上から1,3,5,…枚ずつ左右対称に並べ、各段を左から番号付けする。二つの番号に対応するタイル重心の座標と直線距離を求める。",
+    "result": "各重心の座標および距離。",
+    "path": "daily/algorithm/TriangularFieldCenters.hpp",
+    "aliases": [
+      "UVa10233",
+      "Dermuba Triangle",
+      "正三角格子 タイル番号 重心"
+    ]
+  },
+  {
+    "id": "centered-uniform-square-index",
+    "family": "grid",
+    "title": "各セルを中心とする最大の単色正方形を前計算する",
+    "problem": "文字格子の各セルを中心として盤内に収まる、すべて同じ文字からなる最大の軸平行正方形の奇数辺長を求める。前計算後は中心ごとの回答を参照できる。",
+    "result": "各中心の最大奇数辺長。",
+    "path": "daily/algorithm/CenteredUniformSquareIndex.hpp",
+    "aliases": [
+      "UVa10908",
+      "Largest Square",
+      "中心指定 最大単色正方形"
+    ]
+  },
+  {
+    "id": "palace-general-escapes",
+    "family": "grid",
+    "title": "象棋の王手局面で黒将が逃げられる合法手を列挙する",
+    "problem": "象棋の上側九宮に黒将一個、他方の将と車・砲・馬だけの赤駒を置く。王手から逃れる黒将の移動先（駒を取る手と飛将を含む）をすべて求める。",
+    "result": "安全な移動先一覧。王手局面で空なら詰み。",
+    "path": "daily/algorithm/PalaceGeneralEscapes.hpp",
+    "aliases": [
+      "UVa1589",
+      "Xiangqi",
+      "象棋 王手 九宮 馬脚 砲台"
+    ]
+  }
+]
