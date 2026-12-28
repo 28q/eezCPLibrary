@@ -65,15 +65,16 @@
     ]
   },
   {
-    "id": "room-switch-illumination",
+    "id": "diagonal-rectangle-successor",
     "family": "grid",
-    "title": "訪問した部屋のスイッチで到達範囲を拡げる",
-    "problem": "左上だけ点灯した長方形の部屋があり、点灯した隣室間を歩ける。訪れた部屋のスイッチで任意の指定室を点灯できるとき、点灯可能な全室と訪問可能な全室を求める。",
-    "result": "点灯集合と、その中で左上と連結な訪問集合。",
-    "path": "daily/algorithm/RoomSwitchIllumination.hpp",
+    "title": "対角線長と高さの順で横長整数長方形の直後を求める",
+    "problem": "正整数の高さと幅を持つ横長長方形を、対角線長、同長なら高さの昇順で並べる。入力長方形の直後の寸法を求める。",
+    "result": "次の高さと幅。",
+    "path": "daily/algorithm/DiagonalRectangleSuccessor.hpp",
     "aliases": [
-      "USACO 2015 December Silver Switching on the Lights",
-      "部屋 点灯 スイッチ 連結"
+      "AOJ1186",
+      "Integral Rectangles",
+      "対角線順 整数長方形"
     ]
   },
   {

@@ -48,7 +48,9 @@
       "binary-row-value-flip-plan",
       "priority-color-flood",
       "repeating-frame-palette",
-      "target-color-flood-five"
+      "target-color-flood-five",
+      "even-neighborhood-completion",
+      "colored-shape-overprint"
     ]
   },
   {
@@ -107,7 +109,11 @@
       "triangular-field-centers",
       "ragged-diagonal-visit",
       "alternating-row-shift-period",
-      "recursive-quadrant-ranks"
+      "recursive-quadrant-ranks",
+      "quarter-turn-polyline-key",
+      "rotated-patch-occurrences",
+      "rigid-segment-motion",
+      "nested-circular-orbits"
     ]
   },
   {
@@ -187,7 +193,6 @@
       "smoke-blocked-delivery-tours",
       "maze-diameter-witness",
       "skybridge-stair-index",
-      "fire-shelter-departure",
       "visited-cell-skip-walk",
       "rectangular-hole-survival",
       "compass-arrow-retention",
@@ -221,7 +226,13 @@
       "max-coordinate-steps",
       "nth-toggling-grid-walk",
       "alternating-foot-cliff",
-      "relative-turn-override-route"
+      "relative-turn-override-route",
+      "knight-threat-king-route",
+      "consecutive-room-run",
+      "directional-toll-deliveries",
+      "single-disk-rope-route",
+      "center-return-billiards",
+      "approach-signed-arrow-maze"
     ]
   },
   {
@@ -244,7 +255,6 @@
       "slime-frontier-growth",
       "slash-fence-regions",
       "retain-k-inland-lakes",
-      "room-switch-illumination",
       "exterior-cheese-melting",
       "monochrome-grid-cycle",
       "thawing-swan-meeting",
@@ -287,7 +297,12 @@
       "stacked-brick-supports",
       "equal-connected-districts",
       "occluded-guard-sight",
-      "closed-land-components"
+      "closed-land-components",
+      "dice-silhouette-pips",
+      "fleet-damage-register",
+      "persistent-magnified-patch",
+      "cylindrical-other-continents",
+      "filled-polygon-ink-groups"
     ]
   },
   {
@@ -333,7 +348,12 @@
       "exact-rectangle-mosaic",
       "free-square-rectangle-tiling",
       "fence-span-square",
-      "two-strip-domino-tromino"
+      "two-strip-domino-tromino",
+      "polar-edge-jigsaw",
+      "equal-area-ribbon-cuts",
+      "adversarial-omino-rectangle",
+      "congruent-square-sheet-choice",
+      "overlapping-square-carpets"
     ]
   },
   {
@@ -417,7 +437,16 @@
       "integer-disk-union-rows",
       "batch-rectangle-coverage-depth",
       "edge-attached-square-artwork",
-      "stacked-piece-mass-audit"
+      "stacked-piece-mass-audit",
+      "rotated-board-wrap",
+      "baseline-circle-packing",
+      "regular-polygon-axis-box",
+      "cube-shadow-orientation",
+      "equispaced-polyline-stops",
+      "lexicographic-garden-coloring",
+      "diagonal-rectangle-successor",
+      "tangent-circle-ring-gaps",
+      "morley-trisector-triangle"
     ]
   },
   {
@@ -497,7 +526,14 @@
       "knight-keypad-word-counts",
       "rook-bishop-queen-capture",
       "unstack-and-pile-cubes",
-      "horizontal-run-fall-score"
+      "horizontal-run-fall-score",
+      "three-line-rotation-puzzle",
+      "chosen-cluster-gravity",
+      "matchstick-square-removal",
+      "exposed-disc-pair-removal",
+      "compacting-pair-patience",
+      "orthogonal-royal-move-audit",
+      "offset-memory-pair-layouts"
     ]
   },
   {
@@ -574,7 +610,11 @@
       "empty-point-frame",
       "k-smallest-row-selections",
       "minimum-row-choice-or",
-      "max-monotone-decimal-word"
+      "max-monotone-decimal-word",
+      "straight-binary-runs",
+      "tilted-box-fill",
+      "occupied-rectangle-meeting-home",
+      "tethered-balloon-ceiling"
     ]
   },
   {
