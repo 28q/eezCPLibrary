@@ -48,7 +48,8 @@
       "binary-row-value-flip-plan",
       "priority-color-flood",
       "repeating-frame-palette",
-      "target-color-flood-five"
+      "target-color-flood-five",
+      "even-neighborhood-completion"
     ]
   },
   {
@@ -221,7 +222,8 @@
       "max-coordinate-steps",
       "nth-toggling-grid-walk",
       "alternating-foot-cliff",
-      "relative-turn-override-route"
+      "relative-turn-override-route",
+      "knight-threat-king-route"
     ]
   },
   {
@@ -287,7 +289,9 @@
       "stacked-brick-supports",
       "equal-connected-districts",
       "occluded-guard-sight",
-      "closed-land-components"
+      "closed-land-components",
+      "dice-silhouette-pips",
+      "fleet-damage-register"
     ]
   },
   {
@@ -417,7 +421,10 @@
       "integer-disk-union-rows",
       "batch-rectangle-coverage-depth",
       "edge-attached-square-artwork",
-      "stacked-piece-mass-audit"
+      "stacked-piece-mass-audit",
+      "rotated-board-wrap",
+      "baseline-circle-packing",
+      "regular-polygon-axis-box"
     ]
   },
   {
@@ -497,7 +504,10 @@
       "knight-keypad-word-counts",
       "rook-bishop-queen-capture",
       "unstack-and-pile-cubes",
-      "horizontal-run-fall-score"
+      "horizontal-run-fall-score",
+      "three-line-rotation-puzzle",
+      "chosen-cluster-gravity",
+      "matchstick-square-removal"
     ]
   },
   {

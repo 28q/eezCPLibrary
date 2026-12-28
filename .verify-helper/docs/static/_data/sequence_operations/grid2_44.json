@@ -1,0 +1,132 @@
+[
+  {
+    "id": "even-neighborhood-completion",
+    "family": "grid",
+    "title": "各セルの上下左右の1の個数を偶数にする最少追加を求める",
+    "problem": "0/1盤の既存の1を残し、0を1に変えて各セルの上下左右にある1の個数をすべて偶数にする。最少の追加数と一つの完成盤を求める。",
+    "result": "最少追加数と完成盤、またはnullopt。",
+    "path": "daily/algorithm/EvenNeighborhoodCompletion.hpp",
+    "aliases": [
+      "UVa11464",
+      "Even Parity",
+      "十字近傍 偶数 最少追加"
+    ]
+  },
+  {
+    "id": "knight-threat-king-route",
+    "family": "grid",
+    "title": "固定ナイトの利きを避けるキングの最短経路を求める",
+    "problem": "AからBへ八近傍を1歩で進む。Zのマスとナイトの利くマスには入れないが、出発点と目的地は例外とする。最短手数と一経路を求める。",
+    "result": "セル列、到達不能ならnullopt。",
+    "path": "daily/algorithm/KnightThreatKingRoute.hpp",
+    "aliases": [
+      "UVa11352",
+      "Crazy King",
+      "ナイト攻撃回避"
+    ]
+  },
+  {
+    "id": "three-line-rotation-puzzle",
+    "family": "grid",
+    "title": "各行の右循環と各列の上循環で3×3盤を整列する最短手順を求める",
+    "problem": "1..9が一度ずつ載った3×3盤に対し、任意の行を右に一つ循環するか、任意の列を上に一つ循環する。行優先昇順に整列する最短操作列を求める。",
+    "result": "最短手列、到達不能ならnullopt。",
+    "path": "daily/algorithm/ThreeLineRotationPuzzle.hpp",
+    "aliases": [
+      "UVa11513",
+      "9 Puzzle",
+      "3行3列 有向循環"
+    ]
+  },
+  {
+    "id": "rotated-board-wrap",
+    "family": "grid",
+    "title": "回転した非重複長方形群を包む凸外枠の面積と充填率を求める",
+    "problem": "中心・幅・高さ・時計回り角度で与えた非重複の板を、角を結ぶ最小凸包で覆う。総板面積、包囲面積と面積充填率を返す。",
+    "result": "三つの面積指標と外周頂点。",
+    "path": "daily/algorithm/RotatedBoardWrap.hpp",
+    "aliases": [
+      "UVa10652",
+      "Board Wrapping",
+      "回転矩形 凸包 充填率"
+    ]
+  },
+  {
+    "id": "baseline-circle-packing",
+    "family": "grid",
+    "title": "全円を底辺に接して箱に納める最小幅と配置を求める",
+    "problem": "正の半径の円を、同じ水平底辺に接し内部が交わらないように置く。中心の並び順も自由なとき必要な最小箱幅と中心x座標を求める。",
+    "result": "最小幅と元番号順の中心座標。",
+    "path": "daily/algorithm/BaselineCirclePacking.hpp",
+    "aliases": [
+      "UVa10012",
+      "How Big Is It",
+      "床に接する円の詰込み"
+    ]
+  },
+  {
+    "id": "regular-polygon-axis-box",
+    "family": "grid",
+    "title": "正多角形の3頂点から最小の軸平行外枠を求める",
+    "problem": "同じ正N角形の3頂点を、頂点順や連続性を仮定せず与える。全頂点を含む最小軸平行長方形を求める。",
+    "result": "上下左右の極値と長方形面積。",
+    "path": "daily/algorithm/RegularPolygonAxisBox.hpp",
+    "aliases": [
+      "UVa10577",
+      "Bounding Box",
+      "正多角形 3頂点 周囲箱"
+    ]
+  },
+  {
+    "id": "chosen-cluster-gravity",
+    "family": "grid",
+    "title": "選んだ同値成分を消して下詰め・左詰めする指示列を再生する",
+    "problem": "文字盤で指定座標を順に選ぶ。同じ値の四連結成分が2個以上なら除去し、各列を下に詰めて空列を右へ寄せる。孤立・空・盤外指定は無視する。",
+    "result": "最終盤と各手の消去個数。",
+    "path": "daily/algorithm/ChosenClusterGravity.hpp",
+    "aliases": [
+      "UVa339",
+      "SameGame Simulation",
+      "指定成分消去 左詰め"
+    ]
+  },
+  {
+    "id": "dice-silhouette-pips",
+    "family": "grid",
+    "title": "画像のサイコロごとに独立した目の数を求める",
+    "problem": "背景・本体・目の3色の盤を与える。背景以外の四連結成分が一つのサイコロ、その中の目の連結成分が一つの点を表す。各サイコロの点の数と面積を求める。",
+    "result": "成分ごとの目数と占有セル数。",
+    "path": "daily/algorithm/DiceSilhouettePips.hpp",
+    "aliases": [
+      "UVa657",
+      "The Die Is Cast",
+      "サイコロ画像 目の成分"
+    ]
+  },
+  {
+    "id": "fleet-damage-register",
+    "family": "grid",
+    "title": "既知の船体への損傷更新後に生存する船の数を返す",
+    "problem": "水・無傷船体・損傷船体の盤について船体の四連結成分を一隻とする。無傷セル一個以上の船の総数を求め、その後の点攻撃でも更新する。",
+    "result": "生存船の数と各ヒットで新しく沈んだか。",
+    "path": "daily/algorithm/FleetDamageRegister.hpp",
+    "aliases": [
+      "UVa11953",
+      "Battleships",
+      "損傷盤 船数"
+    ]
+  },
+  {
+    "id": "matchstick-square-removal",
+    "family": "grid",
+    "title": "全ての軸平行正方形を壊す最少のマッチ棒除去を求める",
+    "problem": "N×Nセルの格子辺の一部が欠けている。残るどの大きさの正方形の周にも少なくとも一本の欠損を作るため、追加で抜く棒を最少化する。",
+    "result": "最少個数の追加除去辺の一例。",
+    "path": "daily/algorithm/MatchstickSquareRemoval.hpp",
+    "aliases": [
+      "UVa1603",
+      "Square Destroyer",
+      "正方形全消去 マッチ棒"
+    ]
+  }
+]
