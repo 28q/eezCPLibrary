@@ -108,7 +108,9 @@
       "triangular-field-centers",
       "ragged-diagonal-visit",
       "alternating-row-shift-period",
-      "recursive-quadrant-ranks"
+      "recursive-quadrant-ranks",
+      "quarter-turn-polyline-key",
+      "rotated-patch-occurrences"
     ]
   },
   {
@@ -223,7 +225,8 @@
       "nth-toggling-grid-walk",
       "alternating-foot-cliff",
       "relative-turn-override-route",
-      "knight-threat-king-route"
+      "knight-threat-king-route",
+      "consecutive-room-run"
     ]
   },
   {
@@ -337,7 +340,9 @@
       "exact-rectangle-mosaic",
       "free-square-rectangle-tiling",
       "fence-span-square",
-      "two-strip-domino-tromino"
+      "two-strip-domino-tromino",
+      "polar-edge-jigsaw",
+      "equal-area-ribbon-cuts"
     ]
   },
   {
@@ -507,7 +512,10 @@
       "horizontal-run-fall-score",
       "three-line-rotation-puzzle",
       "chosen-cluster-gravity",
-      "matchstick-square-removal"
+      "matchstick-square-removal",
+      "exposed-disc-pair-removal",
+      "compacting-pair-patience",
+      "orthogonal-royal-move-audit"
     ]
   },
   {
@@ -584,7 +592,9 @@
       "empty-point-frame",
       "k-smallest-row-selections",
       "minimum-row-choice-or",
-      "max-monotone-decimal-word"
+      "max-monotone-decimal-word",
+      "straight-binary-runs",
+      "tilted-box-fill"
     ]
   },
   {
