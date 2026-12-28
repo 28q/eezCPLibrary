@@ -86,7 +86,13 @@
       "1文字挿入",
       "部分列出現数",
       "subsequence embedding",
-      "LC2207"
+      "LC2207",
+      "text-one-insert-maximizes-three-letter-embeddings",
+      "1文字挿入後の指定3文字部分列の出現数を最大化する",
+      "LC3628",
+      "Maximum Number of Subsequences After One Inserting",
+      "1挿入で三つ組の埋め込みを増やす",
+      "重複パターン対応"
     ]
   },
   {

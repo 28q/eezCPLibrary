@@ -156,5 +156,22 @@
         "aca"
       ]
     ]
+  },
+  "LC3260": {
+    "url": "https://leetcode.com/problems/find-the-largest-palindrome-divisible-by-k/",
+    "cases": [
+      [
+        "3 5",
+        "595"
+      ],
+      [
+        "1 4",
+        "8"
+      ],
+      [
+        "5 6",
+        "89898"
+      ]
+    ]
   }
 }

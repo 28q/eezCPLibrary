@@ -14,6 +14,23 @@
 #include <utility>
 #include <vector>
 namespace eez::daily {
+// A fixed contest format, not an HTML renderer or sanitizer.
+inline std::string decode_six_named_byte_references(std::string_view text){
+    constexpr std::array<std::string_view,6> source{"&quot;","&apos;","&amp;","&gt;","&lt;","&frasl;"};
+    constexpr char dest[6]={char(34),char(39),'&','>','<','/'};
+    std::string result;result.reserve(text.size());
+    for(std::size_t i=0;i<text.size();){
+        bool match=false;
+        if(text[i]=='&'){
+            for(std::size_t j=0;j<source.size();++j){
+                if(text.substr(i,source[j].size())==source[j]){result+=dest[j];i+=source[j].size();match=true;break;}
+            }
+        }
+        if(!match)result+=text[i++];
+    }
+    return result;
+}
+
 inline std::string advance_leftmost_lucky_digit_rewrite(std::string s,std::uint64_t k){
     if(s.find_first_not_of("0123456789")!=s.npos)throw std::invalid_argument("decimal");
     for(std::size_t i=0;k&&i+1<s.size();++i){if(s[i]!='4'||s[i+1]!='7')continue;bool even=i%2==0;

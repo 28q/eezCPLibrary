@@ -50,4 +50,19 @@ static void pack(){
         for(auto h=i;h<j;++h){++f[s[h]-'a'];if(h>i&&std::abs(s[h]-s[h-1])>2)ok=false;}for(auto x:f)if(x&&x!=k)ok=false;count+=ok;}
         assert(count_uniform_repetitions_with_local_jumps(s,k)==count);++tests;}});
 }
-int main(){ranges();dictionaries();pack();std::cout<<tests<<" independent comparisons\n";}
+
+static void cross_swap_oracle(){
+    W input;words("abc",4,[&](const S& s){input.push_back(s);});
+    input.push_back(S(1,static_cast<char>(255)));input.push_back(S("a\0b",3));
+    for(const auto& a:input){for(const auto& b:input){
+        auto eq=[](const S& x,const S& y){return std::set<char>(x.begin(),x.end()).size()==std::set<char>(y.begin(),y.end()).size();};
+        auto x=a,y=b;bool ok=false;
+        for(std::size_t i=0;i<a.size();++i){for(std::size_t j=0;j<b.size();++j){
+            std::swap(x[i],y[j]);ok|=eq(x,y);std::swap(x[i],y[j]);
+        }}
+        auto witness=one_cross_swap_balancing_alphabets(a,b);
+        assert(bool(witness)==ok);if(witness){auto [i,j]=*witness;std::swap(x.at(i),y.at(j));assert(eq(x,y));}
+        ++tests;
+    }}
+}
+int main(){cross_swap_oracle();ranges();dictionaries();pack();std::cout<<tests<<" independent comparisons\n";}

@@ -25,4 +25,23 @@ static void other(){for(int k=0;k<=3;++k){for(int n=0;n<=6;++n){for(int a=1;a<=3
         for(Z j=0;j<ws.size();++j){assert((group[i]==group[j])==reachable.contains(ws[j]));++checks;if(s.size()!=ws[j].size())continue;auto ranges=mismatch_patch_intervals(s,ws[j]);auto v=s;std::vector<int> changed(s.size());Z prev=0;bool first=true;for(auto [l,r]:ranges){assert(l<r&&r<=s.size()&&(first||l>prev));first=false;prev=r;for(auto k=l;k<r;++k){v[k]=ws[j][k];++changed[k];}}assert(v==ws[j]);for(Z k=0;k<s.size();++k)assert(changed[k]==(s[k]!=ws[j][k]));++checks;}
     }
 }
-int main(){profile();other();std::cout<<checks<<" independent checks\n";}
+
+static void columns_oracle(){
+    auto compare=[](const std::vector<S>& rows){
+        auto ids=longest_common_columns_sorting_each_word(rows);const std::size_t n=rows.empty()?0:rows.front().size();
+        auto fits=[&](const std::vector<std::size_t>& selected){
+            for(const S& row:rows){int previous=-1;for(auto i:selected){int value=static_cast<unsigned char>(row.at(i));if(value<previous)return false;previous=value;}}
+            return true;
+        };
+        std::size_t best=0;
+        for(unsigned m=0;m<(1U<<n);++m){std::vector<std::size_t> cols;for(std::size_t i=0;i<n;++i)if(m&(1U<<i))cols.push_back(i);if(fits(cols))best=std::max(best,cols.size());}
+        assert(ids.size()==best&&fits(ids)&&std::is_sorted(ids.begin(),ids.end())&&std::adjacent_find(ids.begin(),ids.end())==ids.end());++checks;
+    };
+    compare({});compare({"",""});compare({S("a\0b",3), S{static_cast<char>(255),'a','z'}});
+    for(int n=1;n<=4;++n){
+        std::vector<S> rows;words("ab",n,[&](const S& s){if(int(s.size())==n)rows.push_back(s);});
+        for(const auto& a:rows){for(const auto& b:rows){for(const auto& c:rows)compare({a,b,c});}}
+    }
+    bool threw=false;try{longest_common_columns_sorting_each_word(std::vector<S>{"a","ab"});}catch(const std::invalid_argument&){threw=true;}assert(threw);++checks;
+}
+int main(){columns_oracle();profile();other();std::cout<<checks<<" independent checks\n";}
