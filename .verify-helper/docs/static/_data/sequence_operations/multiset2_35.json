@@ -1,0 +1,80 @@
+[
+  {
+    "id": "bag-color-sensitive-weight-swap-classes",
+    "family": "multiset",
+    "title": "同色・異色で重量の閾値が異なる交換後の色列を数える",
+    "problem": "各玉の色と重さ、および同色と異色の重量和上限が与えられる。該当する二玉の位置を何回でも交換できる。",
+    "result": "到達できる異なる色列数を法 $10^9+7$ で返す",
+    "path": "daily/algorithm/TwoThresholdColorSwapCount.hpp",
+    "aliases": [
+      "AGC012D Colorful Balls",
+      "two threshold weighted color exchanges",
+      "色別 重量和 交換で届く色列"
+    ]
+  },
+  {
+    "id": "bag-three-quota-reward-assignment",
+    "family": "multiset",
+    "title": "三つの所属枠をちょうど満たし、個人別の報酬合計を最大化する",
+    "problem": "各人には三種類の所属に応じて別々の報酬がある。一人を一所属に割り当て、三つの定員を過不足なく満たす。",
+    "result": "達成可能な最大報酬を返す",
+    "path": "daily/algorithm/ThreeQuotaRewardAssignment.hpp",
+    "aliases": [
+      "AGC018C Coins",
+      "three exact quotas individual reward",
+      "三部門 定員 個人評価 配属"
+    ]
+  },
+  {
+    "id": "bag-exhaustive-wish-distribution",
+    "family": "multiset",
+    "title": "在庫を一個も余らせず、希望ぴったりの受取人数を最大化する",
+    "problem": "非負の個別希望数と在庫がある。各人に任意の非負整数を配り、全在庫を配り切る。",
+    "result": "希望をちょうど満たせた最大人数と、元の人数順での配分を返す",
+    "path": "daily/algorithm/ExhaustiveWishDistribution.hpp",
+    "aliases": [
+      "AGC027A Candy Distribution Again",
+      "exhaust stock exact wishes",
+      "全量配布 希望ぴったり"
+    ]
+  },
+  {
+    "id": "bag-modular-pair-sum-bottleneck",
+    "family": "multiset",
+    "title": "全要素を二人組に分け、組和の剰余の最大値を最小化する",
+    "problem": "法 $M$ と $[0,M)$ にある偶数個の値を、要素を余らせずペアにする。",
+    "result": "各ペアの和を $M$ で割った余りの最大値を最小化し、元の添字の組も返す",
+    "path": "daily/algorithm/ModularPairSumBottleneck.hpp",
+    "aliases": [
+      "AGC032E Modulo Pairing",
+      "modular pair bottleneck matching",
+      "剰余和 最大値 全ペア"
+    ]
+  },
+  {
+    "id": "bag-tricolor-min-span-allocations",
+    "family": "multiset",
+    "title": "三色一個ずつ配る割当の最小の総幅と、その達成数を求める",
+    "problem": "三色が同数ずつ並んでいる。区別する各人に三色一個ずつ配り、各人の最大位置と最小位置の差を足す。",
+    "result": "幅の合計の最小値と、達成する割当数を指定法で返す",
+    "path": "daily/algorithm/TricolorMinSpanAllocations.hpp",
+    "aliases": [
+      "AGC037B RGB Balls",
+      "three colors minimum span assignment count",
+      "三色の三人組 最適割当数"
+    ]
+  },
+  {
+    "id": "bag-twin-division-author-kits",
+    "family": "multiset",
+    "title": "作者ごとの三難度在庫から、二部門セットを最大で何組作れるか求める",
+    "problem": "上位部門用に同一作者の難・中を一個ずつ、下位部門用に同一作者の中・易を一個ずつ消費する。二部門間の作者は異なってよい。",
+    "result": "両部門が一つずつそろう開催回数の最大値を返す",
+    "path": "daily/algorithm/TwinDivisionAuthorKits.hpp",
+    "aliases": [
+      "ARC201A C2C Kosu",
+      "dual division author kits",
+      "共通中級 在庫 二部門"
+    ]
+  }
+]

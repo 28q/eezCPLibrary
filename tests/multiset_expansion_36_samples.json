@@ -1,0 +1,93 @@
+{
+  "agc040_b": {
+    "source": "https://atcoder.jp/contests/agc040/tasks/agc040_b?lang=en",
+    "cases": [
+      [
+        "4\r\n4 7\r\n1 4\r\n5 8\r\n2 5\n",
+        "6\n"
+      ],
+      [
+        "4\r\n1 20\r\n2 19\r\n3 18\r\n4 17\n",
+        "34\n"
+      ],
+      [
+        "10\r\n457835016 996058008\r\n456475528 529149798\r\n455108441 512701454\r\n455817105 523506955\r\n457368248 814532746\r\n455073228 459494089\r\n456651538 774276744\r\n457667152 974637457\r\n457293701 800549465\r\n456580262 636471526\n",
+        "540049931\n"
+      ]
+    ]
+  },
+  "agc041_b": {
+    "source": "https://atcoder.jp/contests/agc041/tasks/agc041_b?lang=en",
+    "cases": [
+      [
+        "6 1 2 2\r\n2 1 1 3 0 2\n",
+        "5\n"
+      ],
+      [
+        "6 1 5 2\r\n2 1 1 3 0 2\n",
+        "3\n"
+      ],
+      [
+        "10 4 8 5\r\n7 2 3 6 1 6 5 4 6 5\n",
+        "8\n"
+      ]
+    ]
+  },
+  "arc118_a": {
+    "source": "https://atcoder.jp/contests/arc118/tasks/arc118_a?lang=en",
+    "cases": [
+      [
+        "10 1\n",
+        "10\n"
+      ],
+      [
+        "3 5\n",
+        "171\n"
+      ],
+      [
+        "1 1000000000\n",
+        "100999999999\n"
+      ]
+    ]
+  },
+  "arc144_b": {
+    "source": "https://atcoder.jp/contests/arc144/tasks/arc144_b?lang=en",
+    "cases": [
+      [
+        "3 2 2\r\n1 5 9\n",
+        "5\n"
+      ],
+      [
+        "3 2 3\r\n11 1 2\n",
+        "3\n"
+      ],
+      [
+        "3 1 100\r\n8 5 6\n",
+        "5\n"
+      ],
+      [
+        "6 123 321\r\n10 100 1000 10000 100000 1000000\n",
+        "90688\n"
+      ]
+    ]
+  },
+  "agc059_b": {
+    "source": "https://atcoder.jp/contests/agc059/tasks/agc059_b?lang=en",
+    "cases": [
+      [
+        "3\r\n3\r\n1 2 3\r\n4\r\n1 2 1 3\r\n5\r\n2 2 5 3 3\n",
+        "3 2 2\n"
+      ]
+    ],
+    "encoding": "Multiple optima: expected minimum is derived from the official ring; adapter checks its own complete color inventory."
+  },
+  "uva12207": {
+    "source": "https://onlinejudge.org/external/122/12207.pdf",
+    "cases": [
+      [
+        "3 6\nN\nN\nE 1\nN\nN\nN\n10 2\nN\nN\n0 0\n",
+        "Case 1:\n1\n2\n1\n3\n2\nCase 2:\n1\n2\n"
+      ]
+    ]
+  }
+}

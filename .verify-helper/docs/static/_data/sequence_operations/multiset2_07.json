@@ -1,18 +1,5 @@
 [
   {
-    "id": "bag-strict-winning-assignments",
-    "family": "multiset",
-    "title": "全ラウンドで相手より強い札を出す全割当を数える",
-    "problem": "二つの同じ長さの袋がある。自分の各札を一度ずつ使い、相手の各札にそれより厳密に強い自分の札を一枚割り当てる。",
-    "result": "全ラウンドに勝つ添字全単射の個数を指定法で求める",
-    "path": "daily/algorithm/StrictWinningAssignments.hpp",
-    "aliases": [
-      "CF1828C",
-      "counting orders",
-      "全勝 割当数 強いカード 全単射"
-    ]
-  },
-  {
     "id": "bag-high-value-refractory-days",
     "family": "multiset",
     "title": "大きい報酬の後に連休を入れ、期限内の収入を最大化する",

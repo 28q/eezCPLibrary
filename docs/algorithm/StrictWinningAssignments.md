@@ -5,6 +5,8 @@ documentation_of: ../../daily/algorithm/StrictWinningAssignments.hpp
 
 二つの同じ長さの袋がある。自分の各札を一度ずつ使い、相手の各札にそれより厳密に強い自分の札を一枚割り当てる。 全ラウンドに勝つ添字全単射の個数を指定法で求める。
 
+カタログでは同じ契約を二度数えず、[全位置で相手を上回る割当数](ConstrainedArrangementGoals.hpp.html#count-reorders-winning-at-every-position) に統合している。このページと既存APIは今まで通り利用できる。
+
 ## API
 
 `strict_winning_assignments(own,opponent,mod=1000000007)`。同値札でも元添字は区別。異なる長さは 0、空対空は 1 の剰余。法は正32ビット、札数は32ビット以内。

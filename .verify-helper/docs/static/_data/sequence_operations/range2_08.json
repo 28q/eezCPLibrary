@@ -220,7 +220,13 @@
     "aliases": [
       "USACO 2020 January Silver Loan Repayment",
       "同じ商の日をまとめる",
-      "日次残量比例の完了閾値"
+      "日次残量比例の完了閾値",
+      "bag-floor-installment-repayment",
+      "残高の整数商と最低額で返済できる最大分母を求める",
+      "FloorInstallmentRepayment",
+      "floor_installment_repayment",
+      "loan repayment divisor",
+      "残額 整数商 最低返済額 期限"
     ]
   }
 ]
