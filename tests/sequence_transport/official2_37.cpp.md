@@ -1,0 +1,364 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: daily/algorithm/AcyclicCompletionOfRoadDirections.hpp
+    title: "\u5411\u304D\u304C\u672A\u5B9A\u306E\u9053\u8DEF\u3092\u6709\u5411\u9589\
+      \u8DEF\u306A\u3057\u306B\u5272\u308A\u5F53\u3066\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/BudgetedDagShowplaceItinerary.hpp
+    title: "\u5236\u9650\u6642\u9593\u5185\u306B\u8A2A\u554F\u3059\u308BDAG\u306E\u99C5\
+      \u6570\u3092\u6700\u5927\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/FarNeighborConnectivityProfile.hpp
+    title: "\u9060\u65B9\u306B\u3060\u3051\u9023\u7D61\u7DDA\u3092\u5F35\u3063\u305F\
+      \u7DB2\u306E\u6210\u5206\u6570\u5217"
+  - icon: ':warning:'
+    path: daily/algorithm/LastDepartureTransitBlackout.hpp
+    title: "\u5229\u7528\u4F11\u6B62\u6642\u9593\u5E2F\u306E\u3042\u308B\u30D0\u30B9\
+      \u3068\u5F92\u6B69\u3067\u306E\u6700\u9045\u51FA\u767A"
+  - icon: ':warning:'
+    path: daily/algorithm/MinimumDiameterRingRoadRetirement.hpp
+    title: "\u4E00\u9589\u8DEF\u7DB2\u304B\u3089\u4E00\u672C\u9053\u8DEF\u3092\u5916\
+      \u3057\u305F\u5F8C\u306E\u76F4\u5F84\u3092\u6700\u5C0F\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/PartitionRoadsIntoTwoHopTrips.hpp
+    title: "\u5168\u9053\u8DEF\u3092\u4E8C\u8FBA\u305A\u3064\u306E\u9023\u7D9A\u3057\
+      \u305F\u884C\u7A0B\u306B\u5206\u3051\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/RootRouteCreditPrefixFares.hpp
+    title: "\u6839\u304B\u3089\u306E\u7372\u5F97\u984D\u3067\u4E00\u533A\u9593\u76EE\
+      \u304B\u3089\u4F55\u99C5\u5206\u306E\u904B\u8CC3\u3092\u6255\u3048\u308B\u304B"
+  - icon: ':warning:'
+    path: daily/algorithm/TerminatingItineraryOffsetEdits.hpp
+    title: "\u4E00\u3064\u306E\u56FA\u5B9A\u79FB\u52D5\u91CF\u3092\u5909\u3048\u3066\
+      \u7D42\u4E86\u3059\u308B\u884C\u7A0B\u306E\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/TreeRoadColoringWithExceptions.hpp
+    title: "\u4F8B\u5916\u99C5\u3092\u9650\u5B9A\u3059\u308B\u6700\u5C11\u306E\u9053\
+      \u8DEF\u8272\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/UniformLayerBranchingDepotCenter.hpp
+    title: "\u5168\u8449\u306E\u6DF1\u3055\u3068\u6700\u5C0F\u5206\u5C90\u6570\u3092\
+      \u6E80\u305F\u3059\u4E2D\u5FC3\u99C5"
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportTree.hpp
+    title: daily/algorithm/detail/TransportTree.hpp
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportTreeHops.hpp
+    title: daily/algorithm/detail/TransportTreeHops.hpp
+  - icon: ':heavy_check_mark:'
+    path: daily/data-structure/UnionFind.hpp
+    title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
+      \u6210\u5206\u4E00\u89A7\uFF09"
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: cpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/algorithm/LastDepartureTransitBlackout.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/LastDepartureTransitBlackout.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/TransportTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportTree.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::transport_detail\
+    \ {\nusing U = std::uint64_t;\ninline U add(U a,U b) {\n    if (b>std::numeric_limits<U>::max()-a)\
+    \ throw std::overflow_error(\"transport total\");\n    return a+b;\n}\ninline\
+    \ int size(std::size_t n) {\n    if (n>static_cast<std::size_t>(std::numeric_limits<int>::max()))\
+    \ throw std::length_error(\"transport size\");\n    return static_cast<int>(n);\n\
+    }\ninline void check(bool ok) { if (!ok) throw std::invalid_argument(\"invalid\
+    \ transport input\"); }\ninline void bits(std::span<const int> a) { for(int x:a)\
+    \ check(x==0 || x==1); }\nstruct Tree {\n    int root=-1,n;\n    std::vector<std::vector<int>>\
+    \ child;\n    std::vector<int> order,depth;\n    explicit Tree(std::span<const\
+    \ int> p):n(size(p.size())),child(n),depth(n) {\n        for(int v=0;v<n;++v)\
+    \ {\n            if(p[v]==-1) {check(root==-1);root=v;}\n            else {check(0<=p[v]\
+    \ && p[v]<n && v!=p[v]);child[p[v]].push_back(v);}\n        }\n        check(root>=0);\
+    \ order.push_back(root);\n        for(std::size_t i=0;i<order.size();++i) for(int\
+    \ u:child[order[i]]) {\n            depth[u]=depth[order[i]]+1; order.push_back(u);\n\
+    \        }\n        check(order.size()==p.size());\n    }\n};\n}\n#line 4 \"daily/algorithm/LastDepartureTransitBlackout.hpp\"\
+    \n#include <queue>\n#include <utility>\n\nnamespace eez::daily {\nstruct LastDepartureTransitBlackout\
+    \ {\n    struct Road {int u,v;std::uint32_t bus,walk;};\n    static std::vector<std::int64_t>\
+    \ times(int n,const std::vector<Road>& roads,int goal,std::int64_t deadline,std::int64_t\
+    \ begin,std::int64_t end) {\n        using namespace transport_detail;check(n>0&&goal>=0&&goal<n&&deadline>=0&&begin>=0&&begin<end);\n\
+    \        struct Link{int u;std::uint32_t b,w;};std::vector<std::vector<Link>>g(n);\n\
+    \        for(auto [u,v,b,w]:roads){check(0<=u&&u<n&&0<=v&&v<n&&b>0&&w>0);g[u].push_back({v,b,w});g[v].push_back({u,b,w});}\n\
+    \        std::vector<std::int64_t>d(n,-1);d[goal]=deadline;std::priority_queue<std::pair<std::int64_t,int>>q;q.emplace(deadline,goal);\n\
+    \        while(!q.empty()){auto [t,v]=q.top();q.pop();if(d[v]!=t)continue;for(auto\
+    \ [u,b,w]:g[v]){\n            auto start=t-b;if(start<end)start=std::min(t,begin)-b;start=std::max(start,t-w);if(start>d[u]){d[u]=start;q.emplace(start,u);}}}\n\
+    \        return d;\n    }\n};\n} // namespace eez::daily\n#line 2 \"daily/algorithm/TerminatingItineraryOffsetEdits.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/TerminatingItineraryOffsetEdits.hpp.html\n\
+    #line 4 \"daily/algorithm/TerminatingItineraryOffsetEdits.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct TerminatingItineraryOffsetEdits {\n    static std::uint64_t count(const\
+    \ std::vector<std::int32_t>& offset) {\n        using namespace transport_detail;int\
+    \ n=size(offset.size());if(!n)return 0;std::vector<int>to(n,n);\n        std::vector<std::vector<int>>rev(std::size_t(n)+1);\n\
+    \        for(int v=0;v<n;++v){auto u=std::int64_t(v)+offset[v];if(u>=0&&u<n)to[v]=static_cast<int>(u);rev[to[v]].push_back(v);}\n\
+    \        std::vector<int>q{n};std::vector<U>sub(std::size_t(n)+1);\n        for(std::size_t\
+    \ k=0;k<q.size();++k)for(int v:rev[q[k]])q.push_back(v);\n        for(std::size_t\
+    \ k=q.size();k-- >1;){int v=q[k];++sub[v];sub[to[v]]+=sub[v];}\n        std::vector<char>visited(n);int\
+    \ v=0;U total=0,steps=0;\n        while(v<n&&!visited[v]){visited[v]=1;++steps;total+=U(n)+1+sub[n]-sub[v];v=to[v];}\n\
+    \        if(v==n)total+=(U(n)-steps)*(2*U(n)+1);\n        return total;\n    }\n\
+    };\n} // namespace eez::daily\n#line 2 \"daily/algorithm/FarNeighborConnectivityProfile.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/FarNeighborConnectivityProfile.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/TransportTreeHops.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportTreeHops.hpp.html\n\
+    #line 4 \"daily/algorithm/detail/TransportTreeHops.hpp\"\n\nnamespace eez::daily::transport_detail\
+    \ {\nstruct TreeHops {std::vector<int> distance,order;};\ninline TreeHops tree_hops(const\
+    \ Tree& t,const std::vector<int>& parent,int start) {\n    check(start>=0 && start<t.n);\n\
+    \    TreeHops result{std::vector<int>(t.n,-1),{start}};result.distance[start]=0;\n\
+    \    for(std::size_t i=0;i<result.order.size();++i){int v=result.order[i];\n \
+    \       auto visit=[&](int u){if(u>=0 && result.distance[u]<0){result.distance[u]=result.distance[v]+1;result.order.push_back(u);}};\n\
+    \        visit(parent[v]);for(int u:t.child[v])visit(u);\n    }\n    return result;\n\
+    }\n}\n#line 4 \"daily/algorithm/FarNeighborConnectivityProfile.hpp\"\n\nnamespace\
+    \ eez::daily {\nstruct FarNeighborConnectivityProfile {\n    static std::vector<int>\
+    \ counts(const std::vector<int>& parent) {\n        using namespace transport_detail;Tree\
+    \ t(parent);auto far=[](const auto&d){return static_cast<int>(std::max_element(d.begin(),d.end())-d.begin());};\n\
+    \        auto a=tree_hops(t,parent,far(t.depth)).distance,b=tree_hops(t,parent,far(a)).distance;\n\
+    \        std::vector<int>freq(t.n),answer(t.n);for(int v=0;v<t.n;++v)++freq[std::max(a[v],b[v])];\n\
+    \        int single=0;for(int k=0;k<t.n;++k){single+=freq[k];answer[k]=single+(single<t.n);}return\
+    \ answer;\n    }\n};\n} // namespace eez::daily\n#line 2 \"daily/algorithm/UniformLayerBranchingDepotCenter.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/UniformLayerBranchingDepotCenter.hpp.html\n\
+    #line 4 \"daily/algorithm/UniformLayerBranchingDepotCenter.hpp\"\n#include <optional>\n\
+    \nnamespace eez::daily {\nstruct UniformLayerBranchingDepotCenter {\n    static\
+    \ std::optional<int> find(const std::vector<int>& parent,int layers,int minimum_children=3)\
+    \ {\n        using namespace transport_detail;Tree t(parent);check(layers>=1&&minimum_children>=2);\n\
+    \        auto far=[](const auto&d){return int(std::max_element(d.begin(),d.end())-d.begin());};int\
+    \ a=far(t.depth);auto x=tree_hops(t,parent,a).distance;\n        int b=far(x);if(x[b]!=2LL*layers)return\
+    \ std::nullopt;auto y=tree_hops(t,parent,b).distance;int c=-1;\n        for(int\
+    \ v=0;v<t.n;++v)if(x[v]==layers&&y[v]==layers){c=v;break;}\n        auto z=tree_hops(t,parent,c).distance;for(int\
+    \ v=0;v<t.n;++v){int children=size(t.child[v].size())+(parent[v]>=0)-(c!=v);\n\
+    \            if(children?(z[v]>=layers||children<minimum_children):z[v]!=layers)return\
+    \ std::nullopt;}\n        return c;\n    }\n};\n} // namespace eez::daily\n#line\
+    \ 2 \"daily/algorithm/TreeRoadColoringWithExceptions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/TreeRoadColoringWithExceptions.hpp.html\n\
+    #line 5 \"daily/algorithm/TreeRoadColoringWithExceptions.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct TreeRoadColoringWithExceptions {\n    struct Plan{int palette;std::vector<int>\
+    \ color;};\n    static Plan minimum(const std::vector<int>& p,int k) {\n     \
+    \   using namespace transport_detail;Tree t(p);check(k>=0&&k<=t.n);std::vector<int>degree(t.n),freq(t.n),color(t.n,-1);\n\
+    \        if(t.n==1)return {0,std::move(color)};\n        for(int v=0;v<t.n;++v){degree[v]=size(t.child[v].size())+(p[v]>=0);++freq[degree[v]];}\n\
+    \        int above=t.n-freq[0],c=1;for(;c<t.n;++c){above-=freq[c];if(above<=k)break;}\n\
+    \        for(int v:t.order){int j=0;for(int u:t.child[v]){if(degree[v]<=c&&j==color[v])j=(j+1)%c;color[u]=j;j=(j+1)%c;}}\n\
+    \        return {c,std::move(color)};\n    }\n};\n} // namespace eez::daily\n\
+    #line 2 \"daily/algorithm/RootRouteCreditPrefixFares.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/RootRouteCreditPrefixFares.hpp.html\n\
+    #line 5 \"daily/algorithm/RootRouteCreditPrefixFares.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct RootRouteCreditPrefixFares {\n    static std::vector<int> counts(const\
+    \ std::vector<int>& p,const std::vector<std::uint32_t>& credit,const std::vector<std::uint32_t>&\
+    \ fare) {\n        using namespace transport_detail;Tree t(p);check(credit.size()==p.size()&&fare.size()==p.size()&&!credit[t.root]&&!fare[t.root]);\n\
+    \        std::vector<U>a(t.n),b(t.n),path;for(int v:t.order)if(p[v]>=0){a[v]=a[p[v]]+credit[v];b[v]=b[p[v]]+fare[v];}\n\
+    \        std::vector<int>ans(t.n);std::vector<std::pair<int,bool>>s{{t.root,false}};while(!s.empty()){auto\
+    \ [v,end]=s.back();s.pop_back();\n            if(end){path.pop_back();continue;}path.push_back(b[v]);ans[v]=static_cast<int>(std::upper_bound(path.begin(),path.end(),a[v])-path.begin()-1);\n\
+    \            s.emplace_back(v,true);for(int u:t.child[v])s.emplace_back(u,false);}\n\
+    \        return ans;\n    }\n};\n} // namespace eez::daily\n#line 2 \"daily/algorithm/PartitionRoadsIntoTwoHopTrips.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/PartitionRoadsIntoTwoHopTrips.hpp.html\n\
+    #line 6 \"daily/algorithm/PartitionRoadsIntoTwoHopTrips.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct PartitionRoadsIntoTwoHopTrips {\n    struct Trip{int start,middle,finish,left,right;};\n\
+    \    static std::optional<std::vector<Trip>> split(int n,const std::vector<std::pair<int,int>>&\
+    \ e) {\n        using namespace transport_detail;check(n>=0);int m=size(e.size());std::vector<std::vector<int>>adj(n),pending(n);auto\
+    \ pairs=e;\n        for(int i=0;i<m;++i){auto [u,v]=e[i];check(u>=0&&u<n&&v>=0&&v<n&&u!=v);adj[u].push_back(i);adj[v].push_back(i);if(u>v)std::swap(pairs[i].first,pairs[i].second);}\n\
+    \        std::sort(pairs.begin(),pairs.end());check(std::adjacent_find(pairs.begin(),pairs.end())==pairs.end());\n\
+    \        auto other=[&](int id,int v){return e[id].first==v?e[id].second:e[id].first;};\n\
+    \        std::vector<int>pe(n,-2),order;std::vector<bool>tree(m);\n        for(int\
+    \ r=0;r<n;++r)if(pe[r]==-2){auto i=order.size();order.push_back(r);pe[r]=-1;for(;i<order.size();++i){int\
+    \ v=order[i];for(int id:adj[v]){int u=other(id,v);if(pe[u]==-2){pe[u]=id;tree[id]=true;order.push_back(u);}}}}\n\
+    \        for(int i=0;i<m;++i)if(!tree[i])pending[e[i].first].push_back(i);\n \
+    \       std::vector<Trip>ans;for(auto it=order.rbegin();it!=order.rend();++it){int\
+    \ v=*it;auto& a=pending[v];\n            if(a.size()%2){if(pe[v]<0)return std::nullopt;a.push_back(pe[v]);}else\
+    \ if(pe[v]>=0)pending[other(pe[v],v)].push_back(pe[v]);\n            for(std::size_t\
+    \ j=0;j<a.size();j+=2)ans.push_back({other(a[j],v),v,other(a[j+1],v),a[j],a[j+1]});}\n\
+    \        return ans;\n    }\n};\n} // namespace eez::daily\n#line 2 \"daily/algorithm/BudgetedDagShowplaceItinerary.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/BudgetedDagShowplaceItinerary.hpp.html\n\
+    #line 6 \"daily/algorithm/BudgetedDagShowplaceItinerary.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct BudgetedDagShowplaceItinerary {\n    struct Arc{int u,v;std::uint32_t\
+    \ time;};struct Plan{std::uint64_t time;std::vector<int> stations;};\n    static\
+    \ std::optional<Plan> best(int n,const std::vector<Arc>& arc,int s,int t,std::uint64_t\
+    \ budget,std::size_t max_cells=32000000) {\n        using namespace transport_detail;check(n>0&&s>=0&&s<n&&t>=0&&t<n);size(arc.size());std::vector<std::vector<int>>g(n);std::vector<int>deg(n);for(auto\
+    \ [u,v,w]:arc){(void)w;check(u>=0&&u<n&&v>=0&&v<n);g[u].push_back(v);++deg[v];}\n\
+    \        std::vector<int>q;for(int v=0;v<n;++v)if(!deg[v])q.push_back(v);for(std::size_t\
+    \ i=0;i<q.size();++i)for(int u:g[q[i]])if(!--deg[u])q.push_back(u);check(size(q.size())==n);\n\
+    \        if(std::size_t(n)>max_cells/std::size_t(n))throw std::length_error(\"\
+    itinerary predecessor budget\");\n        std::vector<int>parent(std::size_t(n)*n,-1);constexpr\
+    \ U inf=std::numeric_limits<U>::max();std::vector<U>d(n,inf);d[s]=0;int best_k=s==t?0:-1;U\
+    \ time=0;\n        for(int k=1;k<n;++k){std::vector<U>next(n,inf);bool reached=false;for(auto\
+    \ [u,v,w]:arc)if(d[u]!=inf&&d[u]+w<=budget&&d[u]+w<next[v]){\n               \
+    \ next[v]=d[u]+w;parent[std::size_t(k)*n+v]=u;reached=true;}\n            if(!reached)break;\n\
+    \            if(next[t]!=inf){best_k=k;time=next[t];}d.swap(next);}\n        if(best_k<0)return\
+    \ std::nullopt;\n        std::vector<int>path{t};for(int k=best_k;k>0;--k)path.push_back(parent[std::size_t(k)*n+path.back()]);std::reverse(path.begin(),path.end());return\
+    \ Plan{time,std::move(path)};\n    }\n};\n} // namespace eez::daily\n#line 2 \"\
+    daily/algorithm/AcyclicCompletionOfRoadDirections.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/AcyclicCompletionOfRoadDirections.hpp.html\n\
+    #line 6 \"daily/algorithm/AcyclicCompletionOfRoadDirections.hpp\"\n\nnamespace\
+    \ eez::daily {\nstruct AcyclicCompletionOfRoadDirections {\n    struct Road{int\
+    \ from,to;bool fixed;};\n    static std::optional<std::vector<std::pair<int,int>>>\
+    \ orient(int n,const std::vector<Road>& roads) {\n        using namespace transport_detail;check(n>=0);size(roads.size());std::vector<std::vector<int>>g(n);std::vector<int>deg(n);\n\
+    \        bool loop=false;for(auto [u,v,fixed]:roads){check(u>=0&&u<n&&v>=0&&v<n);loop|=u==v;if(fixed){g[u].push_back(v);++deg[v];}}\n\
+    \        if(loop)return std::nullopt;\n        std::vector<int>q,pos(n);for(int\
+    \ u=0;u<n;++u)if(!deg[u])q.push_back(u);\n        for(std::size_t i=0;i<q.size();++i){int\
+    \ u=q[i];pos[u]=static_cast<int>(i);for(int v:g[u])if(!--deg[v])q.push_back(v);}\n\
+    \        if(size(q.size())!=n)return std::nullopt;\n        std::vector<std::pair<int,int>>out;for(auto\
+    \ [u,v,fixed]:roads){if(!fixed&&pos[u]>pos[v])std::swap(u,v);out.emplace_back(u,v);}return\
+    \ out;\n    }\n};\n} // namespace eez::daily\n#line 2 \"daily/algorithm/MinimumDiameterRingRoadRetirement.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/MinimumDiameterRingRoadRetirement.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind\
+    \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
+    \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
+    \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
+    \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
+    \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
+    \ == leader(y); }\n    bool merge(std::int32_t x, std::int32_t y) noexcept {\n\
+    \        x = leader(x); y = leader(y);\n        if (x == y) return false;\n  \
+    \      if (parent_[x] > parent_[y]) std::swap(x, y);\n        parent_[x] += parent_[y];\n\
+    \        parent_[y] = x;\n        --components_;\n        return true;\n    }\n\
+    \    std::int32_t size(std::int32_t x) noexcept { return -parent_[leader(x)];\
+    \ }\n    std::uint32_t component_count() const noexcept { return components_;\
+    \ }\n\n    std::vector<std::vector<std::int32_t>> groups() {\n        std::vector<std::vector<std::int32_t>>\
+    \ result;\n        result.reserve(components_);\n        std::vector<std::int32_t>\
+    \ id(parent_.size(), -1);\n        for (std::int32_t v = 0; std::size_t(v) < parent_.size();\
+    \ ++v) {\n            const auto r = leader(v);\n            if (id[r] < 0) {\n\
+    \                id[r] = static_cast<std::int32_t>(result.size());\n         \
+    \       result.emplace_back().reserve(-parent_[r]);\n            }\n         \
+    \   result[id[r]].push_back(v);\n        }\n        return result;\n    }\n\n\
+    private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
+    \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
+    \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 5 \"daily/algorithm/MinimumDiameterRingRoadRetirement.hpp\"\
+    \n\nnamespace eez::daily {\nstruct MinimumDiameterRingRoadRetirement {\n    struct\
+    \ Road{int u,v;std::uint32_t length;};struct Plan{int road;std::uint64_t diameter;};\n\
+    \    static Plan best(int n,const std::vector<Road>& e) {\n        using namespace\
+    \ transport_detail;check(n>=1&&size(e.size())==n);UnionFind f(n);std::vector<std::vector<int>>adj(n);\n\
+    \        for(int i=0;i<n;++i){auto [u,v,w]=e[i];(void)w;check(u>=0&&u<n&&v>=0&&v<n);f.merge(u,v);adj[u].push_back(i);adj[v].push_back(i);}check(f.component_count()==1);\n\
+    \        auto other=[&](int i,int v){return e[i].u==v?e[i].v:e[i].u;};std::vector<std::size_t>deg(n);std::vector<int>q;\n\
+    \        for(int i=0;i<n;++i){deg[i]=adj[i].size();if(deg[i]==1)q.push_back(i);}\n\
+    \        std::vector<bool>gone(n);std::vector<U>h(n);U internal=0;\n        for(std::size_t\
+    \ i=0;i<q.size();++i){int v=q[i];for(int id:adj[v])if(!gone[id]){\n          \
+    \  gone[id]=true;int u=other(id,v);U x=h[v]+e[id].length;internal=std::max(internal,x+h[u]);h[u]=std::max(h[u],x);--deg[v];if(--deg[u]==1)q.push_back(u);}}\n\
+    \        int start=0;while(!deg[start])++start;int v=start,last=-1;std::vector<int>ring,edge;\n\
+    \        do {ring.push_back(v);int next=-1;for(int id:adj[v])if(!gone[id]&&id!=last){next=id;break;}check(next>=0);\n\
+    \            edge.push_back(next);last=next;v=other(next,v);}while(v!=start);\n\
+    \        struct S{U len,left,right,wide;};auto join=[](S a,U w,S b){return S{a.len+w+b.len,std::max(a.left,a.len+w+b.left),std::max(b.right,b.len+w+a.right),std::max({a.wide,b.wide,a.right+w+b.left})};};\n\
+    \        int k=size(ring.size());std::vector<S>pre(k),suf(k);for(int i=0;i<k;++i)pre[i]=suf[i]=S{0,h[ring[i]],h[ring[i]],0};\n\
+    \        for(int i=1;i<k;++i)pre[i]=join(pre[i-1],e[edge[i-1]].length,pre[i]);\n\
+    \        for(int i=k-1;i>0;--i)suf[i-1]=join(suf[i-1],e[edge[i-1]].length,suf[i]);\n\
+    \        Plan best{edge.back(),std::max(internal,pre.back().wide)};\n        for(int\
+    \ i=0;i+1<k;++i){U diameter=std::max(internal,join(suf[i+1],e[edge.back()].length,pre[i]).wide);\n\
+    \            if(diameter<best.diameter)best={edge[i],diameter};}\n        return\
+    \ best;\n    }\n};\n} // namespace eez::daily\n#line 11 \"tests/sequence_transport/official2_37.cpp\"\
+    \n#include <iostream>\n#include <string>\nusing namespace std;using namespace\
+    \ eez::daily;using E=pair<int,int>;int I(){int x;cin>>x;return x;}\nvector<E>\
+    \ edges(int m){vector<E>e(m);for(auto&[u,v]:e){u=I()-1;v=I()-1;}return e;}\nvector<int>\
+    \ parents(int n,const vector<E>& e){vector<vector<int>>g(n);for(auto[u,v]:e){g[u].push_back(v);g[v].push_back(u);}vector<int>q{0},p(n,-1);for(size_t\
+    \ i=0;i<q.size();++i)for(int u:g[q[i]])if(u!=p[q[i]]){p[u]=q[i];q.push_back(u);}return\
+    \ p;}\nint main(int argc,char** argv){if(argc!=2)return 2;string id=argv[1];int\
+    \ n=I();\nif(id==\"cf2000g\"){while(n--){int v=I(),m=I(),t=I(),a=I(),b=I();vector<LastDepartureTransitBlackout::Road>r(m);for(auto&[u,w,x,y]:r){u=I()-1;w=I()-1;cin>>x>>y;}cout<<LastDepartureTransitBlackout::times(v,r,v-1,t,a,b)[0]<<'\\\
+    n';}}\nelse if(id==\"cf1787d\"){while(n--){int k=I();vector<int32_t>v(k);for(auto&x:v)cin>>x;cout<<TerminatingItineraryOffsetEdits::count(v)<<'\\\
+    n';}}\nelse if(id==\"cf1805d\"){auto p=parents(n,edges(n-1));for(int x:FarNeighborConnectivityProfile::counts(p))cout<<x<<'\
+    \ ';}\nelse if(id==\"cf1067b\"){int k=I();auto p=parents(n,edges(n-1));cout<<(UniformLayerBranchingDepotCenter::find(p,k)?\"\
+    Yes\":\"No\");}\nelse if(id==\"cf1141g\"){int k=I();auto e=edges(n-1);auto p=parents(n,e);auto\
+    \ z=TreeRoadColoringWithExceptions::minimum(p,k);cout<<z.palette<<'\\n';for(auto[u,v]:e)cout<<1+z.color[p[u]==v?u:v]<<'\
+    \ ';}\nelse if(id==\"cf1714g\"){while(n--){int k=I();vector<int>p(k,-1);vector<uint32_t>a(k),b(k);for(int\
+    \ i=1;i<k;++i){p[i]=I()-1;cin>>a[i]>>b[i];}auto z=RootRouteCreditPrefixFares::counts(p,a,b);for(int\
+    \ i=1;i<k;++i)cout<<z[i]<<' ';cout<<'\\n';}}\nelse if(id==\"cf405e\"){auto e=edges(I());auto\
+    \ z=PartitionRoadsIntoTwoHopTrips::split(n,e);if(!z)cout<<\"No solution\";else\
+    \ for(auto [a,b,c,l,r]:*z){(void)l;(void)r;cout<<a+1<<' '<<b+1<<' '<<c+1<<'\\\
+    n';}}\nelse if(id==\"cf721c\"){int m=I(),limit=I();vector<BudgetedDagShowplaceItinerary::Arc>e(m);for(auto&[u,v,w]:e){u=I()-1;v=I()-1;cin>>w;}auto\
+    \ z=BudgetedDagShowplaceItinerary::best(n,e,0,n-1,limit);if(!z)return 1;cout<<z->stations.size()<<'\\\
+    n';for(int v:z->stations)cout<<v+1<<' ';}\nelse if(id==\"cf1385e\"){while(n--){int\
+    \ v=I(),m=I();vector<AcyclicCompletionOfRoadDirections::Road>r(m);for(auto&[a,b,f]:r){f=I()!=0;a=I()-1;b=I()-1;}auto\
+    \ z=AcyclicCompletionOfRoadDirections::orient(v,r);if(!z)cout<<\"NO\\n\";else{cout<<\"\
+    YES\\n\";for(auto[a,b]:*z)cout<<a+1<<' '<<b+1<<'\\n';}}}\nelse if(id==\"cf835f\"\
+    ){vector<MinimumDiameterRingRoadRetirement::Road>r(n);for(auto&[u,v,w]:r){u=I()-1;v=I()-1;cin>>w;}cout<<MinimumDiameterRingRoadRetirement::best(n,r).diameter;}\n\
+    else return 3;\n}\n"
+  code: '#include "daily/algorithm/LastDepartureTransitBlackout.hpp"
+
+    #include "daily/algorithm/TerminatingItineraryOffsetEdits.hpp"
+
+    #include "daily/algorithm/FarNeighborConnectivityProfile.hpp"
+
+    #include "daily/algorithm/UniformLayerBranchingDepotCenter.hpp"
+
+    #include "daily/algorithm/TreeRoadColoringWithExceptions.hpp"
+
+    #include "daily/algorithm/RootRouteCreditPrefixFares.hpp"
+
+    #include "daily/algorithm/PartitionRoadsIntoTwoHopTrips.hpp"
+
+    #include "daily/algorithm/BudgetedDagShowplaceItinerary.hpp"
+
+    #include "daily/algorithm/AcyclicCompletionOfRoadDirections.hpp"
+
+    #include "daily/algorithm/MinimumDiameterRingRoadRetirement.hpp"
+
+    #include <iostream>
+
+    #include <string>
+
+    using namespace std;using namespace eez::daily;using E=pair<int,int>;int I(){int
+    x;cin>>x;return x;}
+
+    vector<E> edges(int m){vector<E>e(m);for(auto&[u,v]:e){u=I()-1;v=I()-1;}return
+    e;}
+
+    vector<int> parents(int n,const vector<E>& e){vector<vector<int>>g(n);for(auto[u,v]:e){g[u].push_back(v);g[v].push_back(u);}vector<int>q{0},p(n,-1);for(size_t
+    i=0;i<q.size();++i)for(int u:g[q[i]])if(u!=p[q[i]]){p[u]=q[i];q.push_back(u);}return
+    p;}
+
+    int main(int argc,char** argv){if(argc!=2)return 2;string id=argv[1];int n=I();
+
+    if(id=="cf2000g"){while(n--){int v=I(),m=I(),t=I(),a=I(),b=I();vector<LastDepartureTransitBlackout::Road>r(m);for(auto&[u,w,x,y]:r){u=I()-1;w=I()-1;cin>>x>>y;}cout<<LastDepartureTransitBlackout::times(v,r,v-1,t,a,b)[0]<<''\n'';}}
+
+    else if(id=="cf1787d"){while(n--){int k=I();vector<int32_t>v(k);for(auto&x:v)cin>>x;cout<<TerminatingItineraryOffsetEdits::count(v)<<''\n'';}}
+
+    else if(id=="cf1805d"){auto p=parents(n,edges(n-1));for(int x:FarNeighborConnectivityProfile::counts(p))cout<<x<<''
+    '';}
+
+    else if(id=="cf1067b"){int k=I();auto p=parents(n,edges(n-1));cout<<(UniformLayerBranchingDepotCenter::find(p,k)?"Yes":"No");}
+
+    else if(id=="cf1141g"){int k=I();auto e=edges(n-1);auto p=parents(n,e);auto z=TreeRoadColoringWithExceptions::minimum(p,k);cout<<z.palette<<''\n'';for(auto[u,v]:e)cout<<1+z.color[p[u]==v?u:v]<<''
+    '';}
+
+    else if(id=="cf1714g"){while(n--){int k=I();vector<int>p(k,-1);vector<uint32_t>a(k),b(k);for(int
+    i=1;i<k;++i){p[i]=I()-1;cin>>a[i]>>b[i];}auto z=RootRouteCreditPrefixFares::counts(p,a,b);for(int
+    i=1;i<k;++i)cout<<z[i]<<'' '';cout<<''\n'';}}
+
+    else if(id=="cf405e"){auto e=edges(I());auto z=PartitionRoadsIntoTwoHopTrips::split(n,e);if(!z)cout<<"No
+    solution";else for(auto [a,b,c,l,r]:*z){(void)l;(void)r;cout<<a+1<<'' ''<<b+1<<''
+    ''<<c+1<<''\n'';}}
+
+    else if(id=="cf721c"){int m=I(),limit=I();vector<BudgetedDagShowplaceItinerary::Arc>e(m);for(auto&[u,v,w]:e){u=I()-1;v=I()-1;cin>>w;}auto
+    z=BudgetedDagShowplaceItinerary::best(n,e,0,n-1,limit);if(!z)return 1;cout<<z->stations.size()<<''\n'';for(int
+    v:z->stations)cout<<v+1<<'' '';}
+
+    else if(id=="cf1385e"){while(n--){int v=I(),m=I();vector<AcyclicCompletionOfRoadDirections::Road>r(m);for(auto&[a,b,f]:r){f=I()!=0;a=I()-1;b=I()-1;}auto
+    z=AcyclicCompletionOfRoadDirections::orient(v,r);if(!z)cout<<"NO\n";else{cout<<"YES\n";for(auto[a,b]:*z)cout<<a+1<<''
+    ''<<b+1<<''\n'';}}}
+
+    else if(id=="cf835f"){vector<MinimumDiameterRingRoadRetirement::Road>r(n);for(auto&[u,v,w]:r){u=I()-1;v=I()-1;cin>>w;}cout<<MinimumDiameterRingRoadRetirement::best(n,r).diameter;}
+
+    else return 3;
+
+    }
+
+    '
+  dependsOn:
+  - daily/algorithm/LastDepartureTransitBlackout.hpp
+  - daily/algorithm/detail/TransportTree.hpp
+  - daily/algorithm/TerminatingItineraryOffsetEdits.hpp
+  - daily/algorithm/FarNeighborConnectivityProfile.hpp
+  - daily/algorithm/detail/TransportTreeHops.hpp
+  - daily/algorithm/UniformLayerBranchingDepotCenter.hpp
+  - daily/algorithm/TreeRoadColoringWithExceptions.hpp
+  - daily/algorithm/RootRouteCreditPrefixFares.hpp
+  - daily/algorithm/PartitionRoadsIntoTwoHopTrips.hpp
+  - daily/algorithm/BudgetedDagShowplaceItinerary.hpp
+  - daily/algorithm/AcyclicCompletionOfRoadDirections.hpp
+  - daily/algorithm/MinimumDiameterRingRoadRetirement.hpp
+  - daily/data-structure/UnionFind.hpp
+  isVerificationFile: false
+  path: tests/sequence_transport/official2_37.cpp
+  requiredBy: []
+  timestamp: '2026-12-28 17:18:14+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: tests/sequence_transport/official2_37.cpp
+layout: document
+redirect_from:
+- /library/tests/sequence_transport/official2_37.cpp
+- /library/tests/sequence_transport/official2_37.cpp.html
+title: tests/sequence_transport/official2_37.cpp
+---

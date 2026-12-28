@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/PermutationExactReordering.hpp
+    title: "\u533A\u9593\u4EA4\u63DB\u30FB\u9806\u4F4D\u69CB\u6210\u30FB\u6307\u5B9A\
+      \u6574\u5217\u30D7\u30ED\u30BB\u30B9"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationRankPlacement.hpp
     title: "\u5358\u4E00\u30B5\u30A4\u30AF\u30EB\u5272\u5F53\u30FB\u5C0F\u898F\u6A21\
       \u9806\u4F4D\u5DEE\u5206\u914D\u7F6E"
@@ -30,6 +34,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_perm2_10_samples.cpp
     title: tests/sequence_perm2_10_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_11.cpp
+    title: tests/sequence_perm2_11.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_11_samples.cpp
+    title: tests/sequence_perm2_11_samples.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
@@ -150,13 +160,16 @@ data:
   isVerificationFile: false
   path: daily/graph/EulerTrailCover.hpp
   requiredBy:
+  - daily/algorithm/PermutationExactReordering.hpp
   - daily/algorithm/PermutationRankPlacement.hpp
   - daily/algorithm/StarSwapPlan.hpp
   - daily/graph/GraphAlgorithms.hpp
   - tests/daily_star_swap_plan.cpp
   - tests/graph_template.cpp
+  - tests/sequence_perm2_11_samples.cpp
   - tests/sequence_perm2_10.cpp
   - tests/euler_trail_cover.cpp
+  - tests/sequence_perm2_11.cpp
   - tests/sequence_perm2_10_samples.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

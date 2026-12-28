@@ -14,6 +14,10 @@ data:
     title: "\u5168\u533A\u9593\u306B\u4E00\u5EA6\u3060\u3051\u73FE\u308C\u308B\u5024\
       \u3092\u4F5C\u308B\u6700\u5C11\u70B9\u7F6E\u63DB"
   - icon: ':warning:'
+    path: daily/algorithm/DistinctRewardPartition.hpp
+    title: "\u5404\u533A\u9593\u306E\u5024\u306E\u7A2E\u985E\u6570\u306E\u548C\u304C\
+      \u6700\u5927\u306E\u5206\u5272\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/DuplicatePenaltyPartition.hpp
     title: "\u91CD\u8907\u3057\u305F\u5024\u3092\u5168\u51FA\u73FE\u5206\u6570\u3048\
       \u308B\u6599\u91D1\u3067\u5217\u3092\u6700\u5C0F\u8CBB\u7528\u5206\u5272\u3059\
@@ -145,6 +149,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transforms/range2_36.cpp
     title: tests/sequence_transforms/range2_36.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_55.cpp
+    title: tests/sequence_transforms/range2_55.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_21.cpp
     title: tests/sequence_transport/batch2_21.cpp
@@ -363,6 +370,7 @@ data:
   - daily/algorithm/EditableDownwardAndDepotRoads.hpp
   - daily/algorithm/FibonacciArgumentRangeShifts.hpp
   - daily/algorithm/DuplicatePenaltyPartition.hpp
+  - daily/algorithm/DistinctRewardPartition.hpp
   - daily/algorithm/RangeAddPairedDotIndex.hpp
   - daily/algorithm/FallingHorizontalBars.hpp
   - daily/algorithm/NarrowWeightIntervalCover.hpp
@@ -377,6 +385,7 @@ data:
   - daily/geometry/AxisAlignedSquareCoverage.hpp
   - tests/sequence_transforms/range2_16.cpp
   - tests/sequence_transforms/range2_22.cpp
+  - tests/sequence_transforms/range2_55.cpp
   - tests/sequence_transforms/range2_18.cpp
   - tests/sequence_transforms/range2_36.cpp
   - tests/sequence_transforms/range2_14.cpp

@@ -3,6 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/CappedSubsequenceExtremaTotals.hpp
+    title: "\u500B\u6570\u4E0A\u9650\u4ED8\u304D\u90E8\u5206\u5217\u306E\u6700\u5C0F\
+      \u5024\u30FB\u6700\u5927\u5024\u3092\u5225\u3005\u306B\u5408\u8A08\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/FixedColorContactWords.hpp
+    title: "\u6307\u5B9A\u8272\u6570\u3068\u6307\u5B9A\u96A3\u63A5\u56DE\u6570\u3092\
+      \u6E80\u305F\u3059\u4E09\u8272\u5217\u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/FourColorPrecedenceWords.hpp
+    title: "\u56DB\u7A2E\u985E\u306E\u5168\u51FA\u73FE\u306B\u304B\u304B\u308B\u5148\
+      \u884C\u5236\u7D04\u3092\u6E80\u305F\u3059\u4E26\u3073\u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/RoamingOccupancyCount.hpp
     title: "\u4E00\u90E8\u5C4B\u4E00\u4EBA\u304B\u3089\u3061\u3087\u3046\u3069\u6307\
       \u5B9A\u56DE\u6570\u79FB\u52D5\u3057\u305F\u5F8C\u306E\u5360\u6709\u6570\u30D9\
@@ -49,6 +61,15 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_18_samples.cpp
     title: tests/sequence_text2_18_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_53.cpp
+    title: tests/sequence_transforms/range2_53.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_55.cpp
+    title: tests/sequence_transforms/range2_55.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_57.cpp
+    title: tests/sequence_transforms/range2_57.cpp
   - icon: ':warning:'
     path: verify/custom/atcoder-dp-y.cpp
     title: verify/custom/atcoder-dp-y.cpp
@@ -133,13 +154,19 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeCombinatorics.hpp
   requiredBy:
+  - daily/algorithm/CappedSubsequenceExtremaTotals.hpp
   - daily/algorithm/WithoutReplacementColorProfile.hpp
   - daily/algorithm/TeamSizeConsentSplits.hpp
+  - daily/algorithm/FixedColorContactWords.hpp
   - daily/algorithm/RoamingOccupancyCount.hpp
+  - daily/algorithm/FourColorPrecedenceWords.hpp
   - daily/math/SmallPrimeStirling.hpp
   - daily/math/BinomialPrefixQueries.hpp
   - daily/string/WordCollectionsAndParenthesisPlans.hpp
   - verify/custom/atcoder-dp-y.cpp
+  - tests/sequence_transforms/range2_53.cpp
+  - tests/sequence_transforms/range2_57.cpp
+  - tests/sequence_transforms/range2_55.cpp
   - tests/multiset_expansion_29_samples.cpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_small_prime_stirling.cpp

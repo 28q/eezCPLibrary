@@ -1,0 +1,132 @@
+[
+  {
+    "id": "zero-line-snapshot",
+    "family": "grid",
+    "title": "元の零セルを含む行と列だけを同時に零で埋める",
+    "problem": "整数行列の初期状態で零を含んでいた行・列の和集合を零で埋める。塗り替えで新たに生じた零は次の消去を引き起こさない。",
+    "result": "入力行列の破壊的更新。",
+    "path": "daily/algorithm/ZeroLineSnapshot.hpp",
+    "aliases": [
+      "LC73",
+      "Set Matrix Zeroes",
+      "零行列 マーカー"
+    ]
+  },
+  {
+    "id": "binary-row-value-flip-plan",
+    "family": "grid",
+    "title": "行・列反転で各行を二進整数として読んだ総和を最大化する",
+    "problem": "二値盤の任意の行または列を反転できる。左端を最上位ビットとした各行の非負整数の総和を最大化する反転集合と各桁の1の個数を求める。",
+    "result": "最適な行・列フラグと桁別の1数。総和の64bit表現は表せるときだけ返す。",
+    "path": "daily/algorithm/BinaryRowValueFlipPlan.hpp",
+    "aliases": [
+      "LC861",
+      "Score After Flipping Matrix",
+      "二進行スコア"
+    ]
+  },
+  {
+    "id": "two-port-street-route",
+    "family": "grid",
+    "title": "各タイルの二つの出口が噛み合う街路で経路を復元する",
+    "problem": "各セルに直線または曲がり角の二出口タイルを固定する。隣接する双方の出口が向かい合う辺だけを通って、指定セル間を結ぶ最短経路を返す。",
+    "result": "順に通過するセル列、または nullopt。",
+    "path": "daily/algorithm/TwoPortStreetRoute.hpp",
+    "aliases": [
+      "LC1391",
+      "Check if There is a Valid Path in a Grid",
+      "二口タイル パイプ街路"
+    ]
+  },
+  {
+    "id": "distinct-column-descent",
+    "family": "grid",
+    "title": "前段で選んだ列を避けて各行一つを取る最小和と経路を求める",
+    "problem": "整数行列の各行から一つ選び、連続する二行で同じ列を使わないという条件の下で、選択値の総和を最小化する。",
+    "result": "最小和および各行の選択列。実現できなければ nullopt。",
+    "path": "daily/algorithm/DistinctColumnDescent.hpp",
+    "aliases": [
+      "LC1289",
+      "Minimum Falling Path Sum II",
+      "直前列除外 DP 最小二候補"
+    ]
+  },
+  {
+    "id": "apple-garden-boundary",
+    "family": "grid",
+    "title": "距離に応じた実の格子を指定個数以上含む中心正方形を求める",
+    "problem": "整数格子の点(x,y)に |x|+|y| 個の実がある。原点中心の軸平行正方形を格子点まで拡げ、指定した総数に達する最小の半辺長と周長を求める。",
+    "result": "最小半辺長・周長。必要数0ならどちらも0。",
+    "path": "daily/algorithm/AppleGardenBoundary.hpp",
+    "aliases": [
+      "LC1954",
+      "Minimum Garden Perimeter to Collect Enough Apples",
+      "格子総和 境界探索"
+    ]
+  },
+  {
+    "id": "knight-keypad-word-counts",
+    "family": "grid",
+    "title": "電話テンキー上のナイト移動で作る桁列を始点・終点別に数える",
+    "problem": "電話テンキー上の数字を始点とし、各次桁へチェスのナイトと同じ跳躍をする。長さLの桁列を始点・終点ごとに数え、任意の正の32bit法で返す。",
+    "result": "始点×終点の10×10個数行列。",
+    "path": "daily/algorithm/KnightKeypadWordCounts.hpp",
+    "aliases": [
+      "LC935",
+      "Knight Dialer",
+      "テンキー ナイト歩数"
+    ]
+  },
+  {
+    "id": "exact-rectangle-mosaic",
+    "family": "grid",
+    "title": "与えた長方形タイルに重なりも空隙もないか厳密に判定する",
+    "problem": "軸に平行な正面積の整数長方形からなる集合を与える。全タイルがその外接長方形をちょうど一重に被覆するか調べ、違う場合は空隙または重複があるセル領域を返す。",
+    "result": "完全なら外接長方形、そうでなければ不正な正面積領域とその被覆枚数。",
+    "path": "daily/algorithm/ExactRectangleMosaic.hpp",
+    "aliases": [
+      "LC391",
+      "Perfect Rectangle",
+      "一重被覆 ギャップ 重なり証拠"
+    ]
+  },
+  {
+    "id": "ragged-diagonal-visit",
+    "family": "grid",
+    "title": "空行を含む不揃い行列を斜め順に並べるセル列を求める",
+    "problem": "行ごとに長さが異なる行列の行長を与える。有効セルを行番号と列番号の和が小さい順、同じ和では行の大きい順にちょうど一度ずつ列挙する。",
+    "result": "走査する座標列。任意の値型の不揃い行列に使える。",
+    "path": "daily/algorithm/RaggedDiagonalVisit.hpp",
+    "aliases": [
+      "LC1424",
+      "Diagonal Traverse II",
+      "不揃い行列 斜め走査"
+    ]
+  },
+  {
+    "id": "unique-label-square-radius",
+    "family": "grid",
+    "title": "ラベル重複を起こさない原点中心の正方形に入る点を最大化する",
+    "problem": "座標とラベルを持つ点列を与える。原点中心で軸平行な閉正方形に、同じラベルの点が二つ入らないよう半辺長を決める。同時に入る境界点を分離せず、最大個数を求める。",
+    "result": "含める点の添字と、含めると初めて条件が壊れる半辺長（なければ nullopt）。重複が原点で生じれば、空の採用集合とし実現不能フラグを返す。",
+    "path": "daily/algorithm/UniqueLabelSquareRadius.hpp",
+    "aliases": [
+      "LC3143",
+      "Maximum Points Inside the Square",
+      "重複ラベル 正方形の半径"
+    ]
+  },
+  {
+    "id": "pair-intersection-inscribed-square",
+    "family": "grid",
+    "title": "二つ以上の指定長方形に含まれる最大の正方形を構成する",
+    "problem": "平面上の軸平行な長方形を与える。少なくとも二枚の長方形の両方に入る軸平行な正方形で、正の辺長が最大のものを求める。",
+    "result": "辺長・左下座標・覆う二枚の添字。正の辺長を取れなければ nullopt。",
+    "path": "daily/algorithm/PairIntersectionInscribedSquare.hpp",
+    "aliases": [
+      "LC3047",
+      "Find the Largest Area of Square Inside Two Rectangles",
+      "二重被覆 内接正方形"
+    ]
+  }
+]

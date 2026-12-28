@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/PrefixComparableThreeSplits.hpp
+    title: "\u96A3\u308A\u5408\u3046\u4E8C\u533A\u9593\u304C\u63A5\u982D\u8F9E\u95A2\
+      \u4FC2\u306B\u306A\u308B\u4E09\u5206\u5272\u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
     path: daily/string/FixedWordBuildAndRewrite.hpp
     title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
       \u5FA9\u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
@@ -56,6 +60,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_36_samples.cpp
     title: tests/sequence_text2_36_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_57.cpp
+    title: tests/sequence_transforms/range2_57.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
@@ -90,12 +97,14 @@ data:
   isVerificationFile: false
   path: daily/string/ZAlgorithm.hpp
   requiredBy:
+  - daily/algorithm/PrefixComparableThreeSplits.hpp
   - daily/string/WordCatalogAndIntervals.hpp
   - daily/string/TandemPrefixDeletionPlan.hpp
   - daily/string/TandemAndMirrorWordConstructions.hpp
   - daily/string/WordSplicesAndWindowCovers.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
   - daily/string/PrefixCoverIndex.hpp
+  - tests/sequence_transforms/range2_57.cpp
   - tests/fixed_string_operations_02.cpp
   - tests/sequence_text2_36.cpp
   - tests/fixed_string_operations_01.cpp

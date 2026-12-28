@@ -1,0 +1,143 @@
+[
+  {
+    "id": "common-acyclic-road-augmentations",
+    "family": "transport",
+    "title": "二つの森に同時追加できる最多の道路",
+    "problem": "同じ駅集合上の二つの森に、同一の新しい道路を順次加える。どちらにも閉路を作らず追加可能な最多の道路集合を求める。",
+    "result": "追加可能本数の上限を達成する共通道路列",
+    "path": "daily/algorithm/CommonForestRoadAugmentations.hpp",
+    "aliases": [
+      "CF1559D2",
+      "Mocha and Diana",
+      "CF1559D1",
+      "両方の森を同時に補強"
+    ]
+  },
+  {
+    "id": "jump-and-slide-depth-itinerary",
+    "family": "transport",
+    "title": "跳躍後に滑り戻る深さ列の最短脱出",
+    "problem": "深さごとに上へ跳べる距離と着地後に滑り戻る距離が与えられる。底から地表までの最少跳躍数と、その着地点列を求める。",
+    "result": "最短の着地深さ列、または到達不能",
+    "path": "daily/algorithm/JumpAndSlideDepthItinerary.hpp",
+    "aliases": [
+      "CF1602D",
+      "Frog Traveler",
+      "ずり落ちる井戸の最少跳躍",
+      "着地点復元"
+    ]
+  },
+  {
+    "id": "one-reattachment-daily-leaf-distance",
+    "family": "transport",
+    "title": "一日一回の付け替えで所定の葉間距離を保つ",
+    "problem": "頂点数と日ごとの距離が与えられる。各日に一本以下の辺の片端を付け替え、指定距離の葉対を持つ初期木と操作列を構成する。",
+    "result": "初期の木の辺と、日ごとの高々一回の付け替え",
+    "path": "daily/algorithm/DailyLeafDistanceReattachments.hpp",
+    "aliases": [
+      "CF1899F",
+      "Alex's whims",
+      "葉距離列の実現",
+      "一辺付け替え"
+    ]
+  },
+  {
+    "id": "two-pass-tree-painting-tour",
+    "family": "transport",
+    "title": "二駒で下塗りと上塗りを行う木巡回の最少手数",
+    "problem": "木の二駒が各手に隣へ移る。第一駒は未処理の駅を下塗りし、第二駒は下塗り済みの駅を仕上げる。全駅の仕上げに必要な最少手数を求める。",
+    "result": "すべての駅を上塗りするまでの最小の同期手数",
+    "path": "daily/algorithm/TwoPassTreePaintingTour.hpp",
+    "aliases": [
+      "CF1975D",
+      "Paint the Tree",
+      "二駒の下塗りと仕上げ",
+      "木の二段階巡回"
+    ]
+  },
+  {
+    "id": "three-edge-journey-station-score",
+    "family": "transport",
+    "title": "三辺で訪ねる四駅の最大得点",
+    "problem": "単純無向道路網と各駅の整数得点が与えられる。四つの異なる駅を三本の道路で順に訪れるとき、合計得点が最大の駅列を求める。",
+    "result": "最大得点とその駅列、または不可能",
+    "path": "daily/algorithm/ThreeEdgeJourneyStationScore.hpp",
+    "aliases": [
+      "LC2242",
+      "Maximum Score of a Node Sequence",
+      "三辺路の最大頂点重み",
+      "四駅の隣接列"
+    ]
+  },
+  {
+    "id": "tree-paths-with-one-inspection-stop",
+    "family": "transport",
+    "title": "検査駅をちょうど一つ通る木の駅対数",
+    "problem": "木と検査駅の印が与えられる。異なる二駅を結ぶ道が、両端を含め検査駅をただ一つ通る駅対の数を求める。",
+    "result": "異なる端点からなる条件付きの無順序駅対数",
+    "path": "daily/algorithm/TreePathsWithOneInspectionStop.hpp",
+    "aliases": [
+      "LC2867",
+      "Count Valid Paths in a Tree",
+      "素数駅を一個通る経路",
+      "単一の印を横切る木の経路数"
+    ]
+  },
+  {
+    "id": "nearest-compatible-upstream-stations",
+    "family": "transport",
+    "title": "互換表を満たす最寄りの厳密祖先駅",
+    "problem": "根付き木の各駅の型と型どうしの互換表が与えられる。各駅に対し、その型と互換な厳密祖先のうち最も近い駅を求める。",
+    "result": "各駅の最寄り互換祖先。存在しない駅は -1",
+    "path": "daily/algorithm/NearestCompatibleUpstreamStations.hpp",
+    "aliases": [
+      "LC1766",
+      "Tree of Coprimes",
+      "互いに素な最近祖先",
+      "互換表と根への道"
+    ]
+  },
+  {
+    "id": "maximum-route-label-multiplicity",
+    "family": "transport",
+    "title": "経路上の同一標識の最大出現数",
+    "problem": "頂点に標識の付いた有向道路網に対し、どれか一種類の標識を通る回数が最多となる歩行の値を求める。閉路があれば上限なしとする。",
+    "result": "有限の場合は最大の同一標識数、閉路があれば上限なし",
+    "path": "daily/algorithm/MaximumRouteLabelMultiplicity.hpp",
+    "aliases": [
+      "CF919D",
+      "Substring",
+      "LC1857",
+      "Largest Color Value in a Directed Graph",
+      "経路内の最多色"
+    ]
+  },
+  {
+    "id": "one-way-class-downgrade-counts",
+    "family": "transport",
+    "title": "片方向の等級変更を許す帰宅経路の駅別人数照合",
+    "problem": "根から各駅へ帰る人数と、各駅を通過する上級・普通の人数差が与えられる。移動中に上級から普通への変更だけを許すとき、すべての観測を同時に実現できるか判定する。",
+    "result": "整合すれば各駅の上級通過人数、整合しなければ不可能",
+    "path": "daily/algorithm/OneWayTravelClassObservations.hpp",
+    "aliases": [
+      "CF1388C",
+      "Uncle Bogdan and Country Happiness",
+      "帰宅途中の等級降下",
+      "幸福度の部分木整合性"
+    ]
+  },
+  {
+    "id": "zero-fare-interchange-zone-matrix",
+    "family": "transport",
+    "title": "区域内の通行無料性を確かめて区域間運賃表を作る",
+    "problem": "道路ごとの非負運賃と各駅の所属区域が与えられる。各区域内の全駅が無料で往来可能であるか調べ、可能なら全区域対の最少運賃表を求める。",
+    "result": "全区域内が無料連結かの判定と、区域間の全対最少運賃",
+    "path": "daily/algorithm/ZeroFareInterchangeZoneMatrix.hpp",
+    "aliases": [
+      "CF400D",
+      "Dima and Bacteria",
+      "ゼロ運賃による区域縮約",
+      "地区間運賃表"
+    ]
+  }
+]

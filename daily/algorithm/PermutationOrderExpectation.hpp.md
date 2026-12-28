@@ -17,9 +17,21 @@ data:
       \u9593\u548C\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/PermutationClassicConstructs.hpp
+    title: "\u57FA\u672C\u69CB\u6210\u30FB\u7F6E\u63DB\u9806\u4F4D\u30FB\u56FA\u5B9A\
+      \u56DE\u6570\u51E6\u7406"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationConstrainedOrderOptimization.hpp
+    title: "\u88DC\u5B8C\u6570\u30FB\u8907\u6570\u9806\u4F4D\u30FB\u30B8\u30E3\u30F3\
+      \u30D7\u6700\u77ED\u30FB\u671F\u5F85\u7D71\u8A08"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationInsertionCounting.hpp
     title: "\u633F\u5165\u64CD\u4F5C\u30FB\u90E8\u5206\u8EE2\u5012\u8868\u30FB\u7F6E\
       \u63DB\u7D71\u8A08\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationSearchAndRankCounts.hpp
+    title: "\u4E8C\u5206\u63A2\u7D22\u4E00\u4EA4\u63DB\u30FB\u63A5\u982D\u30D0\u30D6\
+      \u30EB\u30FB\u8F9E\u66F8\u9806\u4F4D\u3068\u88DC\u5B8C\u8A08\u6570"
   - icon: ':warning:'
     path: tests/sequence_perm2_09.cpp
     title: tests/sequence_perm2_09.cpp
@@ -32,6 +44,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_perm2_10_samples.cpp
     title: tests/sequence_perm2_10_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_11.cpp
+    title: tests/sequence_perm2_11.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_11_samples.cpp
+    title: tests/sequence_perm2_11_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_12.cpp
+    title: tests/sequence_perm2_12.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_12_samples.cpp
+    title: tests/sequence_perm2_12_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -128,9 +152,16 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationOrderExpectation.hpp
   requiredBy:
+  - daily/algorithm/PermutationClassicConstructs.hpp
+  - daily/algorithm/PermutationSearchAndRankCounts.hpp
+  - daily/algorithm/PermutationConstrainedOrderOptimization.hpp
   - daily/algorithm/PermutationInsertionCounting.hpp
+  - tests/sequence_perm2_12_samples.cpp
+  - tests/sequence_perm2_11_samples.cpp
   - tests/sequence_perm2_10.cpp
   - tests/sequence_perm2_09.cpp
+  - tests/sequence_perm2_12.cpp
+  - tests/sequence_perm2_11.cpp
   - tests/sequence_perm2_10_samples.cpp
   - tests/sequence_perm2_09_samples.cpp
   timestamp: '2026-12-27 18:30:17+09:00'

@@ -1,0 +1,109 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: daily/algorithm/detail/TransportTree.hpp
+    title: daily/algorithm/detail/TransportTree.hpp
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_38.cpp
+    title: tests/sequence_transport/batch2_38.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_38.cpp
+    title: tests/sequence_transport/official2_38.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp
+  bundledCode: "#line 2 \"daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/TransportTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/TransportTree.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::transport_detail\
+    \ {\nusing U = std::uint64_t;\ninline U add(U a,U b) {\n    if (b>std::numeric_limits<U>::max()-a)\
+    \ throw std::overflow_error(\"transport total\");\n    return a+b;\n}\ninline\
+    \ int size(std::size_t n) {\n    if (n>static_cast<std::size_t>(std::numeric_limits<int>::max()))\
+    \ throw std::length_error(\"transport size\");\n    return static_cast<int>(n);\n\
+    }\ninline void check(bool ok) { if (!ok) throw std::invalid_argument(\"invalid\
+    \ transport input\"); }\ninline void bits(std::span<const int> a) { for(int x:a)\
+    \ check(x==0 || x==1); }\nstruct Tree {\n    int root=-1,n;\n    std::vector<std::vector<int>>\
+    \ child;\n    std::vector<int> order,depth;\n    explicit Tree(std::span<const\
+    \ int> p):n(size(p.size())),child(n),depth(n) {\n        for(int v=0;v<n;++v)\
+    \ {\n            if(p[v]==-1) {check(root==-1);root=v;}\n            else {check(0<=p[v]\
+    \ && p[v]<n && v!=p[v]);child[p[v]].push_back(v);}\n        }\n        check(root>=0);\
+    \ order.push_back(root);\n        for(std::size_t i=0;i<order.size();++i) for(int\
+    \ u:child[order[i]]) {\n            depth[u]=depth[order[i]]+1; order.push_back(u);\n\
+    \        }\n        check(order.size()==p.size());\n    }\n};\n}\n#line 4 \"daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp\"\
+    \n#include <array>\n\nnamespace eez::daily {\nstruct SignedNeighborhoodLighthouseBenefit\
+    \ {\n    static std::int64_t maximum(const std::vector<int>& p,const std::vector<std::int32_t>&\
+    \ beauty) {\n        using namespace transport_detail;Tree t(p);check(p.size()==beauty.size());using\
+    \ I=std::int64_t;\n        constexpr I none=std::numeric_limits<I>::min();std::vector<std::array<std::array<I,2>,2>>dp(t.n);\n\
+    \        for(auto it=t.order.rbegin();it!=t.order.rend();++it){int v=*it;for(int\
+    \ self=0;self<2;++self){I all_off=0,some=none;\n            for(int u:t.child[v]){auto\
+    \ [off,on]=dp[u][self];I S=all_off+on;if(some!=none)S=std::max(S,some+std::max(on,off));some=S;all_off+=off;}\n\
+    \            for(int parent=0;parent<2;++parent){I val=all_off+((self||parent)?beauty[v]:0);if(some!=none)val=std::max(val,some+beauty[v]);dp[v][parent][self]=val;}}}\n\
+    \        return std::max(dp[t.root][0][0],dp[t.root][0][1]);\n    }\n};\n} //\
+    \ namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp.html\n\
+    #include \"detail/TransportTree.hpp\"\n#include <array>\n\nnamespace eez::daily\
+    \ {\nstruct SignedNeighborhoodLighthouseBenefit {\n    static std::int64_t maximum(const\
+    \ std::vector<int>& p,const std::vector<std::int32_t>& beauty) {\n        using\
+    \ namespace transport_detail;Tree t(p);check(p.size()==beauty.size());using I=std::int64_t;\n\
+    \        constexpr I none=std::numeric_limits<I>::min();std::vector<std::array<std::array<I,2>,2>>dp(t.n);\n\
+    \        for(auto it=t.order.rbegin();it!=t.order.rend();++it){int v=*it;for(int\
+    \ self=0;self<2;++self){I all_off=0,some=none;\n            for(int u:t.child[v]){auto\
+    \ [off,on]=dp[u][self];I S=all_off+on;if(some!=none)S=std::max(S,some+std::max(on,off));some=S;all_off+=off;}\n\
+    \            for(int parent=0;parent<2;++parent){I val=all_off+((self||parent)?beauty[v]:0);if(some!=none)val=std::max(val,some+beauty[v]);dp[v][parent][self]=val;}}}\n\
+    \        return std::max(dp[t.root][0][0],dp[t.root][0][1]);\n    }\n};\n} //\
+    \ namespace eez::daily\n"
+  dependsOn:
+  - daily/algorithm/detail/TransportTree.hpp
+  isVerificationFile: false
+  path: daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp
+  requiredBy:
+  - tests/sequence_transport/batch2_38.cpp
+  - tests/sequence_transport/official2_38.cpp
+  timestamp: '2026-12-28 17:18:14+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp
+layout: document
+title: "\u6728\u306E\u706F\u53F0\u304C\u7167\u3089\u3059\u99C5\u306E\u7B26\u53F7\u4ED8\
+  \u304D\u4FA1\u5024\u548C\u6700\u5927\u5316"
+---
+
+## 問題
+
+木の駅に正負の価値がある。任意の駅へ灯台を置き、その駅と隣駅を照らす。重複を一度だけ数えるとき、照らされる駅の価値和の最大値を求める。
+
+## API
+
+`SignedNeighborhoodLighthouseBenefit::maximum(parent,beauty)` が `int64_t` を返す。各価値は符号付き 32 bit。灯台の費用はなく、一本も置かない選択も許す。
+
+## 計算量
+
+時間・空間ともに $O(N)$。
+
+## なぜ正しいか
+
+頂点ごとに、親が点灯するか・自分が点灯するかを固定する。子の最適値を統合し、点灯する子が一つ以上ある場合と一つもない場合だけを分ける。親・自分・子のいずれかが点灯すれば自分の価値を一回加える。
+
+## 使用例
+
+{% raw %}
+~~~cpp
+#include "daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp"
+#include <cassert>
+int main() {
+    using namespace eez::daily;
+    std::vector<int> p{-1,0,1};
+    std::vector<std::int32_t> w{-5,2,9};
+    assert(SignedNeighborhoodLighthouseBenefit::maximum(p,w)==11);
+}
+~~~
+{% endraw %}

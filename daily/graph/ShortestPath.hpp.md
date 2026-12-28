@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/BestAdditionalServiceDepot.hpp
+    title: "\u65E2\u5B58\u62E0\u70B9\u306B\u4E00\u3064\u3060\u3051\u52A0\u3048\u3066\
+      \u6700\u60AA\u306E\u30B5\u30FC\u30D3\u30B9\u8DDD\u96E2\u3092\u6700\u5C0F\u5316"
+  - icon: ':warning:'
     path: daily/algorithm/CapacityFeeRouteRatio.hpp
     title: "\u7D4C\u8DEF\u6700\u5C0F\u8F38\u9001\u91CF\u3092\u7DCF\u8CBB\u7528\u3067\
       \u5272\u3063\u305F\u52B9\u7387\u3092\u6700\u5927\u306B\u3059\u308B"
@@ -11,9 +15,26 @@ data:
     title: "\u7247\u9053\u4FBF\u306E\u4E00\u679A\u3060\u3051\u3092\u534A\u984D\u306B\
       \u3057\u3066\u6700\u5C11\u8CBB\u7528\u3067\u5230\u7740\u3059\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/HighestSingleTollWithinTripBudget.hpp
+    title: "\u5168\u884C\u7A0B\u4E88\u7B97\u5185\u306B\u542B\u3081\u3089\u308C\u308B\
+      \u6700\u9AD8\u984D\u306E\u4E00\u672C\u9053\u8DEF"
+  - icon: ':warning:'
+    path: daily/algorithm/InterchangeElevatorTravelTime.hpp
+    title: "\u7570\u306A\u308B\u968E\u306B\u6B62\u307E\u308B\u30A8\u30EC\u30D9\u30FC\
+      \u30BF\u30FC\u9593\u306E\u4E57\u63DB\u6642\u9593\u3092\u542B\u3080\u6700\u901F\
+      \u79FB\u52D5"
+  - icon: ':warning:'
     path: daily/algorithm/RequiredTransferHubRoutes.hpp
     title: "\u6307\u5B9A\u306E\u4E57\u63DB\u62E0\u70B9\u3092\u7D4C\u7531\u3059\u308B\
       \u6700\u77ED\u904B\u8CC3\u3092\u307E\u3068\u3081\u3066\u7B54\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/RouteExcludingEveryShortestRoad.hpp
+    title: "\u3069\u306E\u6700\u77ED\u884C\u7A0B\u306E\u9053\u8DEF\u3082\u4F7F\u308F\
+      \u306A\u3044\u6700\u77ED\u8FC2\u56DE\u8DEF"
+  - icon: ':warning:'
+    path: daily/algorithm/SeparateRoadSystemMeetingStations.hpp
+    title: "\u4E8C\u4EBA\u304C\u5225\u3005\u306E\u9053\u8DEF\u7DB2\u3092\u4F7F\u3046\
+      \u3068\u304D\u306E\u6700\u5C0F\u8CBB\u7528\u5408\u6D41\u5730"
   - icon: ':warning:'
     path: daily/algorithm/SharedCommuteShortcut.hpp
     title: "\u4E00\u6589\u901A\u52E4\u7D4C\u8DEF\u306E\u4E00\u70B9\u306B\u8FD1\u9053\
@@ -57,6 +78,9 @@ data:
     path: tests/sequence_transport/batch2_07.cpp
     title: tests/sequence_transport/batch2_07.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_39.cpp
+    title: tests/sequence_transport/batch2_39.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_05.cpp
     title: tests/sequence_transport/official2_05.cpp
   - icon: ':warning:'
@@ -65,6 +89,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_07.cpp
     title: tests/sequence_transport/official2_07.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_39.cpp
+    title: tests/sequence_transport/official2_39.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
@@ -169,8 +196,13 @@ data:
   requiredBy:
   - daily/algorithm/HalfPriceFlightTicket.hpp
   - daily/algorithm/CapacityFeeRouteRatio.hpp
+  - daily/algorithm/RouteExcludingEveryShortestRoad.hpp
   - daily/algorithm/RequiredTransferHubRoutes.hpp
   - daily/algorithm/SingleBonusMealReturn.hpp
+  - daily/algorithm/BestAdditionalServiceDepot.hpp
+  - daily/algorithm/InterchangeElevatorTravelTime.hpp
+  - daily/algorithm/SeparateRoadSystemMeetingStations.hpp
+  - daily/algorithm/HighestSingleTollWithinTripBudget.hpp
   - daily/algorithm/SharedCommuteShortcut.hpp
   - daily/graph/ShortestPathCriticality.hpp
   - daily/graph/GraphAdapters.hpp
@@ -183,6 +215,8 @@ data:
   - tests/sequence_transport/official2_07.cpp
   - tests/sequence_transport/official2_05.cpp
   - tests/sequence_transport/batch2_05.cpp
+  - tests/sequence_transport/batch2_39.cpp
+  - tests/sequence_transport/official2_39.cpp
   - tests/sequence_transport/official2_06.cpp
   - tests/daily_directed_core.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

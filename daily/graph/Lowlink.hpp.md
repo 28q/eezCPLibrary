@@ -7,6 +7,10 @@ data:
     title: "\u5CF6\u304C\u4E00\u500B\u3067\u306A\u304F\u306A\u308B\u6700\u5C11\u524A\
       \u9664\u30BB\u30EB\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/LeastEdgeSimpleRoadCycle.hpp
+    title: "\u6700\u3082\u8EFD\u3044\u8FBA\u3092\u542B\u3081\u3089\u308C\u308B\u5358\
+      \u7D14\u5468\u56DE\u3092\u5FA9\u5143\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/MostUnavoidableRoadsBetweenStations.hpp
     title: "\u4E8C\u99C5\u9593\u3067\u907F\u3051\u3088\u3046\u306E\u306A\u3044\u9053\
       \u8DEF\u306E\u6700\u5927\u672C\u6570"
@@ -59,6 +63,9 @@ data:
     path: tests/sequence_transport/batch2_27.cpp
     title: tests/sequence_transport/batch2_27.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_35.cpp
+    title: tests/sequence_transport/batch2_35.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_22.cpp
     title: tests/sequence_transport/official2_22.cpp
   - icon: ':warning:'
@@ -67,6 +74,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_27.cpp
     title: tests/sequence_transport/official2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_35.cpp
+    title: tests/sequence_transport/official2_35.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
@@ -185,6 +195,7 @@ data:
   - daily/algorithm/IslandDisconnectPlan.hpp
   - daily/algorithm/SimultaneousDirectedTripDemands.hpp
   - daily/algorithm/MostUnavoidableRoadsBetweenStations.hpp
+  - daily/algorithm/LeastEdgeSimpleRoadCycle.hpp
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
   - daily/graph/GraphAlgorithms.hpp
@@ -194,10 +205,12 @@ data:
   - tests/daily_graph_witnesses.cpp
   - tests/daily_classic_graph.cpp
   - tests/daily_graph_queries_and_order.cpp
+  - tests/sequence_transport/official2_35.cpp
   - tests/sequence_transport/official2_22.cpp
   - tests/sequence_transport/official2_23.cpp
   - tests/sequence_transport/batch2_22.cpp
   - tests/sequence_transport/batch2_23.cpp
+  - tests/sequence_transport/batch2_35.cpp
   - tests/sequence_transport/batch2_27.cpp
   - tests/sequence_transport/official2_27.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

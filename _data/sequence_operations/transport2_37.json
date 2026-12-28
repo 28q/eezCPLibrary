@@ -1,0 +1,142 @@
+[
+  {
+    "id": "last-departure-during-transit-blackout",
+    "family": "transport",
+    "title": "利用休止時間帯のあるバスと徒歩での最遅出発",
+    "problem": "道路ごとにバスと徒歩の所要時間がある。共通の休止時間帯にバスに乗らず、指定の締切までに着く最も遅い出発時刻を求める。",
+    "result": "各駅から締切までに着ける最も遅い非負時刻。不可なら -1",
+    "path": "daily/algorithm/LastDepartureTransitBlackout.hpp",
+    "aliases": [
+      "CF2000G",
+      "Call During the Exam",
+      "バス運休と徒歩",
+      "締切からの逆向き最遅出発"
+    ]
+  },
+  {
+    "id": "terminating-one-offset-itinerary-edits",
+    "family": "transport",
+    "title": "一つの固定移動量を変えて終了する行程の数",
+    "problem": "位置ごとの固定オフセットが与えられる。位置と新しいオフセットを一つ選び書き換えた後、先頭発の反復移動が範囲外で終了する選択数を求める。",
+    "result": "変更した位置・置換値の有効な組数（元と同じ値も含む）",
+    "path": "daily/algorithm/TerminatingItineraryOffsetEdits.hpp",
+    "aliases": [
+      "CF1787D",
+      "Game on Axis",
+      "移動量一か所書換え",
+      "範囲外で終了する変更数"
+    ]
+  },
+  {
+    "id": "far-neighbor-connectivity-profile",
+    "family": "transport",
+    "title": "遠方にだけ連絡線を張った網の成分数列",
+    "problem": "木の距離が $k$ 以上の駅対だけを結んだ網を考える。すべての $k=1,\\ldots,N$ について連結成分数を求める。",
+    "result": "距離下限 1 から N までの各成分数",
+    "path": "daily/algorithm/FarNeighborConnectivityProfile.hpp",
+    "aliases": [
+      "CF1805D",
+      "A Wide, Wide Graph",
+      "遠距離のみを辺とするグラフ",
+      "閾値別連結成分数"
+    ]
+  },
+  {
+    "id": "uniform-layer-branching-depot-center",
+    "family": "transport",
+    "title": "全葉の深さと最小分岐数を満たす中心駅",
+    "problem": "木に対し、ある駅を根にするとすべての葉が指定した深さにあり、各内部駅が指定数以上の子を持つか判定し、可能なら中心を返す。",
+    "result": "条件を満たす中心駅、または不可能",
+    "path": "daily/algorithm/UniformLayerBranchingDepotCenter.hpp",
+    "aliases": [
+      "CF1067B",
+      "Multihedgehog",
+      "全内部が多分岐の中心",
+      "放射状多層網"
+    ]
+  },
+  {
+    "id": "tree-road-colors-with-exempt-stations",
+    "family": "transport",
+    "title": "例外駅を限定する最少の道路色数",
+    "problem": "木の道路を塗る。隣接する道路に同色が現れる駅を高々 $K$ 個に制限したとき、最小色数と実際の彩色を求める。",
+    "result": "最小色数と各親辺の割当色",
+    "path": "daily/algorithm/TreeRoadColoringWithExceptions.hpp",
+    "aliases": [
+      "CF1141G",
+      "Privatization of Roads in Treeland",
+      "道路の色数と例外頂点",
+      "例外枠付き辺彩色"
+    ]
+  },
+  {
+    "id": "prefix-fare-covered-by-route-credit",
+    "family": "transport",
+    "title": "根からの獲得額で一区間目から何駅分の運賃を払えるか",
+    "problem": "木の辺に獲得額と運賃がある。根から各到着駅までの獲得額で、その道の先頭から何辺分の運賃を払えるかを求める。",
+    "result": "各駅の累計獲得額で賄える根道の先頭辺数",
+    "path": "daily/algorithm/RootRouteCreditPrefixFares.hpp",
+    "aliases": [
+      "CF1714G",
+      "Path Prefixes",
+      "二種の累積道路費",
+      "根道予算内の最長接頭辞"
+    ]
+  },
+  {
+    "id": "partition-road-edges-into-two-hop-trips",
+    "family": "transport",
+    "title": "全道路を二辺ずつの連続した行程に分ける",
+    "problem": "単純無向道路網のすべての道路を一度ずつ使い、各行程を異なる二辺からなる長さ二の道に分割する。可能なら全行程を返す。",
+    "result": "全道路をちょうど一回覆う二辺路列。不可なら nullopt",
+    "path": "daily/algorithm/PartitionRoadsIntoTwoHopTrips.hpp",
+    "aliases": [
+      "CF405E",
+      "Graph Cutting",
+      "連続二辺ずつへのグラフ分割",
+      "全道路を長さ二の道に分ける"
+    ]
+  },
+  {
+    "id": "budgeted-dag-showplace-itinerary",
+    "family": "transport",
+    "title": "制限時間内に訪問するDAGの駅数を最大化",
+    "problem": "非負の移動時間が付いた有向非巡回網と締切が与えられる。始点から終点へ移動する行程のうち、締切内の訪問駅数が最大の行程を求める。",
+    "result": "締切内の最多訪問数を達成する経路とその所要時間",
+    "path": "daily/algorithm/BudgetedDagShowplaceItinerary.hpp",
+    "aliases": [
+      "CF721C",
+      "Journey",
+      "CF721C DAG Journey",
+      "時間予算と最多訪問駅"
+    ]
+  },
+  {
+    "id": "complete-directions-without-road-cycles",
+    "family": "transport",
+    "title": "向きが未定の道路を有向閉路なしに割り当てる",
+    "problem": "方向が固定された道路と未定の道路を含む網が与えられる。固定済みの向きを保ち、すべてを向き付けて閉路を避けられるか判定し、一例を返す。",
+    "result": "入力順の有向道路列、または不可能",
+    "path": "daily/algorithm/AcyclicCompletionOfRoadDirections.hpp",
+    "aliases": [
+      "CF1385E",
+      "Directing Edges",
+      "固定の向きを守るDAG化",
+      "混合グラフの非巡回向き付け"
+    ]
+  },
+  {
+    "id": "retire-single-ring-road-minimize-diameter",
+    "family": "transport",
+    "title": "一閉路網から一本道路を外した後の直径を最小化",
+    "problem": "連結で頂点と道路の個数が等しい重み付き無向網が与えられる。連結を保って一本道路を外した後の最大駅間距離が最小となる除去辺と直径を求める。",
+    "result": "連結を保つ最適な除去辺の入力番号と除去後の直径",
+    "path": "daily/algorithm/MinimumDiameterRingRoadRetirement.hpp",
+    "aliases": [
+      "CF835F",
+      "Roads in the Kingdom",
+      "一閉路木で一本廃止",
+      "閉路辺の削除後の最小直径"
+    ]
+  }
+]

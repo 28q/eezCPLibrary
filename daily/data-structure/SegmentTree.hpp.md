@@ -20,6 +20,10 @@ data:
     title: "\u914D\u9001\u6728\u306E\u4E0B\u6D41\u3067\u4E16\u4EE3\u3054\u3068\u306B\
       \u5897\u6E1B\u304C\u53CD\u8EE2\u3059\u308B\u52A0\u7B97"
   - icon: ':warning:'
+    path: daily/algorithm/DistinctRewardPartition.hpp
+    title: "\u5404\u533A\u9593\u306E\u5024\u306E\u7A2E\u985E\u6570\u306E\u548C\u304C\
+      \u6700\u5927\u306E\u5206\u5272\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/DownstreamFillUpstreamDrain.hpp
     title: "\u679D\u4E0B\u5168\u8CAF\u6C34\u69FD\u306E\u5145\u586B\u3068\u6839\u65B9\
       \u5411\u306E\u6392\u6C34"
@@ -93,6 +97,10 @@ data:
     path: daily/algorithm/RangeAddPairedDotIndex.hpp
     title: "\u4E8C\u5217\u3078\u306E\u533A\u9593\u52A0\u7B97\u5F8C\u306B\u533A\u9593\
       \u5185\u7A4D\u3092\u7167\u4F1A\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/RangeProductResidueProfile.hpp
+    title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u533A\u9593\u3067\u7A4D\u306E\u5270\u4F59\
+      \u5225\u306B\u90E8\u5206\u533A\u9593\u3092\u6570\u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/RightwardHigherMeetingIndex.hpp
     title: "\u4E8C\u3064\u306E\u51FA\u767A\u4F4D\u7F6E\u304B\u3089\u53F3\u306E\u9AD8\
@@ -322,6 +330,12 @@ data:
     path: tests/sequence_transforms/range2_44.cpp
     title: tests/sequence_transforms/range2_44.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_55.cpp
+    title: tests/sequence_transforms/range2_55.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_57.cpp
+    title: tests/sequence_transforms/range2_57.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/batch2_21.cpp
     title: tests/sequence_transport/batch2_21.cpp
   - icon: ':warning:'
@@ -485,9 +499,11 @@ data:
   - daily/algorithm/FibonacciArgumentRangeShifts.hpp
   - daily/algorithm/RightwardHigherMeetingIndex.hpp
   - daily/algorithm/DuplicatePenaltyPartition.hpp
+  - daily/algorithm/DistinctRewardPartition.hpp
   - daily/algorithm/SubarraySumMinusPeak.hpp
   - daily/algorithm/DownstreamFillUpstreamDrain.hpp
   - daily/algorithm/EqualExtremeThreeBlockCuts.hpp
+  - daily/algorithm/RangeProductResidueProfile.hpp
   - daily/algorithm/RangeAddPairedDotIndex.hpp
   - daily/algorithm/DynamicNondecreasingSubarrayCount.hpp
   - daily/algorithm/FallingHorizontalBars.hpp
@@ -523,8 +539,10 @@ data:
   - tests/sequence_transforms/range2_26.cpp
   - tests/sequence_transforms/range2_16.cpp
   - tests/sequence_transforms/range2_22.cpp
+  - tests/sequence_transforms/range2_57.cpp
   - tests/sequence_transforms/range2_28.cpp
   - tests/sequence_transforms/range2_31.cpp
+  - tests/sequence_transforms/range2_55.cpp
   - tests/sequence_transforms/range2_18.cpp
   - tests/sequence_transforms/range2_36.cpp
   - tests/sequence_transforms/range2_14.cpp

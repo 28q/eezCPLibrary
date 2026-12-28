@@ -14,6 +14,10 @@ data:
     title: "\u660E\u793A\u3057\u305F\u6728\u306E\u4E57\u8ECA\u99C5\u304B\u3089\u6307\
       \u5B9A\u6B69\u6570\u306B\u3042\u308B\u505C\u8ECA\u99C5"
   - icon: ':warning:'
+    path: daily/algorithm/FarNeighborConnectivityProfile.hpp
+    title: "\u9060\u65B9\u306B\u3060\u3051\u9023\u7D61\u7DDA\u3092\u5F35\u3063\u305F\
+      \u7DB2\u306E\u6210\u5206\u6570\u5217"
+  - icon: ':warning:'
     path: daily/algorithm/MaximumLeafRemovalMileage.hpp
     title: "\u8449\u306E\u4E8C\u70B9\u9593\u3092\u8D70\u3063\u3066\u7247\u65B9\u3092\
       \u64A4\u53BB\u3059\u308B\u6700\u5927\u7DCF\u8DDD\u96E2"
@@ -21,6 +25,14 @@ data:
     path: daily/algorithm/ThreeTerminalLongestRoadUnion.hpp
     title: "\u4E09\u99C5\u9593\u3092\u7D50\u3076\u6728\u306E\u5171\u7528\u9053\u8DEF\
       \u3092\u6700\u9577\u306B\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/TwoPassTreePaintingTour.hpp
+    title: "\u4E8C\u99D2\u3067\u4E0B\u5857\u308A\u3068\u4E0A\u5857\u308A\u3092\u884C\
+      \u3046\u6728\u5DE1\u56DE\u306E\u6700\u5C11\u624B\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/UniformLayerBranchingDepotCenter.hpp
+    title: "\u5168\u8449\u306E\u6DF1\u3055\u3068\u6700\u5C0F\u5206\u5C90\u6570\u3092\
+      \u6E80\u305F\u3059\u4E2D\u5FC3\u99C5"
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_16.cpp
     title: tests/sequence_transport/batch2_16.cpp
@@ -31,6 +43,12 @@ data:
     path: tests/sequence_transport/batch2_24.cpp
     title: tests/sequence_transport/batch2_24.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_36.cpp
+    title: tests/sequence_transport/batch2_36.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_37.cpp
+    title: tests/sequence_transport/batch2_37.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_16.cpp
     title: tests/sequence_transport/official2_16.cpp
   - icon: ':warning:'
@@ -39,6 +57,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_24.cpp
     title: tests/sequence_transport/official2_24.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_36.cpp
+    title: tests/sequence_transport/official2_36.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_37.cpp
+    title: tests/sequence_transport/official2_37.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -87,16 +111,23 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/TransportTreeHops.hpp
   requiredBy:
+  - daily/algorithm/TwoPassTreePaintingTour.hpp
   - daily/algorithm/AlternatingTreeTagSurvival.hpp
+  - daily/algorithm/FarNeighborConnectivityProfile.hpp
+  - daily/algorithm/UniformLayerBranchingDepotCenter.hpp
   - daily/algorithm/MaximumLeafRemovalMileage.hpp
   - daily/algorithm/ExactStepTreeStopWitness.hpp
   - daily/algorithm/ThreeTerminalLongestRoadUnion.hpp
   - tests/sequence_transport/batch2_24.cpp
+  - tests/sequence_transport/batch2_37.cpp
   - tests/sequence_transport/official2_22.cpp
   - tests/sequence_transport/official2_24.cpp
+  - tests/sequence_transport/official2_36.cpp
+  - tests/sequence_transport/official2_37.cpp
   - tests/sequence_transport/batch2_16.cpp
   - tests/sequence_transport/official2_16.cpp
   - tests/sequence_transport/batch2_22.cpp
+  - tests/sequence_transport/batch2_36.cpp
   timestamp: '2026-12-27 03:32:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

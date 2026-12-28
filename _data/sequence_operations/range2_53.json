@@ -1,0 +1,106 @@
+[
+  {
+    "id": "nearly-equal-neighbor-transfers",
+    "family": "range",
+    "title": "隣接移送で全項の差を1以下にする最少回数を求める",
+    "problem": "符号付き整数列に対して、隣接する二項の間で1単位を移す。最終的な最大値と最小値の差を高々1にする最少回数を求める。",
+    "result": "moves、実現する target、各境界を右向きに通る符号付き正味流量 flow_right。",
+    "path": "daily/algorithm/NearlyEqualNeighborTransfers.hpp",
+    "aliases": [
+      "ABC307G",
+      "Approximate Equalization",
+      "隣接単位移送 余りの配置"
+    ]
+  },
+  {
+    "id": "fixed-color-contact-words",
+    "family": "range",
+    "title": "指定色数と指定隣接回数を満たす三色列を数える",
+    "problem": "3色の出現数 $R,G,B$ と回数 $K$ に対して、赤の直後に緑がちょうど $K$ 回現れる色列の個数を求める。",
+    "result": "法 998244353 の個数。各色が0個のケースも扱う。",
+    "path": "daily/algorithm/FixedColorContactWords.hpp",
+    "aliases": [
+      "ABC266G",
+      "Yet Another RGB Sequence",
+      "RG 隣接回数 固定色数"
+    ]
+  },
+  {
+    "id": "digit-partition-product-prefixes",
+    "family": "range",
+    "title": "数字列を区切った全成分積の和を接頭辞別に求める",
+    "problem": "基数 $B$ の数字列の各非空接頭辞を、すべての位置で自由に区切る。各区切り方で得た整数の積を全通り足す。",
+    "result": "出力 [i] は長さ i+1 の接頭辞の答えを指定法で割った余り。",
+    "path": "daily/algorithm/DigitPartitionProductPrefixes.hpp",
+    "aliases": [
+      "ABC288F",
+      "Integer Division",
+      "数字列 分割 積の総和"
+    ]
+  },
+  {
+    "id": "different-middle-sandwich-triples",
+    "family": "range",
+    "title": "両端が同値で中央が別の三つ組を中心別に数える",
+    "problem": "整数列に対し、$i<j<k$、$A_i=A_k\\ne A_j$ を満たす添字三つ組の個数を、各中央位置 $j$ ごとに求める。",
+    "result": "出力 [j] は両端の選び方の個数。添字は連続でなくてよい。",
+    "path": "daily/algorithm/DifferentMiddleSandwichTriples.hpp",
+    "aliases": [
+      "ABC318E",
+      "Sandwiches",
+      "同じ両端 異なる中央 三つ組"
+    ]
+  },
+  {
+    "id": "ordered-nonempty-run-subsequences",
+    "family": "range",
+    "title": "指定した各値の非空連を順につないだ部分列を数える",
+    "problem": "整数列と相異なる値の順序が与えられる。順序中の各値を正の回数ずつ並べた形になる添字部分列の個数を求める。",
+    "result": "指定法での個数。同じ値列でも添字集合が異なれば別。空順序は空部分列の1通り。",
+    "path": "daily/algorithm/OrderedNonemptyRunSubsequences.hpp",
+    "aliases": [
+      "LC1955",
+      "Count Number of Special Subsequences",
+      "非空連 固定順 部分列"
+    ]
+  },
+  {
+    "id": "ordered-masked-digit-rows",
+    "family": "range",
+    "title": "空欄数字を埋めて固定幅の整数列を狭義増加にする方法を数える",
+    "problem": "同じ桁数の整数を表す数字列が複数与えられる。各 ? を独立に数字で埋めて、整数列全体が狭義増加となる割当て数を求める。",
+    "result": "法 998244353 での個数。先頭零も固定幅の数字として扱う。",
+    "path": "daily/algorithm/OrderedMaskedDigitRows.hpp",
+    "aliases": [
+      "ABC292G",
+      "Count Strictly Increasing Sequences",
+      "虫食い数字列 辞書順 昇順"
+    ]
+  },
+  {
+    "id": "two-manhattan-budget-sequences",
+    "family": "range",
+    "title": "二つの整数列からの絶対差総和が各予算以内の列を数える",
+    "problem": "同じ長さの整数列 $P,Q$ と二つの予算 $A,B$ に対して、$P$ との絶対差総和が $A$ 以下かつ $Q$ との差が $B$ 以下となる整数列の個数を求める。",
+    "result": "格子点数を法 998244353 で返す。2つの予算は別の値でよい。",
+    "path": "daily/algorithm/TwoManhattanBudgetSequences.hpp",
+    "aliases": [
+      "ABC265F",
+      "Manhattan Cafe",
+      "二つのマンハッタン球 共通格子点"
+    ]
+  },
+  {
+    "id": "shared-tray-drain-refill-count",
+    "family": "range",
+    "title": "全皿の一斉回収と均等補充で到達する配列を数える",
+    "problem": "非負整数列の全正要素から1ずつ袋に回収するか、袋から全要素へ1ずつ配る操作を行う。空の袋から始めて到達できる配列の種類数を求める。",
+    "result": "袋が不足する補充は不可。並べた皿の状態数を符号なし64ビットで正確に返す。",
+    "path": "daily/algorithm/SharedTrayDrainRefillCount.hpp",
+    "aliases": [
+      "ABC313G",
+      "Redistribution of Piles",
+      "全皿回収 均等補充 到達状態数"
+    ]
+  }
+]

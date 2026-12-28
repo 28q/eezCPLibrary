@@ -3,8 +3,16 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/DisjointConstantWindowRepairs.hpp
+    title: "\u6307\u5B9A\u5E45\u306E\u975E\u4EA4\u5DEE\u533A\u9593\u3092\u305D\u308C\
+      \u305E\u308C\u4E00\u5B9A\u5024\u306B\u3059\u308B\u6700\u5C11\u5909\u66F4\u91CF\
+      \u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: tests/daily_dynamic_weighted_quantile.cpp
     title: tests/daily_dynamic_weighted_quantile.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_57.cpp
+    title: tests/sequence_transforms/range2_57.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -168,7 +176,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DynamicWeightedQuantile.hpp
   requiredBy:
+  - daily/algorithm/DisjointConstantWindowRepairs.hpp
   - tests/daily_dynamic_weighted_quantile.cpp
+  - tests/sequence_transforms/range2_57.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

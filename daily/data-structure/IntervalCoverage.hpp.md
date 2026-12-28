@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/SingletonBearingWindowCounts.hpp
+    title: "\u4E00\u5EA6\u3060\u3051\u73FE\u308C\u308B\u5024\u3092\u6301\u3064\u533A\
+      \u9593\u3092\u53F3\u7AEF\u5225\u306B\u6570\u3048\u308B"
+  - icon: ':warning:'
     path: tests/daily_coverage_and_multisets.cpp
     title: tests/daily_coverage_and_multisets.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_54.cpp
+    title: tests/sequence_transforms/range2_54.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -102,6 +109,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/IntervalCoverage.hpp
   requiredBy:
+  - daily/algorithm/SingletonBearingWindowCounts.hpp
+  - tests/sequence_transforms/range2_54.cpp
   - tests/daily_coverage_and_multisets.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

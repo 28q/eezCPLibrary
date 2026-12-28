@@ -9,6 +9,10 @@ data:
     path: benchmarks/offline_distinct_substring_ranges.cpp
     title: benchmarks/offline_distinct_substring_ranges.cpp
   - icon: ':warning:'
+    path: daily/algorithm/DistinctDivisibilityBudgetWindows.hpp
+    title: "\u500D\u6570\u306E\u500B\u6570\u304C\u5236\u9650\u5185\u306B\u3042\u308B\
+      \u7570\u306A\u308B\u9023\u7D9A\u5024\u5217\u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
     path: daily/string/BurrowsWheelerTransform.hpp
     title: "Burrows\u2013Wheeler\u5909\u63DB\u3068\u9006\u5909\u63DB"
   - icon: ':warning:'
@@ -222,6 +226,9 @@ data:
     path: tests/sequence_text2_43_samples.cpp
     title: tests/sequence_text2_43_samples.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_59.cpp
+    title: tests/sequence_transforms/range2_59.cpp
+  - icon: ':warning:'
     path: tests/suffix_index.cpp
     title: tests/suffix_index.cpp
   _extendedVerifiedWith:
@@ -411,6 +418,7 @@ data:
   - fast/string/OfflineDistinctSubstringRanges.hpp
   - benchmarks/offline_distinct_substring_ranges.cpp
   - benchmarks/min_cost_backcopy_parse.cpp
+  - daily/algorithm/DistinctDivisibilityBudgetWindows.hpp
   - daily/string/OneWayCopyAndRunGrammar.hpp
   - daily/string/WordSamplingAndLocalMoves.hpp
   - daily/string/SubstringConcatenation.hpp
@@ -442,6 +450,7 @@ data:
   - tests/sequence_text2_33.cpp
   - tests/sequence_text2_35.cpp
   - tests/daily_document_unique_substrings.cpp
+  - tests/sequence_transforms/range2_59.cpp
   - tests/daily_text_arithmetic_and_cyclic.cpp
   - tests/daily_substring_queries.cpp
   - tests/suffix_index.cpp

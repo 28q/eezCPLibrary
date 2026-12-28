@@ -9,6 +9,10 @@ data:
     title: daily/algorithm/detail/TransportTree.hpp
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/ConditionalTreeCycleLength.hpp
+    title: "\u4E8C\u99C5\u3092\u542B\u3080\u9589\u8DEF\u304C\u3067\u304D\u305F\u6761\
+      \u4EF6\u4E0B\u3067\u306E\u5E73\u5747\u5DE1\u56DE\u9577"
+  - icon: ':warning:'
     path: daily/algorithm/FarthestTourAfterStationExclusions.hpp
     title: "\u8907\u6570\u99C5\u3092\u901A\u884C\u6B62\u3081\u306B\u3057\u305F\u6728\
       \u3067\u306E\u6700\u9060\u884C\u7A0B"
@@ -34,6 +38,9 @@ data:
     path: tests/sequence_transport/batch2_30.cpp
     title: tests/sequence_transport/batch2_30.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_35.cpp
+    title: tests/sequence_transport/batch2_35.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_28.cpp
     title: tests/sequence_transport/official2_28.cpp
   - icon: ':warning:'
@@ -42,6 +49,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_30.cpp
     title: tests/sequence_transport/official2_30.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_35.cpp
+    title: tests/sequence_transport/official2_35.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -111,13 +121,16 @@ data:
   path: daily/algorithm/detail/TransportRootIndex.hpp
   requiredBy:
   - daily/algorithm/FarthestTourAfterStationExclusions.hpp
+  - daily/algorithm/ConditionalTreeCycleLength.hpp
   - daily/algorithm/SameGenerationAncestorCohorts.hpp
   - daily/algorithm/SameLineTerminalDistanceTotals.hpp
   - daily/algorithm/MonochromeLeafTreeRegions.hpp
+  - tests/sequence_transport/official2_35.cpp
   - tests/sequence_transport/batch2_30.cpp
   - tests/sequence_transport/batch2_29.cpp
   - tests/sequence_transport/batch2_28.cpp
   - tests/sequence_transport/official2_28.cpp
+  - tests/sequence_transport/batch2_35.cpp
   - tests/sequence_transport/official2_29.cpp
   - tests/sequence_transport/official2_30.cpp
   timestamp: '2026-12-27 18:00:57+09:00'
