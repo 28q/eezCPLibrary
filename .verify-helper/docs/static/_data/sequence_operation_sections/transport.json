@@ -149,7 +149,8 @@
       "noncrossing-station-orders-on-a-circle",
       "uniform-subtree-clearance-rounds",
       "fewest-additional-stations-for-two-centroids",
-      "subtree-credits-excluding-future-stations"
+      "subtree-credits-excluding-future-stations",
+      "minimum-root-supply-with-switchable-square-branches"
     ]
   },
   {
@@ -193,7 +194,8 @@
       "last-uninvited-group-dispatch",
       "scheduled-corridor-sightseeing",
       "overnight-only-scheduled-transfers",
-      "shared-service-windows-with-preemption"
+      "shared-service-windows-with-preemption",
+      "fully-booked-flights-one-leg-per-day"
     ]
   },
   {
@@ -288,7 +290,8 @@
       "leashed-pair-required-tree-tour",
       "alternating-monotone-marble-game",
       "terminating-one-offset-itinerary-edits",
-      "move-piles-exactly-k-ancestors-all-roots"
+      "move-piles-exactly-k-ancestors-all-roots",
+      "one-unforced-transition-terminal-stations"
     ]
   },
   {
@@ -408,7 +411,11 @@
       "median-transfer-station-over-transit-lines",
       "finite-or-infinite-road-walk-table",
       "network-proof-by-shared-identifiers",
-      "long-cycle-or-spaced-station-set"
+      "long-cycle-or-spaced-station-set",
+      "partner-loss-exit-waves",
+      "fixed-inheritance-and-member-reachability",
+      "guaranteed-precedence-promotion-quotas",
+      "minimum-network-with-terminal-only-stations"
     ]
   },
   {
@@ -512,7 +519,10 @@
       "optional-discount-store-round-trip",
       "ordinary-routes-with-one-express-ticket",
       "walking-and-express-subway-lines",
-      "overnight-hotels-with-daily-driving-limit"
+      "overnight-hotels-with-daily-driving-limit",
+      "street-entry-blackouts-by-prior-convoy",
+      "lane-change-reach-with-curved-road-lengths",
+      "regrowing-fruit-return-trip-daily-radius"
     ]
   },
   {
