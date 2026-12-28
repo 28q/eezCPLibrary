@@ -1,0 +1,124 @@
+{
+  "ka_fairdivision": {
+    "source": "https://open.kattis.com/problems/fairdivision",
+    "cases": [
+      [
+        "3\n20 4\n10 10 4 4\n7 3\n1 1 4\n34 5\n9 8 9 9 4\n",
+        "6 6 4 4\nIMPOSSIBLE\n8 7 8 7 4\n"
+      ]
+    ]
+  },
+  "ka_trendingtopic": {
+    "source": "https://open.kattis.com/problems/trendingtopic",
+    "cases": [
+      [
+        "<text>\nimagine you are in the hiring process of a company whose\nmain business is analyzing the information that appears\nin the web\n</text>\n\n<text>\na simple test consists in writing a program for\nmaintaining up to date a set of trending topics\n</text>\n\n<text>\nyou will be hired depending on the efficiency of your solution\n</text>\n\n<top 5 />\n\n<text>\nthey provide you with a file containing the text\ncorresponding to a highly active blog\n</text>\n\n<text>\nthe text is organized daily and you have to provide the\nsorted list of the n most frequent words during last week\nwhen asked\n</text>\n\n\n<text>\neach input file contains one test case the text corresponding\nto a day is delimited by tag text\n</text>\n\n<text>\nthe query of top n words can appear between texts corresponding\nto two different days\n</text>\n\n<top 3 />\n\n<text>\nblah blah blah blah blah blah blah blah blah\nplease please please\n</text>\n\n<top 3 />\n",
+        "<top 5>\nanalyzing 1\nappears 1\nbusiness 1\ncompany 1\nconsists 1\ndate 1\ndepending 1\nefficiency 1\nhired 1\nhiring 1\nimagine 1\ninformation 1\nmain 1\nmaintaining 1\nprocess 1\nprogram 1\nsimple 1\nsolution 1\ntest 1\nthat 1\ntopics 1\ntrending 1\nwhose 1\nwill 1\nwriting 1\nyour 1\n</top>\n<top 3>\ntext 4\ncorresponding 3\nfile 2\nprovide 2\ntest 2\nwords 2\n</top>\n<top 3>\nblah 9\ntext 4\ncorresponding 3\nplease 3\n</top>\n"
+      ]
+    ]
+  },
+  "ka_administrativeproblems": {
+    "source": "https://open.kattis.com/problems/administrativeproblems",
+    "cases": [
+      [
+        "1\n2 8\nbmw 5000 150 10\njaguar 7000 200 25\n10 mallory p bmw\n15 jb p jaguar\n20 jb r 500\n35 badluckbrian a 100\n50 mallory a 10\n55 silva p jaguar\n60 mallory r 100\n110 silva a 30\n",
+        "badluckbrian INCONSISTENT\njb 12700\nmallory 1650\nsilva INCONSISTENT\n"
+      ]
+    ]
+  },
+  "ka_electionparadox": {
+    "source": "https://open.kattis.com/problems/electionparadox",
+    "cases": [
+      [
+        "3\n11 3 3\n",
+        "13\n"
+      ]
+    ]
+  },
+  "ka_dancerecital": {
+    "source": "https://open.kattis.com/problems/dancerecital",
+    "cases": [
+      [
+        "5\nABC\nABEF\nDEF\nABCDE\nFGH\n",
+        "2\n"
+      ],
+      [
+        "6\nBDE\nFGH\nDEF\nABC\nBDE\nABEF\n",
+        "3\n"
+      ],
+      [
+        "4\nXYZ\nXYZ\nABYZ\nZ\n",
+        "4\n"
+      ]
+    ]
+  },
+  "ka_opensource": {
+    "source": "https://open.kattis.com/problems/opensource",
+    "cases": [
+      [
+        "UBQTS TXT\ntthumb\nLIVESPACE BLOGJAM\nphilton\naeinstein\nYOUBOOK\nj97lee\nsswxyzy\nj97lee\naeinstein\nSKINUX\n1\n0\n",
+        "YOUBOOK 2\nLIVESPACE BLOGJAM 1\nUBQTS TXT 1\nSKINUX 0\n"
+      ]
+    ]
+  },
+  "ka_clinic": {
+    "source": "https://open.kattis.com/problems/clinic",
+    "cases": [
+      [
+        "5 1\n1 10 Alice 5\n1 15 Bob 15\n2 20\n2 25\n2 30\n",
+        "Bob\nAlice\ndoctor takes a break\n"
+      ],
+      [
+        "5 5\n1 10 Alice 5\n1 15 Bob 15\n2 20\n2 25\n2 30\n",
+        "Alice\nBob\ndoctor takes a break\n"
+      ]
+    ]
+  },
+  "ka_janeeyre": {
+    "source": "https://open.kattis.com/problems/janeeyre",
+    "cases": [
+      [
+        "2 2 592\n\"Pride and Predjudice\" 432\n\"Don Quixote\" 863\n863 \"Great Gatsby\" 218\n1082 \"Crime and Punishment\" 545\n",
+        "1673\n"
+      ]
+    ]
+  },
+  "ka_gerrymandering": {
+    "source": "https://open.kattis.com/problems/gerrymandering",
+    "cases": [
+      [
+        "5 3\n1 100 200\n2 100 99\n3 100 50\n3 100 50\n2 100 98\n",
+        "B 100 49\nA 1 197\nA 49 100\n0.1965897693\n"
+      ],
+      [
+        "4 4\n3 100 99\n2 100 99\n1 100 99\n4 100 99\n",
+        "A 0 99\nA 0 99\nA 0 99\nA 0 99\n0.4974874372\n"
+      ],
+      [
+        "4 4\n4 99 100\n1 100 99\n3 100 99\n2 99 100\n",
+        "A 0 99\nB 99 0\nA 0 99\nB 99 0\n0.0000000000\n"
+      ]
+    ]
+  },
+  "ka_disastrousdoubling": {
+    "source": "https://open.kattis.com/problems/disastrousdoubling",
+    "cases": [
+      [
+        "3\n0 0 0\n",
+        "8\n"
+      ],
+      [
+        "5\n1 1 1 1 1\n",
+        "1\n"
+      ],
+      [
+        "5\n0 2 2 4 0\n",
+        "0\n"
+      ],
+      [
+        "5\n0 2 2 4 1\n",
+        "error\n"
+      ]
+    ]
+  }
+}
