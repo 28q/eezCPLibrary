@@ -1,0 +1,18 @@
+[
+  {
+    "id": "alternating-alphabet-word-profile",
+    "family": "range",
+    "title": "順序付きアルファベット上の交互増減語を末尾値別に数える",
+    "problem": "長さ $N$ の列を $0,\\ldots,D-1$ から重複を許して選ぶ。隣接値は異なり、連続3項が狭義単調にならない列の個数を末尾ごとに求める。",
+    "result": "total と ending[j] を法1000000007で返す。空語は total=1 で末尾なし。N は uint64_t、D は非負。入力区間 [L,R] は D=R−L+1 に平行移動できる。",
+    "path": "daily/algorithm/AlternatingAlphabetWordProfile.hpp",
+    "aliases": [
+      "LC3700",
+      "LC3699",
+      "Number of ZigZag Arrays I",
+      "Number of ZigZag Arrays II",
+      "任意語の交互増減",
+      "末尾別個数"
+    ]
+  }
+]
