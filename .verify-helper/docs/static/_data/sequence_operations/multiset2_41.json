@@ -1,0 +1,132 @@
+[
+  {
+    "id": "bag-capped-fair-gift-contributions",
+    "family": "multiset",
+    "title": "各人の支払上限を守り、共同購入代を最も均等に割り振る",
+    "problem": "各人の支払上限と合計費用に対し、平均からの距離を大きい順に辞書順最小化する。",
+    "result": "上限の大きい人、同額なら入力順を端数優先とした支払い内訳。足りなければ不可能を返す",
+    "path": "daily/algorithm/CappedFairGiftContributions.hpp",
+    "aliases": [
+      "Kattis fairdivision",
+      "Fair Division",
+      "割り勘 支払能力 上限付き均等配分"
+    ]
+  },
+  {
+    "id": "bag-rolling-frequency-cutoff",
+    "family": "multiset",
+    "title": "直近の日誌から同率を含めた上位語を列挙する",
+    "problem": "日ごとの語の多重集合と窓幅に対し、窓より古い日誌を除外する。",
+    "result": "最短文字数を満たす語を出現数降順・同数なら辞書順で返し、境界と同数の語もすべて含める",
+    "path": "daily/algorithm/RollingFrequencyCutoff.hpp",
+    "aliases": [
+      "Kattis trendingtopic",
+      "Trending Topic",
+      "日別頻度 同率順位 スライド集計"
+    ]
+  },
+  {
+    "id": "bag-rental-event-billing",
+    "family": "multiset",
+    "title": "貸出・返却・損傷イベントから利用者ごとの請求を集計する",
+    "problem": "車種ごとの料金表に対し、一人一台の貸出、距離付き返却、割合付き損傷を時刻順に処理する。",
+    "result": "利用者別の料金を返す。貸出が重なる、未貸出への記録がある、未返却などの矛盾はその人だけ無効",
+    "path": "daily/algorithm/RentalEventBilling.hpp",
+    "aliases": [
+      "Kattis administrativeproblems",
+      "Administrative Problems",
+      "車両利用履歴 整合性と請求"
+    ]
+  },
+  {
+    "id": "bag-losing-district-vote-ceiling",
+    "family": "multiset",
+    "title": "勝利地区数の上限を守って集められる最多得票を求める",
+    "problem": "二候補が全票を分け、各地区で過半数を取った候補が勝つ。奇数の地区人口と獲得可能な地区数の上限を与える。",
+    "result": "その上限を超えない最大総得票と、各地区における達成票数を返す",
+    "path": "daily/algorithm/LosingDistrictVoteCeiling.hpp",
+    "aliases": [
+      "Kattis electionparadox",
+      "Election Paradox",
+      "得票上限 地区多数決と総得票"
+    ]
+  },
+  {
+    "id": "bag-common-performer-change-order",
+    "family": "multiset",
+    "title": "連続出演による早着替え回数を最小にする演目順を求める",
+    "problem": "各演目の出演者集合が与えられる。すべての演目をちょうど一度ずつ並べ、隣り合う両演目に出る人を一人一回ずつ数える。",
+    "result": "早着替え総数の最小値と、達成する演目の順番を返す",
+    "path": "daily/algorithm/CommonPerformerChangeOrder.hpp",
+    "aliases": [
+      "Kattis dancerecital",
+      "Dance Recital",
+      "出演集合 隣接共通人数 最小順列"
+    ]
+  },
+  {
+    "id": "bag-exclusive-project-signups",
+    "family": "multiset",
+    "title": "複数団体への重複登録を除き、団体別の有効人数を順位づける",
+    "problem": "団体名と登録者名のリストが与えられる。同じ団体内の重複は一人とし、複数の団体に登録した人はどこにも数えない。",
+    "result": "登録がゼロの団体も含め、人数降順・同数なら団体名順の一覧を返す",
+    "path": "daily/algorithm/ExclusiveProjectSignups.hpp",
+    "aliases": [
+      "Kattis opensource",
+      "UVa11239 Open Source",
+      "重複所属の失格 名寄せ"
+    ]
+  },
+  {
+    "id": "bag-common-aging-service-queue",
+    "family": "multiset",
+    "title": "待ち時間に比例して優先度が増す待ち行列を処理する",
+    "problem": "客が到着時刻・基準優先度・名前付きで到着する。優先度は全員共通の係数で時刻とともに増え、任意に離脱できる。",
+    "result": "呼出しのたびに優先度が最大、同点なら辞書順で最小の名前を取り除く",
+    "path": "daily/algorithm/CommonAgingServiceQueue.hpp",
+    "aliases": [
+      "Kattis clinic",
+      "Clinic waiting severity",
+      "離脱可能 共通傾斜 優先行列"
+    ]
+  },
+  {
+    "id": "bag-released-title-reading-order",
+    "family": "multiset",
+    "title": "時刻付きで増える本を題名順に読み、各冊の読了時刻を求める",
+    "problem": "各冊の到着時刻・題名・長さに対して、手が空くと到着済みのうち題名が最小の本を選び、途中で中断しない。",
+    "result": "入力順に各冊の読了時刻を返す。同じ題名の本は入力順を優先する",
+    "path": "daily/algorithm/ReleasedTitleReadingOrder.hpp",
+    "aliases": [
+      "Kattis janeeyre",
+      "Jane Eyre",
+      "到着付き非割込み 辞書順ジョブスケジュール"
+    ]
+  },
+  {
+    "id": "bag-district-wasted-vote-ledger",
+    "family": "multiset",
+    "title": "地区別の投票記録から勝者と余剰票・死票を集計する",
+    "problem": "地区IDと二候補の票数が投票所ごとに与えられる。各地区につき、敗者の全票と勝者の過半数に要る票を超えた分を数える。",
+    "result": "地区ごとの勝者・両候補の無効用票と、合計差の絶対値・総投票数を返す。比はこの二整数の商",
+    "path": "daily/algorithm/DistrictWastedVoteLedger.hpp",
+    "aliases": [
+      "Kattis gerrymandering",
+      "Gerrymandering efficiency gap",
+      "地区別死票 過半数余剰票"
+    ]
+  },
+  {
+    "id": "bag-doubling-demand-inventory",
+    "family": "multiset",
+    "title": "各期に倍増する在庫で指定消費を満たせるかを判定する",
+    "problem": "各期のはじめに在庫が2倍になり、次に指定数を消費する。非負の消費列と初期量、正の法を与える。",
+    "result": "不足した最初の期を返す。最後まで足りれば、巨大な在庫を多倍長整数に展開せず指定法での残数を返す",
+    "path": "daily/algorithm/DoublingDemandInventory.hpp",
+    "aliases": [
+      "Kattis disastrousdoubling",
+      "Disastrous Doubling",
+      "倍増する在庫 最初の欠品と剰余"
+    ]
+  }
+]
