@@ -183,7 +183,8 @@
       "bag-three-power-weight-divisions",
       "bag-geometric-thematic-contests",
       "bag-random-order-capacity-prefix",
-      "bag-common-performer-change-order"
+      "bag-common-performer-change-order",
+      "bag-unlabeled-circular-group-counts"
     ]
   },
   {
@@ -230,7 +231,8 @@
       "bag-bag-separation-threshold",
       "bag-rounded-trip-reimbursements",
       "bag-unit-or-halving-work-fees",
-      "bag-ordered-fractional-cup-fill"
+      "bag-ordered-fractional-cup-fill",
+      "bag-boosted-excluded-median-score"
     ]
   },
   {
@@ -294,7 +296,8 @@
       "bag-greedy-jewel-stall-prices",
       "bag-first-excess-banknote-amount",
       "bag-per-period-price-menu-inventory",
-      "bag-capped-fair-gift-contributions"
+      "bag-capped-fair-gift-contributions",
+      "bag-shared-discount-retag-profit"
     ]
   },
   {
@@ -365,7 +368,10 @@
       "bag-cheapest-tagged-stock-dispatch",
       "bag-independent-setup-payback-day",
       "bag-rental-event-billing",
-      "bag-doubling-demand-inventory"
+      "bag-doubling-demand-inventory",
+      "bag-common-and-private-round-stock",
+      "bag-major-minor-stock-queue",
+      "bag-seeded-two-kind-cloning"
     ]
   },
   {
@@ -501,7 +507,13 @@
       "bag-rotating-doubles-streaks",
       "bag-losing-district-vote-ceiling",
       "bag-common-aging-service-queue",
-      "bag-released-title-reading-order"
+      "bag-released-title-reading-order",
+      "bag-gift-box-or-upgrade-allocation",
+      "bag-budget-prefix-record-gifts",
+      "bag-removable-coverage-providers",
+      "bag-adaptive-winner-stays-tournament",
+      "bag-reserved-team-peer-probability",
+      "bag-incumbent-streak-champion"
     ]
   },
   {
