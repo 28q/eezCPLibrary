@@ -80,7 +80,6 @@
       "text-maximin-palindromes-from-a-shared-letter-stock",
       "text-minimum-edits-for-semi-palindromic-partition",
       "text-enumerate-distinct-minimal-parenthesis-erasure-results",
-      "text-longest-factor-palindromic-after-exactly-one-erasure",
       "text-count-palindromic-five-digit-index-extractions",
       "text-count-dyck-words-containing-bracket-literal",
       "text-minimum-letter-changes-to-eliminate-all-nontrivial-palindromes",
@@ -153,7 +152,8 @@
       "text-successor-concatenation-of-increasing-neighbor-integers",
       "text-select-digit-in-growing-prefix-number-tape",
       "text-find-smallest-base-with-radix-minus-one-divisibility",
-      "text-repair-decimal-sum-equality-by-relocating-one-digit"
+      "text-repair-decimal-sum-equality-by-relocating-one-digit",
+      "text-largest-divisible-decimal-palindrome"
     ]
   },
   {
@@ -254,7 +254,6 @@
       "text-delete-designated-positions-keep-subsequence",
       "text-count-binary-minority-budget-windows-in-range",
       "text-pack-disjoint-equal-ends-length-floor",
-      "text-one-insert-maximizes-three-letter-embeddings",
       "text-count-target-shuffles-of-two-nonempty-subsequences",
       "text-least-subsequence-retaining-each-letter-at-least-once",
       "text-count-substrings-frequency-bounded-by-distinct-kinds",
@@ -277,7 +276,8 @@
       "text-best-distinct-letter-extractions-by-global-frequency",
       "text-extract-longest-concatenation-of-equal-letter-pairs",
       "text-keep-target-by-deleting-any-neighboring-pairs",
-      "text-erase-selected-first-occurrences-to-reach-target"
+      "text-erase-selected-first-occurrences-to-reach-target",
+      "text-retain-common-columns-sorting-each-word"
     ]
   },
   {
@@ -366,7 +366,6 @@
       "text-exact-tiling-by-oriented-ab-and-singletons",
       "text-common-glob-with-bounded-star-literal-ratio",
       "text-count-disjoint-interval-families-each-containing-a-pattern",
-      "text-longest-factor-free-of-a-forbidden-dictionary",
       "text-reorder-all-fixed-width-blocks-to-match-word",
       "text-split-into-cv-or-cvc-syllables",
       "text-count-core-words-tiling-with-one-neutral-letter",
@@ -449,7 +448,8 @@
       "text-decode-and-requote-literal-hexadecimal-byte-escapes",
       "text-measure-expansion-of-length-delimited-source-markers",
       "text-translate-decimal-digits-to-and-from-braille-cells",
-      "text-sum-well-formed-short-multiply-tokens-in-noise"
+      "text-sum-well-formed-short-multiply-tokens-in-noise",
+      "text-decode-six-named-byte-references-once"
     ]
   },
   {
@@ -541,7 +541,8 @@
       "text-find-letter-permutation-bounding-entire-relabelled-word",
       "text-count-independent-copy-from-neighbor-spellings",
       "text-inflect-literal-dictionary-plurals-with-exceptions",
-      "text-minimize-alternating-name-values-with-per-class-caps"
+      "text-minimize-alternating-name-values-with-per-class-caps",
+      "text-equalize-distinct-letter-counts-by-one-cross-swap"
     ]
   },
   {
@@ -577,7 +578,6 @@
       "text-erase-pattern-occurrences-independently",
       "text-parallel-erase-before-special-letter",
       "text-normalize-leftmost-wa-to-ac",
-      "text-erase-uniform-pairs-of-end-blocks",
       "text-complete-windows-with-local-letter-limit",
       "text-read-minimum-deletion-chain-tape",
       "text-canonical-sorted-binary-copy-intervals",

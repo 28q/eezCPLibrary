@@ -47,6 +47,8 @@ documentation_of: ../../daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
 
 <a id="text-longest-factor-free-of-a-forbidden-dictionary"></a>
 
+互換用の見出しです。この手法は[統合先のガイド](BoundariesAndLetterWindows.hpp.html#text-longest-window-avoiding-any-dictionary-entry)と同じカタログ項目です。旧APIとこのリンク先は引き続き使えます。
+
 ## 辞書の語を一つも含まない最長の連続区間を求める
 
 バイト列と非空語からなる禁止辞書に対して、どの禁止語も部分文字列として含まない最長の区間を求める。
@@ -105,6 +107,17 @@ documentation_of: ../../daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
 - **根拠:** 中心が固定で各反転は対応する鏡位置だけを交換する。外側から進み、ある対を覆う左端数の偶奇だけ管理すれば、各文字を高々一度の交換で配置できる。
 - **計算量:** 操作数Qとして $O(N+Q)$ 時間、$O(N)$ 空間。
 
+<a id="text-decode-six-named-byte-references-once"></a>
+
+## 固定6種の名前付き参照だけを一度展開する
+
+入力のバイト列からセミコロンで終わる指定6種の参照を認識し、対応する一字に置き換えた結果を求める。不明な表記はそのまま残す。
+
+- **API:** `decode_six_named_byte_references(text)`。一度だけ展開したバイト列。認識する名前はamp, quot, apos, lt, gt, fraslだけ。数値参照や一般のHTML解析は対象外。fraslは競技問題の指定どおりASCIIの / にする。
+- **根拠:** 入力だけを左から読み、認識できた参照の長さだけ消費する。各参照は他の参照の接頭辞でなく、生成した一字を再走査しないので入れ子風の表記を二重展開しない。
+- **計算量:** $O(N)$ 時間・出力空間、出力以外の作業領域 $O(1)$。
+- **出典:** [LC1410](https://leetcode.com/problems/html-entity-parser/)。
+
 ## 使用例
 
 ~~~cpp
@@ -112,6 +125,7 @@ documentation_of: ../../daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
 #include <cassert>
 int main() {
     using namespace eez::daily;
+    assert(decode_six_named_byte_references("&amp;lt;")==std::string("&lt;"));
     assert(advance_leftmost_lucky_digit_rewrite("477",100)=="477");
     assert(all_single_erase_positions_for_target("abba","aba")==std::make_optional(std::pair<std::size_t,std::size_t>{1,3}));
     assert(greatest_even_decimal_by_one_swap("527")=="572");

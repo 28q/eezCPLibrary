@@ -135,18 +135,18 @@
     ]
   },
   {
-    "id": "text-longest-factor-palindromic-after-exactly-one-erasure",
+    "id": "text-retain-common-columns-sorting-each-word",
     "family": "text",
-    "title": "ちょうど一文字消すと回文になる最長の連続区間を求める",
-    "problem": "本文の非空な一区間を選び、ちょうど一文字を消して残りが回文となる条件で区間長を最大化する。",
-    "result": "最長区間の左端と右端（空入力は空区間）",
+    "title": "共通の列削除で各語を行内非減少にする",
+    "problem": "同じ長さの語が複数ある。全語で同じ位置を削除し、各語がそれぞれバイト昇順（同値可）となるようにする。残せる列数が最大となる列番号を求める。",
+    "result": "保持列番号の狭義昇順列。最少削除数は元の幅と保持数の差",
     "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
-    "anchor": "text-longest-factor-palindromic-after-exactly-one-erasure",
+    "anchor": "text-retain-common-columns-sorting-each-word",
     "aliases": [
-      "LC3844",
-      "Longest Almost-Palindromic Substring",
-      "一字削除可能な最長回文区間",
-      "内部の削除を許す回文窓"
+      "LC960",
+      "Delete Columns to Make Sorted III",
+      "各行を独立に昇順にする共通列削除",
+      "全単語の列選択と最長鎖"
     ]
   }
 ]

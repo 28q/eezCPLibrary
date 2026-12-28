@@ -111,7 +111,13 @@
       "両端削除",
       "端のラン",
       "peeling",
-      "LeetCode 1750"
+      "LeetCode 1750",
+      "text-erase-uniform-pairs-of-end-blocks",
+      "両端から同じ文字の非空ブロックを消して最短にする",
+      "LC1750",
+      "Minimum Length of String After Deleting Similar Ends",
+      "両端runの同時消去",
+      "同じ端ブロックの削除"
     ]
   },
   {

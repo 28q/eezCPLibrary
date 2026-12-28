@@ -74,6 +74,7 @@ documentation_of: ../../daily/string/BinaryRepairsAndIndexedRewrites.hpp
 - **API:** `longest_one_erasure_palindromic_factor(s)`。1文字の区間も空語へ削除してよい。
 - **根拠:** 消した字が端なら残った1文字短い区間が回文であることが必要十分。内側なら両端が等しく、内側の区間が1消去可能でなければならない。回文・1消去可能の2種類を長さ順に更新し、直前2層だけ持つ。
 - **計算量:** $O(N^2)$ 時間、$O(N)$ 空間。
+- **関連:** [同じ最適値を求める旧API](WordMultiplicityAndEditingProfiles.hpp.html#text-longest-factor-palindromic-after-exactly-one-erasure)。
 
 <a id="text-count-binary-words-glued-from-odd-monochrome-runs"></a>
 

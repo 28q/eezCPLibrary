@@ -1,0 +1,134 @@
+[
+  {
+    "id": "first-road-prefix-for-exact-length-arrivals",
+    "family": "transport",
+    "title": "指定歩数で到達可能になる最初の道路追加時刻",
+    "problem": "有向辺を順に追加する。ちょうど指定歩数で始点から各地点へ到達できる最初の追加時刻を求める。",
+    "result": "頂点別の最早追加時刻。到達不能は −1。",
+    "path": "daily/algorithm/ExactLengthRoadOpeningThresholds.hpp",
+    "aliases": [
+      "ABC236G",
+      "Good Vertices",
+      "ちょうどL歩の最早開通"
+    ]
+  },
+  {
+    "id": "powered-city-count-after-line-removals",
+    "family": "transport",
+    "title": "途中の送電線撤去ごとに発電所につながる都市数",
+    "problem": "複数の発電所と都市を結ぶ線を指定順に撤去する。各回の後でいずれかの発電所と連結した都市数を求める。",
+    "result": "各撤去直後に供給される都市数。",
+    "path": "daily/algorithm/PoweredCitiesAfterLineRetirements.hpp",
+    "aliases": [
+      "ABC264E",
+      "Blackout 2",
+      "複数供給源と辺削除"
+    ]
+  },
+  {
+    "id": "simple-route-through-designated-middle-station",
+    "family": "transport",
+    "title": "中間駅を通る重複のない二駅間行程の可否",
+    "problem": "無向網に異なる三駅が与えられる。第一駅から第三駅へ、途中で第二駅を通り、どの駅も二度通らない行程の存在を求める。",
+    "result": "指定の中間駅を通る単純路があるか。",
+    "path": "daily/algorithm/SimpleTripViaOneRequiredStation.hpp",
+    "aliases": [
+      "ABC318G",
+      "Typical Path Problem",
+      "一点経由の単純路"
+    ]
+  },
+  {
+    "id": "weighted-link-edits-for-network-relabeling",
+    "family": "transport",
+    "title": "駅番号の対応と辺編集を同時に選ぶ最少改修費",
+    "problem": "二つの単純無向網を与える。第二の網の頂点対別の価格を払って辺の有無を変え、番号を付け直して第一の網に一致させる最少費用を求める。",
+    "result": "最少費用、最適な頂点対応と編集する辺。",
+    "path": "daily/algorithm/WeightedNetworkRelabelingEdits.hpp",
+    "aliases": [
+      "ABC371C",
+      "Make Isomorphic",
+      "番号付け替えと辺修正"
+    ]
+  },
+  {
+    "id": "oriented-segment-plotter-tour",
+    "family": "transport",
+    "title": "全線分を向き付きで描くペンの最短作業時間",
+    "problem": "平面に線分群とペンの始点がある。各線分はどちらの端からでもよいが最後まで一度に描く。空走と描画の速度が異なるときの最短時間を求める。",
+    "result": "空走と描画を合わせた最短時間。",
+    "path": "daily/algorithm/OrientedSegmentPlotterTour.hpp",
+    "aliases": [
+      "ABC374D",
+      "Laser Marking",
+      "ペンアップ移動と描画",
+      "線分順序"
+    ]
+  },
+  {
+    "id": "insert-points-and-merge-all-closest-city-groups",
+    "family": "transport",
+    "title": "オンラインの地点追加と最短距離の全成分同時結合",
+    "problem": "座標点を逐次追加する。異成分間のマンハッタン距離の最小値を求め、同率の全組を一度に結合する操作と連結照会を行う。",
+    "result": "一括結合の距離とグループ所属を更新。",
+    "path": "daily/algorithm/IncrementalClosestCityGroupMerges.hpp",
+    "aliases": [
+      "ABC409F",
+      "Connecting Points",
+      "マンハッタン最近接成分一括結合"
+    ]
+  },
+  {
+    "id": "tree-trips-by-repeated-exact-distance-jumps",
+    "family": "transport",
+    "title": "木上で一定距離だけ繰り返す各駅への最少ジャンプ数",
+    "problem": "木で現在地から距離がちょうど指定値の頂点へ跳べる。始点から各駅に着くまでの最少ジャンプ数を求める。",
+    "result": "各駅までの正確な長さの最少ジャンプ回数（不能 −1）。",
+    "path": "daily/algorithm/RepeatedExactTreeJumpDistances.hpp",
+    "aliases": [
+      "ABC414F",
+      "Jump Traveling",
+      "一定距離木ジャンプ"
+    ]
+  },
+  {
+    "id": "incremental-airports-and-all-pairs-travel-sum",
+    "family": "transport",
+    "title": "道路と空港を新設するたびに全駅間の総移動時間を更新",
+    "problem": "無向道路または空港の新設が続く。任意の二空港は定額で直行できるとき、到達可能な全順序駅対の最短時間の和を求める。",
+    "result": "都市・空港を追加したときの到達可能順序対の距離総和。",
+    "path": "daily/algorithm/IncrementalAirportTripDistanceSum.hpp",
+    "aliases": [
+      "ABC416E",
+      "Development",
+      "空港新設と到達可能対の距離和"
+    ]
+  },
+  {
+    "id": "minimum-leaf-width-subtree-intervals",
+    "family": "transport",
+    "title": "全ての部分木を最小の座標幅で区間表示する",
+    "problem": "根付き木の祖先子孫には包含、異なる枝には交わらない整数区間を割り当てる。使う最大整数を最小化した区間を構成する。",
+    "result": "最大座標が最小になる、各頂点の閉区間。",
+    "path": "daily/algorithm/MinimumWidthLeafSubtreeIntervals.hpp",
+    "aliases": [
+      "ABC240E",
+      "Ranges on Tree",
+      "葉幅最小の部分木区間"
+    ]
+  },
+  {
+    "id": "fastest-feasible-slalom-equipment",
+    "family": "transport",
+    "title": "全ゲートを横移動制約内で通れる最速の滑走速度",
+    "problem": "高さ順に置かれた横向きゲートとスキーの速度候補がある。一定の下向き速度と水平速度の上限を保ち全部を通れる最大候補速度を求める。",
+    "result": "通過できる最大の候補速度、または該当なし。",
+    "path": "daily/algorithm/FastestSlalomEquipment.hpp",
+    "aliases": [
+      "Kattis slalom2",
+      "Slalom 2",
+      "連続区間ゲート",
+      "最速のスキー選択"
+    ]
+  }
+]

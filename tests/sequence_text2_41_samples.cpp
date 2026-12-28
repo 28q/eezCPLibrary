@@ -2,7 +2,8 @@
 #include <iostream>
 using namespace eez::daily;using S=std::string;
 int main(int argc,char** argv){if(argc!=2)return 2;S op=argv[1],s,t;int k;
-if(op=="LC2842"){std::cin>>s>>k;auto p=count_best_distinct_letter_extractions(s,k);std::cout<<(p?p->ways:0);}
+if(op=="LC960"){int n;std::cin>>n;std::vector<S> a(n);for(auto& w:a)std::cin>>w;std::cout<<a.at(0).size()-longest_common_columns_sorting_each_word(a).size();}
+else if(op=="LC2842"){std::cin>>s>>k;auto p=count_best_distinct_letter_extractions(s,k);std::cout<<(p?p->ways:0);}
 else if(op=="LC2930"){std::cin>>k;std::array<int,3> need{1,2,1};std::cout<<count_words_covering_letter_inventory(k,26,need);}
 else if(op=="LC2982"){std::cin>>s;auto p=longest_uniform_factor_with_k_starts(s,3);std::cout<<(p?p->length:-1);}
 else if(op=="LC3234"){std::cin>>s;std::cout<<count_factors_dominating_squared_zeros(s);}

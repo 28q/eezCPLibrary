@@ -7,6 +7,8 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 
 <a id="text-erase-uniform-pairs-of-end-blocks"></a>
 
+互換用の見出しです。現在のカタログでは [統合先の解説](ConstrainedWordErases.hpp.html#uniform-double-ended-peeling) に一本化しています。旧APIとこのリンク先は引き続き使えます。
+
 ## 両端から同じ文字の非空ブロックを消して最短にする
 
 語に対し、同じ文字だけでできた左右の非空な端ブロックを互いに重ならないように一つずつ選び同時に消す操作で、残る語長を最小にする。
@@ -67,6 +69,8 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 
 <a id="text-longest-window-avoiding-any-dictionary-entry"></a>
 
+英小文字専用のこのAPIに加え、一般のバイト列向けの[別実装と旧API](ForbiddenWordWindowsAndMirrorBatches.hpp.html#text-longest-factor-free-of-a-forbidden-dictionary)も利用できます。
+
 ## 禁止辞書のいずれも部分語に含まない最長の連続区間を返す
 
 英小文字列と英小文字の禁止語一覧に対し、禁止語を含まない最長の連続部分文字列を求める。
@@ -105,6 +109,17 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 - **根拠:** 候補は全長の約数だけ。小さい順に先頭ブロックの頻度を他の各ブロックと比較し、一致した最初の幅を返す。
 - **計算量:** $D$ を長さの約数数として $O(256ND)$ 時間、$O(256)$ 空間。
 
+<a id="text-equalize-distinct-letter-counts-by-one-cross-swap"></a>
+
+## 二語の間で一字ずつ交換し文字種数を等しくする
+
+二つのバイト列から一字ずつ選び、一度だけ交換する。交換後の二列の異なる文字数が等しくなる位置の組を求める。
+
+- **API:** `one_cross_swap_balancing_alphabets(a,b)`。0始まりの位置対。実現不能または一方が空ならなし。同じ値の文字同士の交換も一手。全てのバイト値に対応する。
+- **根拠:** 交換で文字種数が変わるのは、最後の一個を失う種類と、元々なかった種類を得る場合だけ。両語に出現する種類の各組を試し、同字は変化なしとして別に扱う。代表として各字の最初の出現位置を返せばよい。
+- **計算量:** 固定バイト alphabet で $O(N+M+256^2)$ 時間・$O(256)$ 空間。
+- **出典:** [LC2531](https://leetcode.com/problems/make-number-of-distinct-characters-equal/)。
+
 ## 使用例
 
 ~~~cpp
@@ -112,6 +127,7 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 #include <cassert>
 int main() {
     using namespace eez::daily;
+    assert(one_cross_swap_balancing_alphabets("abcc","aab"));
     auto r=shortest_after_matching_end_run_erasures("cabaabac"); assert(r.first==r.second);
     assert(largest_fragment_among_k_pieces("dbca",2)->second==3);
     assert(shortest_three_literal_gap_match("xxabca","a","b","c")->first==2);

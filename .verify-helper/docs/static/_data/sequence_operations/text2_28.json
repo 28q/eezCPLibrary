@@ -90,18 +90,18 @@
     ]
   },
   {
-    "id": "text-one-insert-maximizes-three-letter-embeddings",
+    "id": "text-largest-divisible-decimal-palindrome",
     "family": "text",
-    "title": "1文字挿入後の指定3文字部分列の出現数を最大化する",
-    "problem": "文字列と長さ3のパターンに対し、1文字を任意位置に挿入した後のパターンの部分列としての出現数を最大化する。",
-    "result": "最大出現数と最適な挿入位置・文字",
+    "title": "指定桁数の回文で与えた法の倍数となる最大のものを求める",
+    "problem": "正整数NとKを与える。先頭が0でなく、十進表記がちょうどN桁の回文で、Kの倍数となる最大のものを求める。",
+    "result": "最大の十進表記または不存在",
     "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
-    "anchor": "text-one-insert-maximizes-three-letter-embeddings",
+    "anchor": "text-largest-divisible-decimal-palindrome",
     "aliases": [
-      "LC3628",
-      "Maximum Number of Subsequences After One Inserting",
-      "1挿入で三つ組の埋め込みを増やす",
-      "重複パターン対応"
+      "LC3260",
+      "Find the Largest Palindrome Divisible by K",
+      "最大の回文倍数",
+      "桁数固定の回文と剰余条件"
     ]
   },
   {

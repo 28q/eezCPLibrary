@@ -26,19 +26,6 @@
     ]
   },
   {
-    "id": "rain-dry-lake-calendar",
-    "family": "range",
-    "title": "二度の降雨の間に湖を乾かす日を割り当てる",
-    "problem": "正数がその湖への降雨、零が任意の湖を一つ乾かせる日を表す。水が残る湖へ再び雨が降らないよう、晴れの日の排水先を決める。",
-    "result": "実現する日別の割当。雨日は `-1`、使わない晴天は `0`、使う晴天は湖番号。不能なら `nullopt`。",
-    "path": "daily/algorithm/RainDryLakeAssignment.hpp",
-    "aliases": [
-      "LC1488",
-      "Avoid Flood in The City",
-      "湖の排水日割当"
-    ]
-  },
-  {
     "id": "dynamic-farthest-aisle-seat",
     "family": "range",
     "title": "最近傍から最も遠い座席へ順に着席する",

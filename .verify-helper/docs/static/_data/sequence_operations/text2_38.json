@@ -60,18 +60,18 @@
     ]
   },
   {
-    "id": "text-longest-factor-free-of-a-forbidden-dictionary",
+    "id": "text-decode-six-named-byte-references-once",
     "family": "text",
-    "title": "辞書の語を一つも含まない最長の連続区間を求める",
-    "problem": "バイト列と非空語からなる禁止辞書に対して、どの禁止語も部分文字列として含まない最長の区間を求める。",
-    "result": "最長区間、同長なら最左",
+    "title": "固定6種の名前付き参照だけを一度展開する",
+    "problem": "入力のバイト列からセミコロンで終わる指定6種の参照を認識し、対応する一字に置き換えた結果を求める。不明な表記はそのまま残す。",
+    "result": "一度だけ展開したバイト列",
     "path": "daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp",
-    "anchor": "text-longest-factor-free-of-a-forbidden-dictionary",
+    "anchor": "text-decode-six-named-byte-references-once",
     "aliases": [
-      "CF79C",
-      "Beaver",
-      "禁止パターンなし最長窓",
-      "辞書マッチしない範囲"
+      "LC1410",
+      "HTML Entity Parser",
+      "6種の文字参照を一回展開",
+      "二重展開しない参照復号"
     ]
   },
   {

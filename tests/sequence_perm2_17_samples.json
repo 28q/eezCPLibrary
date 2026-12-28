@@ -1,0 +1,118 @@
+{
+  "mousetrap": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2008/round_1b/mousetrap/problem_statement/",
+    "cases": [
+      [
+        "2\n5\n5 1 2 3 4 5\n15\n4 3 4 7 10\n",
+        "Case #1: 1 3 2 5 4\nCase #2: 2 8 13 4\n"
+      ]
+    ]
+  },
+  "your_rank_is_pure": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2010/round_1b/your_rank_is_pure/problem_statement/",
+    "cases": [
+      [
+        "2\n5\n6\n",
+        "Case #1: 5\nCase #2: 8\n"
+      ]
+    ]
+  },
+  "gorosort": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2011/qualification_round/gorosort/problem_statement/",
+    "cases": [
+      [
+        "3\n2\n2 1\n3\n1 3 2\n4\n2 1 4 3\n",
+        "Case #1: 2.000000\nCase #2: 2.000000\nCase #3: 4.000000\n"
+      ]
+    ]
+  },
+  "kicksort": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2017/round_f/kicksort/problem_statement/",
+    "cases": [
+      [
+        "4\n4\n1 4 3 2\n4\n2 1 3 4\n2\n2 1\n3\n1 2 3\n",
+        "Case #1: YES\nCase #2: NO\nCase #3: YES\nCase #4: NO\n"
+      ]
+    ]
+  },
+  "sherlock_and_permutation_sorting": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2016/round_b/sherlock_and_permutation_sorting/problem_statement/",
+    "cases": [
+      [
+        "3\n1 2\n2 4\n3 7\n",
+        "Case #1: 1\nCase #2: 1\nCase #3: 6\n"
+      ]
+    ]
+  },
+  "join_the_ranks": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2020/round_1b/join_the_ranks/problem_statement/",
+    "cases": [
+      [
+        "3\n2 2\n3 2\n2 3\n",
+        "Case #1: 1\nCase #2: 2\nCase #3: 2"
+      ]
+    ]
+  },
+  "new_elements_part_1": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2019/round_2/new_elements_part_1/problem_statement/",
+    "cases": [
+      [
+        "3\n3\n1 1\n1 2\n2 1\n4\n1 2\n2 4\n2 1\n4 2\n3\n1 2\n1 3\n2 3\n",
+        "Case #1: 2\nCase #2: 2\nCase #3: 1\n"
+      ]
+    ]
+  },
+  "new_elements_part_2": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2019/round_2/new_elements_part_2/problem_statement/",
+    "cases": [
+      [
+        "3\n3\n1 1\n1 2\n2 1\n4\n1 2\n2 1\n4 2\n2 4\n3\n1 2\n1 3\n2 3\n",
+        "Case #1: 2 1\nCase #2: IMPOSSIBLE\nCase #3: 1 1\n"
+      ]
+    ]
+  },
+  "uva130": {
+    "source": "https://onlinejudge.org/external/1/130.pdf",
+    "cases": [
+      [
+        "5 2\n1 5\n0 0",
+        "3\n1"
+      ]
+    ]
+  },
+  "uva133": {
+    "source": "https://onlinejudge.org/external/1/133.pdf",
+    "cases": [
+      [
+        "10 4 3\n0 0 0",
+        "4  8,  9  5,  3  1,  2  6, 10,  7"
+      ]
+    ]
+  },
+  "cardtrick2": {
+    "source": "https://open.kattis.com/problems/cardtrick2",
+    "cases": [
+      [
+        "2\n4\n5",
+        "2 1 4 3\n3 1 4 5 2"
+      ]
+    ]
+  },
+  "coconut": {
+    "source": "https://open.kattis.com/problems/coconut",
+    "cases": [
+      [
+        "10 2",
+        "2"
+      ],
+      [
+        "10 10",
+        "7"
+      ],
+      [
+        "1 2",
+        "2"
+      ]
+    ]
+  }
+}

@@ -29,4 +29,17 @@ static void second(){
         assert(factor_diversity_histogram(s)==out);++checks;});
     std::mt19937 g(202);for(int it=0;it<3000;++it){int n=g()%40,k=g()%20;S s;for(int j=0;j<n;++j)s+=char('a'+g()%26);auto w=s;std::vector<Z> a(k);for(auto& l:a){l=g()%(n/2+1);std::reverse(w.begin()+l,w.end()-l);}assert(apply_concentric_interval_reversals(s,a)==w);++checks;}
 }
-int main(){basic();second();std::cout<<checks<<" independent checks\n";}
+static void entity_oracle(){
+    const std::map<S,S> names={ {S("quot"),S(1,char(34))},{S("apos"),S(1,char(39))},{"amp","&"},{"gt",">"},{"lt","<"},{"frasl","/"} };
+    std::vector<S> atoms={"&",";","&Amp;","&amp","&amp;lt;","&#34;","a",S(1,char(0)),S(1,char(255))};
+    for(auto& [name,out]:names){(void)out;atoms.push_back("&"+name+";");}
+    for(auto& a:atoms){for(auto& b:atoms){for(auto& c:atoms){
+        S s=a+b+c,expected;
+        for(std::size_t i=0;i<s.size();){
+            if(s[i]=='&'){auto end=s.find(';',i+1);if(end!=S::npos){auto it=names.find(s.substr(i+1,end-i-1));if(it!=names.end()){expected+=it->second;i=end+1;continue;}}}
+            expected+=s[i++];
+        }
+        assert(decode_six_named_byte_references(s)==expected);++checks;
+    }}}
+}
+int main(){entity_oracle();basic();second();std::cout<<checks<<" independent checks\n";}
