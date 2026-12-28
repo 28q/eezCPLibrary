@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-favorite-label-hand-allocation",
+    "family": "multiset",
+    "title": "同じ枚数の手札に分け、各人の好きな札の枚数に応じた総満足度を最大化する",
+    "problem": "各人が好きなラベルを一つ持つ。全ての札を一人あたり同じ $K$ 枚に分け、好きな札が $j$ 枚なら共通の非減少満足度 $h_j$ を得る。",
+    "result": "総満足度の最大値を返す。手札順は区別しない",
+    "path": "daily/algorithm/FavoriteLabelHandAllocation.hpp",
+    "aliases": [
+      "CF999F Cards and Joy",
+      "favorite card quotas nonlinear happiness per identical label",
+      "手札固定枚数 好みの札の数 満足度表"
+    ]
+  },
+  {
+    "id": "bag-fixed-withdrawal-share-threshold",
+    "family": "multiset",
+    "title": "毎朝固定個数を取り夕方に残りの一定割合が減る在庫で、目標量を得る最小の朝量を求める",
+    "problem": "朝は設定した個数まで手元に取る。続いて残りの $1/D$ を切り捨てた個数が他方に渡る。空になるまで繰り返す。",
+    "result": "最初の在庫から指定量以上を朝に確保できる最小の設定を返す。目標が初期在庫を超えれば解なし",
+    "path": "daily/algorithm/FixedWithdrawalShareThreshold.hpp",
+    "aliases": [
+      "CF991C Candies",
+      "fixed morning share versus proportional depletion",
+      "固定取り分 残数の割合切り捨て 目標以上"
+    ]
+  },
+  {
+    "id": "bag-cheapest-tagged-stock-dispatch",
+    "family": "multiset",
+    "title": "順に来る客に、希望ラベルを持つ未販売品のうち最安を割り当てる",
+    "problem": "各品は価格と複数のラベルを持つ。各客は希望ラベル一つを指定し、それを持つ最安品を購入する。価格同点は元の品番号が小さい方を選ぶ。",
+    "result": "客ごとに売れた品の番号を返す。在庫がないときは空を返す",
+    "path": "daily/algorithm/CheapestTaggedStockDispatch.hpp",
+    "aliases": [
+      "CF799B T-shirt buying",
+      "multiple tags cheapest unsold matching item dispatch",
+      "両面の色 希望別販売 最安在庫 引当"
+    ]
+  },
+  {
+    "id": "bag-donation-cap-ranking",
+    "family": "multiset",
+    "title": "自分の得点を渡して相手が上限を超えると除外される順位表で、最高順位を求める",
+    "problem": "自分と相手の得点が与えられる。自分の得点を相手へ分けてよい。相手の得点が個別上限を超えると順位表から除外される。同点は上位に数えない。",
+    "result": "到達可能な最高順位と、その順位を実現する相手への移転額を返す",
+    "path": "daily/algorithm/DonationCapRanking.hpp",
+    "aliases": [
+      "CF725D Contest Balloons",
+      "donate score over opponent eligibility limit optimize rank",
+      "順位調整 得点移転 上限超過除外"
+    ]
+  },
+  {
+    "id": "bag-independent-second-bid-mean",
+    "family": "multiset",
+    "title": "独立な整数一様入札の次点落札額の期待値を求める",
+    "problem": "各人が自分の閉区間から一様・独立に一つの整数を出す。落札額は大きい方から二番目で、最高値が同額二人ならその値を落札額とする。",
+    "result": "落札額の期待値を返す",
+    "path": "daily/algorithm/IndependentSecondBidMean.hpp",
+    "aliases": [
+      "CF513C Second price auction",
+      "second order statistic heterogeneous discrete uniform bids",
+      "第二価格競売 独立な一様整数 同順位あり"
+    ]
+  },
+  {
+    "id": "bag-fixed-fee-deadline-recruitment",
+    "family": "multiset",
+    "title": "能力別の作業員を固定費で雇い、全作業を終える最少日数を求める",
+    "problem": "各仕事に必要能力がある。作業員は一度だけ費用を払って雇い、保有能力以下の仕事を一日一件担当できる。日ごとに全員が並行に働く。",
+    "result": "予算内で全仕事を終える最少日数と、仕事ごとの担当者を返す。不可能なら解なし",
+    "path": "daily/algorithm/FixedFeeDeadlineRecruitment.hpp",
+    "aliases": [
+      "CF377B Preparing for the Contest",
+      "minimum parallel days hiring once skill thresholds",
+      "雇用固定費 能力下限 担当割り 最少日数"
+    ]
+  },
+  {
+    "id": "bag-random-order-capacity-prefix",
+    "family": "multiset",
+    "title": "無作為な到着順で、初めて容量を超えるまでに受け入れる個数分布を求める",
+    "problem": "非負の個別使用量を持つ客を一様な無作為順で受け入れる。次の客が残り容量に収まらなければ、その時点で打ち切る。",
+    "result": "少なくとも各人数を受け入れられる確率と人数の期待値を返す",
+    "path": "daily/algorithm/RandomOrderCapacityPrefix.hpp",
+    "aliases": [
+      "CF261B Maxim and Restaurant",
+      "random order prefix capacity stopping time distribution",
+      "入場順 一様順列 初の満席 打切り確率"
+    ]
+  },
+  {
+    "id": "bag-independent-setup-payback-day",
+    "family": "multiset",
+    "title": "開始費用と日産を持つ独立な生産ラインで、正味の目標量に達する最初の日を求める",
+    "problem": "各ラインは初日に一度だけ開始費用を払い、以後毎日決まった数量を生産する。任意の組合せを並行稼働でき、開始費用は最終産出から差し引く。",
+    "result": "正味産出の目標に達する最短日数と、その日に正の寄与を持つライン番号を返す。達成不能なら解なし",
+    "path": "daily/algorithm/IndependentSetupPaybackDay.hpp",
+    "aliases": [
+      "Kattis financialplanning",
+      "first day independent projects net positive with startup charge",
+      "開始費用付き並行生産 正味産出 目標日"
+    ]
+  },
+  {
+    "id": "bag-priority-fallback-round-draft",
+    "family": "multiset",
+    "title": "個別の希望リストを優先する巡回ドラフトの各チームの獲得順を求める",
+    "problem": "全員で共有する公開順位と各チームの希望順がある。各巡で全チームが一人ずつ、希望の最上位の未獲得者、いなければ公開順位最上位の未獲得者を選ぶ。",
+    "result": "指名終了時の各チームの選手番号列を取得順に返す",
+    "path": "daily/algorithm/PriorityFallbackRoundDraft.hpp",
+    "aliases": [
+      "Kattis fantasydraft",
+      "round robin draft private preference and public fallback",
+      "巡回ドラフト 希望リストを優先 残り公開順位"
+    ]
+  },
+  {
+    "id": "bag-bottleneck-no-overflow-fill",
+    "family": "multiset",
+    "title": "全ての容器に一個ずつ中身を入れ、あふれない割当で最低充填率を最大化する",
+    "problem": "容量が正の容器と非負の内容量が同数ある。各内容物を分割せず一つの容器に割り当て、容量を超える割当は禁止する。",
+    "result": "全容器の最低充填率が最大になる割当を、最適な既約分数とともに返す。解なしも区別する",
+    "path": "daily/algorithm/BottleneckNoOverflowFill.hpp",
+    "aliases": [
+      "Kattis inflation",
+      "bottleneck ratio feasible bijection fill fractions",
+      "容器と中身 容量超過なし 最低充填率 最大化"
+    ]
+  },
+  {
+    "id": "bag-per-period-price-menu-inventory",
+    "family": "multiset",
+    "title": "各週に価格と需要の選択肢があるとき、売上を最大にする価格列を求める",
+    "problem": "初期在庫と、各期に選べる(価格,需要)が与えられる。毎期一つ選び、在庫と需要の小さい方だけ即時に販売する。在庫追加はない。",
+    "result": "最大総売上と各期の選択番号を返す。同額なら価格列を辞書順最小にする。同じ期の同価候補では、以降の同点を避けるため価格重複は認めない",
+    "path": "daily/algorithm/PerPeriodPriceMenuInventory.hpp",
+    "aliases": [
+      "Kattis ticketpricing",
+      "finite horizon per period demand menus revenue inventory",
+      "残席 販売週 価格別需要 初週価格 同点"
+    ]
+  },
+  {
+    "id": "bag-rotating-doubles-streaks",
+    "family": "multiset",
+    "title": "二対二の交代戦で得点側の列を再生し、最長連続得点の人数組を求める",
+    "problem": "二色のチームが前後二人で対戦し、控えは一列に並ぶ。得点側は前後を交換し、失点側は後衛が列末へ、前衛が後衛へ、列先頭が新前衛へ移る。",
+    "result": "最多連続得点数と、それを達成した組を発生順に返す。組内は現チームに入った順、同じ組の別の連続記録も区別する",
+    "path": "daily/algorithm/RotatingDoublesStreaks.hpp",
+    "aliases": [
+      "Kattis foosball",
+      "rotating doubles dynasty longest scoring team chronology",
+      "卓上サッカー 控え列 前後交代 連勝ペア"
+    ]
+  }
+]
