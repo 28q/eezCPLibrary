@@ -110,7 +110,8 @@
       "alternating-row-shift-period",
       "recursive-quadrant-ranks",
       "quarter-turn-polyline-key",
-      "rotated-patch-occurrences"
+      "rotated-patch-occurrences",
+      "rigid-segment-motion"
     ]
   },
   {
@@ -226,7 +227,9 @@
       "alternating-foot-cliff",
       "relative-turn-override-route",
       "knight-threat-king-route",
-      "consecutive-room-run"
+      "consecutive-room-run",
+      "directional-toll-deliveries",
+      "single-disk-rope-route"
     ]
   },
   {
@@ -294,7 +297,9 @@
       "occluded-guard-sight",
       "closed-land-components",
       "dice-silhouette-pips",
-      "fleet-damage-register"
+      "fleet-damage-register",
+      "persistent-magnified-patch",
+      "cylindrical-other-continents"
     ]
   },
   {
@@ -342,7 +347,8 @@
       "fence-span-square",
       "two-strip-domino-tromino",
       "polar-edge-jigsaw",
-      "equal-area-ribbon-cuts"
+      "equal-area-ribbon-cuts",
+      "adversarial-omino-rectangle"
     ]
   },
   {
@@ -429,7 +435,10 @@
       "stacked-piece-mass-audit",
       "rotated-board-wrap",
       "baseline-circle-packing",
-      "regular-polygon-axis-box"
+      "regular-polygon-axis-box",
+      "cube-shadow-orientation",
+      "equispaced-polyline-stops",
+      "lexicographic-garden-coloring"
     ]
   },
   {
@@ -594,7 +603,8 @@
       "minimum-row-choice-or",
       "max-monotone-decimal-word",
       "straight-binary-runs",
-      "tilted-box-fill"
+      "tilted-box-fill",
+      "occupied-rectangle-meeting-home"
     ]
   },
   {
