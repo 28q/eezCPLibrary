@@ -154,7 +154,13 @@
     "aliases": [
       "LC3366",
       "minimum array sum",
-      "半額券 定額券 併用順序 値引き"
+      "半額券 定額券 併用順序 値引き",
+      "Minimum Array Sum",
+      "半減と減算の二予算",
+      "half-subtract-array-budget",
+      "切り上げ半減と条件付き定数減算の回数上限で配列和を最小化する",
+      "half_subtract_array_budget",
+      "HalfSubtractArrayBudget"
     ]
   },
   {

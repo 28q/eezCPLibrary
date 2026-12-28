@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transforms/range2_34.cpp
     title: tests/sequence_transforms/range2_34.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_63.cpp
+    title: tests/sequence_transforms/range2_63.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -49,6 +52,7 @@ data:
   isVerificationFile: false
   path: daily/algorithm/HalfSubtractArrayBudget.hpp
   requiredBy:
+  - tests/sequence_transforms/range2_63.cpp
   - tests/sequence_transforms/range2_34.cpp
   timestamp: '2026-12-27 17:58:04+09:00'
   verificationStatus: LIBRARY_NO_TESTS
@@ -61,6 +65,8 @@ title: "\u5207\u308A\u4E0A\u3052\u534A\u6E1B\u3068\u6761\u4EF6\u4ED8\u304D\u5B9A
 ---
 
 非負列の各項に、切り上げ半減と $K$ 以上なら $K$ 減らす操作を、それぞれその項に一度まで適用できる。操作ごとの全体回数上限を守って総和を最小にする。
+
+同じ操作の目録項目は [半減と定額値引きの併用](OrderedDualDiscounts.hpp.html) に統合しました。この案内と既存の関数は引き続き利用できます。
 
 ## API
 

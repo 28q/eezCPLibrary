@@ -210,6 +210,10 @@ data:
     title: "\u5C0F\u7F6E\u63DB\u306E\u7570\u306A\u308B\u56FA\u5B9A\u64CD\u4F5C\u3067\
       \u306E\u53B3\u5BC6\u6700\u77ED\u8DDD\u96E2"
   - icon: ':warning:'
+    path: daily/algorithm/StructuredPermutationSortStatistics.hpp
+    title: "\u6574\u5217\u624B\u9806\u30FB\u9806\u4F4D\u306E\u671F\u5F85\u5024\u3068\
+      \u4EF6\u6570\u30FB\u4E8C\u7279\u5FB4\u306E\u7DDA\u5F62\u9806\u4F4D"
+  - icon: ':warning:'
     path: tests/sequence_perm2_01.cpp
     title: tests/sequence_perm2_01.cpp
   - icon: ':warning:'
@@ -282,6 +286,12 @@ data:
     path: tests/sequence_perm2_12_samples.cpp
     title: tests/sequence_perm2_12_samples.cpp
   - icon: ':warning:'
+    path: tests/sequence_perm2_17.cpp
+    title: tests/sequence_perm2_17.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_17_samples.cpp
+    title: tests/sequence_perm2_17_samples.cpp
+  - icon: ':warning:'
     path: tests/sequence_transforms/block_rearrangement_plans.cpp
     title: tests/sequence_transforms/block_rearrangement_plans.cpp
   - icon: ':warning:'
@@ -347,6 +357,7 @@ data:
   - daily/algorithm/ContestPermutationMoves.hpp
   - daily/algorithm/PermutationAdditionalStatistics.hpp
   - daily/algorithm/PermutationExactReordering.hpp
+  - daily/algorithm/StructuredPermutationSortStatistics.hpp
   - daily/algorithm/OrderingRepairPlans.hpp
   - daily/algorithm/PermutationOrbitCounting.hpp
   - daily/algorithm/PermutationClassicConstructs.hpp
@@ -407,6 +418,7 @@ data:
   - tests/sequence_transforms/final_permutation_families.cpp
   - tests/sequence_transforms/sequence_order_processes.cpp
   - tests/sequence_perm2_02_samples.cpp
+  - tests/sequence_perm2_17_samples.cpp
   - tests/sequence_perm2_08_samples.cpp
   - tests/sequence_perm2_07_samples.cpp
   - tests/sequence_perm2_07.cpp
@@ -417,6 +429,7 @@ data:
   - tests/sequence_perm2_12.cpp
   - tests/sequence_perm2_05.cpp
   - tests/sequence_perm2_06.cpp
+  - tests/sequence_perm2_17.cpp
   - tests/sequence_perm2_04.cpp
   - tests/sequence_perm2_08.cpp
   - tests/sequence_perm2_11.cpp

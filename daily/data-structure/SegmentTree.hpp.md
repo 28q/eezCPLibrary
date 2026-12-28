@@ -20,6 +20,10 @@ data:
     title: "\u914D\u9001\u6728\u306E\u4E0B\u6D41\u3067\u4E16\u4EE3\u3054\u3068\u306B\
       \u5897\u6E1B\u304C\u53CD\u8EE2\u3059\u308B\u52A0\u7B97"
   - icon: ':warning:'
+    path: daily/algorithm/DistinctParityBalanceWindow.hpp
+    title: "\u5076\u6570\u3068\u5947\u6570\u306E\u7A2E\u985E\u6570\u304C\u7B49\u3057\
+      \u3044\u6700\u9577\u306E\u9023\u7D9A\u533A\u9593\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/DistinctRewardPartition.hpp
     title: "\u5404\u533A\u9593\u306E\u5024\u306E\u7A2E\u985E\u6570\u306E\u548C\u304C\
       \u6700\u5927\u306E\u5206\u5272\u3092\u6C42\u3081\u308B"
@@ -93,6 +97,10 @@ data:
     path: daily/algorithm/PreorderBandNearestLeaf.hpp
     title: "\u6DF1\u3055\u512A\u5148\u756A\u53F7\u306E\u7BC4\u56F2\u3092\u6307\u5B9A\
       \u3057\u305F\u6700\u5BC4\u308A\u7D42\u7AEF\u99C5"
+  - icon: ':warning:'
+    path: daily/algorithm/QuotaCompleteDistinctWindows.hpp
+    title: "\u3061\u3087\u3046\u3069 K \u7A2E\u985E\u304C\u5404 M \u56DE\u4EE5\u4E0A\
+      \u3042\u308B\u533A\u9593\u3092\u53F3\u7AEF\u5225\u306B\u6570\u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/RangeAddPairedDotIndex.hpp
     title: "\u4E8C\u5217\u3078\u306E\u533A\u9593\u52A0\u7B97\u5F8C\u306B\u533A\u9593\
@@ -336,6 +344,12 @@ data:
     path: tests/sequence_transforms/range2_57.cpp
     title: tests/sequence_transforms/range2_57.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_62.cpp
+    title: tests/sequence_transforms/range2_62.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_63.cpp
+    title: tests/sequence_transforms/range2_63.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/batch2_21.cpp
     title: tests/sequence_transport/batch2_21.cpp
   - icon: ':warning:'
@@ -486,6 +500,7 @@ data:
   - daily/algorithm/AlternatingDepthSubtreeCredits.hpp
   - daily/algorithm/MaximumSignedSubarrayMinProduct.hpp
   - daily/algorithm/PreorderBandNearestLeaf.hpp
+  - daily/algorithm/QuotaCompleteDistinctWindows.hpp
   - daily/algorithm/NandFoldSubarrayIndex.hpp
   - daily/algorithm/SignedIntervalHitRewards.hpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
@@ -496,6 +511,7 @@ data:
   - daily/algorithm/UniformSingleOverwriteExpectation.hpp
   - daily/algorithm/FirstRoadPrefixForStationBand.hpp
   - daily/algorithm/EditableDownwardAndDepotRoads.hpp
+  - daily/algorithm/DistinctParityBalanceWindow.hpp
   - daily/algorithm/FibonacciArgumentRangeShifts.hpp
   - daily/algorithm/RightwardHigherMeetingIndex.hpp
   - daily/algorithm/DuplicatePenaltyPartition.hpp
@@ -533,11 +549,13 @@ data:
   - tests/daily_text_edits_and_ladders.cpp
   - tests/daily_clamped_walk.cpp
   - tests/rectangle_intersection_components.cpp
+  - tests/sequence_transforms/range2_63.cpp
   - tests/sequence_transforms/range2_40.cpp
   - tests/sequence_transforms/range2_44.cpp
   - tests/sequence_transforms/range2_30.cpp
   - tests/sequence_transforms/range2_26.cpp
   - tests/sequence_transforms/range2_16.cpp
+  - tests/sequence_transforms/range2_62.cpp
   - tests/sequence_transforms/range2_22.cpp
   - tests/sequence_transforms/range2_57.cpp
   - tests/sequence_transforms/range2_28.cpp

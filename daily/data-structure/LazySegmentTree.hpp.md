@@ -14,6 +14,10 @@ data:
     title: "\u5168\u533A\u9593\u306B\u4E00\u5EA6\u3060\u3051\u73FE\u308C\u308B\u5024\
       \u3092\u4F5C\u308B\u6700\u5C11\u70B9\u7F6E\u63DB"
   - icon: ':warning:'
+    path: daily/algorithm/DistinctParityBalanceWindow.hpp
+    title: "\u5076\u6570\u3068\u5947\u6570\u306E\u7A2E\u985E\u6570\u304C\u7B49\u3057\
+      \u3044\u6700\u9577\u306E\u9023\u7D9A\u533A\u9593\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/DistinctRewardPartition.hpp
     title: "\u5404\u533A\u9593\u306E\u5024\u306E\u7A2E\u985E\u6570\u306E\u548C\u304C\
       \u6700\u5927\u306E\u5206\u5272\u3092\u6C42\u3081\u308B"
@@ -54,6 +58,10 @@ data:
     path: daily/algorithm/PreorderBandNearestLeaf.hpp
     title: "\u6DF1\u3055\u512A\u5148\u756A\u53F7\u306E\u7BC4\u56F2\u3092\u6307\u5B9A\
       \u3057\u305F\u6700\u5BC4\u308A\u7D42\u7AEF\u99C5"
+  - icon: ':warning:'
+    path: daily/algorithm/QuotaCompleteDistinctWindows.hpp
+    title: "\u3061\u3087\u3046\u3069 K \u7A2E\u985E\u304C\u5404 M \u56DE\u4EE5\u4E0A\
+      \u3042\u308B\u533A\u9593\u3092\u53F3\u7AEF\u5225\u306B\u6570\u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/RangeAddPairedDotIndex.hpp
     title: "\u4E8C\u5217\u3078\u306E\u533A\u9593\u52A0\u7B97\u5F8C\u306B\u533A\u9593\
@@ -152,6 +160,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transforms/range2_55.cpp
     title: tests/sequence_transforms/range2_55.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_62.cpp
+    title: tests/sequence_transforms/range2_62.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_63.cpp
+    title: tests/sequence_transforms/range2_63.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_21.cpp
     title: tests/sequence_transport/batch2_21.cpp
@@ -364,10 +378,12 @@ data:
   - fast/optimization/DominanceDownset.hpp
   - benchmarks/dominance_downset.cpp
   - daily/algorithm/PreorderBandNearestLeaf.hpp
+  - daily/algorithm/QuotaCompleteDistinctWindows.hpp
   - daily/algorithm/SignedIntervalHitRewards.hpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
   - daily/algorithm/AllIntervalsSingletonRepairs.hpp
   - daily/algorithm/EditableDownwardAndDepotRoads.hpp
+  - daily/algorithm/DistinctParityBalanceWindow.hpp
   - daily/algorithm/FibonacciArgumentRangeShifts.hpp
   - daily/algorithm/DuplicatePenaltyPartition.hpp
   - daily/algorithm/DistinctRewardPartition.hpp
@@ -383,7 +399,9 @@ data:
   - daily/dp/MinDistinctWeightPartition.hpp
   - daily/dp/MinSumOfSegmentMaxima.hpp
   - daily/geometry/AxisAlignedSquareCoverage.hpp
+  - tests/sequence_transforms/range2_63.cpp
   - tests/sequence_transforms/range2_16.cpp
+  - tests/sequence_transforms/range2_62.cpp
   - tests/sequence_transforms/range2_22.cpp
   - tests/sequence_transforms/range2_55.cpp
   - tests/sequence_transforms/range2_18.cpp

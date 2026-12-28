@@ -25,6 +25,10 @@ data:
     title: "\u4E8C\u5217\u3092\u70B9\u66F4\u65B0\u3057\u3066\u5168\u4EA4\u5DEE\u30DA\
       \u30A2\u306E\u5927\u304D\u3044\u65B9\u306E\u7DCF\u548C\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/CircularCardRankProcesses.hpp
+    title: "\u5186\u74B0\u3067\u672D\u3092\u6570\u3048\u3066\u914D\u7F6E\u30FB\u9664\
+      \u53BB\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/ColumnAddRowResetQueries.hpp
     title: "\u5217\u533A\u9593\u3078\u306E\u52A0\u7B97\u30FB\u884C\u5168\u4F53\u306E\
       \u521D\u671F\u5316\u5F8C\u306E\u70B9\u306E\u5024"
@@ -455,6 +459,12 @@ data:
     path: tests/sequence_perm2_12_samples.cpp
     title: tests/sequence_perm2_12_samples.cpp
   - icon: ':warning:'
+    path: tests/sequence_perm2_17.cpp
+    title: tests/sequence_perm2_17.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_17_samples.cpp
+    title: tests/sequence_perm2_17_samples.cpp
+  - icon: ':warning:'
     path: tests/sequence_text2_15.cpp
     title: tests/sequence_text2_15.cpp
   - icon: ':warning:'
@@ -665,6 +675,7 @@ data:
   - daily/algorithm/PermutationConstraintCompletion.hpp
   - daily/algorithm/RatedIntervalIncrementBatch.hpp
   - daily/algorithm/SubarraySumIndex.hpp
+  - daily/algorithm/CircularCardRankProcesses.hpp
   - daily/algorithm/PermutationEndpointObjectives.hpp
   - daily/algorithm/AdjacentTripleRotation.hpp
   - daily/algorithm/SubarrayDistinctSquareProfile.hpp
@@ -713,6 +724,7 @@ data:
   - tests/sequence_transforms/range2_35.cpp
   - tests/sequence_perm2_02_samples.cpp
   - tests/daily_offline_subarray_aggregate_bands.cpp
+  - tests/sequence_perm2_17_samples.cpp
   - tests/sequence_perm2_08_samples.cpp
   - tests/daily_equal_distance_tree_vertices.cpp
   - tests/single_element_relocation.cpp
@@ -737,6 +749,7 @@ data:
   - tests/daily_manhattan_distance_pairs.cpp
   - tests/daily_standard_structures.cpp
   - tests/active_forest_best_pair.cpp
+  - tests/sequence_perm2_17.cpp
   - tests/sequence_perm2_04.cpp
   - tests/sequence_perm2_08.cpp
   - tests/sequence_perm2_11.cpp

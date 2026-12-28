@@ -96,7 +96,12 @@
       "minimum-length-segments-max-sum",
       "minimum-window-mex-widths",
       "equal-pair-threshold-ends",
-      "value-window-presence-counts"
+      "value-window-presence-counts",
+      "largest-window-spread-intervals",
+      "distinct-value-sum-threshold-window",
+      "quota-complete-distinct-windows",
+      "distinct-parity-balance-window",
+      "contained-nondecreasing-runs"
     ]
   },
   {
@@ -186,7 +191,11 @@
       "best-mean-window-by-start",
       "visible-skyline-threshold",
       "dynamic-strict-extrema-counts",
-      "two-global-hole-replacements"
+      "two-global-hole-replacements",
+      "strict-bowl-endpoints",
+      "three-slope-run-maximum-sum",
+      "single-repair-arithmetic-run",
+      "maximum-interior-peaks-by-raises"
     ]
   },
   {
@@ -253,7 +262,10 @@
       "escalating-prefix-partition",
       "and-target-block-end-cost",
       "clustered-cut-entry-costs",
-      "lower-bounded-labeled-bipartitions"
+      "lower-bounded-labeled-bipartitions",
+      "minimax-block-xor-cuts",
+      "alternating-target-xor-cuts",
+      "random-ordered-difference-moments"
     ]
   },
   {
@@ -381,7 +393,6 @@
       "nonempty-subsequence-dot-product",
       "subarray-value-gap-components",
       "adjacent-increasing-run-pair",
-      "half-subtract-array-budget",
       "cyclic-unequal-neighbor-colors",
       "longest-increasing-participation",
       "best-affine-pick-order",
@@ -436,7 +447,11 @@
       "unequispaced-three-color-triplets",
       "batched-quarter-reduction-rounds",
       "widest-weak-rise-witness",
-      "ratio-bounded-pair-xor"
+      "ratio-bounded-pair-xor",
+      "alternating-sum-capped-product",
+      "capped-subset-target-profile",
+      "spaced-zigzag-score",
+      "one-replacement-nondecreasing-run"
     ]
   },
   {
@@ -508,7 +523,11 @@
       "range-product-residue-profile",
       "residue-length-maximum-window",
       "suffix-or-saturation-widths",
-      "subsequence-sum-union-bits"
+      "subsequence-sum-union-bits",
+      "equal-endpoints-interior-sums",
+      "balanced-parity-xor-window",
+      "bounded-even-odd-window-ratio",
+      "periodic-pair-minimum-sum"
     ]
   },
   {
@@ -645,7 +664,8 @@
       "alternating-coupon-repeat-costs",
       "repeated-bottle-exchange-plan",
       "subset-growth-target-time",
-      "fatigue-limited-parallel-work"
+      "fatigue-limited-parallel-work",
+      "neighbor-sponsored-holiday-block"
     ]
   }
 ]

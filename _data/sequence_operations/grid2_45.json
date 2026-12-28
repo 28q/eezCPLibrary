@@ -1,0 +1,132 @@
+[
+  {
+    "id": "nth-toggling-grid-walk",
+    "family": "grid",
+    "title": "通過で矢印が反転する散歩の第N回の出口と経路を求める",
+    "problem": "右または下を向く矢印の盤を与える。左上から矢印に従い、離れたセルは毎回反転する。N回目に初めて盤外へ出る座標を求める。",
+    "result": "最終歩行の経路と盤外の着地点。",
+    "path": "daily/algorithm/NthTogglingGridWalk.hpp",
+    "aliases": [
+      "AOJ0541",
+      "散歩 JOI",
+      "交互矢印 歩行"
+    ]
+  },
+  {
+    "id": "repeating-frame-palette",
+    "family": "grid",
+    "title": "外周から周期的に塗る格子の点色と色別の総数を求める",
+    "problem": "長方形を外側から内側に一周ずつ周期P色で塗る。各位置の色と、全体に必要な各色のタイル数を巨大な盤を展開せず返す。",
+    "result": "各座標の色と色別の総枚数。",
+    "path": "daily/algorithm/RepeatingFramePalette.hpp",
+    "aliases": [
+      "AOJ0556",
+      "JOI Tile",
+      "同心の枠 周期タイル"
+    ]
+  },
+  {
+    "id": "unstack-and-pile-cubes",
+    "family": "grid",
+    "title": "上の積木を個別に床へ戻してから指定の山頂に載せる",
+    "problem": "一個ずつ床に置かれた積木に対し、選んだ積木より上の物を床に戻し、選んだ積木を指定先の山頂または床へ移す。同じ山で既に選んだ積木が指定先より上なら無視する。",
+    "result": "各手の後のすべての山を下から上に列挙。",
+    "path": "daily/algorithm/UnstackAndPileCubes.hpp",
+    "aliases": [
+      "AOJ1120",
+      "Pile Up!",
+      "積木 床へ分離"
+    ]
+  },
+  {
+    "id": "max-monotone-decimal-word",
+    "family": "grid",
+    "title": "数字セルを右下にたどって読める最大の十進整数を求める",
+    "problem": "数字または障害記号の格子上で、任意の数字セルから右・下に進み数字を連結する。好きなセルで終わるとき数値として最大の十進表記を求める。",
+    "result": "先頭零を除いた十進列。数字なしはnullopt、零だけなら0。",
+    "path": "daily/algorithm/MaxMonotoneDecimalWord.hpp",
+    "aliases": [
+      "AOJ1126",
+      "The Secret Number",
+      "右下経路 最大の十進列"
+    ]
+  },
+  {
+    "id": "alternating-foot-cliff",
+    "family": "grid",
+    "title": "左右の足を交互に置く足場盤の最小所要時間を求める",
+    "problem": "足場格子で左右どちらの足からも開始でき、以後交互に置く。右足は左足より右列で、両足のマンハッタン距離は3以下。着地点の滑り費用の総和を最小にする。",
+    "result": "SからTの最小費用またはnullopt。",
+    "path": "daily/algorithm/AlternatingFootCliff.hpp",
+    "aliases": [
+      "AOJ1150",
+      "Cliff Climbing",
+      "左右足 交互"
+    ]
+  },
+  {
+    "id": "relative-turn-override-route",
+    "family": "grid",
+    "title": "セル既定の相対旋回を上書きしてゴールへ進む最安経路を求める",
+    "problem": "各セルには直進・右・反転・左・停止の命令がある。既定なら無料、上書きすると選んだ旋回の費用を支払い、隣へ進む。初期向きと始終点に対して最小費用を求める。",
+    "result": "通過ごとに課される最小の上書き費用。",
+    "path": "daily/algorithm/RelativeTurnOverrideRoute.hpp",
+    "aliases": [
+      "AOJ1156",
+      "Twirling Robot",
+      "相対方向コマンド 有料上書き"
+    ]
+  },
+  {
+    "id": "edge-attached-square-artwork",
+    "family": "grid",
+    "title": "指定タイルの隣に順番に接着して外枠と重なりを調べる",
+    "problem": "最初の単位タイルを原点に置く。各追加タイルを、以前に置いた任意の一枚の指定辺に接着する。全座標・外枠を求め、同じ位置を使う指示を検出する。",
+    "result": "入力順の座標と外枠またはnullopt。",
+    "path": "daily/algorithm/EdgeAttachedSquareArtwork.hpp",
+    "aliases": [
+      "AOJ1165",
+      "Pablo Squarson Headache",
+      "接着タイル 外枠"
+    ]
+  },
+  {
+    "id": "stacked-piece-mass-audit",
+    "family": "grid",
+    "title": "樹状に積んだピースの累積重心が支持端の内側かを検算する",
+    "problem": "同記号の四連結成分を一つの等密度格子ピースとする。各ピースが地面か単一の親に支えられる盤で、各部分木の水平重心が支持幅の厳密な内側にあるか求める。",
+    "result": "安定判定、各支持区間・累積質量・2倍のモーメント。",
+    "path": "daily/algorithm/StackedPieceMassAudit.hpp",
+    "aliases": [
+      "AOJ1168",
+      "Off Balance",
+      "重心 支持木"
+    ]
+  },
+  {
+    "id": "target-color-flood-five",
+    "family": "grid",
+    "title": "左上の連結成分を五回塗り替え指定色になる最大面積を求める",
+    "problem": "六色の格子で、左上の同色四連結領域を任意の色に置き換える。同色に接すれば結合する。五手後に指定色の領域をどこまで広げられるかを求める。",
+    "result": "最大面積と5回の色列。現在色のままを1手にしてよい。",
+    "path": "daily/algorithm/TargetColorFloodFive.hpp",
+    "aliases": [
+      "AOJ1174",
+      "Identically Colored Panels Connection",
+      "Flood It 5手"
+    ]
+  },
+  {
+    "id": "horizontal-run-fall-score",
+    "family": "grid",
+    "title": "同値の水平ランの一斉消去と落下で生じる連鎖得点を求める",
+    "problem": "値の盤で、長さK以上の水平同値ランだけを全て同時に消し、残ったセルを各列で下に詰める。消せなくなるまでの得点と最終盤を求める。",
+    "result": "合計・ラウンド別の得点、終了盤。",
+    "path": "daily/algorithm/HorizontalRunFallScore.hpp",
+    "aliases": [
+      "AOJ1193",
+      "Chain Disappearance Puzzle",
+      "横ラン消去 落下"
+    ]
+  }
+]

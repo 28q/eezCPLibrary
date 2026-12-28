@@ -40,19 +40,6 @@
     ]
   },
   {
-    "id": "half-subtract-array-budget",
-    "family": "range",
-    "title": "切り上げ半減と条件付き定数減算の回数上限で配列和を最小化する",
-    "problem": "非負列の各項に、切り上げ半減と $K$ 以上なら $K$ 減らす操作を、それぞれその項に一度まで適用できる。操作ごとの全体回数上限を守って総和を最小にする。",
-    "result": "操作後の最小総和を int64_t で返す。両方使える項では順序も選ぶ。",
-    "path": "daily/algorithm/HalfSubtractArrayBudget.hpp",
-    "aliases": [
-      "LC3366",
-      "Minimum Array Sum",
-      "半減と減算の二予算"
-    ]
-  },
-  {
     "id": "audience-and-role-assignment",
     "family": "range",
     "title": "異なる役割の担当者と一般枠の参加者を同時に選ぶ",

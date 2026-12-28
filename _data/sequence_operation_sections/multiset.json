@@ -51,7 +51,10 @@
       "bag-equal-neighbor-count-spectrum",
       "bag-without-replacement-color-profile",
       "bag-bounded-multiplicity-mean-spectrum",
-      "bag-dyadic-unit-multiset-count"
+      "bag-dyadic-unit-multiset-count",
+      "bag-rolling-frequency-cutoff",
+      "bag-exclusive-project-signups",
+      "bag-district-wasted-vote-ledger"
     ]
   },
   {
@@ -179,7 +182,8 @@
       "bag-captain-boosted-teams",
       "bag-three-power-weight-divisions",
       "bag-geometric-thematic-contests",
-      "bag-random-order-capacity-prefix"
+      "bag-random-order-capacity-prefix",
+      "bag-common-performer-change-order"
     ]
   },
   {
@@ -289,7 +293,8 @@
       "bag-adversarial-free-item-resale",
       "bag-greedy-jewel-stall-prices",
       "bag-first-excess-banknote-amount",
-      "bag-per-period-price-menu-inventory"
+      "bag-per-period-price-menu-inventory",
+      "bag-capped-fair-gift-contributions"
     ]
   },
   {
@@ -358,7 +363,9 @@
       "bag-streaming-complete-kits",
       "bag-fixed-withdrawal-share-threshold",
       "bag-cheapest-tagged-stock-dispatch",
-      "bag-independent-setup-payback-day"
+      "bag-independent-setup-payback-day",
+      "bag-rental-event-billing",
+      "bag-doubling-demand-inventory"
     ]
   },
   {
@@ -491,7 +498,10 @@
       "bag-independent-second-bid-mean",
       "bag-fixed-fee-deadline-recruitment",
       "bag-priority-fallback-round-draft",
-      "bag-rotating-doubles-streaks"
+      "bag-rotating-doubles-streaks",
+      "bag-losing-district-vote-ceiling",
+      "bag-common-aging-service-queue",
+      "bag-released-title-reading-order"
     ]
   },
   {

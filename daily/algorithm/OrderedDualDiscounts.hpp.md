@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: tests/multiset_expansion_03.cpp
     title: tests/multiset_expansion_03.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_63.cpp
+    title: tests/sequence_transforms/range2_63.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -53,6 +56,7 @@ data:
   path: daily/algorithm/OrderedDualDiscounts.hpp
   requiredBy:
   - tests/multiset_expansion_03.cpp
+  - tests/sequence_transforms/range2_63.cpp
   timestamp: '2026-12-27 02:22:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
