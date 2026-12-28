@@ -1,0 +1,142 @@
+[
+  {
+    "id": "forced-daily-flights-with-cyclic-fares",
+    "family": "transport",
+    "title": "曜日ごとに変わる運賃で毎日違う都市へ渡る最安額",
+    "problem": "有向路線ごとに運賃と運休日の周期がある。指定した日数の間、毎日一便で他の都市へ移動し、最終日に目的都市へ着く最少旅費を求める。",
+    "result": "指定日数ちょうどの最少費用、または到達不能。",
+    "path": "daily/algorithm/PeriodicForcedFlightFares.hpp",
+    "aliases": [
+      "UVA590",
+      "Always on the run",
+      "周期航空券",
+      "毎日乗り継ぎ"
+    ]
+  },
+  {
+    "id": "optional-discount-store-round-trip",
+    "family": "transport",
+    "title": "任意の特売店を回収する往復の最大純節約額",
+    "problem": "道路費と各店の一度限りの割引額が与えられる。自宅発着の買い回りで、適用した割引合計と道路費の差を最大化する。",
+    "result": "自宅に戻る全行程中の最大純節約額。何も移動しない選択を含む。",
+    "path": "daily/algorithm/DiscountStoreRoundTrip.hpp",
+    "aliases": [
+      "UVA11284",
+      "Shopping Trip",
+      "特売店巡回",
+      "節約額から交通費を引く"
+    ]
+  },
+  {
+    "id": "shared-service-windows-with-preemption",
+    "family": "transport",
+    "title": "各利用者の時間窓と必要量を満たす並列サービス割当",
+    "problem": "利用者ごとに開始・終了時刻と必要なサービス量がある。時間ごとに全体で指定枠数、各利用者は同時に高々一枠を使用できる。中断可能な割当を構成する。",
+    "result": "各仕事の許容時間内での割当区間列、または実行不能。",
+    "path": "daily/algorithm/ParallelWindowServicePlan.hpp",
+    "aliases": [
+      "UVA11167",
+      "Monkeys in the Emei Mountain",
+      "時間窓付き並列サービス",
+      "中断可能スケジュール"
+    ]
+  },
+  {
+    "id": "ordinary-routes-with-one-express-ticket",
+    "family": "transport",
+    "title": "普通路線と一回限りの特急券で最短行程を復元",
+    "problem": "普通の無向路線と、一回だけ利用できる別の特急路線群が与えられる。最速行程と、乗ったなら特急の乗車駅を求める。",
+    "result": "最少所要時間、通る駅の列、特急の番号・乗車駅。",
+    "path": "daily/algorithm/OneExpressTicketRoute.hpp",
+    "aliases": [
+      "UVA11374",
+      "Airport Express",
+      "特急券一枚",
+      "高速路線の乗車駅"
+    ]
+  },
+  {
+    "id": "one-new-road-all-pairs-travel-saving",
+    "family": "transport",
+    "title": "全駅対の総移動距離を最も縮める新設道路を選ぶ",
+    "problem": "平面上の駅と既存の道路が与えられる。未接続の二駅を一本の直線道路で結んだとき、駅対間の最短距離の総減少が最大となる候補を求める。",
+    "result": "選ぶ道路と距離の短縮和。連結した入力を対象とする。",
+    "path": "daily/algorithm/TotalRoadDistanceShortcut.hpp",
+    "aliases": [
+      "UVA10724",
+      "Road Construction",
+      "全対距離和の短縮",
+      "道路一本追加"
+    ]
+  },
+  {
+    "id": "median-transfer-station-over-transit-lines",
+    "family": "transport",
+    "title": "重要な乗換駅間の平均移動駅数を最小にする駅",
+    "problem": "順に並んだ駅番号で複数の路線が与えられる。二路線以上が通る乗換駅の中から、他の全乗換駅までの最短の駅間移動回数の和が最小の駅を求める。",
+    "result": "他の重要駅までの距離和を最小にする重要駅。",
+    "path": "daily/algorithm/TransitTransferStationMedian.hpp",
+    "aliases": [
+      "UVA11792",
+      "Krochanska is Here",
+      "乗換駅メディアン",
+      "路線をまたぐ重要駅"
+    ]
+  },
+  {
+    "id": "walking-and-express-subway-lines",
+    "family": "transport",
+    "title": "歩行と高速な地下鉄を乗り合わせた最少旅行時間",
+    "problem": "平面の出発点・目的地と、走行速度の異なる地下鉄の停車点列が与えられる。任意の二点間を歩けるとき、乗り換えを含む最短旅行時間を求める。",
+    "result": "歩行と任意本数の列車を組み合わせた最少所要時間（浮動小数）。",
+    "path": "daily/algorithm/WalkingSubwayTransfers.hpp",
+    "aliases": [
+      "UVA10389",
+      "Subway",
+      "任意乗り換えの地下鉄",
+      "徒歩と電車"
+    ]
+  },
+  {
+    "id": "overnight-hotels-with-daily-driving-limit",
+    "family": "transport",
+    "title": "一日の走行上限を守ってホテルで休む最少泊数",
+    "problem": "道路とホテルのある駅が与えられる。一日ごとの総走行時間に上限があり、途中泊はホテル駅でしかできないとき、最少宿泊回数と宿泊先を求める。",
+    "result": "最少回数の宿泊先リスト、または到達不能。",
+    "path": "daily/algorithm/HotelOvernightDrivingPlan.hpp",
+    "aliases": [
+      "UVA11635",
+      "Hotel booking",
+      "一日の運転上限",
+      "ホテル宿泊経路"
+    ]
+  },
+  {
+    "id": "finite-or-infinite-road-walk-table",
+    "family": "transport",
+    "title": "駅対別に非空行程の個数と無限になる対を分類",
+    "problem": "有向道路網上で辺を一本以上使う行程を数える。すべての始終点対について、行程数が有限か無限か、および有限なら指定した法での余りを求める。",
+    "result": "各対について非空行程数の有限／無限と、有限個数の剰余。",
+    "path": "daily/algorithm/UnrestrictedRoadWalkCounts.hpp",
+    "aliases": [
+      "UVA125",
+      "Numbering Paths",
+      "有限行程数",
+      "無限の経路数"
+    ]
+  },
+  {
+    "id": "network-proof-by-shared-identifiers",
+    "family": "transport",
+    "title": "共通の所属番号を証拠に全地点を連結する",
+    "problem": "各地点に公開された所属番号の集合がある。共通番号を持つ地点間だけを結び、全域木の各辺と、その接続の証拠となる番号を構成する。",
+    "result": "各辺の両端が実際に共有する番号付きの全域木。",
+    "path": "daily/algorithm/SharedIdentifierTreeWitness.hpp",
+    "aliases": [
+      "Kattis firetrucksarered",
+      "Firetrucks Are Red",
+      "Common-label spanning tree",
+      "共通ラベルの全域木"
+    ]
+  }
+]

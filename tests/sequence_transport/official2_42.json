@@ -1,0 +1,106 @@
+{
+  "george": [
+    {
+      "Input": "6 5\n1 6 20 4\n5 3 2 4\n1 2 2\n2 3 8\n2 4 3\n3 6 10\n3 5 15\n",
+      "Output": "21\n"
+    },
+    {
+      "Input": "8 9\n1 5 5 5\n1 2 3 4 5\n1 2 8\n2 7 4\n2 3 10\n6 7 40\n3 6 5\n6 8 3\n4 8 4\n4 5 5\n3 4 23\n",
+      "Output": "40\n"
+    }
+  ],
+  "faultyrobot": [
+    {
+      "Input": "7 9\n1 2\n2 3\n-1 5\n2 6\n5 1\n-4 1\n5 6\n-6 7\n-5 4\n",
+      "Output": "2\n"
+    },
+    {
+      "Input": "3 2\n1 2\n1 3\n",
+      "Output": "3\n"
+    }
+  ],
+  "mravi": [
+    {
+      "Input": "5\n1 2 50 0\n1 3 50 0\n2 4 25 0\n2 5 75 1\n-1 -1 4 1 9\n",
+      "Output": "8.00\n"
+    },
+    {
+      "Input": "3\n1 2 20 1\n1 3 80 1\n-1 4 8\n",
+      "Output": "10.0000\n"
+    },
+    {
+      "Input": "6\n1 2 100 1\n2 3 20 0\n2 4 20 0\n2 5 60 0\n4 6 100 1\n-1 -1 1 -1 1 2\n",
+      "Output": "2.659\n"
+    }
+  ],
+  "brexit": [
+    {
+      "Input": "4 3 4 1\n2 3\n2 4\n1 2\n",
+      "Output": "stay\n"
+    },
+    {
+      "Input": "5 5 1 1\n3 4\n1 2\n2 3\n1 3\n2 5\n",
+      "Output": "leave\n"
+    },
+    {
+      "Input": "4 5 3 1\n1 2\n1 3\n2 3\n2 4\n3 4\n",
+      "Output": "stay\n"
+    },
+    {
+      "Input": "10 14 1 10\n1 2\n1 3\n1 4\n2 5\n3 5\n4 5\n5 6\n5 7\n5 8\n5 9\n6 10\n7 10\n8 10\n9 10\n",
+      "Output": "leave\n"
+    }
+  ],
+  "drivinglanes": [
+    {
+      "Input": "4 3\n5 2\n10\n10\n10\n10\n4 -1\n4 -1\n4 1\n",
+      "Output": "51\n"
+    },
+    {
+      "Input": "4 3\n5 2\n10\n10\n10\n10\n10 -3\n10 -3\n10 1\n",
+      "Output": "61\n"
+    }
+  ],
+  "traveltheskies": [
+    {
+      "Input": "2 2 2\n1 2 1 30\n2 1 2 50\n2 1 10\n1 1 30\n1 2 10\n2 2 10\n",
+      "Output": "optimal\n"
+    },
+    {
+      "Input": "2 1 1\n1 2 1 2\n1 1 1\n2 1 1\n",
+      "Output": "suboptimal\n"
+    }
+  ],
+  "isahasa": [
+    {
+      "Input": "5 5\nDay is-a Time\nAppointment is-a Datebook\nAppointment is-a Reminder\nAppointment has-a Day\nDatebook has-a Year\nDay is-a Time\nTime is-a Day\nAppointment has-a Time\nAppointment has-a Year\nDay is-a Day\n",
+      "Output": "Query 1: true\nQuery 2: false\nQuery 3: true\nQuery 4: true\nQuery 5: true\n"
+    }
+  ],
+  "forestfruits": [
+    {
+      "Input": "3 2 2 2 3\n1 2 1\n2 3 1\n2 3\n",
+      "Output": "4\n"
+    },
+    {
+      "Input": "3 2 2 3 3\n1 2 1\n2 3 1\n2 3\n",
+      "Output": "-1\n"
+    }
+  ],
+  "promotions": [
+    {
+      "Input": "3 4 7 8\n0 4\n1 2\n1 5\n5 2\n6 4\n0 1\n2 3\n4 5\n",
+      "Output": "2\n4\n3\n"
+    }
+  ],
+  "landline": [
+    {
+      "Input": "4 6 1\n1\n1 2 1\n1 3 1\n1 4 1\n2 3 2\n2 4 4\n3 4 3\n",
+      "Output": "6\n"
+    },
+    {
+      "Input": "4 3 2\n1 2\n1 2 1\n2 3 7\n3 4 5\n",
+      "Output": "impossible\n"
+    }
+  ]
+}
