@@ -5,6 +5,8 @@ documentation_of: ../../daily/algorithm/RainDryLakeAssignment.hpp
 
 正数がその湖への降雨、零が任意の湖を一つ乾かせる日を表す。水が残る湖へ再び雨が降らないよう、晴れの日の排水先を決める。
 
+目録上はより一般的な [初期・最終状態を指定する排水](LakeDrainCompletion.hpp.html) に統合しました。このガイドと従来のAPIは引き続き使用できます。一般版では初期を全て空、最終を「一度でも雨が降った池だけ満水」とすれば同じ可否になります。各池の最後の降雨以降の排水は不要なので、実行可能な予定から省けるためです。
+
 ## API
 
 `eez::daily::rain_dry_lake_assignment(weather)`
