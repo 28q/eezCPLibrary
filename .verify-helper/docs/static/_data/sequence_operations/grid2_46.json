@@ -1,0 +1,132 @@
+[
+  {
+    "id": "straight-binary-runs",
+    "family": "grid",
+    "title": "四つの軸方向で最長の1の連続列と両端を求める",
+    "problem": "0/1盤の横・縦・両対角線上で、連続する1の最長区間を各方向について求める。",
+    "result": "四方向の長さと両端座標。",
+    "path": "daily/algorithm/StraightBinaryRuns.hpp",
+    "aliases": [
+      "AOJ0151",
+      "Grid Longest Line",
+      "二値盤 四方向 連続1"
+    ]
+  },
+  {
+    "id": "polar-edge-jigsaw",
+    "family": "grid",
+    "title": "極性付きの辺を持つ正方形タイルの整合配置数を求める",
+    "problem": "最大9枚の番号付き正方形タイルを回転させ長方形を埋める。隣辺は同じ英字の大文字と小文字でなければならない。全配置数と一実現例を求める。",
+    "result": "配置数と行優先の（タイル番号・反時計回り回転数）。",
+    "path": "daily/algorithm/PolarEdgeJigsaw.hpp",
+    "aliases": [
+      "AOJ1116",
+      "Jigsaw Puzzles for Computers",
+      "辺極性 パズル配置"
+    ]
+  },
+  {
+    "id": "quarter-turn-polyline-key",
+    "family": "grid",
+    "title": "並進・直角回転・逆順で一致する折れ線を分類する",
+    "problem": "格子点列の形を平行移動・90度単位回転・逆順で同一視する。鏡映や拡縮は許さず、同形判定に使えるキーを返す。",
+    "result": "64bitの正準差分列。",
+    "path": "daily/algorithm/QuarterTurnPolylineKey.hpp",
+    "aliases": [
+      "AOJ1136",
+      "Polygonal Line Search",
+      "折線等価 逆順"
+    ]
+  },
+  {
+    "id": "exposed-disc-pair-removal",
+    "family": "grid",
+    "title": "重なる円板から露出した同色対を消す最大枚数を求める",
+    "problem": "前後順に重なる色付き円板がある。手前の残り円板と内部が重ならない二枚は同色なら同時に消せる。最大何枚を消せるか、その手順を求める。",
+    "result": "最適除去対列。外接のみでは覆われない。",
+    "path": "daily/algorithm/ExposedDiscPairRemoval.hpp",
+    "aliases": [
+      "AOJ1175",
+      "And Then How Many Are There",
+      "同色対 露出円盤"
+    ]
+  },
+  {
+    "id": "compacting-pair-patience",
+    "family": "grid",
+    "title": "同値近接対を消して行優先に詰め直す盤の最少残数を求める",
+    "problem": "一列のカードを幅Wに折り返す。八近傍の同値対を消し、残りを元順で左上から詰め直す。最少の残存枚数と一手順を返す。",
+    "result": "最小残数、元番号の除去対列。",
+    "path": "daily/algorithm/CompactingPairPatience.hpp",
+    "aliases": [
+      "AOJ1110",
+      "Patience",
+      "八近傍カード消去 詰直し"
+    ]
+  },
+  {
+    "id": "orthogonal-royal-move-audit",
+    "family": "grid",
+    "title": "直交二駒の指示手を違反・継続・手詰まりに分類する",
+    "problem": "一歩の直交駒Kと飛車型の駒Qがあり、相手が到達可能なマスには動けない。Qの指示手に対し、状態違反・移動違反・相手隣接・継続・手詰まりを区別する。",
+    "result": "五種の状態と任意の次のKの合法着手先。",
+    "path": "daily/algorithm/OrthogonalRoyalMoveAudit.hpp",
+    "aliases": [
+      "UVa255",
+      "Correct Move",
+      "直交二駒の手詰まり"
+    ]
+  },
+  {
+    "id": "rotated-patch-occurrences",
+    "family": "grid",
+    "title": "長方形モチーフの四回転それぞれの出現位置を列挙する",
+    "problem": "文字盤に対し、長方形パターンを時計回りに0・90・180・270度回して一致する左上座標を各角度で求める。重なる出現も数える。",
+    "result": "向き別の全出現座標。",
+    "path": "daily/algorithm/RotatedPatchOccurrences.hpp",
+    "aliases": [
+      "UVa10855",
+      "Rotated Squares",
+      "二次元回転モチーフ"
+    ]
+  },
+  {
+    "id": "tilted-box-fill",
+    "family": "grid",
+    "title": "開いた直方体を傾けた後の液体の残量と流出量を求める",
+    "problem": "長さL、幅W、高さHの箱に初期体積の液体を入れ、幅に平行な底辺を軸に指定角度まで傾ける。こぼれた後の体積を求める。",
+    "result": "残量と流出量。",
+    "path": "daily/algorithm/TiltedBoxFill.hpp",
+    "aliases": [
+      "UVa11909",
+      "Soya Milk",
+      "箱の傾き 液量"
+    ]
+  },
+  {
+    "id": "consecutive-room-run",
+    "family": "grid",
+    "title": "連番の部屋だけに進める迷路の最長訪問列を求める",
+    "problem": "1..HWの異なる番号の部屋から、隣のちょうど1大きい番号にだけ進める。四近傍の最長訪問列を求め、同長なら最も小さい開始番号を選ぶ。",
+    "result": "開始番号と経路。",
+    "path": "daily/algorithm/ConsecutiveRoomRun.hpp",
+    "aliases": [
+      "GCJAPAC2015CubeIV",
+      "Cube IV",
+      "連番部屋 迷路"
+    ]
+  },
+  {
+    "id": "equal-area-ribbon-cuts",
+    "family": "grid",
+    "title": "二折れ線の間を等面積の縦切片に分ける",
+    "problem": "同じx区間を覆う上下の区分線形グラフと個数Gを与える。間の領域を左からG等面積に分ける切断位置を求める。",
+    "result": "G−1本の切断xと全体面積。",
+    "path": "daily/algorithm/EqualAreaRibbonCuts.hpp",
+    "aliases": [
+      "GCJ2011IrregularCakes",
+      "Irregular Cakes",
+      "折線間 等面積切断"
+    ]
+  }
+]

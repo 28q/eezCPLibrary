@@ -1,0 +1,132 @@
+[
+  {
+    "id": "cube-shadow-orientation",
+    "family": "grid",
+    "title": "単位立方体の直交投影面積が指定値になる向きを構成する",
+    "problem": "中心が原点の単位立方体と目標面積Aに対し、xz平面への直交影の面積がAになる三本の半軸を求める。",
+    "result": "互いに直交し長さ1/2の三面中心座標。",
+    "path": "daily/algorithm/CubeShadowOrientation.hpp",
+    "aliases": [
+      "GCJ2018CubicUFO",
+      "Cubic UFO",
+      "立方体の影 逆構成"
+    ]
+  },
+  {
+    "id": "adversarial-omino-rectangle",
+    "family": "grid",
+    "title": "任意の1枚を指定されても長方形を同面積ポリオミノで埋められるか判定する",
+    "problem": "相手が面積Xの自由ポリオミノを一つ選ぶ。その形を少なくとも一枚使い、残りには任意形のXオミノを使ってH×Wを完全に覆えるかを求める。",
+    "result": "全ての初手に対する完全敷詰可能性。",
+    "path": "daily/algorithm/AdversarialOminoRectangle.hpp",
+    "aliases": [
+      "GCJ2015OminousOmino",
+      "Ominous Omino",
+      "敵対的タイル選択"
+    ]
+  },
+  {
+    "id": "occupied-rectangle-meeting-home",
+    "family": "grid",
+    "title": "住宅長方形の実在する家から総移動距離最小の集合場所を選ぶ",
+    "problem": "重ならない閉整数長方形内の各格子点に一世帯ずつ住む。参加者宅のうち全世帯からのマンハッタン距離の和が最小で、同点時は座標辞書順が最小の家を求める。",
+    "result": "家のx,yと総距離。",
+    "path": "daily/algorithm/OccupiedRectangleMeetingHome.hpp",
+    "aliases": [
+      "KS2013MeetAndParty",
+      "Meet and Party",
+      "参加者宅 制約付きメディアン"
+    ]
+  },
+  {
+    "id": "directional-toll-deliveries",
+    "family": "grid",
+    "title": "方向別の料金演算がある街で全配達後の最大所持金を求める",
+    "problem": "各方向の移動によって所持金に正定数の加減乗除が適用される。格子で待機もでき、顧客を訪問したとき一回限りの配達収入を任意で得る。制限手数で全配達する最大の最終所持金を求める。",
+    "result": "最大金額または時間内不可能を表すnullopt。",
+    "path": "daily/algorithm/DirectionalTollDeliveries.hpp",
+    "aliases": [
+      "KS2022PizzaDelivery",
+      "Pizza Delivery",
+      "方向別料金 配達状態DP"
+    ]
+  },
+  {
+    "id": "persistent-magnified-patch",
+    "family": "grid",
+    "title": "何段階拡大しても現れる元盤の最大連結模様を求める",
+    "problem": "各セルを同じ色の2×2で置換する拡大を繰り返す。元の二色盤から選ぶ四連結セル集合のうち、任意に大きな拡大段階にも平行移動で現れるものの最大サイズと一例を返す。",
+    "result": "選んだ元盤セル。穴は許し、回転と反転は不可。",
+    "path": "daily/algorithm/PersistentMagnifiedPatch.hpp",
+    "aliases": [
+      "GCJ2018Gridception",
+      "Gridception",
+      "反復拡大 共通連結模様"
+    ]
+  },
+  {
+    "id": "rigid-segment-motion",
+    "family": "grid",
+    "title": "対応する二端点から平面の平行移動または回転中心を決定する",
+    "problem": "向き付き線分が同じ長さの線分へ向きを保つ剛体運動で移る。恒等・平行移動・回転を区別し、平行移動量または回転中心と角度を求める。",
+    "result": "変換種別、並進ベクトルまたは中心、反時計回り角度。",
+    "path": "daily/algorithm/RigidSegmentMotion.hpp",
+    "aliases": [
+      "UVa10760",
+      "Translation or Rotation",
+      "線分の剛体運動"
+    ]
+  },
+  {
+    "id": "single-disk-rope-route",
+    "family": "grid",
+    "title": "一つの円柱を横切らない二点間の最短ロープ長を求める",
+    "problem": "平面上の二点と円形の立入禁止領域を与える。境界に触れてよいが内部を通らずに二点を結ぶ最短経路長と、そのうち円弧の長さを求める。",
+    "result": "最短長と境界上を使う長さ。",
+    "path": "daily/algorithm/SingleDiskRopeRoute.hpp",
+    "aliases": [
+      "UVa10180",
+      "Rope Crisis in Ropeland",
+      "円障害物の迂回"
+    ]
+  },
+  {
+    "id": "equispaced-polyline-stops",
+    "family": "grid",
+    "title": "折れ線に沿う距離で両端を含めて等間隔の位置を配置する",
+    "problem": "順序付きの道路頂点列と個数Kに対し、始点と終点を含め、道に沿った距離が等しいK個の位置を歩く順に求める。",
+    "result": "等距離の2次元座標列。零長区間は飛ばす。",
+    "path": "daily/algorithm/EquispacedPolylineStops.hpp",
+    "aliases": [
+      "UVa11473",
+      "Campus Roads",
+      "折れ線の弧長 再標本化"
+    ]
+  },
+  {
+    "id": "cylindrical-other-continents",
+    "family": "grid",
+    "title": "左右がつながる地図で現在地以外の同地形大陸を列挙する",
+    "problem": "左右端がつながり上下端はつながらない文字地図で、現在位置と同じ文字の四連結領域を調べる。現在の大陸と、それ以外の大陸の面積・代表点を求める。",
+    "result": "現在大陸の面積と他大陸の面積順リスト。",
+    "path": "daily/algorithm/CylindricalOtherContinents.hpp",
+    "aliases": [
+      "UVa11094",
+      "Continents",
+      "円筒地図 自分以外の最大大陸"
+    ]
+  },
+  {
+    "id": "lexicographic-garden-coloring",
+    "family": "grid",
+    "title": "指定済みセルを保ち四近傍が異なる辞書順最小の彩色を完成する",
+    "problem": "盤に未定セルと固定の色がある。昇順の5色以上のパレットで隣接セルが異なるようにして、行優先の辞書順最小の完成盤を返す。",
+    "result": "完成盤、または固定色だけで矛盾している場合はnullopt。",
+    "path": "daily/algorithm/LexicographicGardenColoring.hpp",
+    "aliases": [
+      "UVa11520",
+      "Fill the Square",
+      "固定色 四近傍 辞書順最小"
+    ]
+  }
+]

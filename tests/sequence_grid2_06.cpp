@@ -1,3 +1,4 @@
+#include "../daily/algorithm/DiagonalRectangleSuccessor.hpp"
 #include "../daily/algorithm/SelectiveExitBarriers.hpp"
 #include "../daily/algorithm/RetainKInlandLakes.hpp"
 #include "../daily/algorithm/RowColumnOrPreimage.hpp"
@@ -427,5 +428,25 @@ void test() {
 } // namespace
 int main() {
   test();
+  std::vector<std::pair<int, int>> order;
+  for (int h = 1; h < 220; ++h) {
+    for (int w = h + 1; w < 220; ++w) {
+      order.emplace_back(h, w);
+    }
+  }
+  std::sort(order.begin(), order.end(), [](auto a, auto b) {
+    auto key = [](auto p) {
+      auto [h, w] = p;
+      return std::pair{h * h + w * w, h};
+    };
+    return key(a) < key(b);
+  });
+  for (std::size_t i = 0; i + 1 < order.size(); ++i) {
+    auto [h, w] = order[i];
+    if (w <= 140) {
+      ck(diagonal_rectangle_successor(h, w) == order[i + 1]);
+    }
+  }
+
   std::cout << checks << " checks\n";
 }

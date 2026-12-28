@@ -1,3 +1,4 @@
+#include "../daily/algorithm/TetheredBalloonCeiling.hpp"
 #include "../daily/algorithm/FertilePyramidInventory.hpp"
 #include "../daily/algorithm/AxisCornerTriangleCount.hpp"
 #include "../daily/algorithm/OverlayIslandContainment.hpp"
@@ -427,5 +428,37 @@ int main() {
   islands();
   chutes();
   stores();
+  std::mt19937 balloon_rng(1190);
+  for (int tc = 0; tc < 500; ++tc) {
+    std::vector<BalloonAnchor> a(1 + balloon_rng() % 7);
+    for (auto &v : a) {
+      v = {int(balloon_rng() % 15) - 7, int(balloon_rng() % 15) - 7, int(balloon_rng() % 11) + 1};
+    }
+    auto eval = [&](long double x, long double y) {
+      long double z = 1e9L;
+      for (auto c : a) {
+        z = std::min(z, c.length * c.length - (x - c.x) * (x - c.x) - (y - c.y) * (y - c.y));
+      }
+      return z;
+    };
+    auto maximize = [](auto fun) {
+      long double lo = -9, hi = 9;
+      for (int i = 0; i < 95; ++i) {
+        auto x = (2 * lo + hi) / 3, y = (lo + 2 * hi) / 3;
+        if (fun(x) < fun(y)) {
+          lo = x;
+        } else {
+          hi = y;
+        }
+      }
+      return fun((lo + hi) / 2);
+    };
+    auto val = maximize([&](auto x) { return maximize([&](auto y) { return eval(x, y); }); });
+    auto z = tethered_balloon_ceiling(a);
+    ck((z && val >= -1e-8L && std::abs(z->height * z->height - val) < 1e-8L &&
+        std::abs(eval(z->x, z->y) - val) < 1e-8L) ||
+       (!z && val < 0));
+  }
+
   std::cout << checks << " independent checks\n";
 }
