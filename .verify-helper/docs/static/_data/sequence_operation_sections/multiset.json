@@ -104,7 +104,8 @@
       "bag-two-swap-bag-balance",
       "bag-adjacent-gear-ratio-spread",
       "bag-reciprocal-exchange-partners",
-      "bag-bottleneck-no-overflow-fill"
+      "bag-bottleneck-no-overflow-fill",
+      "bag-paired-rack-lifting-threshold"
     ]
   },
   {
@@ -180,7 +181,10 @@
       "bag-three-power-weight-divisions",
       "bag-geometric-thematic-contests",
       "bag-random-order-capacity-prefix",
-      "bag-unlabeled-circular-group-counts"
+      "bag-unlabeled-circular-group-counts",
+      "bag-partner-mic-line-replay",
+      "bag-homogeneous-district-booths",
+      "bag-dyadic-sheet-assembly-seams"
     ]
   },
   {
@@ -292,7 +296,9 @@
       "bag-greedy-jewel-stall-prices",
       "bag-first-excess-banknote-amount",
       "bag-per-period-price-menu-inventory",
-      "bag-shared-discount-retag-profit"
+      "bag-shared-discount-retag-profit",
+      "bag-cash-limited-whole-share-trading",
+      "bag-weight-priced-buyer-lots"
     ]
   },
   {
@@ -364,7 +370,9 @@
       "bag-independent-setup-payback-day",
       "bag-common-and-private-round-stock",
       "bag-major-minor-stock-queue",
-      "bag-seeded-two-kind-cloning"
+      "bag-seeded-two-kind-cloning",
+      "bag-batched-fifo-stack-transcript",
+      "bag-station-capacity-report-check"
     ]
   },
   {
@@ -503,7 +511,10 @@
       "bag-removable-coverage-providers",
       "bag-adaptive-winner-stays-tournament",
       "bag-reserved-team-peer-probability",
-      "bag-incumbent-streak-champion"
+      "bag-incumbent-streak-champion",
+      "bag-generated-duration-contest-score",
+      "bag-uncounted-ballot-majority",
+      "bag-grace-period-machine-reuse"
     ]
   },
   {
@@ -544,7 +555,8 @@
       "bag-mex-removal-cost-path",
       "bag-daily-receipt-extrema",
       "bag-parity-target-removal-game",
-      "bag-largest-pile-or-layer-game"
+      "bag-largest-pile-or-layer-game",
+      "bag-caller-step-circle-elimination"
     ]
   }
 ]
