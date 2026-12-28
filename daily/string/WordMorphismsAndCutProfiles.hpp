@@ -15,6 +15,31 @@
 #include <utility>
 #include <vector>
 namespace eez::daily {
+inline std::optional<std::string> largest_divisible_decimal_palindrome(int n,int k){
+    if(n<1||n>1000000||k<1||k>100000)throw std::invalid_argument("palindrome digit count or modulus");
+    int h=(n+1)/2;
+    if(std::int64_t(h+1)*k>16000000)throw std::length_error("palindrome remainder table limit");
+    std::vector<int> p(n,1%k),weight(h);for(int i=1;i<n;++i)p[i]=(10*p[i-1])%k;
+    for(int i=0;i<h;++i)weight[i]=(p[n-1-i]+(i==n-1-i?0:p[i]))%k;
+    std::vector<unsigned char> ok(std::size_t(h+1)*k);
+    auto index=[&](int i,int rem){return std::size_t(i)*k+rem;};
+    ok[index(h,0)]=1;
+    for(int i=h-1;i>=0;--i){
+        for(int r=0;r<k;++r)if(ok[index(i+1,r)]){
+            for(int digit=int(i==0);digit<=9;++digit)ok[index(i,(r+digit*weight[i])%k)]=1;
+        }
+    }
+    if(!ok[0])return std::nullopt;
+    std::string result(n,'0');int need=0;
+    for(int i=0;i<h;++i){
+        for(int digit=9;digit>=int(i==0);--digit){
+            int rem=(need+k-digit*weight[i]%k)%k;
+            if(ok[index(i+1,rem)]){result[i]=result[n-1-i]=char('0'+digit);need=rem;break;}
+        }
+    }
+    return result;
+}
+
 inline std::array<std::uint32_t,26> cyclic_successor_expansion_histogram(std::string_view s,std::uint64_t rounds,const std::array<unsigned,26>& widths,std::uint32_t mod=1000000007){
     using V=std::array<std::uint32_t,26>;using M=std::array<V,26>;using U=std::uint64_t;if(!mod)throw std::invalid_argument("positive modulus");
     M power{};for(unsigned i=0;i<26;++i){if(widths[i]>26)throw std::invalid_argument("cyclic width <= 26");for(unsigned j=1;j<=widths[i];++j)power[i][(i+j)%26]=1%mod;}

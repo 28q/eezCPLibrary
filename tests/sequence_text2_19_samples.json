@@ -152,5 +152,22 @@
         "3"
       ]
     ]
+  },
+  "LC2531": {
+    "url": "https://leetcode.com/problems/make-number-of-distinct-characters-equal/",
+    "cases": [
+      [
+        "ac b",
+        "false"
+      ],
+      [
+        "abcc aab",
+        "true"
+      ],
+      [
+        "abcde fghij",
+        "true"
+      ]
+    ]
   }
 }

@@ -97,6 +97,8 @@ A種類の文字を使い、指定文字別の必要個数を全て満たす長�
 
 <a id="text-longest-factor-palindromic-after-exactly-one-erasure"></a>
 
+互換用の見出しです。現在のカタログでは [統合先の解説](BinaryRepairsAndIndexedRewrites.hpp.html#text-longest-factor-palindrome-after-one-erasure) に一本化しています。旧APIとこのリンク先は引き続き使えます。
+
 ## ちょうど一文字消すと回文になる最長の連続区間を求める
 
 本文の非空な一区間を選び、ちょうど一文字を消して残りが回文となる条件で区間長を最大化する。
@@ -105,6 +107,17 @@ A種類の文字を使い、指定文字別の必要個数を全て満たす長�
 - **根拠:** 各長さについて通常の回文と一字削除可能の二状態を持つ。端を消すなら残りが通常回文、内部を消すなら両端が一致して内部が一字削除可能。長さ1と2の差しか使わないので帯を使い回す。
 - **計算量:** $O(N^2)$ 時間、$O(N)$ 空間。
 
+<a id="text-retain-common-columns-sorting-each-word"></a>
+
+## 共通の列削除で各語を行内非減少にする
+
+同じ長さの語が複数ある。全語で同じ位置を削除し、各語がそれぞれバイト昇順（同値可）となるようにする。残せる列数が最大となる列番号を求める。
+
+- **API:** `longest_common_columns_sorting_each_word(rows)`。保持列番号の狭義昇順列。最少削除数は元の幅と保持数の差。符号なしバイト順。空の行集合は空を返し、幅が不一致なら例外。行どうしの辞書順は問わない。
+- **根拠:** 列iの直前に保持できる列jは、j<iかつ全行で列jの文字が列i以下となるものに限る。この関係は推移的なので、最後の列ごとの最長長と一つ前の列を記録すれば最適解を復元できる。
+- **計算量:** 行数H・列数Wで $O(HW^2+H)$ 時間、入力以外 $O(W)$ 空間。
+- **出典:** [LC960](https://leetcode.com/problems/delete-columns-to-make-sorted-iii/)。
+
 ## 使用例
 
 ~~~cpp
@@ -112,6 +125,8 @@ A種類の文字を使い、指定文字別の必要個数を全て満たす長�
 #include <cassert>
 int main() {
     using namespace eez::daily;
+    const std::vector<std::string> rows = {"babca","bbazb"};
+    assert(longest_common_columns_sorting_each_word(rows).size()==2);
     assert(count_factors_dominating_squared_zeros("00011")==5);
     assert(count_factors_with_all_vowels_and_k_other("aeiou",0)==1);
     auto p=longest_factor_palindromic_after_one_erasure("zzabba");

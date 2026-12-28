@@ -1,17 +1,17 @@
 [
   {
-    "id": "text-erase-uniform-pairs-of-end-blocks",
+    "id": "text-equalize-distinct-letter-counts-by-one-cross-swap",
     "family": "text",
-    "title": "両端から同じ文字の非空ブロックを消して最短にする",
-    "problem": "語に対し、同じ文字だけでできた左右の非空な端ブロックを互いに重ならないように一つずつ選び同時に消す操作で、残る語長を最小にする。",
-    "result": "残す半開区間",
+    "title": "二語の間で一字ずつ交換し文字種数を等しくする",
+    "problem": "二つのバイト列から一字ずつ選び、一度だけ交換する。交換後の二列の異なる文字数が等しくなる位置の組を求める。",
+    "result": "0始まりの位置対。実現不能または一方が空ならなし",
     "path": "daily/string/BoundariesAndLetterWindows.hpp",
-    "anchor": "text-erase-uniform-pairs-of-end-blocks",
+    "anchor": "text-equalize-distinct-letter-counts-by-one-cross-swap",
     "aliases": [
-      "LC1750",
-      "Minimum Length of String After Deleting Similar Ends",
-      "両端runの同時消去",
-      "同じ端ブロックの削除"
+      "LC2531",
+      "Make Number of Distinct Characters Equal",
+      "一度の交差交換で異字数を揃える",
+      "二語の異なる文字数を均衡"
     ]
   },
   {
@@ -101,7 +101,13 @@
       "LC2781",
       "Length of the Longest Valid Substring",
       "禁止辞書の最長回避区間",
-      "失敗木の最短出力長"
+      "失敗木の最短出力長",
+      "text-longest-factor-free-of-a-forbidden-dictionary",
+      "辞書の語を一つも含まない最長の連続区間を求める",
+      "CF79C",
+      "Beaver",
+      "禁止パターンなし最長窓",
+      "辞書マッチしない範囲"
     ]
   },
   {
