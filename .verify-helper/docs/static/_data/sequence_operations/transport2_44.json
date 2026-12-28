@@ -1,0 +1,132 @@
+[
+  {
+    "id": "alternating-jump-toll-profile-by-first-step",
+    "family": "transport",
+    "title": "初手別の交互往復ジャンプの通行料",
+    "problem": "先頭の歩幅を変え、現在地の歩幅だけ右・左へ交互に進む。各初手で場外へ出るまでの総歩幅、または永久に巡回するかを求める。",
+    "result": "初手順に総歩幅。無限巡回は nullopt。",
+    "path": "daily/algorithm/AlternatingJumpTollProfile.hpp",
+    "aliases": [
+      "CF283B",
+      "Cow Program",
+      "初手別往復歩幅"
+    ]
+  },
+  {
+    "id": "tree-with-prescribed-root-height-and-diameter",
+    "family": "transport",
+    "title": "指定の高さと直径を持つ木の構成",
+    "problem": "頂点数・根からの最大距離・木の直径が与えられる。すべてを満たす無重み木を一つ構成する。",
+    "result": "根0の親配列または nullopt。",
+    "path": "daily/algorithm/PrescribedHeightDiameterTree.hpp",
+    "aliases": [
+      "CF639B",
+      "Bear and Forgotten Tree 3",
+      "高さ直径指定木"
+    ]
+  },
+  {
+    "id": "two-tree-cuts-with-three-equal-signed-loads",
+    "family": "transport",
+    "title": "符号付き荷重木を等重みの三成分へ分割",
+    "problem": "頂点荷重付き木で二辺を取り除く。三成分の荷重和が等しくなる切断辺を求める。",
+    "result": "切る辺の子頂点二つ。不能は nullopt。",
+    "path": "daily/algorithm/EqualThirdsTreeCuts.hpp",
+    "aliases": [
+      "CF767C",
+      "Garland",
+      "三等分切断"
+    ]
+  },
+  {
+    "id": "root-path-gcd-with-one-omitted-station",
+    "family": "transport",
+    "title": "一駅まで除いた根道の最大公約数",
+    "problem": "各頂点に正整数がある。根から各頂点までの道上で高々一値を除いた最大の総 GCD を求める。",
+    "result": "頂点別の最大GCD。",
+    "path": "daily/algorithm/RootPathOneOmissionGcd.hpp",
+    "aliases": [
+      "CF842C",
+      "Ilya And The Tree",
+      "一要素除外 GCD"
+    ]
+  },
+  {
+    "id": "meeting-hub-roundtrip-flight-window",
+    "family": "transport",
+    "title": "全都市往復便に共通する会期の最小運賃",
+    "problem": "日付指定の発着便から各都市一人ずつを中央会場へ往復させる。全員が会場で指定の日数を丸ごと過ごせる最小運賃を求める。",
+    "result": "全員の最安往復運賃。不能は nullopt。",
+    "path": "daily/algorithm/MeetingHubFlightWindow.hpp",
+    "aliases": [
+      "CF853B",
+      "Jury Meeting",
+      "会期 共通 往復フライト"
+    ]
+  },
+  {
+    "id": "sum-of-tree-path-label-ranges",
+    "family": "transport",
+    "title": "木上の全経路の最大値と最小値の差の総和",
+    "problem": "整数ラベル付き木に対し、異なる二頂点を結ぶ道の最大値と最小値の差を全頂点対について合計する。",
+    "result": "全経路のラベル幅の総和。",
+    "path": "daily/algorithm/TotalTreePathLabelRange.hpp",
+    "aliases": [
+      "CF915F",
+      "Imbalance Value of a Tree",
+      "全頂点対 道 上限 下限"
+    ]
+  },
+  {
+    "id": "tree-even-degree-vertex-erasure-order",
+    "family": "transport",
+    "title": "現在次数が偶数の頂点だけを消す全削除順",
+    "problem": "木から現在次数の偶数な頂点を一つずつ、その接続辺ごと削除する。全頂点を消す順序または不可能を求める。",
+    "result": "全削除順。不能は nullopt。",
+    "path": "daily/algorithm/EvenDegreeTreeErasure.hpp",
+    "aliases": [
+      "CF963B",
+      "Destruction of a Tree",
+      "偶数次数削除"
+    ]
+  },
+  {
+    "id": "unit-fare-raises-for-unique-unchanged-mst",
+    "family": "transport",
+    "title": "最小全域木の重みを保つ一意化値上げ",
+    "problem": "連結な重み付き無向グラフの辺を一回につき一単位値上げする。最小全域木の総重みを変えずにそれを一意化する最少値上げと対象辺を求める。",
+    "result": "値上げ対象辺と、変更後の唯一の最小木。",
+    "path": "daily/algorithm/UniqueMstUnitFareRaises.hpp",
+    "aliases": [
+      "CF1108F",
+      "MST Unification",
+      "最小全域木 一意化"
+    ]
+  },
+  {
+    "id": "subtree-most-frequent-label-sums",
+    "family": "transport",
+    "title": "各部分木の最多出現ラベルの合計",
+    "problem": "各頂点が一つの整数ラベルを持つ根付き木に対して、各部分木で最頻度の異なるラベルをすべて足す。",
+    "result": "各部分木別に同率最頻ラベルの和。",
+    "path": "daily/algorithm/SubtreeMostFrequentLabelSums.hpp",
+    "aliases": [
+      "CF600E",
+      "Lomsat gelral",
+      "部分木 最頻色 和"
+    ]
+  },
+  {
+    "id": "proper-interval-crossing-network-is-a-tree",
+    "family": "transport",
+    "title": "区間の交差だけを辺とするグラフの木判定",
+    "problem": "端点の相異なる区間が与えられる。一方の端点だけが他方の内部にある二区間を結ぶと木になるかを求める。",
+    "result": "交差グラフが木なら true。",
+    "path": "daily/algorithm/ProperIntervalCrossingTree.hpp",
+    "aliases": [
+      "CF1278D",
+      "Set To Tree",
+      "弦交差グラフ 木判定"
+    ]
+  }
+]

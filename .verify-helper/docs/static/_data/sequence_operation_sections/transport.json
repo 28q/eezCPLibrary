@@ -152,7 +152,13 @@
       "subtree-credits-excluding-future-stations",
       "minimum-root-supply-with-switchable-square-branches",
       "tree-trips-by-repeated-exact-distance-jumps",
-      "minimum-leaf-width-subtree-intervals"
+      "minimum-leaf-width-subtree-intervals",
+      "tree-with-prescribed-root-height-and-diameter",
+      "two-tree-cuts-with-three-equal-signed-loads",
+      "root-path-gcd-with-one-omitted-station",
+      "sum-of-tree-path-label-ranges",
+      "tree-even-degree-vertex-erasure-order",
+      "subtree-most-frequent-label-sums"
     ]
   },
   {
@@ -218,7 +224,8 @@
       "parcel-pickup-delivery-tour",
       "two-bank-ferry-queue",
       "weight-limited-bridge-queue",
-      "two-traveler-piggyback"
+      "two-traveler-piggyback",
+      "meeting-hub-roundtrip-flight-window"
     ]
   },
   {
@@ -421,7 +428,9 @@
       "powered-city-count-after-line-removals",
       "simple-route-through-designated-middle-station",
       "weighted-link-edits-for-network-relabeling",
-      "insert-points-and-merge-all-closest-city-groups"
+      "insert-points-and-merge-all-closest-city-groups",
+      "unit-fare-raises-for-unique-unchanged-mst",
+      "proper-interval-crossing-network-is-a-tree"
     ]
   },
   {
@@ -577,7 +586,8 @@
       "descending-stops-with-turn-energy",
       "interchange-elevators-with-transfer-penalty",
       "oriented-segment-plotter-tour",
-      "fastest-feasible-slalom-equipment"
+      "fastest-feasible-slalom-equipment",
+      "alternating-jump-toll-profile-by-first-step"
     ]
   }
 ]
