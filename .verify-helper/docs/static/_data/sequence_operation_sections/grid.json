@@ -46,7 +46,9 @@
       "binary-retiling-cost",
       "zero-line-snapshot",
       "binary-row-value-flip-plan",
-      "priority-color-flood"
+      "priority-color-flood",
+      "repeating-frame-palette",
+      "target-color-flood-five"
     ]
   },
   {
@@ -216,7 +218,10 @@
       "edge-warning-explorers",
       "two-port-street-route",
       "south-east-jump-gain",
-      "max-coordinate-steps"
+      "max-coordinate-steps",
+      "nth-toggling-grid-walk",
+      "alternating-foot-cliff",
+      "relative-turn-override-route"
     ]
   },
   {
@@ -410,7 +415,9 @@
       "chebyshev-sensor-tiling",
       "boundary-point-dispersion",
       "integer-disk-union-rows",
-      "batch-rectangle-coverage-depth"
+      "batch-rectangle-coverage-depth",
+      "edge-attached-square-artwork",
+      "stacked-piece-mass-audit"
     ]
   },
   {
@@ -488,7 +495,9 @@
       "cyclic-dominance-rounds",
       "palace-general-escapes",
       "knight-keypad-word-counts",
-      "rook-bishop-queen-capture"
+      "rook-bishop-queen-capture",
+      "unstack-and-pile-cubes",
+      "horizontal-run-fall-score"
     ]
   },
   {
@@ -564,7 +573,8 @@
       "budgeted-monotone-prize",
       "empty-point-frame",
       "k-smallest-row-selections",
-      "minimum-row-choice-or"
+      "minimum-row-choice-or",
+      "max-monotone-decimal-word"
     ]
   },
   {
