@@ -115,7 +115,8 @@
       "synchronous-pivot-block-swap-sort-two-permutations",
       "equal-length-equal-sum-binary-block-swap-plan",
       "equal-sum-variable-length-binary-block-swap-plan",
-      "bounded-segment-reversal-permutation-sort-plan"
+      "bounded-segment-reversal-permutation-sort-plan",
+      "fewest-top-pile-swaps-to-group-card-ranks"
     ]
   },
   {
@@ -163,7 +164,11 @@
       "prefix-records-to-tail-sort-rounds",
       "extract-repeated-prefix-record-increasing-piles",
       "array-after-fixed-forward-bubble-rounds",
-      "first-hit-target-under-permutation-and-inverse-powers"
+      "first-hit-target-under-permutation-and-inverse-powers",
+      "two-cursors-simultaneous-ring-selection",
+      "ring-replacement-survivor-position",
+      "split-hand-circular-last-player",
+      "stable-lower-middle-quicksort-extreme-pivots"
     ]
   },
   {
@@ -281,7 +286,9 @@
       "lex-max-stack-sortable-prefix-completion",
       "recover-permutation-from-unordered-sorted-ending-segments",
       "lex-min-permutation-from-gap-guarded-predecessor-counts",
-      "permutation-from-greedy-unused-larger-position-code"
+      "permutation-from-greedy-unused-larger-position-code",
+      "ranked-circular-reveal-deck",
+      "positive-two-feature-ranking-weights"
     ]
   },
   {
@@ -390,7 +397,9 @@
       "permutation-lex-rank-and-unrank-uint64",
       "count-derangements-completing-partial-permutation",
       "expected-inversions-after-repeated-random-reversals",
-      "expected-inversions-after-depth-limited-mergesort"
+      "expected-inversions-after-depth-limited-mergesort",
+      "pure-iterated-subset-rank-count",
+      "square-sum-of-sortable-chunk-counts"
     ]
   },
   {
@@ -467,7 +476,8 @@
       "longest-common-subsequence-of-many-permutations",
       "shortest-path-by-subarray-endpoint-extrema",
       "minimum-inversions-of-reordering-with-bounded-global-drops",
-      "minimum-weight-cyclic-permutation-order-relative-to-permutation"
+      "minimum-weight-cyclic-permutation-order-relative-to-permutation",
+      "optimal-freeze-and-random-shuffle-expectation"
     ]
   }
 ]
