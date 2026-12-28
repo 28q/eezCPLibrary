@@ -1,0 +1,352 @@
+[
+  {
+    "id": "binary-search-hit-count-histogram-after-one-swap",
+    "family": "perm",
+    "title": "一交換した昇順列で二分探索が成功する値数分布",
+    "problem": "長さNの恒等置換の全位置対(i,j)をそれぞれ1回交換した列を考える。各列で普通の中点二分探索が成功する値がK個である位置対数をK=0,…,Nについて求める。",
+    "result": "成功値数別の64bitヒストグラム。N≤10^7。",
+    "path": "daily/algorithm/PermutationSearchAndRankCounts.hpp",
+    "anchor": "binary-search-hit-count-histogram-after-one-swap",
+    "aliases": [
+      "binary search with one swap successful target histogram balanced search tree",
+      "二分探索 一交換 成功数 ヒストグラム",
+      "CF2203F"
+    ]
+  },
+  {
+    "id": "count-permutations-with-prefix-bubble-round-distributions",
+    "family": "perm",
+    "title": "各接頭辞のバブル整列回数分布制約を満たす置換数",
+    "problem": "置換の各非空接頭辞を左から右の隣接逆転交換反復で整列する必要掃引数を考える。各(k,l,r)制約が掃引数≤kの接頭辞数を[l,r]に制限するとき、全条件を満たす置換を数える。",
+    "result": "個数 mod 998244353。N≤3,000,000、M≤3000。",
+    "path": "daily/algorithm/PermutationSearchAndRankCounts.hpp",
+    "anchor": "count-permutations-with-prefix-bubble-round-distributions",
+    "aliases": [
+      "prefix bubble sort rounds count constrained histogram intervals permutations",
+      "接頭辞 バブル 掃引回数 分布 制約 個数",
+      "CF2146F"
+    ]
+  },
+  {
+    "id": "add-lexicographic-permutation-ranks-mod-factorial",
+    "family": "perm",
+    "title": "置換の辞書順位和を法N!で返す置換",
+    "problem": "同じ長さの置換P,Qの0始まり辞書順順位を足し、法N!で剰余を取った順位の置換を求める。",
+    "result": "辞書順位和を表す長さNの置換。巨大階乗の整数表現は不要。",
+    "path": "daily/algorithm/PermutationSearchAndRankCounts.hpp",
+    "anchor": "add-lexicographic-permutation-ranks-mod-factorial",
+    "aliases": [
+      "permutation summation lexicographic ordinal factoradic addition modulo factorial",
+      "置換 辞書順位 和 階乗進法 法N階乗",
+      "CF501D"
+    ]
+  },
+  {
+    "id": "sum-inversions-over-lex-prefix-permutations",
+    "family": "perm",
+    "title": "辞書順閾値以下の全置換転倒数総和",
+    "problem": "指定置換Pを辞書順で超えないすべての長さN置換の転倒数を求め、その総和を計算する。",
+    "result": "総和 mod 10^9+7。",
+    "path": "daily/algorithm/PermutationSearchAndRankCounts.hpp",
+    "anchor": "sum-inversions-over-lex-prefix-permutations",
+    "aliases": [
+      "sum inversions of all permutations lexicographically at most given permutation",
+      "辞書順 以下 全置換 転倒数 総和",
+      "CF396D"
+    ]
+  },
+  {
+    "id": "count-paired-partial-permutation-completions-by-swap-distance",
+    "family": "perm",
+    "title": "二つの部分置換補完の任意交換距離分布",
+    "problem": "2本の部分置換P,Q（−1は未指定）の全補完対に対し、PからQへの無制限の任意二点交換による最少手数がちょうどkとなる対の個数を全kについて求める。",
+    "result": "各k=0,…,N−1の個数 mod 998244353。N≤400。",
+    "path": "daily/algorithm/PermutationSearchAndRankCounts.hpp",
+    "anchor": "count-paired-partial-permutation-completions-by-swap-distance",
+    "aliases": [
+      "complete two permutations distribution transposition distance cycles partial matching polynomial",
+      "部分置換 二列 補完 任意交換距離 サイクル 個数",
+      "CF715E"
+    ]
+  },
+  {
+    "id": "count-permutations-by-unit-position-displacements",
+    "family": "perm",
+    "title": "位置値の絶対差1となる個数別置換数",
+    "problem": "長さNの置換について、位置と値の絶対差が1になる位置数k別に置換個数を求める。",
+    "result": "k=0,…,Nの個数 mod 10^9+7。N≤4000。",
+    "path": "daily/algorithm/PermutationSearchAndRankCounts.hpp",
+    "anchor": "count-permutations-by-unit-position-displacements",
+    "aliases": [
+      "positions in permutations exact unit displacement counts rook polynomial",
+      "位置 値 絶対差1 個数別 置換 rook",
+      "CF285E"
+    ]
+  },
+  {
+    "id": "recover-permutation-from-unordered-sorted-ending-segments",
+    "family": "perm",
+    "title": "各末端一つの未順序な値集合列から順列構成",
+    "problem": "未知置換の各右端r=1,…,N−1に対し、rで終わる長さ2以上の区間の値集合が1つ与えられる。これらN−1集合の順序は不明。整合する置換を求める。",
+    "result": "置換または nullopt。N≤400。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "recover-permutation-from-unordered-sorted-ending-segments",
+    "aliases": [
+      "restore permutation sorted segments one ending at each position sets",
+      "区間集合 各右端 未順序 置換 復元",
+      "CF1343F"
+    ]
+  },
+  {
+    "id": "column-swap-plan-to-equalize-two-multisets",
+    "family": "perm",
+    "title": "対応位置swapで二列の多重集合を一致",
+    "problem": "同長整数列A,Bに対し、各添字でA[i],B[i]を高々1回交換できる。最終2列の多重集合が同じになる交換添字を求める。",
+    "result": "交換添字列または nullopt。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "column-swap-plan-to-equalize-two-multisets",
+    "aliases": [
+      "swap to rearrange column swaps same multiset Euler orientation",
+      "対応位置 交換 二列 多重集合 一致",
+      "CF2192E"
+    ]
+  },
+  {
+    "id": "lex-min-permutation-with-prescribed-lis",
+    "family": "perm",
+    "title": "指定増加列を最長増加部分列に持つ辞書最小置換",
+    "problem": "Nおよび狭義増加する相異ラベル列Aが与えられる。Aが長さ最大の増加部分列となる置換のうち辞書順最小を求める。",
+    "result": "辞書順最小置換。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "lex-min-permutation-with-prescribed-lis",
+    "aliases": [
+      "LIS to original sequence lexicographically smallest fixed LIS permutation",
+      "指定 LIS 最長増加部分列 辞書最小 置換",
+      "ARC125C"
+    ]
+  },
+  {
+    "id": "prefix-records-to-tail-sort-rounds",
+    "family": "perm",
+    "title": "接頭最大更新値をまとめて末尾へ移す整列回数",
+    "problem": "置換Pから各回で左からの更新最大値を全て取り出し、相対順を保って末尾へ付ける。恒等置換になるまでの回数を求める。",
+    "result": "必要反復数。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "prefix-records-to-tail-sort-rounds",
+    "aliases": [
+      "strange sorting move prefix record highs to tail count rounds",
+      "接頭最大 更新値 末尾 移動 整列 回数",
+      "AGC014F"
+    ]
+  },
+  {
+    "id": "equal-length-equal-sum-binary-block-swap-plan",
+    "family": "perm",
+    "title": "同長同和二区間交換で二値列一致",
+    "problem": "同長二値列A,Bに対し、長さも1の個数も等しい重ならない二区間を交換する。高々N/2回でAをBにする手順を求める。",
+    "result": "半開区間(l,m,r,s)を並べた交換列または nullopt。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "equal-length-equal-sum-binary-block-swap-plan",
+    "aliases": [
+      "swap equal length and sum binary blocks same length inversion invariant plan",
+      "二値 同長 同和 区間交換 転倒数 操作",
+      "AGC074B"
+    ]
+  },
+  {
+    "id": "equal-sum-variable-length-binary-block-swap-plan",
+    "family": "perm",
+    "title": "同和異長可二区間交換で二値列一致",
+    "problem": "同長二値列A,Bに対し、1の個数だけ等しい重ならない二区間（長さは自由）を交換する。AをBにする手順を求める。",
+    "result": "半開区間(l,m,r,s)の交換列または nullopt。異長交換を許す。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "equal-sum-variable-length-binary-block-swap-plan",
+    "aliases": [
+      "swap equal sum different length binary segments reachability constructive",
+      "二値 同和 異長 区間交換 到達 手順",
+      "ARC203B"
+    ]
+  },
+  {
+    "id": "construct-permutation-by-early-stop-mergesort-call-count",
+    "family": "perm",
+    "title": "整列済み区間停止merge sort呼出回数指定置換",
+    "problem": "長さNの置換に対し、区間が整列済みなら再帰をせず、それ以外なら中点で二分して両側を再帰整列するmerge sortを適用する。関数呼出総数がKになる置換を求める。",
+    "result": "置換または nullopt（不可能な呼出数）。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "construct-permutation-by-early-stop-mergesort-call-count",
+    "aliases": [
+      "mergesort early stopping exact recursive calls permutation construction",
+      "マージソート 早期停止 再帰呼出 回数 置換",
+      "CF873D"
+    ]
+  },
+  {
+    "id": "lex-min-permutation-by-minimum-point-replacements",
+    "family": "perm",
+    "title": "最少一点代入で辞書最小の標準置換",
+    "problem": "0,…,N−1の値を持つ重複可能な長さN列Aに対し、任意一点を任意未使用値へ置換して標準置換化する。変更回数最少かつ辞書順最小を求める。",
+    "result": "最少置換回数と辞書順最小の置換。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "lex-min-permutation-by-minimum-point-replacements",
+    "aliases": [
+      "make a permutation minimum changes lexicographic minimum missing duplicate labels",
+      "置換化 一点代入 最少 変更 辞書最小",
+      "CF864D"
+    ]
+  },
+  {
+    "id": "extract-repeated-prefix-record-increasing-piles",
+    "family": "perm",
+    "title": "未使用列から接頭最大更新を取り去る全反復群",
+    "problem": "整数列Aを左から見て、その時点の未使用値のうち更新最大を出現順に取り去る。未使用がなくなるまで反復し、各反復で取り去った列を全て求める。",
+    "result": "反復順の狭義増加列の配列（同値は同じ反復で続けて取らない）。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "extract-repeated-prefix-record-increasing-piles",
+    "aliases": [
+      "preparing merge sort repeated prefix records increasing piles",
+      "未使用 接頭最大 抽出 反復 増加列",
+      "CF847B"
+    ]
+  },
+  {
+    "id": "kth-self-standard-cycle-flattened-permutation",
+    "family": "perm",
+    "title": "標準サイクル表記平坦化で自身となるK番目置換",
+    "problem": "置換の各サイクルを最大値先頭に回転し、各サイクルを最大値の昇順に並べて連結すると元置換そのものとなる置換を考える。辞書順K番目の置換を求める。",
+    "result": "置換または nullopt。Kは1始まりuint64順位。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "kth-self-standard-cycle-flattened-permutation",
+    "aliases": [
+      "Kyoya permutation fixed points standard cycle flatten kth lexicographic",
+      "標準 サイクル表記 平坦化 自身 K番目 置換",
+      "CF553B"
+    ]
+  },
+  {
+    "id": "lex-minimum-swap-plan-for-exact-sort-distance",
+    "family": "perm",
+    "title": "任意交換整列距離を指定値へ変える最少辞書手順",
+    "problem": "置換Pと目標Mが与えられる。無制限の任意二点交換による恒等置換への最小手数がMとなる別置換へ変換する。最少変換手数とその中で辞書順最小の交換列を求める。",
+    "result": "交換対の列。N≤10000。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "lex-minimum-swap-plan-for-exact-sort-distance",
+    "aliases": [
+      "Valera swaps exact distance to identity lexicographically least shortest swap sequence",
+      "任意交換 整列距離 指定 最少 辞書最小",
+      "CF441D"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-given-gcd-aligned-count",
+    "family": "perm",
+    "title": "位置と値のGCD>1の個数指定置換構成",
+    "problem": "1,…,N の置換で、位置iと値P_iの最大公約数が1より大きい位置がちょうどK個になる配置を求める。",
+    "result": "置換（返却値0始まり）または nullopt。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "construct-permutation-with-given-gcd-aligned-count",
+    "aliases": [
+      "beautiful permutation exact gcd index value greater than one k good positions",
+      "位置 値 GCD 個数指定 置換 構成",
+      "CF361B"
+    ]
+  },
+  {
+    "id": "lex-min-permutation-from-gap-guarded-predecessor-counts",
+    "family": "perm",
+    "title": "一定値差以上の先行数から辞書最小置換復元",
+    "problem": "各値xに対して、それより前に出現し値がx+K以上の要素数が指定される。満たす長さNの置換で辞書順最小を求める。",
+    "result": "辞書順最小置換または nullopt。K>0、N≤10000。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "lex-min-permutation-from-gap-guarded-predecessor-counts",
+    "aliases": [
+      "restore permutation gap threshold greater predecessor counts lex minimum",
+      "置換 値差 閾値 先行数 辞書最小 復元",
+      "CF67B"
+    ]
+  },
+  {
+    "id": "construct-and-constrained-derangements",
+    "family": "perm",
+    "title": "各位置とのANDが零/非零になる攪乱置換",
+    "problem": "1,…,Nの固定点がない置換で、全位置iのビットAND i&P_iが0となる置換と、全位置で非0となる置換をそれぞれ構成する。",
+    "result": "zero,nonzero の各 optional<置換>。値1始まり。",
+    "path": "daily/algorithm/PermutationExactReordering.hpp",
+    "anchor": "construct-and-constrained-derangements",
+    "aliases": [
+      "AND permutations disjoint bits intersect bits derangement construction",
+      "AND 攪乱順列 全位置 零 非零 構成",
+      "CF909F"
+    ]
+  },
+  {
+    "id": "minimum-sort-cost-by-nondecreasing-adjacent-edge-prices",
+    "family": "perm",
+    "title": "非減少の境界価格付き隣接交換で整列最少費用",
+    "problem": "整数列Aと、各隣接位置間の非負・非減少価格Cが与えられる。隣接交換のたびその位置間価格を払い、Aを非減少整列する最少費用を求める。",
+    "result": "最少費用（uint64、溢れは例外）。",
+    "path": "daily/algorithm/PermutationSwapCostProfiles.hpp",
+    "anchor": "minimum-sort-cost-by-nondecreasing-adjacent-edge-prices",
+    "aliases": [
+      "minimum cost sort increasing adjacent boundary position prices",
+      "非減少 境界価格 隣接交換 整列 費用",
+      "ARC194B"
+    ]
+  },
+  {
+    "id": "infinite-identity-finite-swap-inversion-count",
+    "family": "perm",
+    "title": "無限恒等列の有限位置交換後の転倒数",
+    "problem": "1,2,…という無限恒等列上で有限個の位置交換を実行した後の転倒数を求める。",
+    "result": "64bit転倒数、溢れは例外。交換位置1始まりuint64。",
+    "path": "daily/algorithm/PermutationSwapCostProfiles.hpp",
+    "anchor": "infinite-identity-finite-swap-inversion-count",
+    "aliases": [
+      "infinite inversions finite swaps coordinate compression untouched positions",
+      "無限 恒等列 位置交換 転倒数 座標圧縮",
+      "CF540E"
+    ]
+  },
+  {
+    "id": "maximum-subarray-sum-after-bounded-arbitrary-swaps",
+    "family": "perm",
+    "title": "高々K任意位置交換で最大区間和を最大化",
+    "problem": "整数列Aの任意二位置交換を高々K回行った後、非空連続区間の最大和として到達可能な最大値を求める。",
+    "result": "最大区間和（64bit）。N≤600。",
+    "path": "daily/algorithm/PermutationSwapCostProfiles.hpp",
+    "anchor": "maximum-subarray-sum-after-bounded-arbitrary-swaps",
+    "aliases": [
+      "maximum subarray sum after at most K arbitrary swaps",
+      "高々K 任意交換 最大区間和 最大化",
+      "CF425A"
+    ]
+  },
+  {
+    "id": "minimum-signed-array-inversions-with-equal-magnitudes",
+    "family": "perm",
+    "title": "絶対値重複を許す符号反転で転倒数最少",
+    "problem": "任意整数列Aに対し、任意の項を−1倍できる。符号変更後の転倒数最小と達成列を求める（同じ絶対値、0も可）。",
+    "result": "最小転倒数と符号を決めた64bit列。N≤5000。",
+    "path": "daily/algorithm/PermutationSwapCostProfiles.hpp",
+    "anchor": "minimum-signed-array-inversions-with-equal-magnitudes",
+    "aliases": [
+      "Jeff permutation minimize inversions sign flip equal magnitudes duplicate zero DP",
+      "符号反転 転倒数 最小 等絶対値 グループDP",
+      "CF351E"
+    ]
+  },
+  {
+    "id": "count-middle-excisions-under-inversion-budget",
+    "family": "perm",
+    "title": "中間除去後転倒予算内となる両端組数",
+    "problem": "整数列Aについて、非空接頭辞[0,l+1)と非空接尾辞[r,N)（l<r）だけを残す。残り列の転倒数がK以下となる(l,r)の個数を求める。中間除去が空でもよい。",
+    "result": "個数（64bit）。",
+    "path": "daily/algorithm/PermutationSwapCostProfiles.hpp",
+    "anchor": "count-middle-excisions-under-inversion-budget",
+    "aliases": [
+      "middle deletion prefix suffix inversion budget count pairs two pointers",
+      "中間除去 接頭辞 接尾辞 転倒数 予算 端点組",
+      "CF220E"
+    ]
+  }
+]

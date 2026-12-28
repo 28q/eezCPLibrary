@@ -26,7 +26,8 @@
       "minimum-adjacent-swaps-to-mountain-order",
       "minimum-two-row-adjacent-swaps-for-lex-comparison",
       "minimum-adjacent-swaps-to-break-bounded-subsequence",
-      "minimum-different-color-adjacent-swap-cost-to-sort"
+      "minimum-different-color-adjacent-swap-cost-to-sort",
+      "minimum-sort-cost-by-nondecreasing-adjacent-edge-prices"
     ]
   },
   {
@@ -72,7 +73,10 @@
       "least-permutation-by-coupled-quartet-swaps",
       "sort-two-rows-by-crossed-double-column-swaps",
       "minimum-synchronous-value-fixing-two-permutations",
-      "sort-by-each-original-inversion-position-swap"
+      "sort-by-each-original-inversion-position-swap",
+      "lex-minimum-swap-plan-for-exact-sort-distance",
+      "recover-forest-swap-execution-order",
+      "all-position-pair-swaps-once-return-plan"
     ]
   },
   {
@@ -108,7 +112,10 @@
       "maximum-endpoint-difference-after-one-segment-rotation",
       "least-worst-permutation-block-division",
       "minimum-single-item-tail-moves-for-contiguous-colors",
-      "synchronous-pivot-block-swap-sort-two-permutations"
+      "synchronous-pivot-block-swap-sort-two-permutations",
+      "equal-length-equal-sum-binary-block-swap-plan",
+      "equal-sum-variable-length-binary-block-swap-plan",
+      "bounded-segment-reversal-permutation-sort-plan"
     ]
   },
   {
@@ -152,7 +159,11 @@
       "lexicographic-permutation-advance-range-sum",
       "xor-index-point-update-range-sum",
       "dynamic-inversion-code-permutation-rank",
-      "minimum-sort-around-excluded-pivot"
+      "minimum-sort-around-excluded-pivot",
+      "prefix-records-to-tail-sort-rounds",
+      "extract-repeated-prefix-record-increasing-piles",
+      "array-after-fixed-forward-bubble-rounds",
+      "first-hit-target-under-permutation-and-inverse-powers"
     ]
   },
   {
@@ -173,7 +184,11 @@
       "longest-initial-label-double-identical-permutation",
       "sort-by-rightward-three-index-difference-assignment",
       "parity-pair-copy-sort-plan",
-      "possible-ranks-from-pairwise-rank-differences"
+      "possible-ranks-from-pairwise-rank-differences",
+      "column-swap-plan-to-equalize-two-multisets",
+      "lex-min-permutation-by-minimum-point-replacements",
+      "construct-third-permutation-avoiding-two-position-labels",
+      "minimum-modulo-conversion-to-standard-permutation"
     ]
   },
   {
@@ -216,7 +231,17 @@
       "arrange-by-nondecreasing-neighbor-absolute-differences",
       "permutation-with-few-pairwise-coprime-triples",
       "construct-permutation-with-two-allowed-cycle-lengths",
-      "construct-longest-xor-step-gray-permutation"
+      "construct-longest-xor-step-gray-permutation",
+      "lex-min-permutation-with-prescribed-lis",
+      "construct-permutation-by-early-stop-mergesort-call-count",
+      "construct-permutation-with-given-gcd-aligned-count",
+      "construct-and-constrained-derangements",
+      "construct-permutation-with-prime-position-value-sums",
+      "lex-min-beautiful-permutation-without-unit-adjacent-gaps",
+      "construct-permutation-with-exact-lis-lds-lengths",
+      "construct-permutation-with-exact-manhattan-displacement",
+      "construct-modular-sum-permutation-triple",
+      "construct-nonzero-array-permuted-by-neighbor-sums"
     ]
   },
   {
@@ -253,7 +278,10 @@
       "recover-permutation-from-last-opposite-threshold-pointers",
       "count-permutations-from-recursive-split-maxima",
       "permutation-from-complete-pair-order-matrix",
-      "lex-max-stack-sortable-prefix-completion"
+      "lex-max-stack-sortable-prefix-completion",
+      "recover-permutation-from-unordered-sorted-ending-segments",
+      "lex-min-permutation-from-gap-guarded-predecessor-counts",
+      "permutation-from-greedy-unused-larger-position-code"
     ]
   },
   {
@@ -347,7 +375,22 @@
       "count-ordered-one-position-swap-matchings-for-binary-target",
       "count-standard-permutation-subarrays",
       "count-permutation-segments-with-endpoint-sum-maximum",
-      "geometric-scaling-increasing-window-count-profile"
+      "geometric-scaling-increasing-window-count-profile",
+      "binary-search-hit-count-histogram-after-one-swap",
+      "count-permutations-with-prefix-bubble-round-distributions",
+      "add-lexicographic-permutation-ranks-mod-factorial",
+      "sum-inversions-over-lex-prefix-permutations",
+      "count-paired-partial-permutation-completions-by-swap-distance",
+      "count-permutations-by-unit-position-displacements",
+      "kth-self-standard-cycle-flattened-permutation",
+      "infinite-identity-finite-swap-inversion-count",
+      "count-middle-excisions-under-inversion-budget",
+      "count-beautiful-permutations-without-unit-adjacent-gaps",
+      "permutation-positive-return-rounds-modulo",
+      "permutation-lex-rank-and-unrank-uint64",
+      "count-derangements-completing-partial-permutation",
+      "expected-inversions-after-repeated-random-reversals",
+      "expected-inversions-after-depth-limited-mergesort"
     ]
   },
   {
@@ -417,7 +460,14 @@
       "minimum-binary-sort-cost-with-cheap-adjacent-swap",
       "ascending-versus-descending-unlock-permutation-game",
       "maximize-alternating-and-or-permutation-fold",
-      "maximum-matches-after-forced-forward-swaps"
+      "maximum-matches-after-forced-forward-swaps",
+      "maximum-subarray-sum-after-bounded-arbitrary-swaps",
+      "minimum-signed-array-inversions-with-equal-magnitudes",
+      "maximum-signed-division-index-permutation-weight",
+      "longest-common-subsequence-of-many-permutations",
+      "shortest-path-by-subarray-endpoint-extrema",
+      "minimum-inversions-of-reordering-with-bounded-global-drops",
+      "minimum-weight-cyclic-permutation-order-relative-to-permutation"
     ]
   }
 ]

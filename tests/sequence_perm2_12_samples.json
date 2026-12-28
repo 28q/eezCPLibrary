@@ -1,0 +1,295 @@
+{
+  "CF1682E": {
+    "source": "https://codeforces.com/problemset/problem/1682/E",
+    "cases": [
+      [
+        "4 3\n2 3 4 1\n1 4\n2 1\n1 3",
+        "YES"
+      ],
+      [
+        "6 4\n6 5 1 3 2 4\n3 1\n2 5\n6 3\n6 4",
+        "YES"
+      ]
+    ]
+  },
+  "CF798E": {
+    "source": "https://codeforces.com/problemset/problem/798/E",
+    "cases": [
+      [
+        "6\n2 -1 1 5 -1 4",
+        "YES"
+      ],
+      [
+        "8\n2 -1 4 -1 6 -1 8 -1",
+        "YES"
+      ]
+    ]
+  },
+  "CF251B": {
+    "source": "https://codeforces.com/problemset/problem/251/B",
+    "cases": [
+      [
+        "4 1\n2 3 4 1\n1 2 3 4",
+        "NO"
+      ],
+      [
+        "4 1\n4 3 1 2\n3 4 2 1",
+        "YES"
+      ],
+      [
+        "4 3\n4 3 1 2\n3 4 2 1",
+        "YES"
+      ],
+      [
+        "4 2\n4 3 1 2\n2 1 4 3",
+        "YES"
+      ],
+      [
+        "4 1\n4 3 1 2\n2 1 4 3",
+        "NO"
+      ]
+    ]
+  },
+  "CF804E": {
+    "source": "https://codeforces.com/problemset/problem/804/E",
+    "cases": [
+      [
+        "3",
+        "NO"
+      ],
+      [
+        "1",
+        "YES"
+      ]
+    ]
+  },
+  "CF340E": {
+    "source": "https://codeforces.com/problemset/problem/340/E",
+    "cases": [
+      [
+        "5\n-1 -1 4 3 -1",
+        "2"
+      ]
+    ]
+  },
+  "CF463D": {
+    "source": "https://codeforces.com/problemset/problem/463/D",
+    "cases": [
+      [
+        "4 3\n1 4 2 3\n4 1 2 3\n1 2 4 3",
+        "3"
+      ]
+    ]
+  },
+  "CF513G2": {
+    "source": "https://codeforces.com/problemset/problem/513/G2",
+    "cases": [
+      [
+        "3 1\n1 2 3",
+        "0.83333333"
+      ],
+      [
+        "3 4\n1 3 2",
+        "1.45833333"
+      ]
+    ]
+  },
+  "CF1696D": {
+    "source": "https://codeforces.com/problemset/problem/1696/D",
+    "cases": [
+      [
+        "5\n1\n1\n2\n1 2\n5\n1 4 2 3 5\n5\n2 1 5 3 4\n10\n7 4 8 1 6 10 3 5 2 9",
+        "0\n1\n1\n4\n6"
+      ]
+    ]
+  },
+  "CF1918G": {
+    "source": "https://codeforces.com/problemset/problem/1918/G",
+    "cases": [
+      [
+        "4",
+        "YES"
+      ],
+      [
+        "5",
+        "NO"
+      ]
+    ]
+  },
+  "CF1978C": {
+    "source": "https://codeforces.com/problemset/problem/1978/C",
+    "cases": [
+      [
+        "8\n3 4\n4 5\n7 0\n1 1000000000000\n8 14\n112 777\n5 12\n5 2",
+        "YES\nNO\nYES\nNO\nYES\nNO\nYES\nYES"
+      ]
+    ]
+  },
+  "CF1872D": {
+    "source": "https://codeforces.com/problemset/problem/1872/D",
+    "cases": [
+      [
+        "8\n7 2 3\n12 6 3\n9 1 9\n2 2 2\n100 20 50\n24 4 6\n1000000000 5575 25450\n4 4 1",
+        "12\n-3\n44\n0\n393\n87\n179179179436104\n-6"
+      ]
+    ]
+  },
+  "CF1730F": {
+    "source": "https://codeforces.com/problemset/problem/1730/F",
+    "cases": [
+      [
+        "1 1\n1",
+        "0"
+      ],
+      [
+        "3 1\n2 3 1",
+        "1"
+      ],
+      [
+        "5 2\n5 4 3 2 1",
+        "6"
+      ],
+      [
+        "10 3\n5 8 6 10 2 7 4 1 9 3",
+        "18"
+      ]
+    ]
+  },
+  "CF1685D1": {
+    "source": "https://codeforces.com/problemset/problem/1685/D1",
+    "cases": [
+      [
+        "3\n2\n2 1\n4\n2 3 1 4\n5\n5 4 3 2 1",
+        "0\n2\n4"
+      ]
+    ]
+  },
+  "CF1081G": {
+    "source": "https://codeforces.com/problemset/problem/1081/G",
+    "cases": [
+      [
+        "3 1 998244353",
+        "499122178"
+      ],
+      [
+        "3 2 998244353",
+        "665496236"
+      ],
+      [
+        "9 3 998244353",
+        "449209967"
+      ],
+      [
+        "9 4 998244353",
+        "665496237"
+      ]
+    ]
+  },
+  "CF303A": {
+    "source": "https://codeforces.com/problemset/problem/303/A",
+    "cases": [
+      [
+        "5",
+        "YES"
+      ],
+      [
+        "2",
+        "NO"
+      ]
+    ]
+  },
+  "CF1617C": {
+    "source": "https://codeforces.com/problemset/problem/1617/C",
+    "cases": [
+      [
+        "4\n2\n1 7\n3\n1 5 4\n4\n12345678 87654321 20211218 23571113\n9\n1 2 3 4 18 19 5 6 7",
+        "1\n-1\n4\n2"
+      ]
+    ]
+  },
+  "CSES3152": {
+    "source": "https://cses.fi/problemset/task/3152/",
+    "cases": [
+      [
+        "5 2\n3 2 4 1 4",
+        "2 1 3 4 4"
+      ]
+    ]
+  },
+  "CSES3422": {
+    "source": "https://cses.fi/problemset/task/3422/",
+    "cases": [
+      [
+        "5\n1 3 2 5 4\n4 1 3 2 5",
+        "YES"
+      ]
+    ]
+  },
+  "CSES3423": {
+    "source": "https://cses.fi/problemset/task/3423/",
+    "cases": [
+      [
+        "5",
+        "YES"
+      ]
+    ]
+  },
+  "CSES3175": {
+    "source": "https://cses.fi/problemset/task/3175/",
+    "cases": [
+      [
+        "5",
+        "1 3 5 2 4"
+      ],
+      [
+        "3",
+        "NO SOLUTION"
+      ]
+    ]
+  },
+  "CSES1075": {
+    "source": "https://cses.fi/problemset/task/1075/",
+    "cases": [
+      [
+        "5",
+        "14"
+      ]
+    ]
+  },
+  "CSES3398": {
+    "source": "https://cses.fi/problemset/task/3398/",
+    "cases": [
+      [
+        "8\n5 3 2 6 4 1 8 7",
+        "4"
+      ]
+    ]
+  },
+  "CSES3397": {
+    "source": "https://cses.fi/problemset/task/3397/",
+    "cases": [
+      [
+        "6\n1 4 1\n1 4 2\n2 4 1 2 3 4\n2 4 1 2 4 3\n1 5 42\n2 5 2 4 5 3 1",
+        "1 2 3 4\n1 2 4 3\n1\n2\n2 4 5 3 1\n42"
+      ]
+    ]
+  },
+  "CSES2215": {
+    "source": "https://cses.fi/problemset/task/2215/",
+    "cases": [
+      [
+        "3\n5 3\n5 2\n7 7",
+        "YES\nNO\nYES"
+      ]
+    ]
+  },
+  "CSES2075": {
+    "source": "https://cses.fi/problemset/task/2075/",
+    "cases": [
+      [
+        "4\n2 3 1 4",
+        "YES"
+      ]
+    ]
+  }
+}
