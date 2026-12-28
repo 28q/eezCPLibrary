@@ -1,0 +1,93 @@
+[
+  {
+    "id": "alternating-sum-capped-product",
+    "family": "range",
+    "title": "指定交互和の非空部分列の積を上限内で最大化する",
+    "problem": "非負整数列から非空部分列を選び、先頭からの交互和が指定値となり、かつ各項の積が上限以下となる最大積を求める。",
+    "result": "達成不能は nullopt。値と上限は非負、総和の2倍と上限+2は int 内。",
+    "path": "daily/algorithm/AlternatingSumCappedProduct.hpp",
+    "aliases": [
+      "LC3509",
+      "alternating sum capped product",
+      "交互和と積上限"
+    ]
+  },
+  {
+    "id": "minimax-block-xor-cuts",
+    "family": "range",
+    "title": "指定本数に分割してブロック XOR の最大を最小化する",
+    "problem": "32ビット非負整数列をちょうど $K$ 個の非空連続区間に分け、各区間の XOR の最大を最小化する。",
+    "result": "最適値 peak と各半開右端 ends。分割不能は nullopt、空列の0分割は最大0。",
+    "path": "daily/algorithm/MinimaxBlockXorCuts.hpp",
+    "aliases": [
+      "LC3599",
+      "Partition Array to Minimize XOR",
+      "分割最小最大XOR"
+    ]
+  },
+  {
+    "id": "largest-window-spread-intervals",
+    "family": "range",
+    "title": "区間の最大値と最小値の差が大きい順に上位を列挙する",
+    "problem": "整数列の非空区間を最大値と最小値の差で順位づけし、同じ区間を二度選ばず上位 $K$ 個を返す。",
+    "result": "幅 spread、左端 left、半開右端 end の列。重なり可。同点順は任意、全区間数を超える要求は全て返す。",
+    "path": "daily/algorithm/LargestWindowSpreadIntervals.hpp",
+    "aliases": [
+      "LC3691",
+      "Maximum Total Subarray Value II",
+      "上位区間幅"
+    ]
+  },
+  {
+    "id": "capped-subset-target-profile",
+    "family": "range",
+    "title": "値を切り詰める全上限について目標部分集合和を判定する",
+    "problem": "非負整数列の各要素を $\\min(A_i,x)$ に置き換える。各 $x=1,\\ldots,N$ について部分集合和を $K$ にできるか判定する。",
+    "result": "戻り列[x−1]が上限 x の真偽。K は非負、空集合も許す。",
+    "path": "daily/algorithm/CappedSubsetTargetProfile.hpp",
+    "aliases": [
+      "LC3685",
+      "Subsequence Sum After Capping Elements",
+      "一括上限部分和"
+    ]
+  },
+  {
+    "id": "equal-endpoints-interior-sums",
+    "family": "range",
+    "title": "両端が内部和に等しい区間を右端別に数える",
+    "problem": "符号つき整数列に対し、長さ3以上で両端値がともに内部の和に等しい区間を数える。",
+    "result": "各右端で終わる該当区間数を返す。負値・0を許す。",
+    "path": "daily/algorithm/EqualEndpointsInteriorSums.hpp",
+    "aliases": [
+      "LC3728",
+      "Stable Subarrays With Equal Boundary and Interior Sum",
+      "端点と内部和"
+    ]
+  },
+  {
+    "id": "strict-bowl-endpoints",
+    "family": "range",
+    "title": "両端が全内点より高い区間を列挙する",
+    "problem": "整数列から長さ3以上で両端の低い方が全内点の最大値を狭義に上回る区間を列挙する。",
+    "result": "(左端,半開右端) を右端昇順に返す。同値の高さも許す。",
+    "path": "daily/algorithm/StrictBowlEndpoints.hpp",
+    "aliases": [
+      "LC3676",
+      "Count Bowl Subarrays",
+      "両側可視区間"
+    ]
+  },
+  {
+    "id": "balanced-parity-xor-window",
+    "family": "range",
+    "title": "偶奇個数差と XOR がともに指定値に等しい最長区間を求める",
+    "problem": "非負32ビット列から、偶数個数と奇数個数の差が指定値、区間 XOR も指定値となる最長非空区間を求める。",
+    "result": "半開区間、該当なしは nullopt。両目標を省略すれば偶奇同数・XOR 0。",
+    "path": "daily/algorithm/BalancedParityXorWindow.hpp",
+    "aliases": [
+      "LC3755",
+      "Find Maximum Balanced XOR Subarray Length",
+      "偶奇収支XOR"
+    ]
+  }
+]

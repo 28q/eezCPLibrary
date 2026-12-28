@@ -5,6 +5,8 @@ documentation_of: ../../daily/algorithm/HalfSubtractArrayBudget.hpp
 
 非負列の各項に、切り上げ半減と $K$ 以上なら $K$ 減らす操作を、それぞれその項に一度まで適用できる。操作ごとの全体回数上限を守って総和を最小にする。
 
+同じ操作の目録項目は [半減と定額値引きの併用](OrderedDualDiscounts.hpp.html) に統合しました。この案内と既存の関数は引き続き利用できます。
+
 ## API
 
 `eez::daily::half_subtract_array_budget(a,k,halves,subs)`

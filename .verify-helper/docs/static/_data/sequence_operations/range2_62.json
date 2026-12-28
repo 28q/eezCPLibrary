@@ -1,0 +1,95 @@
+[
+  {
+    "id": "distinct-value-sum-threshold-window",
+    "family": "range",
+    "title": "異なる値を一度ずつ足した和が目標以上となる最短区間",
+    "problem": "非負整数列から、内部の異なる値を一度ずつ足した和が目標以上となる最短の非空区間を求める。",
+    "result": "半開区間の添字対。該当なければ nullopt。目標は符号つき int64_t。",
+    "path": "daily/algorithm/DistinctValueSumThresholdWindow.hpp",
+    "aliases": [
+      "LC3795",
+      "Minimum Subarray Length With Distinct Sum At Least K",
+      "窓の相異値和"
+    ]
+  },
+  {
+    "id": "alternating-target-xor-cuts",
+    "family": "range",
+    "title": "二種類の指定 XOR が交互に現れる区間分割を数える",
+    "problem": "32ビット列を非空区間に分け、区間 XOR が先頭から $U,V,U,V,\\ldots$ となる分割を数える。",
+    "result": "奇数本 odd、偶数本 even で終わる分割数を法1000000007で返す。空列は0本の1通り。U=Vも可。",
+    "path": "daily/algorithm/AlternatingTargetXorCuts.hpp",
+    "aliases": [
+      "LC3811",
+      "Number of Alternating XOR Partitions",
+      "交互XOR分割"
+    ]
+  },
+  {
+    "id": "quota-complete-distinct-windows",
+    "family": "range",
+    "title": "ちょうど K 種類が各 M 回以上ある区間を右端別に数える",
+    "problem": "整数列から、ちょうど $K$ 種の値が現れ、そのそれぞれが $M$ 回以上ある区間を数える。",
+    "result": "各右端で終わる該当区間数を返す。K,M は正。負の要素・重複を許す。",
+    "path": "daily/algorithm/QuotaCompleteDistinctWindows.hpp",
+    "aliases": [
+      "LC3859",
+      "Count Subarrays With K Distinct Integers",
+      "各種類の出現回数下限"
+    ]
+  },
+  {
+    "id": "spaced-zigzag-score",
+    "family": "range",
+    "title": "間隔制約つき交互増減部分列の要素和を最大化する",
+    "problem": "隣り合う選択位置の間を $K$ 以上空けた非空部分列から、狭義に交互増減するものの最大和と添字列を求める。",
+    "result": "score と0始まりの positions。K は正。1項は常に可。空列は nullopt。",
+    "path": "daily/algorithm/SpacedZigzagScore.hpp",
+    "aliases": [
+      "LC3915",
+      "Maximum Sum of Alternating Subsequence With Distance at Least K",
+      "離間ジグザグ"
+    ]
+  },
+  {
+    "id": "one-replacement-nondecreasing-run",
+    "family": "range",
+    "title": "一項を変更して得られる最長非減少区間を復元する",
+    "problem": "整数列の高々一項を任意の整数に取り替え、非減少となる最長の連続区間を求める。",
+    "result": "半開区間 left,end と変更する index,value。変更不要は index=−1。空列は空区間。",
+    "path": "daily/algorithm/OneReplacementNondecreasingRun.hpp",
+    "aliases": [
+      "LC3738",
+      "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+      "値変更非減少区間"
+    ]
+  },
+  {
+    "id": "bounded-even-odd-window-ratio",
+    "family": "range",
+    "title": "偶数と奇数の個数比が指定分数以下の区間を数える",
+    "problem": "整数列のうち奇数を一つ以上含み、偶数個数と奇数個数の比が $A/B$ 以下となる非空区間を求める。",
+    "result": "各右端で終わる該当区間数。A は非負、B は正。",
+    "path": "daily/algorithm/BoundedEvenOddWindowRatio.hpp",
+    "aliases": [
+      "LC4013",
+      "LC4011",
+      "Count Subarrays With Even Odd Ratio II",
+      "偶奇比上限"
+    ]
+  },
+  {
+    "id": "random-ordered-difference-moments",
+    "family": "range",
+    "title": "無作為に二項を差で縮約した列の二次モーメントを求める",
+    "problem": "整数列の相異なる二位置を順序つき一様に選び、両方を除いて差を追加する。各残存長で総和の二乗と各項二乗和の期待値を求める。",
+    "result": "添字 k に残り k 項の sum_square と squares_sum を法998244353で返す。1≤N<998244353。",
+    "path": "daily/algorithm/RandomOrderedDifferenceMoments.hpp",
+    "aliases": [
+      "ABC450G",
+      "Random Subtraction",
+      "無作為差縮約",
+      "期待二乗"
+    ]
+  }
+]
