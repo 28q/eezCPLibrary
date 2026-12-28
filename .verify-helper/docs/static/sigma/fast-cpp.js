@@ -15,7 +15,7 @@ constexpr int MOD = 998244353;
 struct mint {
  int v;
  mint(long long x=0):v(int(x%MOD)){if(v<0)v+=MOD;}
- mint operator+(mint b)const{int x=v+b.v;return mint(x>=MOD?x-MOD:x);}
+ mint operator+(mint b)const{return mint(1LL*v+b.v);}
  mint operator-(mint b)const{return mint(v-b.v);}
  mint operator-()const{return mint(v?MOD-v:0);}
  mint operator*(mint b)const{return mint(1LL*v*b.v);}
@@ -132,10 +132,10 @@ rec_prefix:{deps:['batch'],code:String.raw`Poly recurrence_prefix(int N,int star
  for(int t=start+int(a.size());t<=N;){int end=min(N+1,t+4096);Poly den(end-t);for(int u=t;u<end;u++)den[u-t]=eval(p[r],u-r);Poly inv=batch_inverse(den);for(int u=t;u<end;u++){mint s=0;for(int j=0;j<r;j++)s+=eval(p[j],u-r)*a[u-r+j-start];a.push_back(-s*inv[u-t]);}t=end;}return a;
 }
 `},
-rec_nth:{deps:['batch'],code:String.raw`mint recurrence_nth(u64 N,int start,const vector<Poly>& p,const Poly& seeds){
- if(N<u64(start)||N>=MOD)throw runtime_error("P-recursive evaluation requires START <= N < MOD");int r=int(p.size())-1;if(int(seeds.size())<r)throw runtime_error("insufficient initial terms");if(N-start<seeds.size())return seeds[N-start];
+rec_nth:{deps:['batch'],code:String.raw`mint recurrence_nth(u64 N,int start,const vector<Poly>& p,const Poly& seeds,u64 limit=MOD){
+ if(N<u64(start)||N>=limit)throw runtime_error("recurrence index outside supported range");int r=int(p.size())-1;if(int(seeds.size())<r)throw runtime_error("insufficient initial terms");if(N-start<seeds.size())return seeds[N-start];
  Poly ring(r);for(int i=0;i<r;i++)ring[(seeds.size()-r+i)%r]=seeds[seeds.size()-r+i];
- for(int t=start+int(seeds.size());t<=int(N);){int end=min(int(N)+1,t+4096);Poly den(end-t);for(int u=t;u<end;u++)den[u-t]=eval(p[r],u-r);Poly inv=batch_inverse(den);for(int u=t;u<end;u++){mint s=0;for(int j=0;j<r;j++)s+=eval(p[j],u-r)*ring[(u-r+j-start)%r];ring[(u-start)%r]=-s*inv[u-t];}t=end;}return ring[(N-start)%r];
+ for(int t=start+int(seeds.size());t<=int(N);){int end=int(min(N+1,u64(t)+4096));Poly den(end-t);for(int u=t;u<end;u++)den[u-t]=eval(p[r],u-r);Poly inv=batch_inverse(den);for(int u=t;u<end;u++){mint s=0;for(int j=0;j<r;j++)s+=eval(p[j],u-r)*ring[(u-r+j-start)%r];ring[(u-start)%r]=-s*inv[u-t];}t=end;}return ring[(N-start)%r];
 }
 `},
 multipoint:{deps:['inv'],code:String.raw`Poly poly_rem(Poly a,const Poly& b){
@@ -272,6 +272,12 @@ function algebraicFieldIssue(result){
  return null;
 }
 function generate(result,target='nth'){
+ const mod=result.modulus??998244353;
+ const custom=mod!==998244353;
+ if(result.modulus&&!result.fast)throw Error(result.sampleNotice);
+ if(custom&&(!Number.isInteger(mod)||mod<2||mod>2147483647||result.fast?.kind!=='p-recursive'))throw Error('指定した法に対応しない計算法です。');
+ const recPoly=custom?row=>'{'+row.map(c=>String(c.a)).join(',')+'}':poly;
+ const recMatrix=rows=>'{'+rows.map(recPoly).join(',')+'}';
  const plan=result.fast;if(!plan)throw Error('この式に対応する高速計算方法はまだ検出できません。探索上限・項数を増やすか、厳密計算モードを使ってください。');
  const fieldIssue=sampleFieldIssue(result)||algebraicFieldIssue(result);if(fieldIssue)throw Error(fieldIssue);
  const strided=plan.kind==='stride-recurrence';
@@ -353,26 +359,29 @@ function generate(result,target='nth'){
     wrapper=pre+'if(n<='+cutoff+'ULL)return '+id+'(int(n)).back();return bostan_mori(Poly'+literal(P)+',Poly'+literal(Q)+',n);}';
    }
   }
-  else if(plan.kind==='p-recursive'){let bsgs=plan.order<=4;need(bsgs?'bsgs':'rec_nth');wrapper='mint coefficient(u64 N){const vector<Poly> p='+matrix(plan.p)+';const Poly initial='+poly(plan.seeds)+';return '+(bsgs?'recurrence_bsgs':'recurrence_nth')+'(N,'+start+',p,initial);}';}
+  else if(plan.kind==='p-recursive'){let bsgs=!custom&&plan.order<=4;need(bsgs?'bsgs':'rec_nth');wrapper='mint coefficient(u64 N){const vector<Poly> p='+recMatrix(plan.p)+';const Poly initial='+recPoly(plan.seeds)+';return '+(bsgs?'recurrence_bsgs':'recurrence_nth')+'(N,'+start+',p,initial'+(custom?',2147483647ULL':'')+');}';}
   else {let s=series(plan);wrapper='mint coefficient(u64 N){if(N>=(1ULL<<21))throw runtime_error("this FPS method requires N < 2^21");return '+s+'(int(N))[N];}';}
  }else{
-  if(plan.kind==='p-recursive'){need('rec_prefix');wrapper='Poly coefficients(int N){return recurrence_prefix(N,'+start+','+matrix(plan.p)+','+poly(plan.seeds)+');}';}
+  if(plan.kind==='p-recursive'){need('rec_prefix');wrapper='Poly coefficients(int N){return recurrence_prefix(N,'+start+','+recMatrix(plan.p)+','+recPoly(plan.seeds)+');}';}
   else {let s=series(plan);wrapper='Poly coefficients(int N){prefix_limit(N);if(N<'+start+')throw runtime_error("N is before START");return '+s+'(N-'+start+');}';}
  }
  const algebraicCheck=plan.kind==='algebraic'?result.gf?.validation:null;
- const heldout=algebraicCheck?.holdout??(result.search?.holdout||8);let comment='// C++17, self-contained, modulo 998244353. No Boost / ACL required.\n// Input: '+String(result.source).replace(/[\r\n\u2028\u2029]/g,' ').replace(/[\\]+\s*$/,'')+'\n// '+(plan.proven?'Certified from identities / known recurrence relations.':'WARNING: GUESSED — NOT MATHEMATICALLY PROVEN. Inferred from finite samples; '+heldout+' held-out terms checked.')+'\n// Method: '+plan.method+'\n// '+(target==='nth'?'coefficient(N) returns a(N).':'coefficients(N)[i] returns a(START+i), START='+start+'.')+'\n// Cost: '+(target==='nth'?plan.nthComplexity:plan.prefixComplexity)+' field operations.\n';
+ const heldout=algebraicCheck?.holdout??(result.search?.holdout||8);let comment='// C++17, self-contained, modulo '+mod+'. No Boost / ACL required.\n// Input: '+String(result.source).replace(/[\r\n\u2028\u2029]/g,' ').replace(/[\\]+\s*$/,'')+'\n// '+(plan.proven?'Certified from identities / known recurrence relations.':'WARNING: GUESSED — NOT MATHEMATICALLY PROVEN. Inferred from finite samples; '+heldout+' held-out terms checked.')+'\n// Method: '+plan.method+'\n// '+(target==='nth'?'coefficient(N) returns a(N).':'coefficients(N)[i] returns a(START+i), START='+start+'.')+'\n// Cost: '+(target==='nth'?plan.nthComplexity:plan.prefixComplexity)+' field operations.\n';
  if(plan.kind==='rational'){
   const {Q,taps}=rationalData(plan);
   comment+='// Dispatch: '+(target==='nth'?(Q.length<=2?'finite numerator / geometric tail.':'direct recurrence near the origin, otherwise Bostan-Mori.'):(taps.length<=24?'sparse denominator recurrence, O((N+1)(1+#lags)) work.':'short prefix: direct recurrence; large prefix: Newton FPS inversion.'))+'\n';
  }
  if(plan.kind==='partition')comment+='// Euler pentagonal offsets: small N via O(N sqrt(N)) recurrence; large N via O(M(N)) FPS inversion.\n';
  if(!plan.proven)comment+='// Inferred using '+(algebraicCheck?.train??result.search?.train??(result.g?result.g.train:Math.max(0,(result.count||0)-8)))+' training terms; '+heldout+' held-out terms.\n';
- if(plan.kind==='p-recursive')comment+='// Requires START <= N < MOD. Singular denominators beyond embedded seeds throw.\n';
+ if(plan.kind==='p-recursive'){
+  const limit=target==='prefix'?'2^21':custom?'2147483647':'MOD';
+  comment+='// Requires START <= N < '+limit+'. Singular denominators beyond embedded seeds throw.\n';
+ }
  if(plan.kind==='rational-values')comment+='// Reduced rational function A(n)/B(n), not an ordinary generating function.\n// Requires B(n) != 0 modulo 998244353 at each requested index.\n';
  if(strided)comment+='// Domain: N = '+start+' + '+plan.stride+'*k for k >= 0. Other indices throw.\n';
  if(!['stride-recurrence','rational','rational-values','polynomial','quasipolynomial','piecewise-polynomial','eventual-periodic','sparse-exponential-values','p-recursive'].includes(plan.kind))comment+='// Computes the prefix through N. It is not a logarithmic-time N-th coefficient method.\n';
  let main=target==='nth'?'cout<<coefficient(u64(N)).v<<"\\n";':'if(N>=(1LL<<21))throw runtime_error("prefix requires N < 2^21");auto a=coefficients(int(N));for(size_t i=0;i<a.size();i++)cout<<('+start+'+i)<<" "<<a[i].v<<"\\n";';
- return comment+[...used].map(k=>units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
+ return comment+[...used].map(k=>custom&&k==='mod'?units.mod.code.replaceAll('998244353',String(mod)):units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
 }
 function library(names){let used=new Set();function add(k){if(used.has(k))return;for(let dep of units[k].deps)add(dep);used.add(k)}for(let name of names)add(name);return [...used].map(k=>units[k].code).join('\n')}
 root.SigmaFastCPP={generate,library,rationalData,rationalValueDomain,sampleFieldIssue,algebraicFieldIssue};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
