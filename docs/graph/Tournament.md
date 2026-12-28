@@ -49,14 +49,14 @@ int main() {
     eez::daily::Tournament g(4); // Initially 0 -> 1 -> 2 -> 3, with all forward edges.
     g.flip_edge(0, 2);          // 0 -> 1 -> 2 -> 0, and each of them beats 3.
     auto snapshot = g.scc();
-    assert((snapshot.groups == std::vector<std::vector<int>>{{0, 1, 2}, {3}}));
+    assert((snapshot.groups == std::vector<std::vector<int>>{ {0, 1, 2}, {3} }));
     assert(g.reachable(2, 1) && !g.reachable(3, 0));
     assert(!g.is_transitive() && !g.hamiltonian_cycle());
     assert(g.hamiltonian_path().size() == 4);
     assert(g.path(3)->size() == 3);            // Three vertices, two edges.
     assert(g.path_of_length(3)->size() == 4);  // Three edges, four vertices.
     assert(g.path(0)->empty() && !g.path(5));
-    assert((g.shortest_path(2, 1) == std::optional<std::vector<int>>{{2, 0, 1}}));
+    assert((g.shortest_path(2, 1) == std::optional<std::vector<int>>{ {2, 0, 1} }));
     assert(!g.shortest_path(3, 0) && g.directed_triangle());
     auto three_cycle = g.cycle(3);
     assert(three_cycle && three_cycle->size() == 3);
@@ -71,7 +71,7 @@ int main() {
 
     g.flip_edge(2, 0);
     assert(g.is_transitive());
-    assert((g.topological_order() == std::optional<std::vector<int>>{{0, 1, 2, 3}}));
+    assert((g.topological_order() == std::optional<std::vector<int>>{ {0, 1, 2, 3} }));
     assert(snapshot.groups.size() == 2); // The saved copy is unchanged.
 }
 ```

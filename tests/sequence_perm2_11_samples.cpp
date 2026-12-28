@@ -1,0 +1,40 @@
+#include "../daily/algorithm/PermutationSearchAndRankCounts.hpp"
+#include "../daily/algorithm/PermutationExactReordering.hpp"
+#include "../daily/algorithm/PermutationSwapCostProfiles.hpp"
+#include <cassert>
+#include <iostream>
+#include <string>
+using namespace eez::daily::arrangement;
+using V=std::vector<int>;using U=std::uint64_t;
+static V read(int n,int s=0){V a(n);for(int&x:a){std::cin>>x;x-=s;}return a;}
+template<class T>static void print(const std::vector<T>& a,int shift=0){for(auto x:a)std::cout<<x+shift<<' ';std::cout<<'\n';}
+static V blocks(V a,TwoBlocks q){auto[l,m,r,s]=q;assert(0<=l&&l<m&&m<=r&&r<s&&s<=int(a.size()));assert(std::accumulate(a.begin()+l,a.begin()+m,0)==std::accumulate(a.begin()+r,a.begin()+s,0));V b(a.begin(),a.begin()+l);b.insert(b.end(),a.begin()+r,a.begin()+s);b.insert(b.end(),a.begin()+m,a.begin()+r);b.insert(b.end(),a.begin()+l,a.begin()+m);b.insert(b.end(),a.begin()+s,a.end());return b;}
+int main(int argc,char**argv){
+    if(argc!=2)return 1;
+    std::string slug=argv[1];int n,m,k,t;
+    if(slug=="CF2203F"){std::cin>>n;print(binary_search_hit_counts_after_one_swap(n));}
+    else if(slug=="CF2146F"){std::cin>>t;while(t--){std::cin>>n>>m;std::vector<std::array<int,3>> c(m);for(auto&[k,l,r]:c)std::cin>>k>>l>>r;std::cout<<count_prefix_bubble_round_constraints(n,c)<<'\n';}}
+    else if(slug=="CF1343F"){std::cin>>t;while(t--){std::cin>>n;std::vector<V> a(n-1);for(auto& x:a){std::cin>>k;x=read(k,1);}auto r=permutation_from_unordered_ending_segments(n,a);assert(r);detail::permutation(*r);V pos(n);for(int i=0;i<n;++i)pos[(*r)[i]]=i;std::set<int> ends;for(auto&x:a){int l=n,h=-1;for(int v:x){l=std::min(l,pos[v]);h=std::max(h,pos[v]);}assert(h-l+1==int(x.size())&&ends.insert(h).second);}std::cout<<"YES\n";}}
+    else if(slug=="CF2192E"){std::cin>>t;while(t--){std::cin>>n;auto a=read(n),b=read(n);auto r=equal_multisets_by_column_swaps(a,b);if(!r)std::cout<<"NO\n";else{std::set<int> s;for(int i:*r){assert(s.insert(i).second);std::swap(a[i],b[i]);}std::sort(a.begin(),a.end());std::sort(b.begin(),b.end());assert(a==b);std::cout<<"YES\n";}}}
+    else if(slug=="ARC125C"){std::cin>>n>>k;print(lex_min_permutation_with_fixed_lis(n,read(k,1)),1);}
+    else if(slug=="AGC014F"){std::cin>>n;std::cout<<prefix_records_to_tail_sort_rounds(read(n,1));}
+    else if(slug=="ARC194B"){std::cin>>n;auto a=read(n,1);std::vector<std::uint32_t>c(n-1);std::iota(c.begin(),c.end(),1U);std::cout<<minimum_increasing_edge_price_adjacent_sort(a,c);}
+    else if(slug=="AGC074B"||slug=="ARC203B"){std::cin>>t;while(t--){std::cin>>n;auto a=read(n),b=read(n);bool equal=slug=="AGC074B";auto r=equal?equal_length_equal_sum_binary_swap_plan(a,b):equal_sum_variable_length_binary_swap_plan(a,b);if(r){assert(!equal||r->size()<=a.size()/2);for(auto q:*r){assert(!equal||q[1]-q[0]==q[3]-q[2]);a=blocks(a,q);}assert(a==b);}std::cout<<(r?"Yes":"No")<<'\n';}}
+    else if(slug=="CF501D"){std::cin>>n;auto a=read(n),b=read(n);print(add_lexicographic_permutation_ranks(a,b));}
+    else if(slug=="CF540E"){std::cin>>n;std::vector<std::pair<U,U>> s(n);for(auto&[a,b]:s)std::cin>>a>>b;std::cout<<infinite_identity_swap_inversions(s);}
+    else if(slug=="CF396D"){std::cin>>n;std::cout<<sum_inversions_of_lexicographic_prefix(read(n,1));}
+    else if(slug=="CF873D"){std::cin>>n>>k;auto p=permutation_with_early_stop_mergesort_calls(n,k);if(!p)std::cout<<"NO";else{detail::permutation(*p);auto go=[&](auto&& self,int l,int r)->int{if(std::is_sorted(p->begin()+l,p->begin()+r))return 1;int m=(l+r)/2;int x=1+self(self,l,m)+self(self,m,r);std::inplace_merge(p->begin()+l,p->begin()+m,p->begin()+r);return x;};assert(go(go,0,n)==k);std::cout<<"YES";}}
+    else if(slug=="CF864D"){std::cin>>n;auto r=minimum_replacements_lex_min_permutation(read(n,1));std::cout<<r.replacements<<'\n';print(r.permutation,1);}
+    else if(slug=="CF847B"){std::cin>>n;for(auto& a:extract_repeated_prefix_record_piles(read(n)))print(a);}
+    else if(slug=="CF715E"){std::cin>>n;auto a=read(n,1),b=read(n,1);print(count_partial_permutation_pairs_by_swap_distance(a,b));}
+    else if(slug=="CF553B"){U k;std::cin>>n>>k;auto r=kth_self_cycle_flattened_permutation(n,k);assert(r);print(*r,1);}
+    else if(slug=="CF441D"){std::cin>>n;auto p=read(n,1);std::cin>>m;auto r=lex_min_swap_plan_for_exact_sort_distance(p,m);std::cout<<r.size()<<'\n';for(auto[i,j]:r)std::cout<<i+1<<' '<<j+1<<' ';}
+    else if(slug=="CF425A"){std::cin>>n>>k;std::cout<<maximum_subarray_sum_after_bounded_arbitrary_swaps(read(n),k);}
+    else if(slug=="CF361B"){std::cin>>n>>k;auto p=permutation_with_exact_gcd_aligned_count(n,k);if(!p)std::cout<<"NO";else{detail::permutation(*p);int x=0;for(int i=0;i<n;++i)x+=std::gcd(i+1,(*p)[i]+1)>1;assert(x==k);std::cout<<"YES";}}
+    else if(slug=="CF351E"){std::cin>>n;auto r=minimum_signed_inversions_with_equal_magnitudes(read(n));assert(eez::daily::inversion_count(r.signed_values)==r.inversions);std::cout<<r.inversions;}
+    else if(slug=="CF285E"){std::cin>>n>>k;std::cout<<count_unit_displacement_permutations(n)[k];}
+    else if(slug=="CF220E"){U k;std::cin>>n>>k;std::cout<<count_middle_excisions_under_inversion_budget(read(n),k);}
+    else if(slug=="CF67B"){std::cin>>n>>k;auto r=lex_min_permutation_from_gap_predecessor_counts(read(n),k);assert(r);print(*r,1);}
+    else if(slug=="CF909F"){std::cin>>n;auto r=construct_and_constrained_derangements(n);for(bool type:{false,true}){auto p=type?r.nonzero:r.zero;if(!p){std::cout<<"NO\n";continue;}V a=*p;for(int&x:a)--x;detail::permutation(a);for(int i=1;i<=n;++i)assert((*p)[i-1]!=i&&bool((*p)[i-1]&i)==type);std::cout<<"YES\n";}}
+    else return 2;
+}

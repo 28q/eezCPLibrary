@@ -1,0 +1,134 @@
+[
+  {
+    "id": "chebyshev-sensor-tiling",
+    "family": "grid",
+    "title": "チェビシェフ距離Kのセンサーで格子を覆う最少配置を求める",
+    "problem": "長方形格子の任意のセルにセンサーを置き、行差・列差がともにK以下のセルを全て覆う。盤全体を覆う最少台数と配置を、盤面を展開せずに求める。",
+    "result": "最少台数と、配置中の任意のセンサー位置をO(1)で列挙する計画。",
+    "path": "daily/algorithm/ChebyshevSensorTiling.hpp",
+    "aliases": [
+      "LC3648",
+      "Minimum Sensors to Cover Grid",
+      "チェビシェフ距離 被覆"
+    ]
+  },
+  {
+    "id": "budgeted-monotone-prize",
+    "family": "grid",
+    "title": "使用予算別に右下経路の最大賞金を求める",
+    "problem": "盤面の各セルに非負の通過費と整数の賞金がある。左上から右下へ、右か下の一歩だけで移動する。出発・到着を含む総費用を予算以下にし、賞金総和を最大化する。",
+    "result": "予算0から上限までの各上限制約に対する最大賞金。未到達はnullopt。",
+    "path": "daily/algorithm/BudgetedMonotonePrize.hpp",
+    "aliases": [
+      "LC3742",
+      "Maximum Path Score in a Grid",
+      "単調路 予算付き 報酬"
+    ]
+  },
+  {
+    "id": "equal-disjoint-clear-squares",
+    "family": "grid",
+    "title": "障害物盤に置ける同じ大きさの非交差正方形二個を最大化する",
+    "problem": "利用可能セルだけで埋まった同じ辺長の二つの軸平行正方形を盤内に置く。セルを共有しないという条件で辺長を最大化し、二つの左上座標を求める。",
+    "result": "辺長と二つの配置位置。1セルずつでも置けなければ nullopt。",
+    "path": "daily/algorithm/EqualDisjointClearSquares.hpp",
+    "aliases": [
+      "LC4016",
+      "Maximum Area of Two Non-Overlapping Square Submatrices",
+      "等辺長の空き正方形二枚"
+    ]
+  },
+  {
+    "id": "occluded-guard-sight",
+    "family": "grid",
+    "title": "遮蔽物・他の番人で止まる四方の視線から死角を求める",
+    "problem": "空きセル、壁、番人を配置した格子を与える。各番人は上下左右を見渡すが、壁か別の番人で停止する。どの方向からも見えない空きセルを数え、各セルの被視方向も返す。",
+    "result": "死角の個数と四方向の視線ビット。",
+    "path": "daily/algorithm/OccludedGuardSight.hpp",
+    "aliases": [
+      "LC2257",
+      "Count Unguarded Cells in the Grid",
+      "番人と壁 遮られる視線"
+    ]
+  },
+  {
+    "id": "closed-land-components",
+    "family": "grid",
+    "title": "外周に達しない陸地だけの成分・面積・所属をまとめて求める",
+    "problem": "陸と水の二値格子を与える。四近傍の陸だけを使ってどの盤外辺にも達しない陸成分を列挙し、各面積・総セル数・各セルの成分番号を求める。",
+    "result": "閉じた島の面積列、総陸セル数、ラベル行列。水と外周連結陸は−1。",
+    "path": "daily/algorithm/ClosedLandComponents.hpp",
+    "aliases": [
+      "LC1254",
+      "Number of Closed Islands",
+      "LC1020 Number of Enclaves",
+      "閉島 飛び地"
+    ]
+  },
+  {
+    "id": "free-square-rectangle-tiling",
+    "family": "grid",
+    "title": "切断方向に制約を課さず長方形を最少枚数の正方形で敷き詰める",
+    "problem": "辺長が13以下の整数長方形を、任意の整数辺長の正方形で隙間も重なりもなく埋める。途中で長方形を二分する必要はなく、非ギロチン配置も含め最少枚数と配置を求める。",
+    "result": "正方形の左上と辺長の最適列。",
+    "path": "daily/algorithm/FreeSquareRectangleTiling.hpp",
+    "aliases": [
+      "LC1240",
+      "Tiling a Rectangle with the Fewest Squares",
+      "非ギロチン 正方形敷き詰め"
+    ]
+  },
+  {
+    "id": "empty-point-frame",
+    "family": "grid",
+    "title": "四隅以外に点を含まない最大の軸平行長方形を求める",
+    "problem": "相異なる格子点列から四隅を選ぶ。閉長方形の辺上と内部にこの四点以外が一つもないものの最大面積を求める。",
+    "result": "最大面積と長方形左下・右上。存在しなければnullopt。",
+    "path": "daily/algorithm/EmptyPointFrame.hpp",
+    "aliases": [
+      "LC3382",
+      "Maximum Area Rectangle With Point Constraints II",
+      "LC3380",
+      "空長方形 四隅のみ"
+    ]
+  },
+  {
+    "id": "south-east-jump-gain",
+    "family": "grid",
+    "title": "右・下への任意長ジャンプを一回以上行う最大差益を求める",
+    "problem": "各セルに値がある。同行の右方または同列の下方へ任意長移動し、移動ごとに到達値−出発値を得る。少なくとも一回移動する経路の最大合計を求める。",
+    "result": "最大差益・開始点・終了点。合法手が無ければnullopt。両端を結ぶ経路は高々二手。",
+    "path": "daily/algorithm/SouthEastJumpGain.hpp",
+    "aliases": [
+      "LC3148",
+      "Maximum Difference Score in a Grid",
+      "右下支配 最大差"
+    ]
+  },
+  {
+    "id": "fence-span-square",
+    "family": "grid",
+    "title": "既設の水平・垂直柵を間引いて作れる最大の正方形を求める",
+    "problem": "水平柵の座標集合と垂直柵の座標集合がある。任意の内部柵を撤去でき、残す水平二本と垂直二本を四辺とする最大の正方形を求める。",
+    "result": "辺長・下の水平柵と左の垂直柵の座標。作れなければnullopt。",
+    "path": "daily/algorithm/FenceSpanSquare.hpp",
+    "aliases": [
+      "LC2975",
+      "Maximum Square Area by Removing Fences From a Field",
+      "柵座標 差の共通値"
+    ]
+  },
+  {
+    "id": "rook-bishop-queen-capture",
+    "family": "grid",
+    "title": "味方のルーク・ビショップで静止したクイーンを取る最少手数を求める",
+    "problem": "8×8盤の異なる三セルに味方ルーク、味方ビショップ、静止した目標クイーンを置く。自陣の一駒だけを一手で動かし、駒越えせず目標を取る最少手数と手順を求める。",
+    "result": "1手または2手の駒と到達セル列。",
+    "path": "daily/algorithm/RookBishopQueenCapture.hpp",
+    "aliases": [
+      "LC3001",
+      "Minimum Moves to Capture the Queen",
+      "ルークと角 味方遮蔽"
+    ]
+  }
+]

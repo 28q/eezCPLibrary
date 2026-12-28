@@ -1,0 +1,93 @@
+[
+  {
+    "id": "singleton-bearing-window-counts",
+    "family": "range",
+    "title": "一度だけ現れる値を持つ区間を右端別に数える",
+    "problem": "整数列の各右端に対して、ちょうど一度だけ出現する値が少なくとも一つある連続区間の個数を求める。",
+    "result": "出力 [r] は r を含み r で終わる合法区間数。",
+    "path": "daily/algorithm/SingletonBearingWindowCounts.hpp",
+    "aliases": [
+      "ABC346G",
+      "Alone",
+      "区間内に一度だけ出現する値"
+    ]
+  },
+  {
+    "id": "one-replacement-lis-prefixes",
+    "family": "range",
+    "title": "一点を任意の整数に置き換えた後の最長増加部分列を求める",
+    "problem": "整数列の各非空接頭辞で、高々一つの値を任意の整数に置換できる。得られる狭義増加部分列の最大長を求める。",
+    "result": "出力 [i] は長さ i+1 の接頭辞に対する答え。置換値は整数全域から選べる。",
+    "path": "daily/algorithm/OneReplacementLisPrefixes.hpp",
+    "aliases": [
+      "ABC360G",
+      "Suitable Edit for LIS",
+      "1回置換 LIS 接頭辞"
+    ]
+  },
+  {
+    "id": "best-mean-window-by-start",
+    "family": "range",
+    "title": "各始点からの最大平均区間と終端を求める",
+    "problem": "整数列の各位置 $l$ に対して、そこから始まる非空連続区間の平均が最大になる右端を求める。",
+    "result": "返り値の sum は区間和、end は半開終端。同率なら最も長い区間。",
+    "path": "daily/algorithm/BestMeanWindowByStart.hpp",
+    "aliases": [
+      "ABC341G",
+      "Highest Ratio",
+      "全始点 最大平均 区間"
+    ]
+  },
+  {
+    "id": "visible-skyline-threshold",
+    "family": "range",
+    "title": "全ての建物を見通せない観測高さの上限を求める",
+    "problem": "正の座標に並んだ垂直な建物について、原点上の高さ $h\\ge0$ から全てを見通せない最大の高さと遮る隣接対を求める。",
+    "result": "該当する高さがなければ nullopt。あれば numerator/denominator と建物対 front, back。",
+    "path": "daily/algorithm/VisibleSkylineThreshold.hpp",
+    "aliases": [
+      "ABC385F",
+      "Visible Buildings",
+      "屋根 越し 視線の高さ 分数"
+    ]
+  },
+  {
+    "id": "dynamic-add-multiply-fold",
+    "family": "range",
+    "title": "区間で加算か乗算を選んだ最大値を点更新付きで求める",
+    "problem": "二つの正整数列 $A,B$ に点代入を行いつつ、指定区間を順に走査して $v+A_i$ または $vB_i$ を選んだ最終値を最大化する。",
+    "result": "maximum(l,r,start) は半開区間の最大値。set_add(i,x), set_factor(i,x) が各列を更新する。",
+    "path": "daily/algorithm/DynamicAddMultiplyFold.hpp",
+    "aliases": [
+      "ABC368G",
+      "Add and Multiply Queries",
+      "加算乗算 選択 点更新"
+    ]
+  },
+  {
+    "id": "periodic-pick-weight-optimum",
+    "family": "range",
+    "title": "周期的な取得倍率で部分列スコアを最大化する",
+    "problem": "整数列から一部を順に選ぶ。選んだ回数に応じて指定の重み列を周期的に掛けた総和を最大にする。",
+    "result": "最大 score と選んだ indices。未選択スコア0を許す。",
+    "path": "daily/algorithm/PeriodicPickWeightOptimum.hpp",
+    "aliases": [
+      "ABC369D",
+      "Bonus EXP",
+      "偶数回ボーナス 周期倍率 部分列"
+    ]
+  },
+  {
+    "id": "ordered-numeral-concatenation-totals",
+    "family": "range",
+    "title": "前方の各数を連結した値の総和を終点別に求める",
+    "problem": "基数 $B$ において、各位置 $j$ より前の各整数を $a_j$ の前に並べた数を作る。これらの総和を $j$ ごとに求める。",
+    "result": "指定法での連結値の和。前後の順を逆にした組は数えない。",
+    "path": "daily/algorithm/OrderedNumeralConcatenationTotals.hpp",
+    "aliases": [
+      "ABC353D",
+      "Another Sigma Problem",
+      "基数連結 全ペア 順序"
+    ]
+  }
+]

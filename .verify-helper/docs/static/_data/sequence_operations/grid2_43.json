@@ -1,0 +1,132 @@
+[
+  {
+    "id": "priority-color-flood",
+    "family": "grid",
+    "title": "同時に広がる複数の色を到着時刻と同着優先順で塗り分ける",
+    "problem": "各初期色セルから四方へ一歩ずつ同時に塗り広げる。最初に到達した色で確定し、同じ時刻なら大きい色番号が勝つ。全セルの確定色とその時刻を求める。",
+    "result": "色と到着時刻の二行列。色源が無い場合は時刻−1。",
+    "path": "daily/algorithm/PriorityColorFlood.hpp",
+    "aliases": [
+      "LC3905",
+      "Multi-Source Flood Fill",
+      "同着色の優先順 多点BFS"
+    ]
+  },
+  {
+    "id": "k-smallest-row-selections",
+    "family": "grid",
+    "title": "整列した各行から一つずつ取る総和の小さいK個を重複込みで求める",
+    "problem": "各行が非減少の整数列を与える。各行から一要素ずつ選んだ総和を選択位置が異なるものは別として数え、小さい順にK個まで返す。負数・異なる行長を許す。",
+    "result": "小さい順の総和列。組数がK未満なら存在する分だけを返す。",
+    "path": "daily/algorithm/KSmallestRowSelections.hpp",
+    "aliases": [
+      "LC1439",
+      "Find the Kth Smallest Sum of a Matrix With Sorted Rows",
+      "各行から選ぶ K-best 畳み込み"
+    ]
+  },
+  {
+    "id": "minimum-row-choice-or",
+    "family": "grid",
+    "title": "各候補行から一項を選んで全体のビットORを最小化する",
+    "problem": "非負32bit整数の候補を行ごとに与える。各行からちょうど一つずつ選び、全選択値のビットORの数値を最小にする。",
+    "result": "最小ORと各行の選択位置。空行があればnullopt。",
+    "path": "daily/algorithm/MinimumRowChoiceOr.hpp",
+    "aliases": [
+      "LC3858",
+      "Minimum Bitwise OR From Grid",
+      "各行一つ ビット可否"
+    ]
+  },
+  {
+    "id": "boundary-point-dispersion",
+    "family": "grid",
+    "title": "正方形の境界上でK点間の最小マンハッタン距離を最大化する",
+    "problem": "正方形境界にある相異なる整数点からK個を選び、点対のマンハッタン距離の最小値を最大化する。Kは4以上。",
+    "result": "最大化した最小距離と選択した元の点番号。",
+    "path": "daily/algorithm/BoundaryPointDispersion.hpp",
+    "aliases": [
+      "LC3464",
+      "Maximize the Distance Between Points on a Square",
+      "周長上 貪欲 ジャンプ"
+    ]
+  },
+  {
+    "id": "max-coordinate-steps",
+    "family": "grid",
+    "title": "大きい方の座標を片側に足して指定点へ移る最短手順を求める",
+    "problem": "非負座標(x,y)に対し、現在のmax(x,y)を一方の座標だけに加える。既知の始点・終点が与えられたとき、最小手数の経路を求める。",
+    "result": "始終点を含む経路、到達不能ならnullopt。",
+    "path": "daily/algorithm/MaxCoordinateSteps.hpp",
+    "aliases": [
+      "LC3609",
+      "Minimum Moves to Reach Target in Grid",
+      "最大座標加算 移動"
+    ]
+  },
+  {
+    "id": "integer-disk-union-rows",
+    "family": "grid",
+    "title": "整数円盤の和集合に入る格子点を重複なしで行ごとに列挙する",
+    "problem": "整数中心・整数半径の閉円盤列を与える。一つ以上に含まれる全格子点を、行ごとの互いに素な閉区間に圧縮し、総個数を数える。",
+    "result": "覆われるy座標と連続するx区間群、総格子点数。",
+    "path": "daily/algorithm/IntegerDiskUnionRows.hpp",
+    "aliases": [
+      "LC2249",
+      "Count Lattice Points Inside a Circle",
+      "複数円 和集合 格子点"
+    ]
+  },
+  {
+    "id": "alternating-row-shift-period",
+    "family": "grid",
+    "title": "偶数行と奇数行を逆方向へ回す反復の最小周期を求める",
+    "problem": "各ステップで偶数行を左へ一つ、奇数行を右へ一つ循環シフトする。盤面が初めて元に戻る周期と、指定回数後に元と一致するかを求める。",
+    "result": "最小の正の周期・各行の周期・指定回数での一致判定。",
+    "path": "daily/algorithm/AlternatingRowShiftPeriod.hpp",
+    "aliases": [
+      "LC2946",
+      "Matrix Similarity After Cyclic Shifts",
+      "左右交互の行回転 最小周期"
+    ]
+  },
+  {
+    "id": "recursive-quadrant-ranks",
+    "family": "grid",
+    "title": "四分割の大小順で一意に決まる盤の順位と逆座標を直接求める",
+    "problem": "辺長2のD乗の正方形を繰り返し四分し、右上・右下・左下・左上の順に連続した小さい順位を割り当てる。盤全体を作らず一点の順位・順位からの座標を返す。",
+    "result": "双方向の順位変換と、必要なら呼び出し側での行列生成。",
+    "path": "daily/algorithm/RecursiveQuadrantRanks.hpp",
+    "aliases": [
+      "LC3537",
+      "Fill a Special Grid",
+      "四分木 象限順位"
+    ]
+  },
+  {
+    "id": "two-strip-domino-tromino",
+    "family": "grid",
+    "title": "欠けのある二行帯をドミノとLトロミノで敷き詰める数を求める",
+    "problem": "二行の帯の各列について使用不能セルを指定する。全ての使用可能セルを、回転を許す二連ドミノとL字三連トロミノで敷き詰める方法を数える。",
+    "result": "指定した正の32bit法における敷き詰め数。",
+    "path": "daily/algorithm/TwoStripDominoTromino.hpp",
+    "aliases": [
+      "LC790",
+      "Domino and Tromino Tiling",
+      "二行 帯 障害物 トロミノ"
+    ]
+  },
+  {
+    "id": "batch-rectangle-coverage-depth",
+    "family": "grid",
+    "title": "複数の閉長方形が各問い合わせ点を何重に覆うか一括計算する",
+    "problem": "整数の軸平行閉長方形列と問い合わせ点列を与える。各点について、その点を境界も含めて覆う長方形の個数を求める。線分・点に退化した長方形も許す。",
+    "result": "問い合わせ順の被覆枚数列。",
+    "path": "daily/algorithm/BatchRectangleCoverageDepth.hpp",
+    "aliases": [
+      "LC2250",
+      "Count Number of Rectangles Containing Each Point",
+      "矩形刺突 点ごとの多重被覆"
+    ]
+  }
+]
