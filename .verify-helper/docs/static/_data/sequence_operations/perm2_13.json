@@ -1,0 +1,338 @@
+[
+  {
+    "id": "minimum-variation-under-one-adjacent-swap-round",
+    "family": "perm",
+    "title": "一斉隣接交換1回後の隣接絶対差和最小",
+    "problem": "整数列Aの隣接要素を、添字が重複しないように何組か選び一斉に交換する。操作後の隣接絶対差和を最小化する。",
+    "result": "最小値 `cost` と交換対列 `swaps`。",
+    "path": "daily/algorithm/PermutationRoundAndWeightedTransforms.hpp",
+    "anchor": "minimum-variation-under-one-adjacent-swap-round",
+    "aliases": [
+      "one step shuffle minimum variation disjoint adjacent swaps",
+      "一斉 隣接交換 絶対差 総和 最小",
+      "CF2303C"
+    ]
+  },
+  {
+    "id": "permutation-target-reachable-by-bilateral-neighbor-copy",
+    "family": "perm",
+    "title": "両側の隣接コピーで置換から重複目標へ到達",
+    "problem": "置換Pと同長の整数列Aが与えられる。隣接する2要素のどちらかを他方へ上書きする操作を繰り返し、PをAにできるか判定する。",
+    "result": "可否。目標値は $0,\\ldots,N-1$。重複可。",
+    "path": "daily/algorithm/PermutationRoundAndWeightedTransforms.hpp",
+    "anchor": "permutation-target-reachable-by-bilateral-neighbor-copy",
+    "aliases": [
+      "array and permutation bilateral neighbor copying reachability",
+      "隣接 両向き コピー 置換 到達判定",
+      "CF2197B"
+    ]
+  },
+  {
+    "id": "maximize-sort-window-length-by-partial-permutation-completion",
+    "family": "perm",
+    "title": "一部分未知の置換を補い最短整列区間長を最大化",
+    "problem": "一部の位置が未知の置換Pを補完する。補完後、連続区間一つを昇順にソートするだけで全体を昇順化できる最短区間の長さを最大にする補完を求める。",
+    "result": "最適補完と最短整列区間 `window`。未知値は−1、既知値は重複不可。",
+    "path": "daily/algorithm/PermutationRoundAndWeightedTransforms.hpp",
+    "anchor": "maximize-sort-window-length-by-partial-permutation-completion",
+    "aliases": [
+      "maximum cost permutation partial completion shortest sorting subarray",
+      "max cost permutation 欠損 補完 整列区間 最大",
+      "CF2144B"
+    ]
+  },
+  {
+    "id": "minimum-deletion-before-descending-stalin-interval-sort",
+    "family": "perm",
+    "title": "部分区間Stalinソートで降順化する事前最少削除",
+    "problem": "整数列から最少個の要素を先に削除する。以降は任意区間を左から見て、直前の残存値より小さい値を削除するStalinソートを反復し、全体を非増加列にしたい。",
+    "result": "事前に削除する元添字列と最初の残存位置。空列可。",
+    "path": "daily/algorithm/PermutationRoundAndWeightedTransforms.hpp",
+    "anchor": "minimum-deletion-before-descending-stalin-interval-sort",
+    "aliases": [
+      "Stalin Sort vulnerable minimum preprocessing deletions descending",
+      "降順 Stalin 区間ソート 削除 最少",
+      "CF2027B"
+    ]
+  },
+  {
+    "id": "minimum-total-inversions-by-coupled-position-reordering",
+    "family": "perm",
+    "title": "2置換の同時位置並べ替えで転倒数総和最小",
+    "problem": "2置換A,Bに対し、両列の同じ位置対を同時に任意回交換できる。2列の転倒数の和を最小にする共通位置順を求める。",
+    "result": "最小値 `inversions` と元位置の読む順 `source_order`。",
+    "path": "daily/algorithm/PermutationRoundAndWeightedTransforms.hpp",
+    "anchor": "minimum-total-inversions-by-coupled-position-reordering",
+    "aliases": [
+      "coupled permutation Minimize Inversions same column swaps discordance",
+      "二置換 同時交換 転倒数 総和 最小",
+      "CF1918B"
+    ]
+  },
+  {
+    "id": "queue-front-reinsert-by-backward-comparisons-sort",
+    "family": "perm",
+    "title": "先頭末尾移送後の逆向き比較交換での整列回数",
+    "problem": "整数列の先頭を末尾へ移し、その要素が直前の値以下である限り左へ隣接交換する操作を反復する。全体が非減少となるまでの最少回数を求める。",
+    "result": "最少回数または nullopt（到達不能）。",
+    "path": "daily/algorithm/PermutationRoundAndWeightedTransforms.hpp",
+    "anchor": "queue-front-reinsert-by-backward-comparisons-sort",
+    "aliases": [
+      "queue sort front move tail backwards comparison swaps",
+      "先頭 末尾 移送 逆向き 比較 整列",
+      "CF1899E"
+    ]
+  },
+  {
+    "id": "minimum-batched-sorted-subsequence-move-to-end",
+    "family": "perm",
+    "title": "固定K要素を抜き昇順末尾追加する最少整列回数",
+    "problem": "置換の任意のK個を抜き取り、そのK個を昇順にして列末尾へ追加する。恒等置換になるまでの最少操作列を求める。",
+    "result": "各操作で抜く値の昇順列。値は0始まり。出力配列数が最少手数。",
+    "path": "daily/algorithm/PermutationRoundAndWeightedTransforms.hpp",
+    "anchor": "minimum-batched-sorted-subsequence-move-to-end",
+    "aliases": [
+      "quick sort exactly K move selected sorted elements to tail",
+      "K個 抜く 昇順 末尾追加 最少",
+      "CF1768B"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-many-prime-prefix-ceil-averages",
+    "family": "perm",
+    "title": "接頭平均切上げが多数素数となる置換構成",
+    "problem": "長さNの1始まり置換で、接頭平均を切り上げた値が素数となる接頭部を少なくとも $\\lfloor N/3\\rfloor-1$ 個持つ置換を求める。",
+    "result": "値1始まりの置換。$1\\le N\\le2\\cdot10^6$。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "construct-permutation-with-many-prime-prefix-ceil-averages",
+    "aliases": [
+      "simple permutation many prime prefix ceiling averages",
+      "置換 接頭 平均 切上げ 素数 構成",
+      "CF2089A"
+    ]
+  },
+  {
+    "id": "minimum-sum-of-fixed-window-minima-permutation",
+    "family": "perm",
+    "title": "固定窓の最小値総和を最小にする置換",
+    "problem": "1,…,Nの置換を構成し、全長Kの連続窓の最小値を合計した値を最小化する。",
+    "result": "最小 `cost` と値1始まりの置換。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "minimum-sum-of-fixed-window-minima-permutation",
+    "aliases": [
+      "minimum sum of minima fixed length subarrays construct permutation",
+      "固定窓 最小値 総和 最小 置換",
+      "CF2048B"
+    ]
+  },
+  {
+    "id": "construct-permutation-with-composite-neighbor-sums",
+    "family": "perm",
+    "title": "全隣接和が合成数となる置換構成",
+    "problem": "1,…,Nを並べ、全隣接2項の和が合成数となる置換を求める。",
+    "result": "値1始まりの置換、または nullopt。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "construct-permutation-with-composite-neighbor-sums",
+    "aliases": [
+      "composite adjacent sums permutation construction",
+      "隣接和 合成数 置換 構成",
+      "CF2037C"
+    ]
+  },
+  {
+    "id": "balanced-directional-typewriter-resets-permutation",
+    "family": "perm",
+    "title": "昇順書込みの左右カーソルリセット数を等しくする置換",
+    "problem": "空列の位置を左端（または右端）から移動するカーソルで指定し、小さい値から未記入位置へ書く。逆方向へ移動するには初期端へリセットが必要。左右方式の最少リセット数が同じとなる置換を求める。",
+    "result": "0始まり置換または nullopt。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "balanced-directional-typewriter-resets-permutation",
+    "aliases": [
+      "generate permutation balanced bidirectional typewriter resets",
+      "置換 左右 カーソル リセット 同数 構成",
+      "CF2001B"
+    ]
+  },
+  {
+    "id": "fixed-divisor-swap-shuffle-position",
+    "family": "perm",
+    "title": "最大真約数との順次交換後の値位置",
+    "problem": "初期列1,…,Nに対し、i=2,…,Nの順で位置iとその最大真約数位置を交換する。最終配置または値1の位置を求める。",
+    "result": "`divisor_swap_shuffle` は値1始まりの最終列（N≤2×10^7）、`divisor_swap_position_of_one` は値1の1始まり位置（uint64）。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "fixed-divisor-swap-shuffle-position",
+    "aliases": [
+      "shuffle party largest proper divisor swaps powers of two",
+      "最大真約数 順次交換 値1 位置",
+      "CF1937A"
+    ]
+  },
+  {
+    "id": "construct-divisibility-antichain-of-adjacent-permutation-pairs",
+    "family": "perm",
+    "title": "隣接値対が成分別整除で反鎖となる置換",
+    "problem": "1,…,Nの置換Pで、異なる2つの隣接対 $(P_i,P_{i+1}),(P_j,P_{j+1})$ の一方が他方を成分ごとに割り切ることがない配置を求める。",
+    "result": "値1始まりの置換。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "construct-divisibility-antichain-of-adjacent-permutation-pairs",
+    "aliases": [
+      "permutation printing adjacent pair divisibility antichain",
+      "隣接対 成分別 整除 反鎖 置換",
+      "CF1930B"
+    ]
+  },
+  {
+    "id": "single-swap-minimum-standard-permutation-subarrays",
+    "family": "perm",
+    "title": "一交換で標準置換区間数を最小化",
+    "problem": "置換Pの任意位置対をちょうど1回（同位置でも可）交換する。値集合が1,…,Lである長さLの連続区間の個数を最小化する交換位置を求める。",
+    "result": "0始まりの交換対。N≥1、通常の置換値は0始まり。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "single-swap-minimum-standard-permutation-subarrays",
+    "aliases": [
+      "minimize permutation subarrays one swap standard prefix value set",
+      "一交換 標準置換 区間数 最小",
+      "CF1838B"
+    ]
+  },
+  {
+    "id": "minimize-maximum-window-extrema-sum-permutation",
+    "family": "perm",
+    "title": "固定窓の最大値最小値和の最大を最小にする置換",
+    "problem": "1,…,Nの置換を構成し、全長Kの連続窓の最大値＋最小値のうち最大を最小化する。",
+    "result": "最小 `cost` と値1始まりの置換。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "minimize-maximum-window-extrema-sum-permutation",
+    "aliases": [
+      "Koxia and permutation minimize maximum window min plus max",
+      "固定窓 最大 最小 和 最大 最小化 置換",
+      "CF1770B"
+    ]
+  },
+  {
+    "id": "maximum-index-value-lcm-permutation",
+    "family": "perm",
+    "title": "位置値LCM総和最大の置換",
+    "problem": "値1始まりの置換Pを構成し、 $\\sum_{i=1}^{N}\\operatorname{lcm}(i,P_i)$ を最大化する。",
+    "result": "最大 `cost` と値1始まりの置換。N≤10^6。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "maximum-index-value-lcm-permutation",
+    "aliases": [
+      "woeful permutation maximum sum lcm position value",
+      "位置 値 LCM 最小公倍数 総和 最大",
+      "CF1712B"
+    ]
+  },
+  {
+    "id": "construct-permutation-step-lengths-from-circular-leader-walk",
+    "family": "perm",
+    "title": "円環のリーダー遷移列に整合する各位置一意歩数",
+    "problem": "円環N位置について公開された連続リーダー位置列Lが与えられる。現在位置iから時計回りにS_i進む操作でLを再現するよう、歩数Sが1,…,Nの置換となる割当を求める。",
+    "result": "値1始まりの歩数置換または nullopt。位置列は0始まり。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "construct-permutation-step-lengths-from-circular-leader-walk",
+    "aliases": [
+      "permutation game circular leader path distinct step sizes",
+      "円環 リーダー 遷移 一意 歩数 構成",
+      "CF818B"
+    ]
+  },
+  {
+    "id": "maximum-distinct-differences-by-permutation-assignment",
+    "family": "perm",
+    "title": "値差が全て異なる置換ラベル割当",
+    "problem": "任意整数列Aに対し、1,…,Nの置換Bを割り当てて差 $A_i-B_i$ の相異なる値の個数を最大化する。",
+    "result": "最大N種類を達成する、値1始まりの置換B。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "maximum-distinct-differences-by-permutation-assignment",
+    "aliases": [
+      "array and permutation maximize distinct elementwise differences",
+      "置換 割当 位置 差 全相異 最大",
+      "CF1867A"
+    ]
+  },
+  {
+    "id": "sum-run-counts-over-index-permutations",
+    "family": "perm",
+    "title": "全添字置換後の同値連続run数総和",
+    "problem": "重複を許す整数列Aが与えられる。N!通りの添字置換を区別し、並べ替えた列の極大同値runの個数を全置換で合計する。",
+    "result": "総和 mod 998244353。空列は0。",
+    "path": "daily/algorithm/PermutationRestrictedRankStatistics.hpp",
+    "anchor": "sum-run-counts-over-index-permutations",
+    "aliases": [
+      "weight of all permutations equal runs adjacent count",
+      "全置換 同値連続 run 個数 総和",
+      "CF2293D"
+    ]
+  },
+  {
+    "id": "dynamic-gcd-restricted-permutation-inversion-sum",
+    "family": "perm",
+    "title": "最大公約数指定を追加した全置換の転倒数総和",
+    "problem": "初期未指定の各位置に、後から一度ずつ $\\gcd(P_i+1,N)=g$ を指定する。条件を満たすすべての置換について転倒数の総和を各更新後に求める。",
+    "result": "`specify(i,g)` は更新後の総和、`ways()` は補完数、共にmod 998244353。N≤2×10^6。",
+    "path": "daily/algorithm/PermutationRestrictedRankStatistics.hpp",
+    "anchor": "dynamic-gcd-restricted-permutation-inversion-sum",
+    "aliases": [
+      "inversion invasion gcd restricted permutations online inversion total",
+      "GCD 制約 追加 全置換 転倒数 総和",
+      "CF2226F"
+    ]
+  },
+  {
+    "id": "count-permutations-by-small-inversion-and-descent-count",
+    "family": "perm",
+    "title": "転倒数と下降箇所数を同時指定した巨大N置換数",
+    "problem": "長さNの全置換のうち、転倒数がK、隣接下降箇所数がDである置換数を求める。",
+    "result": "mod 998244353。$0\\le N<998244353,0\\le K\\le11$、D≥0。",
+    "path": "daily/algorithm/PermutationRestrictedRankStatistics.hpp",
+    "anchor": "count-permutations-by-small-inversion-and-descent-count",
+    "aliases": [
+      "permutation counting joint inversions descents small K huge N",
+      "転倒数 下降箇所数 同時指定 巨大N 数え上げ",
+      "CF1671F"
+    ]
+  },
+  {
+    "id": "ranked-disjoint-reversal-results-under-length-budget",
+    "family": "perm",
+    "title": "互いに素な区間反転の長さ費用制限下の辞書順位照会",
+    "problem": "置換Pで添字が重ならない区間を複数選び各区間を反転する。費用は選んだ区間ごとの長さ−1の和、予算C以下。実現可能な重複しない列を辞書順に並べ、順位から逆変換を求める。",
+    "result": "`count()`、`unrank(rank)`（反転区間群）、`at(rank,position)`（値）。rankは0始まり、N≤30000、0≤C≤4。",
+    "path": "daily/algorithm/PermutationRestrictedRankStatistics.hpp",
+    "anchor": "ranked-disjoint-reversal-results-under-length-budget",
+    "aliases": [
+      "strange permutation disjoint reversal budget lexicographic rank query",
+      "非重複 区間反転 費用制限 辞書順位 照会",
+      "CF1470E"
+    ]
+  },
+  {
+    "id": "maximize-minimum-neighbor-gap-permutation",
+    "family": "perm",
+    "title": "隣接絶対差の最小を最大化する置換",
+    "problem": "1,…,Nの置換を構成し、隣接する2値の絶対差のうち最小値を最大化する。",
+    "result": "最適値 cost と値1始まりの置換。N=1は費用0。",
+    "path": "daily/algorithm/PermutationArithmeticConstructions.hpp",
+    "anchor": "maximize-minimum-neighbor-gap-permutation",
+    "aliases": [
+      "maximum minimum adjacent difference permutation",
+      "隣接 絶対差 最小値 最大化 置換",
+      "CF1754B"
+    ]
+  },
+  {
+    "id": "rolling-residue-window-stable-shuffle",
+    "family": "perm",
+    "title": "各窓の添字剰余安定並べ替えを左から適用",
+    "problem": "長さNの列の全長Kの窓を開始位置昇順に見て、窓内の0始まり添字をDで割った剰余の小さい順へ安定に並べ替える。全窓を処理した最終列を求める。",
+    "result": "元添字順 `rolling_residue_window_shuffle_indices` または任意型の最終列 `rolling_residue_window_shuffle`。1≤D≤K≤N。",
+    "path": "daily/algorithm/PermutationRestrictedRankStatistics.hpp",
+    "anchor": "rolling-residue-window-stable-shuffle",
+    "aliases": [
+      "strange sorting rolling residue modulo window stable shuffle",
+      "窓 剰余 安定 並べ替え ローリング",
+      "CF484C"
+    ]
+  }
+]

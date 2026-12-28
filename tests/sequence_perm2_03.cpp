@@ -1,3 +1,5 @@
+#include "../daily/algorithm/PermutationCycleColoringGame.hpp"
+#include <bit>
 #include "../daily/algorithm/PermutationConstraintCounting.hpp"
 #include "../daily/algorithm/PermutationOrderQueries.hpp"
 #include "../daily/algorithm/PermutationLocalOperationPlans.hpp"
@@ -23,6 +25,21 @@ int roll(std::mt19937& rng,int n){return int(rng()%unsigned(n));}
 V random_p(std::mt19937& rng,int n){V p=identity(n);std::shuffle(p.begin(),p.end(),rng);return p;}
 V decode(int n,int code,int alphabet){V a(n);for(int& x:a){x=code%alphabet;code/=alphabet;}return a;}
 int ipow(int a,int b){int x=1;while(b--)x*=a;return x;}
+// Independent minimax on the actual colors of every vertex.
+static bool coloring_oracle(const V& p,int k) {
+    int n=int(p.size()),limit=1;V power(n);for(int i=0;i<n;++i){power[i]=limit;limit*=3;}
+    std::vector<signed char> memo(2*limit,-1);
+    auto solve=[&](auto&& self,int state,bool first)->bool{
+        auto& cached=memo[2*state+first];if(cached>=0)return cached;
+        V color(n);unsigned white=0;for(int i=0;i<n;++i){color[i]=state/power[i]%3;if(!color[i])white|=1U<<i;}
+        if(!white){bool valid=true;for(int i=0;i<n;++i)valid&=color[i]==color[p[i]];cached=valid;return valid;}
+        for(unsigned sub=white;sub;sub=(sub-1)&white)if(std::popcount(sub)<=k){
+            int add=0;for(int i=0;i<n;++i)if(sub>>i&1)add+=power[i];
+            for(int c=1;c<=2;++c)if(self(self,state+c*add,!first)==first){cached=first;return first;}
+        }
+        cached=!first;return !first;
+    };return solve(solve,0,true);
+}
 int main(){
     std::mt19937 rng(938217);
     for(int t=0;t<220;++t) {
@@ -218,5 +235,15 @@ int main(){
     CHECK(!error_drift_arbitrary_swap_plan({0,0,0},{1,1,1}));
     CHECK(count_banded_partial_permutations({0,0},1)==0);
     CHECK(!minimum_exact_k_adjacent_swap_packages({0,1},{1,0},2));
+    for(int n=1;n<=8;++n){
+        V parts;
+        auto rec=[&](auto&& self,int left,int low)->void{
+            if(!left){V p;int start=0;for(int len:parts){for(int j=0;j<len;++j)p.push_back(start+(j+1)%len);start+=len;}
+                for(int k=1;k<=n;++k)CHECK(permutation_cycle_coloring_game_first_wins(p,k)==coloring_oracle(p,k));
+                return;
+            }
+            for(int x=low;x<=left;++x){parts.push_back(x);self(self,left-x,x);parts.pop_back();}
+        };rec(rec,n,1);
+    }
     std::cout<<"perm2_03 independent assertions: "<<checks<<"\n";
 }
