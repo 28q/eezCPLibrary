@@ -460,6 +460,93 @@ function fieldForecastPole(plan,last){
  return null;
 }
 function ast(p){let a={type:'num',value:p.at(-1)};for(let i=p.length-2;i>=0;i--)a={type:'bin',op:'+',left:{type:'bin',op:'*',left:a,right:{type:'var',name:'n'}},right:{type:'num',value:p[i]}};return a;}
+function analyzeModular(points,options,limits){
+ const modulus=M.parsePrime(options.sampleMod),P=BigInt(modulus);
+ const {maxOrder,maxDegree,maxUnknowns,maxAttempts,train,holdout}=limits;
+ const start=points[0].n,count=points.length;
+ const reduce=x=>(x%P+P)%P;
+ const seq=points.map(({n,value},i)=>{
+  if(n!==start+i)throw Error('mod で漸化式を推測するには連続した添字が必要です。');
+  if(value.b!==1n)throw Error('mod 指定時は整数の剰余を入力してください（n = '+n+'）。');
+  return q(reduce(value.a));
+ });
+ const training=seq.slice(0,train).map(v=>Number(v.a));
+ const deadline=Date.now()+60000;
+ // Check independently with BigInt, including that every lead is invertible.
+ function next(g,i){
+  let sum=0n;
+  for(let j=0;j<=g.order;j++){
+   let c=0n;
+   for(let k=g.p[j].length-1;k>=0;k--)c=reduce(c*BigInt(start+i)+g.p[j][k].a);
+   if(j===g.order){
+    if(!c)return null;
+    let v=reduce(-sum);
+    for(let e=P-2n;e;e>>=1n,c=c*c%P)if(e&1n)v=v*c%P;
+    return v;
+   }
+   sum=(sum+c*terms[i+j])%P;
+  }
+ }
+ const terms=training.map(BigInt);
+ let attempts=0,g=null;
+ function fit(r,d){
+  attempts++;
+  const candidate=M.fieldRecurrence(training,start,r,d,modulus,deadline);
+  if(!candidate)return null;
+  for(let t=r;t<train;t++)if(next(candidate,t-r)!==terms[t])return null;
+  return candidate;
+ }
+ if(options.exactSearch){
+  const cols=(maxOrder+1)*(maxDegree+1);
+  if(cols>maxUnknowns)throw Error('指定した階数・次数が未知係数上限を超えています。');
+  if(maxDegree>=modulus)throw Error('係数の次数は mod 未満にしてください。');
+  if(train<cols+maxOrder+2)throw Error('指定した階数・次数には検算分を除いて '+(cols+maxOrder+2)+' 項以上必要です。');
+  g=fit(maxOrder,maxDegree);
+ }else{
+  search:for(let cost=2;cost<=Math.min(maxUnknowns,train-3);cost++){
+   for(let d=0;d<=Math.min(maxDegree,modulus-1);d++){
+    const r=cost/(d+1)-1;
+    if(!Number.isInteger(r)||r<1||r>maxOrder||train-r<cost+2)continue;
+    if(attempts>=maxAttempts||Date.now()>deadline)break search;
+    g=fit(r,d);
+    if(g)break search;
+   }
+  }
+ }
+ // Freeze the candidate before reading the held-out suffix. Never retry on failure.
+ let reason=attempts?'探索範囲内に一意に予測できる漸化式が見つかりませんでした。':'推定用の項が不足しています。連続する項を追加してください。';
+ if(g){
+  for(let t=train;t<count;t++){
+   const x=next(g,t-g.order);
+   if(x===null||x!==seq[t].a){
+    reason='n = '+(start+t)+(x===null?' で最高次の項の係数が 0 になり検算できません。':' で検算に失敗しました。');
+    g=null;break;
+   }
+   terms.push(x);
+  }
+ }
+ const predictions=[];
+ let fast=null;
+ if(g){
+  Object.assign(g,{train,holdout,modulus});
+  reason='指定した法で一致した未証明の候補です。整数上での一致は保証しません。';
+  for(let t=count;t<count+5;t++){
+   const x=next(g,t-g.order);
+   if(x===null){reason+=' n = '+(start+t)+' で係数が 0 になるため、以降の予測を停止しました。';break;}
+   terms.push(x);predictions.push({n:start+t,value:q(x)});
+  }
+  const linear='O(Nr(d+1) + ⌈N/4096⌉ log p)';
+  const bsgs=modulus===998244353&&g.order<=4;
+  fast={kind:'p-recursive',...g,start,seeds:seq.slice(0,g.order),
+   method:'mod '+modulus+' の P-recursive 推定',prefixComplexity:linear,
+   nthComplexity:bsgs?'Õ(r³ √((d+1)N))（多項式行列BSGS）':linear};
+ }
+ return {mode:'samples',source:'Sequence modulo '+modulus,modulus,seq,count,start,
+  samplePoints:points.map(({n},i)=>({n,value:seq[i]})),g,fast,predictions,
+  simple:null,steps:[],gf:null,differential:null,polynomial:null,
+  structure:{type:'mod '+modulus,reason:train+' 項で推定し、末尾 '+holdout+' 項を検算用に確保。'},
+  search:{...limits,attempts},sampleNotice:'mod '+modulus+' ／ '+reason};
+}
 function analyze(text,options={}){
  if(options.sampleFormat==='table'){
   const N=root.SigmaSampleND||(typeof require!=='undefined'?require('./sigma-samples-nd.js'):null);
@@ -468,6 +555,9 @@ function analyze(text,options={}){
  }
  const points=parse(text,options.sampleFormat||'pairs',Number(options.sampleStart)||0),seq=points.map(p=>p.value),start=points[0].n,count=seq.length,holdout=Math.min(8,Math.max(2,Math.floor(count/4))),train=count-holdout,consecutive=points.every((p,i)=>p.n===start+i);
  const orderCap=Math.max(1,Math.min(32,Number(options.maxOrder)||8)),degreeCap=Math.max(0,Math.min(255,options.maxDegree===undefined?4:Number(options.maxDegree))),maxUnknowns=Math.max(4,Math.min(512,Number(options.maxUnknowns)||128)),maxAttempts=Math.max(1,Math.min(256,Number(options.maxAttempts)||96));
+ if(String(options.sampleMod??'').trim())return analyzeModular(points,options,{
+  maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,train,holdout
+ });
  const piece=options.exactSearch?null:tryPiecewise(points,holdout,degreeCap,maxUnknowns,maxAttempts);
  if(piece){
   const {plan,interval:[lo,hi]}=piece;

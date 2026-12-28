@@ -311,6 +311,10 @@
     box.append(title,label,exact,note);
   }
   function explain(result) {
+    if(result.modulus){
+      el('sigma-explain').textContent=result.fast?'次の項の係数が法の上で 0 になると、生成コードは例外を返します。':'';
+      return;
+    }
     if(!globalThis.SigmaExplain||result.mode==='samples-nd')return;
     const q=result.mode==='queries';
     const target=q?el('query-output').value:el('code-mode').value;
@@ -326,7 +330,7 @@
     if(!sampleExport)return;
     const axes=sampleExport.columns.slice(0,-1).join(' → ');
     const output=sampleExport.columns.at(-1);
-    el('sigma-repro-columns').textContent='列: '+axes+' → '+output+'（元の出力）。全'+sampleExport.count+'件。'+
+    el('sigma-repro-columns').textContent='列: '+axes+' → '+output+(result.modulus?'（剰余。再入力時は mod に '+result.modulus+' を指定）':'（元の出力）')+'。全'+sampleExport.count+'件。'+
       (sampleExport.kind==='pairs'?'添字順にコピーします。':'元の座標行の順序でコピーします。')+' 検算用の入力値も含みますが、候補から予測した値は含みません。';
   }
   el('sigma-repro-copy').onclick=async()=>{
@@ -359,7 +363,7 @@
   }
   holdoutOnly.addEventListener('change',()=>showSampleValues(holdoutOnly.checked));
   function renderSampleGuide(result){
-    const guide=globalThis.SigmaData?.guideSamples(result,{format:el('sample-format').value});
+    const guide=result.modulus?null:globalThis.SigmaData?.guideSamples(result,{format:el('sample-format').value});
     for(const id of ['sigma-sample-guide','sigma-sample-nd-guide']){
       const host=el(id);host.replaceChildren();
       host.hidden=!guide||(id==='sigma-sample-nd-guide')!==(result.mode==='samples-nd');
