@@ -1,0 +1,99 @@
+[
+  {
+    "id": "periodic-pair-minimum-sum",
+    "family": "range",
+    "title": "異なる周期の二列を同期して小さい方を巨大な区間で足す",
+    "problem": "周期列 $A,B$ が与えられる。先頭から $K$ 項について、対応する値の小さい方の和を求める。周期の最小公倍数は展開しない。",
+    "result": "結果は 998244353 で割った非負剰余。二つの周期は非空の符号付き int 列、K は uint64_t。",
+    "path": "daily/algorithm/PeriodicPairMinimumSum.hpp",
+    "aliases": [
+      "ABC438G",
+      "Sum of Min",
+      "周期列の最小値和"
+    ]
+  },
+  {
+    "id": "neighbor-sponsored-holiday-block",
+    "family": "range",
+    "title": "両隣から無料化できる連続休日を最小費用で作る",
+    "problem": "各日を有料で選ぶか、既に両隣が選ばれた日を無料で追加できる。連続して少なくとも $K$ 日を選ぶための最小費用と購入日を求める。",
+    "result": "cost、対象の半開区間 left,end、購入する添字 paid。費用非負、0≤K≤N。",
+    "path": "daily/algorithm/NeighborSponsoredHolidayBlock.hpp",
+    "aliases": [
+      "ABC456F",
+      "Plan Holidays",
+      "両隣の休日",
+      "無料穴埋め"
+    ]
+  },
+  {
+    "id": "three-slope-run-maximum-sum",
+    "family": "range",
+    "title": "増加・減少・増加の三相を備えた連続区間和を最大化する",
+    "problem": "連続区間を山と谷で三つに分け、狭義増加、狭義減少、狭義増加の順で各相に一辺以上含める。区間和の最大値と折返点を求める。",
+    "result": "sum、半開区間 left,end、山 peak、谷 trough。該当区間がなければ nullopt。",
+    "path": "daily/algorithm/ThreeSlopeRunMaximumSum.hpp",
+    "aliases": [
+      "LC3640",
+      "LC3637",
+      "Trionic Array II",
+      "三相増減増"
+    ]
+  },
+  {
+    "id": "single-repair-arithmetic-run",
+    "family": "range",
+    "title": "一項を変更して作れる最長等差区間を復元する",
+    "problem": "整数列の高々一項を任意の整数に変更して、等差となる最長の連続区間を求める。",
+    "result": "半開 left,end、公差 delta、変更位置 index と64ビット値 value。変更なしは index=−1、空入力は空区間。",
+    "path": "daily/algorithm/SingleRepairArithmeticRun.hpp",
+    "aliases": [
+      "LC3872",
+      "Longest Arithmetic Sequence After Changing At Most One Element",
+      "Kick Start 2021 Round B Longest Progression",
+      "等差列一点修正"
+    ]
+  },
+  {
+    "id": "distinct-parity-balance-window",
+    "family": "range",
+    "title": "偶数と奇数の種類数が等しい最長の連続区間を求める",
+    "problem": "整数列から、異なる偶数の個数と異なる奇数の個数が等しい最長の非空連続区間を求める。",
+    "result": "半開区間。なければ nullopt。同じ値が何度現れても1種類に数える。",
+    "path": "daily/algorithm/DistinctParityBalanceWindow.hpp",
+    "aliases": [
+      "LC3721",
+      "LC3719",
+      "Longest Balanced Subarray II",
+      "相異なる偶奇の種類数"
+    ]
+  },
+  {
+    "id": "contained-nondecreasing-runs",
+    "family": "range",
+    "title": "指定範囲の中の非減少区間数を定数時間で求める",
+    "problem": "整数列を前処理し、指定した半開範囲内に完全に含まれる非空非減少連続区間の個数を求める。",
+    "result": "count(l,r) は int64_t。空区間は0。範囲外は out_of_range。",
+    "path": "daily/algorithm/ContainedNondecreasingRuns.hpp",
+    "aliases": [
+      "LC3748",
+      "Count Stable Subarrays",
+      "非減少部分区間照会"
+    ]
+  },
+  {
+    "id": "maximum-interior-peaks-by-raises",
+    "family": "range",
+    "title": "内点の山を最多作る最小加算量と位置を求める",
+    "problem": "整数列の任意の位置に1ずつ足せる。両隣より高い内点の個数を最大化し、その中で総加算量が最少となる山と追加量を求める。",
+    "result": "cost、山の添字 peaks、対応する加算量 raises。両端は数えない。負値も許す。",
+    "path": "daily/algorithm/MaximumInteriorPeaksByRaises.hpp",
+    "aliases": [
+      "LC3891",
+      "CF1706C",
+      "Minimum Increase to Maximize Special Indices",
+      "Qpwoeirut And The City",
+      "内点ピーク"
+    ]
+  }
+]
