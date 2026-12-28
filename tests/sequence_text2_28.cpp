@@ -33,4 +33,12 @@ static void small(){std::mt19937 rng(31828);for(int i=0;i<250;++i){std::array<un
     for(Z n=0;n<=6;++n){words("abc",int(n),[&](S bag){if(bag.size()!=n||!std::is_sorted(bag.begin(),bag.end()))return;std::vector<S> p;do{if(std::equal(bag.begin(),bag.end(),bag.rbegin()))p.push_back(bag);}while(std::next_permutation(bag.begin(),bag.end()));
             words("abc",int(n),[&](S t){if(t.size()!=n)return;auto it=std::upper_bound(p.begin(),p.end(),t);std::optional<S> target;if(it!=p.end())target=*it;assert(least_palindromic_bag_above_target(bag,t)==target);++checks;});});}
 }
-int main(){small();assert(!minimize_segment_replace_swap_reverse("a","")&&!first_mark_round_covering_substrings(0,{},1));bool threw=false;try{ThreeKeyDisplayIndex x("a"+S(64,'#'));}catch(const std::length_error&){threw=true;}assert(threw);std::cout<<checks<<" independent checks\n";}
+static void divisible_palindrome_oracle(){
+    int first=1;for(int n=1;n<=5;++n){
+        std::array<std::optional<S>,81> best;
+        for(int x=first;x<10*first;++x){S s=std::to_string(x);if(!std::equal(s.begin(),s.end(),s.rbegin()))continue;for(int k=1;k<=80;++k)if(x%k==0)best[k]=s;}
+        for(int k=1;k<=80;++k){assert(largest_divisible_decimal_palindrome(n,k)==best[k]);++checks;}first*=10;
+    }
+    auto big=largest_divisible_decimal_palindrome(100000,9);assert(big&&*big==S(100000,'9'));++checks;
+}
+int main(){divisible_palindrome_oracle();small();assert(!minimize_segment_replace_swap_reverse("a","")&&!first_mark_round_covering_substrings(0,{},1));bool threw=false;try{ThreeKeyDisplayIndex x("a"+S(64,'#'));}catch(const std::length_error&){threw=true;}assert(threw);std::cout<<checks<<" independent checks\n";}

@@ -16,6 +16,22 @@
 #include <utility>
 #include <vector>
 namespace eez::daily {
+
+// Return input positions, not byte values. A same-byte cross swap is legal.
+inline std::optional<std::pair<std::size_t,std::size_t>> one_cross_swap_balancing_alphabets(
+        std::string_view a,std::string_view b) {
+    std::array<std::size_t,256> ac{},bc{},ai{},bi{};
+    int ad=0,bd=0;
+    for(std::size_t i=0;i<a.size();++i){unsigned char x=a[i];if(!ac[x]++){ai[x]=i;++ad;}}
+    for(std::size_t i=0;i<b.size();++i){unsigned char x=b[i];if(!bc[x]++){bi[x]=i;++bd;}}
+    for(unsigned x=0;x<256;++x) if(ac[x]) {
+        for(unsigned y=0;y<256;++y) if(bc[y]) {
+            bool ok=x==y ? ad==bd : ad-int(ac[x]==1)+int(!ac[y])==bd-int(bc[y]==1)+int(!bc[x]);
+            if(ok)return std::pair{ai[x],bi[y]};
+        }
+    }
+    return std::nullopt;
+}
 inline std::pair<std::size_t,std::size_t> shortest_after_matching_end_run_erasures(std::string_view s){
     std::size_t l=0,r=s.size();while(r-l>=2&&s[l]==s[r-1]){
         char c=s[l];while(l<r&&s[l]==c)++l;

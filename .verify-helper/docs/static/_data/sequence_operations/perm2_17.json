@@ -1,0 +1,144 @@
+[
+  {
+    "id": "ranked-circular-reveal-deck",
+    "family": "perm",
+    "title": "増加する数え上げで順番に開く初期の札列を構成する",
+    "problem": "円環の札を先頭から回し、第 $i$ 回に $i$ 番目の札を除く。取り出し順が $1,2,\\ldots,N$ となる初期配置を求める。",
+    "result": "値1..Nのデッキ。第i回にi枚回してから次の札を開く規則も指定できる",
+    "path": "daily/algorithm/CircularCardRankProcesses.hpp",
+    "anchor": "ranked-circular-reveal-deck",
+    "aliases": [
+      "GCJ2008 Mousetrap",
+      "Kattis cardtrick2",
+      "マウストラップ初期配置",
+      "増加歩数の札開示"
+    ]
+  },
+  {
+    "id": "two-cursors-simultaneous-ring-selection",
+    "family": "perm",
+    "title": "逆向きの二つのカーソルによる同時選択順を求める",
+    "problem": "円環上の生存席から順向きの第K席と逆向きの第M席を同時に除く。同一なら一席だけ除く。各手で選んだ席を求める。",
+    "result": "順向き・逆向きの席の対を選択順に返す",
+    "path": "daily/algorithm/CircularCardRankProcesses.hpp",
+    "anchor": "two-cursors-simultaneous-ring-selection",
+    "aliases": [
+      "UVa133",
+      "The Dole Queue",
+      "両向き同時除去"
+    ]
+  },
+  {
+    "id": "ring-replacement-survivor-position",
+    "family": "perm",
+    "title": "脱落位置を次の選択者で埋める円環で開始点を求める",
+    "problem": "第K番のラベルを除き、続く第K番の生存ラベルをその空席に移す。移動先の次から数え直すとき、指定ラベルが最後に残る開始席を求める。",
+    "result": "開始席の番号",
+    "path": "daily/algorithm/CircularCardRankProcesses.hpp",
+    "anchor": "ring-replacement-survivor-position",
+    "aliases": [
+      "UVa130",
+      "Roman Roulette",
+      "空席補充型の円環除去"
+    ]
+  },
+  {
+    "id": "split-hand-circular-last-player",
+    "family": "perm",
+    "title": "二枚に分かれてから裏返る手札の巡回ゲームで勝者を求める",
+    "problem": "選択された閉じ札は二枚に分かれ、表の札は裏返り、裏の札は除かれる。毎回S番目を選ぶ円環で最後に残る参加者を求める。",
+    "result": "0始まりの勝者",
+    "path": "daily/algorithm/CircularCardRankProcesses.hpp",
+    "anchor": "split-hand-circular-last-player",
+    "aliases": [
+      "Kattis coconut",
+      "Coconut Splat",
+      "二札分裂の巡回ゲーム"
+    ]
+  },
+  {
+    "id": "stable-lower-middle-quicksort-extreme-pivots",
+    "family": "perm",
+    "title": "安定分割クイックソートの全ピボットが端値かを判定する",
+    "problem": "順列を下側中央の値で大小に安定分割する。全ての非自明な再帰で片側が空かを求める。",
+    "result": "全分割が最悪かどうか",
+    "path": "daily/algorithm/StructuredPermutationSortStatistics.hpp",
+    "anchor": "stable-lower-middle-quicksort-extreme-pivots",
+    "aliases": [
+      "KS2017 Kicksort",
+      "lower middle stable quicksort",
+      "安定分割と最悪ピボット"
+    ]
+  },
+  {
+    "id": "optimal-freeze-and-random-shuffle-expectation",
+    "family": "perm",
+    "title": "固定する位置を選べる一様シャッフルの最適期待回数を求める",
+    "problem": "既知順列から始め、各手で任意の位置集合を一様ランダムに並べ替える。昇順になるまでの最小期待回数を求める。",
+    "result": "整数に一致する最小期待回数",
+    "path": "daily/algorithm/StructuredPermutationSortStatistics.hpp",
+    "anchor": "optimal-freeze-and-random-shuffle-expectation",
+    "aliases": [
+      "GCJ2011 Gorosort",
+      "frozen position shuffle expectation",
+      "位置凍結と一様シャッフル"
+    ]
+  },
+  {
+    "id": "pure-iterated-subset-rank-count",
+    "family": "perm",
+    "title": "選択部分集合で順位を引き続けて1に至る場合を数える",
+    "problem": "各 $2\\le n\\le L$ に対し、$n$ を含む $\\{2,\\ldots,n\\}$ の部分集合で、$n$ の順位を同じ集合で再び引き続けて1に至るものの個数を求める。",
+    "result": "各nの個数 modulo 100003。添字0,1は0",
+    "path": "daily/algorithm/StructuredPermutationSortStatistics.hpp",
+    "anchor": "pure-iterated-subset-rank-count",
+    "aliases": [
+      "GCJ2010 Your Rank Is Pure",
+      "iterated subset ranks",
+      "部分集合内の順位反復"
+    ]
+  },
+  {
+    "id": "square-sum-of-sortable-chunk-counts",
+    "family": "perm",
+    "title": "全順列の独立整列できる最多ブロック数の二乗和を求める",
+    "problem": "長さNの各順列Pで、連続ブロックを個別にソートして全体を昇順にできる最多ブロック数をf(P)とする。全順列の $f(P)^2$ の和を求める。",
+    "result": "法Mでの二乗和",
+    "path": "daily/algorithm/StructuredPermutationSortStatistics.hpp",
+    "anchor": "square-sum-of-sortable-chunk-counts",
+    "aliases": [
+      "KS2016 Sherlock and Permutation Sorting",
+      "sortable chunks second moment",
+      "最多分割数の二次モーメント"
+    ]
+  },
+  {
+    "id": "fewest-top-pile-swaps-to-group-card-ranks",
+    "family": "perm",
+    "title": "上の二山の交換で周期札列を同順位ごとに集める",
+    "problem": "$(1,\\ldots,R)$ をS回連結した札列に対し、先頭の二つの非空な連続部分を交換できる。札を順位順にまとめる最短手順を求める。",
+    "result": "各手の二つの山の長さの列",
+    "path": "daily/algorithm/StructuredPermutationSortStatistics.hpp",
+    "anchor": "fewest-top-pile-swaps-to-group-card-ranks",
+    "aliases": [
+      "GCJ2020 Join the Ranks",
+      "top two pile swaps",
+      "周期デッキの順位集約"
+    ]
+  },
+  {
+    "id": "positive-two-feature-ranking-weights",
+    "family": "perm",
+    "title": "二つの特徴の正の加重和で指定順位を実現する",
+    "problem": "既知の特徴対が与えられる。$ux_i+vy_i$ が指定順で狭義増加する正整数係数(u,v)を辞書順最小にする。また、正の係数で実現できる狭義順位の総数を求める。",
+    "result": "最小(u,v)またはなし。順位総数は別API",
+    "path": "daily/algorithm/StructuredPermutationSortStatistics.hpp",
+    "anchor": "positive-two-feature-ranking-weights",
+    "aliases": [
+      "GCJ2019 New Elements",
+      "New Elements Part 1",
+      "New Elements Part 2",
+      "二特徴の線形順位"
+    ]
+  }
+]

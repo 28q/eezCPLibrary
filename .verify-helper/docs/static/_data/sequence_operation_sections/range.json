@@ -451,7 +451,8 @@
       "alternating-sum-capped-product",
       "capped-subset-target-profile",
       "spaced-zigzag-score",
-      "one-replacement-nondecreasing-run"
+      "one-replacement-nondecreasing-run",
+      "alternating-alphabet-word-profile"
     ]
   },
   {
@@ -619,7 +620,6 @@
       "first-nonfull-stack-bank",
       "leftmost-capacity-allocation",
       "shared-interval-quota-activation",
-      "rain-dry-lake-calendar",
       "dual-resource-enemy-prefix",
       "cyclic-holiday-productivity",
       "one-unit-daily-inventory-trades",

@@ -118,6 +118,7 @@
       "equal-length-equal-sum-binary-block-swap-plan",
       "equal-sum-variable-length-binary-block-swap-plan",
       "bounded-segment-reversal-permutation-sort-plan",
+      "fewest-top-pile-swaps-to-group-card-ranks",
       "minimum-batched-sorted-subsequence-move-to-end",
       "ranked-disjoint-reversal-results-under-length-budget",
       "rolling-residue-window-stable-shuffle"
@@ -169,6 +170,10 @@
       "extract-repeated-prefix-record-increasing-piles",
       "array-after-fixed-forward-bubble-rounds",
       "first-hit-target-under-permutation-and-inverse-powers",
+      "two-cursors-simultaneous-ring-selection",
+      "ring-replacement-survivor-position",
+      "split-hand-circular-last-player",
+      "stable-lower-middle-quicksort-extreme-pivots",
       "minimum-deletion-before-descending-stalin-interval-sort",
       "queue-front-reinsert-by-backward-comparisons-sort",
       "fixed-divisor-swap-shuffle-position"
@@ -299,6 +304,8 @@
       "recover-permutation-from-unordered-sorted-ending-segments",
       "lex-min-permutation-from-gap-guarded-predecessor-counts",
       "permutation-from-greedy-unused-larger-position-code",
+      "ranked-circular-reveal-deck",
+      "positive-two-feature-ranking-weights",
       "maximize-sort-window-length-by-partial-permutation-completion",
       "construct-permutation-step-lengths-from-circular-leader-walk"
     ]
@@ -410,6 +417,8 @@
       "count-derangements-completing-partial-permutation",
       "expected-inversions-after-repeated-random-reversals",
       "expected-inversions-after-depth-limited-mergesort",
+      "pure-iterated-subset-rank-count",
+      "square-sum-of-sortable-chunk-counts",
       "sum-run-counts-over-index-permutations",
       "dynamic-gcd-restricted-permutation-inversion-sum",
       "count-permutations-by-small-inversion-and-descent-count"
@@ -490,6 +499,7 @@
       "shortest-path-by-subarray-endpoint-extrema",
       "minimum-inversions-of-reordering-with-bounded-global-drops",
       "minimum-weight-cyclic-permutation-order-relative-to-permutation",
+      "optimal-freeze-and-random-shuffle-expectation",
       "minimum-total-inversions-by-coupled-position-reordering",
       "single-swap-minimum-standard-permutation-subarrays"
     ]

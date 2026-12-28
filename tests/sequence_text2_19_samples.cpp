@@ -4,7 +4,8 @@ using namespace eez::daily;
 int main(int argc,char**argv){
     if(argc!=2)return 2;
     std::string op=argv[1],s,p;std::size_t k;auto read=[](){std::size_t n;std::cin>>n;std::vector<std::string> w(n);for(auto& v:w)std::cin>>v;return w;};
-    if(op=="lc2306"){std::cout<<count_legal_initial_swap_name_pairs(read());}
+    if(op=="LC2531"){std::string a,b;std::cin>>a>>b;std::cout<<(one_cross_swap_balancing_alphabets(a,b)?"true":"false");}
+    else if(op=="lc2306"){std::cout<<count_legal_initial_swap_name_pairs(read());}
     else if(op=="lc3093"){LongestSuffixDictionaryChoice choice(read());auto q=read();for(std::size_t i=0;i<q.size();++i){if(i)std::cout<<' ';std::cout<<*choice.choose(q[i]);}}
     else{std::cin>>s;
         if(op=="lc1750"){auto [l,r]=shortest_after_matching_end_run_erasures(s);std::cout<<r-l;}

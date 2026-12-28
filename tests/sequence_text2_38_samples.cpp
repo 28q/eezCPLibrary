@@ -2,7 +2,8 @@
 #include <iostream>
 using namespace eez::daily;using S=std::string;using Z=std::size_t;
 int main(int argc,char**argv){if(argc!=2)return 2;S op=argv[1],s,t;Z n,k;
-if(op=="CF121B"){std::uint64_t z;std::cin>>n>>z>>s;std::cout<<advance_leftmost_lucky_digit_rewrite(s,z);}
+if(op=="LC1410"){std::getline(std::cin,s);std::cout<<decode_six_named_byte_references(s);}
+else if(op=="CF121B"){std::uint64_t z;std::cin>>n>>z>>s;std::cout<<advance_leftmost_lucky_digit_rewrite(s,z);}
 else if(op=="CF137E"){std::cin>>s;auto [l,c]=longest_vowel_limited_factor_count(s);if(l)std::cout<<l<<' '<<c;else std::cout<<"No solution";}
 else if(op=="CF95A"){std::cin>>n;std::vector<S>w(n);for(auto& v:w)std::cin>>v;char c;std::cin>>s>>c;std::cout<<recolor_original_forbidden_letter_coverage(s,w,c);}
 else if(op=="CF149E"){std::cin>>s>>n;int count=0;while(n--){std::cin>>t;count+=bool(spell_word_by_two_ordered_disjoint_factors(s,t));}std::cout<<count;}

@@ -94,6 +94,27 @@ inline std::vector<std::pair<std::size_t,std::size_t>> mismatch_patch_intervals(
     }return parts;
 }
 // [l,r) with one deletion making a palindrome. A longest interval is returned.
+
+inline std::vector<std::size_t> longest_common_columns_sorting_each_word(std::span<const std::string> rows) {
+    if(rows.empty())return {};
+    const auto n=rows.front().size();
+    for(const auto& row:rows) if(row.size()!=n)throw std::invalid_argument("column deletion needs equal-width rows");
+    if(!n)return {};
+    std::vector<std::size_t> dp(n,1),back(n,n);
+    std::size_t best=0;
+    for(std::size_t i=0;i<n;++i){
+        for(std::size_t j=0;j<i;++j){
+            if(dp[j]+1<=dp[i])continue;
+            bool ok=true;
+            for(const auto& row:rows)if(static_cast<unsigned char>(row[j])>static_cast<unsigned char>(row[i])){ok=false;break;}
+            if(ok){dp[i]=dp[j]+1;back[i]=j;}
+        }
+        if(dp[i]>dp[best])best=i;
+    }
+    std::vector<std::size_t> out;
+    for(auto i=best;i<n;i=back[i])out.push_back(i);
+    std::reverse(out.begin(),out.end());return out;
+}
 inline std::pair<int,int> longest_factor_palindromic_after_one_erasure(std::string_view s){
     int n=multiplicity_detail::length(s);std::vector<unsigned char> pal(n+1,1),near(n+1,1),p2(n+1,1),a2(n+1,1);
     std::pair<int,int> best{0,n?1:0};for(int len=2;len<=n;++len){

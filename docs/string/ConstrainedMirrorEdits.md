@@ -7,6 +7,8 @@ documentation_of: ../../daily/string/ConstrainedMirrorEdits.hpp
 
 <a id="text-max-embeddings-one-insert"></a>
 
+任意パターン用のこのAPIに加え、長さ3専用の[別実装と旧API](WordMorphismsAndCutProfiles.hpp.html#text-one-insert-maximizes-three-letter-embeddings)も利用できます。
+
 ## 1文字挿入後の部分列出現数最大化
 
 文字列に1文字を挿入した後の、指定パターンの部分列としての出現数を最大化する。

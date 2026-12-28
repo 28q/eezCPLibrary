@@ -152,5 +152,22 @@
         "5"
       ]
     ]
+  },
+  "LC960": {
+    "url": "https://leetcode.com/problems/delete-columns-to-make-sorted-iii/",
+    "cases": [
+      [
+        "2 babca bbazb",
+        "3"
+      ],
+      [
+        "1 edcba",
+        "4"
+      ],
+      [
+        "3 ghi def abc",
+        "0"
+      ]
+    ]
   }
 }
