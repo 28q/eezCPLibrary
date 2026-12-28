@@ -122,7 +122,13 @@
     "aliases": [
       "counting orders",
       "全勝 割当 数え上げ",
-      "CF1827A"
+      "CF1827A",
+      "bag-strict-winning-assignments",
+      "全ラウンドで相手より強い札を出す全割当を数える",
+      "StrictWinningAssignments",
+      "strict_winning_assignments",
+      "CF1828C",
+      "全勝 割当数 強いカード 全単射"
     ]
   },
   {

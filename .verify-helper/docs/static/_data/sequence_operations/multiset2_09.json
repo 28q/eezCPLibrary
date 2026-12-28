@@ -141,18 +141,5 @@
       "block voting banzhaf power index",
       "議決力指数 票団 ピボット 臨界連合"
     ]
-  },
-  {
-    "id": "bag-floor-installment-repayment",
-    "family": "multiset",
-    "title": "残高の整数商と最低額で返済できる最大分母を求める",
-    "problem": "毎日、残りの元本 $R$ から $\\max(M,\\lfloor R/X\\rfloor)$ を返し、完済したら停止する。分母 $X$ は期間を通して同じ正整数。",
-    "result": "期限内に完済できる最大の分母、無上限または不可能を求める",
-    "path": "daily/algorithm/FloorInstallmentRepayment.hpp",
-    "aliases": [
-      "USACO 2020 January Silver Loan Repayment",
-      "loan repayment divisor",
-      "残額 整数商 最低返済額 期限"
-    ]
   }
 ]

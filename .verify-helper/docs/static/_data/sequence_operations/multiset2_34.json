@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-partner-mic-line-replay",
+    "family": "multiset",
+    "title": "相方の後ろや列末へ移るダンス列で、発言履歴と最終順序を求める",
+    "problem": "各組の二人を隣接させ、先頭がマイクを持つ。マイクを前後に渡す、相方を読む、後続へ渡して本人を列末か相方直後へ移す指示を実行する。",
+    "result": "発言した相方番号列と最終の列を返す",
+    "path": "daily/algorithm/PartnerMicLineReplay.hpp",
+    "aliases": [
+      "Kattis congaline",
+      "Conga Line partner splice",
+      "マイクの引継ぎ 相方へ移動"
+    ]
+  },
+  {
+    "id": "bag-generated-duration-contest-score",
+    "family": "multiset",
+    "title": "漸化式で生成する大量の問題から、制限時間内の最多正解数と最小ペナルティを求める",
+    "problem": "各所要時間は $t_{i+1}=1+(At_i+B)\\bmod C$。解く順は自由で、ペナルティは完了時刻の総和である。",
+    "result": "最多正解数と、そのときの最小ペナルティを指定法で返す",
+    "path": "daily/algorithm/GeneratedDurationContestScore.hpp",
+    "aliases": [
+      "Kattis pikemaneasy",
+      "Kattis pikemanhard",
+      "周期生成の解答時間 完了時刻和"
+    ]
+  },
+  {
+    "id": "bag-cash-limited-whole-share-trading",
+    "family": "multiset",
+    "title": "既知の価格列を整数個ずつ売買して最終現金を最大化する",
+    "problem": "各日の単価が既知の一品を手数料なしで何個でも売買できる。現金も保有数も負にできず、保有上限がある。",
+    "result": "最後に全て売却したときの最大現金を返す",
+    "path": "daily/algorithm/CashLimitedWholeShareTrading.hpp",
+    "aliases": [
+      "Kattis stockbroker",
+      "whole unit positions capital and holding cap",
+      "整数の保有数 元手制限 価格列"
+    ]
+  },
+  {
+    "id": "bag-batched-fifo-stack-transcript",
+    "family": "multiset",
+    "title": "二つの山で、先着順の入荷と出荷を実現する一括命令列を作る",
+    "problem": "品の入荷個数と先着順の出荷個数が順に与えられる。二つの山は上から一つずつ取り出せ、山間移動も一個ずつである。",
+    "result": "各要求に対する一括の入荷・山間移動・出荷を返す。在庫不足なら解なし",
+    "path": "daily/algorithm/BatchedFifoStackTranscript.hpp",
+    "aliases": [
+      "Kattis restaurant",
+      "batched fifo warehouse using two stacks",
+      "皿の二山 先着順の出荷"
+    ]
+  },
+  {
+    "id": "bag-homogeneous-district-booths",
+    "family": "multiset",
+    "title": "各地域に専用窓口を割り当て、最も混む窓口の担当人数を最小化する",
+    "problem": "各地域に最低一窓口を配る。窓口は一地域専用だが、同じ地域の人は複数の窓口に分けられる。",
+    "result": "最大一窓口当たり人数の最小値を返す。窓口不足は解なし",
+    "path": "daily/algorithm/HomogeneousDistrictBooths.hpp",
+    "aliases": [
+      "Kattis ballotboxes",
+      "LC2064 Minimized Maximum of Products Distributed to Any Store",
+      "専用窓口 地域ごとの個数割当"
+    ]
+  },
+  {
+    "id": "bag-uncounted-ballot-majority",
+    "family": "multiset",
+    "title": "二候補の開票途中で、独立な残票による過半数確率を厳密に求める",
+    "problem": "総票数、開票済みの二候補の票数を与える。未開票の各票は公平な独立二択で、同数は勝利に含めない。",
+    "result": "勝利票列数と全票列数、勝率が指定百分率を厳密に超えるかを返す",
+    "path": "daily/algorithm/UncountedBallotMajority.hpp",
+    "aliases": [
+      "Kattis election",
+      "exact uncounted ballot majority",
+      "残票当選確率 厳密な百分率判定"
+    ]
+  },
+  {
+    "id": "bag-dyadic-sheet-assembly-seams",
+    "family": "multiset",
+    "title": "半サイズの紙を二枚ずつ貼って一枚を作る最小継ぎ目長を求める",
+    "problem": "各段で二枚貼ると一つ大きな紙となる。各サイズの在庫と一回貼る継ぎ目長が与えられる。",
+    "result": "目標紙一枚の最小継ぎ目長と各段で使う既存紙の枚数を返す。達成不能なら解なし",
+    "path": "daily/algorithm/DyadicSheetAssemblySeams.hpp",
+    "aliases": [
+      "Kattis a1paper",
+      "A1 Paper",
+      "半分サイズの紙の在庫 テープの長さ"
+    ]
+  },
+  {
+    "id": "bag-weight-priced-buyer-lots",
+    "family": "multiset",
+    "title": "重さの異なる品を個数上限付きの買手へ割り当て、従量価格の総収入を最大化する",
+    "problem": "品は不可分で重さを持つ。買手は個数上限を持ち、品の重さに自分の単価を掛けた額を払う。",
+    "result": "最大収入と各品の売却先番号を返す。未販売の品は空",
+    "path": "daily/algorithm/WeightPricedBuyerLots.hpp",
+    "aliases": [
+      "Kattis fishmongers",
+      "weight proportional bids with per buyer item caps",
+      "品の重さ 買手枠 従量価格"
+    ]
+  },
+  {
+    "id": "bag-paired-rack-lifting-threshold",
+    "family": "multiset",
+    "title": "同重量を同じ棚の隣同士にするため、持ち上げる最大重量を最小化する",
+    "problem": "各重量の物が二個ずつ複数の棚にある。棚での前後順を保つ横移動は無料、持ち上げた物は任意の棚・位置へ移せる。",
+    "result": "全ての同重量ペアを隣接させる最小の持ち上げ上限を返す",
+    "path": "daily/algorithm/PairedRackLiftingThreshold.hpp",
+    "aliases": [
+      "Kattis freeweights",
+      "pair all heavy items in their original rack order",
+      "ダンベルを対にする 持上げ閾値"
+    ]
+  },
+  {
+    "id": "bag-caller-step-circle-elimination",
+    "family": "multiset",
+    "title": "読み手固有の歩数で数え直す円環から、全員の脱落順を求める",
+    "problem": "読み手を1と数え、指定された歩数の位置にいる人を除く。その直後の人が次の読み手となる。初期の読み手も指定する。",
+    "result": "生存者を末尾に含む除去順を返す",
+    "path": "daily/algorithm/CallerStepCircleElimination.hpp",
+    "aliases": [
+      "Kattis musicalchairs",
+      "caller specific Josephus removal sequence",
+      "読み手によって歩数が変わる円環脱落"
+    ]
+  },
+  {
+    "id": "bag-station-capacity-report-check",
+    "family": "multiset",
+    "title": "乗降人数と乗り残しの駅別記録から、最初に矛盾する駅を求める",
+    "problem": "定員一定、初終点は空車とする。駅ごとの降車・乗車・待機の順に記録が与えられる。満員以外の待機と終点の待機は禁止する。",
+    "result": "全駅の記録が有効なら空、それ以外は最初の矛盾駅を返す",
+    "path": "daily/algorithm/StationCapacityReportCheck.hpp",
+    "aliases": [
+      "Kattis trainpassengers",
+      "inconsistent capacity and waiting reports",
+      "乗降客 待機条件 終着空車"
+    ]
+  },
+  {
+    "id": "bag-grace-period-machine-reuse",
+    "family": "multiset",
+    "title": "使用後の準備状態が猶予時間だけ続く設備に予約を割り当て、再準備を減らす",
+    "problem": "各予約は決まった時刻に始まり一定時間だけ設備を独占する。直前の利用が終了し、猶予を過ぎていない設備を使えば再準備がいらない。",
+    "result": "再準備を省ける最大の予約件数を返す",
+    "path": "daily/algorithm/GracePeriodMachineReuse.hpp",
+    "aliases": [
+      "Kattis workstations",
+      "Assigning Workstations",
+      "設備の再利用 猶予時間内の予約"
+    ]
+  }
+]

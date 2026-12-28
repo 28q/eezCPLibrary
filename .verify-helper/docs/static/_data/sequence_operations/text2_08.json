@@ -41,7 +41,14 @@
       "KS2018-E-MilkTea",
       "Milk Tea",
       "ビット希望の合意",
-      "禁止リストつき最適選択"
+      "禁止リストつき最適選択",
+      "bag-forbidden-drink-preferences",
+      "禁止レシピを避けて全員の二択希望との不一致総数が最小の飲料を作る",
+      "ForbiddenDrinkPreferences",
+      "forbidden_drink_preferences",
+      "Kick Start 2018 Milk Tea",
+      "forbidden binary preference recipes",
+      "禁止レシピ 二択 希望のハミング距離総和"
     ]
   },
   {

@@ -65,19 +65,6 @@
     ]
   },
   {
-    "id": "bag-forbidden-drink-preferences",
-    "family": "multiset",
-    "title": "禁止レシピを避けて全員の二択希望との不一致総数が最小の飲料を作る",
-    "problem": "長さ $P$ の二択レシピについて、各客の希望ビット列と販売不可の完全なレシピを与える。客の希望と異なる座標ごとに不満が1増える。",
-    "result": "禁止されていない最小不満のレシピと不満総数を返す。同値なら辞書順最小。全候補禁止なら解なし",
-    "path": "daily/algorithm/ForbiddenDrinkPreferences.hpp",
-    "aliases": [
-      "Kick Start 2018 Milk Tea",
-      "forbidden binary preference recipes",
-      "禁止レシピ 二択 希望のハミング距離総和"
-    ]
-  },
-  {
     "id": "bag-dual-shift-quorum-count",
     "family": "multiset",
     "title": "各勤務に必ず一人以上を配置し、二人が別々の満足度基準を満たす割当数を求める",
