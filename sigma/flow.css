@@ -385,3 +385,7 @@
 #sigma-values-filter { display: flex; align-items: center; gap: .4rem; min-height: 32px; font-size: .85rem; }
 #sigma-values-holdout-status { margin: .25rem 0 .5rem; font-size: .8rem; }
 @media (pointer: coarse) { #sigma-values-filter { min-height: 44px; } }
+
+#sample-mod-controls .query-examples{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0}
+#sample-mod-controls button[aria-pressed="true"]{font-weight:700;box-shadow:inset 0 0 0 2px currentColor}
+#sample-mod[aria-invalid="true"]{outline:2px solid #a12e24}

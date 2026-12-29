@@ -9,7 +9,28 @@ function inputError(line,message,relatedLine){
  return err;
 }
 const maxPoints=768;
-function splitValueRow(row){return row.split(row.includes(',')?',':'\t').flatMap(part=>part.trim().split(/\s+/));}
+// Do not materialize a pasted row or file just to reject its 769th point.
+function* sampleLines(text){
+ for(let i=0;;){
+  const end=text.indexOf('\n',i);
+  if(end<0){yield text.slice(i);return;}
+  yield text.slice(i,end>i&&text[end-1]==='\r'?end-1:end);
+  i=end+1;
+ }
+}
+function visitValueRow(row,emit){
+ // A comma takes precedence over tabs. Empty positional columns (including
+ // both ends) survive; ordinary whitespace just separates nonempty tokens.
+ if(!/[\s,]/.test(row)){emit(row);return;}
+ const comma=row.includes(','),sep=comma?',':'\t',re=comma?/[^\s,]+|,/g:/\S+|\t/g;
+ let match,filled=false;
+ while((match=re.exec(row))){
+  if(match[0]===sep){if(!filled)emit('');filled=false;}
+  else{emit(match[0]);filled=true;}
+ }
+ if(!filled)emit('');
+}
+function splitValueRow(row){const out=[];visitValueRow(row,x=>out.push(x));return out;}
 function parse(text,format='pairs',start=0){
  if(typeof text!=='string'||text.length>500000)throw Error('データが大きすぎます');
  if(format!=='pairs'&&format!=='values')throw Error('未知のデータ形式です');
@@ -23,20 +44,21 @@ function parse(text,format='pairs',start=0){
   try{v=value(token);}catch(err){throw inputError(line,err.message);}
   seen.set(n,line);points.push({n,value:v});
  }
- for(const [i,row] of text.split(/\r?\n/).entries()){
-  const body=row.trim(),line=i+1;
+ let line=0;
+ for(const row of sampleLines(text)){
+  ++line;const body=row.trim();
   if(!body&&(format!=='values'||!row.includes('\t')))continue;
   if(format==='values'){
    // Tabs and commas are positional delimiters; trim only individual cells.
-   for(const token of splitValueRow(row)){
+   visitValueRow(row,token=>{
     if(!token)throw inputError(line,'値の列に空欄があります。添字を飛ばすには「n と値の2列」を使ってください。');
     append(start+points.length,token,line);
-   }
+   });
    continue;
   }
   if(!points.length&&/^n(?:[\s]*,[\s]*|\s+)(?:a\(n\)|value|output)$/i.test(body))continue;
   // Do not collapse missing columns when a pasted row contains commas.
-  const cells=body.includes(',')?body.split(',').map(s=>s.trim()):body.split(/\s+/);
+  const cells=body.includes(',')?body.split(',',3).map(s=>s.trim()):body.split(/\s+/,3);
   if(cells.length!==2||cells.some(s=>!s))throw inputError(line,'n と値の2列を入力してください。空のCSV列は補いません。');
   if(!/^\d+$/.test(cells[0]))throw inputError(line,'n は非負整数です');
   append(Number(cells[0]),cells[1],line);
@@ -472,28 +494,53 @@ function analyzeModular(points,options,limits){
  });
  const training=seq.slice(0,train).map(v=>Number(v.a));
  const deadline=Date.now()+60000;
- // Check independently with BigInt, including that every lead is invertible.
- function next(g,i){
-  let sum=0n;
+ // Check each training equation directly with BigInt. At a genuine singular
+ // row the equation can constrain earlier terms without determining the next
+ // one; only an observed training value can serve as a seed there.
+ const terms=training.map(BigInt);
+ function row(g,i){
+  let lower=0n,active=false;
+  const index=BigInt(start+i);
   for(let j=0;j<=g.order;j++){
    let c=0n;
-   for(let k=g.p[j].length-1;k>=0;k--)c=reduce(c*BigInt(start+i)+g.p[j][k].a);
-   if(j===g.order){
-    if(!c)return null;
-    let v=reduce(-sum);
-    for(let e=P-2n;e;e>>=1n,c=c*c%P)if(e&1n)v=v*c%P;
-    return v;
-   }
-   sum=(sum+c*terms[i+j])%P;
+   for(let k=g.p[j].length-1;k>=0;k--)c=reduce(c*index+g.p[j][k].a);
+   if(j===g.order)return {lead:c,lower,active};
+   active||=c!==0n;
+   lower=(lower+c*terms[i+j])%P;
   }
  }
- const terms=training.map(BigInt);
+ function next(g,i){
+  let {lead,lower}=row(g,i);
+  if(!lead)return null;
+  let v=reduce(-lower);
+  for(let e=P-2n;e;e>>=1n,lead=lead*lead%P)if(e&1n)v=v*lead%P;
+  return v;
+ }
  let attempts=0,g=null;
  function fit(r,d){
   attempts++;
-  const candidate=M.fieldRecurrence(training,start,r,d,modulus,deadline);
+  // The all-zero matrix cannot identify a unique coefficient vector. In
+  // automatic mode only, try the constant-zero sequence as a named prior,
+  // without claiming uniqueness. It must pass the same untouched holdout.
+  const zero=!options.exactSearch&&r===1&&d===0&&training.every(x=>x===0);
+  const candidate=zero?{order:1,degree:0,p:[[q(-1)],[q(1)]],unknowns:2,proven:false,
+   method:'推定用の値がすべて 0 のため、定数列 0 を候補とします。漸化式の係数は一意には決まりません。'}:
+   M.fieldRecurrence(training,start,r,d,modulus,deadline);
   if(!candidate)return null;
-  for(let t=r;t<train;t++)if(next(candidate,t-r)!==terms[t])return null;
+  let seedCount=r;
+  for(let t=r;t<train;t++){
+   const {lead,lower,active}=row(candidate,t-r);
+   if(reduce(lower+lead*terms[t])!==0n)return null;
+   if(!lead){
+    // Never explain an outlier by multiplying every coefficient by (n-n0):
+    // such a row says 0 = 0 regardless of *any* of the observations.
+    if(!active)return null;
+    seedCount=t+1;
+   }
+  }
+  // A root at the very end of training is not evidence for the new branch.
+  if(seedCount>r&&train-seedCount<Math.max(r,2))return null;
+  candidate.seedCount=seedCount;
   return candidate;
  }
  if(options.exactSearch){
@@ -530,6 +577,11 @@ function analyzeModular(points,options,limits){
  if(g){
   Object.assign(g,{train,holdout,modulus});
   reason='指定した法で一致した未証明の候補です。整数上での一致は保証しません。';
+  const seeds=g.seedCount??g.order;
+  if(seeds>g.order){
+   const note='n = '+(start+seeds-1)+' までは特異点を含むため実測の初期値を使用。末尾の検算項は初期値に含みません。';
+   g.method+=' '+note;reason+=' '+note;
+  }
   for(let t=count;t<count+5;t++){
    const x=next(g,t-g.order);
    if(x===null){reason+=' n = '+(start+t)+' で係数が 0 になるため、以降の予測を停止しました。';break;}
@@ -537,7 +589,7 @@ function analyzeModular(points,options,limits){
   }
   const linear='O(Nr(d+1) + ⌈N/4096⌉ log p)';
   const bsgs=modulus===998244353&&g.order<=4;
-  fast={kind:'p-recursive',...g,start,seeds:seq.slice(0,g.order),
+  fast={kind:'p-recursive',...g,start,seeds:seq.slice(0,seeds),
    method:'mod '+modulus+' の P-recursive 推定',prefixComplexity:linear,
    nthComplexity:bsgs?'Õ(r³ √((d+1)N))（多項式行列BSGS）':linear};
  }
@@ -710,9 +762,9 @@ function evaluationIndex(input,start){
  return n;
 }
 // Pure point evaluation for independent-value sample models. The returned
-// function reuses modular coefficients, with the same availability as the
-// generated nth snippet. This does not expand a recurrence or extrapolate
-// an exponential sequence in the browser.
+// function reuses modular coefficients. In prime-field data mode, bounded
+// forward evaluation also supports validated P-recursive candidates; it
+// does not infer exact integer values from observed residues.
 function candidateEvaluator(result,arithmetic='exact'){
  if(arithmetic!=='exact'&&arithmetic!=='modular')throw evaluationError('bad-arithmetic','exact または modular を指定してください。');
  if(result?.mode!=='samples')throw evaluationError('not-sample-result','1変数のデータ推測の結果を指定してください。');
@@ -722,6 +774,10 @@ function candidateEvaluator(result,arithmetic='exact'){
   if(search?.disambiguation||search?.exponentialReason==='ambiguous'||['quasipolynomial-ambiguous','periodic-ambiguous','piecewise-ambiguous'].includes(search?.sampleReason))
    throw evaluationError('ambiguous','独立検算に進める候補を一つに絞れません。');
   throw evaluationError('no-candidate','独立検算に一致した候補がありません。');
+ }
+ if(result.modulus&&plan.kind==='p-recursive'){
+  if(arithmetic!=='modular')throw evaluationError('field-only','剰余データから整数・有理数の厳密値は決まりません。');
+  return M.preparePoint(plan,result.modulus,n=>evaluationIndex(n,BigInt(plan.start||0)));
  }
  if(!['polynomial','quasipolynomial','eventual-periodic','rational-values','piecewise-polynomial'].includes(plan.kind))
   throw evaluationError('unsupported-model','この候補は、ブラウザーでの任意添字の直接評価に対応していません。');
@@ -760,5 +816,5 @@ function candidateEvaluator(result,arithmetic='exact'){
  }
  return input=>point(evaluationIndex(input,start));
 }
-root.SigmaSamples={parse,analyze,parseValue:value,maxPoints,candidateEvaluator,splitValueRow};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
+root.SigmaSamples={parse,analyze,parseValue:value,maxPoints,candidateEvaluator,splitValueRow,visitValueRow,sampleLines};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
 })(typeof globalThis!=='undefined'?globalThis:this);

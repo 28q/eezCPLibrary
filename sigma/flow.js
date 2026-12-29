@@ -22,7 +22,7 @@
     holder.append(t);
   }
   function inspectSampleData() {
-    return SigmaData.inspectPaste(el('sample-data').value,{format:el('sample-format').value,start:el('sample-start').value});
+    return SigmaData.inspectPaste(el('sample-data').value,{format:el('sample-format').value,start:el('sample-start').value,sampleMod:el('sample-mod').value});
   }
   const sampleFormats={pairs:'n と値の2列',values:'値だけの列','table-2':'2変数の表','table-3':'3変数の表'};
   function focusSampleLine(line){
@@ -50,6 +50,14 @@
   function dataPreview() {
     if (mode.value !== 'samples' || !globalThis.SigmaData) return;
     const current = el('sample-format').value,info=inspectSampleData(),start=el('sample-start');
+    const field=el('sample-mod'),controls=el('sample-mod-controls'),status=el('sample-mod-status');
+    controls.hidden=current.startsWith('table-');
+    if(info.modError)field.setAttribute('aria-invalid','true');else field.removeAttribute('aria-invalid');
+    status.textContent=controls.hidden?'':info.modError || (info.modulus?'現在の計算：mod '+info.modulus+' の剰余から漸化式を推定します。':'現在の計算：厳密値。入力を剰余に変換しません。');
+    for(const button of controls.querySelectorAll('[data-sample-mod-preset]')){
+      const preset=button.dataset.sampleModPreset;
+      button.setAttribute('aria-pressed',String(!controls.hidden&&!info.modError&&preset===String(info.modulus??'')));
+    }
     // Examples and restores can change the format without a selector event.
     if(imported&&(imported.reviewFormat!==current||imported.reviewStart!==start.value))reviewImport();
     if(info.startInvalid)start.setAttribute('aria-invalid','true');else start.removeAttribute('aria-invalid');
@@ -228,6 +236,12 @@
     choice=key; lastResult=null; invalidate(); redraw({forceMode:true});
     if(key==='list'&&!el('query-inputs').hidden)el('query-points').focus();
   };
+  el('sample-mod-controls').addEventListener('click',event=>{
+    const button=event.target.closest('[data-sample-mod-preset]');if(!button)return;
+    const field=el('sample-mod');
+    field.value=button.dataset.sampleModPreset;
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   el('sigma-use-suggested-format').onclick=()=>{
     const suggestion=el('sigma-use-suggested-format'),wasFocused=document.activeElement===suggestion;
     el('sample-format').value=suggestion.dataset.format;
@@ -262,7 +276,9 @@
     if(mode.value==='queries' && el('query-points').value.trim() && !queryPreview) choice='list';
     const data=redraw({forceMode:true});
     if(mode.value==='samples'&&!data.ok){
-      if(data.startInvalid){
+      if(data.modError){
+        invalidate();el('error').hidden=true;el('sample-mod').focus();
+      }else if(data.startInvalid){
         invalidate();el('error').hidden=true;
         el('sample-start').focus();
       }else if(data.diagnostic){
