@@ -190,7 +190,7 @@ async function run(event){
    if(id!==job)return;
    data=SigmaQueries.run(source,options);
   }else data=await runWorker(source,options);
-  if(id!==job)return;if(!data||(!['queries','samples','samples-nd'].includes(data.mode)&&(!data.simple||!data.structure||!data.search)))throw Error('解析結果に必要な情報がありません。計算用ファイルを一式更新してください。');result=data;if(data.mode==='queries')inspectedQueryArrays.set(data,options.array);render();globalThis.SigmaFlow?.renderResult(data);$('stale').hidden=source===$('expression').value&&options.start===Number($('start').value)&&options.count===Number($('count').value)&&options.maxOrder===Number($('max-order').value)&&options.maxDegree===Number($('max-degree').value);$('query-timing').textContent=Math.round(performance.now()-time)+' ms';$('timing').textContent=(data.count||options.count)+' terms · '+Math.round(performance.now()-time)+' ms';try{localStorage.setItem('sigma-lab-input',source);localStorage.setItem('sigma-lab-state',JSON.stringify({source,mode:options.mode,samples:options.samples,sampleFormat:options.sampleFormat,sampleDimensions:options.sampleDimensions,sampleStart:options.sampleStart,variables:options.variables,parameters:options.parameters,queries:options.queries,array:options.array}))}catch{}}
+  if(id!==job)return;if(!data||(!['queries','samples','samples-nd'].includes(data.mode)&&(!data.simple||!data.structure||!data.search)))throw Error('解析結果に必要な情報がありません。計算用ファイルを一式更新してください。');result=data;if(data.mode==='queries')inspectedQueryArrays.set(data,options.array);render();globalThis.SigmaFlow?.renderResult(data);$('stale').hidden=source===$('expression').value&&options.start===Number($('start').value)&&options.count===Number($('count').value)&&options.maxOrder===Number($('max-order').value)&&options.maxDegree===Number($('max-degree').value);$('query-timing').textContent=Math.round(performance.now()-time)+' ms';$('timing').textContent=(data.count||options.count)+' terms · '+Math.round(performance.now()-time)+' ms';try{localStorage.setItem('sigma-lab-input',source);localStorage.setItem('sigma-lab-state',JSON.stringify({source,mode:options.mode,samples:options.samples,sampleFormat:options.sampleFormat,sampleDimensions:options.sampleDimensions,sampleStart:options.sampleStart,sampleMod:options.sampleMod??'',search:pickSearchSettings(options),variables:options.variables,parameters:options.parameters,queries:options.queries,array:options.array}))}catch{}}
  catch(e){if(id!==job||e===SigmaWorkerJob.CANCELLED)return;console.error(e);$('error').textContent=e.message;$('error').hidden=false;$('results').hidden=true;$('query-results').hidden=true;if(result)$('stale').hidden=false}finally{if(id===job)setCalculating(false,{finish:true})}
 }
 function renderSamplePredictions(predictions){
@@ -549,7 +549,19 @@ SigmaMathExamples.mount($('sigma-math-examples'), mathExamples, {
   expression.setSelectionRange(source.length,source.length);
  }
 });
-$('function-count').textContent=E.CATALOG.length;$('palette-count').textContent=E.CATALOG.length+'種類';try{let previous=localStorage.getItem('sigma-lab-input');if(previous)$('expression').value=previous;let state=JSON.parse(localStorage.getItem('sigma-lab-state')||'null');if(state&&typeof state.source==='string'){$('expression').value=state.source;$('input-mode').value=['queries','samples'].includes(state.mode)?state.mode:'sequence';$('sample-data').value=state.samples||$('sample-data').value;$('sample-format').value=state.sampleFormat==='values'?'values':state.sampleFormat==='table'?(Number(state.sampleDimensions)===3?'table-3':'table-2'):'pairs';$('sample-start').value=state.sampleStart||0;$('parameters').value=state.parameters||'';$('query-variables').value=state.variables||'';$('query-points').value=state.queries||$('query-points').value;$('query-array').value=state.array||'';$('query-inputs').hidden=$('input-mode').value!=='queries';$('sequence-search').hidden=$('input-mode').value==='queries';$('sequence-settings').hidden=$('input-mode').value==='queries';}}catch{}functionButtons();dictionary();sampleLayout();if($('expression').value)preview();else{$('parse-status').textContent='';$('math-preview').textContent='';}
+function pickSearchSettings(options){
+ const {maxOrder,maxDegree,maxUnknowns,maxAttempts,exactSearch}=options;
+ return {maxOrder,maxDegree,maxUnknowns,maxAttempts,exactSearch};
+}
+function restoreSearchSettings(settings){
+ if(!settings||typeof settings!=='object')return;
+ for(const [key,id] of Object.entries({maxOrder:'max-order',maxDegree:'max-degree',maxUnknowns:'max-unknowns',maxAttempts:'max-attempts'})){
+  const field=$(id),v=settings[key];
+  if(Number.isInteger(v)&&v>=Number(field.min)&&v<=Number(field.max))field.value=v;
+ }
+ if(typeof settings.exactSearch==='boolean')$('exact-search').checked=settings.exactSearch;
+}
+$('function-count').textContent=E.CATALOG.length;$('palette-count').textContent=E.CATALOG.length+'種類';try{let previous=localStorage.getItem('sigma-lab-input');if(previous)$('expression').value=previous;let state=JSON.parse(localStorage.getItem('sigma-lab-state')||'null');if(state&&typeof state.source==='string'){$('expression').value=state.source;$('input-mode').value=['queries','samples'].includes(state.mode)?state.mode:'sequence';$('sample-data').value=state.samples||$('sample-data').value;$('sample-format').value=state.sampleFormat==='values'?'values':state.sampleFormat==='table'?(Number(state.sampleDimensions)===3?'table-3':'table-2'):'pairs';$('sample-start').value=state.sampleStart||0;$('sample-mod').value=typeof state.sampleMod==='string'?state.sampleMod:'';restoreSearchSettings(state.search);$('parameters').value=state.parameters||'';$('query-variables').value=state.variables||'';$('query-points').value=state.queries||$('query-points').value;$('query-array').value=state.array||'';$('query-inputs').hidden=$('input-mode').value!=='queries';$('sequence-search').hidden=$('input-mode').value==='queries';$('sequence-settings').hidden=$('input-mode').value==='queries';}}catch{}functionButtons();dictionary();sampleLayout();if($('expression').value)preview();else{$('parse-status').textContent='';$('math-preview').textContent='';}
 
 $('include-main').addEventListener('change',renderCode);$('query-include-main').addEventListener('change',renderQueryCode);
 
@@ -609,7 +621,7 @@ $('exact-search').addEventListener('change',forgetSampleExample);
 $('sigma-restore-sample-example').addEventListener('click',()=>{
  const before=sampleExampleBackup;if(!before)return;
  const field=$('sample-data');
- field.value=before.text;$('sample-mod').value=before.mod;$('sample-format').value=before.format;$('exact-search').checked=before.exact;
+ field.value=before.text;$('sample-mod').value=before.mod;$('sample-format').value=before.format;$('sample-start').value=before.first;restoreSearchSettings(before.search);
  forgetSampleExample();invalidate();samplePreview();
  field.focus({preventScroll:true});field.setSelectionRange(before.start,before.end);
  field.scrollTop=before.scrollTop;field.scrollLeft=before.scrollLeft;field.scrollIntoView({block:'nearest'});
@@ -618,13 +630,20 @@ $('sample-inputs').addEventListener('click',event=>{
  const button=event.target.closest('[data-sample-example]');if(!button)return;
  const field=$('sample-data');
  if(!sampleExampleBackup&&field.value.trim()){
-  sampleExampleBackup={text:field.value,mod:$('sample-mod').value,format:$('sample-format').value,exact:$('exact-search').checked,
+  sampleExampleBackup={text:field.value,mod:$('sample-mod').value,format:$('sample-format').value,first:$('sample-start').value,
+   search:{maxOrder:Number($('max-order').value),maxDegree:Number($('max-degree').value),maxUnknowns:Number($('max-unknowns').value),maxAttempts:Number($('max-attempts').value),exactSearch:$('exact-search').checked},
    start:field.selectionStart,end:field.selectionEnd,scrollTop:field.scrollTop,scrollLeft:field.scrollLeft};
   $('sigma-restore-sample-example').hidden=false;
  }
  const example=button.dataset.sampleExample;
  $('sample-mod').value=example==='motzkin-mod'?'998244353':'';
- if(example==='table-2'||example==='table-3'){
+ if(example==='matching-mod'){
+  const {start,modulus,values}=SigmaMatchingExample;
+  $('sample-format').value='values';$('sample-start').value=start;
+  $('sample-mod').value=modulus;$('sample-data').value=values.join('\n');
+  // Use the documented default search budget even after a narrower manual search.
+  restoreSearchSettings({maxOrder:8,maxDegree:4,maxUnknowns:128,maxAttempts:96,exactSearch:false});
+ }else if(example==='table-2'||example==='table-3'){
   const d=Number(example.at(-1)),lines=[d===2?'x,y,value':'x,y,z,value'];
   for(let x=0;x<(d===2?4:3);x++)for(let y=0;y<(d===2?4:3);y++)for(let z=0;z<(d===2?1:3);z++){
    const v=x*x+x*y+2*y+3*z;

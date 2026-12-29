@@ -38,7 +38,7 @@ function read(text,format,start){
 
 // Plain text strings only. Use textContent for DOM rendering.
 // A recommendation never changes the current format, data, or start index.
-function inspect(text,{format='pairs',start=0}={}){
+function inspect(text,{format='pairs',start=0,sampleMod=''}={}){
  const out={format,recommendedFormat:null,recommendationReason:'',headers:['n','a(n)'],
   rows:[],rowCount:0,truncated:false,errors:[],warnings:[],diagnostic:null,ok:false};
  if(format!=='pairs'&&format!=='values'){
@@ -71,7 +71,13 @@ function inspect(text,{format='pairs',start=0}={}){
   out.rows=chosen.points.slice(0,previewLimit).map(({n,value})=>[String(n),String(value)]);
   out.ok=true;
   const min=chosen.points[0].n;
-  if(chosen.points.some((p,i)=>p.n!==min+i))out.warnings.push('添字に飛びがあります。多項式・有理関数などは探索できますが、漸化式には連続した添字が必要です。');
+  const gap=chosen.points.findIndex((p,i)=>p.n!==min+i);
+  if(String(sampleMod).trim()){
+   const nonInteger=chosen.points.find(p=>p.value.b!==1n);
+   if(gap>=0)out.errors.push('剰余の漸化式には連続する添字が必要です。n = '+(chosen.points[gap-1].n+1)+' の値から補ってください。');
+   if(nonInteger)out.errors.push('mod 指定時の出力は整数で入力してください（n = '+nonInteger.n+'）。');
+   out.ok=!out.errors.length;
+  }else if(gap>=0)out.warnings.push('添字に飛びがあります。多項式・有理関数などは探索できますが、漸化式には連続した添字が必要です。');
  }else{
   out.errors.push(chosen.error);out.diagnostic=chosen.diagnostic;
   const values=format==='values'?text.split(/\r?\n/).filter(line=>line.trim()||line.includes('\t')).flatMap(S.splitValueRow):null;
@@ -118,13 +124,18 @@ function inspect(text,{format='pairs',start=0}={}){
 
 // The selected format remains authoritative. Detect table shapes by parsing them
 // with the same coordinate/value rules as the worker, never by fitting a model.
-function inspectPaste(text,{format='pairs',start=0}={}) {
+function inspectPaste(text,{format='pairs',start=0,sampleMod=''}={}) {
  const nd=root.SigmaSampleND||(typeof require==='function'?require('./sigma-samples-nd.js'):null);
  const dimension=format==='table-2'?2:format==='table-3'?3:0;
  if(typeof text!=='string'||text.length>textLimit||!['values','pairs','table-2','table-3'].includes(format)){
   return {format,ok:false,headers:[],rows:[],rowCount:0,errors:['形式またはデータ量を確認してください（500,000文字まで）。'],warnings:[]};
  }
- const current=dimension?{format,ok:false,headers:[],rows:[],rowCount:0,errors:[],warnings:[],diagnostic:null}:inspect(text,{format,start});
+ const current=dimension?{format,ok:false,headers:[],rows:[],rowCount:0,errors:[],warnings:[],diagnostic:null}:inspect(text,{format,start,sampleMod});
+ if(!dimension&&String(sampleMod).trim()){
+  const M=root.SigmaModular||(typeof require==='function'?require('./modular.js'):null);
+  try {current.modulus=M.parsePrime(sampleMod);}
+  catch(e){current.modError=e.message;current.ok=false;}
+ }
  if(!text.trim())return current;
  const first=text.trim().split(/\r?\n/,1)[0];
  const named=/^[A-Za-z"]/.test(first);
