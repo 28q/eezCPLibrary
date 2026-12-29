@@ -611,10 +611,10 @@ function analyzeModular(points,options,limits){
    terms.push(x);predictions.push({n:start+t,value:q(x)});
   }
   const linear='O(Nr(d+1) + ⌈N/4096⌉ log p)';
-  const bsgs=modulus===998244353&&g.order<=4;
+  const constant=g.p.every(row=>row.length===1),bsgs=modulus===998244353&&g.order<=4;
   fast={kind:'p-recursive',...g,start,seeds:seq.slice(0,seeds),
-   method:'mod '+modulus+' の P-recursive 推定',prefixComplexity:linear,
-   nthComplexity:bsgs?'Õ(r³ √((d+1)N))（多項式行列BSGS）':linear};
+   method:'mod '+modulus+' の P-recursive 推定',prefixComplexity:constant?'O(Lr)（L は出力項数）':linear,
+   nthComplexity:constant?'O(r² log(N−START+2))（定数係数漸化式）':bsgs?'Õ(r³ √((d+1)N))（多項式行列BSGS）':linear};
  }
  return {mode:'samples',source:'Sequence modulo '+modulus,modulus,seq,count,start,
   samplePoints:points.map(({n},i)=>({n,value:seq[i]})),g,fast,predictions,
