@@ -710,9 +710,9 @@ function evaluationIndex(input,start){
  return n;
 }
 // Pure point evaluation for independent-value sample models. The returned
-// function reuses modular coefficients, with the same availability as the
-// generated nth snippet. This does not expand a recurrence or extrapolate
-// an exponential sequence in the browser.
+// function reuses modular coefficients. In prime-field data mode, bounded
+// forward evaluation also supports validated P-recursive candidates; it
+// does not infer exact integer values from observed residues.
 function candidateEvaluator(result,arithmetic='exact'){
  if(arithmetic!=='exact'&&arithmetic!=='modular')throw evaluationError('bad-arithmetic','exact または modular を指定してください。');
  if(result?.mode!=='samples')throw evaluationError('not-sample-result','1変数のデータ推測の結果を指定してください。');
@@ -722,6 +722,10 @@ function candidateEvaluator(result,arithmetic='exact'){
   if(search?.disambiguation||search?.exponentialReason==='ambiguous'||['quasipolynomial-ambiguous','periodic-ambiguous','piecewise-ambiguous'].includes(search?.sampleReason))
    throw evaluationError('ambiguous','独立検算に進める候補を一つに絞れません。');
   throw evaluationError('no-candidate','独立検算に一致した候補がありません。');
+ }
+ if(result.modulus&&plan.kind==='p-recursive'){
+  if(arithmetic!=='modular')throw evaluationError('field-only','剰余データから整数・有理数の厳密値は決まりません。');
+  return M.preparePoint(plan,result.modulus,n=>evaluationIndex(n,BigInt(plan.start||0)));
  }
  if(!['polynomial','quasipolynomial','eventual-periodic','rational-values','piecewise-polynomial'].includes(plan.kind))
   throw evaluationError('unsupported-model','この候補は、ブラウザーでの任意添字の直接評価に対応していません。');
