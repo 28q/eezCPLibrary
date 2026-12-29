@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),cp=require('node:child_process'),path=require('node:path');
 const base=path.resolve(process.argv[2]||(fs.existsSync(path.join(__dirname,'engine.js'))?__dirname:path.join(__dirname,'../../static/sigma')));
-const runner=require(path.join(base,'queries.js')),C=require(path.join(base,'code-output.js')),M=require(path.join(base,'modular.js'));
+const runner=require(path.join(base,'queries.js')),S=require(path.join(base,'samples.js')),C=require(path.join(base,'code-output.js')),M=require(path.join(base,'modular.js'));
 const fit=(values,start,p,opts={})=>runner.run('',{mode:'samples',sampleFormat:'values',samples:values.join(' '),sampleStart:start,sampleMod:String(p),...opts});
 const norm=(x,p)=>(x%p+p)%p;
 function inverse(x,p){let a=p,b=norm(x,p),u=0n,v=1n;while(b){const t=a/b;[a,b]=[b,a%b];[u,v]=[v,u-t*v];}if(a!==1n)throw Error('oracle pole');return norm(u,p);}
@@ -32,6 +32,8 @@ for(const [r,start,A,B,l,p] of [
  for(const t of res.predictions)assert.equal(t.value.a,expected(t.n-start));
  assert.equal(res.predictions.length,5);
  assert.throws(()=>C.sequence(res,'recurrence'),/厳密値/);
+ const point=S.candidateEvaluator(res,'modular');
+ for(const k of [0,l,l+47,617])assert.equal(point(start+k),expected(k));
  const head='two_lag_nth_'+r,pre='two_lag_prefix_'+r;
  source+=C.sequence(res,'fast-nth',false,head).code+C.sequence(res,'fast-prefix',false,pre).code;
  for(const k of [0,r,l-1,l,l+50,900]){
@@ -57,6 +59,36 @@ const input=Array.from({length:l},(_,k)=>oracle(k,r,start,unit,den,p));
 const pole=fit(input,start,p);assert.equal(pole.g?.family,'field-two-lag');
 assert.deepEqual(pole.predictions.map(t=>t.n),[15,16]);assert.match(pole.sampleNotice,/停止/);
 assert.equal(M.fieldTwoLag(Array(20).fill(0),0,2,2,1,101,Date.now()+5000),null);
+// Genuine singularity at the first n: a[0]=0 is constrained, a[2]=5
+// is an observed seed. Formula along each lattice ray begins AFTER the pole
+// (the odd ray has no pole). This checks #557's seed count and #560's
+// arbitrary-index evaluator across the new sparse model as well as C++.
+function singularExpected(k){
+ if(!k)return 0n;
+ let u=k%2?11n:5n,v=1n;
+ for(let i=k%2?1:2;i<k;i+=2){
+  const n=BigInt(i);u=u*(1n+2n*n+3n*n*n+4n*n*n*n)%p;v=v*n%p;
+ }
+ return u*inverse(v,p)%p;
+}
+const observed=Array.from({length:15},(_,k)=>singularExpected(k)),singular=fit(observed,0,p);
+assert.equal(singular.g?.family,'field-two-lag');
+assert.equal(singular.g.seedCount,3);
+assert.deepEqual(singular.fast.seeds.map(s=>s.a),observed.slice(0,3));
+assert.match(singular.sampleNotice,/実測.*検算項は初期値に含みません/);
+for(const t of singular.predictions)assert.equal(t.value.a,singularExpected(t.n));
+const point=S.candidateEvaluator(singular,'modular');
+source+=C.sequence(singular,'fast-nth',false,'sparse_singular_nth').code+
+ C.sequence(singular,'fast-prefix',false,'sparse_singular_prefix').code;
+for(const k of [0,1,2,3,14,15,256,600]){
+ assert.equal(point(k),singularExpected(k));
+ checks+='assert(sparse_singular_nth('+k+')=='+singularExpected(k)+');\n';++nChecks;
+}
+checks+='auto singular_vals=sparse_singular_prefix(70);assert(singular_vals.size()==71);\n';
+for(let k=0;k<=70;k++){checks+='assert(singular_vals['+k+']=='+singularExpected(k)+');\n';++nChecks;}
+const badSingular=observed.slice();badSingular[14]++;
+const rejected=fit(badSingular,0,p);
+assert.equal(rejected.g,null);assert.equal(rejected.search.attempts,singular.search.attempts);
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sigma-two-lag-'));
 try{
  const file=path.join(tmp,'test.cpp'),bin=path.join(tmp,'test');
@@ -64,4 +96,4 @@ try{
  cp.execFileSync(process.env.CXX||'g++',['-std=c++17','-O2',file,'-o',bin],{stdio:'inherit'});
  cp.execFileSync(bin);
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
-console.log('PASS field two-lag: 4 sparse shapes, 3 primes, independent holdouts and pole, '+nChecks+' generated nth/prefix values');
+console.log('PASS field two-lag: 4 sparse shapes, 3 primes, independent holdouts, point evaluation and poles, '+nChecks+' generated nth/prefix values');

@@ -88,6 +88,67 @@ function fieldTwoLag(values,start,r,a,b,p,deadline){
 function nullMod(rows,cols,p,deadline,mul=smallMul){let pivots=[],r=0;for(let c=0;c<cols&&r<rows.length;c++){if(Date.now()>deadline)throw Error('漸化式探索の時間上限です。次数・階数・候補数を下げてください');let k=r;while(k<rows.length&&!rows[k][c])k++;if(k===rows.length)continue;[rows[r],rows[k]]=[rows[k],rows[r]];let row=rows[r],inv=power(row[c],p-2,p,mul);for(let j=c;j<cols;j++)row[j]=mul(row[j],inv,p);for(let i=r+1;i<rows.length;i++){let f=rows[i][c];if(!f)continue;rows[i][c]=0;for(let j=c+1;j<cols;j++){let x=(rows[i][j]-mul(f,row[j],p))%p;rows[i][j]=x<0?x+p:x;}}pivots.push(c);r++;}
  if(pivots.length!==cols-1)return null;let free=0;while(pivots.includes(free))free++;const x=new Float64Array(cols);x[free]=1;for(let i=pivots.length-1;i>=0;i--){let c=pivots[i],s=0;for(let j=c+1;j<cols;j++)s=(s+mul(rows[i][j],x[j],p))%p;x[c]=s?p-s:0;}return {x,profile:pivots.join(',')};
 }
+// Point queries from an already validated finite-field model, not another
+// fit. Use a bounded circular window and one modular inverse per block.
+function preparePoint(plan,p,parseIndex){
+ const P=BigInt(p),start=plan.start??0,r=plan.order;
+ const fail=(code,msg)=>Object.assign(Error(msg),{code});
+ const limb=x=>Number(mod(x.a,P));
+ const coeff=x=>{
+  const b=Number(mod(x.b,P));
+  if(!b)throw fail('field-coefficients','係数の分母が指定した法で 0 です。');
+  return b===1?limb(x):mulField(limb(x),power(b,p-2,p,mulField),p);
+ };
+ const polys=plan.p.map(row=>row.map(coeff)),seeds=plan.seeds.map(coeff);
+ const first=start+seeds.length,lead=polys[r];
+ // Exact numerical cap for this evaluator. Bounds are intentionally much
+ // lower than those of generated C++; requests outside are not guessed.
+ const work=polys.reduce((s,a)=>s+a.length,0)+r+5;
+ const maxN=first-1+Math.min(250000,Math.floor(12000000/work));
+ const block=256,constant=lead.length===1&&lead[0]!==0?power(lead[0],p-2,p,mulField):null;
+ function at(a,x){let y=a.at(-1);for(let i=a.length-2;i>=0;--i)y=(mulField(y,x,p)+a[i])%p;return y;}
+ function* steps(input){
+  const index=parseIndex(input);
+  if(index>BigInt(maxN))throw fail('point-work-limit','ブラウザーでのこの候補の評価上限は n = '+maxN+' です。それより先は生成 C++ を利用してください。');
+  const end=Number(index);
+  if(end<first)return BigInt(seeds[end-start]);
+  const ring=new Float64Array(r);
+  for(let i=seeds.length-r;i<seeds.length;i++)ring[i%r]=seeds[i];
+  const den=new Float64Array(block),pref=new Float64Array(block+1);pref[0]=1;
+  for(let base=first;base<=end;base+=block){
+   const size=Math.min(block,end-base+1);
+   if(constant===null){
+    for(let i=0;i<size;i++){
+     den[i]=at(lead,(base+i-r)%p);
+     if(!den[i])throw fail('recurrence-pole','n = '+(base+i)+' で次項の係数が mod '+p+' で 0 です。この項以降は予測できません。');
+     pref[i+1]=mulField(pref[i],den[i],p);
+    }
+    let v=power(pref[size],p-2,p,mulField);
+    for(let i=size-1;i>=0;i--){const a=den[i];den[i]=mulField(v,pref[i],p);v=mulField(v,a,p);}
+   }
+   for(let i=0;i<size;i++){
+    const t=base+i,x=(t-r)%p;let sum=0;
+    for(let j=0;j<r;j++)sum=(sum+mulField(at(polys[j],x),ring[(t-r+j-start)%r],p))%p;
+    ring[(t-start)%r]=mulField(sum?p-sum:0,constant??den[i],p);
+   }
+   yield;
+  }
+  return BigInt(ring[(end-start)%r]);
+ }
+ function point(n){const it=steps(n);let s;do{s=it.next();}while(!s.done);return s.value;}
+ // The UI gives up the main thread and discards obsolete results if a user
+ // edits their query. The synchronous entry point shares identical arithmetic.
+ point.async=async(n,cancelled=()=>false)=>{
+  const it=steps(n);let until=Date.now()+12;
+  for(;;){
+   if(cancelled())throw fail('point-cancelled','計算を中断しました。');
+   const s=it.next();if(s.done)return s.value;
+   if(Date.now()>=until){await new Promise(resolve=>setTimeout(resolve,0));until=Date.now()+12;}
+  }
+ };
+ point.maxN=maxN;
+ return point;
+}
 function verify(g,seq,start,predictive=false){
  for(let i=0;i<seq.length-g.order;i++){
   const lead=E.polyEval(g.p[g.order],start+i);
@@ -117,4 +178,5 @@ function fit(seq,start,order,degree,options={}){
  return null;
 }
 root.SigmaModular={parsePrime,fieldRecurrence,fieldTwoLag,fit,verify,reconstruct,primes:PRIMES};if(typeof module!=='undefined')module.exports=root.SigmaModular;
+root.SigmaModular.preparePoint=preparePoint;
 })(typeof globalThis!=='undefined'?globalThis:this);

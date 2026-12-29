@@ -83,7 +83,10 @@ $O(Tu^2+u\log p)$ field operations and $O(Tu)$ space. At least $u+2$
 training transitions and a one-dimensional kernel are required. The starts
 use the supplied absolute index, not the position in the input column.
 The candidate is frozen before a separate suffix, covering every residue
-class modulo $r$, is predicted. A mismatch or a noninvertible leading
-coefficient prevents the prediction, rather than switching to another fit.
-Finite agreement is not a proof of the law or of an identity over integers.
+class modulo $r$, is predicted. A genuine singular equation in the
+training prefix may require observed initial values through the singular
+index; at least $\max(r,2)$ additional training values must establish the
+new branch. An all-zero equation is rejected. A mismatch or a noninvertible
+leading coefficient in the holdout stops the prediction without trying
+another fit. Finite agreement is not a proof of the law or of an identity over integers.
 The ordinary modular P-recursive nth/prefix C++ generator remains applicable.
