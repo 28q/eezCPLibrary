@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const path=require('node:path'),fs=require('node:fs');
 const base=fs.existsSync(path.join(__dirname,'sigma-data.js'))?__dirname:path.join(__dirname,'../../static/sigma');
-const D=require(path.join(base,'sigma-data.js')),Q=require(path.join(base,'queries.js')),fixture=require(path.join(base,'sigma-matching-example.js'));
+const D=require(path.join(base,'sigma-data.js')),Q=require(path.join(base,'queries.js')),fixture=require('./matching-example-fixture.cjs');
 const check=(text,mod,format='pairs')=>D.inspectPaste(text,{format,sampleMod:mod});
 const gapped='2 10\n3 11\n4 12\n8 15';
 assert(check(gapped,'').ok);

@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261229-sigma38';
+const BUILD='20261229-sigma39';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -637,13 +637,7 @@ $('sample-inputs').addEventListener('click',event=>{
  }
  const example=button.dataset.sampleExample;
  $('sample-mod').value=example==='motzkin-mod'?'998244353':'';
- if(example==='matching-mod'){
-  const {start,modulus,values}=SigmaMatchingExample;
-  $('sample-format').value='values';$('sample-start').value=start;
-  $('sample-mod').value=modulus;$('sample-data').value=values.join('\n');
-  // Use the documented default search budget even after a narrower manual search.
-  restoreSearchSettings({maxOrder:8,maxDegree:4,maxUnknowns:128,maxAttempts:96,exactSearch:false});
- }else if(example==='table-2'||example==='table-3'){
+ if(example==='table-2'||example==='table-3'){
   const d=Number(example.at(-1)),lines=[d===2?'x,y,value':'x,y,z,value'];
   for(let x=0;x<(d===2?4:3);x++)for(let y=0;y<(d===2?4:3);y++)for(let z=0;z<(d===2?1:3);z++){
    const v=x*x+x*y+2*y+3*z;
