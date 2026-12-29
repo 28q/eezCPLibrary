@@ -66,3 +66,24 @@ Only the covered AST shapes use these proofs. Generated query code applies
 the displayed parameter and bounds contracts; choosing a different formula
 does not imply a fast path. A verified browser value is not a proof for an
 inferred recurrence.
+
+### Short modular samples: two active lags
+
+For consecutive integer residues modulo a prime, automatic search also tries
+$B(n)a_{n+r}=A(n)a_n$ when the ordinary dense degree-$d$ template would
+require more coefficients or observations than available. For example, 17
+terms can suffice for $r=3$ and degrees $(3,1)$: the two polynomials have six
+unknown coefficients, instead of sixteen in the dense order-three system.
+The $r$ initial values are independent; no other lags are fitted. The limit
+is degree six on each side, and the selected order cannot exceed the number
+of held-out terms. Exact order/degree mode does not try this fallback.
+
+With $T$ fitting terms and $u=\deg A+\deg B+2$, one shape uses
+$O(Tu^2+u\log p)$ field operations and $O(Tu)$ space. At least $u+2$
+training transitions and a one-dimensional kernel are required. The starts
+use the supplied absolute index, not the position in the input column.
+The candidate is frozen before a separate suffix, covering every residue
+class modulo $r$, is predicted. A mismatch or a noninvertible leading
+coefficient prevents the prediction, rather than switching to another fit.
+Finite agreement is not a proof of the law or of an identity over integers.
+The ordinary modular P-recursive nth/prefix C++ generator remains applicable.

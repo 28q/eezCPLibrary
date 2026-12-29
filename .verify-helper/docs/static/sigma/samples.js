@@ -513,6 +513,28 @@ function analyzeModular(points,options,limits){
    }
   }
  }
+ // When the dense rectangle needs more coefficients than the training
+ // budget, search only A(n)y[n]+B(n)y[n+r]=0. Pick using training ONLY
+ // and require the reserved suffix to cover every residue class modulo r.
+ if(!g&&!options.exactSearch){
+  const shapes=[],cap=Math.min(6,maxDegree,modulus-1);
+  for(let r=1;r<=Math.min(maxOrder,holdout);r++)for(let a=0;a<=cap;a++)for(let b=0;b<=cap;b++){
+   const cols=a+b+2,d=Math.max(a,b),dense=(r+1)*(d+1);
+   if(cols>=dense||cols>maxUnknowns||train-r<cols+2)continue;
+   if(dense<=maxUnknowns&&train-r>=dense+2)continue; // dense model already eligible
+   shapes.push([r,a,b,cols]);
+  }
+  shapes.sort((x,y)=>(x[0]+x[3])-(y[0]+y[3])||x[3]-y[3]||x[1]-y[1]);
+  for(const [r,a,b] of shapes){
+   if(attempts>=maxAttempts||Date.now()>deadline)break;
+   attempts++;
+   const h=M.fieldTwoLag(training,start,r,a,b,modulus,deadline);
+   if(!h)continue;
+   let ok=true;
+   for(let t=r;t<train&&ok;t++)ok=next(h,t-r)===terms[t];
+   if(ok){g=h;break;}
+  }
+ }
  // Freeze the candidate before reading the held-out suffix. Never retry on failure.
  let reason=attempts?'探索範囲内に一意に予測できる漸化式が見つかりませんでした。':'推定用の項が不足しています。連続する項を追加してください。';
  if(g){
@@ -529,7 +551,7 @@ function analyzeModular(points,options,limits){
  let fast=null;
  if(g){
   Object.assign(g,{train,holdout,modulus});
-  reason='指定した法で一致した未証明の候補です。整数上での一致は保証しません。';
+  reason=(g.family==='field-two-lag'?'間隔 '+g.order+' の二項漸化式（係数の次数 '+g.lagDegrees.join(', ')+'）を推定。末尾の検算は全 '+g.order+' 剰余類を含みます。':'')+'指定した法で一致した未証明の候補です。整数上での一致は保証しません。';
   for(let t=count;t<count+5;t++){
    const x=next(g,t-g.order);
    if(x===null){reason+=' n = '+(start+t)+' で係数が 0 になるため、以降の予測を停止しました。';break;}
