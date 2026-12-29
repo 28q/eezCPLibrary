@@ -4,7 +4,7 @@ const S=root.SigmaSamples||(typeof require==='function'?require('./samples.js'):
 const textLimit=500000, previewLimit=8;
 const header=/^\s*n(?:[\s]*,[\s]*|\s+)(?:a\(n\)|value|output)\s*$/i;
 const decimal=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+|[0-9]+\/[+-]?\d+)$/;
-const pairCells=line=>line.includes(',')?line.split(',').map(s=>s.trim()):line.trim().split(/\s+/);
+const pairCells=line=>line.includes(',')?line.split(',',3).map(s=>s.trim()):line.trim().split(/\s+/,3);
 const digits=/^\d+$/;
 const safeValue=token=>token&&token.length<=600&&decimal.test(token)?token:'—';
 
@@ -57,15 +57,36 @@ function inspect(text,{format='pairs',start=0}={}){
   return out;
  }
 
- const lines=text.split(/\r?\n/).filter(line=>line.trim());
- let first=0;
- while(first<lines.length&&header.test(lines[first]))first++;
- const hasHeader=first>0;
- const body=lines.slice(first), entries=body.map(pairCells);
- const missingCSV=entries.some(row=>row.some(cell=>!cell));
- const looksLikePairs=entries.length>0&&entries.every(row=>row.length===2&&digits.test(row[0]));
-
  const chosen=read(text,format,start);
+ // Keep the eight preview rows and integer counters, not arrays of every
+ // row/token. Input can have 250,000 one-digit cells even though only 768
+ // fit the solver; early parse errors must still point to the original line.
+ let hasHeader=false,pairCount=0,looksLikePairs=true,valueCount=0;
+ const needValues=format==='values'&&!chosen.points;
+ const preview=[];
+ function takeValue(token){
+  if(valueCount<previewLimit)preview.push([
+   Number.isInteger(start)&&start>=0&&start+valueCount<=1000000?String(start+valueCount):'—',safeValue(token),
+  ]);
+  valueCount++;
+ }
+ for(const row of S.sampleLines(text)){
+  const body=row.trim();
+  if(needValues&&(body||row.includes('\t')))S.visitValueRow(row,takeValue);
+  if(!body)continue;
+  if(!pairCount&&header.test(body)){hasHeader=true;continue;}
+  pairCount++;
+  const wantPreview=format==='pairs'&&!chosen.points&&pairCount<=previewLimit;
+  if(!wantPreview&&(!looksLikePairs||pairCount>S.maxPoints))continue;
+  const cells=pairCells(body);
+  if(cells.length!==2||!digits.test(cells[0]))looksLikePairs=false;
+  if(wantPreview)preview.push([
+   digits.test(cells[0])&&Number(cells[0])<=1000000?String(Number(cells[0])):'—',
+   cells.length===2?safeValue(cells[1]):'—',
+  ]);
+ }
+ const pairsFit=pairCount>0&&pairCount<=S.maxPoints;
+
  if(chosen.points){
   out.rowCount=chosen.points.length;
   out.rows=chosen.points.slice(0,previewLimit).map(({n,value})=>[String(n),String(value)]);
@@ -74,29 +95,22 @@ function inspect(text,{format='pairs',start=0}={}){
   if(chosen.points.some((p,i)=>p.n!==min+i))out.warnings.push('添字に飛びがあります。多項式・有理関数などは探索できますが、漸化式には連続した添字が必要です。');
  }else{
   out.errors.push(chosen.error);out.diagnostic=chosen.diagnostic;
-  const values=format==='values'?text.split(/\r?\n/).filter(line=>line.trim()||line.includes('\t')).flatMap(S.splitValueRow):null;
-  out.rowCount=format==='pairs'?entries.length:values.length;
-  if(format==='pairs')out.rows=entries.slice(0,previewLimit).map(row=>[
-   digits.test(row[0])&&Number(row[0])<=1000000?String(Number(row[0])):'—',
-   row.length===2?safeValue(row[1]):'—',
-  ]);
-  else out.rows=values.slice(0,previewLimit).map((token,i)=>[
-   Number.isInteger(start)&&start>=0&&start+i<=1000000?String(start+i):'—',safeValue(token),
-  ]);
+  out.rowCount=format==='pairs'?pairCount:valueCount;
+  out.rows=preview;
  }
  out.truncated=out.rowCount>out.rows.length;
 
- if(hasHeader){
+ if(hasHeader&&pairsFit){
   const pairs=format==='pairs'?chosen:read(text,'pairs',0);
   if(pairs.points){
    out.recommendedFormat='pairs';
    out.recommendationReason='n と値の列見出しがあるため、添字付きの2列として読めます。';
   }
- }else if(looksLikePairs){
+ }else if(looksLikePairs&&pairsFit){
   const pairs=format==='pairs'?chosen:read(text,'pairs',0);
   // Each structurally valid pair contains exactly two nonempty tokens.
   // Over-cap alternatives cannot parse, without normalizing any rationals.
-  const listFits=!(entries.length*2>S.maxPoints);
+  const listFits=pairCount*2<=S.maxPoints;
   const listed=format==='values'?!!chosen.points:listFits&&!!read(text,'values',start).points;
   if(pairs.points&&listed){
    out.warnings.push('2列のペアにも値だけの列にも読めます。現在選んでいる形式で解析します。');
@@ -104,7 +118,7 @@ function inspect(text,{format='pairs',start=0}={}){
    out.recommendedFormat='pairs';
    out.recommendationReason='各行に非負整数の添字と値があり、添字付きの2列として読めます。';
   }
- }else if(format==='pairs'&&!chosen.points&&!missingCSV){
+ }else if(format==='pairs'&&!chosen.points&&pairCount<=S.maxPoints){
   if(read(text,'values',start).points){
    out.recommendedFormat='values';
    out.recommendationReason='値だけの形式で読めます。添字は開始添字から順に振られます。';
@@ -133,7 +147,7 @@ function inspectPaste(text,{format='pairs',start=0}={}) {
  // the real parser, which correctly handles quoted separators.
  for(const k of dimension?[dimension,5-dimension]:[2,3]){
   const isCurrent=k===dimension;
-  if(!isCurrent&&!named&&(!/\r?\n\s*\S/.test(text.trim())||first.split(/[\s,]+/).length!==k+1))continue;
+  if(!isCurrent&&!named&&(!/\r?\n\s*\S/.test(text.trim())||first.split(/[\s,]+/,5).length!==k+1))continue;
   let input;
   try{input=nd.parse(text,{sampleDimensions:k})}catch(e){
    if(isCurrent){current.errors.push(e.message);current.diagnostic=rowDiagnostic(e,e.message);}
