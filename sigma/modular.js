@@ -61,6 +61,30 @@ function fieldRecurrence(values,start,order,degree,p,deadline){
  if(polys[0].every(c=>c.zero())||polys[order].every(c=>c.zero()))return null;
  return {order,degree,p:polys,unknowns:cols,proven:false,method:'mod '+p+' 上の連立方程式を解き、同じ法で検算。'};
 }
+// Restricted two-lag template A(n)y[n] + B(n)y[n+r] = 0 over F_p.
+// Intermediate lags have no unknowns. Exact nullity one fixes the scale;
+// a rank-deficient system never picks an arbitrary solution. The caller
+// must also check predictive (not merely cross-multiplied) equality.
+function fieldTwoLag(values,start,r,a,b,p,deadline){
+ const cols=a+b+2,rows=[];
+ if(r<1||a<0||b<0||Math.max(a,b)>=p||values.length-r<cols+2)return null;
+ for(let i=0;i<values.length-r;i++){
+  const row=new Float64Array(cols),n=(start+i)%p;
+  for(const [offset,at,d] of [[0,i,a],[a+1,i+r,b]]){
+   let y=values[at];
+   for(let j=0;j<=d;j++){row[offset+j]=y;y=mulField(y,n,p);}
+  }
+  rows.push(row);
+ }
+ const sol=nullMod(rows,cols,p,deadline,mulField);
+ if(!sol||!sol.x[a]||!sol.x[cols-1])return null; // require the advertised degrees
+ let v=compactCoefficients(sol.x,BigInt(p));
+ if(v.at(-1)<0n)v=v.map(x=>-x);
+ const ps=Array.from({length:r+1},()=>[q(0)]);
+ ps[0]=v.slice(0,a+1).map(q);ps[r]=v.slice(a+1).map(q);
+ return {order:r,degree:Math.max(a,b),p:ps,unknowns:cols,proven:false,
+  family:'field-two-lag',lagDegrees:[a,b],method:'両端の2項だけを使う法 '+p+' の漸化式を推定。'};
+}
 function nullMod(rows,cols,p,deadline,mul=smallMul){let pivots=[],r=0;for(let c=0;c<cols&&r<rows.length;c++){if(Date.now()>deadline)throw Error('漸化式探索の時間上限です。次数・階数・候補数を下げてください');let k=r;while(k<rows.length&&!rows[k][c])k++;if(k===rows.length)continue;[rows[r],rows[k]]=[rows[k],rows[r]];let row=rows[r],inv=power(row[c],p-2,p,mul);for(let j=c;j<cols;j++)row[j]=mul(row[j],inv,p);for(let i=r+1;i<rows.length;i++){let f=rows[i][c];if(!f)continue;rows[i][c]=0;for(let j=c+1;j<cols;j++){let x=(rows[i][j]-mul(f,row[j],p))%p;rows[i][j]=x<0?x+p:x;}}pivots.push(c);r++;}
  if(pivots.length!==cols-1)return null;let free=0;while(pivots.includes(free))free++;const x=new Float64Array(cols);x[free]=1;for(let i=pivots.length-1;i>=0;i--){let c=pivots[i],s=0;for(let j=c+1;j<cols;j++)s=(s+mul(rows[i][j],x[j],p))%p;x[c]=s?p-s:0;}return {x,profile:pivots.join(',')};
 }
@@ -153,6 +177,6 @@ function fit(seq,start,order,degree,options={}){
  }
  return null;
 }
-root.SigmaModular={parsePrime,fieldRecurrence,fit,verify,reconstruct,primes:PRIMES};if(typeof module!=='undefined')module.exports=root.SigmaModular;
+root.SigmaModular={parsePrime,fieldRecurrence,fieldTwoLag,fit,verify,reconstruct,primes:PRIMES};if(typeof module!=='undefined')module.exports=root.SigmaModular;
 root.SigmaModular.preparePoint=preparePoint;
 })(typeof globalThis!=='undefined'?globalThis:this);

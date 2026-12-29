@@ -149,7 +149,9 @@ function sequence(result, options, target) {
   }
   let limit = I64_MAX;
   if (prefix || !['rational', 'rational-values', 'polynomial', 'quasipolynomial', 'piecewise-polynomial', 'eventual-periodic', 'sparse-exponential-values', 'p-recursive'].includes(plan.kind)) limit = BigInt(PREFIX_LIMIT - 1);
-  if (plan.kind === 'p-recursive' && !prefix) limit = MOD - 1n;
+  const field = BigInt(result.modulus??MOD);
+  const linear = !!result.modulus && plan.kind==='p-recursive' && !!(root.SigmaFastCPP||(typeof require==='function'?require('./fast-cpp.js'):null))?.constantFieldLags(result);
+  if (plan.kind === 'p-recursive' && !prefix && !linear) limit = field===MOD ? MOD-1n : 2147483646n;
   const violation = (n !== null && (n < start || n > limit)) ? 'この添字は生成 C++ の対応範囲外です。' : '';
   let approach;
   if (plan.kind === 'rational') approach = rational(plan, prefix, n, start, violation);
@@ -204,11 +206,16 @@ function sequence(result, options, target) {
   };
   else if (plan.kind === 'p-recursive'){
     const pole=integer(result.search?.recurrenceForecastPoles?.modular);
-    approach = {
-      strategy: prefix || plan.order > 4 ? '漸化式で順に計算' : '直接漸化式 / 多項式行列の BSGS',
-      selection: violation || (pole!==null&&n!==null&&n>=pole?'n = '+pole+' の特異点を越えられません。':!prefix&&plan.order<=4?INPUT_DEPENDENT:''),
-      conditions: '漸化式評価時に法 998244353 で分母が非零。'+(pole!==null?' n = '+pole+' 以降は例外。':''),
-      cost: prefix || plan.order > 4 ? plan[prefix ? 'prefixComplexity' : 'nthComplexity'] || '' : '',
+    const bsgs=!prefix&&plan.order<=4&&field===MOD;
+    approach = linear ? {
+      strategy:prefix?'定数係数漸化式を順に計算':'初期値付近は直接計算、遠い添字は特性多項式による二分累乗',
+      selection:violation, cost:plan[prefix?'prefixComplexity':'nthComplexity'],
+      conditions:'最高次係数で一度正規化した定数係数を使用。'
+    } : {
+      strategy: bsgs ? '直接漸化式 / 多項式行列の BSGS' : '漸化式で順に計算',
+      selection: violation || (pole!==null&&n!==null&&n>=pole?'n = '+pole+' の特異点を越えられません。':bsgs?INPUT_DEPENDENT:''),
+      conditions: '漸化式評価時に法 '+field+' で分母が非零。'+(pole!==null?' n = '+pole+' 以降は例外。':''),
+      cost: plan[prefix ? 'prefixComplexity' : 'nthComplexity'] || '',
     };
   }
   else approach = {
@@ -219,7 +226,7 @@ function sequence(result, options, target) {
   const conditions = [
     limit === I64_MAX ? (start ? start + ' ≤ n（signed 64-bit）' : '0 ≤ n（signed 64-bit）')
       : start + ' ≤ n < ' + (limit + 1n),
-    '法 998244353', approach.conditions,
+    '法 '+field, approach.conditions,
   ].filter(Boolean).join('。') + (approach.conditions ? '' : '。');
   return info(approach.unavailable ? 'unavailable' : guessed ? 'guessed' :
     limit !== I64_MAX || approach.conditions ? 'conditional' : 'proved',
