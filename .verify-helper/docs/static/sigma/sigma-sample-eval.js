@@ -197,6 +197,20 @@ function mount(panel,result,download){
 function scalarEvaluator(result){
  const S=root.SigmaSamples||(typeof require==='function'?require('./samples.js'):null);
  if(!S?.candidateEvaluator)return null;
+ if(result?.modulus&&result.fast?.kind==='p-recursive'){
+  const field=S.candidateEvaluator(result,'modular');
+  function wrap(n,fieldResult){
+   if(['invalid-index','index-out-of-range'].includes(fieldResult.code))return {error:fieldResult};
+   const index=BigInt(n),known=result.samplePoints.some(p=>BigInt(p.n)===index);
+   return {scope:known?'observed':'extrapolation',field:fieldResult};
+  }
+  const run=n=>{try{return wrap(n,{value:String(field(n))});}
+   catch(e){return wrap(n,{code:e.code,message:e.message});}};
+  run.async=async(n,cancelled)=>{try{return wrap(n,{value:String(await field.async(n,cancelled))});}
+   catch(e){return wrap(n,{code:e.code,message:e.message});}};
+  run.maxN=field.maxN;
+  return run;
+ }
  const exact=S.candidateEvaluator(result,'exact');
  let field=null,fieldError=null;
  function call(fn,n){
@@ -234,6 +248,7 @@ function mountScalar(panel,result){
  if(!run){panel.hidden=true;return;}
  const details=node('details'),summary=node('summary','指定した n の候補値を確認');
  const help=node('p','入力にない添字の値は未証明です。法の値は、生成C++の単項出力と同じ規則です。列の出力は別の条件に従います。');
+ if(run.async)help.textContent='指定した法で第 n 項を評価します。未入力の項は未証明の予測で、整数の厳密値は推定しません。ブラウザー上限 n = '+run.maxN+'。次項の係数が 0 なら停止します。';
  help.id='sigma-sample-scalar-help';
  const form=node('form'),label=node('label','添字 n'),input=node('input'),button=node('button','候補値を計算');
  form.className='sigma-sample-scalar-form';label.htmlFor=input.id='sigma-sample-scalar-n';
@@ -241,13 +256,19 @@ function mountScalar(panel,result){
  input.setAttribute('aria-describedby',help.id);
  button.className='primary small';button.type='submit';
  const message=node('div');message.setAttribute('role','status');
- function clear(){message.replaceChildren();input.removeAttribute('aria-invalid');}
+ let job=0;
+ function clear(){job++;message.replaceChildren();input.removeAttribute('aria-invalid');}
  input.addEventListener('input',clear);
- form.addEventListener('submit',event=>{
+ form.addEventListener('submit',async event=>{
   event.preventDefault();clear();
   let row;
   try{
-   const n=integer(input.value);row=run(n);
+   const n=integer(input.value),id=job;
+   if(run.async){
+    const cancelled=()=>job!==id||!panel.contains(message);
+    message.textContent='候補値を計算中…';
+    row=await run.async(n,cancelled);if(cancelled())return;message.replaceChildren();
+   }else row=run(n);
    if(row.error)throw Error(detailError(row.error));
   }catch(error){
    input.setAttribute('aria-invalid','true');message.append(node('p',error.message.replace('座標','添字')));return;
@@ -255,11 +276,11 @@ function mountScalar(panel,result){
   const scope={observed:'入力済みの添字',unobserved:'未入力・入力範囲内',extrapolation:'外挿・入力範囲外'};
   message.append(node('p',scope[row.scope]+' · 推測に基づく候補値'));
   const values=node('dl');
-  const modDescription=row.exact.value!==undefined&&row.field.code==='field-pole'?
+  const modDescription=row.exact?.value!==undefined&&row.field.code==='field-pole'?
    '候補式の分母を法で評価すると0です。厳密値を約分してから剰余を取る計算とは異なり、この添字は単項C++では計算できません。':
    row.field.value??detailError(row.field);
-  values.append(node('dt','候補の厳密値'),node('dd',row.exact.value??detailError(row.exact)),
-   node('dt','mod 998244353'),node('dd',modDescription));
+  if(row.exact)values.append(node('dt','候補の厳密値'),node('dd',row.exact.value??detailError(row.exact)));
+  values.append(node('dt','mod '+(result.modulus??998244353)),node('dd',modDescription));
   message.append(values);
  });
  form.append(label,input,button);details.append(summary,help,form,message);panel.append(details);
