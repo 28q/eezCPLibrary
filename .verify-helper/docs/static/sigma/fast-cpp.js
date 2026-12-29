@@ -127,6 +127,29 @@ batch:{deps:['mod'],code:String.raw`Poly batch_inverse(const Poly& a){
  Poly pref(a.size()+1,1),out(a.size());for(size_t i=0;i<a.size();i++){if(!a[i].v)throw runtime_error("recurrence has a singular denominator beyond the embedded initial terms");pref[i+1]=pref[i]*a[i];}mint x=pref.back().inv();for(size_t i=a.size();i-->0;){out[i]=x*pref[i];x*=a[i];}return out;
 }
 `},
+linear_nth:{deps:['mod'],code:String.raw`// x^r = sum(c[j]*x^j) in the characteristic-polynomial quotient.
+mint linear_nth(u64 n,const Poly& seed,const Poly& c){
+ if(n<seed.size())return seed[size_t(n)];
+ const int r=int(c.size());
+ const size_t off=seed.size()-r; n-=off;
+ if(r==1)return seed.back()*c[0].pow(n);
+ // For nearby terms avoid polynomial products and return the direct recurrence.
+ if(n<=u64(r)*4){Poly a(seed.end()-r,seed.end());for(size_t i=r;i<=n;++i){mint v=0;for(int j=0;j<r;++j)v+=c[j]*a[i-r+j];a.push_back(v);}return a.back();}
+ auto combine=[&](const Poly& a,const Poly& b){
+  Poly h(2*r-1);for(int i=0;i<r;++i)for(int j=0;j<r;++j)h[i+j]+=a[i]*b[j];
+  for(int i=2*r-2;i>=r;--i)for(int j=0;j<r;++j)h[i-r+j]+=h[i]*c[j];
+  h.resize(r);return h;
+ };
+ Poly acc(r),base(r);acc[0]=1;base[1]=1;
+ while(n){if(n&1)acc=combine(acc,base);n>>=1;if(n)base=combine(base,base);}
+ mint answer=0;for(int j=0;j<r;++j)answer+=acc[j]*seed[off+j];return answer;
+}
+`},
+linear_prefix:{deps:['mod'],code:String.raw`Poly linear_prefix(int N,const Poly& seed,const Poly& c){
+ const int r=int(c.size());Poly a(seed.begin(),seed.begin()+min(int(seed.size()),N+1));a.reserve(N+1);
+ for(int i=int(a.size());i<=N;++i){mint v=0;for(int j=0;j<r;++j)v+=c[j]*a[i-r+j];a.push_back(v);}return a;
+}
+`},
 rec_prefix:{deps:['batch'],code:String.raw`Poly recurrence_prefix(int N,int start,const vector<Poly>& p,const Poly& seeds){
  prefix_limit(N);if(N<start)throw runtime_error("N is before START");int r=int(p.size())-1;if(int(seeds.size())<r)throw runtime_error("insufficient initial terms");Poly a=seeds;a.resize(min(int(a.size()),N-start+1));
  for(int t=start+int(a.size());t<=N;){int end=min(N+1,t+4096);Poly den(end-t);for(int u=t;u<end;u++)den[u-t]=eval(p[r],u-r);Poly inv=batch_inverse(den);for(int u=t;u<end;u++){mint s=0;for(int j=0;j<r;j++)s+=eval(p[j],u-r)*a[u-r+j-start];a.push_back(-s*inv[u-t]);}t=end;}return a;
@@ -271,6 +294,15 @@ function algebraicFieldIssue(result){
   return '法 998244353 で x = 0 の初期値における G の偏微分が 0 のため、FPS Newton 法では C++ を生成できません。';
  return null;
 }
+// An explicitly fitted prime-field model has integral coefficient representatives.
+function constantFieldLags(result){
+ const plan=result.fast;if(!result.modulus||plan?.kind!=='p-recursive'||
+  !plan.p.every(row=>row.length===1)||plan.order<1||plan.seeds.length<plan.order)return null;
+ const p=BigInt(result.modulus), reduce=x=>(x%p+p)%p, lead=reduce(plan.p.at(-1)[0].a);
+ if(!lead)return null;
+ let inv=1n;for(let a=lead,e=p-2n;e;e>>=1n,a=a*a%p)if(e&1n)inv=inv*a%p;
+ return plan.p.slice(0,-1).map(row=>reduce(-row[0].a*inv));
+}
 function generate(result,target='nth'){
  const mod=result.modulus??998244353;
  const custom=mod!==998244353;
@@ -280,7 +312,7 @@ function generate(result,target='nth'){
  const recMatrix=rows=>'{'+rows.map(recPoly).join(',')+'}';
  const plan=result.fast;if(!plan)throw Error('この式に対応する高速計算方法はまだ検出できません。探索上限・項数を増やすか、厳密計算モードを使ってください。');
  const fieldIssue=sampleFieldIssue(result)||algebraicFieldIssue(result);if(fieldIssue)throw Error(fieldIssue);
- const strided=plan.kind==='stride-recurrence';
+ const strided=plan.kind==='stride-recurrence',linear=constantFieldLags(result);
  if(strided){
   if(target!=='nth')throw Error('等間隔の部分列候補は、指定添字1点のC++生成だけに対応します。');
   if(O.residue(plan.Q[0])===0n)throw Error('最高ラグの係数が法 998244353 で 0 のため、C++を生成できません。');
@@ -359,10 +391,12 @@ function generate(result,target='nth'){
     wrapper=pre+'if(n<='+cutoff+'ULL)return '+id+'(int(n)).back();return bostan_mori(Poly'+literal(P)+',Poly'+literal(Q)+',n);}';
    }
   }
+  else if(linear){need('linear_nth');wrapper='mint coefficient(u64 N){if(N<'+start+'ULL)throw runtime_error("N is before START");static const Poly initial='+recPoly(plan.seeds)+',lags='+literal(linear)+';return linear_nth(N-'+start+'ULL,initial,lags);}';}
   else if(plan.kind==='p-recursive'){let bsgs=!custom&&plan.order<=4;need(bsgs?'bsgs':'rec_nth');wrapper='mint coefficient(u64 N){const vector<Poly> p='+recMatrix(plan.p)+';const Poly initial='+recPoly(plan.seeds)+';return '+(bsgs?'recurrence_bsgs':'recurrence_nth')+'(N,'+start+',p,initial'+(custom?',2147483647ULL':'')+');}';}
   else {let s=series(plan);wrapper='mint coefficient(u64 N){if(N>=(1ULL<<21))throw runtime_error("this FPS method requires N < 2^21");return '+s+'(int(N))[N];}';}
  }else{
-  if(plan.kind==='p-recursive'){need('rec_prefix');wrapper='Poly coefficients(int N){return recurrence_prefix(N,'+start+','+recMatrix(plan.p)+','+recPoly(plan.seeds)+');}';}
+  if(linear){need('linear_prefix');wrapper='Poly coefficients(int N){prefix_limit(N);if(N<'+start+')throw runtime_error("N is before START");static const Poly initial='+recPoly(plan.seeds)+',lags='+literal(linear)+';return linear_prefix(N-'+start+',initial,lags);}';}
+  else if(plan.kind==='p-recursive'){need('rec_prefix');wrapper='Poly coefficients(int N){return recurrence_prefix(N,'+start+','+recMatrix(plan.p)+','+recPoly(plan.seeds)+');}';}
   else {let s=series(plan);wrapper='Poly coefficients(int N){prefix_limit(N);if(N<'+start+')throw runtime_error("N is before START");return '+s+'(N-'+start+');}';}
  }
  const algebraicCheck=plan.kind==='algebraic'?result.gf?.validation:null;
@@ -373,7 +407,8 @@ function generate(result,target='nth'){
  }
  if(plan.kind==='partition')comment+='// Euler pentagonal offsets: small N via O(N sqrt(N)) recurrence; large N via O(M(N)) FPS inversion.\n';
  if(!plan.proven)comment+='// Inferred using '+(algebraicCheck?.train??result.search?.train??(result.g?result.g.train:Math.max(0,(result.count||0)-8)))+' training terms; '+heldout+' held-out terms.\n';
- if(plan.kind==='p-recursive'){
+ if(linear)comment+='// Fixed-coefficient prime-field recurrence: '+(target==='nth'?'direct near the initial window, otherwise exponentiation modulo the characteristic polynomial. No n < MOD restriction.':'division-free forward iteration.')+'\n';
+ else if(plan.kind==='p-recursive'){
   const limit=target==='prefix'?'2^21':custom?'2147483647':'MOD';
   comment+='// Requires START <= N < '+limit+'. Singular denominators beyond embedded seeds throw.\n';
  }
@@ -384,5 +419,5 @@ function generate(result,target='nth'){
  return comment+[...used].map(k=>custom&&k==='mod'?units.mod.code.replaceAll('998244353',String(mod)):units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
 }
 function library(names){let used=new Set();function add(k){if(used.has(k))return;for(let dep of units[k].deps)add(dep);used.add(k)}for(let name of names)add(name);return [...used].map(k=>units[k].code).join('\n')}
-root.SigmaFastCPP={generate,library,rationalData,rationalValueDomain,sampleFieldIssue,algebraicFieldIssue};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
+root.SigmaFastCPP={generate,library,rationalData,constantFieldLags,rationalValueDomain,sampleFieldIssue,algebraicFieldIssue};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
 })(typeof globalThis!=='undefined'?globalThis:this);
