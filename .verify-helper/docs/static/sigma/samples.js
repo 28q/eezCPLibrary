@@ -9,7 +9,28 @@ function inputError(line,message,relatedLine){
  return err;
 }
 const maxPoints=768;
-function splitValueRow(row){return row.split(row.includes(',')?',':'\t').flatMap(part=>part.trim().split(/\s+/));}
+// Do not materialize a pasted row or file just to reject its 769th point.
+function* sampleLines(text){
+ for(let i=0;;){
+  const end=text.indexOf('\n',i);
+  if(end<0){yield text.slice(i);return;}
+  yield text.slice(i,end>i&&text[end-1]==='\r'?end-1:end);
+  i=end+1;
+ }
+}
+function visitValueRow(row,emit){
+ // A comma takes precedence over tabs. Empty positional columns (including
+ // both ends) survive; ordinary whitespace just separates nonempty tokens.
+ if(!/[\s,]/.test(row)){emit(row);return;}
+ const comma=row.includes(','),sep=comma?',':'\t',re=comma?/[^\s,]+|,/g:/\S+|\t/g;
+ let match,filled=false;
+ while((match=re.exec(row))){
+  if(match[0]===sep){if(!filled)emit('');filled=false;}
+  else{emit(match[0]);filled=true;}
+ }
+ if(!filled)emit('');
+}
+function splitValueRow(row){const out=[];visitValueRow(row,x=>out.push(x));return out;}
 function parse(text,format='pairs',start=0){
  if(typeof text!=='string'||text.length>500000)throw Error('データが大きすぎます');
  if(format!=='pairs'&&format!=='values')throw Error('未知のデータ形式です');
@@ -23,20 +44,21 @@ function parse(text,format='pairs',start=0){
   try{v=value(token);}catch(err){throw inputError(line,err.message);}
   seen.set(n,line);points.push({n,value:v});
  }
- for(const [i,row] of text.split(/\r?\n/).entries()){
-  const body=row.trim(),line=i+1;
+ let line=0;
+ for(const row of sampleLines(text)){
+  ++line;const body=row.trim();
   if(!body&&(format!=='values'||!row.includes('\t')))continue;
   if(format==='values'){
    // Tabs and commas are positional delimiters; trim only individual cells.
-   for(const token of splitValueRow(row)){
+   visitValueRow(row,token=>{
     if(!token)throw inputError(line,'値の列に空欄があります。添字を飛ばすには「n と値の2列」を使ってください。');
     append(start+points.length,token,line);
-   }
+   });
    continue;
   }
   if(!points.length&&/^n(?:[\s]*,[\s]*|\s+)(?:a\(n\)|value|output)$/i.test(body))continue;
   // Do not collapse missing columns when a pasted row contains commas.
-  const cells=body.includes(',')?body.split(',').map(s=>s.trim()):body.split(/\s+/);
+  const cells=body.includes(',')?body.split(',',3).map(s=>s.trim()):body.split(/\s+/,3);
   if(cells.length!==2||cells.some(s=>!s))throw inputError(line,'n と値の2列を入力してください。空のCSV列は補いません。');
   if(!/^\d+$/.test(cells[0]))throw inputError(line,'n は非負整数です');
   append(Number(cells[0]),cells[1],line);
@@ -760,5 +782,5 @@ function candidateEvaluator(result,arithmetic='exact'){
  }
  return input=>point(evaluationIndex(input,start));
 }
-root.SigmaSamples={parse,analyze,parseValue:value,maxPoints,candidateEvaluator,splitValueRow};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
+root.SigmaSamples={parse,analyze,parseValue:value,maxPoints,candidateEvaluator,splitValueRow,visitValueRow,sampleLines};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
 })(typeof globalThis!=='undefined'?globalThis:this);
