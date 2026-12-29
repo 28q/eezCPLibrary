@@ -4,10 +4,13 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import sys
+import json
+import subprocess
 
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[2] / "static"
+fixture = json.loads(subprocess.check_output(["node", "-e", "console.log(JSON.stringify(require(process.argv[1])))", str(Path(__file__).with_name("matching-example-fixture.cjs").resolve())]))
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
 
@@ -36,16 +39,19 @@ try:
             by_id("sample-mod").fill("101")
             # In a narrow viewport every quick-choice button stays on screen.
             assert preset.evaluate("e=>e.getBoundingClientRect().right<=innerWidth")
-            page.locator('[data-sample-example="matching-mod"]').click()
-            page.wait_for_function("document.querySelector('#sample-predictions').textContent.includes('a(77)')")
-            assert by_id("sample-start").input_value()=="2"
-            assert by_id("sample-mod").input_value()=="998244353"
-            assert len(by_id("sample-data").input_value().split())==75
+            assert page.locator('[data-sample-example="matching-mod"]').count() == 0
+            assert page.locator('#matching-example-help').count() == 0
+            page.locator('[data-sample-example="motzkin-mod"]').click()
             by_id("sigma-restore-sample-example").click()
             assert by_id("sample-data").input_value()==original
             assert by_id("sample-format").input_value()=="pairs"
             assert by_id("sample-mod").input_value()=="101"
-            page.locator('[data-sample-example="matching-mod"]').click()
+            # No special UI for this regression: enter the data exactly as a user would.
+            by_id("sample-format").select_option("values")
+            by_id("sample-start").fill(str(fixture["start"]))
+            by_id("sample-mod").fill(str(fixture["modulus"]))
+            by_id("sample-data").fill("\n".join(map(str, fixture["values"])))
+            by_id("sample-calculate").click()
             page.wait_for_function("document.querySelector('#sample-predictions').textContent.includes('a(77)') && !document.querySelector('#sample-calculate').disabled")
             page.reload()
             assert by_id("sample-format").input_value()=="values"
@@ -61,4 +67,4 @@ try:
         browser.close()
 finally:
     server.shutdown()
-print("PASS Chromium: preset, field validation, demo, undo, reload, mobile, worker")
+print("PASS Chromium: preset, field validation, manual 75-term inference, undo, reload, mobile, worker")
