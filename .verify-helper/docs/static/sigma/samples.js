@@ -494,28 +494,53 @@ function analyzeModular(points,options,limits){
  });
  const training=seq.slice(0,train).map(v=>Number(v.a));
  const deadline=Date.now()+60000;
- // Check independently with BigInt, including that every lead is invertible.
- function next(g,i){
-  let sum=0n;
+ // Check each training equation directly with BigInt. At a genuine singular
+ // row the equation can constrain earlier terms without determining the next
+ // one; only an observed training value can serve as a seed there.
+ const terms=training.map(BigInt);
+ function row(g,i){
+  let lower=0n,active=false;
+  const index=BigInt(start+i);
   for(let j=0;j<=g.order;j++){
    let c=0n;
-   for(let k=g.p[j].length-1;k>=0;k--)c=reduce(c*BigInt(start+i)+g.p[j][k].a);
-   if(j===g.order){
-    if(!c)return null;
-    let v=reduce(-sum);
-    for(let e=P-2n;e;e>>=1n,c=c*c%P)if(e&1n)v=v*c%P;
-    return v;
-   }
-   sum=(sum+c*terms[i+j])%P;
+   for(let k=g.p[j].length-1;k>=0;k--)c=reduce(c*index+g.p[j][k].a);
+   if(j===g.order)return {lead:c,lower,active};
+   active||=c!==0n;
+   lower=(lower+c*terms[i+j])%P;
   }
  }
- const terms=training.map(BigInt);
+ function next(g,i){
+  let {lead,lower}=row(g,i);
+  if(!lead)return null;
+  let v=reduce(-lower);
+  for(let e=P-2n;e;e>>=1n,lead=lead*lead%P)if(e&1n)v=v*lead%P;
+  return v;
+ }
  let attempts=0,g=null;
  function fit(r,d){
   attempts++;
-  const candidate=M.fieldRecurrence(training,start,r,d,modulus,deadline);
+  // The all-zero matrix cannot identify a unique coefficient vector. In
+  // automatic mode only, try the constant-zero sequence as a named prior,
+  // without claiming uniqueness. It must pass the same untouched holdout.
+  const zero=!options.exactSearch&&r===1&&d===0&&training.every(x=>x===0);
+  const candidate=zero?{order:1,degree:0,p:[[q(-1)],[q(1)]],unknowns:2,proven:false,
+   method:'推定用の値がすべて 0 のため、定数列 0 を候補とします。漸化式の係数は一意には決まりません。'}:
+   M.fieldRecurrence(training,start,r,d,modulus,deadline);
   if(!candidate)return null;
-  for(let t=r;t<train;t++)if(next(candidate,t-r)!==terms[t])return null;
+  let seedCount=r;
+  for(let t=r;t<train;t++){
+   const {lead,lower,active}=row(candidate,t-r);
+   if(reduce(lower+lead*terms[t])!==0n)return null;
+   if(!lead){
+    // Never explain an outlier by multiplying every coefficient by (n-n0):
+    // such a row says 0 = 0 regardless of *any* of the observations.
+    if(!active)return null;
+    seedCount=t+1;
+   }
+  }
+  // A root at the very end of training is not evidence for the new branch.
+  if(seedCount>r&&train-seedCount<Math.max(r,2))return null;
+  candidate.seedCount=seedCount;
   return candidate;
  }
  if(options.exactSearch){
@@ -552,6 +577,11 @@ function analyzeModular(points,options,limits){
  if(g){
   Object.assign(g,{train,holdout,modulus});
   reason='指定した法で一致した未証明の候補です。整数上での一致は保証しません。';
+  const seeds=g.seedCount??g.order;
+  if(seeds>g.order){
+   const note='n = '+(start+seeds-1)+' までは特異点を含むため実測の初期値を使用。末尾の検算項は初期値に含みません。';
+   g.method+=' '+note;reason+=' '+note;
+  }
   for(let t=count;t<count+5;t++){
    const x=next(g,t-g.order);
    if(x===null){reason+=' n = '+(start+t)+' で係数が 0 になるため、以降の予測を停止しました。';break;}
@@ -559,7 +589,7 @@ function analyzeModular(points,options,limits){
   }
   const linear='O(Nr(d+1) + ⌈N/4096⌉ log p)';
   const bsgs=modulus===998244353&&g.order<=4;
-  fast={kind:'p-recursive',...g,start,seeds:seq.slice(0,g.order),
+  fast={kind:'p-recursive',...g,start,seeds:seq.slice(0,seeds),
    method:'mod '+modulus+' の P-recursive 推定',prefixComplexity:linear,
    nthComplexity:bsgs?'Õ(r³ √((d+1)N))（多項式行列BSGS）':linear};
  }
