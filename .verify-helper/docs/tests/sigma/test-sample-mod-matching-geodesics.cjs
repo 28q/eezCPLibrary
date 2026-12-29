@@ -101,5 +101,19 @@ try {
     execFileSync(process.env.CXX||'c++',['-std=c++17','-O2',src,'-o',bin],{stdio:'inherit',timeout:120000});
     execFileSync(bin,[],{stdio:'inherit',timeout:30000});
   }
+  // Optional exhaustive verification, not part of the normal CI budget.
+  // From a full checkout: EEZ_SIGMA_FULL_ORACLE=1 node <this test file>
+  // A path instead of 1 may identify a checkout containing the daily headers.
+  const full=process.env.EEZ_SIGMA_FULL_ORACLE;
+  if (full && full !== '0') {
+    const repo=path.resolve(full==='1' ? path.join(__dirname,'../../../..') : full);
+    const generated=C.sequence(r,'fast-prefix',false,'matching_prediction').code;
+    fs.writeFileSync(path.join(dir,'matching-prediction.hpp'),generated);
+    const driver=path.join(__dirname,'matching-geodesics-full-oracle.cpp');
+    const bin=path.join(dir,'all-matching-inputs');
+    execFileSync(process.env.CXX||'c++',['-std=c++20','-O2','-I'+dir,'-I'+repo,driver,'-o',bin],
+      {stdio:'inherit',timeout:120000});
+    execFileSync(bin,[],{stdio:'inherit',timeout:120000});
+  }
 } finally { fs.rmSync(dir,{recursive:true,force:true}); }
 console.log('PASS modular geodesic counts: literal BFS, orbit DP, unseen terms, public large sample and generated C++.');
