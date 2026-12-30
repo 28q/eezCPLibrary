@@ -50,11 +50,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalanceSockSides.hpp
 layout: document
-title: "\u7247\u65B9\u305A\u3064\u306E\u5DE6\u53F3\u79FB\u52D5\u30FB\u67D3\u8272\u3067\
-  \u5168\u9774\u4E0B\u3092\u30DA\u30A2\u306B\u3059\u308B"
+title: "\u4E8C\u3064\u306E\u591A\u91CD\u96C6\u5408\u3092\u8981\u7D20\u79FB\u52D5\u30FB\
+  \u7F6E\u63DB\u3067\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
 ---
 
-左右の色つき靴下を、それぞれ一手で反対側に移すか好きな色に染める。左右に同じ色を一つずつ置いたペアに全てを分ける。 必要な最小手数を求める。
+二つのラベルの多重集合に対し、一要素を他方へ移すか一要素のラベルを任意の値に変更する操作を行う。 二集合を一致させる最小操作回数を求める。
 
 ## API
 

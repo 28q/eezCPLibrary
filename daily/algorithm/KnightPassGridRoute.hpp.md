@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/KnightPassGridRoute.hpp
 layout: document
-title: "\u6709\u9650\u679A\u306E\u30CA\u30A4\u30C8\u79FB\u52D5\u5238\u3068\u56DB\u8FD1\
-  \u508D\u6B69\u884C\u3067\u6700\u77ED\u8DDD\u96E2\u3092\u6C42\u3081\u308B"
+title: "\u30CA\u30A4\u30C8\u79FB\u52D5\u56DE\u6570\u306B\u4E0A\u9650\u306E\u3042\u308B\
+  \u683C\u5B50\u6700\u77ED\u8DEF"
 ---
 
 壁を避けて上下左右に歩くほか、通過中の壁を飛び越すナイト移動を高々 K 回だけ使える。指定した二点間の最少手数を求める。

@@ -64,9 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ComponentScoreDie.hpp
 layout: document
-title: "\u30C0\u30A4\u30B9\u306E\u5E95\u9762\u3068\u7740\u5730\u70B9\u3092\u6BD4\u8F03\
-  \u3057\u3066\u5411\u304D\u3092\u6C7A\u3081\u540C\u5024\u9818\u57DF\u306E\u5F97\u70B9\
-  \u3092\u7A4D\u3080"
+title: "\u7ACB\u65B9\u4F53\u56DE\u8EE2\u3068\u683C\u5B50\u306E\u540C\u5024\u9023\u7D50\
+  \u6210\u5206\u30B5\u30A4\u30BA\u306B\u3088\u308B\u7D2F\u7A4D\u5F97\u70B9"
 ---
 
 正の整数盤の左上から東向きにダイスを転がす。はみ出すなら反転して進み、着地点の値と同じ4連結領域の大きさ×その値を加算する。底面値の大小で次の進行方向を決める。

@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RetainKInlandLakes.hpp
 layout: document
-title: "\u56F2\u307E\u308C\u305F\u6E56\u3092\u3061\u3087\u3046\u3069 K \u500B\u3060\
-  \u3051\u6B8B\u3059\u6700\u5C11\u57CB\u3081\u7ACB\u3066"
+title: "\u5916\u5468\u3068\u975E\u9023\u7D50\u306A\u56DB\u9023\u7D50\u6210\u5206\u3092\
+  \ K \u500B\u6B8B\u3059\u6700\u5C11\u30BB\u30EB\u524A\u9664"
 ---
 
 長方形の水・陸盤のうち、外周に接しない水の四連結成分を湖とする。湖を選んで成分全体を陸に変え、ちょうど K 湖を残すときの最少埋め立てセル数と完成盤を求める。

@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EmptyBandGalaxyDistances.hpp
 layout: document
-title: "\u7A7A\u306E\u884C\u30FB\u5217\u3092\u62E1\u5E45\u3057\u305F\u5F8C\u306E\u5168\
-  \u70B9\u5BFE\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u548C\u3092\u6C42\u3081\
-  \u308B"
+title: "\u7A7A\u884C\u30FB\u7A7A\u5217\u306E\u9593\u9694\u62E1\u5F35\u5F8C\u306E\u5168\
+  \u70B9\u5BFE\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u548C"
 ---
 
 点を置いた0/1盤で、点のない行・列にだけ正整数F倍の幅を与える。拡幅後のすべての異なる点対のマンハッタン距離の総和を、画像を拡張せずに求める。

@@ -53,11 +53,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WeightedOutwardSeatAssignment.hpp
 layout: document
-title: "\u4E26\u3079\u66FF\u3048\u5F8C\u306E\u91CD\u307F\u4ED8\u304D\u79FB\u52D5\u8DDD\
-  \u96E2\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u91CD\u307F\u4ED8\u304D\u6DFB\u5B57\u79FB\u52D5\u8DDD\u96E2 \u03A3w[i]|P[i]\u2212\
+  i| \u306E\u6700\u5927\u5316"
 ---
 
-各人が一列の元の席を持ち、各人に非負重みがある。全員を一席ずつに割り当て、元と新しい席の距離に重みを掛けた総和を最大化する。
+各添字 i に非負重み w[i] が与えられる。添字の順列 P を選び、Σ w[i]|P[i]−i| を最大化する。
 
 ## API
 

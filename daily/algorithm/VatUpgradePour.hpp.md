@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/VatUpgradePour.hpp
 layout: document
-title: "\u30D0\u30B1\u30C4\u3092\u500B\u5225\u306B\u62E1\u5F35\u3057\u4E00\u6589\u6CE8\
-  \u6C34\u3067\u5404\u6C34\u69FD\u3092\u6E80\u305F\u3059"
+title: "\u500B\u5225\u5BB9\u91CF\u5897\u5206\u3068\u5168\u6210\u5206\u540C\u6642\u52A0\
+  \u7B97\u306B\u3088\u308B\u4E0A\u9650\u5230\u9054\u306E\u6700\u5C11\u64CD\u4F5C\u6570"
 ---
 
 バケツ $i$ の容量と水槽 $i$ の必要量がある。一手は 1 個のバケツ容量を 1 増やすか、全バケツで対応水槽へそれぞれ容量ぶんを注ぐ。 すべての水槽を必要量以上にする最少手数を求める。

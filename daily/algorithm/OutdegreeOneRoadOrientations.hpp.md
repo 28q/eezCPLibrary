@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OutdegreeOneRoadOrientations.hpp
 layout: document
-title: "\u5168\u99C5\u306E\u51FA\u767A\u8DEF\u3092\u4E00\u672C\u306B\u3059\u308B\u9053\
-  \u8DEF\u65B9\u5411\u306E\u6570"
+title: "\u7121\u5411\u30B0\u30E9\u30D5\u3092\u5168\u9802\u70B9\u51FA\u6B21\u65701\u306B\
+  \u5411\u304D\u4ED8\u3051\u308B\u65B9\u6CD5\u6570"
 ---
 
 ## 問題

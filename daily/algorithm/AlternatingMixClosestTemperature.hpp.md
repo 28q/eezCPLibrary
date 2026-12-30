@@ -45,8 +45,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingMixClosestTemperature.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u6E29\u5EA6\u3092\u4EA4\u4E92\u306B\u4E00\u676F\u305A\u3064\
-  \u6CE8\u304E\u3001\u76EE\u6A19\u5E73\u5747\u306B\u6700\u3082\u8FD1\u304F\u3059\u308B"
+title: "\u4E8C\u5024\u3092\u4EA4\u4E92\u306B\u4E26\u3079\u308B\u5217\u306E\u5E73\u5747\
+  \u3068\u76EE\u6A19\u5024\u306E\u7D76\u5BFE\u5DEE\u6700\u5C0F\u5316"
 ---
 
 高温側から、等量を高温・低温の順に交互に注ぐ。1杯以上でいつでも終了できる。 平均温度と目標の絶対差を最小にする杯数。同率なら少ない方を返す。

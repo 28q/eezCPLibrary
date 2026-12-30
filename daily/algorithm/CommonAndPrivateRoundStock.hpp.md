@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CommonAndPrivateRoundStock.hpp
 layout: document
-title: "\u5171\u6709\u7BB1\u3068\u500B\u4EBA\u7BB1\u3092\u3059\u3079\u3066\u7A7A\u306B\
-  \u3067\u304D\u308B\u62C5\u5F53\u306E\u5DE1\u56DE\u9806\u3092\u6570\u3048\u308B"
+title: "\u5171\u6709\u30FB\u500B\u5225\u306E\u975E\u8CA0\u6574\u6570\u6B8B\u91CF\u3092\
+  \u5DE1\u56DE\u9806\u306B\u5168\u6D88\u8CBB\u3067\u304D\u308B\u9806\u5217\u6570"
 ---
 
 担当者は自分の順に、共用か自分専用の箱から一つ消費する。途中で手を飛ばさず全在庫を使い切る。 条件を満たす巡回順の総数を、指定法で返す。

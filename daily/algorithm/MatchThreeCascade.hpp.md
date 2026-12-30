@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MatchThreeCascade.hpp
 layout: document
-title: "\u7E26\u6A2A\u4E09\u9023\u306E\u540C\u6642\u6D88\u53BB\u3068\u91CD\u529B\u3092\
-  \u518D\u73FE\u3059\u308B"
+title: "\u7E26\u6A2A\u306E\u9577\u30553\u4EE5\u4E0A\u306E\u540C\u5024\u9023\u7D9A\u533A\
+  \u9593\u6D88\u53BB\u3068\u5217\u5727\u7E2E\u306E\u53CD\u5FA9"
 ---
 
 空セル $0$ と正の色番号からなる盤面について、縦または横に三個以上連続する同色をすべて同時に消し、各列を下詰めする操作を、消去がなくなるまで繰り返す。

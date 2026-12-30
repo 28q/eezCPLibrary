@@ -3,20 +3,22 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/FirstDeparturePassenger.hpp
-    title: "\u5FC5\u305A\u6700\u521D\u306E\u4FBF\u306B\u4E57\u308B\u65C5\u5BA2\u3092\
-      \u6307\u5B9A\u6642\u523B\u306B\u89B3\u6E2C\u3059\u308B"
+    title: "\u6700\u65E9\u51FA\u767A\u8FBA\u3092\u9010\u6B21\u9078\u629E\u3059\u308B\
+      \u6642\u523B\u4ED8\u304D\u6709\u5411\u30B0\u30E9\u30D5\u4E0A\u306E\u4F4D\u7F6E\
+      \u7167\u4F1A"
   - icon: ':warning:'
     path: daily/algorithm/ForwardStationClosures.hpp
-    title: "\u524D\u5411\u304D\u4EA4\u901A\u7DB2\u3067\u5404\u99C5\u3092\u9589\u9396\
-      \u3057\u305F\u3068\u304D\u306E\u6700\u5C11\u79FB\u52D5\u56DE\u6570"
+    title: "DAG\u306E\u5404\u9802\u70B9\u3092\u72EC\u7ACB\u306B\u524A\u9664\u3057\u305F\
+      \u59CB\u70B9\u7D42\u70B9\u9593\u8DDD\u96E2"
   - icon: ':warning:'
     path: daily/algorithm/MovableHubStops.hpp
-    title: "\u63A5\u7D9A\u5148\u672A\u5B9A\u306E\u8DEF\u7DDA\u3092\u540C\u3058\u99C5\
-      \u306B\u96C6\u3081\u305F\u5404\u5834\u5408\u306E\u6700\u77ED\u8DDD\u96E2"
+    title: "\u672A\u5B9A\u7AEF\u70B9\u3092\u4E00\u9802\u70B9\u306B\u307E\u3068\u3081\
+      \u3066\u8FFD\u52A0\u3057\u305F\u30B0\u30E9\u30D5\u306E\u5168\u5019\u88DC\u6700\
+      \u77ED\u8DDD\u96E2"
   - icon: ':warning:'
     path: daily/algorithm/ReciprocalDelayRoute.hpp
-    title: "\u5F85\u3064\u3068\u901A\u884C\u6642\u9593\u304C\u77ED\u304F\u306A\u308B\
-      \u9053\u8DEF\u306E\u6700\u65E9\u5230\u7740"
+    title: "\u8FBA\u79FB\u52D5\u6642\u9593 c+floor(d/(t+1)) \u306E\u6700\u65E9\u5230\
+      \u7740\u7D4C\u8DEF"
   - icon: ':warning:'
     path: daily/algorithm/detail/TransportTree.hpp
     title: daily/algorithm/detail/TransportTree.hpp

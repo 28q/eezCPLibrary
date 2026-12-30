@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/optimization/ConvexCostFlow.hpp
-    title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
+    title: "\u96E2\u6563\u51F8\u8CBB\u7528\u306E\u6700\u5C0F\u8CBB\u7528\u6D41"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/difference_program.cpp
@@ -271,8 +271,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
 documentation_of: fast/optimization/DifferenceProgram.hpp
 layout: document
-title: "\u786C\u5236\u7D04\u3068\u30DA\u30CA\u30EB\u30C6\u30A3\u4ED8\u304D\u5DEE\u5206\
-  \u5236\u7D04\u6700\u9069\u5316"
+title: "\u6574\u6570\u5DEE\u5206\u5236\u7D04\u3068\u8D85\u904E\u30DA\u30CA\u30EB\u30C6\
+  \u30A3\u4ED8\u304D\u7DDA\u5F62\u76EE\u7684\u6700\u5C0F\u5316"
 ---
 
 自由な整数変数 `x[v]` について、硬い差分制約を満たしながら

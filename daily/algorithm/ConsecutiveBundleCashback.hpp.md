@@ -55,11 +55,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ConsecutiveBundleCashback.hpp
 layout: document
-title: "\u4E26\u3073\u9806\u56FA\u5B9A\u306E\u8CB7\u7269\u3092\u5206\u3051\u3066\u6700\
-  \u5B89\u54C1\u306E\u9084\u5143\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u5404\u533A\u9593\u3067\u5B89\u3044 floor(\u9577\u3055/C) \u9805\u3092\u7121\
+  \u6599\u3068\u3059\u308B\u6700\u5C0F\u5206\u5272\u8CBB\u7528"
 ---
 
-順番を変えず連続する購入会計に分ける。一会計の $s$ 品のうち安い方から $\lfloor s/C\rfloor$ 品が無料になる。全品の最少支払額を求める。
+費用列を順序を保って非空区間に分割する。長さ s の区間では小さい方から floor(s/C) 個の費用を除外できる。残る費用の総和を最小にする分割を求める。
 
 ## API
 

@@ -76,7 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreePebbleGather.hpp
 layout: document
-title: "\u6728\u3092\u4E0A\u308B\u305F\u3073\u306B\u77F3\u3092\u307E\u3068\u3081\u308B"
+title: "\u6728\u4E0A\u306E\u7247\u65B9\u5411\u306E\u30C8\u30FC\u30AF\u30F3\u4F75\u5408\
+  \u306B\u3088\u308B\u96C6\u7D04"
 ---
 
 ## 問題

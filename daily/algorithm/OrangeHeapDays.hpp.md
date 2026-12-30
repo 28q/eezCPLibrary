@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrangeHeapDays.hpp
 layout: document
-title: "1 \u500B\u98DF\u3079\u308B\u304B\u3001\u5272\u308A\u5207\u308C\u308C\u3070\
-  \u534A\u5206\u30FB3 \u5206\u306E 2 \u3092\u98DF\u3079\u308B"
+title: "1 \u6E1B\u7B97\u307E\u305F\u306F\u6574\u9664\u53EF\u80FD\u306A 2\u30FB3 \u3067\
+  \u306E\u9664\u7B97\u306B\u3088\u308B\u6700\u5C11\u5168\u96F6\u5316\u56DE\u6570"
 ---
 
 1 手で 1 山を選び、1 個食べる、偶数個なら半分を食べる、または 3 の倍数なら 3 分の 2 を食べる。 全山を空にする最小手数を求める。

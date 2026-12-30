@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/dp/BoundedJumpDAGDP.hpp
-    title: "\u6700\u5927\u30B8\u30E3\u30F3\u30D7\u5E45\u4ED8\u304D\u52D5\u7684 DAG\
-      \ DP"
+    title: "\u6709\u754C\u8FBA\u9577 DAG \u306E\u52D5\u7684\u7D4C\u8DEF\u96C6\u7D04\
+      \uFF08\u6700\u77ED\u8DEF\u30FB\u6700\u9577\u8DEF\u30FB\u7D4C\u8DEF\u6570\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

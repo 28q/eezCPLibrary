@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SchoolTeamSizeScoreProfile.hpp
 layout: document
-title: "\u5B66\u6821\u5225\u306E\u6210\u7E3E\u304B\u3089\u3001\u6307\u5B9A\u30C1\u30FC\
-  \u30E0\u4EBA\u6570\u3054\u3068\u306E\u6709\u52B9\u5F97\u70B9\u3092\u4E00\u62EC\u3067\
-  \u6C42\u3081\u308B"
+title: "\u5404\u7FA4\u306E\u4E0A\u4F4D\u8981\u7D20\u304B\u3089\u30B5\u30A4\u30BA K\
+  \ \u306E\u7D44\u3092\u4F5C\u308B\u5168 K \u306E\u63A1\u7528\u5024\u7DCF\u548C"
 ---
 
 同じ学校の学生を強い順に $k$ 人ずつチームにする。学校ごとの最後の不足チームは参加できない。 全 $k=1,\ldots,N$ に対する参加学生の得点総和を返す。

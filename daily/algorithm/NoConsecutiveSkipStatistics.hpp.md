@@ -88,9 +88,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NoConsecutiveSkipStatistics.hpp
 layout: document
-title: "\u9023\u7D9A\u4E8C\u70B9\u3092\u3068\u3082\u306B\u6368\u3066\u305A\u306B\u6B8B\
-  \u3059\u5217\u306E\u5E73\u5747\u30FB\u4E2D\u592E\u5024\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u4EFB\u610F\u306E\u96A3\u63A5\u5BFE\u304B\u3089\u4E00\u65B9\u4EE5\u4E0A\u3092\
+  \u9078\u3076\u90E8\u5206\u5217\u306E\u6700\u5927\u5E73\u5747\u30FB\u4E2D\u592E\u5024"
 ---
 
 整数列から非空な部分列を選ぶ。元の任意の隣接二点から少なくとも一方を残す条件で、残存値の平均と下側中央値をそれぞれ最大化する。

@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WatcherShadowRoute.hpp
 layout: document
-title: "\u76E3\u8996\u8005\u306E\u8996\u7DDA\u3092\u6A2A\u5207\u3089\u305A\u306B\u6B69\
-  \u304F\u6700\u77ED\u8DEF"
+title: "\u969C\u5BB3\u7269\u3067\u906E\u3089\u308C\u308B\u65B9\u5411\u4ED8\u304D\u76F4\
+  \u7DDA\u3092\u907F\u3051\u308B\u683C\u5B50\u6700\u77ED\u8DEF"
 ---
 
 壁・四方向を向く監視者・出発点・目標がある格子に対し、遮られない視線上のセルには立ち入らずに歩く最少歩数を求める。

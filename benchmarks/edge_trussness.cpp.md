@@ -6,8 +6,7 @@ data:
     title: "k-core \u3068\u9000\u5316\u9806\u5E8F"
   - icon: ':warning:'
     path: fast/graph/EdgeTrussness.hpp
-    title: "k-truss \u5206\u89E3\uFF1A\u5404\u8FBA\u3092\u652F\u3048\u308B\u4E09\u89D2\
-      \u5F62"
+    title: "k-truss \u5206\u89E3\uFF1A\u5404\u8FBA\u3092\u542B\u3080\u6700\u5927 k"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

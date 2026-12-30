@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/data-structure/SubarrayIntegerGapHistogram.hpp
-    title: "\u90E8\u5206\u914D\u5217\u306E\u6574\u6570\u306E\u6B20\u3051\u6570\u306E\
-      \u30D2\u30B9\u30C8\u30B0\u30E9\u30E0"
+    title: "\u90E8\u5206\u914D\u5217\u306E min\uFF5Emax \u306B\u73FE\u308C\u306A\u3044\
+      \u6574\u6570\u306E\u500B\u6570\u5206\u5E03"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

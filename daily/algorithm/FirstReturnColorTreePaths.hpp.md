@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FirstReturnColorTreePaths.hpp
 layout: document
-title: "\u540C\u8272\u304C\u4E21\u7AEF\u3060\u3051\u306B\u73FE\u308C\u308B\u6728\u9053\
-  \u306E\u672C\u6570"
+title: "\u540C\u5024\u7AEF\u70B9\u30E9\u30D9\u30EB\u304C\u5185\u90E8\u3067\u73FE\u308C\
+  \u306A\u3044\u6728\u306E\u5358\u7D14\u8DEF\u6570"
 ---
 
 ## 問題

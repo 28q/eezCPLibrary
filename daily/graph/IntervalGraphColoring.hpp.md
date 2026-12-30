@@ -7,8 +7,8 @@ data:
     title: benchmarks/interval_graph_distance_index.cpp
   - icon: ':warning:'
     path: fast/graph/IntervalGraphDistanceIndex.hpp
-    title: "\u533A\u9593\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2\u3068\u7D4C\
-      \u8DEF\u5FA9\u5143"
+    title: "\u533A\u9593\u4EA4\u5DEE\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2\
+      \u30FB\u7D4C\u8DEF\u5FA9\u5143"
   - icon: ':warning:'
     path: tests/daily_interval_graph_coloring.cpp
     title: tests/daily_interval_graph_coloring.cpp
@@ -104,7 +104,7 @@ title: "\u533A\u9593\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u5F69\u8272 (IntervalGr
 
 ## 問題例
 
-会議の開始・終了時刻から、同時に使う会議が一室に重ならないように最小数の部屋を割り当てる。
+区間集合を互いに重ならない部分集合に最小個数で分割し、各区間の色を構成する。
 
 ## API
 

@@ -54,11 +54,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularTripleSliceDraft.hpp
 layout: document
-title: "\u4E21\u96A3\u3082\u6D88\u3048\u308B\u5186\u5F62\u306E\u53D6\u308A\u5206\u3051\
-  \u3067\u81EA\u5206\u306E\u5408\u8A08\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u5186\u74B0\u3067\u9078\u3093\u3060\u8981\u7D20\u3068\u4E21\u96A3\u3092\u524A\
+  \u9664\u3059\u308B\u9078\u629E\u5024\u7DCF\u548C\u306E\u6700\u5927\u5316"
 ---
 
-$3M$ 個の値を円形に並べ、一つ選んで自分の得点に加え、その時点の両隣とともに取り除く。$M$ 回の合計点の最大値を求める。
+3M 個の整数を円環上に並べる。一点を選んでその値を得点に加え、その時点で残存する両隣とともに3点を削除する。M 回で得られる得点和を最大化する。
 
 ## API
 

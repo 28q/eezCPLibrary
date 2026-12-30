@@ -3,16 +3,16 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/PermutationArithmeticConstructions.hpp
-    title: "\u7B97\u8853\u8FF0\u8A9E\u4ED8\u304D\u7F6E\u63DB\u30FB\u7A93\u76EE\u7684\
-      \u69CB\u6210\u30FB\u5186\u74B0\u516C\u958B\u9077\u79FB"
+    title: "\u7D20\u6570\u30FBGCD\u30FB\u96A3\u63A5\u5024\u30FB\u56FA\u5B9A\u9577\u533A\
+      \u9593\u306E\u6761\u4EF6\u4ED8\u304D\u9806\u5217\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedRankStatistics.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u7F6E\u63DB\u9806\u4F4D\u30FB\u5168\u7F6E\u63DB\
-      \u7D71\u8A08\u30FB\u30ED\u30FC\u30EA\u30F3\u30B0\u7A93\u30B7\u30E3\u30C3\u30D5\
-      \u30EB"
+    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u9806\u4F4D\u30FB\u5168\u9806\u5217\
+      \u7D71\u8A08\u30FB\u533A\u9593\u5185\u5270\u4F59\u9806\u306E\u5B89\u5B9A\u4E26\
+      \u3079\u66FF\u3048"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRoundAndWeightedTransforms.hpp
-    title: "\u4EA4\u63DB\u30E9\u30A6\u30F3\u30C9\u30FB\u4E21\u96A3\u30B3\u30D4\u30FC\
+    title: "\u540C\u6642\u96A3\u63A5\u4EA4\u63DB\u30FB\u96A3\u63A5\u30B3\u30D4\u30FC\
       \u30FB\u91CD\u307F\u4ED8\u304D\u6574\u5217"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp

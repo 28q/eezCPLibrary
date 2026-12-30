@@ -6,7 +6,8 @@ data:
     title: daily/algorithm/detail/TransportTree.hpp
   - icon: ':heavy_check_mark:'
     path: daily/tree/OfflineLCA.hpp
-    title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
+    title: "\u30AA\u30D5\u30E9\u30A4\u30F3 LCA\uFF08\u6700\u8FD1\u5171\u901A\u7956\
+      \u5148\uFF09\u306E\u4E00\u62EC\u8A08\u7B97"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_29.cpp
@@ -120,8 +121,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HypotheticalSingleLineFarePaths.hpp
 layout: document
-title: "\u4E00\u3064\u306E\u8DEF\u7DDA\u8272\u3060\u3051\u5358\u4FA1\u3092\u5909\u3048\
-  \u305F\u3068\u304D\u306E\u6728\u4E0A\u904B\u8CC3"
+title: "\u8FBA\u8272\u4E00\u7A2E\u985E\u3060\u3051\u306E\u91CD\u307F\u3092\u5909\u66F4\
+  \u3057\u305F\u6728\u8DDD\u96E2\u30AF\u30A8\u30EA"
 ---
 
 ## 問題

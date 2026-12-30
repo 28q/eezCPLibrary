@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/EditorHistoryOperations.hpp
-    title: "\u5C65\u6B74\u30FB\u5236\u5FA1\u30AD\u30FC\u30FB\u8A9E\u96C6\u5408\u306E\
-      \u5370\u5B57"
+    title: "\u6587\u5B57\u5217\u306E\u5C65\u6B74\u30FB\u633F\u5165\u4F4D\u7F6E\u30FB\
+      \u53CD\u8EE2\u30FB\u8F9E\u66F8\u51FA\u529B"
   - icon: ':warning:'
     path: daily/string/KeypadDisplayOperations.hpp
     title: "\u30AD\u30FC\u914D\u5217\u30FB\u30ED\u30C3\u30AF\u30FB\u4E03\u30BB\u30B0\

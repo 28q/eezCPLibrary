@@ -66,9 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RockShelfSandFill.hpp
 layout: document
-title: "\u6BB5\u72B6\u306E\u5CA9\u306E\u9593\u3067\u7802\u3092\u4E00\u7C92\u305A\u3064\
-  \u843D\u3068\u3057\u3001\u505C\u6B62\u307E\u3067\u306E\u5806\u7A4D\u3092\u6C42\u3081\
-  \u308B"
+title: "\u683C\u5B50\u4E0A\u306E\u4E0B\u30FB\u5DE6\u4E0B\u30FB\u53F3\u4E0B\u306E\u512A\
+  \u5148\u79FB\u52D5\u306B\u3088\u308B\u9010\u6B21\u70B9\u914D\u7F6E"
 ---
 
 水平・垂直の岩の折線と投入口から砂を一粒ずつ落とす。下・左下・右下の順で最初に空いているセルへ進み、どこにも進めなければ堆積する。最深の岩を越えたら終了する方式と、最深の2段下を床にする方式を扱う。

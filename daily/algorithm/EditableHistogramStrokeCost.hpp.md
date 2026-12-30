@@ -61,9 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EditableHistogramStrokeCost.hpp
 layout: document
-title: "\u9AD8\u3055\u5909\u66F4\u3092 K \u5217\u307E\u3067\u8A31\u3057\u3066\u30D2\
-  \u30B9\u30C8\u30B0\u30E9\u30E0\u306E\u6A2A\u5857\u308A\u56DE\u6570\u3092\u6700\u5C0F\
-  \u5316\u3059\u308B"
+title: "\u9AD8\u3005 K \u9805\u5909\u66F4\u5F8C\u306E\u30D2\u30B9\u30C8\u30B0\u30E9\
+  \u30E0\u6C34\u5E73\u9023\u7D50\u6210\u5206\u6570\u306E\u6700\u5C0F\u5316"
 ---
 
 非負整数の高さ列が与えられる。高々 $K$ 本を任意の非負高さに変更した後、完成図形内の同じ行の連続マスを一回ずつ塗るときの最少回数を求める。

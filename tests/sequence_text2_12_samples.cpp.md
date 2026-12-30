@@ -17,8 +17,8 @@ data:
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"
   - icon: ':warning:'
     path: daily/string/WordCatalogAndIntervals.hpp
-    title: "\u91CD\u307F\u4ED8\u304D\u8A9E\u9078\u629E\u3068\u7DE8\u96C6\u5F8C\u306E\
-      \u533A\u9593\u5224\u5B9A"
+    title: "\u91CD\u307F\u4ED8\u304D\u6587\u5B57\u5217\u9078\u629E\u3068\u7DE8\u96C6\
+      \u30FB\u533A\u9593\u5224\u5B9A"
   - icon: ':heavy_check_mark:'
     path: daily/string/ZAlgorithm.hpp
     title: "\u5404\u4F4D\u7F6E\u3068\u63A5\u982D\u8F9E\u306E\u6700\u9577\u4E00\u81F4\

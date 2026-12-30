@@ -66,11 +66,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicMancalaSowing.hpp
 layout: document
-title: "\u9078\u3093\u3060\u5C71\u3092\u7A7A\u306B\u3057\u3066\u5DE1\u56DE\u914D\u5E03\
-  \u3057\u305F\u5F8C\u306E\u500B\u6570"
+title: "\u6307\u5B9A\u9805\u30920\u306B\u3057\u5143\u306E\u5024\u3092\u53F3\u96A3\u304B\
+  \u3089\u5186\u74B0\u9806\u306B\u5358\u4F4D\u52A0\u7B97\u3059\u308B\u5217\u66F4\u65B0"
 ---
 
-石の山が円形に並ぶ。指定された山の石をすべて取り、その右隣から一つずつ巡回して配る。指示列の後の石の個数を求める。
+非負整数列を円環上に並べる。指定項を0にし、元の値の回数だけ右隣から順に各項へ1を加える。指定更新列を適用した後の値を求める。
 
 ## API
 

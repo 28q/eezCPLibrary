@@ -66,9 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CheapestTaggedStockDispatch.hpp
 layout: document
-title: "\u9806\u306B\u6765\u308B\u5BA2\u306B\u3001\u5E0C\u671B\u30E9\u30D9\u30EB\u3092\
-  \u6301\u3064\u672A\u8CA9\u58F2\u54C1\u306E\u3046\u3061\u6700\u5B89\u3092\u5272\u308A\
-  \u5F53\u3066\u308B"
+title: "\u30E9\u30D9\u30EB\u6761\u4EF6\u4ED8\u304D\u306E\u6700\u5C0F\u8CBB\u7528\u8981\
+  \u7D20\u306E\u9010\u6B21\u9078\u629E\u3068\u524A\u9664"
 ---
 
 各品は価格と複数のラベルを持つ。各客は希望ラベル一つを指定し、それを持つ最安品を購入する。価格同点は元の品番号が小さい方を選ぶ。 客ごとに売れた品の番号を返す。在庫がないときは空を返す。

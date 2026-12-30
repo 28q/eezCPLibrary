@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WildcardTwoQuotas.hpp
 layout: document
-title: "\u7121\u8272\u306E\u54C1\u3092\u3069\u3061\u3089\u306B\u3057\u3066\u3082\u3088\
-  \u3044 2 \u8272\u306E\u5B9A\u6570\u500B\u9078\u629E"
+title: "\u4EFB\u610F\u30E9\u30D9\u30EB\u3068\u3057\u3066\u6271\u3048\u308B\u8981\u7D20\
+  \u4ED8\u304D\u306E\u4E8C\u7A2E\u985E\u6307\u5B9A\u500B\u6570\u9078\u629E"
 ---
 
 赤を $R$ 個、緑を $G$ 個きっちり選ぶ。無色の各品はどちらか一色として使える。 達成不能なら空、可能なら選ぶ価値の総和の最大値を返す。

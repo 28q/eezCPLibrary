@@ -68,9 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeQuotaRewardAssignment.hpp
 layout: document
-title: "\u4E09\u3064\u306E\u6240\u5C5E\u67A0\u3092\u3061\u3087\u3046\u3069\u6E80\u305F\
-  \u3057\u3001\u500B\u4EBA\u5225\u306E\u5831\u916C\u5408\u8A08\u3092\u6700\u5927\u5316\
-  \u3059\u308B"
+title: "\u4E09\u30B0\u30EB\u30FC\u30D7\u306E\u6307\u5B9A\u30B5\u30A4\u30BA\u3092\u6E80\
+  \u305F\u3059\u5272\u5F53\u5229\u5F97\u6700\u5927\u5316"
 ---
 
 各人には三種類の所属に応じて別々の報酬がある。一人を一所属に割り当て、三つの定員を過不足なく満たす。 達成可能な最大報酬を返す。

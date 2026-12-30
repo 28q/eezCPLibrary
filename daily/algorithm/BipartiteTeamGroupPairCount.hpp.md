@@ -102,8 +102,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BipartiteTeamGroupPairCount.hpp
 layout: document
-title: "\u4E8C\u7D44\u5408\u540C\u30C1\u30FC\u30E0\u3092\u4E8C\u5206\u3067\u304D\u308B\
-  \u7D44\u5BFE\u306E\u6570"
+title: "\u30B0\u30EB\u30FC\u30D7\u306E\u4E8C\u3064\u3092\u9078\u3093\u3060\u8A98\u5C0E\
+  \u90E8\u5206\u30B0\u30E9\u30D5\u306E\u4E8C\u90E8\u6027\u3092\u6E80\u305F\u3059\u7D44\
+  \u6570"
 ---
 
 ## 問題

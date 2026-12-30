@@ -42,9 +42,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ResidueThreeStoneDuel.hpp
 layout: document
-title: "\u7D2F\u7A4D\u548C\u30923\u306E\u500D\u6570\u306B\u3057\u305F\u4EBA\u304C\u8CA0\
-  \u3051\u308B\u77F3\u53D6\u308A\u3067\u5148\u624B\u304C\u52DD\u3066\u308B\u304B\u5224\
-  \u5B9A\u3059\u308B"
+title: "\u7D2F\u7A4D\u548C\u3092 3 \u306E\u500D\u6570\u306B\u3059\u308B\u3068\u6557\
+  \u5317\u3059\u308B\u8981\u7D20\u9078\u629E\u30B2\u30FC\u30E0"
 ---
 
 二人が交互に袋から一個ずつ石を取る。今まで取った値の合計が3の倍数になれば、その手番の人が即座に負ける。袋が空になり誰も即敗北しなければ後手勝ち。 双方が最善を尽くした場合に先手が勝つかを返す。

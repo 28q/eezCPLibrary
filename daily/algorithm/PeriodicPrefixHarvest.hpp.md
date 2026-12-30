@@ -62,8 +62,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PeriodicPrefixHarvest.hpp
 layout: document
-title: "\u5468\u671F\u7684\u306A\u63A5\u982D\u8F9E\u52A0\u7B97\u3068\u5168\u6D88\u53BB\
-  \u3067\u56FA\u5B9A\u70B9\u53CE\u7A6B\u3092\u6700\u5927\u5316"
+title: "\u5468\u671F\u7684\u306A\u63A5\u982D\u8F9E\u52A0\u7B97\u304B\u56FA\u5B9A\u70B9\
+  \u6570\u306E\u52A0\u7B97\u3068\u5168\u4EE3\u51650\u3092\u9078\u3076\u6700\u5927\u5F97\
+  \u70B9"
 ---
 
 $D$ 日間、毎日その日の指定接頭辞に一を足すか、$a_i=i+1$ の個数を得点に加えて全列を零に戻す。接頭辞長の列は周期的に繰り返す。得点の最大値を求める。

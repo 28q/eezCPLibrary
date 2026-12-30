@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BoundedDiameterRoadCutCount.hpp
 layout: document
-title: "\u5168\u533A\u57DF\u306E\u76F4\u5F84\u3092\u5236\u9650\u3059\u308B\u9053\u8DEF\
-  \u5207\u65AD\u96C6\u5408\u6570"
+title: "\u5404\u9023\u7D50\u6210\u5206\u306E\u76F4\u5F84\u304C D \u4EE5\u4E0B\u3068\
+  \u306A\u308B\u6728\u306E\u8FBA\u524A\u9664\u96C6\u5408\u6570"
 ---
 
 ## 問題

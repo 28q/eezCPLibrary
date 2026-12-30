@@ -61,8 +61,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiamondSymmetryPadding.hpp
 layout: document
-title: "\u6570\u5B57\u83F1\u5F62\u3092\u4E21\u8EF8\u5BFE\u79F0\u306B\u57CB\u3081\u8FBC\
-  \u3080\u6700\u5C0F\u306E\u5916\u67A0"
+title: "\u65E2\u5B58\u30E9\u30D9\u30EB\u914D\u7F6E\u3092\u4FDD\u5B58\u3059\u308B\u4E0A\
+  \u4E0B\u30FB\u5DE6\u53F3\u5BFE\u79F0\u83F1\u5F62\u3078\u306E\u6700\u5C11\u30BB\u30EB\
+  \u8FFD\u52A0"
 ---
 
 段ごとのセル数が1,2,…,K,…,2,1の菱形と整数ラベルに対し、既存部分をそのまま含む上下・左右対称な菱形へ拡張するのに必要な追加セル数を最小化する。

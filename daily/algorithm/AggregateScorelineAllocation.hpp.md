@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AggregateScorelineAllocation.hpp
 layout: document
-title: "\u4E8C\u30C1\u30FC\u30E0\u306E\u7DCF\u5F97\u70B9\u3092\u8A66\u5408\u306B\u914D\
-  \u308A\u3001\u540C\u70B9\u8A66\u5408\u3092\u6700\u5C11\u306B\u3059\u308B"
+title: "\u4E8C\u3064\u306E\u6307\u5B9A\u7DCF\u548C\u3092\u6574\u6570\u5BFE\u306B\u5206\
+  \u5272\u3057\u3066\u6210\u5206\u4E00\u81F4\u6570\u3092\u6700\u5C0F\u5316"
 ---
 
 二チームが $N$ 試合で取った総得点を与える。各試合の二人の得点は任意の非負整数。 引き分けになる試合の最小数と、総得点に一致する全試合の得点を返す。

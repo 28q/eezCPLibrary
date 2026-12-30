@@ -7,8 +7,8 @@ data:
     title: benchmarks/dynamic_functional_graph_fold.cpp
   - icon: ':warning:'
     path: fast/graph/DynamicFunctionalGraphFold.hpp
-    title: "\u66F4\u65B0\u3067\u304D\u308B\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u9806\
-      \u5E8F\u4ED8\u304D\u96C6\u7D04"
+    title: "\u52D5\u7684\u95A2\u6570\u30B0\u30E9\u30D5\u306E k \u30B9\u30C6\u30C3\u30D7\
+      \u5148\u30FB\u7D4C\u8DEF\u30E2\u30CE\u30A4\u30C9\u7A4D"
   - icon: ':warning:'
     path: tests/daily_dynamic_functional_graph.cpp
     title: tests/daily_dynamic_functional_graph.cpp
@@ -193,7 +193,7 @@ title: "\u884C\u304D\u5148\u3092\u66F4\u65B0\u3067\u304D\u308B\u95A2\u6570\u30B0
 
 ## 問題例
 
-各部屋に一つの転送先があり、その設定が変わる。指定された部屋から転送を繰り返し、非常に大きい回数の後の部屋やループに入るまでの回数を答える。
+各頂点の後続頂点が一つに定まる有向グラフで、後続頂点の点更新、k ステップ後の頂点と閉路に関する照会を処理する。
 
 ## API
 

@@ -188,8 +188,8 @@ data:
   - verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp
 documentation_of: fast/linear-algebra/BlackBoxDeterminant.hpp
 layout: document
-title: "\u884C\u5217\u30D9\u30AF\u30C8\u30EB\u7A4D\u304B\u3089\u306E\u8A3C\u660E\u4ED8\
-  \u304D\u884C\u5217\u5F0F"
+title: "\u884C\u5217\u30D9\u30AF\u30C8\u30EB\u7A4D\u306B\u3088\u308B\u30D6\u30E9\u30C3\
+  \u30AF\u30DC\u30C3\u30AF\u30B9\u884C\u5217\u5F0F\uFF08\u691C\u8A3C\u4ED8\u304D\uFF09"
 ---
 
 行列を密に展開せず、$$x\mapsto Ax$$ だけから行列式または非零の核ベクトルを求める。試行回数に上限があるため、証明が見つからない場合は不明を返す。乱数に依存するのは証明の発見だけで、受理した結果は厳密。

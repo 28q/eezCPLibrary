@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CastleWallMerge.hpp
 layout: document
-title: "\u5185\u58C1\u4E00\u679A\u306E\u64A4\u53BB\u3067\u6700\u5927\u306E\u90E8\u5C4B\
-  \u3092\u4F5C\u308B"
+title: "\u4E00\u8FBA\u8FFD\u52A0\u5F8C\u306E\u6700\u5927\u9023\u7D50\u6210\u5206\u30B5\
+  \u30A4\u30BA"
 ---
 
 壁マスクの長方形盤面に対し、内壁を高々一枚撤去した後の最大連結部屋の面積と撤去例を求める。

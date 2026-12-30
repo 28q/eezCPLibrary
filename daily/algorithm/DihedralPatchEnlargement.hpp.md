@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DihedralPatchEnlargement.hpp
 layout: document
-title: "\u56DE\u8EE2\u30FB\u93E1\u6620\u3092\u540C\u4E00\u8996\u3059\u308B2\xD72\u30FB\
-  3\xD73\u30BF\u30A4\u30EB\u7F6E\u63DB\u3067\u7D75\u3092\u62E1\u5927\u3059\u308B"
+title: "\u4E8C\u9762\u4F53\u7FA4\u3067\u540C\u4E00\u8996\u3059\u308B\u90E8\u5206\u884C\
+  \u5217\u7F6E\u63DB\u306B\u3088\u308B\u53CD\u5FA9\u62E1\u5927"
 ---
 
 二値正方形を辺長が偶数なら2×2、そうでなければ3×3に分割する。各小片を回転・鏡映同値な書換表の対応する3×3・4×4絵柄に置き換え、指定回数後の盤を求める。出力タイルは回さずそのまま置く。

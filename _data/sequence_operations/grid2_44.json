@@ -80,7 +80,7 @@
   {
     "id": "chosen-cluster-gravity",
     "family": "grid",
-    "title": "選んだ同値成分を消して下詰め・左詰めする指示列を再生する",
+    "title": "指定同値四連結成分の削除・列下詰め・行左詰めの反復",
     "problem": "文字盤で指定座標を順に選ぶ。同じ値の四連結成分が2個以上なら除去し、各列を下に詰めて空列を右へ寄せる。孤立・空・盤外指定は無視する。",
     "result": "最終盤と各手の消去個数。",
     "path": "daily/algorithm/ChosenClusterGravity.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "dice-silhouette-pips",
     "family": "grid",
-    "title": "画像のサイコロごとに独立した目の数を求める",
+    "title": "色付き画像の連結成分と内部ラベル成分の個数",
     "problem": "背景・本体・目の3色の盤を与える。背景以外の四連結成分が一つのサイコロ、その中の目の連結成分が一つの点を表す。各サイコロの点の数と面積を求める。",
     "result": "成分ごとの目数と占有セル数。",
     "path": "daily/algorithm/DiceSilhouettePips.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "fleet-damage-register",
     "family": "grid",
-    "title": "既知の船体への損傷更新後に生存する船の数を返す",
+    "title": "点更新で全消去されていない固定セル集合の個数",
     "problem": "水・無傷船体・損傷船体の盤について船体の四連結成分を一隻とする。無傷セル一個以上の船の総数を求め、その後の点攻撃でも更新する。",
     "result": "生存船の数と各ヒットで新しく沈んだか。",
     "path": "daily/algorithm/FleetDamageRegister.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "matchstick-square-removal",
     "family": "grid",
-    "title": "全ての軸平行正方形を壊す最少のマッチ棒除去を求める",
+    "title": "格子辺の最少削除で全軸平行正方形を破壊する",
     "problem": "N×Nセルの格子辺の一部が欠けている。残るどの大きさの正方形の周にも少なくとも一本の欠損を作るため、追加で抜く棒を最少化する。",
     "result": "最少個数の追加除去辺の一例。",
     "path": "daily/algorithm/MatchstickSquareRemoval.hpp",

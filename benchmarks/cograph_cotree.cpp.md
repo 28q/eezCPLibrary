@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/graph/CographCotree.hpp
-    title: "\u30AB\u30B0\u30E9\u30D5\u306E\u5224\u5B9A\u3068\u548C\u30FB\u7D50\u5408\
-      \u306E\u5206\u89E3\u6728"
+    title: "\u30B3\u30B0\u30E9\u30D5\u306E\u5224\u5B9A\u30FB\u975E\u4EA4\u548C\u3068\
+      \u7D50\u5408\u306E\u5206\u89E3\u6728\uFF08cotree\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

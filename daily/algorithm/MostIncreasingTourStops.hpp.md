@@ -86,8 +86,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MostIncreasingTourStops.hpp
 layout: document
-title: "\u4E00\u672C\u9053\u306E\u9014\u4E2D\u3092\u98DB\u3070\u3057\u3066\u6607\u9806\
-  \u306B\u7ACB\u3061\u5BC4\u308B\u6700\u5927\u99C5\u6570"
+title: "\u6728\u306E\u6709\u5411\u5358\u7D14\u8DEF\u4E0A\u306E\u6700\u9577\u72ED\u7FA9\
+  \u5897\u52A0\u90E8\u5206\u5217"
 ---
 
 ## 問題

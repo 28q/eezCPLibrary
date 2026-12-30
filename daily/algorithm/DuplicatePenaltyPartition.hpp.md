@@ -197,8 +197,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DuplicatePenaltyPartition.hpp
 layout: document
-title: "\u91CD\u8907\u3057\u305F\u5024\u3092\u5168\u51FA\u73FE\u5206\u6570\u3048\u308B\
-  \u6599\u91D1\u3067\u5217\u3092\u6700\u5C0F\u8CBB\u7528\u5206\u5272\u3059\u308B"
+title: "\u57FA\u672C\u8CBB\u7528\u3068\u533A\u9593\u5185\u3067\u91CD\u8907\u3059\u308B\
+  \u5024\u306E\u5168\u51FA\u73FE\u6570\u306E\u548C\u306B\u3088\u308B\u6700\u5C0F\u5206\
+  \u5272\u8CBB\u7528"
 ---
 
 列を非空ブロックに分割する。一ブロックの費用を基本料金と、そのブロックで二回以上出現する各値の出現総数との和とし、総費用最小の分割を求める。

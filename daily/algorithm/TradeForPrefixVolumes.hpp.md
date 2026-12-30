@@ -46,11 +46,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TradeForPrefixVolumes.hpp
 layout: document
-title: "\u4E0D\u8981\u306A\u5DFB\u3092\u307E\u3068\u3081\u3066\u4EA4\u63DB\u3057\u5148\
-  \u982D\u304B\u3089\u901A\u8AAD\u3059\u308B"
+title: "\u4EFB\u610F\u306E R \u8981\u7D20\u3092\u4E00\u8981\u7D20\u306B\u4EA4\u63DB\
+  \u3057\u3066\u6B63\u6574\u6570\u306E\u521D\u671F\u533A\u9593\u3092\u6700\u5927\u5316"
 ---
 
-巻番号つきの本が重複を許して与えられる。任意の $R$ 冊を渡すと、任意の巻番号の一冊を受け取れる。 同時に所持できる $1,2,\ldots,K$ の最大 $K$ を求める。
+正整数の多重集合が与えられる。任意の $R$ 個を削除して任意の正整数を 1 個追加できる。 集合が $1,2,\ldots,K$ をすべて含むようにできる最大 $K$ を求める。
 
 ## API
 

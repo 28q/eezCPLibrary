@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PatientServiceQueueOrder.hpp
 layout: document
-title: "\u5F85\u3061\u6642\u9593\u304C\u672C\u4EBA\u306E\u51E6\u7406\u6642\u9593\u4EE5\
-  \u4E0B\u306B\u306A\u308B\u5BA2\u3092\u6700\u3082\u591A\u304F\u3059\u308B\u4E26\u3073\
-  \u9806\u3092\u4F5C\u308B"
+title: "\u5148\u884C\u51E6\u7406\u6642\u9593\u306E\u548C\u304C\u500B\u5225\u51E6\u7406\
+  \u6642\u9593\u4EE5\u4E0B\u3068\u306A\u308B\u8981\u7D20\u6570\u6700\u5927\u5316"
 ---
 
 各客の非負の処理時間があり、全員を一列に自由に並べ替える。列の先頭から一人ずつ連続処理する。 待ち時間が処理時間以下になる人数の最大値と、その人数を達成する全員の順序を返す。

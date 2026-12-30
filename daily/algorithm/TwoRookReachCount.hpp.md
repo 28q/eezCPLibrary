@@ -58,8 +58,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoRookReachCount.hpp
 layout: document
-title: "\u53F3\u30FB\u4E0B\u306E\u30EB\u30FC\u30AF\u79FB\u52D52\u56DE\u4EE5\u5185\u3067\
-  \u5230\u9054\u3067\u304D\u308B\u30BB\u30EB\u6570"
+title: "\u758E\u306A\u969C\u5BB3\u7269\u4ED8\u304D\u5DE8\u5927\u683C\u5B50\u3067\u53F3\
+  \u30FB\u4E0B\u65B9\u5411\u76F4\u90322\u56DE\u4EE5\u5185\u306E\u5230\u9054\u30BB\u30EB\
+  \u6570"
 ---
 
 長方形盤の障害セルを座標列で与える。左上から右または下に障害を越えず任意距離を進む手を2回まで使い、到達できる異なるセル数を求める。

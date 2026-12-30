@@ -42,9 +42,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalancedFinalistWinDepth.hpp
 layout: document
-title: "\u5BFE\u6226\u524D\u306E\u52DD\u6570\u5DEE\u304C\u9AD8\u3005\u4E00\u306E\u52DD\
-  \u3061\u629C\u304D\u5927\u4F1A\u3067\u3001\u512A\u52DD\u8005\u306E\u6700\u591A\u8A66\
-  \u5408\u6570\u3092\u6C42\u3081\u308B"
+title: "\u5B50\u306E\u9AD8\u3055\u5DEE\u304C\u9AD8\u3005 1 \u306E\u5168\u4E8C\u5206\
+  \u6728\u306E\u6700\u5927\u9AD8\u3055"
 ---
 
 一敗脱落の大会に $N$ 人が参加する。各試合の直前、二人の既勝数の差は1以下でなければならない。 組み合わせと勝者を任意に選んだときの優勝者の最大勝数を返す。

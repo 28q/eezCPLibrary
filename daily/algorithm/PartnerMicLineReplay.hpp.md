@@ -64,12 +64,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PartnerMicLineReplay.hpp
 layout: document
-title: "\u76F8\u65B9\u306E\u5F8C\u308D\u3084\u5217\u672B\u3078\u79FB\u308B\u30C0\u30F3\
-  \u30B9\u5217\u3067\u3001\u767A\u8A00\u5C65\u6B74\u3068\u6700\u7D42\u9806\u5E8F\u3092\
-  \u6C42\u3081\u308B"
+title: "\u6574\u6570\u5BFE\u306E\u76F8\u65B9\u7167\u4F1A\u30FB\u73FE\u5728\u4F4D\u7F6E\
+  \u79FB\u52D5\u30FB\u8981\u7D20\u306E\u5217\u672B\u307E\u305F\u306F\u76F8\u65B9\u76F4\
+  \u5F8C\u3078\u306E\u79FB\u52D5"
 ---
 
-各組の二人を隣接させ、先頭がマイクを持つ。マイクを前後に渡す、相方を読む、後続へ渡して本人を列末か相方直後へ移す指示を実行する。 発言した相方番号列と最終の列を返す。
+各対の二要素を最初は隣接させ、先頭を現在位置とする。現在位置を前後へ動かす、相方の番号を出力する、現在の要素を列末か相方の直後へ移して元の後続を現在位置とする操作を実行する。 出力した相方番号列と最終順序を返す。
 
 ## API
 

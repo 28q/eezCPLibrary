@@ -82,9 +82,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TrapPotionExitEnergy.hpp
 layout: document
-title: "\u4E00\u5EA6\u9650\u308A\u306E\u7F60\u3068\u85AC\u304C\u3042\u308B\u6D1E\u7A9F\
-  \u3067\u8131\u51FA\u6642\u30A8\u30CD\u30EB\u30AE\u30FC\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u521D\u56DE\u3060\u3051\u9802\u70B9\u91CD\u307F\u3092\u52A0\u7B97\u3059\u308B\
+  \u975E\u8CA0\u6B8B\u91CF\u5236\u7D04\u4ED8\u304D\u7D4C\u8DEF\u306E\u6700\u5927\u7D42\
+  \u7AEF\u5024"
 ---
 
 正のセルの薬は一度だけ回収でき、負のセルの罠を初めて踏むときは残量から費用を支払う。壁つき四近傍盤、初期残量、入口・出口に対し、出口で得られるエネルギーの最大値を求める。

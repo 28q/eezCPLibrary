@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IndependentSecondBidMean.hpp
 layout: document
-title: "\u72EC\u7ACB\u306A\u6574\u6570\u4E00\u69D8\u5165\u672D\u306E\u6B21\u70B9\u843D\
-  \u672D\u984D\u306E\u671F\u5F85\u5024\u3092\u6C42\u3081\u308B"
+title: "\u72EC\u7ACB\u306A\u4E00\u69D8\u6574\u6570\u306E\u7B2C\u4E8C\u6700\u5927\u5024\
+  \u306E\u671F\u5F85\u5024"
 ---
 
 各人が自分の閉区間から一様・独立に一つの整数を出す。落札額は大きい方から二番目で、最高値が同額二人ならその値を落札額とする。 落札額の期待値を返す。

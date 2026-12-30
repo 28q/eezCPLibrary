@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GuestHeightPairing.hpp
 layout: document
-title: "\u30B2\u30B9\u30C8\u4E00\u4EBA\u3092\u8DB3\u3057\u3066\u8EAB\u9577\u5DEE\u306E\
-  \u7DCF\u548C\u304C\u6700\u5C0F\u306E\u30DA\u30A2\u3092\u7D44\u3080"
+title: "\u4E00\u8981\u7D20\u3092\u8FFD\u52A0\u3057\u3066\u5168\u8981\u7D20\u3092\u30DA\
+  \u30A2\u306B\u3059\u308B\u7D76\u5BFE\u5DEE\u7DCF\u548C\u6700\u5C0F\u5316"
 ---
 
 奇数人の身長とゲスト候補の身長が与えられる。候補から 1 人を選び、全員を 2 人組にする。 組内の身長差の合計が最小となる値とゲストの添字を求める。

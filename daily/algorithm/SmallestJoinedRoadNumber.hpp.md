@@ -87,8 +87,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SmallestJoinedRoadNumber.hpp
 layout: document
-title: "\u901A\u3063\u305F\u9053\u8DEF\u756A\u53F7\u3092\u9023\u7D50\u3057\u305F\u6570\
-  \u3092\u6700\u5C0F\u306B\u3059\u308B\u65C5\u7A0B"
+title: "\u8FBA\u30E9\u30D9\u30EB\u3092\u9023\u7D50\u3057\u305F\u6574\u6570\u306E\u6700\
+  \u5C0F\u5024\u3092\u9054\u6210\u3059\u308B\u7D4C\u8DEF"
 ---
 
 ## 問題

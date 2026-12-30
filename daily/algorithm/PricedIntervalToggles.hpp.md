@@ -141,8 +141,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PricedIntervalToggles.hpp
 layout: document
-title: "\u4FA1\u683C\u4ED8\u304D\u306E\u6307\u5B9A\u533A\u9593\u3060\u3051\u3092\u53CD\
-  \u8EE2\u3059\u308B"
+title: "\u8CBB\u7528\u4ED8\u304D\u6307\u5B9A\u533A\u9593\u306E\u30D3\u30C3\u30C8\u53CD\
+  \u8EE2\u306B\u3088\u308B\u6700\u5C0F\u5909\u63DB\u8CBB\u7528"
 ---
 
 指定された価格付き区間を選んで二値列を反転し、目標へ合わせる。 最小費用と、実際に反転する元の区間 ID。

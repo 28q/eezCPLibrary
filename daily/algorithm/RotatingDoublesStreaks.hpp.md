@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RotatingDoublesStreaks.hpp
 layout: document
-title: "\u4E8C\u5BFE\u4E8C\u306E\u4EA4\u4EE3\u6226\u3067\u5F97\u70B9\u5074\u306E\u5217\
-  \u3092\u518D\u751F\u3057\u3001\u6700\u9577\u9023\u7D9A\u5F97\u70B9\u306E\u4EBA\u6570\
-  \u7D44\u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u3064\u306E\u9577\u30552\u306E\u5217\u3068\u5171\u6709\u30AD\u30E5\u30FC\
+  \u306E\u7F6E\u63DB\u64CD\u4F5C\u306B\u3088\u308B\u6700\u9577\u9023\u7D9A\u5F97\u70B9"
 ---
 
 二色のチームが前後二人で対戦し、控えは一列に並ぶ。得点側は前後を交換し、失点側は後衛が列末へ、前衛が後衛へ、列先頭が新前衛へ移る。 最多連続得点数と、それを達成した組を発生順に返す。組内は現チームに入った順、同じ組の別の連続記録も区別する。

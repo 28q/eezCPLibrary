@@ -79,8 +79,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ToggleCompleteStationPath.hpp
 layout: document
-title: "\u99C5\u306E\u6709\u52B9\u7121\u52B9\u3092\u53CD\u8EE2\u3057\u305F\u5F8C\u306E\
-  \u4E00\u672C\u8DEF\u7DDA\u5224\u5B9A"
+title: "\u6728\u306E\u9802\u70B9\u96C6\u5408\u306E\u52D5\u7684\u53CD\u8EE2\u3068\u5358\
+  \u7D14\u8DEF\u9802\u70B9\u96C6\u5408\u306E\u5224\u5B9A"
 ---
 
 ## 問題

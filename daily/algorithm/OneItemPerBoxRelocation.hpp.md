@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneItemPerBoxRelocation.hpp
 layout: document
-title: "\u91CD\u3055\u306B\u5FDC\u3058\u305F\u79FB\u52D5\u8CBB\u3067\u3001\u5168\u7BB1\
-  \u3092\u3061\u3087\u3046\u3069\u4E00\u500B\u5165\u308A\u306B\u6574\u3048\u308B"
+title: "\u91CD\u307F\u4ED8\u304D\u8981\u7D20\u79FB\u9001\u3067\u5404\u96C6\u5408\u306E\
+  \u500B\u6570\u3092 1 \u306B\u3059\u308B\u6700\u5C0F\u8CBB\u7528"
 ---
 
 品と箱は同数。各品の現在の箱と非負の移動費があり、任意の別箱へ動かす度に費用が掛かる。 全箱が一個入りになる最小費用と、移す品・移動先の組を返す。

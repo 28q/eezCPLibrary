@@ -152,8 +152,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RepeatedPrizeMaximum.hpp
 layout: document
-title: "\u91CD\u307F\u4ED8\u304D\u62BD\u9078\u3092\u7E70\u308A\u8FD4\u3057\u3066\u5F97\
-  \u308B\u6700\u9AD8\u666F\u54C1\u5024\u306E\u671F\u5F85\u5024\u3092\u6C42\u3081\u308B"
+title: "\u540C\u4E00\u96E2\u6563\u5206\u5E03\u306E\u72EC\u7ACB\u8A66\u884C\u3067\u5F97\
+  \u3089\u308C\u308B\u6700\u5927\u5024\u306E\u671F\u5F85\u5024"
 ---
 
 各景品の値と正または0の抽選重みがある。同じ分布で独立に $N$ 回引き、一番大きい値を受け取る。 受け取る値の期待値を返す。

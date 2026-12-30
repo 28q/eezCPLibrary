@@ -357,7 +357,7 @@ title: "\u6728\u306E\u4E8C\u9802\u70B9\u304B\u3089\u7B49\u8DDD\u96E2\u306B\u3042
 
 ## 問題例
 
-二人が同じ移動距離で到着できる待ち合わせ場所の個数を求める。[Codeforces 519E](https://codeforces.com/problemset/problem/519/E) は辺長が全て 1 の場合。
+木の指定二頂点からの距離が等しい頂点の個数を求める。[Codeforces 519E](https://codeforces.com/problemset/problem/519/E) は辺長が全て 1 の場合。
 
 ## API
 

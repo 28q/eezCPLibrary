@@ -190,7 +190,8 @@ data:
   verifiedWith: []
 documentation_of: fast/dp/IntervalBundleDAG.hpp
 layout: document
-title: "\u533A\u9593\u675F\u8FBA\u306E DAG \u7D4C\u8DEF\u96C6\u7D04"
+title: "\u9023\u7D9A\u533A\u9593\u9593\u306E\u5168\u70B9\u5BFE\u8FBA\u3092\u6301\u3064\
+  \ DAG \u306E\u52D5\u7684\u7D4C\u8DEF\u96C6\u7D04"
 ---
 
 頂点 $$0,\ldots,n-1$$ が並ぶ DAG。隣への辺を暗黙に持ち、二つの前向き区間の全組に同じ辺を張る操作を少数だけ記録する。巨大な頂点数でも、区間境界だけを使って経路の本数・重み和・最小値などを半環でまとめる。一般の任意向きのグラフや閉路は対象外。

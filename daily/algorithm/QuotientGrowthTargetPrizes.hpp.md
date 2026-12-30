@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/QuotientGrowthTargetPrizes.hpp
 layout: document
-title: "\u81EA\u5206\u306E\u5546\u3092\u8DB3\u3059\u70B9\u66F4\u65B0\u3067\u6307\u5B9A\
-  \u5024\u306E\u7372\u5F97\u5831\u916C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "v\u2190v+floor(v/x) \u306E\u56DE\u6570\u5236\u7D04\u4E0B\u3067\u76EE\u6A19\
+  \u5024\u306B\u9054\u3059\u308B\u70B9\u306E\u6700\u5927\u91CD\u307F\u548C"
 ---
 
 全一列の一項 $v$ に $\lfloor v/x\rfloor$（$x$ は正整数）を足せる。合計予算内で、指定値と一致した位置の非負報酬和を最大化する。

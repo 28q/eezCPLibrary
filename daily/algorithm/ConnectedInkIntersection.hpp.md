@@ -48,8 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ConnectedInkIntersection.hpp
 layout: document
-title: "\u9023\u7D50\u306A\u4E8C\u679A\u306E\u30A4\u30F3\u30AF\u76E4\u306E\u5171\u901A\
-  \u90E8\u5206"
+title: "\u4E8C\u3064\u306E\u56DB\u9023\u7D50\u4E8C\u5024\u96C6\u5408\u306E\u7A4D\u96C6\
+  \u5408\u3092\u6307\u5B9A\u3059\u308B\u69CB\u6210"
 ---
 
 境界が白い二値盤 $P$ に対し、それぞれの黒マス集合が上下左右に連結で、黒マスの共通部分がちょうど $P$ となる二枚を構成する。

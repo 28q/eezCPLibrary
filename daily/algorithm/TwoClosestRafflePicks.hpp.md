@@ -66,9 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoClosestRafflePicks.hpp
 layout: document
-title: "\u6574\u6570\u304F\u3058\u306E\u756A\u53F7\u3092\u4E8C\u3064\u9078\u3073\u3001\
-  \u65E2\u8CA9\u756A\u53F7\u306B\u53B3\u5BC6\u8DDD\u96E2\u3067\u52DD\u3064\u62BD\u9078\
-  \u7D50\u679C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E8C\u70B9\u8FFD\u52A0\u3067\u65E2\u5B58\u70B9\u3088\u308A\u53B3\u5BC6\u306B\
+  \u8FD1\u3044\u6574\u6570\u70B9\u306E\u500B\u6570\u3092\u6700\u5927\u5316"
 ---
 
 区間 $[1,K]$ の既販番号が与えられる。番号を二つ追加し、抽選値と追加番号の最小距離が既販番号との最小距離より小さいと当選する。同じ番号も選べる。 当選する抽選値の最大個数と、それを実現する二番号を返す。

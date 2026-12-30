@@ -6,8 +6,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationOrderExpectation.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u8EE2\u5012\u6700\u5C0F\u30FB\u64CD\u4F5C\u9806\
@@ -197,7 +197,7 @@ int main() {
 
 <a id="shortest-path-by-subarray-endpoint-extrema"></a>
 
-## 区間両端が最大最小なら跳べる両端間最短
+## 区間両端が区間最小値・最大値のとき移動できる最短経路
 
 置換P上の異なる位置i,jについて、その両端が区間全体の最小値と最大値であるときだけ1手で相互移動できる。先頭から末尾への最短経路を求める。
 
@@ -217,7 +217,7 @@ int main() {
 
 <a id="minimum-weight-cyclic-permutation-order-relative-to-permutation"></a>
 
-## 置換値を参照した巡回順のL1重み最小
+## Σ|Q[i]−P[Q[i+1]]| を最小化する巡回順列
 
 置換Pを参照し、巡回順Qの重み $\sum_i \lvert Q_i-P_{Q_{i+1}}\rvert$（末尾の次は先頭）を最小にするQを求める。
 

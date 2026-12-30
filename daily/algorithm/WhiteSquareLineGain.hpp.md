@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WhiteSquareLineGain.hpp
 layout: document
-title: "\u767D\u3044\u6B63\u65B9\u5F62\u3092\u4E00\u679A\u7F6E\u3044\u3066\u771F\u767D\
-  \u306A\u884C\u30FB\u5217\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u6B63\u65B9\u5F62\u4E00\u62EC0\u4E0A\u66F8\u304D\u5F8C\u306B\u51680\u3068\
+  \u306A\u308B\u884C\u30FB\u5217\u6570\u306E\u6700\u5927\u5316"
 ---
 
 二値盤面の盤内に $K\times K$ の白い正方形を一枚置き、覆ったセルをすべて 0 にする。全セルが 0 の行数と列数の和の最大値を求める。

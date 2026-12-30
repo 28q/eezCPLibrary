@@ -4,8 +4,9 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/MixedSlowdownCheckpoints.hpp
-    title: "\u6642\u523B\u3068\u8DDD\u96E2\u306E\u4E21\u65B9\u306B\u6E1B\u901F\u4E88\
-      \u5B9A\u304C\u3042\u308B\u8D70\u884C\u306E\u5230\u7740\u6642\u523B"
+    title: "\u6642\u523B\u30FB\u4F4D\u7F6E\u30A4\u30D9\u30F3\u30C8\u3067\u5358\u4F4D\
+      \u8DDD\u96E2\u6642\u9593\u304C\u5909\u308F\u308B\u5230\u9054\u6642\u523B\u306E\
+      \u6709\u7406\u6570\u8A08\u7B97"
   - icon: ':warning:'
     path: daily/math/FieldExtension.hpp
     title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\

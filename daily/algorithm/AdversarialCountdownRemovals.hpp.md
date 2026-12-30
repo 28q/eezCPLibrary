@@ -44,8 +44,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AdversarialCountdownRemovals.hpp
 layout: document
-title: "\u6575\u5BFE\u3059\u308B\u52A0\u7B97\u3092\u53D7\u3051\u306A\u304C\u3089\u964D\
-  \u9806\u4E0A\u9650\u3067\u54C1\u3092\u53D6\u308A\u9664\u304F"
+title: "\u964D\u9806\u306E\u95BE\u5024\u4EE5\u4E0B\u306E\u524A\u9664\u3068\u6575\u5BFE\
+  \u7684\u306A\u70B9\u52A0\u7B97\u306E\u6700\u5927\u53CD\u5FA9\u56DE\u6570"
 ---
 
 最初に $k$ を選ぶ。$t=k,k-1,\ldots,1$ の順に、自分は値が $t$ 以下の品を一つ除き、敵は残りの好きな一品に $t$ を足す（空の場合は何もしない）。 相手の選択にかかわらず最後まで除去できる最大の $k$ を求める。

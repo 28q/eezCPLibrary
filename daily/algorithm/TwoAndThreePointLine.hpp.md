@@ -64,9 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoAndThreePointLine.hpp
 layout: document
-title: "\u30B7\u30E5\u30FC\u30C8\u8DDD\u96E2\u3092\u4E8C\u70B9\u30FB\u4E09\u70B9\u306B\
-  \u5206\u3051\u3001\u5F97\u70B9\u5DEE\u304C\u6700\u5927\u306B\u306A\u308B\u30E9\u30A4\
-  \u30F3\u3092\u9078\u3076"
+title: "\u95BE\u5024\u306B\u3088\u308B 2\u30FB3 \u306E\u5F97\u70B9\u5272\u5F53\u306B\
+  \u304A\u3051\u308B\u4E8C\u5217\u306E\u5F97\u70B9\u5DEE\u6700\u5927\u5316"
 ---
 
 二チームの成功したシュート距離を与える。非負の整数距離 $D$ までを2点、これより遠ければ3点とする。 第一チームの得点差を最大化し、同差なら第一得点を最大化する。閾値と両得点を返す。

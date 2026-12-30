@@ -135,13 +135,13 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GraphOneRoundSwaps.hpp
 layout: document
-title: "\u8A31\u53EF\u8FBA\u4E0A\u306E\u4EA4\u63DB\u3092\u540C\u6642\u306B1\u56DE\u3060\
-  \u3051\u884C\u3046"
+title: "\u7AEF\u70B9\u7D20\u306A\u8FBA\u96C6\u5408\u306E\u4E00\u62EC\u4EA4\u63DB\u306B\
+  \u3088\u308B\u9802\u70B9\u5024\u5217\u5909\u63DB"
 ---
 
 ## 問題
 
-頂点の値列に対し、端点の重ならない辺集合上で同時交換し、目標列に一致させる。
+グラフの頂点の値列 $P,Q$ が与えられる。端点が重ならない辺集合（マッチング）を選び、各辺の両端の値を一度ずつ同時交換して $P$ を $Q$ にできるか求める。
 
 ## API
 

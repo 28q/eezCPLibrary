@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RiverStoneRemovals.hpp
 layout: document
-title: "\u98DB\u3073\u77F3\u3092\u64A4\u53BB\u3057\u3066\u6700\u77ED\u306E\u4E00\u8DF3\
-  \u3073\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "K \u70B9\u4EE5\u4E0B\u3092\u524A\u9664\u3057\u305F\u96A3\u63A5\u6700\u5C0F\
+  \u8DDD\u96E2\u306E\u6700\u5927\u5316"
 ---
 
 ## 問題

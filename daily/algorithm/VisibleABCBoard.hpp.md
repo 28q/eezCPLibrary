@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/VisibleABCBoard.hpp
 layout: document
-title: "\u6700\u521D\u306B\u898B\u3048\u308B\u6587\u5B57\u304B\u3089 ABC \u76E4\u9762\
-  \u3092\u69CB\u6210\u3059\u308B"
+title: "\u884C\u30FB\u5217\u306E\u30E9\u30D9\u30EB\u6570\u3068\u6700\u521D\u306E\u975E\
+  \u7A7A\u30E9\u30D9\u30EB\u6307\u5B9A\u306B\u3088\u308B\u914D\u7F6E\u69CB\u6210"
 ---
 
 $3\le N\le5$ の正方形に A,B,C を各行各列にちょうど一個ずつ配置する。左から見た各行、上から見た各列の最初の文字が指定どおりになる盤面を求める。

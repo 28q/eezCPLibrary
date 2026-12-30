@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ColorWheelMonocycle.hpp
 layout: document
-title: "\u524D\u9032\u3054\u3068\u306B\u63A5\u5730\u8272\u304C\u5909\u308F\u308B\u4E00\
-  \u8F2A\u8ECA\u3092\u6307\u5B9A\u8272\u3067\u30B4\u30FC\u30EB\u3055\u305B\u308B"
+title: "\u79FB\u52D5\u56DE\u6570\u306E\u5270\u4F59\u306B\u5236\u7D04\u304C\u3042\u308B\
+  \u5411\u304D\u4ED8\u304D\u683C\u5B50\u6700\u77ED\u8DEF"
 ---
 
 壁付き格子で一輪車の向きと車輪の接地色を与える。左右へその場で90度回転するか前進し、前進だけが色を循環させる。終点へ要求色で着く最短時間を求める。

@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExtremeOneOrTwoDisposals.hpp
 layout: document
-title: "\u6700\u5C0F\u4E8C\u54C1\u304B\u6700\u5927\u4E00\u54C1\u3092\u6368\u3066\u3066\
-  \u6B8B\u4FA1\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "\u6700\u5C0F\u4E8C\u8981\u7D20\u307E\u305F\u306F\u6700\u5927\u4E00\u8981\u7D20\
+  \u3092 K \u56DE\u524A\u9664\u3059\u308B\u6B8B\u5B58\u548C\u6700\u5927\u5316"
 ---
 
 整数の袋から、現在最小の二品を一緒に取り除くか、最大の一品を取り除く手をちょうど $K$ 回行う。 残る総和の最大値と二品除去の回数を返す。

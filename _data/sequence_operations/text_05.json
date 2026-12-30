@@ -16,7 +16,7 @@
   {
     "id": "append-snapshot-copied-interval",
     "family": "text",
-    "title": "区間をコピーして末尾に積む履歴を照会する",
+    "title": "指定区間の末尾コピー反復後の文字列の位置照会",
     "problem": "現在の P の区間を末尾へコピーする操作が与えられる。最終列を展開せずに任意位置の元文字を求める。",
     "result": "値とコピー元の初期添字。",
     "path": "daily/string/EditorHistoryOperations.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "undo-including-undo-command-editor",
     "family": "text",
-    "title": "取り消し自体も巻き戻せる編集履歴",
+    "title": "末尾追加と履歴巻き戻しを行う文字列の位置照会",
     "problem": "空列に1文字追記する操作と直前 t コマンドを取り消す操作を処理し、現在列の指定位置を読む。",
     "result": "過去の undo もコマンドとして数えるエディタ。",
     "path": "daily/string/EditorHistoryOperations.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "trie-type-printer-shortest-tour",
     "family": "text",
-    "title": "語のリストをすべて印字する最短キー列",
+    "title": "末尾追加・削除・全体出力による指定辞書の最小出力操作列",
     "problem": "空列から始め、1文字の末尾追加・末尾削除・現在語の印字を各1手とする。指定語を指定個数ずつ印字する最短手順を求める。",
     "result": "印字・追記・削除の最短キー列。",
     "path": "daily/string/EditorHistoryOperations.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "home-end-inline-editor",
     "family": "text",
-    "title": "Home/End キーを含む打鍵列を再生する",
+    "title": "挿入位置を先頭・末尾へ切り替える文字挿入列の復元",
     "problem": "通常キーをカーソル位置に挿入し、Home/End でカーソルを先頭/末尾へ移す。打鍵列の最終結果を求める。",
     "result": "最終バッファ。制御キーは指定可能。",
     "path": "daily/string/EditorHistoryOperations.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "reverse-buffer-typing-key",
     "family": "text",
-    "title": "反転キーを含む打鍵列を再生する",
+    "title": "末尾一文字追加と全体反転の操作列の最終文字列",
     "problem": "通常キーで末尾に1文字追記し、指定キーではそれまでの全文字を反転する。打鍵列から最終列を求める。",
     "result": "反転ごとの全文字列コピーを避けた結果。",
     "path": "daily/string/EditorHistoryOperations.hpp",
@@ -100,8 +100,8 @@
   {
     "id": "optimize-multitap-key-layout",
     "family": "text",
-    "title": "複数回押しキーの文字配置を最適化する",
-    "problem": "対称な K 個のキーの各スロットに文字を割り振る。同じキーの第 d スロットは d 回押して選ぶ。P の総打鍵数を最小化する。",
+    "title": "同一枠の第 d 文字の取得費用 d の最適文字割当",
+    "problem": "K 個の同形な枠に文字を割り当てる。枠内の第 d 位置の文字を使用する費用を d とするとき、入力文字列 P の使用費用の総和を最小化する。",
     "result": "最少打鍵数とキー番号・深さの割当。",
     "path": "daily/string/KeypadDisplayOperations.hpp",
     "anchor": "optimize-multitap-key-layout",
@@ -114,7 +114,7 @@
   {
     "id": "decode-unseparated-multitap-presses",
     "family": "text",
-    "title": "区切りのない携帯キー入力の復号数",
+    "title": "同じ数字の長さ上限付き区間分割による復号数",
     "problem": "2..9 のキー入力を同じ数字のグループに区切る。7 と 9 は最大4個、他は最大3個で1文字とする。復号文字列の数を求める。",
     "result": "指定した法での復号数。",
     "path": "daily/string/KeypadDisplayOperations.hpp",

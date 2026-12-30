@@ -48,9 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FadingHappinessSelections.hpp
 layout: document
-title: "\u4E00\u4EBA\u9078\u3076\u305F\u3073\u672A\u9078\u629E\u5168\u54E1\u306E\u5F97\
-  \u70B9\u304C\u4E0B\u304C\u308B\u3068\u304D\u3001\u9078\u629E\u5F97\u70B9\u306E\u5408\
-  \u8A08\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u9078\u629E\u3054\u3068\u306B\u672A\u9078\u629E\u5024\u304C\u6E1B\u5C11\u3059\
+  \u308B\u56FA\u5B9A\u500B\u6570\u9078\u629E\u306E\u6700\u5927\u548C"
 ---
 
 各人には非負の初期得点がある。一人を選ぶと現在の得点を獲得し、残り全員の得点は共通量 $d$ 減るが0未満にならない。 ちょうど $K$ 人を選ぶときの最大合計と、その順序を返す。

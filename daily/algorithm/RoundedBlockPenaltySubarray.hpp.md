@@ -60,8 +60,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoundedBlockPenaltySubarray.hpp
 layout: document
-title: "\u4E00\u5B9A\u9577\u3054\u3068\u306E\u5207\u4E0A\u3052\u8AB2\u91D1\u3092\u5F15\
-  \u3044\u305F\u6700\u9069\u9023\u7D9A\u533A\u9593\u3092\u6C42\u3081\u308B"
+title: "\u533A\u9593\u548C\u2212K ceil(\u533A\u9593\u9577/M) \u306E\u6700\u5927\u5316"
 ---
 
 整数列の両端を削って連続区間を残す。長さ $s$ のとき課金は $K\lceil s/M\rceil$。元の区間和から課金を引いた値を最大化する。

@@ -12,8 +12,9 @@ data:
       \u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/EarliestBingoDraw.hpp
-    title: "\u547C\u3070\u308C\u305F\u30BB\u30EB\u5217\u3067\u521D\u3081\u3066\u4E00\
-      \u5217\u304C\u305D\u308D\u3046\u6642\u523B\u3092\u6C42\u3081\u308B"
+    title: "\u30BB\u30EB\u306E\u9010\u6B21\u30DE\u30FC\u30AF\u3067\u884C\u30FB\u5217\
+      \u30FB\u5BFE\u89D2\u7DDA\u304C\u521D\u3081\u3066\u5168\u9078\u629E\u3068\u306A\
+      \u308B\u6642\u523B"
   - icon: ':warning:'
     path: daily/algorithm/ExpectedMarkedBounds.hpp
     title: "K\u30BB\u30EB\u3092\u5747\u7B49\u306B\u9078\u3076\u3068\u304D\u306E\u6700\
@@ -40,8 +41,9 @@ data:
       \u305A\u9078\u3093\u3067\u5408\u8A08\u3092\u6700\u5927\u5316\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/TwoRookReachCount.hpp
-    title: "\u53F3\u30FB\u4E0B\u306E\u30EB\u30FC\u30AF\u79FB\u52D52\u56DE\u4EE5\u5185\
-      \u3067\u5230\u9054\u3067\u304D\u308B\u30BB\u30EB\u6570"
+    title: "\u758E\u306A\u969C\u5BB3\u7269\u4ED8\u304D\u5DE8\u5927\u683C\u5B50\u3067\
+      \u53F3\u30FB\u4E0B\u65B9\u5411\u76F4\u90322\u56DE\u4EE5\u5185\u306E\u5230\u9054\
+      \u30BB\u30EB\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

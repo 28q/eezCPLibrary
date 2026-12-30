@@ -46,11 +46,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SwappableBatteryRuntime.hpp
 layout: document
-title: "\u96FB\u6C60\u3092\u5DEE\u3057\u66FF\u3048\u306A\u304C\u3089\u5168\u7AEF\u672B\
-  \u3092\u540C\u6642\u306B\u52D5\u304B\u3059"
+title: "K \u672C\u306E\u540C\u6642\u51E6\u7406\u3092\u5BB9\u91CF\u4ED8\u304D\u8CC7\
+  \u6E90\u3067\u7D99\u7D9A\u3067\u304D\u308B\u6700\u5927\u6642\u9593"
 ---
 
-容量の異なる電池と $K$ 台の端末がある。各分の開始時に電池を自由に割り当て直せるが、同じ電池を同じ分に複数台には使えない。 全端末が同時に動く最長の整数分数を求める。
+容量の異なる資源がある。各整数時刻に相異なる $K$ 個の資源を選び、それぞれの残容量を 1 減らす。各時刻に選び直してよい。 非負残容量を保って毎時刻 $K$ 個を選べる最大整数時刻数を求める。
 
 ## API
 

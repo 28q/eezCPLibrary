@@ -43,11 +43,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DungeonInitialHealth.hpp
 layout: document
-title: "\u5358\u8ABF\u306A\u7D4C\u8DEF\u3067\u4F53\u529B\u3092\u5E38\u306B\u6B63\u306B\
-  \u4FDD\u3064\u6700\u5C0F\u521D\u671F\u5024"
+title: "\u5358\u8ABF\u8DEF\u4E0A\u306E\u7D2F\u7A4D\u548C\u3092\u5E38\u306B\u6B63\u306B\
+  \u3059\u308B\u6700\u5C0F\u521D\u671F\u5024"
 ---
 
-各マスに体力増減がある盤で、左上と右下を含む右・下移動経路のすべての時点で体力を正に保つ。必要な最小初期体力を求める。
+各セルに符号付き整数がある。左上から右下へ右・下の単調路を選択し、初期値に経路上の値を順に加えた値を常に正にする。 必要な最小正整数初期値を求める。
 
 ## API
 

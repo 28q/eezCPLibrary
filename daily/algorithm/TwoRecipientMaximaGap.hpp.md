@@ -80,9 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoRecipientMaximaGap.hpp
 layout: document
-title: "\u5404\u58F2\u5834\u3092\u3069\u3061\u3089\u304B\u306E\u53D7\u53D6\u4EBA\u306B\
-  \u5272\u308A\u5F53\u3066\u3001\u4E8C\u4EBA\u306E\u6700\u9AD8\u984D\u306E\u5DEE\u3092\
-  \u6700\u5C0F\u5316\u3059\u308B"
+title: "\u4E8C\u7FA4\u306B\u5206\u5272\u3057\u305F\u3068\u304D\u306E\u5404\u7FA4\u6700\
+  \u5927\u5024\u306E\u7D76\u5BFE\u5DEE\u6700\u5C0F\u5316"
 ---
 
 各売場には第一の人に渡す際の価格と第二の人に渡す際の価格がある。売場ごとにどちらか一方へ渡し、二人とも少なくとも一個受け取る。 二人それぞれの最高額の差の最小値と、各品の受取先を返す。

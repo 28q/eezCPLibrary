@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MajoritySafeEvacuation.hpp
 layout: document
-title: "\u4E00\u624B\u4E8C\u4EBA\u307E\u3067\u3067\u7D76\u5BFE\u591A\u6570\u3092\u6B8B\
-  \u3055\u305A\u9000\u5834\u3055\u305B\u308B"
+title: "1\u30FB2 \u8981\u7D20\u305A\u3064\u524A\u9664\u3057\u904E\u534A\u6570\u306E\
+  \u30E9\u30D9\u30EB\u3092\u4F5C\u3089\u306A\u3044\u64CD\u4F5C\u5217"
 ---
 
 各党の人数が与えられる。1 手で 1 人または 2 人を退場させ、各手の直後にどの党も残った全員の半数を超えないようにする。 全員の退場手順を構成するか、不可能と判定する。

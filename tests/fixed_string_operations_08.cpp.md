@@ -3,12 +3,12 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/NeighborWordReductions.hpp
-    title: "\u96A3\u63A5\u878D\u5408\u30FB\u540C\u6642\u6D88\u53BB\u30FB\u4EA4\u4E92\
-      \u5206\u5272"
+    title: "\u96A3\u63A5\u7E2E\u7D04\u30FB\u4E00\u6589\u524A\u9664\u30FB\u4EA4\u4E92\
+      \u90E8\u5206\u5217\u5206\u5272"
   - icon: ':warning:'
     path: daily/string/RecursiveWordEdits.hpp
-    title: "\u518D\u5E30\u4E8C\u5206\u30FB\u8868\u8A18\u5909\u63DB\u30FB\u90E8\u5206\
-      \u5217\u3068\u9593\u9694"
+    title: "\u518D\u5E30\u4E8C\u5206\u30FB\u6841\u5217\u5909\u63DB\u30FB\u90E8\u5206\
+      \u5217\u30FB\u6DFB\u5B57\u9593\u9694"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

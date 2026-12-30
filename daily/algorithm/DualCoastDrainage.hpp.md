@@ -55,9 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DualCoastDrainage.hpp
 layout: document
-title: "\u4E0B\u308A\u307E\u305F\u306F\u6C34\u5E73\u79FB\u52D5\u3067\u4E8C\u3064\u306E\
-  \u6D77\u5CB8\u3078\u6D41\u308C\u51FA\u305B\u308B\u30BB\u30EB\u3092\u5217\u6319\u3059\
-  \u308B"
+title: "\u6A19\u9AD8\u975E\u5897\u52A0\u79FB\u52D5\u3067\u4E8C\u3064\u306E\u5883\u754C\
+  \u96C6\u5408\u306B\u5230\u9054\u53EF\u80FD\u306A\u5168\u30BB\u30EB"
 ---
 
 標高盤の上辺・左辺を一方の海、下辺・右辺を他方の海とする。セルから、標高の上がらない4近傍移動でどちらの海にも個別に到達できる出発地点をすべて求める。

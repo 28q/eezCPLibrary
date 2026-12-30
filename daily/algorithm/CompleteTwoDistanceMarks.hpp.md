@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CompleteTwoDistanceMarks.hpp
 layout: document
-title: "\u5B9A\u898F\u306B\u4E8C\u7A2E\u985E\u306E\u6E2C\u308C\u308B\u8DDD\u96E2\u3092\
-  \u6700\u5C11\u306E\u5370\u3067\u8FFD\u52A0\u3059\u308B"
+title: "\u6307\u5B9A\u4E8C\u8DDD\u96E2\u3092\u5B9F\u73FE\u3059\u308B\u6574\u6570\u70B9\
+  \u306E\u6700\u5C11\u8FFD\u52A0"
 ---
 
 整数定規 $[0,L]$ に両端を含む印がある。二つの指定距離それぞれについて、その距離だけ離れた印の対が存在するように印を足す。 追加印が最少となる位置の列を返す。

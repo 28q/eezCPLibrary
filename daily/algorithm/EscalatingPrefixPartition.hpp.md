@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EscalatingPrefixPartition.hpp
 layout: document
-title: "\u533A\u9593\u756A\u53F7\u3068\u7D2F\u7A4D\u5024\u304C\u5358\u4FA1\u306B\u5165\
-  \u308B\u5206\u5272\u306E\u6700\u5C0F\u8CBB\u7528\u3092\u6C42\u3081\u308B"
+title: "\u533A\u9593\u756A\u53F7\u3068\u7D2F\u7A4D\u7DCF\u548C\u306B\u6BD4\u4F8B\u3059\
+  \u308B\u91CD\u307F\u4ED8\u304D\u5206\u5272\u8CBB\u7528\u306E\u6700\u5C0F\u5316"
 ---
 
 二つの非負列と係数 $k$ を与える。第 j 区間が半開区間 [l,r) のとき、費用は（r までの値の累計＋kj）×区間内の重み和。全体を非空区間に分ける最少費用を求める。

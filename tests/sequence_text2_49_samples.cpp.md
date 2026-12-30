@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/DecimalTapeAndTextReports.hpp
-    title: "\u6697\u9ED9\u5341\u9032\u30C6\u30FC\u30D7\u30FB\u6B04\u5225\u306E\u9806\
-      \u4F4D\u3068\u30C6\u30AD\u30B9\u30C8\u5831\u544A"
+    title: "\u6697\u9ED9\u5341\u9032\u6570\u5B57\u5217\u306E\u6307\u5B9A\u4F4D\u7F6E\
+      \u30FB\u8F9E\u66F8\u9078\u629E\u30FB\u6570\u5024\u96C6\u8A08"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

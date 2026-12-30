@@ -120,8 +120,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HighestSingleTollWithinTripBudget.hpp
 layout: document
-title: "\u5168\u884C\u7A0B\u4E88\u7B97\u5185\u306B\u542B\u3081\u3089\u308C\u308B\u6700\
-  \u9AD8\u984D\u306E\u4E00\u672C\u9053\u8DEF"
+title: "\u7DCF\u8FBA\u91CD\u307F\u4E0A\u9650\u306E\u59CB\u70B9\u7D42\u70B9\u9593\u6B69\
+  \u9053\u306B\u542B\u3081\u3089\u308C\u308B\u6700\u5927\u8FBA\u91CD\u307F"
 ---
 
 ## 問題

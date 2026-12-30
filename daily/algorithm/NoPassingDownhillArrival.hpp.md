@@ -83,8 +83,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NoPassingDownhillArrival.hpp
 layout: document
-title: "\u5148\u884C\u8ECA\u3092\u8FFD\u3044\u8D8A\u305B\u306A\u3044\u52A0\u901F\u8D70\
-  \u884C\u306E\u6700\u65E9\u5230\u7740"
+title: "\u533A\u5206\u7DDA\u5F62\u306A\u4F4D\u7F6E\u4E0A\u9650\u3068\u52A0\u901F\u5EA6\
+  \u4E0A\u9650\u306E\u6700\u65E9\u5230\u9054\u6642\u523B"
 ---
 
 ## 問題

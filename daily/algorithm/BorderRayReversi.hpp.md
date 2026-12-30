@@ -59,8 +59,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BorderRayReversi.hpp
 layout: document
-title: "\u4E0A\u7AEF\u30FB\u5DE6\u7AEF\u304B\u3089\u6700\u521D\u306E\u767D\u77F3\u307E\
-  \u3067\u9ED2\u77F3\u3092\u767D\u306B\u5909\u3048\u308B"
+title: "\u4E0A\u7AEF\u30FB\u5DE6\u7AEF\u304B\u3089\u6700\u521D\u306E\u767D\u30BB\u30EB\
+  \u307E\u3067\u306E\u4E8C\u5024\u30BB\u30EB\u4E00\u62EC\u5909\u66F4\u3068\u6B8B\u5B58\
+  \u500B\u6570"
 ---
 
 正方盤の内側を黒、右辺・下辺を白にして開始する。上辺から下へ、または左辺から右へ最初の白石まで黒石を白くする操作を繰り返し、残る黒石数を求める。

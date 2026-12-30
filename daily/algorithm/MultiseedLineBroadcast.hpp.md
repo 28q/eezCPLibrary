@@ -100,11 +100,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MultiseedLineBroadcast.hpp
 layout: document
-title: "\u8907\u6570\u306E\u8D77\u70B9\u304B\u3089\u96A3\u3078\u4E00\u4EBA\u305A\u3064\
-  \u4E26\u5217\u306B\u77E5\u3089\u305B\u308B"
+title: "\u8907\u6570\u521D\u671F1\u304B\u3089\u96A3\u63A50\u3092\u540C\u6642\u306B\
+  1\u306B\u3059\u308B\u6700\u5C0F\u64CD\u4F5C\u56DE\u6570"
 ---
 
-一次元の複数の起点から、毎ラウンド各既知点が隣一人にだけ通知して指定範囲を埋める。 最少ラウンドと、各種点からの両腕の広げ方。
+初期二値列 P の1から開始する。各同時操作の開始時に値1である位置は、隣接する0を高々1点ずつ1へ変更できる。目標二値列 Q に一致する最小同時操作回数を求める。 最少ラウンドと、各種点からの両腕の広げ方。
 
 ## API
 

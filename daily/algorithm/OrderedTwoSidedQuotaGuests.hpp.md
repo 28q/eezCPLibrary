@@ -50,11 +50,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedTwoSidedQuotaGuests.hpp
 layout: document
-title: "\u524D\u5F8C\u306E\u8A31\u5BB9\u4EBA\u6570\u3092\u5B88\u3063\u3066\u62DB\u3051\
-  \u308B\u6700\u5927\u306E\u90E8\u5206\u5217\u3092\u5FA9\u5143\u3059\u308B"
+title: "\u5404\u8981\u7D20\u306E\u9078\u629E\u524D\u5F8C\u306E\u500B\u6570\u4E0A\u9650\
+  \u3092\u6E80\u305F\u3059\u6700\u9577\u90E8\u5206\u5217"
 ---
 
-順序のある候補者に、自分より前と後に招いてよい人数の上限がそれぞれ与えられる。全員の上限を満たす招待者数を最大化する。
+各要素 i に、自身より前の選択要素数と後の選択要素数の上限が与えられる。選択された全要素が各上限を満たす最大部分列を求める。
 
 ## API
 

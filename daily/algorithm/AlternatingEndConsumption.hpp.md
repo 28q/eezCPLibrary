@@ -56,11 +56,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingEndConsumption.hpp
 layout: document
-title: "\u76F4\u524D\u306E\u91CF\u3092\u4E0A\u56DE\u308B\u307E\u3067\u5DE6\u53F3\u4EA4\
-  \u4E92\u306B\u98DF\u3079\u308B"
+title: "\u76F4\u524D\u306E\u524A\u9664\u533A\u9593\u548C\u3092\u8D85\u3048\u308B\u6700\
+  \u77ED\u533A\u9593\u306E\u5DE6\u53F3\u4EA4\u4E92\u524A\u9664\u5217"
 ---
 
-正の重さの列を、左からと右からで交互に消費する。各手は前の手の合計を超える最短区間、足りなければ残り全部とする。 各手の元区間、向き、消費量。
+正整数列の左右端から交互に連続区間を削除する。各回は直前の削除区間和を厳密に超える最短区間を削除し、超えられない場合は残りすべてを削除する。各回の削除区間を求める。 各手の元区間、向き、消費量。
 
 ## API
 

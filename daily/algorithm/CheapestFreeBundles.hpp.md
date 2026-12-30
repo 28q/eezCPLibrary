@@ -54,8 +54,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CheapestFreeBundles.hpp
 layout: document
-title: "\u307E\u3068\u3081\u8CB7\u3044\u3067\u30B0\u30EB\u30FC\u30D7\u5185\u306E\u5B89\
-  \u3044 F \u500B\u3092\u7121\u6599\u306B\u3059\u308B"
+title: "\u6307\u5B9A\u30B5\u30A4\u30BA\u306E\u30B0\u30EB\u30FC\u30D7\u306E\u6700\u5C0F\
+  \ F \u8981\u7D20\u3092\u7121\u6599\u306B\u3059\u308B\u7DCF\u8CBB\u7528\u6700\u5C0F\
+  \u5316"
 ---
 
 $K$ 品で 1 グループを作ると、そのうち安い方から $F$ 個が無料になる。グループ外は定価で買う。 全品の最小合計金額を求める。

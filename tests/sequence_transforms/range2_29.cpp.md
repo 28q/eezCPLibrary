@@ -31,8 +31,8 @@ data:
       \u51E6\u7406\u6642\u6700\u5927\u5024\u3092\u6291\u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/WeightedOutwardSeatAssignment.hpp
-    title: "\u4E26\u3079\u66FF\u3048\u5F8C\u306E\u91CD\u307F\u4ED8\u304D\u79FB\u52D5\
-      \u8DDD\u96E2\u3092\u6700\u5927\u5316\u3059\u308B"
+    title: "\u91CD\u307F\u4ED8\u304D\u6DFB\u5B57\u79FB\u52D5\u8DDD\u96E2 \u03A3w[i]|P[i]\u2212\
+      i| \u306E\u6700\u5927\u5316"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\

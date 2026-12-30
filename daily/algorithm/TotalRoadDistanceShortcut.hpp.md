@@ -89,8 +89,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TotalRoadDistanceShortcut.hpp
 layout: document
-title: "\u5168\u99C5\u5BFE\u306E\u7DCF\u79FB\u52D5\u8DDD\u96E2\u3092\u6700\u3082\u7E2E\
-  \u3081\u308B\u65B0\u8A2D\u9053\u8DEF\u3092\u9078\u3076"
+title: "\u5168\u9802\u70B9\u5BFE\u8DDD\u96E2\u548C\u3092\u6700\u5C0F\u306B\u3059\u308B\
+  \u4E00\u8FBA\u8FFD\u52A0"
 ---
 
 ## 問題

@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GracePeriodMachineReuse.hpp
 layout: document
-title: "\u4F7F\u7528\u5F8C\u306E\u6E96\u5099\u72B6\u614B\u304C\u7336\u4E88\u6642\u9593\
-  \u3060\u3051\u7D9A\u304F\u8A2D\u5099\u306B\u4E88\u7D04\u3092\u5272\u308A\u5F53\u3066\
-  \u3001\u518D\u6E96\u5099\u3092\u6E1B\u3089\u3059"
+title: "\u7D42\u4E86\u3068\u6B21\u306E\u958B\u59CB\u306E\u9593\u9694\u5236\u7D04\u4ED8\
+  \u304D\u533A\u9593\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u6700\u5927\u7D44\u6570"
 ---
 
 各予約は決まった時刻に始まり一定時間だけ設備を独占する。直前の利用が終了し、猶予を過ぎていない設備を使えば再準備がいらない。 再準備を省ける最大の予約件数を返す。

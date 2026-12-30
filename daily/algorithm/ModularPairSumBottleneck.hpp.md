@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ModularPairSumBottleneck.hpp
 layout: document
-title: "\u5168\u8981\u7D20\u3092\u4E8C\u4EBA\u7D44\u306B\u5206\u3051\u3001\u7D44\u548C\
-  \u306E\u5270\u4F59\u306E\u6700\u5927\u5024\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u30DA\u30A2\u5206\u5272\u306B\u304A\u3051\u308B\u7D44\u548C\u306E\u5270\u4F59\
+  \u306E\u6700\u5927\u5024\u6700\u5C0F\u5316"
 ---
 
 法 $M$ と $[0,M)$ にある偶数個の値を、要素を余らせずペアにする。 各ペアの和を $M$ で割った余りの最大値を最小化し、元の添字の組も返す。

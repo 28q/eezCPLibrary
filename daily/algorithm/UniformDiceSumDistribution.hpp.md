@@ -159,8 +159,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformDiceSumDistribution.hpp
 layout: document
-title: "\u72EC\u7ACB\u306A\u4E00\u69D8\u30C0\u30A4\u30B9\u306E\u5408\u8A08\u70B9\u304C\
-  \u6307\u5B9A\u7BC4\u56F2\u306B\u5165\u308B\u78BA\u7387\u3092\u6C42\u3081\u308B"
+title: "\u72EC\u7ACB\u4E00\u69D8\u6574\u6570\u306E\u548C\u304C\u6307\u5B9A\u533A\u9593\
+  \u306B\u5165\u308B\u78BA\u7387"
 ---
 
 各サイコロは1からその面数までを等確率で出す。全てを独立に一回ずつ振る。 合計点の確率分布と、指定した閉区間内に入る確率を返す。

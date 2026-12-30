@@ -66,9 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/QuadraticVendorBudget.hpp
 layout: document
-title: "\u7A2E\u985E\u3054\u3068\u306B\u4EE3\u91D1\u304C\u500B\u6570\u306E\u4E8C\u4E57\
-  \u306B\u6BD4\u4F8B\u3059\u308B\u5E02\u5834\u3067\u4E88\u7B97\u5185\u306E\u7DCF\u500B\
-  \u6570\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u8CBB\u7528\u304C\u500B\u6570\u306E\u4E8C\u4E57\u306B\u6BD4\u4F8B\u3059\u308B\
+  \u4E88\u7B97\u5185\u6700\u5927\u6574\u6570\u914D\u5206\u6570"
 ---
 
 種類 $i$ の商品を $k$ 個買う総額は $p_i k^2$。各商品の在庫は無限で、種類別に非負整数個を買う。 予算内の最大個数、支払額、そのときの種類別の購入数を返す。

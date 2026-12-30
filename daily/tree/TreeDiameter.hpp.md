@@ -15,8 +15,8 @@ data:
       \ (ActiveTreeDiameter)"
   - icon: ':warning:'
     path: daily/tree/DynamicTreeTransport.hpp
-    title: "\u4F9B\u7D66\u91CF\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\u6700\
-      \u5C0F\u8F38\u9001\u8CBB (DynamicTreeTransport)"
+    title: "\u9802\u70B9\u4F9B\u7D66\u91CF\u306E\u66F4\u65B0\u4ED8\u304D\u6728\u306E\
+      \u6700\u5C0F\u8CBB\u7528\u30D5\u30ED\u30FC"
   - icon: ':warning:'
     path: daily/tree/EqualDistanceTreeVertices.hpp
     title: "\u6728\u306E\u4E8C\u9802\u70B9\u304B\u3089\u7B49\u8DDD\u96E2\u306B\u3042\

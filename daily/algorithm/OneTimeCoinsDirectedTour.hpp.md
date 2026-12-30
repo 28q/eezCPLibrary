@@ -102,8 +102,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneTimeCoinsDirectedTour.hpp
 layout: document
-title: "\u518D\u8A2A\u3067\u304D\u308B\u6709\u5411\u9053\u8DEF\u3067\u4E00\u5EA6\u9650\
-  \u308A\u306E\u91D1\u8CA8\u3092\u6700\u5927\u56DE\u53CE"
+title: "\u6709\u5411\u30B0\u30E9\u30D5\u4E0A\u306E\u7570\u306A\u308B\u8A2A\u554F\u9802\
+  \u70B9\u306E\u91CD\u307F\u548C\u6700\u5927\u5316"
 ---
 
 ## 問題

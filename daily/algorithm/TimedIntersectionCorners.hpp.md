@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TimedIntersectionCorners.hpp
 layout: document
-title: "\u5404\u4EA4\u5DEE\u70B9\u306E\u56DB\u9685\u3092\u6B69\u9053\u3068\u6642\u5DEE\
-  \u4FE1\u53F7\u3067\u7D50\u3076\u6700\u77ED\u5230\u7740\u6642\u523B"
+title: "\u5468\u671F\u6642\u9593\u5236\u7D04\u4ED8\u304D\u8FBA\u3068\u56FA\u5B9A\u8CBB\
+  \u7528\u8FBA\u306E\u683C\u5B50\u6700\u77ED\u5230\u7740\u6642\u523B"
 ---
 
 各交差点の南北青・東西青の継続時間と位相を格子状に与える。横断には青信号中に出発して1、隣接する交差点への歩道には2かかる。都市の南西端から北東端までの最短時間を求める。

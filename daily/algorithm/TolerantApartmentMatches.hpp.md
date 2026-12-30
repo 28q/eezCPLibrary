@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TolerantApartmentMatches.hpp
 layout: document
-title: "\u5E0C\u671B\u9762\u7A4D\u3068\u306E\u8A31\u5BB9\u5DEE\u3092\u5B88\u3063\u3066\
-  \u90E8\u5C4B\u3092\u3067\u304D\u308B\u3060\u3051\u591A\u304F\u5272\u308A\u5F53\u3066\
-  \u308B"
+title: "\u7D76\u5BFE\u5DEE\u304C\u95BE\u5024\u4EE5\u4E0B\u3068\u306A\u308B\u4E8C\u5217\
+  \u9593\u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0"
 ---
 
 希望値を持つ人と、実値を持つ部屋がある。差の絶対値が $D$ 以下の人と部屋を一対一に対応させられる。 対応数最大の割当を元の添字対で求める。

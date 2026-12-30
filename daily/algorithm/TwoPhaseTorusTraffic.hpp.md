@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoPhaseTorusTraffic.hpp
 layout: document
-title: "\u6771\u884C\u7FA4\u30FB\u5357\u884C\u7FA4\u304C\u9806\u306B\u4E00\u6589\u79FB\
-  \u52D5\u3059\u308B\u30C8\u30FC\u30E9\u30B9\u76E4\u306E\u505C\u6B62\u6642\u523B\u3092\
-  \u8ABF\u3079\u308B"
+title: "\u6771\u5411\u304D\u30FB\u5357\u5411\u304D\u306E\u4E8C\u6BB5\u968E\u540C\u6642\
+  \u79FB\u52D5\u30C8\u30FC\u30E9\u30B9\u683C\u5B50\u306E\u505C\u6B62\u6642\u523B"
 ---
 
 環状の長方形で、各tickに東行群が移動開始時に空いていた隣セルへ一斉に一歩進み、その後南行群が同じ規則で進む。期限内に全員が動かない初回tickを求める。

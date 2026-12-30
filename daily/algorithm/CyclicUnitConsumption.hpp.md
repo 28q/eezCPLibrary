@@ -58,11 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicUnitConsumption.hpp
 layout: document
-title: "\u5186\u74B0\u3092\u5DE1\u3063\u3066\u7A7A\u306E\u70B9\u3092\u98DB\u3070\u3057\
-  \ K \u500B\u6D88\u8CBB\u3057\u305F\u5F8C\u306E\u6B8B\u91CF"
+title: "\u5186\u74B0\u4E0A\u306E\u6B63\u306E\u8981\u7D20\u3092\u9806\u306B\u5358\u4F4D\
+  \u6E1B\u7B97\u3059\u308B K \u56DE\u5F8C\u306E\u5217"
 ---
 
-非負在庫列を位置 0 から円環順に巡る。空でない点からだけ一つずつ取り、合計 $K$ 個取ったときの全在庫を求める。
+非負整数列を位置0から円環順に走査する。正の要素からだけ1ずつ減算し、計 K 回減算した後の列を求める。
 
 ## API
 

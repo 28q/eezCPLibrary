@@ -60,11 +60,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingTowerSessions.hpp
 layout: document
-title: "\u4EA4\u4E92\u306B\u4E00\u500B\u304B\u4E8C\u500B\u3092\u51E6\u7406\u3057\u7247\
-  \u65B9\u306E\u8CBB\u7528\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u4EA4\u4E92\u306B\u5148\u982D1\u30FB2\u9805\u3092\u524A\u9664\u3059\u308B\
+  \u5947\u6570\u624B\u306E\u6700\u5C0F\u524A\u9664\u5024\u548C"
 ---
 
-並んだ仕事を二人が交互に処理する。一回で先頭から一個または二個を選び、先手だけがその仕事の費用を支払う。二人が協力するときの最小総費用を求める。
+整数列の先頭から1項または2項を削除する操作を空列まで繰り返す。奇数回目の操作で削除した値の和を費用として、総費用を最小化する。
 
 ## API
 

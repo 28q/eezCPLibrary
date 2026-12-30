@@ -87,8 +87,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MatchingPaperFoldPlan.hpp
 layout: document
-title: "\u540C\u3058\u7D75\u67C4\u3060\u3051\u3092\u91CD\u306D\u308B\u7D19\u6298\u308A\
-  \u3092\u5FA9\u5143\u3059\u308B"
+title: "\u5BFE\u5FDC\u30BB\u30EB\u304C\u4E00\u81F4\u3059\u308B\u90E8\u5206\u884C\u5217\
+  \u306E\u53CD\u5C04\u6298\u308A\u91CD\u306D\u306B\u3088\u308B\u5909\u63DB"
 ---
 
 整数の絵柄が印刷された長方形を格子線で折る。短い方を長い方へ重ね（同長ならどちらも可）、重なる全セルの絵柄が一致する場合だけ折れる。指定した目標盤面が残る折り順を求める。

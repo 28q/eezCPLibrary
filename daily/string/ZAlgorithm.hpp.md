@@ -8,28 +8,28 @@ data:
       \u4FC2\u306B\u306A\u308B\u4E09\u5206\u5272\u3092\u6570\u3048\u308B"
   - icon: ':warning:'
     path: daily/string/FixedWordBuildAndRewrite.hpp
-    title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
-      \u5FA9\u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
+    title: "\u5168\u6587\u8907\u88FD\u30FB\u6587\u5B57\u4E00\u6589\u5897\u52A0\u30FB\
+      \u524A\u9664\u30ED\u30B0\u5FA9\u5143"
   - icon: ':warning:'
     path: daily/string/PrefixCoverIndex.hpp
     title: "\u6587\u5B57\u5217\u5168\u4F53\u3092\u8986\u3046\u63A5\u982D\u8F9E\u306E\
       \u9577\u3055"
   - icon: ':warning:'
     path: daily/string/TandemAndMirrorWordConstructions.hpp
-    title: "\u93E1\u6620\u3068\u53CD\u5468\u671F\u30FB\u4E8C\u8A9E\u306E\u5171\u6709\
-      \u30FB\u4EA4\u4E92\u8A9E\u7247\u306E\u69CB\u6210"
+    title: "\u5468\u671F\u53CD\u5FA9\u30FB\u9006\u9806\u30FB\u5171\u901A\u4E0A\u4F4D\
+      \u5217\u30FB\u56DE\u6587\u69CB\u6210"
   - icon: ':warning:'
     path: daily/string/TandemPrefixDeletionPlan.hpp
     title: "\u63A5\u982D\u8F9E\u304C 2 \u56DE\u7D9A\u304F\u3068\u304D\u3060\u3051\u524D\
       \u534A\u3092\u6D88\u3059"
   - icon: ':warning:'
     path: daily/string/WordCatalogAndIntervals.hpp
-    title: "\u91CD\u307F\u4ED8\u304D\u8A9E\u9078\u629E\u3068\u7DE8\u96C6\u5F8C\u306E\
-      \u533A\u9593\u5224\u5B9A"
+    title: "\u91CD\u307F\u4ED8\u304D\u6587\u5B57\u5217\u9078\u629E\u3068\u7DE8\u96C6\
+      \u30FB\u533A\u9593\u5224\u5B9A"
   - icon: ':warning:'
     path: daily/string/WordSplicesAndWindowCovers.hpp
-    title: "\u8A9E\u306E\u9699\u9593\u7A4D\u30FB\u5206\u5272\u30FB\u88AB\u8986\u306E\
-      \u69CB\u6210"
+    title: "\u9023\u7D50\u30FB\u90E8\u5206\u5217\u306E\u914D\u7F6E\u30FB\u56FA\u5B9A\
+      \u9577\u533A\u9593\u88AB\u8986"
   - icon: ':warning:'
     path: tests/daily_string.cpp
     title: tests/daily_string.cpp

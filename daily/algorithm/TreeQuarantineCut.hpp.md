@@ -83,8 +83,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeQuarantineCut.hpp
 layout: document
-title: "\u611F\u67D3\u6E90\u3092\u6839\u304B\u3089\u5207\u308A\u96E2\u3059\u6700\u5C0F\
-  \u306E\u906E\u65AD\u8CBB\u7528"
+title: "\u6728\u306E\u6839\u3068\u5168\u6307\u5B9A\u9802\u70B9\u3092\u5206\u96E2\u3059\
+  \u308B\u6700\u5C0F\u8FBA\u30AB\u30C3\u30C8"
 ---
 
 ## 問題

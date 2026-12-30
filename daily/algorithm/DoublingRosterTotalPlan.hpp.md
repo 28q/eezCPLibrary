@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DoublingRosterTotalPlan.hpp
 layout: document
-title: "\u4EBA\u6570\u3092\u524D\u65E5\u4EE5\u4E0A\u4E8C\u500D\u4EE5\u4E0B\u306B\u5897\
-  \u3084\u3057\u3001\u5EF6\u3079\u4EBA\u6570\u3092\u76EE\u6A19\u306B\u3059\u308B\u6700\
-  \u77ED\u8A08\u753B\u3092\u6C42\u3081\u308B"
+title: "\u96A3\u63A5\u6BD4\u304C 1\u301C2 \u306E\u6574\u6570\u5217\u3067\u6307\u5B9A\
+  \u7DCF\u548C\u3092\u9054\u6210\u3059\u308B\u6700\u77ED\u9577"
 ---
 
 初日は一人。翌日の人数は今日の人数以上かつその二倍以下の任意の整数にできる。初日を含む人数総和を $N$ にする。 日数が最少の、初日を含む人数列を返す。

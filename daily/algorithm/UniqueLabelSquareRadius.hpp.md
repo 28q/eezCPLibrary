@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniqueLabelSquareRadius.hpp
 layout: document
-title: "\u30E9\u30D9\u30EB\u91CD\u8907\u3092\u8D77\u3053\u3055\u306A\u3044\u539F\u70B9\
-  \u4E2D\u5FC3\u306E\u6B63\u65B9\u5F62\u306B\u5165\u308B\u70B9\u3092\u6700\u5927\u5316\
-  \u3059\u308B"
+title: "\u539F\u70B9\u4E2D\u5FC3\u306E\u6B63\u65B9\u5F62\u5185\u3067\u30E9\u30D9\u30EB\
+  \u304C\u91CD\u8907\u3057\u306A\u3044\u6700\u5927\u70B9\u6570"
 ---
 
 座標とラベルを持つ点列を与える。原点中心で軸平行な閉正方形に、同じラベルの点が二つ入らないよう半辺長を決める。同時に入る境界点を分離せず、最大個数を求める。

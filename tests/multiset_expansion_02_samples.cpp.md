@@ -3,21 +3,22 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/GuaranteedTopElection.hpp
-    title: "\u6B8B\u4F59\u7968\u3092\u3069\u3046\u914D\u3089\u308C\u3066\u3082\u5F53\
-      \u9078\u3067\u304D\u308B\u7968\u6570\u3092\u5019\u88DC\u5225\u306B\u6C42\u3081\
-      \u308B"
+    title: "\u6B8B\u4F59\u52A0\u7B97\u306E\u4EFB\u610F\u914D\u5206\u306B\u5BFE\u3059\
+      \u308B\u4E0A\u4F4D M \u4F4D\u306E\u4FDD\u8A3C\u306B\u5FC5\u8981\u306A\u52A0\u7B97\
+      \u91CF"
   - icon: ':warning:'
     path: daily/algorithm/LabelSelfFrequency.hpp
     title: "\u5404\u7A2E\u985E\u306E\u983B\u5EA6\u3092\u30E9\u30D9\u30EB\u5024\u305D\
       \u306E\u3082\u306E\u306B\u305D\u308D\u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/ManhattanCakeSelection.hpp
-    title: "\u4E09\u3064\u306E\u5C5E\u6027\u306E\u5408\u8A08\u30D9\u30AF\u30C8\u30EB\
-      \u306E\u7D76\u5BFE\u5024\u548C\u3092\u6700\u5927\u306B\u3059\u308B"
+    title: "K \u500B\u306E 3 \u6B21\u5143\u30D9\u30AF\u30C8\u30EB\u306E\u548C\u306E\
+      \ L1 \u30CE\u30EB\u30E0\u3092\u6700\u5927\u5316"
   - icon: ':warning:'
     path: daily/algorithm/TradeForPrefixVolumes.hpp
-    title: "\u4E0D\u8981\u306A\u5DFB\u3092\u307E\u3068\u3081\u3066\u4EA4\u63DB\u3057\
-      \u5148\u982D\u304B\u3089\u901A\u8AAD\u3059\u308B"
+    title: "\u4EFB\u610F\u306E R \u8981\u7D20\u3092\u4E00\u8981\u7D20\u306B\u4EA4\u63DB\
+      \u3057\u3066\u6B63\u6574\u6570\u306E\u521D\u671F\u533A\u9593\u3092\u6700\u5927\
+      \u5316"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

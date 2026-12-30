@@ -84,9 +84,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LongestLegMajorityRemoval.hpp
 layout: document
-title: "\u6700\u9577\u306E\u811A\u304C\u5168\u4F53\u306E\u904E\u534A\u6570\u306B\u306A\
-  \u308B\u3088\u3046\u3001\u811A\u3092\u53D6\u308A\u9664\u304F\u8CBB\u7528\u3092\u6700\
-  \u5C0F\u306B\u3059\u308B"
+title: "\u6700\u5927\u5024\u306E\u983B\u5EA6\u304C\u6B8B\u5B58\u6570\u306E\u904E\u534A\
+  \u6570\u3068\u306A\u308B\u6700\u5C0F\u524A\u9664\u8CBB\u7528"
 ---
 
 各脚に長さと取り外し費用がある。少なくとも一本を残し、残した最長の長さを持つ脚が残存本数の半分を厳密に超えるようにする。 最小費用と達成する最長の長さを返し、空なら解なし。

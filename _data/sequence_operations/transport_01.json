@@ -2,7 +2,7 @@
   {
     "id": "tree-one-hole-slide",
     "family": "transport",
-    "title": "木の空きマスに駒を滑らせる",
+    "title": "木上の一空頂点との隣接交換による配置変換",
     "problem": "木上の配置 $P,Q$ はそれぞれ空きマスを1個持つ。空きマスと隣の駒を交換して $Q$ にできるかを求める。",
     "result": "可能なら最短経路（空きマスが通る頂点列）",
     "path": "daily/algorithm/TreeHoleSlide.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "path-independent-token-slide",
     "family": "transport",
-    "title": "隣り合わない駒のスライド",
+    "title": "独立集合を保つ隣接頂点へのトークンスライド",
     "problem": "道上の独立集合 $P,Q$ が与えられる。駒を隣へ1マスずつ動かし、途中も常に独立集合を保って $Q$ を作る最小回数を求める。",
     "result": "最小回数・同じ駒の連続移動をまとめた手順",
     "path": "daily/algorithm/PathIndependentTokenSlide.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "tree-directed-path-reversals",
     "family": "transport",
-    "title": "有向路の反転で木の辺の向きを直す",
+    "title": "有向木のパス全辺反転による辺向き変換",
     "problem": "同じ木の2通りの辺の向き $P,Q$ が与えられる。現在の向きに沿う単純路を選び、全辺を一度に反転させて $Q$ を作る最小回数を求める。",
     "result": "最小本数の有向路と各頂点列",
     "path": "daily/algorithm/TreePathReorientation.hpp",
@@ -44,9 +44,9 @@
   {
     "id": "tree-telephone-broadcast",
     "family": "transport",
-    "title": "1対1の通話で木の指定頂点に伝言する",
-    "problem": "根だけが情報を持つ木と対象頂点集合が与えられる。各ラウンドで既知の人が隣の1人に電話できるとき、全対象に知らせる最小ラウンド数を求める。",
-    "result": "最小ラウンド数・各通話の時刻と両端",
+    "title": "木上の時刻ごとの一対一伝播で指定点を覆う最短時間",
+    "problem": "根付き木と指定頂点集合が与えられる。初め根のみを到達済みとし、各整数時刻の開始時に到達済みの各頂点は隣接頂点を高々一つ到達済みにできる。",
+    "result": "全指定頂点への到達が完了する最少時刻と各時刻の伝播辺を求める。",
     "path": "daily/algorithm/TreeTelephoneInform.hpp",
     "aliases": [
       "電話",
@@ -58,7 +58,7 @@
   {
     "id": "tree-pebble-aggregation",
     "family": "transport",
-    "title": "木を上るたびに石をまとめる",
+    "title": "木上の片方向のトークン併合による集約",
     "problem": "木の初期石数と各頂点の交換レート $k_v$ が与えられる。非根 $v$ の石を $k_v$ 個消費して親に1個作る操作で、根に集められる最大個数を求める。",
     "result": "根の最大個数・各頂点の圧縮操作回数",
     "path": "daily/algorithm/TreePebbleGather.hpp",
@@ -72,9 +72,9 @@
   {
     "id": "tree-capacitated-evacuation",
     "family": "transport",
-    "title": "木の辺ごとに毎時1個ずつ荷物を退避する",
-    "problem": "各頂点に荷物がある。1ラウンドに各辺を親方向へ1個まで同時に動かせるとき、全荷物を根へ運ぶ最小ラウンド数を求める。",
-    "result": "最小完了時刻・各荷物の待機を復元できる到着時間帯",
+    "title": "木の各辺毎時1単位の容量制約付き根方向移送",
+    "problem": "根付き木の各頂点に初期量がある。各整数時刻に各辺を親方向へ高々一単位移送できる。",
+    "result": "全量を根へ移す最小完了時刻と、各単位の待機を復元できる到着時間帯。",
     "path": "daily/algorithm/TreePacketEvacuation.hpp",
     "aliases": [
       "輻輳",
@@ -87,7 +87,7 @@
   {
     "id": "tree-carpool-gather",
     "family": "transport",
-    "title": "木の合流点で乗り換えて相乗りする",
+    "title": "木の各頂点から根への定員付き移送の最小費用",
     "problem": "木の各頂点の乗客数と各辺を上る車の定員が与えられる。合流点で自由に乗り換えられるとき、全員を根へ運ぶ最小の延べ走行回数を求める。",
     "result": "最小延べ走行回数・各辺で必要な便数",
     "path": "daily/algorithm/TreeCarpoolGather.hpp",
@@ -102,7 +102,7 @@
   {
     "id": "tree-radius-collection-walk",
     "family": "transport",
-    "title": "木の印を半径内から回収して出発点に戻る",
+    "title": "木の指定点を距離制約内から回収する閉歩道最短距離",
     "problem": "木上の印と半径 $R$ が与えられる。任意の頂点から出発し、訪れた頂点から距離 $R$ 以内の印を回収して出発点に戻る最短の歩道を求める。",
     "result": "最短の閉じた歩道（移動回数は長さ−1）",
     "path": "daily/algorithm/TreeRadiusCollectionWalk.hpp",
@@ -116,7 +116,7 @@
   {
     "id": "line-sweep-agents",
     "family": "transport",
-    "title": "複数の走者で数直線上の地点をすべて巡る",
+    "title": "複数始点の数直線上指定点被覆の最短時間",
     "problem": "数直線上の走者の初期位置と対象地点が与えられる。全走者が速さ1で同時に動き、誰かが各地点を訪れるまでの最小時間を求める。",
     "result": "最小時間・走者ごとの訪問順を表す2つの端点",
     "path": "daily/algorithm/LineSweepAgents.hpp",
@@ -131,7 +131,7 @@
   {
     "id": "line-repair-depots",
     "family": "transport",
-    "title": "ロボットを容量付きの修理工場へ割り当てる",
+    "title": "一次元点の容量付き割当による絶対差和最小化",
     "problem": "数直線上のロボットと受入台数に上限がある工場が与えられる。全台を工場へ割り当てたときの総移動距離の最小値を求める。",
     "result": "最小総移動距離（定員が足りなければ不可能）",
     "path": "daily/algorithm/LineRepairDepots.hpp",

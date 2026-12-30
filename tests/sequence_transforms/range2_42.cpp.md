@@ -12,8 +12,8 @@ data:
       \u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/MovingIntervalWeightSweep.hpp
-    title: "\u7B49\u901F\u3067\u52D5\u304F\u70B9\u3092\u6642\u523B\u81EA\u7531\u306A\
-      \u56FA\u5B9A\u5E45\u533A\u9593\u3067\u6700\u3082\u91CD\u304F\u56F2\u3046"
+    title: "\u7B49\u901F\u904B\u52D5\u3059\u308B\u91CD\u307F\u4ED8\u304D\u70B9\u306E\
+      \u56FA\u5B9A\u5E45\u533A\u9593\u5185\u306E\u6700\u5927\u91CD\u307F\u548C"
   - icon: ':warning:'
     path: daily/algorithm/ThirdPrefixPointIndex.hpp
     title: "\u70B9\u4EE3\u5165\u5F8C\u306E\u4E00\u6B21\u30FB\u4E8C\u6B21\u30FB\u4E09\

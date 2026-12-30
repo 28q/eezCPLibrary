@@ -172,8 +172,8 @@ data:
   verifiedWith: []
 documentation_of: fast/data-structure/SubarrayCoverageSpectrum.hpp
 layout: document
-title: "\u90E8\u5206\u914D\u5217\u306E\u8981\u6C42\u5145\u8DB3\u5206\u5E03\u30FB\u5168\
-  \ MEX \u306E\u30D2\u30B9\u30C8\u30B0\u30E9\u30E0"
+title: "\u90E8\u5206\u914D\u5217\u306E\u51FA\u73FE\u56DE\u6570\u6761\u4EF6\u5225\u306E\
+  \u500B\u6570\u30FB\u9577\u3055\u7D71\u8A08\u30FBMEX \u5206\u5E03"
 ---
 
 ## 問題

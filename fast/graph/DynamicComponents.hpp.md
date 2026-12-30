@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/tree/TourForest.hpp
-    title: "\u68EE\u306E\u90E8\u5206\u6728\u4E00\u62EC\u4F5C\u7528\u3068\u96C6\u7D04"
+    title: "\u52D5\u7684\u68EE\u306E\u8FBA\u3067\u5206\u96E2\u3057\u305F\u7247\u5074\
+      \u3078\u306E\u4E00\u62EC\u66F4\u65B0\u30FB\u96C6\u7D04"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/dynamic_components.cpp
@@ -357,7 +358,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
 documentation_of: fast/graph/DynamicComponents.hpp
 layout: document
-title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
+title: "\u5B8C\u5168\u52D5\u7684\u9023\u7D50\u6027\u30FB\u9023\u7D50\u6210\u5206\u306E\
+  \u4E00\u62EC\u66F4\u65B0\u3068\u96C6\u7D04"
 ---
 
 無向多重グラフで辺の追加・削除と連結性をオンラインで扱う。

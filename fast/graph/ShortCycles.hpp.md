@@ -188,8 +188,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp
 documentation_of: fast/graph/ShortCycles.hpp
 layout: document
-title: "\u4E09\u89D2\u5F62\u30FB\u56DB\u89D2\u5F62\u306E\u91CD\u307F\u548C\u3068\u611F\
-  \u5EA6"
+title: "\u4E09\u89D2\u5F62\u30FB\u56DB\u89D2\u5F62\u306E\u8FBA\u91CD\u307F\u7A4D\u548C\
+  \u3068\u8FBA\u3054\u3068\u306E\u5BC4\u4E0E"
 ---
 
 無向多重グラフの頂点単純な 3・4 閉路について、頂点重みと辺重みの積を全閉路で足す。各頂点・各辺の重みを変更した場合の線形係数も、同時に得られる。

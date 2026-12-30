@@ -49,8 +49,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SubarrayValueGapComponents.hpp
 layout: document
-title: "\u5168\u533A\u9593\u306E\u7570\u306A\u308B\u5024\u3092\u6574\u5217\u3057\u305F\
-  \u3068\u304D\u306E\u98DB\u3073\u8D8A\u3057\u3092\u5408\u8A08\u3059\u308B"
+title: "\u533A\u9593\u5185\u306E\u76F8\u7570\u306A\u308B\u5024\u306E\u9023\u7D9A\u6574\
+  \u6570\u533A\u9593\u6570\u304B\u30891\u5F15\u3044\u305F\u5024\u306E\u7DCF\u548C"
 ---
 
 各非空連続区間の異なる値だけを整列し、隣り合う値の差が 1 より大きい箇所の数を得点とする。全区間についてこの得点を合計する。

@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CarvedCubeLines.hpp
 layout: document
-title: "\u7ACB\u65B9\u4F53\u3092\u5F6B\u3063\u3066\u68D2\u304C\u901A\u308B\u8EF8\u5E73\
-  \u884C\u306E\u7A74\u3092\u6570\u3048\u308B"
+title: "\u4E09\u6B21\u5143\u683C\u5B50\u306E\u70B9\u524A\u9664\u3068\u8EF8\u5E73\u884C\
+  \u306E\u5168\u9577\u76F4\u7DDA\u306E\u500B\u6570"
 ---
 
 一辺 N の立方体から単位立方体を順に取り除く。各手の後、長さ N の直線状の棒を入れられる軸平行の位置の数を求める。

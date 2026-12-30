@@ -2,7 +2,7 @@
   {
     "id": "ferrers-marked-canvas",
     "family": "grid",
-    "title": "疎な色指定を満たす左上閉包の盤面を作る",
+    "title": "指定 0/1 セルを満たす左上閉包行列の構成",
     "problem": "黒いセルの左上にある全セルも黒でなければならない。巨大な盤で指定された黒と白を保つ塗り方が存在するか判定し、最小の黒領域を圧縮して返す。",
     "result": "各行の黒領域を生成する段差列。矛盾なら nullopt。",
     "path": "daily/algorithm/FerrersMarkedCanvas.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "sparse-wall-command-walk",
     "family": "grid",
-    "title": "疎な壁でスライド指示が停止する座標列",
+    "title": "疎な障害物付き巨大格子の方向指定移動クエリ",
     "problem": "巨大な長方形の盤、壁の座標列、初期位置が与えられる。各コマンドで指定方向に指定歩数まで進み、壁・盤端直前で止まる。各コマンド後の座標を求める。",
     "result": "コマンド後の位置の列。",
     "path": "daily/algorithm/SparseWallCommandWalk.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "toroidal-turning-ant",
     "family": "grid",
-    "title": "トーラス盤で色を反転しながら曲がるアリを進める",
+    "title": "トーラス二値格子の反転・値に応じた旋回・移動の反復（Langton のアリ）",
     "problem": "二値盤の指定位置・向きから始め、白なら右折、黒なら左折し、そのセルを反転して一歩進む。端から反対側へ回るとき、指定手数後の盤・位置・向きを求める。",
     "result": "更新後の盤面とアリの状態。",
     "path": "daily/algorithm/ToroidalTurningAnt.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "diamond-wall-erasure",
     "family": "grid",
-    "title": "複数の菱形消去を同時に盤へ適用する",
+    "title": "複数マンハッタン距離球によるセルの一括削除",
     "problem": "壁と床の盤で、指定中心からマンハッタン半径以内の壁をすべて消す。複数の消去を重ねた最終盤面を求める。既存の壁は消去を遮らない。",
     "result": "消去後の盤。",
     "path": "daily/algorithm/DiamondWallErasure.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "slime-frontier-growth",
     "family": "grid",
-    "title": "体積の比率条件を満たす隣接領域を吸収する",
+    "title": "総重みに対する比率制約付き隣接セル追加の最大成分重み",
     "problem": "正の体積を持つ盤で始点を一つ支配する。辺で領域に接するセルの体積 v が現在の総体積 S に対して $Xv<S$ のときだけ吸収できる。達成できる最大総体積を求める。",
     "result": "最大体積と合法な吸収順。",
     "path": "daily/algorithm/SlimeFrontierGrowth.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "two-diamond-facilities",
     "family": "grid",
-    "title": "二地点に設備を置いて距離内の床の和集合を最大化",
+    "title": "二つのマンハッタン距離球による有効セルの最大被覆数",
     "problem": "床と使用禁止セルの盤に、異なる床を二つ選んで設備を置く。いずれかからマンハッタン距離 D 以内の床の数を最大化する。障害物は距離の計算を遮らない。",
     "result": "最大被覆数と二つの設置位置。",
     "path": "daily/algorithm/TwoDiamondFacilities.hpp",

@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordCompositionAndRailRepairs.hpp
-    title: "\u6587\u5B57\u7247\u306E\u9023\u7D50\u30FB2\u5217\u306E\u4EA4\u63DB\u30FB\
-      \u5747\u4E00\u30E9\u30F3\u306E\u4FDD\u8A3C"
+    title: "\u6587\u5B57\u5217\u306E\u9023\u7D50\u30FB\u4E8C\u5217\u4EA4\u63DB\u30FB\
+      \u540C\u5B57\u9023\u7D9A\u9577\u306E\u6700\u5927\u5316"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

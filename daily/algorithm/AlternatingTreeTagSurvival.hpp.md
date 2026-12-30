@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingTreeTagSurvival.hpp
 layout: document
-title: "\u4EA4\u4E92\u4E00\u6B69\u306E\u6728\u4E0A\u9B3C\u3054\u3063\u3053\u3067\u306E\
-  \u751F\u5B58\u6642\u9593"
+title: "\u4EA4\u4E92\u4E00\u6B69\u306E\u6728\u4E0A\u8FFD\u8DE1\u30B2\u30FC\u30E0\u306E\
+  \u6700\u5927\u751F\u5B58\u6642\u9593"
 ---
 
 ## 問題

@@ -86,11 +86,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IllegalCarRemovalCosts.hpp
 layout: document
-title: "\u4E21\u7AEF\u524A\u9664\u3068\u500B\u5225\u9664\u53BB\u3092\u4F7F\u3044\u5206\
-  \u3051\u3066\u5168\u3066\u306E\u5370\u3092\u53D6\u308A\u9664\u304F"
+title: "\u4E21\u7AEF\u524A\u9664\u3068\u5185\u90E8\u306E1\u306E\u524A\u9664\u306B\u3088\
+  \u308B\u51681\u9664\u53BB\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
-二値列を両端から各定額で取り除くか、内部の 1 を位置別単価で取り除き、印 1 を全てなくす。 最小費用、左右から刈る元の範囲の長さ、個別費用で先に消す元添字。
+二値列の左右端の削除と、任意位置の1の個別削除を許す。各操作に費用があるとき、全ての1を削除する最小費用を求める。 最小費用、左右から刈る元の範囲の長さ、個別費用で先に消す元添字。
 
 ## API
 

@@ -238,7 +238,8 @@ data:
   verifiedWith: []
 documentation_of: fast/dp/IncrementalDAG.hpp
 layout: document
-title: "\u5909\u66F4\u4F1D\u64AD\u578B\u306E\u52D5\u7684 DAG DP"
+title: "\u8FBA\u91CD\u307F\u66F4\u65B0\u4ED8\u304D DAG DP\uFF08\u5024\u5909\u66F4\u306E\
+  \u4F1D\u64AD\uFF09"
 ---
 
 頂点番号がトポロジカル順になっている DAG で、辺・頂点入力を変更しながら

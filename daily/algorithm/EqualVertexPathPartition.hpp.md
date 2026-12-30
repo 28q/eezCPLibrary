@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualVertexPathPartition.hpp
 layout: document
-title: "\u5168\u99C5\u3092\u540C\u3058\u99C5\u6570\u306E\u9802\u70B9\u7D20\u306A\u8DEF\
-  \u7DDA\u306B\u5206\u5272"
+title: "\u6728\u306E\u5168\u9802\u70B9\u3092 K \u9802\u70B9\u306E\u9802\u70B9\u7D20\
+  \u30D1\u30B9\u3078\u5206\u89E3"
 ---
 
 ## 問題

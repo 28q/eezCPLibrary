@@ -133,8 +133,8 @@ data:
       \u5F62\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/geometry/PointKdTree.hpp
-    title: "\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u63A2\u7D22\u3068\u77E9\
-      \u5F62\u691C\u7D22"
+    title: "k-d \u6728\u306B\u3088\u308B\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\
+      \u508D\u63A2\u7D22\u30FB\u77E9\u5F62\u691C\u7D22"
   - icon: ':warning:'
     path: daily/geometry/PointLineCover.hpp
     title: "\u5C11\u6570\u306E\u76F4\u7DDA\u306B\u3088\u308B\u70B9\u96C6\u5408\u306E\

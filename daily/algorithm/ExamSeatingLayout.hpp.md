@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExamSeatingLayout.hpp
 layout: document
-title: "\u6A2A\u30FB\u659C\u3081\u306B\u96A3\u63A5\u3057\u306A\u3044\u5EA7\u5E2D\u914D\
-  \u7F6E\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u6A2A\u30FB\u659C\u3081\u96A3\u63A5\u3092\u7981\u6B62\u3059\u308B\u683C\u5B50\
+  \u6700\u5927\u91CD\u307F\u72EC\u7ACB\u96C6\u5408"
 ---
 
 使える座席と席別の非負価値に対し、真横または斜め隣に同時着席しない制約で価値合計が最大の座席集合を求める。縦に隣り合うことは許す。

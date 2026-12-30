@@ -3,12 +3,13 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/optimization/BoundedILP2.hpp
-    title: "\u6709\u754C 2 \u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B (BoundedILP2)"
+    title: "\u6709\u754C2\u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B\uFF08ILP\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: fast/geometry/RadicalClassifier.hpp
-    title: "\u5E73\u65B9\u6839\u4ED8\u304D\u5236\u7D04\u306E\u4EFB\u610F\u5206\u985E\
-      \u3068\u683C\u5B50\u70B9\u96C6\u7D04"
+    title: "\u6839\u53F7\u4FC2\u6570\u306E\u4E00\u6B21\u4E0D\u7B49\u5F0F\u306B\u3088\
+      \u308B\u683C\u5B50\u70B9\u306E\u5206\u985E\u30FB\u500B\u6570\u30FB\u5EA7\u6A19\
+      \u548C"
   - icon: ':warning:'
     path: tests/radical_classifier.cpp
     title: tests/radical_classifier.cpp
@@ -322,8 +323,8 @@ data:
   verifiedWith: []
 documentation_of: fast/geometry/RadicalGrid.hpp
 layout: document
-title: "\u591A\u5E73\u65B9\u6839\u306E\u4E00\u6B21\u5236\u7D04\u306B\u3088\u308B\u683C\
-  \u5B50\u70B9\u96C6\u7D04"
+title: "\u6839\u53F7\u4FC2\u6570\u306E\u4E00\u6B21\u4E0D\u7B49\u5F0F\u7CFB\u3092\u6E80\
+  \u305F\u3059\u683C\u5B50\u70B9\u306E\u500B\u6570\u30FB\u5EA7\u6A19\u548C"
 ---
 
 <!-- eez:problem-statement -->

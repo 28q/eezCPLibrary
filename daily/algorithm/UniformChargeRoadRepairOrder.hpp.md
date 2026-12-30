@@ -79,8 +79,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformChargeRoadRepairOrder.hpp
 layout: document
-title: "\u9023\u7D50\u5F8C\u306B\u8CC7\u6750\u3092\u5171\u6709\u3067\u304D\u308B\u9053\
-  \u8DEF\u306E\u5FA9\u65E7\u9806"
+title: "\u4F75\u5408\u6642\u306E\u8CC7\u6E90\u5171\u6709\u5236\u7D04\u3092\u6E80\u305F\
+  \u3059\u8FBA\u8FFD\u52A0\u9806\u5E8F"
 ---
 
 ## 問題

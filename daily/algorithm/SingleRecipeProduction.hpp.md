@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleRecipeProduction.hpp
 layout: document
-title: "\u4E0D\u8DB3\u6750\u6599\u3092\u8CB7\u3063\u3066\u4E00\u3064\u306E\u30EC\u30B7\
-  \u30D4\u3092\u6700\u5927\u4F55\u56DE\u4F5C\u308C\u308B\u304B"
+title: "\u6750\u6599\u30D9\u30AF\u30C8\u30EB\u306E\u5B9A\u91CF\u6D88\u8CBB\u3068\u8FFD\
+  \u52A0\u8CFC\u5165\u306B\u3088\u308B\u6700\u5927\u64CD\u4F5C\u56DE\u6570"
 ---
 
 材料別の 1 回分の必要量・初期在庫・購入単価と総予算がある。同じレシピを繰り返す。 作成可能な最大回数を求める。

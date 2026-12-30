@@ -65,9 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TetheredBalloonCeiling.hpp
 layout: document
-title: "\u5730\u9762\u306E\u8907\u6570\u306E\u7DB1\u3067\u3064\u306A\u304C\u308C\u305F\
-  \u6C17\u7403\u306E\u6700\u5927\u9AD8\u5EA6\u3068\u6C34\u5E73\u4F4D\u7F6E\u3092\u6C42\
-  \u3081\u308B"
+title: "\u8907\u6570\u306E\u4E09\u6B21\u5143\u7403\u306E\u5171\u901A\u90E8\u5206\u306B\
+  \u304A\u3051\u308B\u9AD8\u3055\u306E\u6700\u5927\u5024"
 ---
 
 平面上の固定点と綱の長さに対し、どの固定点からの三次元距離も綱の長さ以下となる気球の最大高度とその水平位置を求める。

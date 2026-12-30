@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ChangingTwoListPairSums.hpp
 layout: document
-title: "\u7247\u65B9\u306E\u888B\u306E\u5024\u3092\u66F4\u65B0\u3057\u3001\u4E8C\u888B\
-  \u304B\u3089\u4E00\u54C1\u305A\u3064\u9078\u3093\u3060\u548C\u304C\u6307\u5B9A\u5024\
-  \u306B\u306A\u308B\u5BFE\u6570\u3092\u7B54\u3048\u308B"
+title: "\u7247\u65B9\u306E\u307F\u66F4\u65B0\u53EF\u80FD\u306A\u4E8C\u5217\u306E\u548C\
+  \u6307\u5B9A\u306E\u6DFB\u5B57\u5BFE\u6570"
 ---
 
 第1列は固定し、第2列では添字を指定して値を変更する。各照会では別々の列から一品ずつ取り和を $T$ にする。 現在の入力に対し条件を満たす添字対の総数を返す。

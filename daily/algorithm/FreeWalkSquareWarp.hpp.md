@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FreeWalkSquareWarp.hpp
 layout: document
-title: "\u7121\u6599\u306E\u6B69\u884C\u3068\u8FD1\u508D\u3078\u306E\u30EF\u30FC\u30D7\
-  \u306E\u6700\u5C11\u56DE\u6570"
+title: "\u56DB\u8FD1\u508D\u8CBB\u7528 0\u30FB\u5468\u56F2 5\xD75 \u3078\u306E\u79FB\
+  \u52D5\u8CBB\u7528 1 \u306E\u683C\u5B50\u6700\u77ED\u8DEF"
 ---
 
 壁付き格子の床で四近傍は無料、縦横の座標差がともに2以内の任意の床へは壁を飛び越えて1回でワープできる。終点までの最小ワープ回数を求める。

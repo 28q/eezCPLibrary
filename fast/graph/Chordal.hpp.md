@@ -235,8 +235,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
 documentation_of: fast/graph/Chordal.hpp
 layout: document
-title: "\u5F26\u30B0\u30E9\u30D5\u306E\u8A8D\u8B58\u30FB\u5F69\u8272\u30FB\u91CD\u307F\
-  \u4ED8\u304D\u72EC\u7ACB\u96C6\u5408"
+title: "\u5F26\u30B0\u30E9\u30D5\u306E\u5224\u5B9A\u30FB\u5F69\u8272\u30FB\u6700\u5927\
+  \u30AF\u30EA\u30FC\u30AF\u30FB\u6700\u5927\u91CD\u307F\u72EC\u7ACB\u96C6\u5408"
 ---
 
 長さ 4 以上の誘導閉路（hole）を持たない無向グラフを弦グラフという。弦グラフなら完全消去順・最小彩色・最大クリークを返し、重みを変えた独立集合の照会にも使える。弦グラフでない場合は反例の誘導閉路を返す。

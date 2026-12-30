@@ -83,8 +83,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReciprocalDelayRoute.hpp
 layout: document
-title: "\u5F85\u3064\u3068\u901A\u884C\u6642\u9593\u304C\u77ED\u304F\u306A\u308B\u9053\
-  \u8DEF\u306E\u6700\u65E9\u5230\u7740"
+title: "\u8FBA\u79FB\u52D5\u6642\u9593 c+floor(d/(t+1)) \u306E\u6700\u65E9\u5230\u7740\
+  \u7D4C\u8DEF"
 ---
 
 ## 問題

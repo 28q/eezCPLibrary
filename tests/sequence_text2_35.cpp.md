@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/RankedWordFamiliesAndRhymePlans.hpp
-    title: "\u30E9\u30F3\u8A00\u8A9E\u306E\u62BD\u51FA\u30FB\u8A9E\u9806\u306E\u9078\
-      \u629E\u30FB\u62BC\u97FB\u306E\u7D44\u5408\u305B"
+    title: "\u540C\u5B57\u533A\u9593\u306E\u62BD\u51FA\u30FB\u8F9E\u66F8\u9806\u4F4D\
+      \u30FB\u7D42\u7AEF\u30AF\u30E9\u30B9\u4ED8\u304D\u5217\u6570"
   - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\

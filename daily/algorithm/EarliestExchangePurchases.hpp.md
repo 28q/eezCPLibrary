@@ -88,9 +88,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EarliestExchangePurchases.hpp
 layout: document
-title: "\u65E5\u3005\u306E\u70BA\u66FF\u3068\u901A\u8CA8\u5225\u306E\u5024\u672D\u304B\
-  \u3089\u3001\u4E88\u7B97\u5185\u306B\u6307\u5B9A\u70B9\u6570\u3092\u8CB7\u3048\u308B\
-  \u6700\u521D\u306E\u65E5\u3092\u6C42\u3081\u308B"
+title: "\u6642\u523B\u5225\u306E\u4E8C\u7A2E\u985E\u306E\u63DB\u7B97\u7387\u3067\u500B\
+  \u6570\u30FB\u7DCF\u8CBB\u7528\u5236\u7D04\u3092\u6E80\u305F\u3059\u6700\u521D\u306E\
+  \u6642\u523B"
 ---
 
 各日の通貨別為替レート、各品の通貨と値札が与えられる。各品は一度まで、それまでのどの日でも購入可能である。 指定点数を予算内に買える最初の日と、購入品番号・購入日の組を返す。無理なら解なし。

@@ -182,8 +182,8 @@ data:
   - verify/verify-yosupo-geometry/yosupo-area-of-union-of-rectangles.test.cpp
 documentation_of: fast/geometry/RectangleCoverage.hpp
 layout: document
-title: "\u9577\u65B9\u5F62\u306E\u88AB\u8986\u6DF1\u3055\u5225\u9762\u7A4D\u3068\u5468\
-  \u9577"
+title: "\u8EF8\u5E73\u884C\u9577\u65B9\u5F62\u306E\u88AB\u8986\u500B\u6570\u5225\u306E\
+  \u9762\u7A4D\u30FB\u5468\u9577"
 ---
 
 軸平行長方形について、被覆数がしきい値以上の領域の面積と周長をまとめて求める。最大被覆数と、それを達成する座標も返す。

@@ -47,7 +47,7 @@
   {
     "id": "text-binary-increment-halve-steps",
     "family": "text",
-    "title": "奇数を1増やし偶数を半分にして1まで進める",
+    "title": "奇数 +1・偶数 /2 の反復で1に達する操作回数",
     "problem": "正整数の二進表記に対し、偶数を2で割り奇数に1を加える規則で1に至る手数を求める。",
     "result": "厳密な操作数",
     "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-binary-two-rule-maximum",
     "family": "text",
-    "title": "二つの隣接書換えで最大の二進列を作る",
+    "title": "00→10 と10→01 の反復書換えによる辞書順最大二値列",
     "problem": "二進列に対し、00を10にする操作と10を01にする操作を任意回用いて得られる辞書順最大列を求める。",
     "result": "最大の到達列",
     "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
@@ -77,7 +77,7 @@
   {
     "id": "text-middle-bit-mirror-word",
     "family": "text",
-    "title": "中央1と反転補数で増殖する語の指定ビット",
+    "title": "S→S 1 reverse(not S) の反復による指定位置のビット",
     "problem": "0から始め、現語・1・現語の逆順補数を連結する規則を段階的に適用した語に対し、指定位置のビットを求める。",
     "result": "指定位置が1か",
     "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
@@ -92,8 +92,8 @@
   {
     "id": "text-unequal-digit-halves-game",
     "family": "text",
-    "title": "交互に空欄を埋めて左右の桁和を競う",
-    "problem": "偶数長の十進数字と空欄の列に対し、任意の空欄に0から9を交互に書き、先手が左右の和を異ならせて勝てるか求める。",
+    "title": "十進各桁への交互代入で前半・後半の桁和が異なるゲームの勝敗",
+    "problem": "偶数長の十進数字列の一部が未定である。二人が交互に任意の未定位置へ0,…,9の整数を代入する。前半と後半の桁和が異なれば先手の勝利とするとき、最善プレイの勝敗を判定する。",
     "result": "双方最善時の先手勝敗",
     "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
     "anchor": "text-unequal-digit-halves-game",
@@ -122,7 +122,7 @@
   {
     "id": "text-three-equal-onecount-splits",
     "family": "text",
-    "title": "1の個数をそろえる二進列の三分割",
+    "title": "1の個数が等しい3連続区間への二値列分割数",
     "problem": "二進列に対し、1の個数が等しい3個の非空連続片へ切る方法数を求める。",
     "result": "法1000000007の分割数",
     "path": "daily/string/DecimalAndBinaryWordChanges.hpp",

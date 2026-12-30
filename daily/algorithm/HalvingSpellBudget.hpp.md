@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HalvingSpellBudget.hpp
 layout: document
-title: "\u534A\u6E1B\u88DC\u6B63\u3068\u4E00\u5B9A\u30C0\u30E1\u30FC\u30B8\u3092\u56DE\
-  \u6570\u5185\u3067\u7D44\u307F\u5408\u308F\u305B\u308B"
+title: "\u56DE\u6570\u5236\u9650\u4ED8\u304D\u534A\u6E1B\u5909\u63DB\u3068\u5B9A\u91CF\
+  \u6E1B\u7B97\u306B\u3088\u308B\u6700\u5C11\u64CD\u4F5C\u6570"
 ---
 
 HP を $\lfloor h/2\rfloor+c$ に変える術と、$d$ 減らす術にそれぞれ回数上限がある。HP は 0 で停止する。 HP を 0 にできる最少術数、または不可能を求める。

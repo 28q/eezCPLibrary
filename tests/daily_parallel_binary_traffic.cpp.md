@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/ParallelBinaryTraffic.hpp
-    title: "\u96A3\u63A5\u3059\u308B 10 \u3092\u540C\u6642\u306B 01 \u306B\u3059\u308B\
-      \u6700\u5C0F\u30E9\u30A6\u30F3\u30C9\u6570"
+    title: "\u91CD\u306A\u3089\u306A\u3044\u96A3\u63A510\u306E\u4E00\u658901\u7F6E\
+      \u63DB\u306B\u3088\u308B\u6700\u5C0F\u5909\u63DB\u56DE\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

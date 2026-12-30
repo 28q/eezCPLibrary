@@ -63,11 +63,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NearbyPickupOrFabrication.hpp
 layout: document
-title: "\u96A3\u63A5\u79FB\u52D5\u3068\u65B0\u898F\u914D\u7F6E\u3067\u4E2D\u5FC3\u306B\
-  \u6307\u5B9A\u500B\u6570\u3092\u56DE\u53CE\u3059\u308B"
+title: "\u96A3\u63A5\u4EA4\u63DB\u30680\u21921\u306E\u56DE\u6570\u5236\u7D04\u4ED8\
+  \u304D\u306E K \u500B\u306E1\u306E\u53D6\u5F97\u6700\u5C0F\u8CBB\u7528"
 ---
 
-二値列から一つの回収位置を選ぶ。その位置の1を回収し、隣接交換で既存の1を運ぶか、中心以外の0を1に変える。新規配置の上限の下で計 $K$ 個回収する最少手数を求める。
+二値列の中心位置を一つ選ぶ。隣接交換または中心以外の0→1置換を許し、中心の1を取得する。置換回数の上限付きで計 K 個の1を取得する最少回数を求める。
 
 ## API
 

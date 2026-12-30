@@ -10,8 +10,8 @@ data:
     title: "Burrows\u2013Wheeler\u5909\u63DB\u3068\u9006\u5909\u63DB"
   - icon: ':warning:'
     path: daily/string/ParameterizedMatching.hpp
-    title: "\u8981\u7D20\u306E\u4E00\u5BFE\u4E00\u7F6E\u63DB\u3067\u4E00\u81F4\u3059\
-      \u308B\u90E8\u5206\u5217"
+    title: "\u8A18\u53F7\u306E\u4E00\u5BFE\u4E00\u7F6E\u63DB\u3067\u4E00\u81F4\u3059\
+      \u308B\u9023\u7D9A\u90E8\u5206\u5217\u306E\u7167\u5408"
   - icon: ':warning:'
     path: daily/string/PrefixFunction.hpp
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"

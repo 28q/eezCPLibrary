@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReviewLimitedStorePrice.hpp
 layout: document
-title: "\u60AA\u3044\u8A55\u4FA1\u304C\u4E0A\u9650\u3092\u8D85\u3048\u306A\u3044\u5171\
-  \u901A\u4FA1\u683C\u3067\u58F2\u4E0A\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u95BE\u5024\u5225\u306E\u8CFC\u5165\u6570\u3068\u8CA0\u8A55\u4FA1\u6570\u306E\
+  \u5236\u7D04\u4E0B\u3067\u306E\u4FA1\u683C\xD7\u500B\u6570\u6700\u5927\u5316"
 ---
 
 各客には好意的に買う上限 $a$ と購入自体の上限 $b$ がある。価格が $a$ より大きく $b$ 以下なら、買うが悪い評価を一件残す。 悪い評価の上限を守る最大売上と価格、購入人数、悪い評価数を返す。

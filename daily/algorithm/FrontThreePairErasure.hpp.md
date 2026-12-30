@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FrontThreePairErasure.hpp
 layout: document
-title: "\u5148\u982D\u4E09\u70B9\u306E\u3046\u3061\u4E8C\u70B9\u305A\u3064\u6D88\u3057\
-  \u652F\u6255\u3046\u6700\u5927\u5024\u306E\u5408\u8A08\u3092\u6700\u5C0F\u5316"
+title: "\u5148\u982D3\u9805\u304B\u30892\u9805\u3092\u524A\u9664\u3059\u308B\u6700\
+  \u5927\u5024\u8CBB\u7528\u306E\u6700\u5C0F\u7DCF\u548C"
 ---
 
 先頭三個のうち好きな二個を消し、その大きいほうの値を支払う。残りが二個以下なら残り全部を最大値一回分で消す。列を空にする最小総費用を求める。

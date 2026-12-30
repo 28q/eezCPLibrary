@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoTypeNeighborHappiness.hpp
 layout: document
-title: "\u96A3\u4EBA\u306B\u3088\u308B\u5F97\u70B9\u5909\u5316\u3092\u542B\u3080\u4E8C\
-  \u7A2E\u306E\u4F4F\u4EBA\u306E\u6700\u9069\u914D\u7F6E\u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u7A2E\u985E\u306E\u9802\u70B9\u30E9\u30D9\u30EB\u3068\u96A3\u63A5\u30E9\
+  \u30D9\u30EB\u5BFE\u8A55\u4FA1\u306E\u683C\u5B50\u6700\u5927\u5316"
 ---
 
 空の長方形盤に内向型を高々I人、外向型を高々E人配置する。基礎点は120・40、隣接辺の合計加点は内内−60、内外−10、外外+40とする。総得点の最大を求める。

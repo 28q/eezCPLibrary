@@ -60,11 +60,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FirstExactBloomGap.hpp
 layout: document
-title: "\u4E21\u7AEF\u3060\u3051\u54B2\u3044\u305F\u6307\u5B9A\u5E45\u306E\u9699\u9593\
-  \u304C\u521D\u3081\u3066\u73FE\u308C\u308B\u65E5"
+title: "\u4E21\u7AEF\u304C\u6709\u52B9\u3067\u5185\u90E8 K \u70B9\u304C\u7121\u52B9\
+  \u306A\u533A\u9593\u306E\u521D\u51FA\u6642\u523B"
 ---
 
-毎日、それまで空いていた位置に花が一つ咲く。左右の端が開花済みで、その間にちょうど $K$ 個の未開花位置が連続する組が初めて生じる日を求める。
+毎時刻、それまで無効だった位置を1点有効にする。両端が有効でその間のちょうど K 個の位置がすべて無効である区間の初出時刻を求める。
 
 ## API
 

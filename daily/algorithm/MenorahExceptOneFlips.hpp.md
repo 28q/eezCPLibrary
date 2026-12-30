@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MenorahExceptOneFlips.hpp
 layout: document
-title: "\u70B9\u706F\u3057\u305F\u4E00\u7B87\u6240\u3092\u6B8B\u3057\u3066\u4ED6\u306E\
-  \u5168\u30D3\u30C3\u30C8\u3092\u53CD\u8EE2\u3059\u308B"
+title: "\u50241\u306E\u4E00\u70B9\u3092\u9664\u304F\u5168\u30D3\u30C3\u30C8\u306E\u53CD\
+  \u8EE2\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
 値が 1 の添字を選び、その添字以外の全ビットを反転して P を Q にする。 最小手数の添字列。

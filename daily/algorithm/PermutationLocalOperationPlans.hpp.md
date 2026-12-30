@@ -6,8 +6,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -221,7 +221,7 @@ int main() {
 
 <a id="minimum-exact-k-adjacent-swap-packages"></a>
 
-## ちょうどK回の隣接交換を一手とする最小手数
+## 隣接交換を K 回ずつまとめて行う列変換の最小操作回数
 
 2整数列 A,B と正整数 K が与えられる。1手ごとに必ず K 回の隣接交換（等値も可）を行うとき、A を B に一致させる最少手数を求める。
 
@@ -241,7 +241,7 @@ int main() {
 
 <a id="minimum-paid-adjacent-swaps-with-free-distance-two"></a>
 
-## 距離2交換無料・隣接有料で最小料金
+## 距離2の交換の費用0・隣接交換の費用1での最小変換費用
 
 2置換 A,B が与えられる。距離2の位置交換は無料、隣接位置交換は費用1とするとき、A を B にする最小費用を求める。
 

@@ -62,11 +62,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AdditiveReservationPricing.hpp
 layout: document
-title: "\u5546\u54C1\u4FA1\u5024\u3092\u4E00\u5F8B\u52A0\u3048\u305F\u8CFC\u5165\u4E0A\
-  \u9650\u304B\u3089\u58F2\u4E0A\u6700\u5927\u4FA1\u683C\u3092\u9078\u3076"
+title: "\u5024 c \u52A0\u7B97\u5F8C\u306E\u95BE\u5024 B[i]+c \u3092\u6301\u3064\u4FA1\
+  \u683C\u5225\u53CE\u76CA\u306E\u6700\u5927\u5316"
 ---
 
-客ごとの基礎購入意欲 $B_i$ があり、価値 $c$ の商品には各客が $B_i+c$ まで支払う。商品ごとに単一価格を付けたときの最大売上と価格・購入人数を求める。
+各整数 B[i] と加算量 c が与えられる。価格 p を一つ選び、B[i]+c≥p となる要素の個数に p を掛けた値を最大化する。各 c について最大値と価格・選択数を求める。
 
 ## API
 

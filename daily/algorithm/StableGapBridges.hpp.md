@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StableGapBridges.hpp
 layout: document
-title: "\u88DC\u52A9\u306E\u6570\u3092\u633F\u5165\u3057\u5024\u304C\u9023\u306A\u308B\
-  \u73ED\u6570\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u6574\u6570\u633F\u5165\u3067\u96A3\u63A5\u5DEE D \u4EE5\u4E0B\u306E\u9023\
+  \u7D50\u6210\u5206\u6570\u3092\u6700\u5C0F\u5316"
 ---
 
 整数を昇順に並べ、値の差が $D$ を超える隣り合う品は違う班に置く。好きな整数を高々 $K$ 個挿入してよい。 最少班数と、それを達成するのに埋めるギャップを返す。

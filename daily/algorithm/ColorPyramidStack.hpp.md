@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ColorPyramidStack.hpp
 layout: document
-title: "\u96A3\u308A\u5408\u30462\u8272\u306E\u4E0A\u306B\u8A31\u3055\u308C\u305F\u8272\
-  \u3092\u7A4D\u307F\u4E09\u89D2\u5F62\u3092\u5B8C\u6210\u3055\u305B\u308B"
+title: "\u96A3\u63A5\u4E8C\u5024\u304B\u3089\u4E0A\u6BB5\u306E\u5024\u3092\u6307\u5B9A\
+  \u3059\u308B\u898F\u5247\u3067\u4E09\u89D2\u884C\u5217\u3092\u69CB\u6210"
 ---
 
 下段の色列と許可された3色の三角タイルに対し、隣接する左右2個を土台として上に一個ずつ置き、頂点まで埋められるかを求める。

@@ -57,8 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BinarySeedFloodDistance.hpp
 layout: document
-title: "\u7A2E\u3092\u542B\u3080\u9023\u7D50\u6210\u5206\u306E\u8272\u66FF\u3048\u3067\
-  \u5168\u76E4\u3092\u7D71\u4E00\u3059\u308B"
+title: "\u56FA\u5B9A\u70B9\u3092\u542B\u3080\u540C\u5024\u9023\u7D50\u6210\u5206\u306E\
+  \u53CD\u8EE2\u306B\u3088\u308B\u5168\u76E4\u4E00\u81F4\u306E\u6700\u5C11\u56DE\u6570"
 ---
 
 二値盤で種を一箇所固定し、その時点で種と同色・四近傍連結な全セルを反対色へ変える。盤全体が一つの成分になる最少手数を求める。

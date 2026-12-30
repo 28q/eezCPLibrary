@@ -84,8 +84,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularBeltDispatch.hpp
 layout: document
-title: "\u5186\u5F62\u30D9\u30EB\u30C8\u3092\u56DE\u3057\u3066\u6307\u5B9A\u9806\u306B\
-  \u53D6\u308A\u51FA\u3059"
+title: "\u5FAA\u74B0\u5217\u306E\u56DE\u8EE2\u3068\u524A\u9664\u306B\u3088\u308B\u6307\
+  \u5B9A\u9806\u5217\u306E\u53D6\u5F97"
 ---
 
 ## 問題

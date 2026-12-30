@@ -7,8 +7,8 @@ data:
       \u5236\u7D04\u4ED8\u304D\u7DE8\u96C6"
   - icon: ':warning:'
     path: daily/string/WordPrograms.hpp
-    title: "\u53CD\u5FA9\u8A18\u6CD5\u30FB\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\
-      \u3068\u767A\u8A71\u5217\u306E\u56FA\u5B9A\u64CD\u4F5C"
+    title: "\u53CD\u5FA9\u8868\u8A18\u30FB\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\
+      \u5171\u901A\u5217\u30FB\u30D1\u30BF\u30FC\u30F3\u5206\u5272"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

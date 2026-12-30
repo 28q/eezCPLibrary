@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumWidthLeafSubtreeIntervals.hpp
 layout: document
-title: "\u5168\u3066\u306E\u90E8\u5206\u6728\u3092\u6700\u5C0F\u306E\u5EA7\u6A19\u5E45\
-  \u3067\u533A\u9593\u8868\u793A\u3059\u308B"
+title: "\u5168\u90E8\u5206\u6728\u3092\u6700\u5C0F\u5EA7\u6A19\u5E45\u3067\u8868\u73FE\
+  \u3059\u308B\u533A\u9593\u5272\u5F53"
 ---
 
 ## 問題

@@ -78,8 +78,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LowestThresholdLongStationWalk.hpp
 layout: document
-title: "\u5FC5\u8981\u306A\u99C5\u6570\u3060\u3051\u6B69\u3051\u308B\u6700\u5C11\u306E\
-  \u99C5\u91CD\u307F\u4E0A\u9650"
+title: "\u3061\u3087\u3046\u3069 K \u9802\u70B9\u3092\u8A18\u9332\u3059\u308B\u6B69\
+  \u9053\u306E\u6700\u5927\u9802\u70B9\u91CD\u307F\u6700\u5C0F\u5316"
 ---
 
 ## 問題

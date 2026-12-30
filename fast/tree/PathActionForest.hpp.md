@@ -212,7 +212,8 @@ data:
   - verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp
 documentation_of: fast/tree/PathActionForest.hpp
 layout: document
-title: "\u52D5\u7684\u306A\u68EE\u306E\u4F4D\u7F6E\u4ED8\u304D\u30D1\u30B9\u4F5C\u7528"
+title: "\u52D5\u7684\u68EE\u306E\u30D1\u30B9\u3078\u306E\u4F4D\u7F6E\u4F9D\u5B58\u4F5C\
+  \u7528\u30FB\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04"
 ---
 
 辺を張る・切る操作をしながら、順序付きパスの集約と一括更新を行う。更新を「始点から $$i$$ 番目の頂点に $$a+bi$$ を足す」のように位置依存にできる。パスの向きも指定する。[森の部分木一括作用と集約](https://28q.github.io/eezCPLibrary/fast/tree/TourForest.hpp.html) が扱う成分・辺で区切られた側全体ではなく、ここでは二頂点間のパスだけを対象とする。

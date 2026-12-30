@@ -74,9 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PreparationAndPrebuiltOffers.hpp
 layout: document
-title: "\u5358\u4FA1\u6642\u9593\u306E\u5909\u66F4\u3068\u5B8C\u6210\u54C1\u306E\u5148\
-  \u53D6\u308A\u3092\u4E00\u3064\u305A\u3064\u9078\u3073\u3001\u5FC5\u8981\u306A\u88FD\
-  \u4F5C\u6642\u9593\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u51E6\u7406\u5358\u4FA1\u6642\u9593\u3068\u5FC5\u8981\u500B\u6570\u3092\u4E00\
+  \u5EA6\u305A\u3064\u5909\u66F4\u3059\u308B\u6700\u77ED\u51E6\u7406\u6642\u9593"
 ---
 
 同じ品を $N$ 個製作する。予算を使って、一個あたりの製作時間を変更する券と、完成品を一括で受け取る券をそれぞれ高々一枚購入できる。 必要個数がそろうまでの最小時間と使用した二種類の券番号を返す。

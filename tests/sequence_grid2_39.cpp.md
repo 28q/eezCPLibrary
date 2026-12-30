@@ -25,9 +25,8 @@ data:
       \u4E0B\u306E\u683C\u5B50\u3092\u69CB\u6210\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/OrderedDigitFieldRoute.hpp
-    title: "\u540C\u3058\u756A\u53F7\u304C\u8907\u6570\u3042\u308B\u683C\u5B50\u3067\
-      \u6307\u5B9A\u9806\u306B\u5370\u3092\u8E0F\u3080\u6700\u77ED\u8DDD\u96E2\u3092\
-      \u6C42\u3081\u308B"
+    title: "\u30E9\u30D9\u30EB\u5217\u306E\u9806\u3067\u6307\u5B9A\u30E9\u30D9\u30EB\
+      \u3092\u8A2A\u554F\u3059\u308B\u6700\u77ED\u683C\u5B50\u8DEF"
   - icon: ':warning:'
     path: daily/algorithm/SquareFullSideContactLimit.hpp
     title: "\u540C\u3058\u6B63\u65B9\u5F62\u3092\u91CD\u306D\u305A\u306B\u7F6E\u304F\
@@ -45,9 +44,8 @@ data:
       \u76E4\u3092\u69CB\u6210\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/UpwardActivationGridRoute.hpp
-    title: "\u4EFB\u610F\u9577\u306E\u4E0A\u6607\u3060\u3051\u958B\u59CB\u6599\u304C\
-      \u639B\u304B\u308B\u683C\u5B50\u306E\u6700\u5B89\u7D4C\u8DEF\u3092\u6C42\u3081\
-      \u308B"
+    title: "\u4E0A\u65B9\u5411\u306E\u9023\u7D9A\u79FB\u52D5\u306B\u958B\u59CB\u8CBB\
+      \u7528\u304C\u3042\u308B\u683C\u5B50\u6700\u77ED\u8DEF"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -102,8 +102,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SummitLevelGoodTreePaths.hpp
 layout: document
-title: "\u4E21\u7AEF\u6A19\u9AD8\u3092\u8D8A\u3048\u306A\u3044\u540C\u6A19\u9AD8\u9593\
-  \u306E\u6728\u9053\u306E\u6570"
+title: "\u4E21\u7AEF\u5024\u304C\u7B49\u3057\u304F\u7D4C\u8DEF\u4E0A\u306E\u6700\u5927\
+  \u5024\u304C\u7AEF\u70B9\u5024\u3068\u306A\u308B\u6728\u30D1\u30B9\u6570"
 ---
 
 ## 問題

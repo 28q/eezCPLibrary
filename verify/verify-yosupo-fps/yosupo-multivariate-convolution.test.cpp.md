@@ -6,7 +6,8 @@ data:
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/fps/BoxSeries.hpp
-    title: "\u7BB1\u578B\u6253\u3061\u5207\u308A\u591A\u5909\u6570\u7D1A\u6570"
+    title: "\u591A\u5909\u6570 FPS \u306E\u5909\u6570\u5225\u6253\u3061\u5207\u308A\
+      \u4ED8\u304D\u7A4D\u30FB\u9006\u5143\u30FB\u8EE2\u7F6E"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

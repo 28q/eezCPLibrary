@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleSupplierPackageWaste.hpp
 layout: document
-title: "\u68B1\u5305\u7BB1\u306E\u4ED5\u5165\u308C\u5148\u3092\u4E00\u3064\u9078\u3073\
-  \u7DCF\u4F59\u308A\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u5019\u88DC\u306E\u5BB9\u91CF\u96C6\u5408\u304B\u3089\u4E00\u96C6\u5408\u3092\
+  \u9078\u3076\u6700\u5C0F\u7A7A\u304D\u5BB9\u91CF\u5272\u5F53"
 ---
 
 荷物はそれぞれ箱 1 個を必要とする。指定した一社だけの箱を使い、その会社の各サイズは何個でも使える。 総空き容量最小の仕入先番号と空き容量を返す。

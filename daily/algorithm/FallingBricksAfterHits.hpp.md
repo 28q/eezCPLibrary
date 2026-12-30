@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FallingBricksAfterHits.hpp
 layout: document
-title: "\u6253\u6483\u3054\u3068\u306E\u843D\u4E0B\u30EC\u30F3\u30AC\u6570\u3092\u6C42\
-  \u3081\u308B"
+title: "\u30BB\u30EB\u524A\u9664\u30AF\u30A8\u30EA\u306B\u3088\u308B\u4E0A\u8FBA\u304B\
+  \u3089\u306E\u975E\u9023\u7D50\u5316\u30BB\u30EB\u6570"
 ---
 
 天井（最上段）と上下左右でつながったレンガだけが保持される。安定な初期盤面と打撃位置の列に対し、各打撃で直接取り除いたレンガ以外に何個落ちるか、最後に何が残るかを求める。

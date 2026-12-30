@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctPileDecrementGame.hpp
 layout: document
-title: "\u4E00\u5C71\u30921\u6E1B\u3089\u3057\u305F\u5F8C\u306B\u540C\u3058\u9AD8\u3055\
-  \u304C\u3042\u308B\u3068\u6557\u5317\u3059\u308B\u30B2\u30FC\u30E0\u306E\u52DD\u8005\
-  \u3092\u5224\u5B9A\u3059\u308B"
+title: "\u4E00\u8981\u7D20\u306E\u5358\u4F4D\u6E1B\u7B97\u5F8C\u306B\u91CD\u8907\u5024\
+  \u304C\u3042\u308B\u3068\u6557\u5317\u3059\u308B\u30B2\u30FC\u30E0"
 ---
 
 公開された非負整数の山で、交互に正の山一つから1個取る。取れないか、取った直後に同じ高さの二山があれば手番側の負け。 最適に進めたときに先手が勝つかを返す。

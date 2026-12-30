@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ParallelBinarySearch.hpp
 layout: document
-title: "\u8907\u6570\u306E\u5358\u8ABF\u6761\u4EF6\u304C\u521D\u3081\u3066\u771F\u306B\
-  \u306A\u308B\u6642\u523B"
+title: "\u4E26\u5217\u4E8C\u5206\u63A2\u7D22\uFF08\u5404\u5358\u8ABF\u6761\u4EF6\u304C\
+  \u521D\u3081\u3066\u771F\u306B\u306A\u308B\u6642\u523B\uFF09"
 ---
 
 更新列と、更新の接頭辞に対する単調な条件列が与えられる。各条件が初めて真になるまでに必要な更新数を求める。
@@ -79,5 +79,5 @@ title: "\u8907\u6570\u306E\u5358\u8ABF\u6761\u4EF6\u304C\u521D\u3081\u3066\u771F
 
 ## 計算量
 
-ラウンド数 $O(\log(U+2))$。各回は 1 回のリセット、最大 $U$ 回の更新、最大 $Q$ 回の判定。
+反復回数 $O(\log(U+2))$。各回は 1 回のリセット、最大 $U$ 回の更新、最大 $Q$ 回の判定。
 コールバックを除く計算は各回 $O(Q\log Q)$（中点の収集・整列）、追加領域は $O(Q)$。$Q=1$ なら各回のコールバック外は定数時間。$Q=0$ なら定数時間・領域で終了。

@@ -64,11 +64,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SeededEnergyExpansion.hpp
 layout: document
-title: "\u6B8B\u91CF\u3092\u8CA0\u306B\u305B\u305A\u5DE6\u53F3\u3078\u4E00\u30DE\u30B9\
-  \u305A\u3064\u9818\u57DF\u3092\u5E83\u3052\u308B"
+title: "\u9078\u629E\u533A\u9593\u3092\u96A3\u63A5\u8981\u7D20\u3067\u62E1\u5F35\u3057\
+  \u3066\u9014\u4E2D\u306E\u7D2F\u7A4D\u91CF\u3092\u975E\u8CA0\u306B\u3059\u308B\u53EF\
+  \u5426"
 ---
 
-種点と左右の符号付きエネルギーが与えられる。現在領域に隣接した一要素を吸収し、指定区間全体を得る。 吸収する元添字の列。
+開始点と符号付き整数列が与えられる。現在の選択区間に隣接する要素を1つずつ加え、累積量を非負に保って指定区間全体を選択する。 吸収する元添字の列。
 
 ## API
 

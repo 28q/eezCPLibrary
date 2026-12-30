@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IntervalStationLevelDifferences.hpp
 layout: document
-title: "\u99C5\u306E\u8A31\u5BB9\u6BB5\u4F4D\u304B\u3089\u9053\u8DEF\u5DEE\u306E\u5408\
-  \u8A08\u3092\u6700\u5927\u5316"
+title: "\u6728\u306E\u5404\u9802\u70B9\u306B\u533A\u9593\u5185\u5024\u3092\u5272\u308A\
+  \u5F53\u3066\u308B\u96A3\u63A5\u7D76\u5BFE\u5DEE\u548C\u306E\u6700\u5927\u5316"
 ---
 
 ## 問題

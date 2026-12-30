@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/geometry/BoundedLinearProgram2.hpp
-    title: "\u9589\u533A\u9593\u306E\u7BB1\u3068\u534A\u5E73\u9762\u4E0A\u306E2\u5909\
-      \u6570\u7DDA\u5F62\u8A08\u753B"
+    title: "\u5909\u6570\u306E\u4E0A\u4E0B\u9650\u5236\u7D04\u30FB\u534A\u5E73\u9762\
+      \u5236\u7D04\u4ED8\u304D 2 \u5909\u6570\u7DDA\u5F62\u8A08\u753B"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

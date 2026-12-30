@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CrowdingSeatEquilibrium.hpp
 layout: document
-title: "\u5468\u56F2\u306E\u6DF7\u307F\u5177\u5408\u3067\u4E00\u6589\u306B\u7740\u5E2D\
-  \u30FB\u96E2\u5E2D\u3059\u308B\u5EA7\u5E2D\u76E4\u3092\u5B89\u5B9A\u307E\u3067\u66F4\
-  \u65B0\u3059\u308B"
+title: "\u8FD1\u508D\u5360\u6709\u6570\u306B\u4F9D\u5B58\u3059\u308B\u4E8C\u5024\u540C\
+  \u6642\u66F4\u65B0\u306E\u5B89\u5B9A\u72B6\u614B"
 ---
 
 床・空席・使用中席からなる盤で、周囲8セルに誰もいない空席は埋まり、4席以上埋まった隣接席を持つ使用中席は空く。すべてを同時に更新し、指定回数以内の安定盤を調べる。

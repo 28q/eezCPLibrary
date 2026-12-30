@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RelativeTurnOverrideRoute.hpp
 layout: document
-title: "\u30BB\u30EB\u65E2\u5B9A\u306E\u76F8\u5BFE\u65CB\u56DE\u3092\u4E0A\u66F8\u304D\
-  \u3057\u3066\u30B4\u30FC\u30EB\u3078\u9032\u3080\u6700\u5B89\u7D4C\u8DEF\u3092\u6C42\
-  \u3081\u308B"
+title: "\u30BB\u30EB\u3054\u3068\u306E\u76F8\u5BFE\u65CB\u56DE\u6307\u5B9A\u306E\u6700\
+  \u5C11\u4E0A\u66F8\u304D\u8CBB\u7528\u7D4C\u8DEF"
 ---
 
 各セルには直進・右・反転・左・停止の命令がある。既定なら無料、上書きすると選んだ旋回の費用を支払い、隣へ進む。初期向きと始終点に対して最小費用を求める。

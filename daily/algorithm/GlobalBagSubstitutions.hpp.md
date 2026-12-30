@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GlobalBagSubstitutions.hpp
 layout: document
-title: "\u888B\u306E\u540C\u3058\u5024\u3092\u4E00\u62EC\u3067\u7F6E\u304D\u63DB\u3048\
-  \u7DCF\u548C\u3092\u66F4\u65B0\u3059\u308B"
+title: "\u5024\u306E\u4E00\u62EC\u7F6E\u63DB\u30AF\u30A8\u30EA\u3068\u591A\u91CD\u96C6\
+  \u5408\u306E\u7DCF\u548C"
 ---
 
 非負整数の袋に対し、値 $x$ の品を全て同時に $y$ に変える操作を繰り返す。 操作後の値の総和と、任意の指定値の個数を返す。

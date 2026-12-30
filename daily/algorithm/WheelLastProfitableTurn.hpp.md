@@ -82,8 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WheelLastProfitableTurn.hpp
 layout: document
-title: "\u5F85\u3061\u5BA2\u3092\u8F09\u305B\u308B\u89B3\u89A7\u8ECA\u306E\u5229\u76CA\
-  \u304C\u6700\u5927\u306B\u306A\u308B\u904B\u8EE2\u56DE\u6570"
+title: "\u6709\u9650\u5BB9\u91CF\u306EFIFO\u51E6\u7406\u3067\u7D2F\u7A4D\u5229\u5F97\
+  \u6700\u5927\u306E\u505C\u6B62\u6642\u523B"
 ---
 
 ## 問題

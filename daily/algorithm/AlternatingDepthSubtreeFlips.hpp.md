@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingDepthSubtreeFlips.hpp
 layout: document
-title: "\u5076\u6570\u8DDD\u96E2\u306E\u5B50\u5B6B\u53CD\u8EE2\u3067\u76EE\u6A19\u306E\
-  \u6728\u3078"
+title: "\u5076\u6570\u8DDD\u96E2\u306E\u5B50\u5B6B\u306E\u4E00\u62EC\u53CD\u8EE2\u306B\
+  \u3088\u308B\u4E8C\u5024\u9802\u70B9\u5217\u5909\u63DB"
 ---
 
 ## 問題

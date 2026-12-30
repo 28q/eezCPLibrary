@@ -79,8 +79,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IncreasingTimeAndFareItinerary.hpp
 layout: document
-title: "\u767B\u5834\u9806\u3068\u904B\u8CC3\u306E\u4E21\u65B9\u304C\u5897\u3048\u308B\
-  \u6700\u9577\u884C\u7A0B"
+title: "\u8FBA\u306E\u5165\u529B\u9806\u3068\u91CD\u307F\u304C\u3068\u3082\u306B\u72ED\
+  \u7FA9\u5897\u52A0\u3059\u308B\u6700\u9577\u7D4C\u8DEF"
 ---
 
 ## 問題

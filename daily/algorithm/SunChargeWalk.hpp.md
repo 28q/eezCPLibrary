@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SunChargeWalk.hpp
 layout: document
-title: "\u6674\u5929\u533A\u9593\u3067\u84C4\u96FB\u6C60\u3092\u5145\u96FB\u3057\u306A\
-  \u304C\u3089\u6B69\u304F"
+title: "\u4E8C\u7A2E\u985E\u306E\u6B8B\u91CF\u3068\u6761\u4EF6\u4ED8\u304D\u7247\u5074\
+  \u56DE\u5FA9\u306B\u3088\u308B\u6700\u5927\u79FB\u52D5\u9577"
 ---
 
 ## 問題

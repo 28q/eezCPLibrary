@@ -15,7 +15,7 @@
   {
     "id": "bag-quantity-dependent-basket",
     "family": "multiset",
-    "title": "購入個数に応じて品ごとに異なる上乗せがある市場で最多品数と最小代金を求める",
+    "title": "選択数 k に依存する費用 a_i+k b_i の予算内最大部分集合",
     "problem": "各品は一つまで買え、$k$ 品買うと品 $i$ の価格は $a_i+k b_i$ になる。基礎額と上乗せ係数は非負。予算を超えない。",
     "result": "買える最大品数、その品数での最小代金、選んだ添字を返す",
     "path": "daily/algorithm/QuantityDependentBasket.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-whole-pizza-taste-allocation",
     "family": "multiset",
-    "title": "丸ごとでしか発注できない二種類の食事を最少個数に抑えた上で満足度を最大化する",
+    "title": "一括サイズ単位で二種類の資源を用意する最少個数下の線形利得最大化",
     "problem": "各人に必要な食数と二種類それぞれの一食の価値がある。どちらも一箱 $S$ 食入りで、箱ごとに一種類。各人の割当は種類間で分けられる。",
     "result": "最低箱数を購入する条件での最大価値、種類別箱数と各人の第一種類の割当量を返す",
     "path": "daily/algorithm/WholePizzaTasteAllocation.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-two-day-consecutive-study",
     "family": "multiset",
-    "title": "1時間・2時間・3時間…の異なる教材を二日の予算で最多数選ぶ",
+    "title": "正整数 1,2,… の二容量への重複なし最大個数割当",
     "problem": "教材 $i$ は正整数 $i$ 時間を要し、一冊を二日に分けることはできない。二日それぞれの時間上限が与えられる。",
     "result": "読める最大冊数を達成する、重複しない二日分の教材番号を返す",
     "path": "daily/algorithm/TwoDayConsecutiveStudy.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-shared-charger-survival",
     "family": "multiset",
-    "title": "毎分一台だけ補充できる電源で、全端末が観測時刻まで動く最小出力を求める",
+    "title": "全成分が一定量減算され毎時刻一成分を加算できる非負性の最小加算量",
     "problem": "各端末は初期充電と毎分消費量を持つ。毎分、全端末が電力を消費する前に、選んだ高々一台へ固定量だけ補充できる。指定回数の消費直後まで全端末の残量を非負にする。",
     "result": "実現可能な最小の一回補充量を返し、出力をいくら上げても不可能なら解なし",
     "path": "daily/algorithm/SharedChargerSurvival.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-one-step-occupied-houses",
     "family": "multiset",
-    "title": "各人を直線上で一歩まで動かして、使う家の数の最小と最大を求める",
+    "title": "整数点の ±1 移動で異なる座標の個数を最小・最大化",
     "problem": "各人は整数座標の家に住み、独立に左隣・元の家・右隣から移転先を選ぶ。人数に制限はない。",
     "result": "少なくとも一人住む家の最小数と最大数を返す",
     "path": "daily/algorithm/OneStepOccupiedHouses.hpp",

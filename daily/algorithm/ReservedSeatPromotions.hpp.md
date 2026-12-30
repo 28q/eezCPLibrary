@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReservedSeatPromotions.hpp
 layout: document
-title: "\u5E0C\u671B\u5E2D\u4ED8\u304D\u306E\u5238\u3092\u904B\u884C\u56DE\u306B\u5206\
-  \u3051\u3001\u5FC5\u8981\u56DE\u6570\u3068\u524D\u5E2D\u3078\u306E\u6607\u683C\u6570\
-  \u3092\u9806\u306B\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u4E8C\u3064\u306E\u8B58\u5225\u5B50\u306E\u91CD\u8907\u7981\u6B62\u3068\u6DFB\
+  \u5B57\u4E0A\u9650\u4ED8\u304D\u5272\u5F53\u306E\u6700\u5C11\u5206\u5272\u6570"
 ---
 
 各券に顧客と希望席番号がある。一回の運行に各顧客・各席は一度まで。希望席か、それより小さい番号の席を使え、後者なら昇格一件と数える。 全券を使うための最少運行回数と、その回数における最少昇格数を返す。

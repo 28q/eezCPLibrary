@@ -94,11 +94,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NeighborSplashReduction.hpp
 layout: document
-title: "\u4E2D\u5FC3\u3068\u4E21\u96A3\u306B\u7BC4\u56F2\u30C0\u30E1\u30FC\u30B8\u3092\
-  \u4E0E\u3048\u3066\u6307\u5B9A\u5024\u307E\u3067\u4E0B\u3052\u308B"
+title: "\u4E2D\u5FC3\u3092 A\u30FB\u4E21\u96A3\u3092 B \u3060\u3051\u6E1B\u7B97\u3059\
+  \u308B\u76EE\u6A19\u5024\u4ED8\u304D\u5217\u5909\u63DB"
 ---
 
-許可された中心に一手を使い、中心を A、両隣を B だけ減らす。ただし各点はそれぞれの指定目標値で止まる。 最小手数と、各中心を選ぶ回数。
+許可された中心添字を選び、中心を A、存在する両隣を B だけ減らす。ただし各点の減算結果は指定目標値を下限として切り詰める。 最小手数と、各中心を選ぶ回数。
 
 ## API
 

@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BudgetRoundRobinPlacement.hpp
 layout: document
-title: "\u76F8\u624B\u9593\u306E\u52DD\u6557\u306F\u756A\u53F7\u9806\u3067\u6C7A\u307E\
-  \u308B\u7DCF\u5F53\u305F\u308A\u6226\u3067\u3001\u7DF4\u7FD2\u4E88\u7B97\u5185\u306E\
-  \u6700\u9AD8\u9806\u4F4D\u3092\u6C42\u3081\u308B"
+title: "\u6BD4\u8F03\u52DD\u6557\u3092\u4E88\u7B97\u5185\u3067\u5909\u66F4\u3057\u305F\
+  \u7DCF\u5F53\u305F\u308A\u9806\u4F4D\u306E\u6700\u5C0F\u5316"
 ---
 
 番号が大きい相手は小さい相手に必ず勝つ。自分は相手ごとの費用を払えばその試合に勝ち、払わなければ負ける。順位は勝数が自分より多い人数+1。 予算で達成できる最良順位と、勝つ相手の添字を返す。

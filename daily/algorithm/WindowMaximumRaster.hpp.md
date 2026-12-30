@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WindowMaximumRaster.hpp
 layout: document
-title: "\u5168\u3066\u306E\u56FA\u5B9A\u5BF8\u6CD5\u306E\u7A93\u306B\u5BFE\u3059\u308B\
-  \u6700\u5927\u5024\u76E4\u3068\u7DCF\u548C"
+title: "\u56FA\u5B9A\u30B5\u30A4\u30BA\u77E9\u5F62\u306E\u4E8C\u6B21\u5143\u30B9\u30E9\
+  \u30A4\u30C9\u6700\u5927\u5024"
 ---
 
 整数盤と窓の高さ・幅に対し、窓を全ての有効な左上位置へ平行移動したときの最大値を並べた盤と、それらの総和を求める。

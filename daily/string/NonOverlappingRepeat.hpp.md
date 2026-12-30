@@ -150,8 +150,8 @@ data:
   verifiedWith: []
 documentation_of: daily/string/NonOverlappingRepeat.hpp
 layout: document
-title: "\u91CD\u306A\u3089\u306A\u3044\u6700\u9577\u306E\u7E70\u308A\u8FD4\u3057\u90E8\
-  \u5206\u5217"
+title: "\u91CD\u306A\u3089\u306A\u3044\u6700\u9577\u7E70\u308A\u8FD4\u3057\u9023\u7D9A\
+  \u90E8\u5206\u5217"
 ---
 
 ## 問題

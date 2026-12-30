@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalancedBagNesting.hpp
 layout: document
-title: "\u5927\u304D\u3055\u304C\u53B3\u5BC6\u306B\u5897\u3048\u308B\u5165\u308C\u5B50\
-  \u306B\u3057\u3066\u5916\u888B\u6570\u3092\u6700\u5C11\u306B\u3057\u3001\u6B21\u306B\
-  \u6700\u5927\u6DF1\u3055\u3092\u6700\u5C11\u306B\u3059\u308B"
+title: "\u72ED\u7FA9\u5358\u8ABF\u5897\u52A0\u5217\u3078\u306E\u5206\u5272\u6570\u3068\
+  \u6700\u5927\u5217\u9577\u306E\u8F9E\u66F8\u9806\u6700\u5C0F\u5316"
 ---
 
 大きさが一つの整数で表される袋を全て使い、同じ大きさを重ねずに小さい袋を大きい袋に順に入れる。 第一に外袋数、第二に最深の入れ子の長さを最小化する分割を元添字で返す。

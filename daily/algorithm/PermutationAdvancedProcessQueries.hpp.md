@@ -6,16 +6,16 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/PermutationWeightedCounting.hpp
-    title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
-      \u4E26\u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
+    title: "\u90E8\u5206\u7F6E\u63DB\u306E\u88DC\u5B8C\u30FB\u5B89\u5B9A\u30BD\u30FC\
+      \u30C8\u64CD\u4F5C\u5217\u30FB\u8EE2\u5012\u6570\u96C6\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -26,8 +26,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdversarialPaths.hpp
-    title: "\u6642\u7CFB\u5217\u76EE\u6A19\u7F6E\u63DB\u30FB\u6575\u5BFE\u7684\u4E26\
-      \u3079\u66FF\u3048\u30FB\u4E21\u7AEF\u8EE2\u9001"
+    title: "\u6642\u7CFB\u5217\u7F6E\u63DB\u306E\u5831\u916C\u6700\u5927\u5316\u30FB\
+      GCD\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FBLIS\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstrainedConstructs.hpp
     title: "\u6307\u5B9A\u6761\u4EF6\u304B\u3089\u306E\u7F6E\u63DB\u69CB\u6210\u30FB\
@@ -247,8 +247,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationAdvancedProcessQueries.hpp
 layout: document
-title: "\u9806\u5217\u64CD\u4F5C\u306E\u9006\u50CF\u30FB\u6700\u9069\u533A\u9593\u5206\
-  \u5272\u30FB\u52D5\u7684\u6570\u3048\u4E0A\u3052"
+title: "\u9806\u5217\u306E\u64CD\u4F5C\u9006\u50CF\u6570\u30FB\u533A\u9593\u4E26\u3079\
+  \u66FF\u3048\u30FB\u6BD4\u8F03\u4EA4\u63DB\u6570\u3048\u4E0A\u3052"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -268,7 +268,7 @@ int main() {
 
 <a id="count-cyclic-sliding-window-sort-preimages"></a>
 
-## 巡回窓ソート後の順列の逆像数
+## 円環上の固定長区間ソートを K 回行った結果の逆像数
 
 長さ N の置換に対して、開始位置 0,1,… を円環上で進めながら幅 M の連続窓を昇順ソートする操作を K 回行う。到達先 Q を指定し、元の置換の個数を求める。
 
@@ -288,7 +288,7 @@ int main() {
 
 <a id="minimum-swaps-across-only-correct-positions"></a>
 
-## 内側がすべて正位置の2項交換で整列
+## 内側がすべて固定点である添字対の交換による最小整列費用
 
 置換 P に対し、i<j の厳密な内側の全位置 k で P[k]=k が成立する場合だけ i,j を交換できる。昇順整列に要する最小手数、最小距離費用（各交換 j−i）、および両方を達成する交換列を求める。
 
@@ -298,7 +298,7 @@ int main() {
 
 <a id="least-worst-permutation-block-division"></a>
 
-## 相手が最大化する区間再配置の辞書順最小化
+## K 区間に分割した後のブロック順の辞書順最大値を最小化
 
 置換 P を K 個の非空連続区間に分割する。相手は区間の順序を自由に変更して連結列を辞書順最大化する。その最悪結果を辞書順最小にする分割を求める。
 
@@ -308,7 +308,7 @@ int main() {
 
 <a id="maximum-rearranged-adjacent-xor-pyramid"></a>
 
-## 毎段自由に並べ替える隣接 XOR 三角形の最大値
+## 任意並べ替えと隣接 XOR 縮約を交互に行う最終値最大化
 
 非負64ビット列 A（N≥2）に対して、任意に並べ替えた後で隣接2項の XOR からなる長さ1短い列へ同時に置き換える。残り1項まで繰り返したときの最大値を求める。
 

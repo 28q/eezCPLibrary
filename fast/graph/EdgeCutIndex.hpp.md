@@ -220,7 +220,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
 documentation_of: fast/graph/EdgeCutIndex.hpp
 layout: document
-title: "\u4E8C\u8FBA\u6545\u969C\u7D22\u5F15\u3068\u4E09\u8FBA\u9023\u7D50\u6210\u5206"
+title: "\u9AD8\u30052\u8FBA\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027\u30FB\u4E09\u8FBA\
+  \u9023\u7D50\u6210\u5206"
 ---
 
 静的な無向多重グラフを前処理し、二辺以下の独立な削除後の連結性と成分数を求める。橋と極小二辺カットも求められる。元のグラフは非連結でもよく、ループはカットに寄与せず、平行辺は入力 ID で区別する。

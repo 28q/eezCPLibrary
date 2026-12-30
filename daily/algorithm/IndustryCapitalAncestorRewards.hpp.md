@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IndustryCapitalAncestorRewards.hpp
 layout: document
-title: "\u7523\u696D\u99C5\u304B\u3089\u9996\u90FD\u307E\u3067\u306B\u901A\u308B\u89B3\
-  \u5149\u99C5\u6570\u306E\u6700\u5927\u5316"
+title: "K \u9802\u70B9\u9078\u629E\u3067\u975E\u9078\u629E\u7956\u5148\u6570\u306E\
+  \u9078\u629E\u9802\u70B9\u5225\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 ## 問題

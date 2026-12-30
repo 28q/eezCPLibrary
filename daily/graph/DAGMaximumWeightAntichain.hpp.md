@@ -11,8 +11,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/string/WordCatalogAndIntervals.hpp
-    title: "\u91CD\u307F\u4ED8\u304D\u8A9E\u9078\u629E\u3068\u7DE8\u96C6\u5F8C\u306E\
-      \u533A\u9593\u5224\u5B9A"
+    title: "\u91CD\u307F\u4ED8\u304D\u6587\u5B57\u5217\u9078\u629E\u3068\u7DE8\u96C6\
+      \u30FB\u533A\u9593\u5224\u5B9A"
   - icon: ':warning:'
     path: tests/daily_dag_maximum_weight_antichain.cpp
     title: tests/daily_dag_maximum_weight_antichain.cpp

@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CollinearResonanceMarks.hpp
 layout: document
-title: "\u540C\u3058\u8A18\u53F7\u306E\u4E8C\u70B9\u3092\u4E00\u9593\u9694\u3060\u3051\
-  \u5916\u633F\u3057\u305F\u5171\u9CF4\u4F4D\u7F6E\u3092\u6C42\u3081\u308B"
+title: "\u540C\u5024\u30E9\u30D9\u30EB\u306E\u70B9\u5BFE\u304B\u3089\u7B49\u5DEE\u5916\
+  \u633F\u3057\u305F\u683C\u5B50\u70B9\u96C6\u5408"
 ---
 
 同じ記号を持つセルの組P,Qごとに、PとQを結ぶ間隔をそのまま外側へ延長して2P−Q、2Q−Pを印とする。盤内で少なくとも一つの組の印となるセル集合を求める。

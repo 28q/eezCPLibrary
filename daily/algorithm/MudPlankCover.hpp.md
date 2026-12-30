@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MudPlankCover.hpp
 layout: document
-title: "\u6CE5\u3060\u3051\u3092\u8986\u3046\u677F\u306E\u6700\u5C0F\u679A\u6570\u3092\
-  \u6C42\u3081\u308B"
+title: "\u4E8C\u50241\u30BB\u30EB\u3092\u8986\u3046\u6700\u5C11\u6C34\u5E73\u30FB\u5782\
+  \u76F4\u533A\u9593\u6570"
 ---
 
 二値盤面に対し、1 のセルだけを通る水平または垂直な直線状の板を置き、すべての 1 を覆う最少枚数を求める。板同士は交差してよい。

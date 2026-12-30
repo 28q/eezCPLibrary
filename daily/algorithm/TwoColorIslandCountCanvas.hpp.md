@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoColorIslandCountCanvas.hpp
 layout: document
-title: "\u4E8C\u8272\u306E\u5CF6\u306E\u500B\u6570\u3092\u6307\u5B9A\u3057\u305F\u76E4\
-  \u9762\u69CB\u6210"
+title: "\u4E8C\u5024\u3054\u3068\u306E\u56DB\u9023\u7D50\u6210\u5206\u6570\u3092\u6307\
+  \u5B9A\u3057\u305F\u683C\u5B50\u69CB\u6210"
 ---
 
 正整数 $A,B$ と幅 $W$ に対し、白の四近傍連結成分がちょうど $A$ 個、黒がちょうど $B$ 個の盤を構成する。

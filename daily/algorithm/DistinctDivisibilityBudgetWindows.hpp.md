@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctDivisibilityBudgetWindows.hpp
 layout: document
-title: "\u500D\u6570\u306E\u500B\u6570\u304C\u5236\u9650\u5185\u306B\u3042\u308B\u7570\
-  \u306A\u308B\u9023\u7D9A\u5024\u5217\u3092\u6570\u3048\u308B"
+title: "P \u306E\u500D\u6570\u3092\u9AD8\u3005 K \u9805\u542B\u3080\u76F8\u7570\u306A\
+  \u308B\u9023\u7D9A\u90E8\u5206\u5217\u306E\u500B\u6570"
 ---
 
 整数列、正の除数 $P$ と個数上限 $K$ に対し、$P$ の倍数を高々 $K$ 個含む非空連続部分列を値列の重複を除いて数える。

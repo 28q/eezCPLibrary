@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordRepairsAndWeights.hpp
-    title: "\u6587\u5B57\u30AF\u30E9\u30B9\u306E\u7F6E\u63DB\u3068\u5236\u7D04\u3064\
-      \u304D\u7DB4\u308A"
+    title: "\u6587\u5B57\u7A2E\u306E\u5236\u7D04\u4ED8\u304D\u7F6E\u63DB\u30FB\u30CF\
+      \u30DF\u30F3\u30B0\u8DDD\u96E2\u306E\u6700\u9069\u5316"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

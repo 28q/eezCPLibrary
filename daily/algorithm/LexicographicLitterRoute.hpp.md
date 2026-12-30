@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LexicographicLitterRoute.hpp
 layout: document
-title: "\u3054\u307F\u3092\u8E0F\u3080\u56DE\u6570\u3068\u305D\u306E\u96A3\u3092\u6B69\
-  \u304F\u56DE\u6570\u3092\u8F9E\u66F8\u9806\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u6307\u5B9A\u30BB\u30EB\u306E\u901A\u904E\u6570\u3068\u305D\u306E\u96A3\u63A5\
+  \u30BB\u30EB\u306E\u901A\u904E\u6570\u306E\u8F9E\u66F8\u9806\u6700\u77ED\u8DEF"
 ---
 
 清潔な床・ごみ・壁からなる盤と始点・終点に対し、四近傍路で踏むごみ数をまず最小化し、同数ならごみの隣にある清潔な床の通過数を最小化する。両端は数えない。

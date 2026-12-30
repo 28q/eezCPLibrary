@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: daily/fps/ConsecutiveSampleShift.hpp
-    title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
-      \u52D5"
+    title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\uFF08\u8A55\
+      \u4FA1\u5024\uFF09\u306E\u5E73\u884C\u79FB\u52D5"
   - icon: ':warning:'
     path: daily/fps/DividedPowerSeries.hpp
     title: "\u5206\u5272\u51AA\u57FA\u5E95\u306E\u7D1A\u6570\u6F14\u7B97"

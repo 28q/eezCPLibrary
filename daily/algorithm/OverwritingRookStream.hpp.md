@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OverwritingRookStream.hpp
 layout: document
-title: "\u540C\u884C\u30FB\u540C\u5217\u306E\u99D2\u3092\u8FFD\u3044\u51FA\u3059\u30EB\
-  \u30FC\u30AF\u914D\u7F6E\u5217\u3092\u51E6\u7406\u3059\u308B"
+title: "\u884C\u30FB\u5217\u306B\u9AD8\u3005\u4E00\u8981\u7D20\u3092\u4FDD\u3064\u70B9\
+  \u633F\u5165\u30FB\u7AF6\u5408\u70B9\u524A\u9664\u306E\u500B\u6570\u7BA1\u7406"
 ---
 
 空盤に駒を順に置く。置く直前にその行と列にいた駒をすべて除く。各時点で残る駒数と最終配置を求める。

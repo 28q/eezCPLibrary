@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PerishableLotConsumption.hpp
 layout: document
-title: "\u5931\u52B9\u6642\u523B\u306E\u9055\u3046\u5165\u8377\u30ED\u30C3\u30C8\u3092\
-  \u65E5\u3005\u3067\u304D\u308B\u3060\u3051\u6D88\u8CBB\u3059\u308B"
+title: "\u4F7F\u7528\u53EF\u80FD\u533A\u9593\u4ED8\u304D\u306E\u5358\u4F4D\u30BF\u30B9\
+  \u30AF\u306E\u6700\u5927\u5B9F\u884C\u6570"
 ---
 
 各ロットには入荷日 $s$、失効日 $e$、個数がある。利用日は $s\le d<e$ で、全ロット合計で 1 日に 1 個まで消費できる。 消費可能な最大個数を、日付ごとの配列に展開せず求める。

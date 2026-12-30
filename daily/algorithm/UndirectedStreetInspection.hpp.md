@@ -168,8 +168,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UndirectedStreetInspection.hpp
 layout: document
-title: "\u3059\u3079\u3066\u306E\u9053\u8DEF\u3092\u5DE1\u56DE\u3057\u3066\u6307\u5B9A\
-  \u306E\u7D42\u70B9\u306B\u7740\u304F"
+title: "\u6307\u5B9A\u59CB\u70B9\u7D42\u70B9\u306E\u5168\u8FBA\u5DE1\u56DE\u6700\u77ED\
+  \u8DEF\uFF08\u4E2D\u56FD\u4EBA\u90F5\u4FBF\u914D\u9054\u554F\u984C\uFF09"
 ---
 
 ## 問題

@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreePathReorientation.hpp
 layout: document
-title: "\u6709\u5411\u8DEF\u306E\u53CD\u8EE2\u3067\u6728\u306E\u8FBA\u306E\u5411\u304D\
-  \u3092\u76F4\u3059"
+title: "\u6709\u5411\u6728\u306E\u30D1\u30B9\u5168\u8FBA\u53CD\u8EE2\u306B\u3088\u308B\
+  \u8FBA\u5411\u304D\u5909\u63DB"
 ---
 
 ## 問題

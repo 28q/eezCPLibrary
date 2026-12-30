@@ -70,12 +70,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BoundedTeamWidths.hpp
 layout: document
-title: "\u4EBA\u6570\u306B\u4E0A\u4E0B\u9650\u306E\u3042\u308B\u73ED\u3067\u6700\u5927\
-  \u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u306E\u5408\u8A08\u3092\u6700\u5C0F\u5316\
-  \u3059\u308B"
+title: "\u30B5\u30A4\u30BA\u306B\u4E0A\u4E0B\u9650\u306E\u3042\u308B\u5206\u5272\u3067\
+  \u5404\u7D44\u306E\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u306E\u7DCF\
+  \u548C\u3092\u6700\u5C0F\u5316"
 ---
 
-技能値つきの全員を、各班が $L$ 人以上 $U$ 人以下になるように分ける。各班の費用は技能の最大値と最小値の差。 最小総費用とその班分けを求める。
+全要素をサイズが $L$ 以上 $U$ 以下の組に分ける。各組の費用は最大値と最小値の差。 最小総費用と要素の分割を求める。
 
 ## API
 

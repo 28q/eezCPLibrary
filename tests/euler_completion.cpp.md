@@ -7,7 +7,8 @@ data:
       \u88DC\u5B8C\u6570"
   - icon: ':heavy_check_mark:'
     path: fast/linear-algebra/MinorIndex.hpp
-    title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
+    title: "\u884C\u30FB\u5217\u524A\u9664\u307E\u305F\u306F\u6210\u5206\u52A0\u7B97\
+      \u5F8C\u306E\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

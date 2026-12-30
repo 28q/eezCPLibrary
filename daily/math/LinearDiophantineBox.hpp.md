@@ -8,8 +8,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/ThreeNoteExactCount.hpp
-    title: "\u4E09\u7A2E\u985E\u306E\u984D\u9762\u3067\u7DCF\u984D\u3068\u5408\u8A08\
-      \u679A\u6570\u3092\u540C\u6642\u306B\u5408\u308F\u305B\u308B"
+    title: "\u4E09\u7A2E\u985E\u306E\u6574\u6570\u4FC2\u6570\u306E\u975E\u8CA0\u6574\
+      \u6570\u89E3\uFF08\u5909\u6570\u306E\u7DCF\u548C\u3082\u6307\u5B9A\uFF09"
   - icon: ':warning:'
     path: tests/daily_series_and_factorization.cpp
     title: tests/daily_series_and_factorization.cpp

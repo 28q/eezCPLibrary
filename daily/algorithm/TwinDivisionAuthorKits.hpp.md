@@ -44,9 +44,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwinDivisionAuthorKits.hpp
 layout: document
-title: "\u4F5C\u8005\u3054\u3068\u306E\u4E09\u96E3\u5EA6\u5728\u5EAB\u304B\u3089\u3001\
-  \u4E8C\u90E8\u9580\u30BB\u30C3\u30C8\u3092\u6700\u5927\u3067\u4F55\u7D44\u4F5C\u308C\
-  \u308B\u304B\u6C42\u3081\u308B"
+title: "\u30E9\u30D9\u30EB\u5225\u306E\u4E09\u6210\u5206\u983B\u5EA6\u304B\u3089\u4E8C\
+  \u7A2E\u985E\u306E\u6D88\u8CBB\u898F\u5247\u3092\u540C\u6570\u5B9F\u884C\u3059\u308B\
+  \u6700\u5927\u56DE\u6570"
 ---
 
 上位部門用に同一作者の難・中を一個ずつ、下位部門用に同一作者の中・易を一個ずつ消費する。二部門間の作者は異なってよい。 両部門が一つずつそろう開催回数の最大値を返す。

@@ -22,12 +22,12 @@ data:
       \u6570\u3048\u4E0A\u3052\u7D71\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdvancedProcessQueries.hpp
-    title: "\u9806\u5217\u64CD\u4F5C\u306E\u9006\u50CF\u30FB\u6700\u9069\u533A\u9593\
-      \u5206\u5272\u30FB\u52D5\u7684\u6570\u3048\u4E0A\u3052"
+    title: "\u9806\u5217\u306E\u64CD\u4F5C\u9006\u50CF\u6570\u30FB\u533A\u9593\u4E26\
+      \u3079\u66FF\u3048\u30FB\u6BD4\u8F03\u4EA4\u63DB\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdversarialPaths.hpp
-    title: "\u6642\u7CFB\u5217\u76EE\u6A19\u7F6E\u63DB\u30FB\u6575\u5BFE\u7684\u4E26\
-      \u3079\u66FF\u3048\u30FB\u4E21\u7AEF\u8EE2\u9001"
+    title: "\u6642\u7CFB\u5217\u7F6E\u63DB\u306E\u5831\u916C\u6700\u5927\u5316\u30FB\
+      GCD\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FBLIS\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/algorithm/PermutationClassicConstructs.hpp
     title: "\u57FA\u672C\u69CB\u6210\u30FB\u7F6E\u63DB\u9806\u4F4D\u30FB\u56FA\u5B9A\
@@ -42,15 +42,17 @@ data:
       \u30D7\u6700\u77ED\u30FB\u671F\u5F85\u7D71\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstrainedSortingCosts.hpp
-    title: "\u30DE\u30FC\u30AB\u30FC\u5236\u7D04\u30FB\u5024\u533A\u5206\u30FB\u63A5\
-      \u982D\u8F9E\u63A5\u5C3E\u8F9E\u30BD\u30FC\u30C8\u8CBB\u7528"
+    title: "\u96A3\u63A5\u30DE\u30FC\u30AB\u30FC\u4ED8\u304D\u518D\u633F\u5165\u30FB\
+      \u4E8C\u7FA4\u306E\u5024\u5206\u96E2\u30FB\u533A\u9593\u30BD\u30FC\u30C8\u8CBB\
+      \u7528"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstraintCompletion.hpp
     title: "\u7F6E\u63DB\u306E\u5408\u540C\u30FB\u53EF\u63DB\u5236\u7D04\u3068\u7279\
       \u6B8A\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstraintCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
+    title: "\u63A5\u982D\u8F9E\u5236\u7D04\u4ED8\u304D\u9806\u5217\u306E\u500B\u6570\
+      \u30FB\u8EE2\u5012\u6570\u96C6\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationDynamicSortability.hpp
     title: "\u52D5\u7684\u6DFB\u5B57\u5236\u7D04\u30FB\u5270\u4F59\u5236\u7D04\u306B\
@@ -81,8 +83,8 @@ data:
       \u671F\u5F85\u5024\u30FB\u5C55\u958B\u5217\u96C6\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRankAndMergePlans.hpp
-    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\
-      \u306B\u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
+    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u4E8C\u5217\u306E\u30DE\u30FC\u30B8\u30FB\
+      \u9806\u5217\u306E\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/algorithm/PermutationSearchAndRankCounts.hpp
     title: "\u4E8C\u5206\u63A2\u7D22\u4E00\u4EA4\u63DB\u30FB\u63A5\u982D\u30D0\u30D6\
@@ -97,8 +99,8 @@ data:
       \u30FB\u7F6E\u63DB\u30B2\u30FC\u30E0"
   - icon: ':warning:'
     path: daily/algorithm/PermutationWeightedCounting.hpp
-    title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
-      \u4E26\u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
+    title: "\u90E8\u5206\u7F6E\u63DB\u306E\u88DC\u5B8C\u30FB\u5B89\u5B9A\u30BD\u30FC\
+      \u30C8\u64CD\u4F5C\u5217\u30FB\u8EE2\u5012\u6570\u96C6\u8A08"
   - icon: ':warning:'
     path: tests/sequence_perm2_02.cpp
     title: tests/sequence_perm2_02.cpp
@@ -378,8 +380,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationArrangementCounting.hpp
 layout: document
-title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\u679C\
-  \u306E\u6570\u3048\u4E0A\u3052"
+title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\u5909\
+  \u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -407,9 +409,9 @@ int main() {
 
 <a id="count-disjoint-arbitrary-swap-round"></a>
 
-## 1ラウンドの任意離散ペア交換の全結果分布
+## 添字を重ねない任意交換で得られる順列数（交換対数別）
 
-各ラベルが異なる置換に対し、各位置を高々1回だけ使用する任意交換ラウンドを行う。ちょうど K ペアの交換結果数を求める。
+相異なる要素の列に対し、各添字を高々1回使用して交換対数 K ごとに相異なる結果列数を求める。
 
 `count_disjoint_swap_round_outcomes(n,max_swaps,mod=998244353,budget=50000000)`：result[k] が正の法 mod での個数。k≤min(K,N/2)、既定DP予算50000000。
 
@@ -417,7 +419,7 @@ int main() {
 
 <a id="count-shortest-adjacent-sort-schedules"></a>
 
-## 最短隣接整列の操作列の数
+## 隣接交換の最短整列手順の個数
 
 置換 P を隣接交換のみで昇順にする。交換回数が最小の操作列の総数を数える。
 
@@ -427,7 +429,7 @@ int main() {
 
 <a id="sum-neighbor-differences-after-random-swaps"></a>
 
-## M回任意交換の全操作列における隣接差和
+## 任意交換 M 回の全操作列についての隣接絶対差和
 
 置換の任意2位置を M 回交換する全操作列について、最後の隣接絶対差の和を合計する。
 
@@ -447,7 +449,7 @@ int main() {
 
 <a id="count-permutations-exact-absolute-displacement"></a>
 
-## 位置への絶対変位合計指定の置換数
+## Σ|P[i]−i| が K となる順列の個数
 
 N,K に対して、全位置の添字と値の差の絶対値合計が K となる置換を数える。
 

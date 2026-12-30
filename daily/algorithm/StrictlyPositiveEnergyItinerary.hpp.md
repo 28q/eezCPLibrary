@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StrictlyPositiveEnergyItinerary.hpp
 layout: document
-title: "\u5168\u901A\u904E\u99C5\u3067\u30A8\u30CD\u30EB\u30AE\u30FC\u3092\u6B63\u306B\
-  \u4FDD\u3061\u7D42\u70B9\u3078\u7740\u3051\u308B\u304B"
+title: "\u6709\u5411\u30B0\u30E9\u30D5\u3067\u7D2F\u7A4D\u9802\u70B9\u91CD\u307F\u3092\
+  \u5E38\u306B\u6B63\u306B\u4FDD\u3064\u5230\u9054\u6027"
 ---
 
 ## 問題

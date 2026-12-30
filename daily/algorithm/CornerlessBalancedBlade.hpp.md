@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CornerlessBalancedBlade.hpp
 layout: document
-title: "\u56DB\u9685\u3092\u53D6\u308A\u9664\u3044\u3066\u91CD\u5FC3\u304C\u5E7E\u4F55\
-  \u4E2D\u5FC3\u306B\u91CD\u306A\u308B\u6700\u5927\u6B63\u65B9\u5F62"
+title: "\u56DB\u9685\u3092\u9664\u304F\u8CEA\u91CF\u306E\u91CD\u5FC3\u304C\u4E2D\u5FC3\
+  \u306B\u4E00\u81F4\u3059\u308B\u6700\u5927\u6B63\u65B9\u5F62"
 ---
 
 非負の質量の格子から辺長3以上の正方形を切り出し、四隅のセルを取り除く。残した質量の両軸の一次モーメントが幾何中心で0となる最大辺長と位置を求める。

@@ -72,11 +72,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SharedIntervalActivation.hpp
 layout: document
-title: "\u533A\u9593\u3054\u3068\u306E\u5FC5\u8981\u7A3C\u50CD\u65E5\u6570\u3092\u6E80\
-  \u305F\u3059\u6700\u5C11\u306E\u8D77\u52D5\u65E5\u96C6\u5408"
+title: "\u5404\u533A\u9593\u306E\u9078\u629E\u6570\u4E0B\u9650\u3092\u6E80\u305F\u3059\
+  \u6700\u5C0F\u70B9\u96C6\u5408"
 ---
 
-$N$ 個の時刻と要求 $(l,r,k)$ が与えられる。すべての要求に対して $[l,r)$ に選ぶ時刻が $k$ 個以上になるよう、全体の選択数を最小化する。
+N 個の整数位置と要求 (l,r,k) が与えられる。各要求について区間 [l,r) 内の選択点が k 個以上となるように、全体の選択点数を最小化する。
 
 ## API
 

@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ArrowBeltFates.hpp
 layout: document
-title: "\u5168\u958B\u59CB\u30BB\u30EB\u304B\u3089\u30D9\u30EB\u30C8\u306E\u51FA\u53E3\
-  \u307E\u305F\u306F\u5DE1\u56DE\u5165\u53E3\u3092\u6C42\u3081\u308B"
+title: "\u683C\u5B50\u306E\u65B9\u5411\u4ED8\u304D\u6A5F\u80FD\u30B0\u30E9\u30D5\u306E\
+  \u5230\u9054\u51FA\u53E3\u30FB\u9589\u8DEF\u60C5\u5831"
 ---
 
 各セルの矢印に従って毎回1セルだけ上下左右に運ばれる。全ての開始位置について、盤外に出る直前のセルか最初に入る閉路セル、そのセルまでの歩数と周期を求める。

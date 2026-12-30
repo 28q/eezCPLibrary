@@ -196,8 +196,8 @@ data:
   verifiedWith: []
 documentation_of: fast/optimization/ProximityKnapsack.hpp
 layout: document
-title: "\u91CD\u3055\u4E0A\u9650\u4ED8\u304D\u6709\u754C\u30CA\u30C3\u30D7\u30B5\u30C3\
-  \u30AF"
+title: "\u5C0F\u3055\u3044\u6700\u5927\u91CD\u3055\u306E\u6709\u754C\u30CA\u30C3\u30D7\
+  \u30B5\u30C3\u30AF\uFF08\u8FD1\u63A5\u6027\u5B9A\u7406\uFF09"
 ---
 
 各品目に重さ・価値・個数上限があるナップサックを解き、

@@ -10,7 +10,8 @@ data:
       \u6210\u5206\u4E00\u89A7\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/tree/OfflineLCA.hpp
-    title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
+    title: "\u30AA\u30D5\u30E9\u30A4\u30F3 LCA\uFF08\u6700\u8FD1\u5171\u901A\u7956\
+      \u5148\uFF09\u306E\u4E00\u62EC\u8A08\u7B97"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_13.cpp
@@ -154,9 +155,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RechargingStationCapacity.hpp
 layout: document
-title: "\u88DC\u7D66\u5730\u70B9\u306E\u9593\u3092\u4F55\u5EA6\u3067\u3082\u6E80\u5145\
-  \u96FB\u3057\u306A\u304C\u3089\u79FB\u52D5\u3059\u308B\u6700\u5C0F\u96FB\u6C60\u5BB9\
-  \u91CF"
+title: "\u88DC\u7D66\u70B9\u9593\u306E\u8DDD\u96E2\u4E0A\u9650\u306E\u6700\u5C0F\u5024\
+  \uFF08\u88DC\u7D66\u70B9\u5BFE\u30DC\u30C8\u30EB\u30CD\u30C3\u30AF\u8DDD\u96E2\uFF09"
 ---
 
 ## 問題

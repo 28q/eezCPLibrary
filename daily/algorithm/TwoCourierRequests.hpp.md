@@ -94,8 +94,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoCourierRequests.hpp
 layout: document
-title: "2\u4EBA\u306E\u914D\u9054\u54E1\u3067\u9806\u756A\u3069\u304A\u308A\u306B\u5730\
-  \u70B9\u3092\u8A2A\u308C\u308B"
+title: "\u4E8C\u70B9\u306B\u3088\u308B\u56FA\u5B9A\u9806\u306E\u6307\u5B9A\u5EA7\u6A19\
+  \u8A2A\u554F\u306E\u6700\u77ED\u7DCF\u79FB\u52D5\u8DDD\u96E2"
 ---
 
 ## 問題

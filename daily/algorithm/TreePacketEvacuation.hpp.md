@@ -70,13 +70,14 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreePacketEvacuation.hpp
 layout: document
-title: "\u6728\u306E\u8FBA\u3054\u3068\u306B\u6BCE\u66421\u500B\u305A\u3064\u8377\u7269\
-  \u3092\u9000\u907F\u3059\u308B"
+title: "\u6728\u306E\u5404\u8FBA\u6BCE\u66421\u5358\u4F4D\u306E\u5BB9\u91CF\u5236\u7D04\
+  \u4ED8\u304D\u6839\u65B9\u5411\u79FB\u9001"
 ---
 
 ## 問題
 
-各頂点に荷物がある。1ラウンドに各辺を親方向へ1個まで同時に動かせるとき、全荷物を根へ運ぶ最小ラウンド数を求める。
+
+根付き木の各頂点に初期量がある。各整数時刻に各辺を親方向へ高々一単位移送できる。 全量を根へ移す最小完了時刻と、各単位の待機を復元できる到着時間帯。
 
 ## API
 

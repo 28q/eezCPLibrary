@@ -42,7 +42,7 @@
   {
     "id": "fixed-inventory-run-cap-words",
     "family": "range",
-    "title": "二値の個数と各値の連長上限を固定して列を数える",
+    "title": "0と1の個数と最大連続長を指定した二値列数",
     "problem": "0と1の総数と、それぞれが連続してよい最大長を与える。両方の連長制約を満たす並べ方を数える。",
     "result": "指定法での個数。両方0個なら空列の1通り。",
     "path": "daily/algorithm/FixedInventoryRunCapWords.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "clustered-cut-entry-costs",
     "family": "range",
-    "title": "切れ目の広がりを制限して区間先頭値の総和を最小化する",
+    "title": "先頭以外の切断位置の幅制限付き K 分割の区間先頭値和最小化",
     "problem": "整数列を $K$ 個の非空区間に分け、その先頭値を足す。最初の区間以外の開始位置の最大差が $D$ 以下となる最小値を求める。",
     "result": "最小 cost、全区間の開始位置 starts。不可能なら nullopt。",
     "path": "daily/algorithm/ClusteredCutEntryCosts.hpp",

@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UpgradeCookieFarms.hpp
 layout: document
-title: "\u751F\u7523\u7269\u3092\u8FB2\u5834\u306B\u518D\u6295\u8CC7\u3059\u308B\u304B\
-  \u5F85\u3064\u304B\u3092\u9078\u3073\u76EE\u6A19\u91CF\u3078\u306E\u5230\u9054\u6642\
-  \u523B\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u8CC7\u6E90\u3092\u6D88\u8CBB\u3059\u308B\u901F\u5EA6\u306E\u5B9A\u91CF\u5897\
+  \u52A0\u3068\u76EE\u6A19\u91CF\u5230\u9054\u306E\u6700\u77ED\u6642\u9593"
 ---
 
 生産速度 $r$ で資源を得る。農場を同価格 $C$ で買うと速度が毎回 $F$ 増える。初期資源は0、売却は不可。 目標量 $X$ を同時に保有できる最短時間と、その農場購入数を返す。

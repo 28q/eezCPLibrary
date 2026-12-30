@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneWayRingOrientationCost.hpp
 layout: document
-title: "\u5186\u74B0\u9053\u8DEF\u3092\u5F37\u9023\u7D50\u306B\u305D\u308D\u3048\u308B\
-  \u6700\u5C11\u5411\u304D\u5909\u66F4\u8CBB"
+title: "\u5186\u30B0\u30E9\u30D5\u306E\u5F37\u9023\u7D50\u5411\u304D\u4ED8\u3051\u306E\
+  \u6700\u5C0F\u53CD\u8EE2\u8CBB\u7528"
 ---
 
 ## 問題

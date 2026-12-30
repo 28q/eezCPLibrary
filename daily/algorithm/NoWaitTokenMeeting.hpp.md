@@ -100,13 +100,14 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NoWaitTokenMeeting.hpp
 layout: document
-title: "\u5F85\u6A5F\u3067\u304D\u306A\u3044\u8907\u6570\u306E\u99D2\u3092\u540C\u6642\
-  \u306B1\u9802\u70B9\u3078\u96C6\u3081\u308B"
+title: "\u5F85\u6A5F\u4E0D\u53EF\u306E\u8907\u6570\u70B9\u306E\u540C\u6642\u5408\u6D41\
+  \u6700\u65E9\u6642\u523B\u3068\u5408\u6D41\u9802\u70B9"
 ---
 
 ## 問題
 
-無向グラフと複数の出発頂点が与えられる。各駒は毎回必ず1辺を進むとき、全員が同じ頂点にそろう最少ラウンドと合流点を求める。
+
+無向グラフと複数の出発頂点が与えられる。各点は各整数時刻に必ず一辺を移動する。 全点が同時に同一頂点に到着できる最早時刻と頂点を返す。不可能なら解なし。
 
 ## API
 

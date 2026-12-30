@@ -66,11 +66,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SplashDamageRounds.hpp
 layout: document
-title: "\u4E00\u6589\u30C0\u30E1\u30FC\u30B8\u3068\u5358\u4F53\u8FFD\u52A0\u30C0\u30E1\
-  \u30FC\u30B8\u3067\u5168 HP \u3092\u5C3D\u304F\u3059"
+title: "\u5168\u8981\u7D20\u6E1B\u7B97\u3068\u4E00\u8981\u7D20\u306E\u8FFD\u52A0\u6E1B\
+  \u7B97\u3067\u5168\u5024\u3092\u975E\u6B63\u306B\u3059\u308B\u6700\u5C11\u64CD\u4F5C\
+  \u6570"
 ---
 
-各ラウンドは全員に $B$ ダメージ、選んだ 1 体には追加で $A$ ダメージを与える。負の HP は 0 と扱う。 全 HP を 0 にする最少ラウンド数を求める。
+全成分に $B$ を減算し、選んだ一成分に追加で $A$ を減算する操作を繰り返す。負の値は0とみなす。 全成分を0にする最少操作回数を求める。
 
 ## API
 

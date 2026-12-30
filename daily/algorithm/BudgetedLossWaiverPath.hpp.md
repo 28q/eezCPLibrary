@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BudgetedLossWaiverPath.hpp
 layout: document
-title: "\u640D\u5931\u3092\u3044\u304F\u3064\u304B\u7121\u52B9\u5316\u3067\u304D\u308B\
-  \u53F3\u4E0B\u8DEF\u306E\u5229\u76CA\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u8CA0\u91CD\u307F\u3092\u9AD8\u3005 K \u500B\u3060\u3051 0 \u3068\u307F\u306A\
+  \u3059\u5358\u8ABF\u8DEF\u6700\u5927\u548C"
 ---
 
 損益が整数で書かれた各マスを右か下に進む。始点と終点を含み、通った負のマスを高々 K 個だけ 0 とみなせるとき、利益の最大値を求める。

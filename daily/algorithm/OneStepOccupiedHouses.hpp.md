@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneStepOccupiedHouses.hpp
 layout: document
-title: "\u5404\u4EBA\u3092\u76F4\u7DDA\u4E0A\u3067\u4E00\u6B69\u307E\u3067\u52D5\u304B\
-  \u3057\u3066\u3001\u4F7F\u3046\u5BB6\u306E\u6570\u306E\u6700\u5C0F\u3068\u6700\u5927\
-  \u3092\u6C42\u3081\u308B"
+title: "\u6574\u6570\u70B9\u306E \xB11 \u79FB\u52D5\u3067\u7570\u306A\u308B\u5EA7\u6A19\
+  \u306E\u500B\u6570\u3092\u6700\u5C0F\u30FB\u6700\u5927\u5316"
 ---
 
 各人は整数座標の家に住み、独立に左隣・元の家・右隣から移転先を選ぶ。人数に制限はない。 少なくとも一人住む家の最小数と最大数を返す。

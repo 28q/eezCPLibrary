@@ -50,11 +50,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TopTradingHouseCycles.hpp
 layout: document
-title: "\u5404\u4EBA\u304C\u73FE\u5728\u306E\u7B2C\u4E00\u5E0C\u671B\u3092\u6307\u3057\
-  \u3066\u4F4F\u5B85\u3092\u30B5\u30A4\u30AF\u30EB\u4EA4\u63DB\u3059\u308B"
+title: "\u9078\u597D\u9806\u5E8F\u4ED8\u304D\u5272\u5F53\u3067\u306E\u6709\u5411\u30B5\
+  \u30A4\u30AF\u30EB\u4EA4\u63DB\uFF08Top Trading Cycles\uFF09"
 ---
 
-各人 $i$ が物件 $i$ を初めに所有し、全物件の厳密な希望順位を指定する。未決定の各人は残っている第一希望を指す。所有者への矢印が作る全サイクルで希望をかなえ、決定者とその所有物件を除く。 全ラウンド完了後の物件配分を返す。
+各要素 $i$ に初期割当 $i$ と全ての割当先の厳密な選好順がある。未確定の要素から未使用の最上位割当先の初期所有者へ辺を張る。生じる有向閉路の各頂点にその最上位先を割り当て、確定した頂点を除く操作を繰り返す。 全要素の最終割当を返す。
 
 ## API
 

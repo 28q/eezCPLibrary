@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReusableRecipeUnlocks.hpp
 layout: document
-title: "\u6750\u6599\u3092\u6D88\u8CBB\u305B\u305A\u306B\u4F5C\u308C\u308B\u6599\u7406\
-  \u3092\u9806\u756A\u306B\u89E3\u653E\u3059\u308B"
+title: "\u524D\u63D0\u8981\u7D20\u96C6\u5408\u4ED8\u304D\u898F\u5247\u306E\u53CD\u5FA9\
+  \u9069\u7528\u306B\u3088\u308B\u9589\u5305\u3068\u9069\u7528\u9806\u5E8F"
 ---
 
 最初から使える材料の集合があり、それぞれの料理には必要な材料リストが一つある。材料は使っても減らず、完成した料理も以後の材料にできる。 使えるようになる全品と新しく作った料理の順番を求める。

@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/string/OnlineSubstrings.hpp
-    title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\
-      \u7D22\u5F15"
+    title: "\u672B\u5C3E\u8FFD\u52A0\u4ED8\u304D\u7570\u306A\u308B\u90E8\u5206\u6587\
+      \u5B57\u5217\u6570\u3068\u30D1\u30BF\u30FC\u30F3\u691C\u7D22\uFF08SAM\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

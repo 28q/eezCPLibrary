@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/StablePartitionRounds.hpp
-    title: "\u5B89\u5B9A k \u5206\u5272\u3067\u9806\u5217\u3092\u4F5C\u308B\u6700\u5C0F\
-      \u30E9\u30A6\u30F3\u30C9\u6570"
+    title: "\u5B89\u5B9A k \u5206\u5272\u306B\u3088\u308B\u9806\u5217\u5909\u63DB\u306E\
+      \u6700\u5C0F\u64CD\u4F5C\u56DE\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

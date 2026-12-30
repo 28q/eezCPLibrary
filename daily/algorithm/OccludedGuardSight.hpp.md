@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OccludedGuardSight.hpp
 layout: document
-title: "\u906E\u853D\u7269\u30FB\u4ED6\u306E\u756A\u4EBA\u3067\u6B62\u307E\u308B\u56DB\
-  \u65B9\u306E\u8996\u7DDA\u304B\u3089\u6B7B\u89D2\u3092\u6C42\u3081\u308B"
+title: "\u969C\u5BB3\u7269\u3067\u6B62\u307E\u308B\u56DB\u65B9\u5411\u8996\u7DDA\u306E\
+  \u975E\u5230\u9054\u30BB\u30EB"
 ---
 
 空きセル、壁、番人を配置した格子を与える。各番人は上下左右を見渡すが、壁か別の番人で停止する。どの方向からも見えない空きセルを数え、各セルの被視方向も返す。

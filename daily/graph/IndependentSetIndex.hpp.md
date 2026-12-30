@@ -138,8 +138,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
 documentation_of: daily/graph/IndependentSetIndex.hpp
 layout: document
-title: "\u91CD\u307F\u4ED8\u304D\u6700\u5927\u72EC\u7ACB\u96C6\u5408\u3068\u9802\u70B9\
-  \u5236\u7D04"
+title: "\u6700\u5927\u91CD\u307F\u72EC\u7ACB\u96C6\u5408\uFF08\u5FC5\u9808\u30FB\u7981\
+  \u6B62\u9802\u70B9\u5236\u7D04\uFF09"
 ---
 
 小さい無向グラフで、使用を許す頂点と必ず使用する頂点を指定して、

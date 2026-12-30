@@ -68,9 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeIngredientApproval.hpp
 layout: document
-title: "\u4E09\u6210\u5206\u306E\u7DCF\u91CF\u3092\u56FA\u5B9A\u3057\u3001\u3059\u3079\
-  \u3066\u306E\u6700\u4F4E\u914D\u5408\u91CF\u3092\u6E80\u305F\u3059\u6CE8\u6587\u6570\
-  \u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E09\u6210\u5206\u306E\u7DCF\u548C\u5236\u7D04\u3067\u6210\u5206\u3054\u3068\
+  \u306E\u4E0B\u9650\u3092\u6E80\u305F\u3059\u70B9\u306E\u500B\u6570\u6700\u5927\u5316"
 ---
 
 総量 $B$ の整数単位を三成分に配分する。客ごとに三成分それぞれの最低必要量があり、三つとも満たすと承認する。 最大承認人数と最適な配合を一つ返す。

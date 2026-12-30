@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordInventoriesAndKeyboardPlans.hpp
-    title: "\u4F4D\u7F6E\u5225\u5B57\u96C6\u5408\u30FB\u9023\u9577\u7DE8\u96C6\u3068\
-      \u30AD\u30FC\u914D\u7F6E"
+    title: "\u4F4D\u7F6E\u5225\u8A31\u53EF\u6587\u5B57\u30FB\u540C\u5B57\u533A\u9593\
+      \u306E\u7DE8\u96C6\u30FB\u6587\u5B57\u5217\u5165\u529B\u6700\u9069\u5316"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

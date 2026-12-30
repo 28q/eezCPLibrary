@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MatchstickSquareRemoval.hpp
 layout: document
-title: "\u5168\u3066\u306E\u8EF8\u5E73\u884C\u6B63\u65B9\u5F62\u3092\u58CA\u3059\u6700\
-  \u5C11\u306E\u30DE\u30C3\u30C1\u68D2\u9664\u53BB\u3092\u6C42\u3081\u308B"
+title: "\u683C\u5B50\u8FBA\u306E\u6700\u5C11\u524A\u9664\u3067\u5168\u8EF8\u5E73\u884C\
+  \u6B63\u65B9\u5F62\u3092\u7834\u58CA\u3059\u308B"
 ---
 
 N×Nセルの格子辺の一部が欠けている。残るどの大きさの正方形の周にも少なくとも一本の欠損を作るため、追加で抜く棒を最少化する。

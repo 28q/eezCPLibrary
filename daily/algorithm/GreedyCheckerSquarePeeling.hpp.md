@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GreedyCheckerSquarePeeling.hpp
 layout: document
-title: "\u6700\u5927\u306E\u5E02\u677E\u6B63\u65B9\u5F62\u3092\u8F9E\u66F8\u9806\u3067\
-  \u9806\u6B21\u5207\u308A\u51FA\u3059"
+title: "\u6700\u5927\u5E02\u677E\u90E8\u5206\u6B63\u65B9\u5F62\u306E\u8F9E\u66F8\u9806\
+  \u53CD\u5FA9\u5207\u308A\u51FA\u3057"
 ---
 
 二値盤から利用可能な最大の市松模様の正方形を順に切り取る。同じ辺長なら左上の行、列の順に小さいものを優先する。全切り出しの順序を求める。

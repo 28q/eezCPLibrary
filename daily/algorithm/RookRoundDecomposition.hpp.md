@@ -61,11 +61,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RookRoundDecomposition.hpp
 layout: document
-title: "\u5404\u884C\u30FB\u5217\u306B\u4E00\u500B\u305A\u3064\u7F6E\u304F\u64CD\u4F5C\
-  \u306B\u5206\u89E3\u3059\u308B"
+title: "\u975E\u8CA0\u6574\u6570\u6B63\u65B9\u884C\u5217\u306E\u7F6E\u63DB\u884C\u5217\
+  \u548C\u3078\u306E\u5206\u89E3"
 ---
 
-非負整数の正方行列に対し、一手で各行・各列にちょうど一個ずつ駒を置いて、各セルの個数を指定どおりにできるかを判定する。
+非負整数正方行列に対し、置換行列の和として表せるか判定し、可能なら分解を求める。 到達可否と圧縮した置換行列の列。
 
 ## API
 

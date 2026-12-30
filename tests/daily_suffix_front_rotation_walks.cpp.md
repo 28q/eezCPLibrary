@@ -3,9 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/SuffixFrontRotationWalks.hpp
-    title: "\u63A5\u5C3E\u8F9E\u3092\u5148\u982D\u306B\u79FB\u3059\u64CD\u4F5C\u3067\
-      \u3061\u3087\u3046\u3069 K \u624B\u5F8C\u306B\u76EE\u6A19\u5217\u3092\u5F97\u308B\
-      \u901A\u308A\u6570"
+    title: "\u63A5\u5C3E\u8F9E\u306E\u5148\u982D\u79FB\u52D5\u3092\u3061\u3087\u3046\
+      \u3069 K \u56DE\u884C\u3046\u5909\u63DB\u306E\u6570"
   - icon: ':warning:'
     path: daily/string/PrefixFunction.hpp
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"

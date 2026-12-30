@@ -3,10 +3,12 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/convolution/ntt998.hpp
-    title: ntt998
+    title: "NTT \u3068\u591A\u9805\u5F0F\u7573\u307F\u8FBC\u307F\uFF08mod 998244353\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/io/fastio_unsafe.hpp
-    title: fastio_unsafe
+    title: "\u9AD8\u901F\u6574\u6570\u5165\u51FA\u529B\uFF08\u5165\u529B\u5F62\u5F0F\
+      \u30FB\u578B\u306E\u7BC4\u56F2\u304C\u4FDD\u8A3C\u3055\u308C\u308B\u5834\u5408\
+      \uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

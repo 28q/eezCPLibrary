@@ -65,9 +65,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctApprovalBallotEligibility.hpp
 layout: document
-title: "\u5404\u5BE9\u67FB\u54E1\u304C\u7570\u306A\u308B\u5B9A\u6570\u500B\u306B\u52A0\
-  \u70B9\u3059\u308B\u3068\u304D\u3001\u5165\u9078\u3067\u304D\u308B\u5019\u88DC\u3092\
-  \u5224\u5B9A\u3059\u308B"
+title: "\u4E00\u56DE\u306B\u7570\u306A\u308B V \u8981\u7D20\u3078\u52A0\u7B97\u3059\
+  \u308B\u64CD\u4F5C\u5F8C\u306B\u4E0A\u4F4D P \u4F4D\u306B\u306A\u308C\u308B\u6DFB\
+  \u5B57"
 ---
 
 初期点が与えられ、各審査員がちょうど $V$ 個の相異なる候補へ一点ずつ加える。同点順位は対象の候補に有利に決めてよい。 各候補について、ある投票で上位 $P$ に入れるかを元の順に返す。

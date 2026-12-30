@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/DirectionalTokenSlide.hpp
-    title: "\u5DE6\u53F3\u306B\u4E00\u65B9\u5411\u3060\u3051\u52D5\u304F\u99D2\u306E\
-      \u6700\u77ED\u30B9\u30E9\u30A4\u30C9"
+    title: "L \u306E\u5DE6\u79FB\u52D5\u30FBR \u306E\u53F3\u79FB\u52D5\u306B\u3088\
+      \u308B\u7A7A\u6B04\u4ED8\u304D\u6587\u5B57\u5217\u306E\u6700\u5C0F\u5909\u63DB\
+      \u56DE\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

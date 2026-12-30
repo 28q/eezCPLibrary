@@ -11,8 +11,8 @@ data:
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   - icon: ':warning:'
     path: fast/optimization/DominanceDownset.hpp
-    title: "\u91CD\u307F\u4ED8\u304D\u70B9\u306E\u5357\u897F\u9589\u5305\u3092\u6700\
-      \u5927\u5316\u3059\u308B"
+    title: "\u4E8C\u6B21\u5143\u5EA7\u6A19\u306E\u534A\u9806\u5E8F\u306B\u304A\u3051\
+      \u308B\u6700\u5927\u91CD\u307F\u4E0B\u65B9\u9589\u96C6\u5408"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

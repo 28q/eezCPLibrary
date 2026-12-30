@@ -4,8 +4,9 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: fast/geometry/IndexedDynamicHull.hpp
-    title: "\u524A\u9664\u6642\u523B\u304C\u672A\u77E5\u306E\u52D5\u7684\u51F8\u5305\
-      \u3092\u511F\u5374 O(log^(3/2) N) \u3067\u66F4\u65B0\u3059\u308B (IndexedDynamicHull)"
+    title: "\u5B8C\u5168\u30AA\u30F3\u30E9\u30A4\u30F3\u52D5\u7684\u51F8\u5305\u306E\
+      \u652F\u6301\u70B9\u30FB\u63A5\u7DDA\uFF08\u66F4\u65B0\u511F\u5374 O(log^(3/2)\
+      \ N)\uFF09"
   - icon: ':warning:'
     path: tests/dynamic_convex_hull.cpp
     title: tests/dynamic_convex_hull.cpp
@@ -363,8 +364,8 @@ data:
   verifiedWith: []
 documentation_of: fast/geometry/DynamicConvexHull.hpp
 layout: document
-title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3068\u51F8\u5305\u306E\u9762\u7A4D\
-  \u30FB\u63A5\u7DDA\u30FB\u652F\u6301\u70B9 (DynamicConvexHull)"
+title: "\u52D5\u7684\u51F8\u5305\u306E\u9762\u7A4D\u30FB\u63A5\u7DDA\u30FB\u652F\u6301\
+  \u70B9\uFF08\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\uFF09"
 ---
 
 空集合に整数点を 1 個ずつ追加・削除し、その場で凸包を調べます。座標の事前登録は不要です。

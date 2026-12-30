@@ -57,8 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RowHoldClimbingRoutes.hpp
 layout: document
-title: "\u5404\u6BB5\u3067\u6A2A\u79FB\u52D5\u3092\u9AD8\u3005\u4E00\u5EA6\u4F7F\u3046\
-  \u767B\u6500\u7D4C\u8DEF\u3092\u6570\u3048\u308B"
+title: "\u5404\u884C\u3067\u9AD8\u3005\u4E00\u56DE\u306E\u6C34\u5E73\u79FB\u52D5\u3092\
+  \u8A31\u3059\u4E0A\u6607\u7D4C\u8DEF\u6570"
 ---
 
 足場 . と空所 # の長方形盤を最下段から最上段へ登る。一歩は距離D以内で一段上または同段の別の足場に移り、各段で同段移動を高々一度行う。足場を通る順序の総数を求める。

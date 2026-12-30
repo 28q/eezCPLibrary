@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordSplicesAndWindowCovers.hpp
-    title: "\u8A9E\u306E\u9699\u9593\u7A4D\u30FB\u5206\u5272\u30FB\u88AB\u8986\u306E\
-      \u69CB\u6210"
+    title: "\u9023\u7D50\u30FB\u90E8\u5206\u5217\u306E\u914D\u7F6E\u30FB\u56FA\u5B9A\
+      \u9577\u533A\u9593\u88AB\u8986"
   - icon: ':heavy_check_mark:'
     path: daily/string/ZAlgorithm.hpp
     title: "\u5404\u4F4D\u7F6E\u3068\u63A5\u982D\u8F9E\u306E\u6700\u9577\u4E00\u81F4\

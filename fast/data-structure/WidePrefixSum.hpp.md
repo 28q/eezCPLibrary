@@ -178,8 +178,8 @@ data:
   - verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp
 documentation_of: fast/data-structure/WidePrefixSum.hpp
 layout: document
-title: "\u9AD8\u5206\u5C90\u30FB\u7B26\u53F7\u306A\u3057\u70B9\u52A0\u7B97\u3068\u533A\
-  \u9593\u548C"
+title: "\u7B26\u53F7\u306A\u3057\u6574\u6570\u5217\u306E\u70B9\u52A0\u7B97\u30FB\u533A\
+  \u9593\u548C\uFF08\u9AD8\u5206\u5C90\u6728\uFF09"
 ---
 
 長さ $N$ の整数列と点加算・半開区間の照会列に対し、

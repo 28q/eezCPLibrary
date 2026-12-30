@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/graph/BottleneckShortestRoutes.hpp
-    title: "\u6700\u5927\u8FBA\u30EA\u30B9\u30AF\u3092\u6700\u5C0F\u5316\u3059\u308B\
-      \u6700\u77ED\u7D4C\u8DEF (BottleneckShortestRoutes)"
+    title: "\u7D4C\u8DEF\u306E\u6700\u5927\u8FBA\u91CD\u307F\u3092\u6700\u5C0F\u5316\
+      \u3057\u305F\u4E0A\u3067\u306E\u6700\u77ED\u8DEF"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

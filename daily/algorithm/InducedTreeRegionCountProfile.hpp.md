@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/InducedTreeRegionCountProfile.hpp
 layout: document
-title: "\u9078\u629E\u99C5\u306E\u9023\u7D50\u533A\u57DF\u6570\u5225\u306B\u9078\u3073\
-  \u65B9\u3092\u6570\u3048\u308B"
+title: "\u6728\u306E\u9802\u70B9\u90E8\u5206\u96C6\u5408\u306E\u8A98\u5C0E\u9023\u7D50\
+  \u6210\u5206\u6570\u306E\u5206\u5E03"
 ---
 
 ## 問題

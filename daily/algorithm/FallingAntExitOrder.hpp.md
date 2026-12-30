@@ -83,8 +83,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FallingAntExitOrder.hpp
 layout: document
-title: "\u885D\u7A81\u3067\u5411\u304D\u3092\u5909\u3048\u308B\u30A2\u30EA\u306E\u843D\
-  \u4E0B\u9806\u3092\u5FA9\u5143\u3059\u308B"
+title: "\u6570\u76F4\u7DDA\u4E0A\u306E\u7B49\u901F\u70B9\u306E\u885D\u7A81\u53CD\u8EE2\
+  \u5F8C\u306E\u7AEF\u70B9\u5230\u9054\u9806"
 ---
 
 ## 問題

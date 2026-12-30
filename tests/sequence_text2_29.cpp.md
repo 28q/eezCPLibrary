@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/BinaryRepairsAndIndexedRewrites.hpp
-    title: "\u5C40\u6240\u7DE8\u96C6\u306E\u6700\u77ED\u624B\u9806\u30FB\u6587\u5B57\
-      \u306E\u5408\u6D41\u30FB\u4E8C\u8A9E\u304B\u3089\u306E\u57CB\u3081\u8FBC\u307F"
+    title: "\u4E8C\u5024\u5217\u306E\u5C40\u6240\u7DE8\u96C6\u30FB\u96A3\u63A5\u524A\
+      \u9664\u30FB\u4E8C\u5217\u306E\u90E8\u5206\u5217\u914D\u7F6E"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

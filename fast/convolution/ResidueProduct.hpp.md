@@ -210,7 +210,8 @@ data:
   - verify/verify-yosupo-convolution/yosupo-mul-modp-convolution.test.cpp
 documentation_of: fast/convolution/ResidueProduct.hpp
 layout: document
-title: "\u7D20\u6570\u51AA\u306E\u4E57\u6CD5\u7573\u307F\u8FBC\u307F\u3068\u8EE2\u7F6E"
+title: "\u7D20\u6570\u51AA\u3092\u6CD5\u3068\u3059\u308B\u4E57\u6CD5\u7573\u307F\u8FBC\
+  \u307F\u30FB\u8EE2\u7F6E"
 ---
 
 $$N=p^k$$ の剰余を掛け合わせて分類する畳み込み。単元に限らず、0 や $$p$$ の倍数も含む。係数の法と添字の法は別であり、係数環に $$p$$ を逆元として持つ必要はない。

@@ -68,11 +68,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IntervalTicketAllocation.hpp
 layout: document
-title: "\u6709\u52B9\u533A\u9593\u3064\u304D\u306E\u5238\u3092\u4E00\u70B9\u305A\u3064\
-  \u306B\u914D\u308B"
+title: "\u5404\u6307\u5B9A\u533A\u9593\u306E\u6709\u9650\u56DE\u6570\u306E\u4E00\u70B9\
+  \u52A0\u7B97\u3067\u76EE\u6A19\u5217\u3078\u306E\u5909\u63DB\u5224\u5B9A"
 ---
 
-各券の使用可能な位置と在庫が与えられる。各枚をその区間の一点だけに使って不足量を満たす。 使ったグループ・位置・枚数の圧縮列。
+選択区間の使用可能範囲と使用個数上限が与えられる。各使用回を範囲内の一点にだけ割り当てて不足量を満たせるか判定する。 使ったグループ・位置・枚数の圧縮列。
 
 ## API
 

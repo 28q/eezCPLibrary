@@ -104,8 +104,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OptionalAirportPortNetwork.hpp
 layout: document
-title: "\u7A7A\u6E2F\u30FB\u6E2F\u3092\u4EFB\u610F\u306B\u4F75\u7528\u3057\u3066\u5168\
-  \u90FD\u5E02\u3092\u3064\u306A\u3050\u6700\u5C11\u5EFA\u8A2D\u8CBB"
+title: "\u8FFD\u52A0\u4E8C\u9802\u70B9\u3092\u4EFB\u610F\u306B\u542B\u3081\u308B\u6700\
+  \u5C0F\u5168\u57DF\u6728"
 ---
 
 ## 問題

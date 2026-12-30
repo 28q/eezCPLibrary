@@ -51,8 +51,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MixedApartmentLights.hpp
 layout: document
-title: "\u70B9\u706F\u5217\u3092\u4E00\u4EBA\u90E8\u5C4B\u3068\u4E8C\u4EBA\u90E8\u5C4B\
-  \u306B\u5206\u3051\u308B\u3068\u304D\u306E\u5165\u5C45\u6570\u306E\u5E45"
+title: "\u4E8C\u5024\u5217\u3092\u5358\u72EC\u30BB\u30EB\u3068 K \u500B\u306E\u96A3\
+  \u63A5\u30DA\u30A2\u306B\u5206\u3051\u308B\u975E\u96F6\u7D44\u6570\u306E\u6700\u5C0F\
+  \u30FB\u6700\u5927"
 ---
 
 各行の窓の点灯状況が与えられる。横隣接2セルをまとめた部屋を行ごとにちょうど K 個、残りを単独の部屋にする。点灯セルを一つでも含む部屋の最少数と最多数を求める。

@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/ArrayCloneEqualization.hpp
-    title: "\u888B\u5168\u4F53\u306E\u8907\u88FD\u3068\u4EA4\u63DB\u3067\u4E00\u8272\
-      \u306E\u888B\u3092\u4F5C\u308B"
+    title: "\u5168\u591A\u91CD\u96C6\u5408\u306E\u8907\u88FD\u3068\u8981\u7D20\u4EA4\
+      \u63DB\u306B\u3088\u308B\u5168\u5024\u4E00\u81F4"
   - icon: ':warning:'
     path: daily/algorithm/BudgetedClassErasure.hpp
     title: "\u53D6\u308A\u9664\u3051\u308B\u500B\u6570\u306E\u7BC4\u56F2\u3067\u6B8B\
@@ -19,16 +19,17 @@ data:
       \u308D\u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/DiceSumEdits.hpp
-    title: "\u9762\u306E\u66F8\u304D\u63DB\u3048\u3067 2 \u888B\u306E\u5408\u8A08\u3092\
-      \u305D\u308D\u3048\u308B"
+    title: "\u6574\u6570\u5217\u306E\u5024\u7F6E\u63DB\u3067\u4E8C\u591A\u91CD\u96C6\
+      \u5408\u306E\u7DCF\u548C\u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C11\u5909\
+      \u66F4\u6570"
   - icon: ':warning:'
     path: daily/algorithm/FairSingleExchange.hpp
     title: "\u5404\u888B\u304B\u3089 1 \u500B\u305A\u3064\u4EA4\u63DB\u3057\u3066\u7DCF\
       \u548C\u3092\u7B49\u3057\u304F\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/LastStoneDiscrepancy.hpp
-    title: "2 \u500B\u306E\u77F3\u3092\u3076\u3064\u3051\u3066\u6700\u5F8C\u306E\u77F3\
-      \u3092\u8EFD\u304F\u3059\u308B"
+    title: "\u4E8C\u8981\u7D20\u3092\u5DEE\u306B\u7F6E\u63DB\u3057\u3066\u6700\u7D42\
+      \u6B8B\u91CF\u3092\u6700\u5C0F\u5316"
   - icon: ':warning:'
     path: daily/algorithm/MinimumLengthStreakPacking.hpp
     title: "\u9577\u3055\u304C K \u4EE5\u4E0A\u306E\u9023\u7D9A\u5024\u5217\u306B\u3059\
@@ -43,12 +44,13 @@ data:
       \u3092\u6700\u5C0F\u306B\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/PortionCutting.hpp
-    title: "\u540C\u3058\u5927\u304D\u3055\u306E K \u500B\u306E\u53D6\u308A\u5206\u3092\
-      \u5207\u308B"
+    title: "\u5206\u5272\u53EF\u80FD\u306A\u975E\u8CA0\u91CF\u304B\u3089\u540C\u30B5\
+      \u30A4\u30BA K \u500B\u3092\u53D6\u308A\u51FA\u3059\u6700\u5927\u30B5\u30A4\u30BA"
   - icon: ':warning:'
     path: daily/algorithm/SplashDamageRounds.hpp
-    title: "\u4E00\u6589\u30C0\u30E1\u30FC\u30B8\u3068\u5358\u4F53\u8FFD\u52A0\u30C0\
-      \u30E1\u30FC\u30B8\u3067\u5168 HP \u3092\u5C3D\u304F\u3059"
+    title: "\u5168\u8981\u7D20\u6E1B\u7B97\u3068\u4E00\u8981\u7D20\u306E\u8FFD\u52A0\
+      \u6E1B\u7B97\u3067\u5168\u5024\u3092\u975E\u6B63\u306B\u3059\u308B\u6700\u5C11\
+      \u64CD\u4F5C\u6570"
   - icon: ':warning:'
     path: daily/algorithm/SquaredPileReduction.hpp
     title: "\u5358\u4F4D\u6E1B\u7B97\u306E\u4E88\u7B97\u5185\u3067\u4E8C\u4E57\u548C\

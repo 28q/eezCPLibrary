@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NthPeriodicServiceStart.hpp
 layout: document
-title: "\u540C\u6642\u306B\u958B\u3044\u305F\u5468\u671F\u7A93\u53E3\u3067\u6307\u5B9A\
-  \u756A\u306E\u5BA2\u304C\u547C\u3070\u308C\u308B\u6642\u523B\u3068\u62C5\u5F53\u3092\
-  \u6C42\u3081\u308B"
+title: "\u8907\u6570\u5468\u671F\u5217\u306E\u30DE\u30FC\u30B8\u306B\u304A\u3051\u308B\
+  \u7B2C K \u30A4\u30D9\u30F3\u30C8\u306E\u6642\u523B\u3068\u5217\u756A\u53F7"
 ---
 
 全窓口は時刻0から休まず、窓口ごとの固定時間で次の受付を始める。複数窓口が同時に空けば元の窓口番号が小さい順に待ち客を呼ぶ。 指定した一始まりの受付番号について、開始時刻と担当窓口を求める。

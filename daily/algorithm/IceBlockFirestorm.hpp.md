@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IceBlockFirestorm.hpp
 layout: document
-title: "\u90E8\u5206\u6B63\u65B9\u5F62\u3092\u56DE\u8EE2\u3057\u3066\u5468\u56F2\u306E\
-  \u8584\u3044\u6C37\u3092\u540C\u6642\u306B\u6E1B\u3089\u3059"
+title: "\u4E8C\u51AA\u30B5\u30A4\u30BA\u90E8\u5206\u6B63\u65B9\u5F62\u306E\u56DE\u8EE2\
+  \u3068\u6B63\u8FD1\u508D\u6570\u306B\u3088\u308B\u6E1B\u7B97\u53CD\u5FA9"
 ---
 
 辺長が2の冪の氷盤と指数列を与える。各手で盤を辺長 $2^L$ の正方形に分け、個別に90度時計回りに回す。その後、正の氷がある四近傍が3個未満の正セルは氷を1失う。最後の盤・氷の総量・最大連結氷面積を求める。

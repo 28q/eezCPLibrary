@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformRainbowSquads.hpp
 layout: document
-title: "\u540C\u4E00\u8272\u73ED\u3068\u5168\u8272\u7570\u306A\u308B\u73ED\u3092\u540C\
-  \u4EBA\u6570\u3067\u7DE8\u6210\u3059\u308B"
+title: "\u540C\u5024\u306E\u307F\u306E\u7FA4\u3068\u5168\u5024\u76F8\u7570\u306A\u308B\
+  \u7FA4\u306E\u6700\u5927\u5171\u901A\u30B5\u30A4\u30BA"
 ---
 
 一つの多重集合から同じサイズの 2 班を作る。一班の色は全て同一、もう一班は全て相異なる。残りは不採用でよい。 班サイズの最大値を求める。

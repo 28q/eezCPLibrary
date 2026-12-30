@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SchematicNumberContacts.hpp
 layout: document
-title: "\u56F3\u9762\u306E\u5404\u8A18\u53F7\u306B\u96A3\u63A5\u3059\u308B\u6A2A\u66F8\
-  \u304D\u6570\u5024\u3092\u4E00\u5EA6\u305A\u3064\u5BFE\u5FDC\u3065\u3051\u308B"
+title: "\u8A18\u53F7\u30BB\u30EB\u306E\u516B\u8FD1\u508D\u306B\u63A5\u3059\u308B\u6700\
+  \u5927\u6570\u5B57\u30E9\u30F3\u306E\u5BFE\u5FDC\u4ED8\u3051"
 ---
 
 数字・空白記号 .・その他の記号からなる盤を与える。各行の最大連続数字列を一つの非負整数と読み、八近傍に各記号がある数値の集合を求める。

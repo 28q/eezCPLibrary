@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FirstRepeatFlowerValue.hpp
 layout: document
-title: "\u540C\u3058\u7A2E\u985E\u306E\u521D\u56DE\u3068\u518D\u8CFC\u5165\u3067\u8A55\
-  \u4FA1\u306E\u9055\u3046\u82B1\u3092\u9078\u3076"
+title: "\u5404\u7A2E\u985E\u3067\u521D\u56DE\u3068\u4E8C\u56DE\u76EE\u4EE5\u964D\u306E\
+  \u5229\u5F97\u304C\u7570\u306A\u308B K \u56DE\u9078\u629E"
 ---
 
 各花は初回の価値 $a_i$ と二本目以降毎回の価値 $b_i$ を持ち、同じ種類を何本でも選べる。 ちょうど $K$ 本で最大の総価値とその購入内訳を求める。

@@ -329,8 +329,8 @@ data:
   verifiedWith: []
 documentation_of: daily/string/EditableWordSchedules.hpp
 layout: document
-title: "\u8A9E\u306E\u7BC4\u56F2\u7DE8\u96C6\u30FB\u6BB5\u968E\u7684\u56DE\u6587\u30FB\
-  \u8F9E\u66F8\u9806\u6574\u5217"
+title: "\u6587\u5B57\u5217\u306E\u533A\u9593\u7DE8\u96C6\u30FB\u56DE\u6587\u30FB\u8F9E\
+  \u66F8\u9806\u6574\u5217"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
@@ -347,9 +347,9 @@ title: "\u8A9E\u306E\u7BC4\u56F2\u7DE8\u96C6\u30FB\u6BB5\u968E\u7684\u56DE\u6587
 
 <a id="text-permute-inventory-pattern-occurrences"></a>
 
-## 文字袋を並べ替えて固定パターンの連続出現数を最大化する
+## 文字の多重集合から固定パターンの非交差出現数を最大化
 
-文字の多重集合と非空パターンに対し、全文字を並べ替えてパターンの部分文字列としての出現数を最大化する。
+文字の多重集合と固定パターンが与えられる。全文字を並べ替え、互いに重ならない固定パターンの出現数を最大化する。
 
 - **API:** `arrange_for_most_substring_occurrences(bag,pattern)`。重なっている出現も全て数える。
 - **根拠:** 最初の1個を置き、次からは最長の真の境界を重ねた末尾だけを足す。他の重ね方や離れた配置では少なくともこの末尾と同じ文字在庫が必要なので、最短の継ぎ足しの反復が最適。
@@ -357,7 +357,7 @@ title: "\u8A9E\u306E\u7BC4\u56F2\u7DE8\u96C6\u30FB\u6BB5\u968E\u7684\u56DE\u6587
 
 <a id="text-erase-one-interval-to-monochrome"></a>
 
-## 一区間を消して残りが単色になる切り方を数える
+## 残りが同一文字だけとなる区間削除方法数
 
 語に対し、空でない連続区間を一度削除して、残りを空または単一種類の文字だけにできる区間数を求める。
 
@@ -367,7 +367,7 @@ title: "\u8A9E\u306E\u7BC4\u56F2\u7DE8\u96C6\u30FB\u6BB5\u968E\u7684\u56DE\u6587
 
 <a id="text-erase-live-interval-literal"></a>
 
-## 削除後の現在位置で区間指定し特定文字だけ消す
+## 現在位置での区間内指定文字削除クエリ
 
 語と順序付き編集列に対し、各回の現存語の指定区間にある指定文字を全て消し、最後の語を求める。
 
@@ -377,7 +377,7 @@ title: "\u8A9E\u306E\u7BC4\u56F2\u7DE8\u96C6\u30FB\u6BB5\u968E\u7684\u56DE\u6587
 
 <a id="text-palindromic-recursive-degree-histogram"></a>
 
-## 半分も再帰的に回文となる次数ごとに部分語数を集計する
+## 再帰的な半分の回文性の次数別部分文字列数
 
 語に対し、各次数について、その次数以上の回文部分文字列の出現数を求める。非回文は0次、非空回文は左半分の次数に1を足す。
 

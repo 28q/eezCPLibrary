@@ -11,32 +11,32 @@ data:
       \u975E\u6E1B\u5C11\u5217\u3092\u4F5C\u308B"
   - icon: ':warning:'
     path: daily/algorithm/CircularStaircaseAdditions.hpp
-    title: "\u5186\u74B0\u306B\u968E\u6BB5\u72B6\u306E\u52A0\u7B97\u3092\u91CD\u306D\
-      \u3066\u76EE\u6A19\u5217\u3092\u4F5C\u308B"
+    title: "\u5186\u74B0\u4E0A\u306E 1,2,\u2026,N \u306E\u52A0\u7B97\u306B\u3088\u308B\
+      \u5217\u5909\u63DB\u306E\u53EF\u5426"
   - icon: ':warning:'
     path: daily/algorithm/DeletedComponentSums.hpp
     title: "\u70B9\u3092\u9806\u306B\u6D88\u3057\u305F\u3042\u3068\u306B\u6B8B\u308B\
       \u9023\u7D50\u533A\u9593\u306E\u6700\u5927\u7DCF\u548C\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/FixedWindowAddSubrangeIndex.hpp
-    title: "\u6307\u5B9A\u533A\u9593\u306E\u5185\u5074\u3060\u3051\u3067\u56FA\u5B9A\
-      \u5E45\u52A0\u7B97\u3057\u3066\u76EE\u6A19\u306B\u5408\u308F\u305B\u308B"
+    title: "\u56FA\u5B9A\u9577\u90E8\u5206\u533A\u9593\u306E\u52A0\u7B97\u306B\u3088\
+      \u308B\u6307\u5B9A\u533A\u9593\u306E\u5217\u4E00\u81F4\u5224\u5B9A"
   - icon: ':warning:'
     path: daily/algorithm/LastPrefixSumsMonotoneFill.hpp
     title: "\u672B\u5C3E\u5074\u306E\u7D2F\u7A4D\u548C\u3092\u6307\u5B9A\u3057\u3066\
       \u975E\u6E1B\u5C11\u5217\u3092\u69CB\u6210\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/LeftwardTransferPeak.hpp
-    title: "\u5728\u5EAB\u3092\u5DE6\u96A3\u3078\u9001\u3063\u3066\u6700\u7D42\u6700\
-      \u5927\u5024\u3092\u6700\u5C0F\u5316\u3059\u308B"
+    title: "\u5DE6\u96A3\u3078\u306E\u5358\u4F4D\u79FB\u9001\u306B\u3088\u308B\u5217\
+      \u306E\u6700\u5927\u5024\u306E\u6700\u5C0F\u5316"
   - icon: ':warning:'
     path: daily/algorithm/PeriodicSubsequencePadding.hpp
     title: "\u6574\u6570\u3092\u633F\u5165\u3057\u3066\u56FA\u5B9A\u5E45\u306E\u7A93\
       \u548C\u304C\u7B49\u3057\u3044\u5217\u3092\u4F5C\u308B"
   - icon: ':warning:'
     path: daily/algorithm/TwoEndedCandidateRemovals.hpp
-    title: "\u4E21\u7AEF\u304B\u3089\u898B\u3048\u308B\u5019\u88DC\u306E\u6700\u5B89\
-      \u70B9\u3092\u9806\u306B\u53D6\u308A\u9664\u304F"
+    title: "\u73FE\u5728\u306E\u4E21\u7AEF C \u500B\u304B\u3089\u6700\u5C0F\u8981\u7D20\
+      \u3092 K \u56DE\u524A\u9664\u3057\u305F\u9806\u5E8F"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

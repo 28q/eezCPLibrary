@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NthTogglingGridWalk.hpp
 layout: document
-title: "\u901A\u904E\u3067\u77E2\u5370\u304C\u53CD\u8EE2\u3059\u308B\u6563\u6B69\u306E\
-  \u7B2CN\u56DE\u306E\u51FA\u53E3\u3068\u7D4C\u8DEF\u3092\u6C42\u3081\u308B"
+title: "\u901A\u904E\u70B9\u306E\u65B9\u5411\u3092\u53CD\u8EE2\u3059\u308B\u683C\u5B50\
+  \u79FB\u52D5\u306E\u7B2C N \u56DE\u306E\u51FA\u53E3\u3068\u7D4C\u8DEF"
 ---
 
 右または下を向く矢印の盤を与える。左上から矢印に従い、離れたセルは毎回反転する。N回目に初めて盤外へ出る座標を求める。

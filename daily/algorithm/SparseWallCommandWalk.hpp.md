@@ -57,8 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SparseWallCommandWalk.hpp
 layout: document
-title: "\u758E\u306A\u58C1\u3067\u30B9\u30E9\u30A4\u30C9\u6307\u793A\u304C\u505C\u6B62\
-  \u3059\u308B\u5EA7\u6A19\u5217"
+title: "\u758E\u306A\u969C\u5BB3\u7269\u4ED8\u304D\u5DE8\u5927\u683C\u5B50\u306E\u65B9\
+  \u5411\u6307\u5B9A\u79FB\u52D5\u30AF\u30A8\u30EA"
 ---
 
 巨大な長方形の盤、壁の座標列、初期位置が与えられる。各コマンドで指定方向に指定歩数まで進み、壁・盤端直前で止まる。各コマンド後の座標を求める。

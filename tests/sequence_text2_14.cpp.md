@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordSelectionsAndEmbeddings.hpp
-    title: "\u8A9E\u306E\u9078\u629E\u30FB\u7A74\u57CB\u3081\u3068\u90E8\u5206\u5217\
-      \u306E\u51FA\u73FE\u6570"
+    title: "\u6587\u5B57\u5217\u306E\u9078\u629E\u30FB\u30EF\u30A4\u30EB\u30C9\u30AB\
+      \u30FC\u30C9\u88DC\u5B8C\u30FB\u90E8\u5206\u5217\u51FA\u73FE\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

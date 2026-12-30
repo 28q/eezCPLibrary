@@ -55,11 +55,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeLocalTwoColorBaskets.hpp
 layout: document
-title: "\u5358\u8272\u307E\u305F\u306F\u540C\u4E00\u7523\u5730\u306E\u679C\u5B9F\u3067\
-  \u5B9A\u6570\u500B\u306E\u7C60\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u5404\u7FA4\u306E\u4E8C\u5024\u500B\u6570\u3092 K \u500B\u305A\u3064\u306E\
+  \u540C\u5024\u307E\u305F\u306F\u540C\u4E00\u7FA4\u306B\u5206\u3051\u308B\u6700\u5927\
+  \u7D44\u6570"
 ---
 
-産地ごとの赤・青の個数と、籠一個のサイズ $K$ が与えられる。単色なら産地を混ぜてよく、二色を含む籠は一産地のみとする。作れる籠数の最大値を求める。
+群ごとの二値要素数と整数 K が与えられる。K 個を1組として、すべて同じ値なら異なる群から選んでもよく、二値を含む組は同じ群のみから選ぶ。作れる組数を最大化する。
 
 ## API
 

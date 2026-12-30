@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/ContestWordGameAndGrowth.hpp
-    title: "\u6587\u5B57\u5217\u30B2\u30FC\u30E0\u3068\u53CD\u5FA9\u30C6\u30FC\u30D7\
-      \u4E0A\u306E\u7DE8\u96C6"
+    title: "\u6587\u5B57\u5217\u30B2\u30FC\u30E0\u30FB\u5468\u671F\u53CD\u5FA9\u30FB\
+      \u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u88DC\u5B8C"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

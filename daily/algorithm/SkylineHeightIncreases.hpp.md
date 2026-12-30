@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SkylineHeightIncreases.hpp
 layout: document
-title: "\u5404\u884C\u30FB\u5404\u5217\u306E\u30B9\u30AB\u30A4\u30E9\u30A4\u30F3\u3092\
-  \u4FDD\u3063\u305F\u307E\u307E\u5EFA\u7269\u3092\u6700\u5927\u9650\u306B\u9AD8\u304F\
-  \u3059\u308B"
+title: "\u884C\u30FB\u5217\u3054\u3068\u306E\u6700\u5927\u5024\u3092\u4FDD\u3064\u884C\
+  \u5217\u306E\u7DCF\u5897\u5206\u6700\u5927\u5316"
 ---
 
 各セルの建物の高さを与える。任意のセルの高さを増やせるが、各行と各列の最大高度は変えてはいけない。増やせる総量の最大値と、それを実現する最終盤を求める。

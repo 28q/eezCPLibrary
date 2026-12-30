@@ -50,9 +50,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TimeDecayingEnergyStones.hpp
 layout: document
-title: "\u5F97\u70B9\u304C\u6642\u9593\u3067\u76EE\u6E1B\u308A\u3059\u308B\u77F3\u3092\
-  \u4F7F\u3046\u9806\u5E8F\u3068\u63A1\u5426\u3092\u9078\u3093\u3067\u6700\u5927\u5408\
-  \u8A08\u3092\u6C42\u3081\u308B"
+title: "\u958B\u59CB\u6642\u523B\u306B\u6BD4\u4F8B\u3057\u3066\u6E1B\u308B\u8A55\u4FA1\
+  \u5024\u3092\u6700\u5927\u5316\u3059\u308B\u30BF\u30B9\u30AF\u9078\u629E\u3068\u9806\
+  \u5E8F"
 ---
 
 各石には使用にかかる時間、時刻0での得点、単位時間あたりの落ち幅がある。得点は使用開始時に決まり、負にはならない。一度に一つだけ使える。 一部を好きな順に使って得る最大得点を返す。

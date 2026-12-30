@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctBlackRectangleOutcomes.hpp
 layout: document
-title: "\u4E00\u56DE\u306E\u9ED2\u9577\u65B9\u5F62\u5857\u308A\u3067\u3067\u304D\u308B\
-  \u7570\u306A\u308B\u76E4\u9762\u6570\u3092\u6570\u3048\u308B"
+title: "\u9577\u65B9\u5F62\u30921\u3067\u4E0A\u66F8\u304D\u3057\u3066\u5F97\u308B\u7570\
+  \u306A\u308B\u4E8C\u5024\u884C\u5217\u6570"
 ---
 
 0/1盤の軸平行長方形を高々一回すべて1にする。既に1の部分を余分に塗っただけの結果は同じ盤として、異なる最終状態の数を求める。

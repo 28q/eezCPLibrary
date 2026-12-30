@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PartitionRoadsIntoTwoHopTrips.hpp
 layout: document
-title: "\u5168\u9053\u8DEF\u3092\u4E8C\u8FBA\u305A\u3064\u306E\u9023\u7D9A\u3057\u305F\
-  \u884C\u7A0B\u306B\u5206\u3051\u308B"
+title: "\u5168\u30B0\u30E9\u30D5\u8FBA\u3092\u9577\u30552\u306E\u6B69\u9053\u306B\u5206\
+  \u5272\u3059\u308B\u69CB\u6210"
 ---
 
 ## 問題

@@ -66,9 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneTunnelSavingHistogram.hpp
 layout: document
-title: "\u58C1\u629C\u3051\u79FB\u52D5\u3092\u4E00\u56DE\u8A31\u3059\u3068\u77ED\u7E2E\
-  \u3055\u308C\u308B\u59CB\u7D42\u30BB\u30EB\u5BFE\u3092\u6642\u9593\u5DEE\u5225\u306B\
-  \u6570\u3048\u308B"
+title: "\u4E00\u56DE\u306E\u969C\u5BB3\u7121\u8996\u79FB\u52D5\u306B\u3088\u308B\u6700\
+  \u77ED\u8DDD\u96E2\u77ED\u7E2E\u91CF\u3054\u3068\u306E\u9802\u70B9\u5BFE\u6570"
 ---
 
 壁迷路で一度だけ連続K歩以内を壁の有無に関係なく動き、その前後は床上の四近傍だけを進む。各壁抜けの開始・終了床セルの順序対ごとに最短時間を求め、元の道より正に短縮される対を分類する。

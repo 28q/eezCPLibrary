@@ -76,9 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AdversarialCardSupplement.hpp
 layout: document
-title: "\u3069\u3093\u306A\u30AB\u30FC\u30C9\u306E\u5BFE\u5FDC\u3067\u3082\u6307\u5B9A\
-  \u52DD\u6570\u3092\u4FDD\u8A3C\u3059\u308B\u3001\u6700\u5C0F\u306E\u8FFD\u52A0\u672D\
-  \u3092\u6C42\u3081\u308B"
+title: "\u5168\u30DE\u30C3\u30C1\u30F3\u30B0\u306B\u5BFE\u3057\u3066\u6307\u5B9A\u6BD4\
+  \u8F03\u52DD\u6570\u3092\u4FDD\u8A3C\u3059\u308B\u6700\u5C0F\u8FFD\u52A0\u5024"
 ---
 
 相手の $N$ 枚、自分の $N-1$ 枚、デッキ最大値が与えられる。未使用の一枚を手札に追加し、一対一で比較する。 どの対応に対しても指定勝数以上になる最小の追加札を返す。存在しなければ解なし。

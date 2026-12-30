@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordQuotaRepairsAndBlockStatistics.hpp
-    title: "\u5358\u4EA4\u63DB\u306E\u533A\u9593\u30FB\u8A9E\u306E\u56DB\u8FBA\u3068\
-      \u6587\u5B57\u898F\u7D04\u306E\u7DE8\u96C6"
+    title: "\u4E00\u4EA4\u63DB\u30FB\u90E8\u5206\u6587\u5B57\u5217\u306E\u983B\u5EA6\
+      \u5236\u7D04\u30FB\u6587\u5B57\u5217\u69CB\u6210"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

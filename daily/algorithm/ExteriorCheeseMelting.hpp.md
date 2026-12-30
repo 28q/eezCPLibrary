@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExteriorCheeseMelting.hpp
 layout: document
-title: "\u5916\u6C17\u306B\u4E8C\u8FBA\u4EE5\u4E0A\u89E6\u308C\u305F\u30C1\u30FC\u30BA\
-  \u3092\u540C\u6642\u306B\u878D\u304B\u3059"
+title: "\u5916\u90E8\u306E\u7A7A\u9818\u57DF\u306B\u4E8C\u8FBA\u4EE5\u4E0A\u63A5\u3059\
+  \u308B\u30BB\u30EB\u3092\u53CD\u5FA9\u524A\u9664\u3059\u308B\u6642\u523B\u884C\u5217"
 ---
 
 空洞を含むチーズ盤の外側に無限の空気がある。外気に上下左右の二辺以上が接するチーズセルを毎時同時に融かすとき、全セルの消失時刻を求める。

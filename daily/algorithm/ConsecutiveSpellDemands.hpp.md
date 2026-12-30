@@ -68,11 +68,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ConsecutiveSpellDemands.hpp
 layout: document
-title: "\u6642\u523B\u3054\u3068\u306E\u5A01\u529B\u6761\u4EF6\u3092\u6E80\u305F\u3059\
-  \u9023\u7D9A\u8A60\u5531\u306E\u6700\u5C0F\u9B54\u529B\u3092\u6C42\u3081\u308B"
+title: "0\u3078\u306E\u30EA\u30BB\u30C3\u30C8\u3068\u5358\u4F4D\u5897\u52A0\u3067\u6642\
+  \u523B\u5225\u4E0B\u9650\u5236\u7D04\u3092\u6E80\u305F\u3059\u7DCF\u548C\u6700\u5C0F\
+  \u5316"
 ---
 
-整数時刻ごとに待機・威力1で再始動・直前より威力を1増やして継続のいずれかを選ぶ。指定時刻の最低威力を満たす魔力合計を最小化する。
+各整数時刻で値を0にする、1から再開する、または直前の値を1増やす。指定時刻の値が各下限以上になる全時刻の値の総和を最小化する。
 
 ## API
 

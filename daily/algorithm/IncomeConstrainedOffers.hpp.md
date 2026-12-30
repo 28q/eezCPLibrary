@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IncomeConstrainedOffers.hpp
 layout: document
-title: "\u53CE\u5165\u306F\u7FCC\u671F\u304B\u3089\u4F7F\u3048\u308B\u5834\u5408\u306E\
-  \u6642\u7CFB\u5217\u8CFC\u5165\u5831\u916C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u6642\u523B\u3054\u3068\u306E\u8CC7\u6E90\u88DC\u5145\u5F8C\u306E\u7D2F\u7A4D\
+  \u6D88\u8CBB\u5236\u7D04\u4ED8\u304D\u6700\u5927\u9078\u629E\u91CD\u307F\u548C"
 ---
 
 資金零で始まり、各期に一度だけ提示される品を買うか見送る。毎期末に同じ収入を得る。借入なしで実現できる総報酬の最大値を求める。

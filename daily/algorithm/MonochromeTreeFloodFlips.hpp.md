@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonochromeTreeFloodFlips.hpp
 layout: document
-title: "\u6728\u306E\u5358\u8272\u9023\u7D50\u9818\u57DF\u306E\u53CD\u8EE2\u3067\u5168\
-  \u4F53\u3092\u7D71\u4E00"
+title: "\u540C\u5024\u9023\u7D50\u6210\u5206\u306E\u4E8C\u5024\u53CD\u8EE2\u306B\u3088\
+  \u308B\u6728\u5168\u4F53\u540C\u5024\u5316\u306E\u6700\u5C11\u56DE\u6570"
 ---
 
 ## 問題

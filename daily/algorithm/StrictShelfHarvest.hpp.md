@@ -66,12 +66,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StrictShelfHarvest.hpp
 layout: document
-title: "\u9023\u7D9A\u3059\u308B\u68DA\u304B\u3089\u53F3\u307B\u3069\u591A\u304F\u53D6\
-  \u308A\u51FA\u3057\u3066\u8AAD\u3081\u308B\u518A\u6570\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u5404\u9805\u306E\u4E0A\u9650\u5185\u3067\u72ED\u7FA9\u5897\u52A0\u3059\u308B\
+  \u9023\u7D9A\u533A\u9593\u306E\u6B63\u6574\u6570\u5217\u306E\u6700\u5927\u7DCF\u548C"
 ---
 
-各棚の冊数が与えられる。連続区間を選び、各棚から正の冊数を取り、右ほど厳密に多く取る。取れる冊数の総和を最大化する。
+非負整数の上限列 A が与えられる。連続区間 [l,r) と、各 i で 1≤B[i]≤A[i]、B[i]<B[i+1] を満たす整数列 B を選び、その総和を最大化する。
 
 ## API
 

@@ -51,8 +51,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoSidedLengthBlockDecode.hpp
 layout: document
-title: "\u9577\u3055\u5370\u304C\u5DE6\u53F3\u3069\u3061\u3089\u306B\u3082\u7F6E\u304B\
-  \u308C\u308B\u5217\u3092\u30D6\u30ED\u30C3\u30AF\u306B\u5FA9\u53F7\u3059\u308B"
+title: "\u533A\u9593\u9577\u3068\u7B49\u3057\u3044\u5024\u3092\u5DE6\u53F3\u7AEF\u306E\
+  \u3069\u3061\u3089\u304B\u306B\u6301\u3064\u30D6\u30ED\u30C3\u30AF\u5206\u5272\u5224\
+  \u5B9A"
 ---
 
 連続した非空のデータの左端または右端に、そのデータ数と等しい正の長さ印が一つ付く。受信列全体をそのようなブロックに分けられるか判定する。

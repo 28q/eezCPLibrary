@@ -80,8 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LimitedSpecialStationTypeCount.hpp
 layout: document
-title: "\u7279\u5225\u99C5\u306E\u96A3\u3092\u4E0B\u4F4D\u7A2E\u306B\u9650\u308B\u7A2E\
-  \u5225\u5272\u5F53\u306E\u6570"
+title: "\u30E9\u30D9\u30EB K \u306E\u500B\u6570\u4E0A\u9650\u3068\u96A3\u63A5\u30E9\
+  \u30D9\u30EB\u5236\u7D04\u4ED8\u304D\u6728\u5F69\u8272\u6570"
 ---
 
 ## 問題

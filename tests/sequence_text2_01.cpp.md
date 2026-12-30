@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordEditsAndPagination.hpp
-    title: "\u6587\u5B57\u5217\u306E\u7DE8\u96C6\u30FB\u5206\u5272\u3068\u7D44\u7248"
+    title: "\u6587\u5B57\u5217\u306E\u96A3\u63A5\u524A\u9664\u30FB\u90E8\u5206\u5217\
+      \u30FB\u5206\u5272\u3068\u6574\u5F62"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

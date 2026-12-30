@@ -79,8 +79,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LeashedPairRequiredTreeTour.hpp
 layout: document
-title: "\u4E8C\u99D2\u306E\u8DDD\u96E2\u3092\u5236\u9650\u3057\u305F\u6307\u5B9A\u99C5\
-  \u5F80\u5FA9\u5DE1\u56DE"
+title: "\u4E8C\u70B9\u9593\u8DDD\u96E2\u3092\u5E38\u306B D \u4EE5\u4E0B\u306B\u5236\
+  \u9650\u3057\u305F\u6728\u306E\u6307\u5B9A\u70B9\u8A2A\u554F\u306E\u6700\u5C11\u7DCF\
+  \u79FB\u52D5"
 ---
 
 ## 問題

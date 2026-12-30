@@ -7,20 +7,20 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/CircularBeltDispatch.hpp
-    title: "\u5186\u5F62\u30D9\u30EB\u30C8\u3092\u56DE\u3057\u3066\u6307\u5B9A\u9806\
-      \u306B\u53D6\u308A\u51FA\u3059"
+    title: "\u5FAA\u74B0\u5217\u306E\u56DE\u8EE2\u3068\u524A\u9664\u306B\u3088\u308B\
+      \u6307\u5B9A\u9806\u5217\u306E\u53D6\u5F97"
   - icon: ':warning:'
     path: daily/algorithm/DoubleStackRailYard.hpp
-    title: "2\u672C\u306E\u4E26\u5217\u30B9\u30BF\u30C3\u30AF\u3067\u5217\u8ECA\u3092\
-      \u4E26\u3079\u66FF\u3048\u308B"
+    title: "\u4E8C\u672C\u306E\u4E26\u5217\u30B9\u30BF\u30C3\u30AF\u306B\u3088\u308B\
+      \u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/ParallelFifoYard.hpp
-    title: "\u4E26\u5217\u306EFIFO\u5F15\u8FBC\u7DDA\u3067\u51FA\u5EAB\u9806\u3092\
-      \u7D44\u3080"
+    title: "\u8907\u6570FIFO\u30AD\u30E5\u30FC\u306B\u3088\u308B\u9806\u5217\u5909\
+      \u63DB"
   - icon: ':warning:'
     path: daily/algorithm/StreamingDequeDispatch.hpp
-    title: "\u7247\u5074\u304B\u3089\u5165\u5EAB\u3057\u4E21\u5074\u304B\u3089\u51FA\
-      \u5EAB\u3059\u308B"
+    title: "Deque \u306E\u7247\u7AEF\u633F\u5165\u30FB\u4E21\u7AEF\u524A\u9664\u306B\
+      \u3088\u308B\u6307\u5B9A\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: tests/sequence_transport/batch02.cpp
     title: tests/sequence_transport/batch02.cpp

@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualSumParcelGroups.hpp
 layout: document
-title: "\u5206\u5272\u4E0D\u53EF\u306E\u8377\u7269\u3092\u540C\u3058\u5408\u8A08\u306E\
-  \ K \u888B\u306B\u5206\u3051\u308B"
+title: "\u6307\u5B9A K \u500B\u306E\u7B49\u548C\u90E8\u5206\u96C6\u5408\u3078\u306E\
+  \u5206\u5272\u5224\u5B9A"
 ---
 
 非負整数の荷物を全て、ちょうど $K$ 個の非空袋に分け、全袋の合計を等しくする。 可能かを判定する。

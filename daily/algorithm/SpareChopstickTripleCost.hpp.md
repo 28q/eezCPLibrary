@@ -62,9 +62,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SpareChopstickTripleCost.hpp
 layout: document
-title: "\u77ED\u3044\u4E8C\u672C\u306E\u9577\u3055\u5DEE\u306E\u4E8C\u4E57\u3092\u8CBB\
-  \u7528\u3068\u3057\u3001\u4E88\u5099\u3092\u542B\u3080\u4E09\u672C\u7D44\u306E\u7DCF\
-  \u8CBB\u7528\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u9806\u5E8F\u4ED8\u304D\u4E09\u8981\u7D20\u7D44\u306E\u5C0F\u4E8C\u5024\u306E\
+  \u5DEE\u306E\u4E8C\u4E57\u7DCF\u548C\u6700\u5C0F\u5316\uFF08\u4E88\u5099\u8981\u7D20\
+  \u3042\u308A\uFF09"
 ---
 
 棒の長さが与えられる。異なる三本 $a\le b\le c$ を一組にし、費用を $(a-b)^2$ とする。棒を重複させず指定組数を作る。 余る棒は自由として、合計費用の最小値を返す。三本組が不足する場合は解なし。

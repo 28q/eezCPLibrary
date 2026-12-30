@@ -58,11 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BlankGapStampWidth.hpp
 layout: document
-title: "\u969C\u5BB3\u306B\u89E6\u308C\u306A\u3044\u5171\u901A\u5E45\u30B9\u30BF\u30F3\
-  \u30D7\u3067\u7A7A\u767D\u3092\u57CB\u3081\u308B"
+title: "\u7981\u6B62\u70B9\u3092\u907F\u3051\u308B\u5171\u901A\u9577\u533A\u9593\u306B\
+  \u3088\u308B\u5168\u8A31\u53EF\u70B9\u306E\u6700\u5C0F\u88AB\u8986\u6570"
 ---
 
-列の一部は着色禁止、それ以外はすべて塗る。正の幅を一つ選んで、その同じ幅のスタンプだけを重なりを許して押すときの最少回数を求める。
+列の一部の位置は禁止点、それ以外を許可点とする。正の共通長を一つ決め、禁止点を含まない同じ長さの区間を重複可で選ぶ。全許可点を覆う最小区間数を求める。
 
 ## API
 

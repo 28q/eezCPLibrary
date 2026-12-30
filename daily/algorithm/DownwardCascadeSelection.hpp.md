@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DownwardCascadeSelection.hpp
 layout: document
-title: "\u6A2A\u3068\u4E0B\u306B\u9023\u9396\u3057\u3066\u6D88\u3048\u308B\u76E4\u3067\
-  \u6B8B\u308B\u7B26\u53F7\u548C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u5DE6\u30FB\u53F3\u30FB\u4E0B\u65B9\u5411\u306E\u5230\u9054\u9589\u5305\u306E\
+  \u524A\u9664\u306B\u3088\u308B\u6B8B\u5B58\u91CD\u307F\u548C\u6700\u5927\u5316"
 ---
 
 正負の印と壁がある盤で、一点を選ぶとそこから壁を通らず左・右・下だけで行ける全マスが壁になる。繰り返した後に残る正負の印の合計の最大値を求める。

@@ -2,7 +2,7 @@
   {
     "id": "bag-synchronous-cookie-exchange",
     "family": "multiset",
-    "title": "三人全員が偶数個の間、各人が他の二人に半分ずつ渡す交換回数を求める",
+    "title": "全成分が偶数の間に三成分の半分ずつを相互移送する反復回数",
     "problem": "三人のクッキー個数が与えられる。全員の個数が偶数なら、各人は手元を半分ずつにして他の二人へ同時に渡す。",
     "result": "初めて一人以上が奇数個になるまでの回数、または永久に起きないことを返す",
     "path": "daily/algorithm/SynchronousCookieExchange.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-proportional-urn-race",
     "family": "multiset",
-    "title": "引いた色を一個ずつ補充し、どれかが上限になるまでの期待回数を求める",
+    "title": "現在頻度に比例した一成分加算の閾値到達期待回数",
     "problem": "三色の玉から一個を等確率で引き、戻すとともに同色をもう一個入れる。各色の初期個数と共通の終了上限 $H$ が与えられる。",
     "result": "どれかの色が $H$ 個以上になるまでの期待抽選回数を返す",
     "path": "daily/algorithm/ProportionalUrnRace.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-limited-card-replacements",
     "family": "multiset",
-    "title": "上書きできる枚数に上限がある値札で手札の総和を最大化する",
+    "title": "上書き個数制限付きの値置換で総和を最大化",
     "problem": "各提案は手札から高々 $b$ 枚を選び、値を $c$ に上書きできる。使わない提案や同じ札への複数回の使用も許す。",
     "result": "最終的な手札の最大総和と、それを達成する元の順番の値列を返す",
     "path": "daily/algorithm/LimitedCardValueReplacements.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-two-faced-distinct-displays",
     "family": "multiset",
-    "title": "二色の面がある全ての札について一面を選び、見える色数を最大化する",
+    "title": "各整数対から一値を選び異なる値の個数を最大化",
     "problem": "各札の表と裏に色番号が一つずつ書かれている。札ごとに見せる面を独立に一つ選ぶ。",
     "result": "同時に見える異なる色の最大数を求める",
     "path": "daily/algorithm/TwoFacedDistinctDisplays.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-pancake-parallel-eating",
     "family": "multiset",
-    "title": "全皿の一斉消費と一皿だけの分割を使って全てを最短時間で食べる",
+    "title": "全正要素の同時減算と一要素の二分割による最小全零化回数",
     "problem": "一分ごとに、全員が自分の皿から一枚ずつ食べるか、誰も食べず一つの皿を二皿へ分けるかを選ぶ。新しい人の皿を使える。",
     "result": "空になる最短時間と、その一例で使う分割回数・消費回数を返す",
     "path": "daily/algorithm/PancakeParallelEating.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-residue-three-stone-duel",
     "family": "multiset",
-    "title": "累積和を3の倍数にした人が負ける石取りで先手が勝てるか判定する",
+    "title": "累積和を 3 の倍数にすると敗北する要素選択ゲーム",
     "problem": "二人が交互に袋から一個ずつ石を取る。今まで取った値の合計が3の倍数になれば、その手番の人が即座に負ける。袋が空になり誰も即敗北しなければ後手勝ち。",
     "result": "双方が最善を尽くした場合に先手が勝つかを返す",
     "path": "daily/algorithm/ResidueThreeStoneDuel.hpp",

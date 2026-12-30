@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FewestFlightsRichestSouvenirs.hpp
 layout: document
-title: "\u6700\u5C11\u642D\u4E57\u306E\u4E2D\u3067\u571F\u7523\u4FA1\u5024\u6700\u5927\
-  \u306E\u5168\u90FD\u5E02\u9593\u65C5\u7A0B"
+title: "\u6700\u77ED\u8FBA\u6570\u306E\u4E2D\u3067\u9802\u70B9\u91CD\u307F\u548C\u304C\
+  \u6700\u5927\u306E\u5168\u9802\u70B9\u5BFE\u7D4C\u8DEF"
 ---
 
 ## 問題

@@ -7,8 +7,8 @@ data:
       Corasick\uFF09"
   - icon: ':warning:'
     path: daily/string/WordProgramEditPlans.hpp
-    title: "\u9023\u7D50\u3067\u751F\u3058\u308B\u90E8\u5206\u8A9E\u30FB\u30B9\u30BF\
-      \u30C3\u30AF\u7DE8\u96C6\u30FB\u8F9E\u66F8\u9806\u306E\u69CB\u6210"
+    title: "\u9023\u7D50\u306B\u3088\u308B\u90E8\u5206\u6587\u5B57\u5217\u30FB\u30B9\
+      \u30BF\u30C3\u30AF\u7DE8\u96C6\u30FB\u8F9E\u66F8\u9806\u69CB\u6210"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

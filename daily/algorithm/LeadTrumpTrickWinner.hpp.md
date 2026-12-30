@@ -48,9 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LeadTrumpTrickWinner.hpp
 layout: document
-title: "\u30EA\u30FC\u30C9\u30B9\u30FC\u30C8\u3068\u5207\u308A\u672D\u306E\u512A\u5148\
-  \u9806\u4F4D\u3067\u5404\u30C8\u30EA\u30C3\u30AF\u306E\u52DD\u8005\u3092\u6C42\u3081\
-  \u308B"
+title: "\u6574\u6570\u5BFE\u306E\u7B2C\u4E00\u6210\u5206\u306B\u512A\u5148\u898F\u5247\
+  \u3092\u6301\u3064\u6700\u5927\u7B2C\u4E8C\u6210\u5206\u306E\u6DFB\u5B57"
 ---
 
 一巡のカードを出された順に並べる。切り札があれば切り札、なければ先頭のスートが勝候補で、その中の最高ランクが勝つ。同ランクは先出し優先。 勝者のカード添字を返す。切り札なしのゲームにも対応。

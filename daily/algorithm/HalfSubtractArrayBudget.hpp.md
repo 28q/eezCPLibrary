@@ -59,14 +59,13 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HalfSubtractArrayBudget.hpp
 layout: document
-title: "\u5207\u308A\u4E0A\u3052\u534A\u6E1B\u3068\u6761\u4EF6\u4ED8\u304D\u5B9A\u6570\
-  \u6E1B\u7B97\u306E\u56DE\u6570\u4E0A\u9650\u3067\u914D\u5217\u548C\u3092\u6700\u5C0F\
-  \u5316\u3059\u308B"
+title: "\u5207\u308A\u4E0A\u3052\u534A\u6E1B\u30FB\u6761\u4EF6\u4ED8\u304D\u5B9A\u6570\
+  \u6E1B\u7B97\u306E\u56DE\u6570\u5236\u7D04\u4ED8\u304D\u6700\u5C0F\u914D\u5217\u548C"
 ---
 
-非負列の各項に、切り上げ半減と $K$ 以上なら $K$ 減らす操作を、それぞれその項に一度まで適用できる。操作ごとの全体回数上限を守って総和を最小にする。
+非負整数列 $A$ と非負整数 $K,H,S$ に対し、各 $A_i$ を $\lceil A_i/2\rceil$ にする操作を全体で高々 $H$ 回、$A_i\ge K$ のとき $A_i-K$ にする操作を高々 $S$ 回行う。各要素には各種類を高々1回適用でき、順序は自由。最終的な $\sum_i A_i$ の最小値を求める。
 
-同じ操作の目録項目は [半減と定額値引きの併用](OrderedDualDiscounts.hpp.html) に統合しました。この案内と既存の関数は引き続き利用できます。
+関連する一般版: [半減・定数減算の回数制約付き最小和](OrderedDualDiscounts.hpp.html)。
 
 ## API
 

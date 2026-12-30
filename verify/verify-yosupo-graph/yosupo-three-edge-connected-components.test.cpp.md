@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/graph/EdgeCutIndex.hpp
-    title: "\u4E8C\u8FBA\u6545\u969C\u7D22\u5F15\u3068\u4E09\u8FBA\u9023\u7D50\u6210\
-      \u5206"
+    title: "\u9AD8\u30052\u8FBA\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027\u30FB\u4E09\
+      \u8FBA\u9023\u7D50\u6210\u5206"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

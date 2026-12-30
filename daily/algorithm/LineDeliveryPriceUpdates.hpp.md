@@ -78,8 +78,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LineDeliveryPriceUpdates.hpp
 layout: document
-title: "\u5E97\u982D\u4FA1\u683C\u306E\u66F4\u65B0\u5F8C\u306B\u8DDD\u96E2\u8FBC\u307F\
-  \u306E\u6700\u5B89\u6599\u91D1\u3068\u5E97\u8217\u3092\u7B54\u3048\u308B"
+title: "\u70B9\u66F4\u65B0\u4ED8\u304D min_i(p[i]+|i\u2212j|) \u3068\u6700\u5C0F\u5316\
+  \u4F4D\u7F6E"
 ---
 
 列の各位置に店舗がある。価格を一点ずつ変更しつつ、指定位置 $j$ への価格 $p_i+|i-j|$ が最小となる店舗を求める。

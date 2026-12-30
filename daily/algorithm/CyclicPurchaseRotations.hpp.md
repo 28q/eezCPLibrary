@@ -56,11 +56,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicPurchaseRotations.hpp
 layout: document
-title: "\u4FA1\u683C\u306E\u4E26\u3073\u3092\u56DE\u8EE2\u3055\u305B\u306A\u304C\u3089\
-  \u5168\u7A2E\u985E\u3092\u6700\u5B89\u3067\u96C6\u3081\u308B"
+title: "\u5186\u74B0\u4E0A\u306E\u5DE1\u56DE\u30B7\u30D5\u30C8\u8CBB\u7528\u3068\u4F4D\
+  \u7F6E\u5225\u53D6\u5F97\u8CBB\u7528\u306E\u7DCF\u548C\u6700\u5C0F\u5316"
 ---
 
-各位置の購入価格が固定され、一度の有料操作で品種だけが円環上を一斉に一つ進む。全種類を一度ずつ購入する最小費用を求める。
+各位置の取得費用が固定され、1回の有料操作で全要素を円環上で1つ巡回シフトできる。各要素を一度ずつ取得する最小費用を求める。
 
 ## API
 

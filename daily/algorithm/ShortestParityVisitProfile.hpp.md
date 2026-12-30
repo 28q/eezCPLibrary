@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ShortestParityVisitProfile.hpp
 layout: document
-title: "\u5168\u3066\u306E\u8A2A\u554F\u5076\u5947\u30D1\u30BF\u30FC\u30F3\u3078\u306E\
-  \u6700\u77ED\u99C5\u5217"
+title: "\u5168\u8A2A\u554F\u56DE\u6570\u5076\u5947\u30DE\u30B9\u30AF\u306E\u6700\u77ED\
+  \u6B69\u9053\u9577"
 ---
 
 ## 問題

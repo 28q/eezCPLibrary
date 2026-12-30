@@ -165,8 +165,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ContestPermutationMoves.hpp
 layout: document
-title: "\u7AF6\u30D7\u30ED\u3067\u73FE\u308C\u308B10\u7A2E\u985E\u306E\u5236\u7D04\
-  \u4ED8\u304D\u4E26\u3079\u66FF\u3048"
+title: "\u8DDD\u96E2\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u7B26\u53F7\u53CD\u8EE2\
+  \u30FB\u4E8C\u5024\u5217\u306E\u79FB\u52D5\u64CD\u4F5C"
 ---
 
 名前空間 `eez::daily::arrangement`。添字とラベルは0始まり。置換は $[0,N)$ の値を1つずつ含むことを検査する。操作列の返却は、保証に「最短」とある場合だけ最短を意味する。
@@ -213,9 +213,9 @@ int main() {
 
 <a id="slide-two-stones-into-hole"></a>
 
-## 2連空きマスへ隣接した2石を移す
+## 2連空欄へ隣接2要素を移動する列変換
 
-二色の石が並ぶ列に長さ2の空白が1つある。別の隣接2石を順序を保って空白へ移し、指定配置にする。
+二種類の値と長さ2の空欄1つからなる列に対し、隣接する2要素を順序を保って空欄へ移す操作で指定列にする。
 
 `move_pair_into_double_hole(p,q,start_hole,end_hole,max_states)`：最小手数と各出発位置。上限切れと到達不能は別。
 
@@ -233,7 +233,7 @@ int main() {
 
 <a id="complete-bipartite-swap-distance"></a>
 
-## 異なる側の2位置だけを交換する最短距離
+## 二部集合の異なる側の添字間交換による最小整列回数
 
 各添字に二部の所属があり、反対側の位置どうししか交換できない。固定置換を整列する最少回数を求める。
 
@@ -243,7 +243,7 @@ int main() {
 
 <a id="gather-sorted-all-label-prefixes"></a>
 
-## 小さい方から K 個を順序通りの連続位置に集める
+## 0,…,K−1 を昇順の連続区間にする最小隣接交換数（全 K）
 
 置換について、各 K ごとに 0,…,K−1 をこの順の連続区間にする最小隣接交換数をすべて求める。
 

@@ -231,8 +231,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EditableDownwardAndDepotRoads.hpp
 layout: document
-title: "\u4E0B\u308A\u9053\u8DEF\u3068\u5404\u99C5\u304B\u3089\u306E\u76F4\u884C\u5E30\
-  \u9084\u8DEF\u306E\u904B\u8CC3\u66F4\u65B0"
+title: "\u6728\u306E\u4E0B\u964D\u8FBA\u3068\u5404\u9802\u70B9\u304B\u3089\u6839\u3078\
+  \u306E\u8FBA\u306E\u91CD\u307F\u66F4\u65B0\u30FB\u6700\u77ED\u8DEF"
 ---
 
 ## 問題

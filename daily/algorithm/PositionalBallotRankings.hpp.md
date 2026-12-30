@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PositionalBallotRankings.hpp
 layout: document
-title: "\u5404\u9806\u4F4D\u306E\u5F97\u7968\u6570\u3092\u4E0A\u4F4D\u304B\u3089\u6BD4\
-  \u3079\u3066\u5168\u5019\u88DC\u3092\u9806\u4F4D\u4ED8\u3051\u3059\u308B"
+title: "\u8907\u6570\u9806\u5217\u306E\u9806\u4F4D\u5225\u983B\u5EA6\u3092\u8F9E\u66F8\
+  \u9806\u6BD4\u8F03\u3057\u3066\u5168\u8981\u7D20\u3092\u6574\u5217"
 ---
 
 各投票用紙は全候補を重複なく並べた順位表。第一位票が多い候補を上に置き、同数なら第二位票、以後同様。全順位が同じなら候補番号の小さい方を優先する。 全候補の最終順位と候補別の順位票数を返す。

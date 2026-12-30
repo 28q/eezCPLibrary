@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RootPathOneOmissionGcd.hpp
 layout: document
-title: "\u4E00\u99C5\u307E\u3067\u9664\u3044\u305F\u6839\u9053\u306E\u6700\u5927\u516C\
-  \u7D04\u6570"
+title: "\u6839\u30D1\u30B9\u304B\u3089\u9AD8\u3005\u4E00\u9802\u70B9\u3092\u9664\u304F\
+  \ GCD \u306E\u6700\u5927\u5024"
 ---
 
 ## 問題

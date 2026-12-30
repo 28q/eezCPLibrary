@@ -123,7 +123,8 @@ data:
   verifiedWith: []
 documentation_of: daily/dp/CausalMongeDP.hpp
 layout: document
-title: "\u56E0\u679C\u9806\u5E8F\u3092\u5B88\u308B Monge DP"
+title: "\u56E0\u679C\u9806\u5E8F\u4ED8\u304D Monge DP\uFF08\u78BA\u5B9A\u6E08\u307F\
+  \ DP \u5024\u3067\u9077\u79FB\uFF09"
 ---
 
 遷移元の DP 値が確定してからでないと行を評価できない Monge 型の最小化を、

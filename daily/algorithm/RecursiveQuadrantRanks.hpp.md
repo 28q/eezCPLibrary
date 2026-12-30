@@ -53,9 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RecursiveQuadrantRanks.hpp
 layout: document
-title: "\u56DB\u5206\u5272\u306E\u5927\u5C0F\u9806\u3067\u4E00\u610F\u306B\u6C7A\u307E\
-  \u308B\u76E4\u306E\u9806\u4F4D\u3068\u9006\u5EA7\u6A19\u3092\u76F4\u63A5\u6C42\u3081\
-  \u308B"
+title: "\u518D\u5E30\u56DB\u5206\u5272\u9806\u5E8F\u3067\u306E\u683C\u5B50\u5EA7\u6A19\
+  \u3068\u9806\u4F4D\u306E\u76F8\u4E92\u5909\u63DB"
 ---
 
 辺長2のD乗の正方形を繰り返し四分し、右上・右下・左下・左上の順に連続した小さい順位を割り当てる。盤全体を作らず一点の順位・順位からの座標を返す。

@@ -67,11 +67,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NarrowRoadPushSequence.hpp
 layout: document
-title: "\u4E00\u5217\u306E\u6307\u5B9A\u8005\u3092\u79FB\u52D5\u3057\u3001\u62BC\u3055\
-  \u308C\u305F\u96A3\u4EBA\u3092\u542B\u3080\u7DCF\u6B69\u6570\u3092\u6570\u3048\u308B"
+title: "\u6607\u9806\u306E\u76F8\u7570\u306A\u308B\u6574\u6570\u5EA7\u6A19\u306E\u4E00\
+  \u70B9\u79FB\u52D5\u3068\u885D\u7A81\u89E3\u6D88\u306E\u7DCF\u79FB\u52D5\u8DDD\u96E2"
 ---
 
-狭い直線上で人が互いに異なる整数位置に昇順で立っている。指定した人を目標位置まで押し進め、衝突する隣人を同じ方向へ押す。操作列の費用と最終位置を求める。
+整数の昇順に並ぶ相異なる点を保持する。指定点を目標座標に移し、衝突する隣接点を同方向に押し出して順序と相異性を保つ。全操作の総移動距離と最終座標を求める。
 
 ## API
 

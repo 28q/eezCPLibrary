@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/math/modint998.hpp
-    title: modint998
+    title: "\u56FA\u5B9A modint\uFF08mod 998244353\u30FBMontgomery \u8868\u73FE\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

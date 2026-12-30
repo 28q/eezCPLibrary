@@ -59,11 +59,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AudienceAndRoleAssignment.hpp
 layout: document
-title: "\u7570\u306A\u308B\u5F79\u5272\u306E\u62C5\u5F53\u8005\u3068\u4E00\u822C\u67A0\
-  \u306E\u53C2\u52A0\u8005\u3092\u540C\u6642\u306B\u9078\u3076"
+title: "\u5F79\u5272\u5225\u91CD\u307F\u306E\u5358\u5C04\u5272\u5F53\u3068\u6B8B\u4F59\
+  \u306E\u9AD8\u3005 K \u500B\u306E\u9078\u629E\u306E\u6700\u5927\u91CD\u307F\u548C"
 ---
 
-各候補に一般枠の価値と役割別の価値が与えられる。各役割に一人ずつ異なる候補を配し、残った候補から最大 $K$ 人を一般枠に選んで合計価値を最大化する。
+各要素に一般選択の重みと役割別の重みが与えられる。各役割へ相異なる要素を1つずつ割り当て、残った要素から高々 K 個を一般選択として追加し、総重み和を最大化する。
 
 ## API
 

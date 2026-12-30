@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PeriodicBlizzardCrossing.hpp
 layout: document
-title: "\u5468\u671F\u7684\u306B\u6D41\u308C\u308B\u5439\u96EA\u306E\u8C37\u3092\u5F85\
-  \u6A5F\u3082\u4F7F\u3063\u3066\u6700\u901F\u3067\u6A2A\u65AD\u3059\u308B"
+title: "\u5468\u671F\u7684\u306B\u79FB\u52D5\u3059\u308B\u969C\u5BB3\u7269\u4ED8\u304D\
+  \u683C\u5B50\u306E\u6700\u77ED\u5230\u7740\u6642\u523B"
 ---
 
 外周が壁で上辺と下辺に通用口が一つずつある長方形を与える。内部の上下左右の風は毎分一歩進み内壁で周期的に巻き戻る。動いた後の風と重ならず、待機または四近傍移動で反対側へ渡る最短時刻を求める。

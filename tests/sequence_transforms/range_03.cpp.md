@@ -7,38 +7,39 @@ data:
       \u672B\u5C3E\u306B\u8FFD\u52A0\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/BandedWalkCornerFlips.hpp
-    title: "\u4E0A\u4E0B\u9650\u306E\u3042\u308B \xB11 \u6B69\u9053\u3067\u5C71\u3068\
-      \u8C37\u3092\u5165\u308C\u66FF\u3048\u308B"
+    title: "\u96A3\u63A5\u5DEE\xB11\u30FB\u5404\u70B9\u4E0A\u4E0B\u9650\u4ED8\u304D\
+      \u306E\u5C40\u6240\u6975\u5024\u53CD\u8EE2\u306B\u3088\u308B\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/CircularUnitArcIncrements.hpp
     title: "\u5186\u74B0\u4E0A\u306E\u4EFB\u610F\u306E\u9023\u7D9A\u5F27\u306B 1 \u3092\
       \u52A0\u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/DecimalThreeWindowTurns.hpp
-    title: "\u9023\u7D9A 1\uFF5E3 \u8272\u3092\u5341\u8272\u74B0\u3067\u4E00\u6BB5\
-      \u56DE\u3059"
+    title: "\u9577\u30551\u301C3\u306E\u533A\u9593\u3078\u306E mod 10 \u306E\u540C\
+      \u6642\xB11\u306B\u3088\u308B\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/DifferentNeighborsBitFlip.hpp
     title: "\u5DE6\u53F3\u306E\u5024\u304C\u7570\u306A\u308B\u3068\u304D\u3060\u3051\
       \u4E2D\u592E\u3092\u53CD\u8EE2\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/EnclosedRunInversion.hpp
-    title: "\u4E21\u5074\u306B\u56F2\u307E\u308C\u305F\u540C\u8272\u306E\u9023\u3092\
-      \u4E38\u3054\u3068\u53CD\u8EE2\u3059\u308B"
+    title: "\u4E21\u7AEF\u306B\u89E6\u308C\u306A\u3044\u6975\u5927\u540C\u5024\u533A\
+      \u9593\u306E\u30D3\u30C3\u30C8\u53CD\u8EE2\u306B\u3088\u308B\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/FixedRampWindowStamps.hpp
     title: "\u56FA\u5B9A\u5E45\u306E\u533A\u9593\u306B 1,2,\u2026,K \u3092\u8DB3\u3059"
   - icon: ':warning:'
     path: daily/algorithm/MultiseedLineBroadcast.hpp
-    title: "\u8907\u6570\u306E\u8D77\u70B9\u304B\u3089\u96A3\u3078\u4E00\u4EBA\u305A\
-      \u3064\u4E26\u5217\u306B\u77E5\u3089\u305B\u308B"
+    title: "\u8907\u6570\u521D\u671F1\u304B\u3089\u96A3\u63A50\u3092\u540C\u6642\u306B\
+      1\u306B\u3059\u308B\u6700\u5C0F\u64CD\u4F5C\u56DE\u6570"
   - icon: ':warning:'
     path: daily/algorithm/NeighborSupportedGrowth.hpp
-    title: "\u96A3\u306E\u9AD8\u3055\u3092\u8DB3\u5834\u306B\u4E00\u70B9\u3092\u4F38\
-      \u3070\u3059"
+    title: "\u96A3\u63A5\u3059\u308B\u5024\u304C\u81EA\u8EAB\u4EE5\u4E0A\u306E\u4F4D\
+      \u7F6E\u3060\u3051\u306B1\u3092\u52A0\u7B97\u3059\u308B\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/SaturatingAdjacentAbsorption.hpp
-    title: "\u96A3\u63A5\u4E8C\u8981\u7D20\u306E\u98FD\u548C\u6E1B\u7B97\u5438\u53CE"
+    title: "\u96A3\u63A5\u3059\u308B (x,y) \u306E max(0,x\u2212y) \u307E\u305F\u306F\
+      \ max(0,y\u2212x) \u3078\u306E\u7E2E\u7D04"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

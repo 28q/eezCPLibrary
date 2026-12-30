@@ -80,8 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaximumAdjacentTierGrouping.hpp
 layout: document
-title: "\u96A3\u63A5\u99C5\u3092\u96A3\u306E\u5C64\u306B\u7F6E\u304F\u6700\u5927\u5C64\
-  \u6570"
+title: "\u96A3\u63A5\u9802\u70B9\u306E\u6574\u6570\u30E9\u30D9\u30EB\u5DEE\u304C1\u3068\
+  \u306A\u308B\u6700\u5927\u5C64\u6570"
 ---
 
 ## 問題

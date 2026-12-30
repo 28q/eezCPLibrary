@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ParitySplitFireballs.hpp
 layout: document
-title: "\u30C8\u30FC\u30E9\u30B9\u4E0A\u3067\u540C\u7740\u3057\u305F\u7C92\u3092\u65B9\
-  \u5411\u306E\u5076\u5947\u306B\u5FDC\u3058\u30664\u5206\u88C2\u3055\u305B\u308B"
+title: "\u30C8\u30FC\u30E9\u30B9\u4E0A\u306E\u70B9\u96C6\u5408\u306E\u5408\u6D41\u30FB\
+  \u91CD\u307F\u914D\u5206\u30FB\u65B9\u5411\u5076\u5947\u5225\u5206\u88C2"
 ---
 
 質量・速度・8方向を持つ粒を正方形トーラス上で同時移動する。同着した2粒以上を合体後、方向の偶奇がそろうかで定まる4方向に同一質量・速度で分裂させ、指定回数後の配置を求める。

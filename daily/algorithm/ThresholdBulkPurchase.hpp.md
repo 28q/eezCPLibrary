@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThresholdBulkPurchase.hpp
 layout: document
-title: "\u7D2F\u8A08\u8CFC\u5165\u6570\u3067\u5024\u4E0B\u304C\u308A\u3059\u308B\u5168\
-  \u5546\u54C1\u3092\u8CB7\u3044\u5207\u308B"
+title: "\u7D2F\u8A08\u9078\u629E\u6570\u95BE\u5024\u3067\u5358\u4FA1\u304C\u4E0B\u304C\
+  \u308B\u5168\u8981\u7D20\u9078\u629E\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 商品 $i$ を $q_i$ 個ずつ買う。購入済み総個数が $b_i$ に達する前は単価 2、以降は単価 1。 全在庫を買う最小総額を求める。

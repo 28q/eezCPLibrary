@@ -70,11 +70,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicIncreasingDayVacation.hpp
 layout: document
-title: "\u6708\u5185\u3067\u4E00\u305A\u3064\u5897\u3048\u308B\u5831\u916C\u304B\u3089\
-  \u9023\u7D9A\u4F11\u65E5\u3092\u9078\u3076"
+title: "\u9023\u7D50\u3057\u305F 1,\u2026,L_i \u306E\u5468\u671F\u5217\u304B\u3089\
+  \u56FA\u5B9A\u9577\u533A\u9593\u306E\u6700\u5927\u548C"
 ---
 
-各月の日数が与えられ、その月の第 $d$ 日の報酬が $d$。同じ暦を繰り返す一周期の中から指定日数だけ連続して取り、合計が最大になる日程を求める。
+長さ L[i] の等差数列 (1,2,…,L[i]) を順に連結してできる周期列から、長さ X の連続区間を選ぶ。その区間和の最大値と開始位置を求める。
 
 ## API
 

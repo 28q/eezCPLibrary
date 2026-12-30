@@ -62,12 +62,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoundWeightedPairScores.hpp
 layout: document
-title: "\u30E9\u30A6\u30F3\u30C9\u304C\u9032\u3080\u307B\u3069\u91CD\u304F\u306A\u308B\
-  \u6700\u5927\u516C\u7D04\u6570\u30DA\u30A2\u5F97\u70B9\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "GCD \u30DA\u30A2\u3092\u7D44\u3080\u9806\u5E8F\u3067\u91CD\u307F\u4ED8\u304D\
+  \ GCD \u548C\u3092\u6700\u5927\u5316"
 ---
 
-偶数個の品から未使用の二品を毎回選び、$r$ 回目には二値の最大公約数の $r$ 倍を得る。全品を一度ずつ使う。 総得点の最大値と、その得点を出す添字対の順番を求める。
+偶数長の正整数列を添字対に分割し、順に並べた第 $r$ 対へ $r\operatorname{gcd}(A_i,A_j)$ を加える。全添字を一度ずつ使う。 総和の最大値と添字対の順序を求める。
 
 ## API
 

@@ -60,12 +60,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedPilePrefixAllocation.hpp
 layout: document
-title: "\u8907\u6570\u306E\u5C71\u304B\u3089\u5148\u982D\u5074\u3060\u3051\u3092\u5408\
-  \u8A08\u3061\u3087\u3046\u3069 K \u500B\u53D6\u3063\u3066\u5F97\u70B9\u3092\u6700\
-  \u5927\u5316\u3059\u308B"
+title: "\u8907\u6570\u5217\u304B\u3089\u63A5\u982D\u8F9E\u3092\u5408\u8A08 K \u9805\
+  \u9078\u3076\u6700\u5927\u548C"
 ---
 
-各山に上から順に整数の価値が並ぶ。山の先頭から一個ずつ、全体でちょうど $K$ 個を取るときの最大得点を求める。
+複数の整数列からそれぞれ接頭辞を選ぶ。合計項数がちょうど K となる選択で要素和を最大化する。
 
 ## API
 

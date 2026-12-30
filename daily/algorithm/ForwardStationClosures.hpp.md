@@ -78,8 +78,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForwardStationClosures.hpp
 layout: document
-title: "\u524D\u5411\u304D\u4EA4\u901A\u7DB2\u3067\u5404\u99C5\u3092\u9589\u9396\u3057\
-  \u305F\u3068\u304D\u306E\u6700\u5C11\u79FB\u52D5\u56DE\u6570"
+title: "DAG\u306E\u5404\u9802\u70B9\u3092\u72EC\u7ACB\u306B\u524A\u9664\u3057\u305F\
+  \u59CB\u70B9\u7D42\u70B9\u9593\u8DDD\u96E2"
 ---
 
 ## 問題

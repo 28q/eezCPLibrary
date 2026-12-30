@@ -104,8 +104,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneCycleNetworkSimpleItineraries.hpp
 layout: document
-title: "\u74B0\u72B6\u7DDA\u4E00\u672C\u3092\u6301\u3064\u9053\u8DEF\u7DB2\u306E\u5358\
-  \u7D14\u65C5\u7A0B\u7DCF\u6570"
+title: "\u5358\u4E00\u9589\u8DEF\u30B0\u30E9\u30D5\u306B\u304A\u3051\u308B\u5358\u7D14\
+  \u8DEF\u6570"
 ---
 
 ## 問題

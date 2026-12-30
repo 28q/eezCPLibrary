@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ParityChangeVisitPlan.hpp
 layout: document
-title: "\u524D\u65B9\u3060\u3051\u3092\u8A2A\u308C\u5076\u5947\u3092\u5207\u308A\u66FF\
-  \u3048\u308B\u305F\u3073\u8AB2\u91D1\u3055\u308C\u308B\u6700\u9AD8\u5F97\u70B9"
+title: "\u5076\u5947\u304C\u7570\u306A\u308B\u9023\u7D9A\u9078\u629E\u306B\u8CBB\u7528\
+  \u304C\u304B\u304B\u308B\u90E8\u5206\u5217\u548C\u306E\u6700\u5927\u5316"
 ---
 
 整数列の先頭から始め、その後は大きな添字へ好きに飛べる。訪問点の値を得るが、直前と偶奇が異なる移動には固定の費用がかかる。最高得点の道順を求める。

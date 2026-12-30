@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SalaryBandMedianBudget.hpp
 layout: document
-title: "\u5404\u4EBA\u306E\u7D66\u4E0E\u5E2F\u3068\u7DCF\u4E88\u7B97\u306B\u5F93\u3044\
-  \u3001\u7D66\u4E0E\u306E\u4E2D\u592E\u5024\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u500B\u5225\u4E0A\u4E0B\u9650\u3068\u7DCF\u548C\u5236\u7D04\u4ED8\u304D\u6574\
+  \u6570\u5217\u306E\u4E2D\u592E\u5024\u6700\u5927\u5316"
 ---
 
 奇数人それぞれに下限・上限を持つ整数を割り当てる。合計は予算以下とする。 中央値の最大値、または最低総額も払えない場合は解なしを返す。

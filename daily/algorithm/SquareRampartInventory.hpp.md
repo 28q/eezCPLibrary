@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SquareRampartInventory.hpp
 layout: document
-title: "\u5468\u7E01\u3060\u3051\u304C\u901A\u308B\u6B63\u65B9\u5F62\u57CE\u58C1\u3092\
-  \u307E\u3068\u3081\u3066\u6570\u3048\u308B"
+title: "\u5916\u5468\u306B\u969C\u5BB3\u7269\u304C\u306A\u3044\u8FBA\u9577 L \u4EE5\
+  \u4E0A\u306E\u5168\u6B63\u65B9\u5F62\u306E\u500B\u6570"
 ---
 
 障害マスと最小辺長 L に対し、障害が外周に載らない辺長 L 以上の全正方形を数える。内部には障害があってもよい。

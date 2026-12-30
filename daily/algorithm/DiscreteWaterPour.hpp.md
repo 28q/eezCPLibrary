@@ -62,11 +62,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiscreteWaterPour.hpp
 layout: document
-title: "\u51F9\u51F8\u306E\u3042\u308B\u5217\u306B\u5DE6\u512A\u5148\u3067\u6C34\u6EF4\
-  \u3092\u843D\u3068\u3059"
+title: "\u6307\u5B9A\u59CB\u70B9\u304B\u3089\u306E\u5DE6\u512A\u5148\u975E\u5897\u52A0\
+  \u7D4C\u8DEF\u4E0A\u306E\u6700\u5C0F\u5024\u3078\u306E\u5358\u4F4D\u52A0\u7B97\u53CD\
+  \u5FA9"
 ---
 
-同じ注水点から水滴を一個ずつ落とし、左、次に右の順に流れを調べる。指定個数落とした後の高さを求める。 最終高さの列。
+整数列と始点 s に対し、現在値が非増加となる隣接移動で s から左側に到達できる最小値の位置を探す。s より真に低い位置があれば最も s に近い最小位置へ1を加える。なければ同様に右を調べ、左右ともなければ s に1を加える。指定回数後の列を求める。 最終高さの列。
 
 ## API
 

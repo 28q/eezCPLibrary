@@ -96,7 +96,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OfflineDominance3D.hpp
 layout: document
-title: "3\u6B21\u5143\u306E\u7D2F\u7A4D\u91CD\u307F"
+title: "3\u6B21\u5143\u7D2F\u7A4D\u91CD\u307F\uFF08\u76F4\u4EA4\u512A\u8D8A\u30AF\u30A8\
+  \u30EA\uFF09"
 ---
 
 重み付き点と照会点に対して、各座標が対応する照会座標以下である点の重みの和を求める。

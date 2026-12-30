@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/convolution/ResidueProduct.hpp
-    title: "\u7D20\u6570\u51AA\u306E\u4E57\u6CD5\u7573\u307F\u8FBC\u307F\u3068\u8EE2\
-      \u7F6E"
+    title: "\u7D20\u6570\u51AA\u3092\u6CD5\u3068\u3059\u308B\u4E57\u6CD5\u7573\u307F\
+      \u8FBC\u307F\u30FB\u8EE2\u7F6E"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

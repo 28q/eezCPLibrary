@@ -52,11 +52,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PrefixQuestUnlockRewards.hpp
 layout: document
-title: "\u9806\u756A\u306B\u89E3\u7981\u3059\u308B\u4F9D\u983C\u3068\u518D\u6311\u6226\
-  \u3067\u5F97\u3089\u308C\u308B\u6700\u5927\u5831\u916C"
+title: "\u63A5\u982D\u8F9E\u89E3\u7981\u3068\u5024\u5225\u53CD\u5FA9\u9078\u629E\u306B\
+  \u3088\u308B\u56DE\u6570\u5236\u9650\u4ED8\u304D\u6700\u5927\u5831\u916C"
 ---
 
-依頼の初回達成は列順にしかできず、各初回達成後は同じ依頼を別報酬で何度でも繰り返せる。回数上限内の最大報酬を求める。
+各位置に初回選択重みと反復選択重みが与えられる。初回選択は添字順でなければならず、選択済み位置は何回でも反復選択できる。回数上限内の最大重み和を求める。
 
 ## API
 

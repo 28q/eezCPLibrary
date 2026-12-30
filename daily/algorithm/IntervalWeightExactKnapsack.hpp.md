@@ -55,8 +55,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IntervalWeightExactKnapsack.hpp
 layout: document
-title: "\u5404\u54C1\u7269\u306E\u91CD\u91CF\u3092\u6574\u6570\u533A\u9593\u304B\u3089\
-  \u9078\u3093\u3067\u76EE\u6A19\u91CD\u91CF\u3092\u6E80\u305F\u3059"
+title: "\u9078\u3093\u3060\u5404\u9805\u306E\u91CD\u307F\u3092\u533A\u9593\u5185\u3067\
+  \u8ABF\u6574\u3059\u308B\u53B3\u5BC6\u7DCF\u91CD\u91CF\u30CA\u30C3\u30D7\u30B5\u30C3\
+  \u30AF"
 ---
 
 品物ごとに重量の上下限と価値が決まる。選んだ品物の重量を各区間内の整数に調整し、総重量をちょうど $W$ にする最大価値を求める。

@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WhiteComponentExpansionScore.hpp
 layout: document
-title: "\u672A\u958B\u901A\u533A\u57DF\u306E\u5927\u304D\u3055\u3067\u5F97\u70B9\u3059\
-  \u308B\u96A3\u63A5\u958B\u901A\u9806"
+title: "\u6728\u306E\u96A3\u63A5\u9802\u70B9\u8FFD\u52A0\u6642\u306E\u672A\u9078\u629E\
+  \u9023\u7D50\u6210\u5206\u30B5\u30A4\u30BA\u548C\u6700\u5927\u5316"
 ---
 
 ## 問題

@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FixedWindowAddSubrangeIndex.hpp
 layout: document
-title: "\u6307\u5B9A\u533A\u9593\u306E\u5185\u5074\u3060\u3051\u3067\u56FA\u5B9A\u5E45\
-  \u52A0\u7B97\u3057\u3066\u76EE\u6A19\u306B\u5408\u308F\u305B\u308B"
+title: "\u56FA\u5B9A\u9577\u90E8\u5206\u533A\u9593\u306E\u52A0\u7B97\u306B\u3088\u308B\
+  \u6307\u5B9A\u533A\u9593\u306E\u5217\u4E00\u81F4\u5224\u5B9A"
 ---
 
 二列 $P,Q$ と窓幅 $K$ を固定する。問い合わせ区間に含まれる長さ $K$ の窓だけに任意の整数を加えて区間内を一致させられるか求める。

@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularCapacityUnitHandoffs.hpp
 layout: document
-title: "\u5186\u74B0\u4E0A\u3067\u6307\u5B9A\u65B9\u5411\u306B\u4E00\u5358\u4F4D\u305A\
-  \u3064\u9001\u3063\u305F\u5F8C\u306E\u6B8B\u91CF"
+title: "\u5BB9\u91CF\u4ED8\u304D\u5186\u74B0\u306E\u65B9\u5411\u6307\u5B9A\u5358\u4F4D\
+  \u79FB\u9001\u306E\u53CD\u5FA9\u5F8C\u306E\u7DCF\u91CF"
 ---
 
 ## 問題

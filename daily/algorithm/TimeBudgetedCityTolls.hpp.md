@@ -77,8 +77,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TimeBudgetedCityTolls.hpp
 layout: document
-title: "\u5236\u9650\u6642\u9593\u5185\u306B\u901A\u904E\u90FD\u5E02\u6599\u91D1\u304C\
-  \u6700\u5C0F\u3068\u306A\u308B\u65C5\u7A0B\u3092\u9078\u3076"
+title: "\u7DCF\u8FBA\u6642\u9593\u4E0A\u9650\u4ED8\u304D\u306E\u9802\u70B9\u8CBB\u7528\
+  \u6700\u77ED\u8DEF"
 ---
 
 ## 問題

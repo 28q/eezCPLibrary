@@ -12,8 +12,9 @@ data:
       \u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/FixedBracketRatingProbabilities.hpp
-    title: "\u56FA\u5B9A\u3055\u308C\u305F\u52DD\u3061\u629C\u304D\u8868\u3067\u5404\
-      \u30E9\u30A6\u30F3\u30C9\u3092\u901A\u904E\u3059\u308B\u78BA\u7387"
+    title: "\u56FA\u5B9A\u4E8C\u5206\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306B\u304A\
+      \u3051\u308B\u5404\u8981\u7D20\u306E\u52DD\u5229\u6570\u5225\u5230\u9054\u78BA\
+      \u7387"
   - icon: ':warning:'
     path: daily/algorithm/IncrementMultipleCoverage.hpp
     title: "\u6307\u5B9A\u3057\u305F\u5404\u6570\u306E\u500D\u6570\u304C\u4E00\u3064\
@@ -25,8 +26,8 @@ data:
       \u3067\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/PeriodicDuplicateStackErasure.hpp
-    title: "\u5468\u671F\u5217\u3092\u8AAD\u307F\u3001\u91CD\u8907\u3057\u305F\u5024\
-      \u307E\u3067\u5DFB\u304D\u623B\u3057\u305F\u5F8C\u306E\u5217"
+    title: "\u65E2\u51FA\u5024\u304B\u3089\u306E\u63A5\u5C3E\u8F9E\u524A\u9664\u3092\
+      \u5468\u671F\u5217\u306B\u9069\u7528\u3057\u305F\u6700\u7D42\u5217"
   - icon: ':warning:'
     path: daily/algorithm/RightFusionDistanceTotal.hpp
     title: "\u53F3\u96A3\u3078\u306E\u5408\u4F53\u3092\u7E70\u308A\u8FD4\u3059\u5168\

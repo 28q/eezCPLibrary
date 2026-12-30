@@ -80,9 +80,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoamingOccupancyCount.hpp
 layout: document
-title: "\u4E00\u90E8\u5C4B\u4E00\u4EBA\u304B\u3089\u3061\u3087\u3046\u3069\u6307\u5B9A\
-  \u56DE\u6570\u79FB\u52D5\u3057\u305F\u5F8C\u306E\u5360\u6709\u6570\u30D9\u30AF\u30C8\
-  \u30EB\u3092\u6570\u3048\u308B"
+title: "\u5404\u6210\u5206 1 \u306E\u521D\u671F\u30D9\u30AF\u30C8\u30EB\u304B\u3089\
+  \u6307\u5B9A\u56DE\u6570\u306E\u5358\u4F4D\u79FB\u9001\u5F8C\u306E\u30D9\u30AF\u30C8\
+  \u30EB\u6570"
 ---
 
 番号付きの $N$ 部屋に一人ずついる。一手で一人を別の任意の部屋に移す。人の名前は最後に区別しない。 ちょうど $K$ 手後の相異なる占有数ベクトルの個数を法1000000007で返す。

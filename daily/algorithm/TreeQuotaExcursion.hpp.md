@@ -97,8 +97,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeQuotaExcursion.hpp
 layout: document
-title: "\u6728\u4E0A\u306E\u5370\u3092\u5FC5\u8981\u500B\u6570\u3060\u3051\u56DE\u53CE\
-  \u3057\u3066\u623B\u308B"
+title: "\u6728\u3067 K \u6307\u5B9A\u9802\u70B9\u4EE5\u4E0A\u3092\u542B\u3080\u6839\
+  \u767A\u7740\u306E\u6700\u77ED\u9589\u6B69\u9053"
 ---
 
 ## 問題

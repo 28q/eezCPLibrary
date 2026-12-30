@@ -52,11 +52,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ZeroBounceClearStarts.hpp
 layout: document
-title: "\u5C71\u3092\u4E00\u500B\u6E1B\u3089\u3057\u3066\u53CD\u5C04\u3059\u308B\u6B69\
-  \u884C\u3067\u5217\u3092\u7A7A\u306B\u3059\u308B"
+title: "\u6B63\u5024\u306E\u6E1B\u7B97\u3068\u65B9\u5411\u53CD\u8EE2\u3067\u5168\u5024\
+  0\u306B\u3059\u308B\u958B\u59CB\u4F4D\u7F6E\u3068\u65B9\u5411"
 ---
 
-非負列 P の値 0 の地点から左右どちらかへ歩く。正の値に当たれば 1 減らして向きを反転し、列外へ出るまでに全て 0 にする。 成功する開始位置と向きの全組。
+非負整数列の値0の位置から左右いずれかに進む。正の値の位置に到達するとその値を1減らして移動方向を反転する。列外へ出たときに全要素を0にできる開始条件を求める。 成功する開始位置と向きの全組。
 
 ## API
 

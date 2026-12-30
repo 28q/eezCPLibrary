@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DihedralStarClusters.hpp
 layout: document
-title: "\u56DE\u8EE2\u30FB\u53CD\u8EE2\u30FB\u5E73\u884C\u79FB\u52D5\u3067\u4E00\u81F4\
-  \u3059\u308B\u661F\u56E3\u3092\u540C\u3058\u7A2E\u985E\u306B\u5206\u985E\u3059\u308B"
+title: "\u56DB\u9023\u7D50\u6210\u5206\u306E\u4E8C\u9762\u4F53\u7FA4\u4F5C\u7528\u30FB\
+  \u5E73\u884C\u79FB\u52D5\u306B\u3088\u308B\u5F62\u72B6\u5206\u985E"
 ---
 
 二値の星図から8近傍でつながる星団を取り出す。同じ形を回転・鏡映・平行移動した星団に同じ種類番号を割り当てた盤を求める。

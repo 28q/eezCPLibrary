@@ -58,11 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TypedDemandPeakInventory.hpp
 layout: document
-title: "\u9700\u8981\u3092\u5168\u3066\u6E80\u305F\u3057\u4FDD\u7BA1\u6570\u306E\u30D4\
-  \u30FC\u30AF\u3092\u6700\u5C0F\u306B\u3059\u308B\u63A1\u53D6\u8A08\u753B"
+title: "\u6642\u7CFB\u5217\u306E\u7A2E\u985E\u5225\u8FFD\u52A0\u30FB\u5FC5\u9808\u524A\
+  \u9664\u306B\u304A\u3051\u308B\u6700\u5927\u4FDD\u6301\u6570\u306E\u6700\u5C0F\u5316"
 ---
 
-時刻順に品目付きの入手機会と必須消費が与えられる。各機会を受け取るか見送るか選び、全消費を満たしたときの同時保管個数のピークを最小化する。
+種類ごとの追加候補と必須削除が時系列に与えられる。各追加候補を採用するか選択して、すべての種類別必須削除が可能な状態を保つ。保持する要素数の最大値を最小化する。
 
 ## API
 

@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CostumeConflictRecolor.hpp
 layout: document
-title: "\u884C\u30FB\u5217\u5185\u306E\u91CD\u8907\u3092\u6700\u5C11\u306E\u5857\u308A\
-  \u66FF\u3048\u3067\u306A\u304F\u3059"
+title: "\u5404\u884C\u30FB\u5404\u5217\u306B\u91CD\u8907\u5024\u3092\u542B\u307E\u306A\
+  \u3044\u884C\u5217\u3078\u306E\u6700\u5C11\u5909\u66F4"
 ---
 
 整数色の行列に対し、セルを任意の新色へ変更し、各行・各列が同色を二度含まないようにする最少変更数を求める。

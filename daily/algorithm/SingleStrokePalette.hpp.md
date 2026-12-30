@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleStrokePalette.hpp
 layout: document
-title: "\u5404\u8272\u4E00\u7B46\u3060\u3051\u3067\u533A\u9593\u3092\u5857\u308A\u5206\
-  \u3051\u308B"
+title: "\u5404\u6B63\u306E\u5024\u3092\u9AD8\u30051\u56DE\u4F7F\u3046\u533A\u9593\u4E00\
+  \u62EC\u4EE3\u5165\u306B\u3088\u308B\u5217\u69CB\u6210"
 ---
 
 背景色 0 の列に各正の色を高々一度ずつ区間塗りし、指定された配色を作る。 一色一手の塗装順と区間。

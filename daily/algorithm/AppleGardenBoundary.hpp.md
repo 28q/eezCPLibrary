@@ -49,9 +49,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AppleGardenBoundary.hpp
 layout: document
-title: "\u8DDD\u96E2\u306B\u5FDC\u3058\u305F\u5B9F\u306E\u683C\u5B50\u3092\u6307\u5B9A\
-  \u500B\u6570\u4EE5\u4E0A\u542B\u3080\u4E2D\u5FC3\u6B63\u65B9\u5F62\u3092\u6C42\u3081\
-  \u308B"
+title: "\u539F\u70B9\u304B\u3089\u306E\u8DDD\u96E2\u3067\u4E0E\u3048\u3089\u308C\u308B\
+  \u683C\u5B50\u70B9\u5024\u306E\u4E2D\u5FC3\u6B63\u65B9\u5F62\u7BC4\u56F2\u548C\u95BE\
+  \u5024"
 ---
 
 整数格子の点(x,y)に |x|+|y| 個の実がある。原点中心の軸平行正方形を格子点まで拡げ、指定した総数に達する最小の半辺長と周長を求める。

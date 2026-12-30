@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/data-structure/OfflineDistinctSubarrayFolds.hpp
-    title: "\u533A\u9593\u5185\u306E\u90E8\u5206\u914D\u5217 fold \u306E\u7A2E\u985E\
-      \u6570\u3068 k \u756A\u76EE"
+    title: "\u533A\u9593\u5185\u306E\u90E8\u5206\u914D\u5217\u306E\u7D50\u5408\u6F14\
+      \u7B97\u306B\u3088\u308B\u96C6\u7D04\u5024\u306E\u7A2E\u985E\u6570\u30FBk\u756A\
+      \u76EE"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

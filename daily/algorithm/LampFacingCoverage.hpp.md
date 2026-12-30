@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LampFacingCoverage.hpp
 layout: document
-title: "\u6700\u59278\u706F\u306E\u76F4\u7DDA\u7167\u660E\u306E\u5411\u304D\u3092\u9078\
-  \u3073\u6697\u3044\u30BB\u30EB\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u65B9\u5411\u9078\u629E\u4ED8\u304D\u6700\u59278\u59CB\u70B9\u306E\u969C\u5BB3\
+  \u7269\u4ED8\u304D\u53EF\u8996\u9818\u57DF\u6700\u5927\u5316"
 ---
 
 8×8以下の壁付き盤に、単方向・対向・直角・三方向・四方向の直線ランプを最大8個置く。各ランプを90度単位で回転し、どの光も当たらない空きセルを最小にする。

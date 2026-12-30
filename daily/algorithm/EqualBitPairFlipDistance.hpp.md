@@ -48,8 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualBitPairFlipDistance.hpp
 layout: document
-title: "\u96A3\u308A\u5408\u3046\u540C\u8272\u306E 2 \u30D3\u30C3\u30C8\u3092\u53CD\
-  \u8EE2\u3059\u308B"
+title: "\u96A3\u63A5\u3059\u308B 00\u219411 \u306E\u7F6E\u63DB\u306B\u3088\u308B\u4E8C\
+  \u5024\u5217\u5909\u63DB"
 ---
 
 二値列 $P,Q$ に対し、隣接する $00$ と $11$ の置き換えだけで一致させる最小回数を求める。

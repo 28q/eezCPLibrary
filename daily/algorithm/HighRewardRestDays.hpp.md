@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HighRewardRestDays.hpp
 layout: document
-title: "\u5927\u304D\u3044\u5831\u916C\u306E\u5F8C\u306B\u9023\u4F11\u3092\u5165\u308C\
-  \u3001\u671F\u9650\u5185\u306E\u53CE\u5165\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u95BE\u5024\u8D85\u904E\u30BF\u30B9\u30AF\u306E\u76F4\u5F8C\u306B d \u65E5\
+  \u306E\u7A7A\u767D\u3092\u7F6E\u304F\u5831\u916C\u6700\u5927\u5316"
 ---
 
 各仕事は一度だけ選べ、任意の日に一件実行できる。報酬が $M$ を超す仕事の翌日から $d$ 日間は全ての仕事ができない。 与えられた日数内で得られる最大の報酬を求める。

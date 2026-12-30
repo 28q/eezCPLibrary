@@ -90,8 +90,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeRadiusCollectionWalk.hpp
 layout: document
-title: "\u6728\u306E\u5370\u3092\u534A\u5F84\u5185\u304B\u3089\u56DE\u53CE\u3057\u3066\
-  \u51FA\u767A\u70B9\u306B\u623B\u308B"
+title: "\u6728\u306E\u6307\u5B9A\u70B9\u3092\u8DDD\u96E2\u5236\u7D04\u5185\u304B\u3089\
+  \u56DE\u53CE\u3059\u308B\u9589\u6B69\u9053\u6700\u77ED\u8DDD\u96E2"
 ---
 
 ## 問題

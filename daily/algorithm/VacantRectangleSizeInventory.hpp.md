@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/VacantRectangleSizeInventory.hpp
 layout: document
-title: "\u5168\u30B5\u30A4\u30BA\u306E\u9577\u65B9\u5F62\u30B9\u30BF\u30F3\u30D7\u3092\
-  \u7A7A\u304D\u30DE\u30B9\u306B\u7F6E\u304F\u65B9\u6CD5\u6570"
+title: "\u969C\u5BB3\u7269\u3092\u542B\u307E\u306A\u3044\u5168\u9AD8\u3055\u30FB\u5E45\
+  \u306E\u8EF8\u5E73\u884C\u9577\u65B9\u5F62\u306E\u500B\u6570"
 ---
 
 空き・障害物の盤面に対し、すべての高さと幅の組について、障害物に重ならずに長方形を置ける左上隅の個数をまとめて求める。

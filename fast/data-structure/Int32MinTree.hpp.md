@@ -146,8 +146,8 @@ data:
   - verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
 documentation_of: fast/data-structure/Int32MinTree.hpp
 layout: document
-title: "\u70B9\u4EE3\u5165\u3068\u7B26\u53F7\u4ED8\u304D32\u30D3\u30C3\u30C8\u533A\
-  \u9593\u6700\u5C0F\u306EAVX2\u6728"
+title: "\u7B26\u53F7\u4ED8\u304D32\u30D3\u30C3\u30C8\u5217\u306E\u70B9\u4EE3\u5165\
+  \u30FB\u533A\u9593\u6700\u5C0F\u5024\u30FB\u95BE\u5024\u63A2\u7D22\uFF08AVX2\uFF09"
 ---
 
 ## 問題
@@ -155,8 +155,7 @@ title: "\u70B9\u4EE3\u5165\u3068\u7B26\u53F7\u4ED8\u304D32\u30D3\u30C3\u30C8\u53
 **入力**：符号付き 32 ビット整数列 $a$。位置と新しい値、半開区間 $[l,r)$、または端点と閾値 $b$。
 
 **求めるもの**：点代入を反映した区間最小値。
-また、左端以降または右端より前で $a_i<b$ が最初に成立する位置。
-たとえば個別に変動する在庫列で、指定区間の最小在庫や指定方向で在庫が欠品閾値を最初に下回る位置を求める。
+また、指定左端 $l$ 以降で $a_i<b$ となる最小の $i$、または指定右端 $r$ 未満で $a_i<b$ となる最大の $i$。
 
 ## API
 

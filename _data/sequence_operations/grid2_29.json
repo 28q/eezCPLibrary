@@ -2,7 +2,7 @@
   {
     "id": "line-height-mowing",
     "family": "grid",
-    "title": "行と列を一定高さで刈り込んで目標の芝生を作る",
+    "title": "行・列に対する chmin 操作で目標行列を構成",
     "problem": "全マス同じ初期高さの芝生に対し、行または列を選んで設定値より高い部分だけを刈る。目標高さを実現できるかと、可能な場合の刈高を求める。",
     "result": "各行・列に一度ずつ設定する刈高。不可なら nullopt。",
     "path": "daily/algorithm/LineHeightMowing.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "compass-arrow-retention",
     "family": "grid",
-    "title": "全矢印から盤外へ出ないための最少回転",
+    "title": "方向付き可視グラフを盤外へ遷移しないようにする最少点変更",
     "problem": "空マスと四方向の矢印からなる盤に対し、各矢印に到達した駒がその方向の次の矢印へ直進する。どの矢印から開始しても盤外へ出ないようにする最少の矢印変更数を求める。",
     "result": "最少変更数と修復後の盤。孤立して向ける相手がなければ nullopt。",
     "path": "daily/algorithm/CompassArrowRetention.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "cornerless-balanced-blade",
     "family": "grid",
-    "title": "四隅を取り除いて重心が幾何中心に重なる最大正方形",
+    "title": "四隅を除く質量の重心が中心に一致する最大正方形",
     "problem": "非負の質量の格子から辺長3以上の正方形を切り出し、四隅のセルを取り除く。残した質量の両軸の一次モーメントが幾何中心で0となる最大辺長と位置を求める。",
     "result": "最大の辺長と左上座標。両軸の釣合いを同時に満たす候補がなければ nullopt。",
     "path": "daily/algorithm/CornerlessBalancedBlade.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "greedy-checker-square-peeling",
     "family": "grid",
-    "title": "最大の市松正方形を辞書順で順次切り出す",
+    "title": "最大市松部分正方形の辞書順反復切り出し",
     "problem": "二値盤から利用可能な最大の市松模様の正方形を順に切り取る。同じ辺長なら左上の行、列の順に小さいものを優先する。全切り出しの順序を求める。",
     "result": "左上と辺長の順序列。辺長ごとの集計にも使える。",
     "path": "daily/algorithm/GreedyCheckerSquarePeeling.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "rectangle-minimum-cut-reward",
     "family": "grid",
-    "title": "完全に単セルへ分割する直線切断で得る最大報酬",
+    "title": "セルに分割するギロチン切断による最大報酬",
     "problem": "矩形の整数盤を、各回一枚に水平または垂直の完全な切れ目を入れて二分する。切る直前のその矩形内の最小値を得点として全セルを分離したときの最大得点を求める。",
     "result": "最大総報酬。",
     "path": "daily/algorithm/RectangleMinimumCutReward.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "layered-diamond-landing",
     "family": "grid",
-    "title": "左右に滑り落ちる菱形の積み上げで一点が埋まる確率",
+    "title": "二方向の容量制限付き一様選択による菱形格子点の占有確率",
     "problem": "菱形を原点の鉛直線から順に落とす。空いた斜面が二つなら等確率で左右を選び、一方が満杯なら他方に落ちる。N個後に指定座標が占有される確率を求める。",
     "result": "占有確率の浮動小数近似。",
     "path": "daily/algorithm/LayeredDiamondLanding.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "doubled-block-hamilton-tour",
     "family": "grid",
-    "title": "2倍拡大した空地を全マス一度ずつ巡る閉路を構成する",
+    "title": "2倍拡大した連結セル集合のハミルトン閉路構成",
     "problem": "各マスが一様な2×2区画に対応する空地・建物の盤に対し、展開後の左上から空きセルをすべて一度ずつ巡って戻る直交移動列を求める。",
     "result": "NESW の巡回列。出発区画が建物または全空地が連結でなければ nullopt。",
     "path": "daily/algorithm/DoubledBlockHamiltonTour.hpp",

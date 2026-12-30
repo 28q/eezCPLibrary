@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/AsymmetricSlopeLowering.hpp
-    title: "\u5404\u8FBA\u306E\u4E0A\u308A\u5E45\u30FB\u4E0B\u308A\u5E45\u306E\u5236\
-      \u9650\u306B\u5408\u308F\u305B\u3066\u9AD8\u3055\u3092\u524A\u308B"
+    title: "\u8FBA\u3054\u3068\u306E\u4E0A\u4E0B\u65B9\u5411\u306E\u96A3\u63A5\u5DEE\
+      \u5236\u7D04\u3092\u6E80\u305F\u3059\u6700\u5C0F\u6E1B\u7B97\u91CF"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/sequence_transforms/range2_37.cpp

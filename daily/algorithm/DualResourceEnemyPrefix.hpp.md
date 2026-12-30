@@ -70,11 +70,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DualResourceEnemyPrefix.hpp
 layout: document
-title: "\u4E8C\u7A2E\u985E\u306E\u652F\u6255\u3044\u304B\u3089\u9078\u3093\u3067\u9032\
-  \u3081\u308B\u6700\u9577\u306E\u6575\u5217"
+title: "\u4E8C\u7A2E\u306E\u8CC7\u6E90\u6D88\u8CBB\u306E\u3044\u305A\u308C\u304B\u3092\
+  \u9078\u3093\u3067\u6E80\u305F\u305B\u308B\u6700\u5927\u63A5\u982D\u8F9E\u9577"
 ---
 
-各敵を倒すにはその敵の体力コストか魔力コストのどちらか一方を払う。敵を並び順に処理し、資源が負にならない範囲で倒せる最大の先頭個数を求める。
+各項に2種類の非負消費量が与えられる。項を先頭から順に処理し、それぞれ対応する2資源のどちらか一方を指定量消費する。各資源の総消費が上限内となる最長接頭辞長を求める。
 
 ## API
 

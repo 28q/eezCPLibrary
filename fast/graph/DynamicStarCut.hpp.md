@@ -246,8 +246,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
 documentation_of: fast/graph/DynamicStarCut.hpp
 layout: document
-title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\u308B\
-  \u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
+title: "1\u9802\u70B9\u306B\u63A5\u7D9A\u3059\u308B\u8FBA\u306E\u5BB9\u91CF\u66F4\u65B0\
+  \u3068\u5927\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
 ---
 
 固定の重み付き無向グラフにハブを1頂点追加し、全頂点とハブを

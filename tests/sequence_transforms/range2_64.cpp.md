@@ -8,12 +8,13 @@ data:
       \u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/LakeDrainCompletion.hpp
-    title: "\u3042\u3075\u308C\u3055\u305B\u305A\u306B\u8CAF\u6C34\u6C60\u3092\u6307\
-      \u5B9A\u306E\u6700\u7D42\u72B6\u614B\u3078\u623B\u3059"
+    title: "\u4E8C\u5024\u72B6\u614B\u306E\u8A2D\u5B9A\u30A4\u30D9\u30F3\u30C8\u3068\
+      \u4E00\u6210\u5206\u89E3\u9664\u30A4\u30D9\u30F3\u30C8\u306E\u76EE\u6A19\u72B6\
+      \u614B\u5230\u9054\u5224\u5B9A"
   - icon: ':warning:'
     path: daily/algorithm/RainDryLakeAssignment.hpp
-    title: "\u4E8C\u5EA6\u306E\u964D\u96E8\u306E\u9593\u306B\u6E56\u3092\u4E7E\u304B\
-      \u3059\u65E5\u3092\u5272\u308A\u5F53\u3066\u308B"
+    title: "\u540C\u5024\u306E\u9023\u7D9A\u51FA\u73FE\u9593\u3078\u306E\u7A7A\u304D\
+      \u4F4D\u7F6E\u306E\u91CD\u8907\u306A\u3057\u5272\u5F53"
   - icon: ':warning:'
     path: daily/algorithm/detail/TransportTree.hpp
     title: daily/algorithm/detail/TransportTree.hpp

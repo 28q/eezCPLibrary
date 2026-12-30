@@ -58,11 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingDiceFinishRace.hpp
 layout: document
-title: "\u7570\u306A\u308B\u30B5\u30A4\u30B3\u30ED\u3067\u4EA4\u4E92\u306B\u9032\u3080\
-  \u4E8C\u4EBA\u306E\u5148\u7740\u52DD\u7387"
+title: "\u7570\u306A\u308B\u96E2\u6563\u4E00\u69D8\u5897\u5206\u306E\u4EA4\u4E92\u524D\
+  \u9032\u306B\u3088\u308B\u521D\u5230\u9054\u52DD\u7387"
 ---
 
-二人が別々の開始位置から、交互に各自の一様サイコロを振って前進する。先にゴールに到達または通過した方が勝つ場合の先手勝率を求める。
+異なる初期位置を持つ二つの確率過程が、交互にそれぞれの指定された正の整数の離散一様増分だけ前進する。終点以上に先に達する側が勝つ場合の先手の勝率を求める。
 
 ## API
 

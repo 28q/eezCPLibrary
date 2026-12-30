@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WindowPaintExteriorColors.hpp
 layout: document
-title: "\u4E00\u679A\u306E\u7A93\u3092\u8986\u3063\u305F\u5F8C\u306B\u5916\u5074\u306B\
-  \u6B8B\u308B\u8272\u6570"
+title: "\u56FA\u5B9A\u30B5\u30A4\u30BA\u9577\u65B9\u5F62\u306E\u5916\u90E8\u306B\u3042\
+  \u308B\u7570\u306A\u308B\u5024\u306E\u500B\u6570"
 ---
 
 色つきの盤と固定サイズの窓について、窓を任意の位置に置き、その内側をすべて隠す。各配置で見えている異なる色の数を求める。

@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeCarpoolGather.hpp
 layout: document
-title: "\u6728\u306E\u5408\u6D41\u70B9\u3067\u4E57\u308A\u63DB\u3048\u3066\u76F8\u4E57\
-  \u308A\u3059\u308B"
+title: "\u6728\u306E\u5404\u9802\u70B9\u304B\u3089\u6839\u3078\u306E\u5B9A\u54E1\u4ED8\
+  \u304D\u79FB\u9001\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 ## 問題

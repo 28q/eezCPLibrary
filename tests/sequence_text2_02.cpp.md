@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/BlockRewritesAndMirrors.hpp
-    title: "\u62EC\u5F27\u30FB\u93E1\u4F4D\u7F6E\u3068\u30D6\u30ED\u30C3\u30AF\u64CD\
-      \u4F5C"
+    title: "\u62EC\u5F27\u5217\u30FB\u5BFE\u79F0\u4F4D\u7F6E\u30FB\u533A\u9593\u53CD\
+      \u8EE2\u3068\u6587\u5B57\u5217\u5909\u63DB"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

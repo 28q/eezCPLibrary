@@ -110,8 +110,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TerminalOnlyStationNetwork.hpp
 layout: document
-title: "\u4E2D\u7D99\u7981\u6B62\u99C5\u3092\u3059\u3079\u3066\u8449\u306B\u3059\u308B\
-  \u6700\u5B89\u306E\u56DE\u7DDA\u7DB2\u3092\u69CB\u6210"
+title: "\u6307\u5B9A\u9802\u70B9\u3092\u8449\u306B\u5236\u9650\u3059\u308B\u6700\u5C0F\
+  \u5168\u57DF\u6728"
 ---
 
 ## 問題

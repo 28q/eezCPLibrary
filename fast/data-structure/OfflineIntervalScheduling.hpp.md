@@ -197,8 +197,8 @@ data:
   verifiedWith: []
 documentation_of: fast/data-structure/OfflineIntervalScheduling.hpp
 layout: document
-title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\u3092\
-  \u30AA\u30D5\u30E9\u30A4\u30F3\u3067\u89E3\u304F (OfflineIntervalScheduling)"
+title: "\u30AA\u30D5\u30E9\u30A4\u30F3\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\
+  \u30FC\u30EA\u30F3\u30B0\uFF08\u6700\u5927\u975E\u91CD\u8907\u533A\u9593\u6570\uFF09"
 ---
 
 予約を追加・削除するたびに、1 台で処理できる最大件数を求めます。

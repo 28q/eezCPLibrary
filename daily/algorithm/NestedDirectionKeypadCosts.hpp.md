@@ -73,9 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NestedDirectionKeypadCosts.hpp
 layout: document
-title: "\u56FA\u5B9A\u306E\u65B9\u5411\u30AD\u30FC\u76E4\u3092\u591A\u6BB5\u306B\u3064\
-  \u306A\u3044\u3060\u3068\u304D\u306E\u6700\u5C11\u62BC\u4E0B\u6570\u3092\u6C42\u3081\
-  \u308B"
+title: "\u591A\u6BB5\u306E\u56FA\u5B9A\u65B9\u5411\u30B0\u30E9\u30D5\u306B\u3088\u308B\
+  \u30E9\u30D9\u30EB\u5217\u306E\u6700\u5C0F\u9077\u79FB\u6570"
 ---
 
 下段の数値盤を0個以上の方向キー盤を経由して操作し、与えた既知の数字列とAを入力する。方向は移動、Aは現在キーの押下で、穴へは進めない。最上段の人によるボタン押下数の最小を求める。

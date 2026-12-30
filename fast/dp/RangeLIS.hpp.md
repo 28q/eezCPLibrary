@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/dp/SubunitMongeProduct.hpp
-    title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E min-plus\
-      \ \u7A4D"
+    title: "Subunit Monge \u884C\u5217\u306E min-plus \u7A4D\uFF08\u90E8\u5206\u7F6E\
+      \u63DB\u8868\u73FE\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/range_lis.cpp

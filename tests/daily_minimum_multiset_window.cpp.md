@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/MinimumMultisetWindow.hpp
-    title: "\u5FC5\u8981\u306A\u91CD\u8907\u500B\u6570\u3092\u6E80\u305F\u3059\u6700\
-      \u77ED\u306E\u7A93"
+    title: "\u91CD\u8907\u500B\u6570\u3092\u6307\u5B9A\u3057\u305F\u591A\u91CD\u96C6\
+      \u5408\u3092\u542B\u3080\u6700\u77ED\u9023\u7D9A\u533A\u9593\uFF08\u7A93\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

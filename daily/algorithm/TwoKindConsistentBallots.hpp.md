@@ -118,9 +118,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoKindConsistentBallots.hpp
 layout: document
-title: "\u4E00\u65B9\u306E\u7A2E\u985E\u306E\u54C1\u3092\u6B8B\u3057\u4ED6\u65B9\u3092\
-  \u5916\u3059\u4E8C\u6761\u4EF6\u3092\u3001\u540C\u6642\u306B\u6E80\u305F\u305B\u308B\
-  \u6700\u591A\u7968\u3092\u6C42\u3081\u308B"
+title: "\u9078\u629E\u30FB\u975E\u9078\u629E\u6761\u4EF6\u3092\u6E80\u305F\u3059\u6700\
+  \u5927\u6570\u306E\u5236\u7D04\u96C6\u5408"
 ---
 
 各投票者は二種類のうち一方の品を残し、他種類の品を外すことを要求する。同じ品を残すか外すかは全員に共通。 矛盾なく全条件を満たせる投票者の最大集合を返す。

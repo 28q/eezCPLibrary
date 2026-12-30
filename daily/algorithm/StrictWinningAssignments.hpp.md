@@ -52,17 +52,17 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StrictWinningAssignments.hpp
 layout: document
-title: "\u5168\u30E9\u30A6\u30F3\u30C9\u3067\u76F8\u624B\u3088\u308A\u5F37\u3044\u672D\
-  \u3092\u51FA\u3059\u5168\u5272\u5F53\u3092\u6570\u3048\u308B"
+title: "\u5168\u6DFB\u5B57\u3067 A[p_i] > B_i \u3092\u6E80\u305F\u3059\u5168\u5358\
+  \u5C04\u306E\u500B\u6570"
 ---
 
-二つの同じ長さの袋がある。自分の各札を一度ずつ使い、相手の各札にそれより厳密に強い自分の札を一枚割り当てる。 全ラウンドに勝つ添字全単射の個数を指定法で求める。
+同長の整数列 $A,B$ に対し、すべての添字 $i$ で $A_{p_i}>B_i$ を満たす添字の順列 $p$ の個数を指定法で求める。同値の要素も元の添字で区別する。
 
-カタログでは同じ契約を二度数えず、[全位置で相手を上回る割当数](ConstrainedArrangementGoals.hpp.html#count-reorders-winning-at-every-position) に統合している。このページと既存APIは今まで通り利用できる。
+関連する一般版: [全添字で厳密不等式を満たす割当の個数](ConstrainedArrangementGoals.hpp.html#count-reorders-winning-at-every-position)。
 
 ## API
 
-`strict_winning_assignments(own,opponent,mod=1000000007)`。同値札でも元添字は区別。異なる長さは 0、空対空は 1 の剰余。法は正32ビット、札数は32ビット以内。
+`strict_winning_assignments(own,opponent,mod=1000000007)`。同値の要素も元の添字で区別。異なる長さは 0、空対空は 1 の剰余。法は正32ビット、列長は32ビット以内。
 
 ~~~cpp
 #include "daily/algorithm/StrictWinningAssignments.hpp"
@@ -76,6 +76,6 @@ int main() {
 
 ## 正当性と計算量
 
-強い相手から順に処理する。より強い相手に勝った使用済みの札は、今の相手にも必ず勝てる。したがって各段階の選択肢数は「今の相手を超す全札数」から既に使った枚数を引いたもの。具体的にどの札を使ったかに依存せず、これらの個数を掛ければよい。
+$B$ を降順に処理する。先に割り当てた $A$ の要素は、現在の $B$ の要素よりも必ず大きい。従って選択肢数は $A$ の要素のうち現在の $B$ の要素より大きい個数から使用済み個数を引いた値。各段階の選択肢数の積を求める。
 
 時間 $O(N\log N)$、空間 $O(N)$。

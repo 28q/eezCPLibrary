@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NeighborhoodEarning.hpp
 layout: document
-title: "\u5024\u3092\u9078\u3076\u3068\u8FD1\u3044\u5024\u304C\u3059\u3079\u3066\u6D88\
-  \u3048\u308B\u5F97\u70B9\u30B2\u30FC\u30E0"
+title: "\u9078\u3093\u3060\u5024\u306E\u8FD1\u508D\u3092\u5168\u524A\u9664\u3059\u308B\
+  \u591A\u91CD\u96C6\u5408\u306E\u6700\u5927\u5F97\u70B9"
 ---
 
 整数の個体を一つ選ぶとその値 $x$ の点を得て、他値 $y$ で $0<|y-x|\le R$ の全個体を消す。選んだ個体も消える。 獲得点の最大値を求める。

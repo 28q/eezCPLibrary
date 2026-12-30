@@ -218,7 +218,8 @@ data:
   - verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
 documentation_of: fast/geometry/ActiveHull.hpp
 layout: document
-title: "\u767B\u9332\u70B9\u306E\u52D5\u7684\u51F8\u5305\u3068\u51F8\u5C64\u5206\u89E3"
+title: "\u9759\u7684\u5EA7\u6A19\u306E\u70B9\u6709\u52B9\u5316\u30FB\u7121\u52B9\u5316\
+  \u4ED8\u304D\u52D5\u7684\u51F8\u5305\u3068\u51F8\u5C64\u5206\u89E3"
 ---
 
 先に座標を登録し、ID ごとに有効・無効を切り替えながら凸包を管理する。線形目的の最小値を実現する点の取得、境界の列挙と一括除去に対応する。未登録座標の追加や座標の編集は扱わない。

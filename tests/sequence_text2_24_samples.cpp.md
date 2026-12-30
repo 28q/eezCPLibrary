@@ -6,8 +6,8 @@ data:
     title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
   - icon: ':warning:'
     path: daily/string/OneWayCopyAndRunGrammar.hpp
-    title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4\
-      \u30C9\u30FB\u8A9E\u306E\u7565\u8A18"
+    title: "\u5DE6\u96A3\u306E\u540C\u6642\u30B3\u30D4\u30FC\u30FB\u4E8C\u5024\u5217\
+      \u7F6E\u63DB\u30FB\u6587\u5B57\u5217\u5727\u7E2E"
   - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\

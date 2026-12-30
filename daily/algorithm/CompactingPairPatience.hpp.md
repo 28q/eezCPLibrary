@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CompactingPairPatience.hpp
 layout: document
-title: "\u540C\u5024\u8FD1\u63A5\u5BFE\u3092\u6D88\u3057\u3066\u884C\u512A\u5148\u306B\
-  \u8A70\u3081\u76F4\u3059\u76E4\u306E\u6700\u5C11\u6B8B\u6570\u3092\u6C42\u3081\u308B"
+title: "\u540C\u5024\u8FD1\u63A5\u5BFE\u306E\u524A\u9664\u3068\u884C\u512A\u5148\u5217\
+  \u5727\u7E2E\u306B\u3088\u308B\u6700\u5C0F\u6B8B\u5B58\u6570"
 ---
 
 一列のカードを幅Wに折り返す。八近傍の同値対を消し、残りを元順で左上から詰め直す。最少の残存枚数と一手順を返す。

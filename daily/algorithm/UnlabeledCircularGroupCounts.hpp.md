@@ -68,9 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UnlabeledCircularGroupCounts.hpp
 layout: document
-title: "\u6307\u5B9A\u3057\u305F\u4EBA\u6570\u3054\u3068\u306B\u8F2A\u3078\u5206\u3051\
-  \u3001\u56DE\u8EE2\u3068\u540C\u30B5\u30A4\u30BA\u306E\u8F2A\u306E\u4EA4\u63DB\u3092\
-  \u9664\u3044\u305F\u914D\u7F6E\u6570\u3092\u6C42\u3081\u308B"
+title: "\u533A\u5225\u3059\u308B\u8981\u7D20\u306E\u6307\u5B9A\u30B5\u30A4\u30BA\u5DE1\
+  \u56DE\u7F6E\u63DB\u3078\u306E\u5206\u5272\u6570"
 ---
 
 全員を区別し、各グループの大きさの多重集合を与える。一つの輪の回転、同じ人数の輪の交換は同じ配置として数える。 厳密整数または指定法での配置数を返す。鏡映は区別する。

@@ -6,8 +6,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -175,7 +175,7 @@ int main() {
 
 <a id="minimum-alternating-global-pair-half-swaps"></a>
 
-## 全隣接ペア交換と全半列交換の最短整列
+## 偶奇隣接対の同時交換と前半・後半交換による最小整列回数
 
 偶数長の置換に対し、全ペア (0,1),(2,3),… を同時交換する操作 A と、前半・後半を同時交換する操作 B を許す。この2種の操作で整列する最小手数を求める。
 

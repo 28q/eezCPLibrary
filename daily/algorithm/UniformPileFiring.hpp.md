@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformPileFiring.hpp
 layout: document
-title: "N \u500B\u3092\u6255\u3044\u4ED6\u306E\u5404\u5C71\u306B 1 \u500B\u914D\u308B\
-  \u64CD\u4F5C\u306E\u5B89\u5B9A\u5316"
+title: "\u4E00\u8981\u7D20\u304B\u3089 N \u6E1B\u7B97\u3057\u4ED6\u306E\u5168\u8981\
+  \u7D20\u3078 1 \u52A0\u7B97\u3059\u308B\u5B89\u5B9A\u5316"
 ---
 
 山が $N$ 個ある。$N$ 個以上ある山を一つ選び $N$ 個を取り、他の $N-1$ 山へ 1 個ずつ配る。 全山が $N$ 未満になるまでの手数と最終各山を求める。

@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StationRetirementDistanceTotals.hpp
 layout: document
-title: "\u99C5\u3092\u9806\u306B\u9589\u9396\u3057\u305F\u969B\u306E\u5168\u99C5\u5BFE\
-  \u6700\u77ED\u8DDD\u96E2\u306E\u7DCF\u548C"
+title: "\u9010\u6B21\u9802\u70B9\u524A\u9664\u5F8C\u306E\u5168\u9802\u70B9\u5BFE\u8DDD\
+  \u96E2\u548C"
 ---
 
 ## 問題

@@ -9,8 +9,8 @@ data:
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"
   - icon: ':warning:'
     path: daily/string/WordTrainAndFrontier.hpp
-    title: "\u8A9E\u306E\u5217\u8ECA\u30FB\u5217\u6319\u9806\u30FB\u4E21\u7AEF\u633F\
-      \u5165"
+    title: "\u5404\u6587\u5B57\u3092\u9023\u7D9A\u533A\u9593\u306B\u3059\u308B\u9023\
+      \u7D50\u30FB\u8F9E\u66F8\u9806\u69CB\u6210\u30FB\u4E21\u7AEF\u633F\u5165"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

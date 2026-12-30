@@ -40,9 +40,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StrictBallotLeadFraction.hpp
 layout: document
-title: "\u4E8C\u5019\u88DC\u3078\u306E\u65E2\u77E5\u306E\u7968\u3092\u7121\u4F5C\u70BA\
-  \u9806\u306B\u958B\u304D\u3001\u5168\u63A5\u982D\u8F9E\u3067\u5148\u884C\u3059\u308B\
-  \u78BA\u7387\u3092\u5206\u6570\u3067\u8FD4\u3059"
+title: "\u56FA\u5B9A\u500B\u6570\u306E \xB11 \u306E\u7121\u4F5C\u70BA\u9806\u5217\u3067\
+  \u5168\u63A5\u982D\u8F9E\u548C\u304C\u6B63\u306B\u306A\u308B\u78BA\u7387"
 ---
 
 二候補の票数が与えられ、全投票用紙を一様ランダムな順に開票する。最初の候補が毎回の開票直後に厳密にリードする必要がある。 条件を満たす確率の既約分子・分母を返す。

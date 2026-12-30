@@ -23,8 +23,8 @@ data:
       \u524A\u9664"
   - icon: ':warning:'
     path: daily/string/OptionalBackspaceKeys.hpp
-    title: "\u5404\u30AD\u30FC\u3092\u6587\u5B57\u5165\u529B\u307E\u305F\u306F\u30D0\
-      \u30C3\u30AF\u30B9\u30DA\u30FC\u30B9\u306B\u3059\u308B"
+    title: "\u5404\u5165\u529B\u6587\u5B57\u3092\u672B\u5C3E\u8FFD\u52A0\u304B\u672B\
+      \u5C3E\u524A\u9664\u306B\u4F7F\u3046\u5217\u5909\u63DB\u5224\u5B9A"
   - icon: ':warning:'
     path: daily/string/OrderedDeletionSubsequence.hpp
     title: "\u6307\u5B9A\u9806\u306B\u6D88\u3057\u3066\u90E8\u5206\u5217\u304C\u6B8B\
@@ -34,8 +34,8 @@ data:
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"
   - icon: ':warning:'
     path: daily/string/RunStretchPlan.hpp
-    title: "\u4E00\u5B9A\u9577\u306B\u9054\u3057\u305F\u30E9\u30F3\u306E\u6587\u5B57\
-      \u3060\u3051\u3092\u8907\u88FD\u3059\u308B"
+    title: "\u6700\u5C0F\u540C\u5B57\u9023\u7D9A\u9577\u5236\u7D04\u4ED8\u304D\u6587\
+      \u5B57\u8907\u88FD\u306B\u3088\u308B\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/string/SubsequenceGapRepair.hpp
     title: "\u76EE\u6A19\u306E 1 \u533A\u9593\u3092\u53D6\u308A\u9664\u3044\u3066\u90E8\

@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PairedOrSingleIncrements.hpp
 layout: document
-title: "\u5358\u72EC\u3068\u4E8C\u4EBA\u540C\u6642\u306E\u52A0\u7B97\u3092\u4F7F\u3044\
-  \u6700\u5C0F\u8CBB\u7528\u3067\u5168\u5024\u3092\u305D\u308D\u3048\u308B"
+title: "\u4E00\u8981\u7D20\u30FB\u4E8C\u8981\u7D20\u540C\u6642\u52A0\u7B97\u3067\u5168\
+  \u5024\u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u8CBB\u7528"
 ---
 
 一つの値を 1 増やす費用を $u$、異なる二つの値をそれぞれ 1 増やす費用を $v$ とする。目標値は自由。 全部が同じ値になる最小費用と、省略できない場合がある初期最大値を超えた目標も求める。

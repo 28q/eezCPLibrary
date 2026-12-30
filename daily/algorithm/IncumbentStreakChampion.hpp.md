@@ -50,9 +50,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IncumbentStreakChampion.hpp
 layout: document
-title: "\u52DD\u8005\u3092\u5148\u982D\u306B\u6B8B\u3059\u5217\u3067\u3001\u521D\u3081\
-  \u3066\u6307\u5B9A\u9023\u52DD\u6570\u306B\u9054\u3057\u305F\u4EBA\u3068\u8A66\u5408\
-  \u6570\u3092\u6C42\u3081\u308B"
+title: "\u5148\u982D\u4E8C\u5024\u306E\u6700\u5927\u3092\u5148\u982D\u3001\u6700\u5C0F\
+  \u3092\u672B\u5C3E\u306B\u7F6E\u304F\u64CD\u4F5C\u306E\u9023\u7D9A\u52DD\u5229\u56DE\
+  \u6570"
 ---
 
 先頭二人が勝負し、強い人が先頭に残り、負けた人は末尾へ移る。同点なら先頭が勝つ。 最初に連続 $K$ 勝する人の元番号と、そこまでの試合数を返す。

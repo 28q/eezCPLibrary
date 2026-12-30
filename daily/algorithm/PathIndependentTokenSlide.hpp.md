@@ -78,7 +78,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PathIndependentTokenSlide.hpp
 layout: document
-title: "\u96A3\u308A\u5408\u308F\u306A\u3044\u99D2\u306E\u30B9\u30E9\u30A4\u30C9"
+title: "\u72EC\u7ACB\u96C6\u5408\u3092\u4FDD\u3064\u96A3\u63A5\u9802\u70B9\u3078\u306E\
+  \u30C8\u30FC\u30AF\u30F3\u30B9\u30E9\u30A4\u30C9"
 ---
 
 ## 問題

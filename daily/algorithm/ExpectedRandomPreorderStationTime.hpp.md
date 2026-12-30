@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExpectedRandomPreorderStationTime.hpp
 layout: document
-title: "\u5B50\u306E\u8A2A\u554F\u9806\u3092\u7B49\u78BA\u7387\u306B\u3057\u305F\u6DF1\
-  \u3055\u512A\u5148\u5DE1\u56DE\u306E\u671F\u5F85\u5230\u7740\u9806"
+title: "\u5B50\u306E\u9806\u5217\u3092\u4E00\u69D8\u306B\u9078\u3093\u3060DFS\u8A2A\
+  \u554F\u756A\u53F7\u306E\u671F\u5F85\u5024"
 ---
 
 ## 問題

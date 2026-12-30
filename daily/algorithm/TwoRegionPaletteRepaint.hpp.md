@@ -57,8 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoRegionPaletteRepaint.hpp
 layout: document
-title: "\u6307\u5B9A\u3057\u305F\u5F62\u3068\u80CC\u666F\u3092\u7570\u306A\u308B\u5358\
-  \u8272\u306B\u3059\u308B\u6700\u5C11\u5909\u66F4\u3092\u6C42\u3081\u308B"
+title: "\u6307\u5B9A\u30BB\u30EB\u96C6\u5408\u3068\u88DC\u96C6\u5408\u3092\u7570\u306A\
+  \u308B\u5358\u8272\u306B\u3059\u308B\u6700\u5C11\u5909\u66F4\u6570"
 ---
 
 三色盤と形を示す0/1マスクに対し、形の内側を一色、外側を別の一色で統一する最少変更数を求める。奇数正方形のY字マスクを生成する関数も備える。

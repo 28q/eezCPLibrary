@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/DisjointPreferencePairCount.hpp
-    title: "\u5171\u901A\u306E\u597D\u7269\u304C\u4E00\u3064\u3082\u306A\u3044\u4E8C\
-      \u4EBA\u306E\u7D44\u3092\u6570\u3048\u308B"
+    title: "\u5171\u901A\u90E8\u5206\u304C\u7A7A\u3067\u3042\u308B\u4E8C\u3064\u306E\
+      \u96C6\u5408\u306E\u7D44\u6570"
   - icon: ':warning:'
     path: daily/algorithm/IncreasingMultibagSelections.hpp
     title: "\u5404\u888B\u304B\u3089\u4E00\u54C1\u305A\u3064\u53B3\u5BC6\u306A\u6607\
@@ -15,16 +15,16 @@ data:
       \u306E\u6574\u6570\u4FA1\u683C\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/OneDrinkFruitFeast.hpp
-    title: "\u4E00\u5EA6\u3060\u3051\u6E80\u8179\u5EA6\u3092\u534A\u5206\u306B\u3057\
-      \u4E8C\u7A2E\u985E\u306E\u679C\u7269\u3092\u98DF\u3079\u308B"
+    title: "A\u30FBB \u306E\u52A0\u7B97\u3068\u4E00\u5EA6\u306E\u5E8A\u534A\u6E1B\u3067\
+      \u4E0A\u9650\u4EE5\u4E0B\u306E\u6700\u5927\u5024\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/TopPairSumReceipts.hpp
-    title: "\u7570\u306A\u308B\u5DE6\u53F3\u306E\u7D44\u304B\u3089\u4E0A\u4F4D K \u4EF6\
-      \u306E\u548C\u306E\u7DCF\u984D\u3092\u6C42\u3081\u308B"
+    title: "\u4E8C\u6570\u5217\u306E\u76F4\u7A4D\u304B\u3089\u548C\u304C\u5927\u304D\
+      \u3044\u4E0A\u4F4D K \u500B\u306E\u7DCF\u548C"
   - icon: ':warning:'
     path: daily/algorithm/TwoRuleCardDuel.hpp
-    title: "\u5927\u5C0F\u4E8C\u7A2E\u985E\u306E\u52DD\u5229\u6761\u4EF6\u306B\u624B\
-      \u672D\u3092\u632F\u308A\u5206\u3051\u308B"
+    title: "\u5927\u5C0F\u6761\u4EF6\u304C\u6DF7\u5728\u3059\u308B\u4E8C\u5217\u9593\
+      \u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

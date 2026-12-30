@@ -284,15 +284,15 @@ data:
   verifiedWith: []
 documentation_of: daily/string/WordPrefixesAndCopyEdits.hpp
 layout: document
-title: "\u4E00\u6642\u63A5\u982D\u8F9E\u7D22\u5F15\u30FB\u30B3\u30D4\u30FC\u5225\u306E\
-  \u7DE8\u96C6\u3068\u6700\u5C0F\u69CB\u6210"
+title: "\u63A5\u982D\u8F9E\u95A2\u6570\u306E\u8FFD\u8A18\u30FB\u533A\u9593\u30BD\u30FC\
+  \u30C8\u30FB\u6587\u5B57\u5217\u306E\u69CB\u6210"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
 
 <a id="text-read-minimum-deletion-chain-tape"></a>
 
-## 1字削除で常に最小にした語を順につないだテープを読む
+## 辞書順最小となる一字削除を反復した全中間文字列の連結から指定文字を照会
 
 語に対し、残りから1字消して辞書順最小にすることを繰り返し、元語から長さ1まで順に連結したテープの指定位置の文字を求める。
 
@@ -302,7 +302,7 @@ title: "\u4E00\u6642\u63A5\u982D\u8F9E\u7D22\u5F15\u30FB\u30B3\u30D4\u30FC\u5225
 
 <a id="text-canonical-sorted-binary-copy-intervals"></a>
 
-## コピーごとに一区間を整列して異なる結果の個数を求める
+## 各指定区間だけを昇順ソートする相異なる結果数
 
 二進語と複数の区間に対し、各区間を元語の別々のコピーで昇順整列したとき、得られる異なる全体語の個数を求める。
 
@@ -332,7 +332,7 @@ title: "\u4E00\u6642\u63A5\u982D\u8F9E\u7D22\u5F15\u30FB\u30B3\u30D4\u30FC\u5225
 
 <a id="text-least-minimum-hamming-histogram-repair"></a>
 
-## 指定文字頻度に最少置換で整えて辞書順最小にする
+## 文字頻度を指定した最小置換回数の辞書順最小列
 
 語と同じ総長の目標ヒストグラムに対し、目標頻数を満たすための置換数を最小化し、その中の辞書順最小語を求める。
 
@@ -352,7 +352,7 @@ title: "\u4E00\u6642\u63A5\u982D\u8F9E\u7D22\u5F15\u30FB\u30B3\u30D4\u30FC\u5225
 
 <a id="text-budgeted-global-predecessor-demotions"></a>
 
-## 指定字の全出現を前の英字に変える予算内で最小化する
+## 同一文字の全出現の一括辞書順減少による予算内の辞書順最小列
 
 英小文字列と予算に対し、指定した一種類の文字を全箇所でアルファベットの直前の文字に置換する操作で得られる辞書順最小語を求める。
 
@@ -382,7 +382,7 @@ title: "\u4E00\u6642\u63A5\u982D\u8F9E\u7D22\u5F15\u30FB\u30B3\u30D4\u30FC\u5225
 
 <a id="text-nearest-dictionary-by-delete-and-append"></a>
 
-## 自由削除と右端追記の費用で最も近い辞書語を選ぶ
+## 任意位置削除と末尾追加の最小回数による辞書最近傍文字列
 
 元語と目標語一覧に対し、元語から任意位置を1字消すか末尾に1字加える操作の最小回数が最も小さい目標を求める。
 

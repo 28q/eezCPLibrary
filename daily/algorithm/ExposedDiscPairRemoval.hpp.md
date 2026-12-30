@@ -66,8 +66,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExposedDiscPairRemoval.hpp
 layout: document
-title: "\u91CD\u306A\u308B\u5186\u677F\u304B\u3089\u9732\u51FA\u3057\u305F\u540C\u8272\
-  \u5BFE\u3092\u6D88\u3059\u6700\u5927\u679A\u6570\u3092\u6C42\u3081\u308B"
+title: "\u4EA4\u5DEE\u3059\u308B\u5186\u677F\u96C6\u5408\u304B\u3089\u9732\u51FA\u3057\
+  \u3066\u3044\u308B\u540C\u8272\u5BFE\u3092\u524A\u9664\u3059\u308B\u6700\u5927\u500B\
+  \u6570"
 ---
 
 前後順に重なる色付き円板がある。手前の残り円板と内部が重ならない二枚は同色なら同時に消せる。最大何枚を消せるか、その手順を求める。

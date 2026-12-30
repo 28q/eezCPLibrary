@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/graph/HypergraphDerivation.hpp
-    title: "\u8907\u6570\u306E\u524D\u63D0\u3092\u6301\u3064\u898F\u5247\u306E\u6700\
-      \u5C0F\u5C0E\u51FA\u8CBB\u7528 (HypergraphDerivation)"
+    title: "\u6709\u5411\u8D85\u8FBA\u306E\u524D\u63D0\u96C6\u5408\u3092\u3059\u3079\
+      \u3066\u6E80\u305F\u3059\u6700\u5C0F\u5C0E\u51FA\u8CBB\u7528"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

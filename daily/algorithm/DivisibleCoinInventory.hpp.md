@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DivisibleCoinInventory.hpp
 layout: document
-title: "\u500D\u6570\u5217\u306E\u6709\u9650\u5728\u5EAB\u3067\u6700\u5C11\u679A\u6570\
-  \u306E\u652F\u6255\u3044\u3092\u4F5C\u308B"
+title: "\u6574\u9664\u9396\u306E\u984D\u9762\u3092\u6301\u3064\u6709\u9650\u591A\u91CD\
+  \u96C6\u5408\u3067\u6307\u5B9A\u548C\u3092\u4F5C\u308B\u6700\u5C11\u9078\u629E\u6570"
 ---
 
 額面が狭義昇順で各次額面が前額面の倍数であり、各額面の在庫個数が与えられる。 指定額の支払いに使う最少枚数の内訳を求める。

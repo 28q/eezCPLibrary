@@ -55,11 +55,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StrictPeakExcavationSpectrum.hpp
 layout: document
-title: "\u5DE6\u53F3\u3088\u308A\u9AD8\u3044\u70B9\u3092\u6307\u5B9A\u500B\u6570\u4F5C\
-  \u308B\u6700\u5C11\u6398\u524A\u91CF\u3092\u500B\u6570\u5225\u306B\u51FA\u3059"
+title: "\u5C40\u6240\u6700\u5927\u3092 k \u500B\u4EE5\u4E0A\u4F5C\u308B\u6700\u5C0F\
+  \u5358\u4F4D\u6E1B\u7B97\u56DE\u6570\uFF08\u5168 k\uFF09"
 ---
 
-整数列の好きな点を一ずつ減らせる。左右の既存の隣より厳密に高い点を少なくとも $k$ 個作る最少手数を、全ての可能な $k$ について求める。
+整数列の任意の要素を1ずつ減らせる。存在する左右隣接要素のすべてより真に大きい位置を少なくとも k 個作る最少回数を、全ての可能な k に対して求める。
 
 ## API
 

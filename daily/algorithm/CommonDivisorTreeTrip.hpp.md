@@ -109,8 +109,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CommonDivisorTreeTrip.hpp
 layout: document
-title: "\u540C\u3058\u7D04\u6570\u304C\u5168\u99C5\u306B\u901A\u308B\u6700\u9577\u306E\
-  \u6728\u4E0A\u884C\u7A0B"
+title: "\u9802\u70B9\u5024\u306E GCD \u304C1\u3088\u308A\u5927\u304D\u3044\u6728\u30D1\
+  \u30B9\u306E\u6700\u5927\u9577"
 ---
 
 ## 問題

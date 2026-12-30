@@ -91,8 +91,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LinePegCapture.hpp
 layout: document
-title: "\u96A3\u306E\u99D2\u3092\u98DB\u3073\u8D8A\u3048\u3066\u53D6\u308A\u9664\u304D\
-  \u6307\u5B9A\u914D\u7F6E\u3092\u4F5C\u308B"
+title: "\u4E8C\u96A3\u63A5\u99D2\u306E\u98DB\u8D8A\u524A\u9664\u306B\u3088\u308B\u4E00\
+  \u6B21\u5143\u914D\u7F6E\u5909\u63DB"
 ---
 
 ## 問題

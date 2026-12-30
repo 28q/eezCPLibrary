@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ScoredTakeAwayGame.hpp
 layout: document
-title: "\u53D6\u5F97\u6570\u3092\u5F97\u70B9\u3068\u3059\u308B\u4EA4\u4E92\u306E\u77F3\
-  \u53D6\u308A\u306E\u6700\u9069\u5F97\u70B9\u3092\u6C42\u3081\u308B"
+title: "\u8A31\u53EF\u6570\u305A\u3064\u4EA4\u4E92\u306B\u6E1B\u7B97\u3059\u308B\u5F97\
+  \u70B9\u30B2\u30FC\u30E0\u306E\u5148\u624B\u6700\u5927\u53D6\u5F97\u6570"
 ---
 
 一山から指定集合のいずれかの個数を取り、取った石を得点にする。二人が互いに自分の得点を最大化するとき、各山サイズの先手得点と最適な初手を求める。

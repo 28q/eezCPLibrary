@@ -91,8 +91,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoadSignRemoval.hpp
 layout: document
-title: "\u901F\u5EA6\u6A19\u8B58\u3092\u64A4\u53BB\u3057\u3066\u8D70\u884C\u6642\u9593\
-  \u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u9AD8\u3005 K \u70B9\u3092\u524A\u9664\u3059\u308B\u533A\u5206\u4E00\u5B9A\
+  \u30B3\u30B9\u30C8\u306E\u6700\u5C0F\u7A4D\u5206\u5024"
 ---
 
 ## 問題

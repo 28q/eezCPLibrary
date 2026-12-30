@@ -78,8 +78,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MandatoryTwoStopEndpointPairs.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u6307\u5B9A\u99C5\u304C\u3069\u306E\u884C\u7A0B\u306B\u3082\
-  \u542B\u307E\u308C\u308B\u8D77\u7D42\u70B9\u6570"
+title: "\u6307\u5B9A\u4E8C\u9802\u70B9\u3092\u5FC5\u305A\u7D4C\u7531\u3059\u308B\u59CB\
+  \u7D42\u70B9\u5BFE\u306E\u500B\u6570"
 ---
 
 ## 問題

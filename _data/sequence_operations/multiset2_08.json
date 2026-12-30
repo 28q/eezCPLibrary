@@ -2,9 +2,9 @@
   {
     "id": "bag-active-cohort-set-add",
     "family": "multiset",
-    "title": "出席者を切り替えて全員に出席人数分を配る",
-    "problem": "各手で指定の一人の出席を反転し、その直後の出席者全員に現在の出席人数と同じ点を加える。",
-    "result": "全手後の各人の累積点を求める",
+    "title": "部分集合の所属反転と集合サイズの一括加算",
+    "problem": "各操作で指定位置の所属を反転し、その直後に所属する全要素へ現在の集合の要素数を加える。",
+    "result": "全操作後の各位置の累積加算値を求める。",
     "path": "daily/algorithm/ActiveCohortRewards.hpp",
     "aliases": [
       "ABC347E",
@@ -15,7 +15,7 @@
   {
     "id": "bag-roulette-target-credit",
     "family": "multiset",
-    "title": "得点くじを選び、目標点までの期待費用を最小にする",
+    "title": "複数の一様分布から選択する閾値到達の最小期待費用",
     "problem": "各くじには正の購入費と等確率の非負整数の出目列がある。各回、過去の得点を見て購入するくじを選べる。",
     "result": "目標以上を得る最小期待費用と残り点数別の購入先を求める",
     "path": "daily/algorithm/TargetCreditRoulette.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-best-near-value-trade",
     "family": "multiset",
-    "title": "価格差に上限を付けて二袋から一品ずつ選ぶ",
+    "title": "二列の絶対差 D 以下の添字対における和の最大値",
     "problem": "別々の二袋から一つずつ選ぶ。選んだ値の絶対差は $D$ 以下でなければならない。",
     "result": "二品の和が最大となる元の添字とその和を返す",
     "path": "daily/algorithm/BestNearbyBagTrade.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-consecutive-residue-discard-chain",
     "family": "multiset",
-    "title": "同じ剰余か次の剰余の札を続けて捨てる",
+    "title": "隣接剰余の削除列で残る値の総和を最小化",
     "problem": "最初は任意の札を捨てる。以後、直前が $x$ なら $x$ または $(x+1)\\bmod M$ が描かれた札を一枚捨てられる。",
     "result": "残る札の値の和の最小値を求める",
     "path": "daily/algorithm/DiscardConsecutiveResidues.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-threshold-patience-stack-removal",
     "family": "multiset",
-    "title": "山札を頂上の順に置き、規定枚数で山ごと取り除く",
+    "title": "上端最小選択で作る単調スタックのサイズ K 到達時刻",
     "problem": "値が互いに異なるカードが順に到着する。値以上の頂上のうち最小の山に置き、なければ新しい山を作る。山の枚数が $K$ に達したら山全体を除去する。",
     "result": "到着添字ごとに除去された手数を返す",
     "path": "daily/algorithm/ThresholdPatienceRemoval.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-global-label-substitute-total",
     "family": "multiset",
-    "title": "袋の同じ値を一括で置き換え総和を更新する",
+    "title": "値の一括置換クエリと多重集合の総和",
     "problem": "非負整数の袋に対し、値 $x$ の品を全て同時に $y$ に変える操作を繰り返す。",
     "result": "操作後の値の総和と、任意の指定値の個数を返す",
     "path": "daily/algorithm/GlobalBagSubstitutions.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-movable-group-maximum-floor",
     "family": "multiset",
-    "title": "所属が変わるたびに各組の最高評価のうち最も低い値を求める",
+    "title": "グループ間の要素移動と各グループ最大値の最小値",
     "problem": "各人が評価値と所属する組を持つ。指定された人を別の組に移す。",
     "result": "空の組を除き、各組の最高評価の最小値を動的に求める",
     "path": "daily/algorithm/MovableGroupMaxima.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-three-counter-transfers",
     "family": "multiset",
-    "title": "指定された二種類の在庫間で一つずつ融通する",
+    "title": "三変数で指定した二変数間を単位移送する非負性判定",
     "problem": "非負の在庫 $A,B,C$ がある。各手で二つの異なる種類が指定され、どちらかからもう一方へちょうど1個を移す。",
     "result": "どの途中在庫も負にならずに全手を行えるか判定し、各手の受取側を返す",
     "path": "daily/algorithm/ThreeCounterTransferPlan.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-subset-spread-total",
     "family": "multiset",
-    "title": "全ての定数個選択について最大値と最小値の差を足す",
+    "title": "K 要素部分集合すべての最大値−最小値の総和",
     "problem": "符号付き整数の袋からちょうど $K$ 個を選ぶ。等しい値でも元の添字が異なれば別の選択とする。",
     "result": "全選択の最大値と最小値の差の総和を法 $10^9+7$ で求める",
     "path": "daily/algorithm/FixedSubsetSpreadSum.hpp",

@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CalendarRidePasses.hpp
 layout: document
-title: "\u5229\u7528\u65E5\u3092\u8986\u3046\u671F\u9593\u4E57\u8ECA\u5238\u306E\u6700\
-  \u5B89\u8CFC\u5165\u8A08\u753B"
+title: "\u6307\u5B9A\u6574\u6570\u70B9\u96C6\u5408\u3092\u533A\u9593\u3067\u8986\u3046\
+  \u6700\u5C0F\u8CBB\u7528"
 ---
 
 ## 問題

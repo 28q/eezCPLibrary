@@ -84,8 +84,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PriorityTurnstile.hpp
 layout: document
-title: "\u524D\u306E\u901A\u884C\u65B9\u5411\u3092\u512A\u5148\u3059\u308B\u6539\u672D\
-  \u306E\u901A\u904E\u6642\u523B"
+title: "\u76F4\u524D\u306E\u7A2E\u5225\u3092\u512A\u5148\u3059\u308B\u5230\u7740\u30A4\
+  \u30D9\u30F3\u30C8\u306E\u51E6\u7406\u6642\u523B"
 ---
 
 ## 問題

@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DoubleArmElbowPlots.hpp
 layout: document
-title: "\u4E00\u65B9\u306E\u8FBA\u304C\u3082\u3046\u4E00\u65B9\u306E2\u500D\u3068\u306A\
-  \u308BL\u5B57\u7551\u306E\u6570"
+title: "\u4E8C\u5024\u683C\u5B50\u3067\u76F4\u4EA4\u3059\u308B\u9577\u3055\u6BD4 1:2\
+  \ \u306E\u9023\u7D9A\u533A\u9593\u306E\u7D44\u6570"
 ---
 
 二値盤の1の連続列から、同じ端点で直交する2本の線分を選ぶ。両方の長さが2以上で、一方がもう一方のちょうど2倍となる異なる組の数を求める。

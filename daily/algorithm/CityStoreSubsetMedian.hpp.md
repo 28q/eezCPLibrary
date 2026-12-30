@@ -57,9 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CityStoreSubsetMedian.hpp
 layout: document
-title: "\u6B8B\u3059\u5E97\u8217\u3092\u9078\u3073\u5168\u4F4F\u5B85\u304B\u3089\u6700\
-  \u5BC4\u308A\u5E97\u307E\u3067\u306E\u8DDD\u96E2\u548C\u3092\u6700\u5C0F\u5316\u3059\
-  \u308B"
+title: "K \u70B9\u9078\u629E\u306B\u3088\u308B\u6700\u8FD1\u508D\u30DE\u30F3\u30CF\
+  \u30C3\u30BF\u30F3\u8DDD\u96E2\u7DCF\u548C\u6700\u5C0F\u5316"
 ---
 
 住宅と店舗候補の格子座標、残す店舗数 K に対し、各住宅から最寄りの選択店舗までのマンハッタン距離の総和を最小化する。

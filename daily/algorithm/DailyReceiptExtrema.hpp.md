@@ -54,9 +54,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DailyReceiptExtrema.hpp
 layout: document
-title: "\u8FFD\u52A0\u3055\u308C\u305F\u4F1D\u7968\u3068\u524D\u65E5\u6B8B\u9AD8\u304B\
-  \u3089\u6700\u5927\u30FB\u6700\u5C0F\u306E\u4E8C\u679A\u3092\u7CBE\u7B97\u3057\u7D9A\
-  \u3051\u308B"
+title: "\u591A\u91CD\u96C6\u5408\u3078\u306E\u4E00\u62EC\u633F\u5165\u3068\u6700\u5927\
+  \u30FB\u6700\u5C0F\u8981\u7D20\u306E\u540C\u6642\u524A\u9664\u306B\u3088\u308B\u5DEE\
+  \u306E\u7DCF\u548C"
 ---
 
 営業日ごとに伝票を追加する。その時点で残っている伝票の最大額と最小額を一枚ずつ除き、その差を支払う。残りは翌日に持ち越す。 日別の支払差と総額を返す。精算時に伝票が二枚未満なら解なし。

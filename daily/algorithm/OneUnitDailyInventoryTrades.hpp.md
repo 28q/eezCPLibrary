@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneUnitDailyInventoryTrades.hpp
 layout: document
-title: "\u4E00\u65E5\u4E00\u53E3\u306E\u58F2\u8CB7\u3068\u8907\u6570\u53E3\u4FDD\u6709\
-  \u3067\u5229\u76CA\u3092\u6700\u5927\u5316"
+title: "\u4E00\u70B9\u305A\u3064\u8CFC\u5165\u30FB\u58F2\u5374\u3092\u9078\u3076\u53D6\
+  \u5F15\u5217\u306E\u6700\u5927\u5229\u76CA\uFF08\u8907\u6570\u4FDD\u6709\u53EF\uFF09"
 ---
 
 価格列に対して各日、購入・売却・休みのいずれか一つを選ぶ。一回の売買は一口、空売り不可、同時保有数は無制限として最終利益を最大化する。

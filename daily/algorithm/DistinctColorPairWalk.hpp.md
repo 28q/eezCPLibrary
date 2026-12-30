@@ -100,13 +100,15 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctColorPairWalk.hpp
 layout: document
-title: "\u7570\u8272\u306E\u9802\u70B9\u30782\u99D2\u3092\u540C\u6642\u306B\u9032\u3081\
-  \u308B"
+title: "\u6709\u5411\u30B0\u30E9\u30D5\u4E0A\u306E\u4E8C\u70B9\u540C\u6642\u79FB\u52D5\
+  \u3068\u5230\u7740\u30E9\u30D9\u30EB\u4E0D\u4E00\u81F4\u5236\u7D04\u306E\u6700\u77ED\
+  \u8DEF"
 ---
 
 ## 問題
 
-有向グラフ、各頂点の色、区別される2駒の初期・目標位置が与えられる。各回で両方が1辺ずつ進み、到着色が相異なる条件で目標に着く最少回数を求める。
+
+有向グラフ、各頂点の色、区別される2駒の初期・目標位置が与えられる。各回で両方が1辺ずつ進み、到着色が相異なる条件で目標に着く最少回数を求める。 最短の位置対列、または不可能。
 
 ## API
 

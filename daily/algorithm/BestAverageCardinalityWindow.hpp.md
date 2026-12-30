@@ -64,9 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BestAverageCardinalityWindow.hpp
 layout: document
-title: "\u9078\u629E\u6570\u304C\u533A\u9593\u5185\u306B\u3042\u308B\u90E8\u5206\u96C6\
-  \u5408\u306E\u6700\u826F\u5E73\u5747\u5024\u3068\u305D\u306E\u9054\u6210\u96C6\u5408\
-  \u6570\u3092\u6C42\u3081\u308B"
+title: "\u6307\u5B9A\u7BC4\u56F2\u306E\u30B5\u30A4\u30BA\u306E\u90E8\u5206\u96C6\u5408\
+  \u306B\u304A\u3051\u308B\u6700\u5927\u5E73\u5747\u5024\u3068\u9054\u6210\u500B\u6570"
 ---
 
 整数価値の品から $A$ 個以上 $B$ 個以下を選ぶ。品は同じ価値でも添字で区別する。 平均値の最大を既約分数で表し、それを達成する集合数を正確に返す。

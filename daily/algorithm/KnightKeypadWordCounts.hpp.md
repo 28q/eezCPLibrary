@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/KnightKeypadWordCounts.hpp
 layout: document
-title: "\u96FB\u8A71\u30C6\u30F3\u30AD\u30FC\u4E0A\u306E\u30CA\u30A4\u30C8\u79FB\u52D5\
-  \u3067\u4F5C\u308B\u6841\u5217\u3092\u59CB\u70B9\u30FB\u7D42\u70B9\u5225\u306B\u6570\
-  \u3048\u308B"
+title: "\u56FA\u5B9A\u30C6\u30F3\u30AD\u30FC\u30B0\u30E9\u30D5\u4E0A\u306E\u30CA\u30A4\
+  \u30C8\u79FB\u52D5\u306B\u3088\u308B\u6841\u5217\u306E\u6570"
 ---
 
 電話テンキー上の数字を始点とし、各次桁へチェスのナイトと同じ跳躍をする。長さLの桁列を始点・終点ごとに数え、任意の正の32bit法で返す。

@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TransferableRunoffBallots.hpp
 layout: document
-title: "\u9806\u4F4D\u7968\u3092\u79FB\u8B72\u3057\u6700\u4E0B\u4F4D\u3092\u540C\u6642\
-  \u9664\u5916\u3059\u308B\u9078\u6319\u3092\u96C6\u8A08\u3059\u308B"
+title: "\u9806\u4F4D\u5217\u306E\u5148\u982D\u983B\u5EA6\u3092\u7528\u3044\u305F\u53CD\
+  \u5FA9\u6700\u5C0F\u983B\u5EA6\u9664\u53BB"
 ---
 
 全候補の厳密な順位を書いた複数の票がある。各票を残存候補のうち最上位に数え、過半数なら当選、全員同数なら全員同着、そうでなければ最下位を全員同時に除外して繰り返す。 最終当選候補の添字と各回で除外した候補を求める。

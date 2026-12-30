@@ -42,11 +42,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformDominoFace.hpp
 layout: document
-title: "\u5404\u30C9\u30DF\u30CE\u3092\u53CD\u8EE2\u3057\u3066\u7247\u5074\u306E\u8A18\
-  \u53F7\u3092\u4E00\u8272\u306B\u3059\u308B"
+title: "\u6574\u6570\u5BFE\u306E\u6210\u5206\u4EA4\u63DB\u3067\u5168\u5BFE\u306E\u4E00\
+  \u65B9\u306E\u6210\u5206\u3092\u7D71\u4E00\u3059\u308B\u6700\u5C0F\u56DE\u6570"
 ---
 
-上下に記号のあるドミノを複数並べる。1 手で任意の一枚を反転し、その上下の記号を入れ替えられる。片側は上でも下でもよい。 一色にする最少反転数を求める。
+整数対の列がある。一操作で任意の対の二成分を交換できる。全対について第一成分が等しいか、第二成分が等しい状態にする。 必要な最少成分交換数を求める。
 
 ## API
 

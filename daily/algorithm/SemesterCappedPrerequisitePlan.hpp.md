@@ -82,8 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SemesterCappedPrerequisitePlan.hpp
 layout: document
-title: "\u5148\u4FEE\u79D1\u76EE\u3068\u5C65\u4FEE\u4E0A\u9650\u304B\u3089\u6700\u5C0F\
-  \u5B66\u671F\u6570\u3092\u6C42\u3081\u308B"
+title: "\u5148\u884C\u95A2\u4FC2DAG\u3068\u6642\u523B\u3054\u3068\u306E\u51E6\u7406\
+  \u6570\u4E0A\u9650\u306B\u3088\u308B\u6700\u5C11\u6642\u523B\u6570"
 ---
 
 ## 問題

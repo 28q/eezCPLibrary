@@ -66,8 +66,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoColorKnightHole.hpp
 layout: document
-title: "\u4E8C\u8272\u306E\u30CA\u30A4\u30C8\u3068\u7A7A\u304D\u4E00\u30DE\u30B9\u306E\
-  5\xD75\u76E4\u3092\u5341\u624B\u4EE5\u5185\u306B\u79FB\u3059"
+title: "1 \u7A7A\u304D\u30BB\u30EB\u306E 5\xD75 \u683C\u5B50\u306B\u304A\u3051\u308B\
+  \u4E8C\u5024\u30CA\u30A4\u30C8\u79FB\u52D5\u306E\u5236\u9650\u6DF1\u3055\u5230\u9054\
+  \u6027"
 ---
 
 5×5盤に二色のナイトを12個ずつと空き一マスを置く。空きへ通常のナイト跳躍を繰り返して指定の目標盤に移す最小手数を、上限十手以内で求める。

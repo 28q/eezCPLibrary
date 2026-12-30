@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/dp/FactorCavity.hpp
-    title: "\u96E2\u6563\u56E0\u5B50\u306E\u6D88\u53BB\u3068\u4E00\u56E0\u5B50\u5DEE\
-      \u3057\u66FF\u3048"
+    title: "\u56E0\u5B50\u30B0\u30E9\u30D5\u306E\u5909\u6570\u6D88\u53BB\u30FB\u5468\
+      \u8FBA\u5024\u30FB\u4E00\u56E0\u5B50\u7F6E\u63DB"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

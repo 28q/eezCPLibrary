@@ -77,8 +77,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DescendantUpwardBudgetCoverage.hpp
 layout: document
-title: "\u5B50\u5B6B\u305D\u308C\u305E\u308C\u306E\u4E0A\u308A\u4E88\u7B97\u5185\u306B\
-  \u3042\u308B\u7956\u5148\u306E\u62C5\u5F53\u4EF6\u6570"
+title: "\u5404\u5B50\u5B6B\u306E\u4E0A\u6607\u8DDD\u96E2\u4E0A\u9650\u5185\u306E\u7956\
+  \u5148\u306B\u5BFE\u3059\u308B\u500B\u6570\u96C6\u8A08"
 ---
 
 ## 問題

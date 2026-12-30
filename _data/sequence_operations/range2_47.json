@@ -55,8 +55,8 @@
   {
     "id": "delayed-sharing-cohorts",
     "family": "range",
-    "title": "一定期間だけ毎日一人に知らせる集団の人数推移を求める",
-    "problem": "初日に一人が情報を得る。知った日から $D$ 日後に毎日一人に知らせ始め、$F$ 日後に忘れてその日から知らせない。各日の新規人数、伝える人数、まだ覚えている人数を求める。",
+    "title": "遅延 D から F−1 までの再生産を行う個数漸化式",
+    "problem": "時刻1に要素1個を生成する。各要素は生成から D 時刻後に新要素を毎時刻1個生成し始め、F 時刻後には消滅して生成しない。各時刻の生成数・生成可能数・残存数を求める。",
     "result": "各日を {newly_informed, active, informed} として順に返す。件数は $10^9+7$ で割る。",
     "path": "daily/algorithm/DelayedSharingCohorts.hpp",
     "aliases": [

@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/AlternatingWaterEqualization.hpp
-    title: "\u5947\u6570\u65E5\u3068\u5076\u6570\u65E5\u3067\u6210\u9577\u91CF\u304C\
-      \u9055\u3046\u5217\u3092\u6700\u901F\u3067\u63C3\u3048\u308B"
+    title: "\u5947\u6570\u56DE\u306F +1\u30FB\u5076\u6570\u56DE\u306F +2 \u306E\u4E00\
+      \u70B9\u52A0\u7B97\u306B\u3088\u308B\u7B49\u5024\u5316\u306E\u6700\u5C0F\u56DE\
+      \u6570"
   - icon: ':warning:'
     path: daily/algorithm/LexMaximumMexCut.hpp
     title: "\u63A5\u982D\u533A\u9593MEX\u3092\u4E26\u3079\u305F\u5217\u3092\u8F9E\u66F8\
@@ -24,12 +25,13 @@ data:
       \u308B"
   - icon: ':warning:'
     path: daily/algorithm/OrderedTwoSidedQuotaGuests.hpp
-    title: "\u524D\u5F8C\u306E\u8A31\u5BB9\u4EBA\u6570\u3092\u5B88\u3063\u3066\u62DB\
-      \u3051\u308B\u6700\u5927\u306E\u90E8\u5206\u5217\u3092\u5FA9\u5143\u3059\u308B"
+    title: "\u5404\u8981\u7D20\u306E\u9078\u629E\u524D\u5F8C\u306E\u500B\u6570\u4E0A\
+      \u9650\u3092\u6E80\u305F\u3059\u6700\u9577\u90E8\u5206\u5217"
   - icon: ':warning:'
     path: daily/algorithm/TwoSubsequenceRunExtremes.hpp
-    title: "\u4E8C\u8272\u306E\u90E8\u5206\u5217\u3067\u540C\u5024\u306E\u9023\u306E\
-      \u5408\u8A08\u3092\u6700\u5C0F\u30FB\u6700\u5927\u306B\u3059\u308B"
+    title: "\u4E8C\u90E8\u5206\u5217\u3078\u306E\u5206\u5272\u306B\u304A\u3051\u308B\
+      \u540C\u5024\u9023\u7D9A\u533A\u9593\u6570\u306E\u548C\u306E\u6700\u5C0F\u30FB\
+      \u6700\u5927"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/LazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\

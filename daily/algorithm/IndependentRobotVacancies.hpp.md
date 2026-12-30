@@ -59,8 +59,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IndependentRobotVacancies.hpp
 layout: document
-title: "\u5404\u30BB\u30EB\u304B\u3089\u72EC\u7ACB\u306B\u6B69\u304F\u30ED\u30DC\u30C3\
-  \u30C8\u304C\u6B8B\u3059\u7A7A\u304D\u30BB\u30EB\u306E\u671F\u5F85\u6570"
+title: "\u5168\u30BB\u30EB\u3092\u51FA\u767A\u70B9\u3068\u3059\u308B\u72EC\u7ACB\u30E9\
+  \u30F3\u30C0\u30E0\u30A6\u30A9\u30FC\u30AF\u5F8C\u306E\u7A7A\u30BB\u30EB\u6570\u306E\
+  \u671F\u5F85\u5024"
 ---
 
 長方形盤の全セルに1台ずつロボットを置く。各刻、各ロボットが上下左右の合法な隣接セルから等確率・独立に1つを選ぶ。K刻後に無人となるセルの期待個数を求める。

@@ -55,9 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FractionalTwoActivityFrontier.hpp
 layout: document
-title: "\u6642\u9593\u67A0\u3092\u4E8C\u6D3B\u52D5\u306B\u9023\u7D9A\u7684\u306B\u5206\
-  \u3051\u3001\u76EE\u6A19\u6210\u679C\u306E\u7D44\u304C\u540C\u6642\u306B\u5B9F\u73FE\
-  \u3067\u304D\u308B\u304B\u5224\u5B9A\u3059\u308B"
+title: "\u4E8C\u6210\u5206\u3092\u5B9F\u6570\u6BD4\u3067\u5206\u5272\u3067\u304D\u308B\
+  \u7DDA\u5F62\u8CC7\u6E90\u914D\u5206\u306E\u53EF\u5426\u5224\u5B9A"
 ---
 
 各枠を100%一方に使うとそれぞれ $C_i,E_i$ の成果があり、実数割合でどちらへも分割できる。複数の目標 $(C,E)$ を照会する。 全枠で両方の成果を指定以上にできるか、浮動小数の丸めなしで答える。

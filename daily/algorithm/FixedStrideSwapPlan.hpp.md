@@ -15,9 +15,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/InversionOnlyAdjacentSwaps.hpp
-    title: "\u9006\u8EE2\u3057\u305F\u96A3\u63A5\u5BFE\u3060\u3051\u3092\u4EA4\u63DB\
-      \u3059\u308B\u5217\u5909\u63DB\uFF08\u6700\u77ED\u624B\u9806\u30FB\u53CD\u8A3C\
-      \uFF09"
+    title: "\u9006\u8EE2\u96A3\u63A5\u5BFE\u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\
+      \u5909\u63DB\u306E\u53EF\u5426\u30FB\u6700\u5C0F\u56DE\u6570"
   - icon: ':warning:'
     path: tests/daily_fixed_stride_swap_plan.cpp
     title: tests/daily_fixed_stride_swap_plan.cpp

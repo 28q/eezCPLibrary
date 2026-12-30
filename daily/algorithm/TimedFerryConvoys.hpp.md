@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TimedFerryConvoys.hpp
 layout: document
-title: "\u5230\u7740\u6642\u523B\u3064\u304D\u306E\u8ECA\u5217\u3092\u7247\u5CB8\u304B\
-  \u3089\u6E21\u3059"
+title: "\u5230\u7740\u6642\u523B\u4ED8\u304DFIFO\u5217\u306E\u5BB9\u91CF\u5236\u9650\
+  \u4ED8\u304D\u5F80\u5FA9\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0"
 ---
 
 ## 問題

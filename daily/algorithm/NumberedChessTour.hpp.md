@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NumberedChessTour.hpp
 layout: document
-title: "\u756A\u53F7\u9806\u306B\u5168\u30DE\u30B9\u3092\u5DE1\u308B\u30C1\u30A7\u30B9\
-  \u99D2\u306E\u6700\u5C11\u624B\u6570\u30FB\u99D2\u66FF\u3048\u6570"
+title: "\u99D2\u7A2E3\u7A2E\u985E\u306E\u79FB\u52D5\u30FB\u5207\u66FF\u3067\u9806\u5217\
+  \u756A\u53F7\u9806\u306B\u8A2A\u554F\u3059\u308B\u8F9E\u66F8\u9806\u6700\u77ED\u8DEF"
 ---
 
 1から N² までの番号が1個ずつ並ぶ正方形で、ナイト・ビショップ・ルークから初期駒を選び、番号順に全番号を訪れる。移動とその場の駒替えを各1手として、手数を最小化し、その範囲で駒替えを最小化する。

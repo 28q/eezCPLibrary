@@ -111,8 +111,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumSettlementTransfers.hpp
 layout: document
-title: "\u4EFB\u610F\u984D\u3092\u79FB\u3057\u3066\u6700\u5C11\u56DE\u6570\u3067\u6B8B\
-  \u9AD8\u3092\u7CBE\u7B97\u3059\u308B"
+title: "\u4EFB\u610F\u4E8C\u8981\u7D20\u9593\u306E\u79FB\u9001\u306B\u3088\u308B\u5168\
+  \u6B8B\u9AD8\u96F6\u5316\u306E\u6700\u5C11\u64CD\u4F5C\u6570"
 ---
 
 ## 問題

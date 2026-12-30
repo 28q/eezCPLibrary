@@ -142,13 +142,13 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StockedRangeChminPlan.hpp
 layout: document
-title: "\u5728\u5EAB\u4ED8\u304D\u533A\u9593 chmin\u30FBchmax \u3067\u5217\u3092\u4E00\
-  \u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
+title: "\u4F7F\u7528\u56DE\u6570\u5236\u9650\u4ED8\u304D\u533A\u9593 chmin\u30FBchmax\
+  \ \u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
 ## 問題
 
-列 $P,Q$ と、各 1 回だけ使える道具の値 $H_0,\ldots,H_{M-1}$ が与えられる。1 手で未使用の道具 $j$ と区間 $[l,r)$ を選び、その区間の全要素を $P_i\gets\min(P_i,H_j)$ とする。$P$ を $Q$ にできるか、可能なら最小回数と手順を求める。同じ値の道具が複数あってよい。全ての手が chmax の場合も扱えるが、chmin と chmax は混在させない。
+列 $P,Q$ と、各1回だけ使用できる値列 $H_0,\ldots,H_{M-1}$ が与えられる。未使用の添字 $j$ と区間 $[l,r)$ を選び、区間の全要素を $P_i\gets\min(P_i,H_j)$ とする。$P$ を $Q$ にできるか、可能なら最小操作回数と手順を求める。同じ値 $H_j$ が複数あってよい。全ての操作が chmax の場合も扱えるが、chmin と chmax の混在は不可。
 
 **区間の端だけでなく、間の目標値が重要。** $[4,4,4]\to[2,1,2]$ では、値 2 の道具を $[0,3)$ に、値 1 の道具を $[1,2)$ に使えば 2 手。ところが $[4,5,4]\to[2,5,2]$ では、中央を 2 まで下げられないので、値 2 の道具が **2 本** 必要になる。
 

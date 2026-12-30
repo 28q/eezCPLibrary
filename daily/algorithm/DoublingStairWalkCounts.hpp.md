@@ -43,11 +43,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DoublingStairWalkCounts.hpp
 layout: document
-title: "\u500D\u5897\u3059\u308B\u4E0A\u308A\u5E45\u3068\u5358\u767A\u306E\u4E0B\u308A\
-  \u3067\u6307\u5B9A\u6BB5\u306B\u6B62\u307E\u308B\u624B\u9806\u6570"
+title: "\u4E0A\u5411\u304D\u79FB\u52D5 2^j \u3068\u9023\u7D9A\u4E0D\u53EF\u306E \u2212\
+  1 \u79FB\u52D5\u306B\u3088\u308B\u76EE\u6A19\u5EA7\u6A19\u3078\u306E\u624B\u9806\
+  \u6570"
 ---
 
-1 段目から始める。上りは順に $1,2,4,\ldots$ 段、下りは 1 段で連続不可、負段へは降りられない。整数 $K$ 段目で止まる異なる手順数を求める。
+位置1から始める。上向き移動幅は順に1,2,4,…、下向き移動幅は1で連続不可とする。負の座標は許さない。整数 K に止まる手順を数える。
 
 ## API
 

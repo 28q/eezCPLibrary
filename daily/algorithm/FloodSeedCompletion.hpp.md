@@ -115,8 +115,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FloodSeedCompletion.hpp
 layout: document
-title: "\u6709\u5411\u4F1D\u64AD\u3092\u76EE\u6A19\u96C6\u5408\u3067\u6B62\u3081\u308B\
-  \u6700\u5C11\u7740\u706B\u70B9"
+title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u5230\u9054\u9589\u5305\u3092\u76EE\u6A19\
+  \u96C6\u5408\u306B\u3059\u308B\u6700\u5C11\u59CB\u70B9\u8FFD\u52A0"
 ---
 
 ## 問題

@@ -382,9 +382,8 @@ data:
   verifiedWith: []
 documentation_of: fast/data-structure/OnlineIntervalScheduling.hpp
 layout: document
-title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\u306E\
-  \u6700\u5927\u4EF6\u6570\u3092\u30AA\u30F3\u30E9\u30A4\u30F3\u3067\u7DAD\u6301\u3059\
-  \u308B (OnlineIntervalScheduling)"
+title: "\u30AA\u30F3\u30E9\u30A4\u30F3\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\
+  \u30FC\u30EA\u30F3\u30B0\uFF08\u6700\u5927\u975E\u91CD\u8907\u533A\u9593\u6570\uFF09"
 ---
 
 1 台で処理できる重ならない予約の最大件数を、追加・取消しの直後に取得します。

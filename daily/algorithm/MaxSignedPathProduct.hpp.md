@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaxSignedPathProduct.hpp
 layout: document
-title: "\u6B63\u8CA0\u306E\u30BB\u30EB\u7A4D\u304C\u6700\u5927\u306B\u306A\u308B\u5358\
-  \u8ABF\u8DEF\u3092\u5270\u4F59\u306E\u5927\u5C0F\u3068\u6DF7\u540C\u305B\u305A\u9078\
-  \u3076"
+title: "\u7B26\u53F7\u4ED8\u304D\u6574\u6570\u683C\u5B50\u306E\u5358\u8ABF\u8DEF\u306E\
+  \u6700\u5927\u7A4D"
 ---
 
 1..15行・列、絶対値4以下の整数盤で、左上から右下へ右・下移動する。訪問値の積について、非負を達成する最大のものを求める。

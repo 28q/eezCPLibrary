@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DepthCappedSubtreeGrants.hpp
 layout: document
-title: "\u6307\u5B9A\u3055\u308C\u305F\u4E0B\u308A\u6BB5\u6570\u307E\u3067\u306E\u5B50\
-  \u5B6B\u306B\u4E00\u62EC\u652F\u7D66"
+title: "\u9802\u70B9\u306E\u6DF1\u3055\u4E0A\u9650\u4ED8\u304D\u90E8\u5206\u6728\u52A0\
+  \u7B97"
 ---
 
 ## 問題

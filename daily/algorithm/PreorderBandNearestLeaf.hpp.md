@@ -222,8 +222,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PreorderBandNearestLeaf.hpp
 layout: document
-title: "\u6DF1\u3055\u512A\u5148\u756A\u53F7\u306E\u7BC4\u56F2\u3092\u6307\u5B9A\u3057\
-  \u305F\u6700\u5BC4\u308A\u7D42\u7AEF\u99C5"
+title: "DFS\u756A\u53F7\u533A\u9593\u5185\u306E\u8449\u3078\u306E\u6728\u6700\u77ED\
+  \u8DDD\u96E2\u30AF\u30A8\u30EA"
 ---
 
 ## 問題

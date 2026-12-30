@@ -6,12 +6,12 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -113,8 +113,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationConstrainedSortingCosts.hpp
 layout: document
-title: "\u30DE\u30FC\u30AB\u30FC\u5236\u7D04\u30FB\u5024\u533A\u5206\u30FB\u63A5\u982D\
-  \u8F9E\u63A5\u5C3E\u8F9E\u30BD\u30FC\u30C8\u8CBB\u7528"
+title: "\u96A3\u63A5\u30DE\u30FC\u30AB\u30FC\u4ED8\u304D\u518D\u633F\u5165\u30FB\u4E8C\
+  \u7FA4\u306E\u5024\u5206\u96E2\u30FB\u533A\u9593\u30BD\u30FC\u30C8\u8CBB\u7528"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -133,7 +133,7 @@ int main() {
 
 <a id="minimum-relocations-with-inserted-marker-budgets"></a>
 
-## 挿入マーカーに隣接する項だけ移動して整列
+## 指定マーカーの隣接要素のみを再挿入する最小整列回数
 
 置換 P に対し、K個までの固定マーカーを任意位置に挿入できる。マーカーに隣接した値のみを任意位置へ再挿入し、最後はマーカーを捨てて整列する。全K=1,…,Nについて最小移動数を求める。
 
@@ -143,7 +143,7 @@ int main() {
 
 <a id="weighted-two-group-permutation-separation"></a>
 
-## 切断後の振り分け変更費用を最小にする値区分
+## 接頭辞・接尾辞の二群を値で分離する最小移動費用
 
 置換 P を非空の接頭辞・接尾辞の2群に分けた後、各項を指定費用で他方へ移せる。最終的に左群の全値が右群の全値より小さい状態へする最小費用を求める（最終一方空も可）。
 

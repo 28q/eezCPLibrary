@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RepeatingFramePalette.hpp
 layout: document
-title: "\u5916\u5468\u304B\u3089\u5468\u671F\u7684\u306B\u5857\u308B\u683C\u5B50\u306E\
-  \u70B9\u8272\u3068\u8272\u5225\u306E\u7DCF\u6570\u3092\u6C42\u3081\u308B"
+title: "\u5916\u5468\u304B\u3089\u306E\u5C64\u756A\u53F7\u306E\u5468\u671F\u306B\u3088\
+  \u308B\u70B9\u30E9\u30D9\u30EB\u3068\u8272\u5225\u983B\u5EA6"
 ---
 
 長方形を外側から内側に一周ずつ周期P色で塗る。各位置の色と、全体に必要な各色のタイル数を巨大な盤を展開せず返す。

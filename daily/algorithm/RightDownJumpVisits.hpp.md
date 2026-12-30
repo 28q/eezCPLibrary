@@ -49,8 +49,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RightDownJumpVisits.hpp
 layout: document
-title: "\u5404\u5E8A\u306E\u8DF3\u8E8D\u4E0A\u9650\u3067\u53F3\u4E0B\u307E\u3067\u8A2A\
-  \u554F\u3059\u308B\u6700\u5C11\u30BB\u30EB\u6570"
+title: "\u30BB\u30EB\u5024\u4EE5\u4E0B\u306E\u53F3\u30FB\u4E0B\u65B9\u5411\u79FB\u52D5\
+  \u306B\u3088\u308B\u6700\u5C11\u8A2A\u554F\u30BB\u30EB\u6570"
 ---
 
 非負整数の盤で各セルからその値以下の正の距離だけ右または下へ跳べる。左上から右下へ着くまでの最少訪問数を求める。

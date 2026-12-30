@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/XorMembershipFlipIndex.hpp
 layout: document
-title: "\u533A\u9593\u53CD\u8EE2\u3059\u308B\u6240\u5C5E\u30DE\u30B9\u30AF\u3054\u3068\
-  \u306B\u5404\u7D44\u306EXOR\u3092\u7B54\u3048\u308B"
+title: "\u4E8C\u5024\u6240\u5C5E\u30D5\u30E9\u30B0\u306E\u533A\u9593\u53CD\u8EE2\u3068\
+  \u30B0\u30EB\u30FC\u30D7\u5225 XOR"
 ---
 
 値が固定の列で各点が二組の片方に属する。半開区間内の全点の所属を逆転し、各組の値の XOR を随時答える。

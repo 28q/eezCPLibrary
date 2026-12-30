@@ -44,9 +44,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PatienceLineMinimum.hpp
 layout: document
-title: "\u5F85\u3066\u308B\u4EBA\u6570\u306E\u9055\u3046\u5BA2\u306E\u5230\u7740\u9806\
-  \u3092\u9078\u3073\u3001\u5B9F\u969B\u306B\u4E26\u3076\u4EBA\u6570\u3092\u6700\u5C0F\
-  \u5316\u3059\u308B"
+title: "\u73FE\u5728\u306E\u9078\u629E\u6570\u304C\u500B\u5225\u4E0A\u9650\u4EE5\u4E0B\
+  \u306A\u3089\u8FFD\u52A0\u3059\u308B\u64CD\u4F5C\u306E\u6700\u5C0F\u9078\u629E\u6570"
 ---
 
 各客は到着時に並んでいる人数が自身の上限以下なら必ず列に入り、超えていれば立ち去る。列からは誰も出ない。 到着順を任意に選べるときの最少入列人数と、それを達成する到着順を返す。

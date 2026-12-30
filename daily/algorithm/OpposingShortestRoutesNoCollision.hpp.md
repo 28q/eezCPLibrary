@@ -90,8 +90,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OpposingShortestRoutesNoCollision.hpp
 layout: document
-title: "\u5BFE\u5411\u3059\u308B\u6700\u77ED\u65C5\u7A0B\u304C\u9014\u4E2D\u3067\u51FA\
-  \u4F1A\u308F\u306A\u3044\u7D44\u6570"
+title: "\u9006\u5411\u304D\u306B\u9032\u3080\u4E8C\u3064\u306E\u6700\u77ED\u8DEF\u304C\
+  \u540C\u6642\u523B\u306B\u4EA4\u5DEE\u3057\u306A\u3044\u7D44\u6570"
 ---
 
 ## 問題

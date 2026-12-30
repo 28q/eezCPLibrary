@@ -7,16 +7,17 @@ data:
     title: benchmarks/path_cover_reachability.cpp
   - icon: ':warning:'
     path: daily/algorithm/DualAxisLabelPlacement.hpp
-    title: "\u4E0A\u4E0B\u3068\u5DE6\u53F3\u306E\u9806\u5E8F\u5236\u7D04\u3092\u6E80\
-      \u305F\u3059\u30E9\u30D9\u30EB\u306E\u5EA7\u6A19\u3092\u4F5C\u308B"
+    title: "\u884C\u30FB\u5217\u305D\u308C\u305E\u308C\u306E\u534A\u9806\u5E8F\u3092\
+      \u6E80\u305F\u3059\u6DFB\u5B57\u306E\u914D\u7F6E"
   - icon: ':warning:'
     path: daily/algorithm/PriorityPrefixServiceLineup.hpp
-    title: "\u512A\u5148\u5EA6\u9806\u306E\u4F5C\u696D\u5217\u3092\u3067\u304D\u308B\
-      \u9650\u308A\u4FDD\u3064\u99C5\u306E\u51E6\u7406\u9806"
+    title: "\u5217\u306E\u9806\u5E8F\u5236\u7D04\u306E\u6700\u5927\u63A5\u982D\u8F9E\
+      \u3092\u6E80\u305F\u3059\u8F9E\u66F8\u9806\u6700\u5C0F\u30C8\u30DD\u30ED\u30B8\
+      \u30AB\u30EB\u9806\u5E8F"
   - icon: ':warning:'
     path: daily/algorithm/TaxiFleetChains.hpp
-    title: "\u4E88\u7D04\u6E08\u307F\u306E\u4E57\u964D\u3092\u62C5\u5F53\u3059\u308B\
-      \u6700\u5C11\u30BF\u30AF\u30B7\u30FC\u53F0\u6570\u3092\u6C42\u3081\u308B"
+    title: "\u6642\u523B\u30FB\u5EA7\u6A19\u5236\u7D04\u4ED8\u304DDAG\u306E\u6700\u5C0F\
+      \u30D1\u30B9\u88AB\u8986"
   - icon: ':warning:'
     path: daily/graph/CriticalPathSchedule.hpp
     title: "\u5148\u884C\u5236\u7D04\u306E\u5DE5\u7A0B\u8A08\u753B\u3068\u30AF\u30EA\
@@ -39,9 +40,8 @@ data:
     title: "DAG \u306E\u63A8\u79FB\u7C21\u7D04 (DAGTransitiveReduction)"
   - icon: ':heavy_check_mark:'
     path: daily/graph/GraphAlgorithms.hpp
-    title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
-      \u5FA9\u5143\u30FB\u9023\u7D50\u6027\u30FB\u5168\u57DF\u68EE\u3092\u6C42\u3081\
-      \u308B"
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u306E\u63A2\u7D22\u30FB\u7D4C\u8DEF\u5FA9\
+      \u5143\u30FB\u9023\u7D50\u6210\u5206\u30FB\u5168\u57DF\u68EE"
   - icon: ':warning:'
     path: daily/graph/IncrementalTopologicalOrder.hpp
     title: "\u8FBA\u306E\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30C8\u30DD\u30ED\
@@ -59,8 +59,8 @@ data:
       \u8CBB\u7528\u30D1\u30B9\u88AB\u8986 (WeightedDAGPathCover)"
   - icon: ':warning:'
     path: daily/string/WordCatalogAndIntervals.hpp
-    title: "\u91CD\u307F\u4ED8\u304D\u8A9E\u9078\u629E\u3068\u7DE8\u96C6\u5F8C\u306E\
-      \u533A\u9593\u5224\u5B9A"
+    title: "\u91CD\u307F\u4ED8\u304D\u6587\u5B57\u5217\u9078\u629E\u3068\u7DE8\u96C6\
+      \u30FB\u533A\u9593\u5224\u5B9A"
   - icon: ':warning:'
     path: fast/graph/PathCoverReachability.hpp
     title: "\u5C11\u6570\u306E\u30D1\u30B9\u306B\u5206\u304B\u308C\u305F DAG \u306E\

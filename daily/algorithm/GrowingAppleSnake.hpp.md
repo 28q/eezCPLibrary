@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GrowingAppleSnake.hpp
 layout: document
-title: "\u30EA\u30F3\u30B4\u3067\u4F38\u3073\u308B\u86C7\u304C\u58C1\u304B\u80F4\u4F53\
-  \u306B\u5F53\u305F\u308B\u6642\u523B"
+title: "\u6210\u9577\u4ED8\u304D\u81EA\u5DF1\u56DE\u907F\u683C\u5B50\u7D4C\u8DEF\u306E\
+  \u6700\u521D\u306E\u885D\u7A81\u6642\u523B"
 ---
 
 長方形の左上から右向きに長さ1の蛇が動く。毎秒、次のセルへ頭を伸ばし、リンゴなら食べ、無ければ尾を縮める。指定した秒の終了時に左右へ曲がるとき、最初の衝突時刻を求める。

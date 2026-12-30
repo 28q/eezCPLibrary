@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IncomparableTreeCrewPairs.hpp
 layout: document
-title: "\u7956\u5148\u95A2\u4FC2\u3092\u907F\u3051\u305F\u4E8C\u4EBA\u7D44\u306E\u6700\
-  \u5927\u6570"
+title: "\u7956\u5148\u95A2\u4FC2\u306B\u306A\u3044\u9802\u70B9\u306E\u6700\u5927\u975E\
+  \u91CD\u8907\u30DA\u30A2\u6570"
 ---
 
 ## 問題

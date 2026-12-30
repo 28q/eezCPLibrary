@@ -20,8 +20,8 @@ data:
       \u7DCF\u548C\u3092\u7D42\u70B9\u5225\u306B\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/PeriodicPickWeightOptimum.hpp
-    title: "\u5468\u671F\u7684\u306A\u53D6\u5F97\u500D\u7387\u3067\u90E8\u5206\u5217\
-      \u30B9\u30B3\u30A2\u3092\u6700\u5927\u5316\u3059\u308B"
+    title: "\u5468\u671F\u91CD\u307F\u4ED8\u304D\u90E8\u5206\u5217\u548C\u306E\u6700\
+      \u5927\u5316"
   - icon: ':warning:'
     path: daily/algorithm/SingletonBearingWindowCounts.hpp
     title: "\u4E00\u5EA6\u3060\u3051\u73FE\u308C\u308B\u5024\u3092\u6301\u3064\u533A\

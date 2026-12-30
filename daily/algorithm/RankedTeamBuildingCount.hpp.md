@@ -58,8 +58,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RankedTeamBuildingCount.hpp
 layout: document
-title: "\u5F37\u3055\u9806\u306B\u4E00\u5BFE\u4E00\u3067\u5168\u54E1\u52DD\u3064\u4E8C\
-  \u30C1\u30FC\u30E0\u306E\u9078\u3073\u65B9\u3092\u6570\u3048\u308B"
+title: "\u9078\u3093\u3060\u4E8C\u3064\u306E K \u90E8\u5206\u5217\u3092\u30BD\u30FC\
+  \u30C8\u3057\u3066\u6210\u5206\u3054\u3068\u306B\u53B3\u5BC6\u6BD4\u8F03\u3059\u308B\
+  \u9078\u629E\u6570"
 ---
 
 二つの名簿からそれぞれ $K$ 人を選び、選ばれた人を強さ順で対応させる。全順位で一つ目の名簿の人が厳密に強くなければならない。 添字部分集合の組として異なる選び方を指定法で数える。

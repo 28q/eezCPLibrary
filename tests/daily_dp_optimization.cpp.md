@@ -6,8 +6,8 @@ data:
     title: "\u500B\u6570\u4E0A\u9650\u4ED8\u304D\u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
   - icon: ':warning:'
     path: daily/dp/DivideConquerDP.hpp
-    title: "\u5358\u8ABF\u306A\u6700\u5C0F\u4F4D\u7F6E\u3092\u6301\u3064\u5404\u884C\
-      \u306E\u6700\u5C0F\u5024"
+    title: "\u5206\u5272\u7D71\u6CBB DP \u6700\u9069\u5316\uFF08\u6700\u5DE6\u6700\
+      \u5C0F\u4F4D\u7F6E\u304C\u5358\u8ABF\u306A\u884C\u5217\uFF09"
   - icon: ':warning:'
     path: daily/dp/KnuthOptimization.hpp
     title: "Knuth\u6700\u9069\u5316\u306B\u3088\u308B\u533A\u9593\u5206\u5272DP"

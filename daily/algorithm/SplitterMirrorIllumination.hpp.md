@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SplitterMirrorIllumination.hpp
 layout: document
-title: "\u53CD\u5C04\u93E1\u3068\u5206\u5C90\u5668\u306E\u76E4\u3067\u5149\u304C\u4E00\
-  \u5EA6\u3067\u3082\u5C4A\u304F\u30BB\u30EB\u3092\u6C42\u3081\u308B"
+title: "\u65B9\u5411\u4ED8\u304D\u53CD\u5C04\u30FB\u5206\u5C90\u898F\u5247\u306B\u3088\
+  \u308B\u5230\u9054\u53EF\u80FD\u683C\u5B50\u30BB\u30EB"
 ---
 
 空・斜め鏡・縦横の分岐器の盤で、指定セルへ入る光の進行方向から出発する。鏡は直角に反射し、分岐器は向きが合わない光だけを2本へ分ける。照らされる領域を求める。

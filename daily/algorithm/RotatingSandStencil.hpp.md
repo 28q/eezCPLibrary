@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RotatingSandStencil.hpp
 layout: document
-title: "\u6E26\u5DFB\u304D\u306B\u9032\u3080\u7802\u306E\u5206\u914D\u30D1\u30BF\u30FC\
-  \u30F3\u3092\u56DE\u8EE2\u3057\u76E4\u5916\u6D41\u51FA\u3092\u6C42\u3081\u308B"
+title: "\u87BA\u65CB\u79FB\u52D5\u306B\u6CBF\u3046\u56DE\u8EE2\u4ED8\u304D\u5C40\u6240\
+  \u6574\u6570\u5206\u914D\u306E\u76E4\u5916\u7DCF\u548C"
 ---
 
 奇数辺の砂量盤の中心から左・下・右・上と渦巻きに歩く。踏み入れたセルの砂を、進行方向に回転した固定の割合配置に分配し、端から出た砂量を求める。

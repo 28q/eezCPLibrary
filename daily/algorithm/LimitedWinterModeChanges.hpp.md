@@ -68,11 +68,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LimitedWinterModeChanges.hpp
 layout: document
-title: "\u5BD2\u51B7\u65E5\u306B\u5FC5\u8981\u306A\u88C5\u5099\u3092\u65E5\u6570\u4E0A\
-  \u9650\u5185\u3067\u6700\u5C11\u4EA4\u63DB\u3059\u308B"
+title: "\u6307\u5B9A\u5FC5\u9808\u4F4D\u7F6E\u3092\u542B\u3080\u4E8C\u5024\u5217\u3067\
+  1\u306E\u500B\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u6700\u5C0F\u5909\u5316\u6570"
 ---
 
-毎日どちらかの装備を用い、負の気温の日だけ冬装備が必須。冬装備を使える総日数が $K$ 日以下のとき、初期夏装備からの最少交換回数を求める。
+長さ N の二値列の一部の位置では1が必須である。1の総数を K 以下にして、初期状態0から隣接時刻で値を切り替える回数を最小化する。
 
 ## API
 

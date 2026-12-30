@@ -23,7 +23,8 @@ data:
       Cauchy \u884C\u5217"
   - icon: ':heavy_check_mark:'
     path: daily/fps/PolynomialPointTree.hpp
-    title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
+    title: "\u591A\u9805\u5F0F\u306E\u7A4D\u6728\uFF08Product Tree\uFF09\u306B\u3088\
+      \u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
   - icon: ':heavy_check_mark:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"

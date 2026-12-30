@@ -158,8 +158,8 @@ data:
   verifiedWith: []
 documentation_of: fast/string/MinCostBackcopyParse.hpp
 layout: document
-title: "\u8DDD\u96E2\u30FB\u9577\u3055\u5236\u9650\u4ED8\u304D\u306E\u6700\u5C0F\u8CBB\
-  \u7528\u5F8C\u65B9\u30B3\u30D4\u30FC\u5206\u5272"
+title: "\u8DDD\u96E2\u30FB\u9577\u3055\u5236\u7D04\u4ED8\u304D LZ \u578B\u5217\u5206\
+  \u5272\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 ## 問題

@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LeafJoinedStarDepots.hpp
 layout: document
-title: "\u8449\u540C\u58EB\u3092\u7D50\u3093\u3060\u6728\u306E\u661F\u578B\u8DEF\u7DDA\
-  \u533A\u3078\u306E\u5206\u89E3"
+title: "\u6728\u306E\u9802\u70B9\u7D20\u306A\u661F\u30B0\u30E9\u30D5\u5206\u5272\u3068\
+  \u7570\u306A\u308B\u661F\u306E\u8449\u9593\u63A5\u7D9A\u5236\u7D04"
 ---
 
 ## 問題

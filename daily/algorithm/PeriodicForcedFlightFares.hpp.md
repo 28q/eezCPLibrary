@@ -77,8 +77,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PeriodicForcedFlightFares.hpp
 layout: document
-title: "\u66DC\u65E5\u3054\u3068\u306B\u5909\u308F\u308B\u904B\u8CC3\u3067\u6BCE\u65E5\
-  \u9055\u3046\u90FD\u5E02\u3078\u6E21\u308B\u6700\u5B89\u984D"
+title: "\u5468\u671F\u7684\u8FBA\u8CBB\u7528\u3067\u6307\u5B9A\u6B69\u6570\u306E\u6709\
+  \u5411\u30B0\u30E9\u30D5\u6700\u77ED\u8DEF"
 ---
 
 ## 問題

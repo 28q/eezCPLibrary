@@ -57,8 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TerrainEscapeFill.hpp
 layout: document
-title: "\u5883\u754C\u307E\u3067\u6392\u6C34\u3067\u304D\u308B\u6700\u5C0F\u306E\u57CB\
-  \u7ACB\u3066\u5730\u5F62\u3092\u6C42\u3081\u308B"
+title: "\u5168\u30BB\u30EB\u304B\u3089\u5883\u754C\u3078\u306E\u5024\u975E\u5897\u52A0\
+  \u7D4C\u8DEF\u3092\u4FDD\u8A3C\u3059\u308B\u6700\u5C0F\u70B9\u52A0\u7B97"
 ---
 
 整数標高の盤面に対し、すべてのセルから境界へ高さ非増加の経路ができるように、セルを持ち上げる。各セルに必要な最小の高さと総増加量を求める。

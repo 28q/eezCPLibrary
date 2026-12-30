@@ -84,8 +84,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrientedSegmentPlotterTour.hpp
 layout: document
-title: "\u5168\u7DDA\u5206\u3092\u5411\u304D\u4ED8\u304D\u3067\u63CF\u304F\u30DA\u30F3\
-  \u306E\u6700\u77ED\u4F5C\u696D\u6642\u9593"
+title: "\u5411\u304D\u3092\u9078\u3079\u308B\u5168\u7DDA\u5206\u306E\u8A2A\u554F\u9806\
+  \u6700\u77ED\u7DCF\u79FB\u52D5\u6642\u9593"
 ---
 
 ## 問題

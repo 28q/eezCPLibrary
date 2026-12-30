@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReflectingLakeHarvest.hpp
 layout: document
-title: "\u5217\u3054\u3068\u306B\u6700\u4E0A\u306E\u9B5A\u3092\u91E3\u308A\u3001\u53CD\
-  \u5C04\u79FB\u52D5\u5F8C\u306F\u6700\u5927\u9B5A\u3060\u3051\u6B8B\u3059"
+title: "\u53CD\u5C04\u4ED8\u304D\u70B9\u306E\u79FB\u52D5\u30FB\u885D\u7A81\u6642\u306E\
+  \u6700\u5927\u5024\u6B8B\u5B58\u30FB\u5217\u5225\u5148\u982D\u524A\u9664"
 ---
 
 釣り人が左から右へ一列ずつ進み、その列の最上段の魚を1匹釣る。各魚は指定速度で壁で反射しながら移動し、同じセルで出会うと最大魚のみが残る。釣った魚の大きさの和を求める。

@@ -59,9 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NonqueenHamiltonJumps.hpp
 layout: document
-title: "\u540C\u3058\u884C\u30FB\u5217\u30FB\u5BFE\u89D2\u7DDA\u3092\u907F\u3051\u308B\
-  \u30B8\u30E3\u30F3\u30D7\u3067\u5168\u30DE\u30B9\u3092\u4E00\u5EA6\u305A\u3064\u5DE1\
-  \u308B"
+title: "\u540C\u884C\u30FB\u540C\u5217\u30FB\u540C\u5BFE\u89D2\u7DDA\u3092\u907F\u3051\
+  \u308B\u5B8C\u5168\u683C\u5B50\u306E\u30CF\u30DF\u30EB\u30C8\u30F3\u8DEF"
 ---
 
 毎回、直前と同じ行・列・斜め線上にないマスへ跳ぶ。H×W個の全マスを一度ずつ訪れる順序を構成する。

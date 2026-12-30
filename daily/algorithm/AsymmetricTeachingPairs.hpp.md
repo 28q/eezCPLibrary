@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AsymmetricTeachingPairs.hpp
 layout: document
-title: "\u4E00\u4EBA\u304C\u3082\u3046\u4E00\u4EBA\u306B\u672A\u77E5\u306E\u6280\u80FD\
-  \u3092\u5C11\u306A\u304F\u3068\u3082\u4E00\u3064\u6559\u3048\u3089\u308C\u308B\u9806\
-  \u5E8F\u5BFE\u6570\u3092\u6C42\u3081\u308B"
+title: "\u7B2C\u4E00\u96C6\u5408\u304C\u7B2C\u4E8C\u96C6\u5408\u306E\u90E8\u5206\u96C6\
+  \u5408\u3067\u306A\u3044\u9806\u5E8F\u4ED8\u304D\u6DFB\u5B57\u5BFE\u6570"
 ---
 
 各人が習得した少数の技能の集合が与えられる。$A$ が持ち $B$ が持たない技能があれば $A$ は $B$ に教えられる。 教える側・学ぶ側を区別した人物対数を返す。

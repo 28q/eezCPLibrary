@@ -50,11 +50,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExteriorSeatArrivalMaximum.hpp
 layout: document
-title: "\u56FA\u5B9A\u5E2D\u3068\u7740\u5E2D\u5217\u306E\u4E21\u5916\u5074\u3092\u6307\
-  \u5B9A\u3059\u308B\u5BA2\u306E\u6700\u5927\u7740\u5E2D\u6570"
+title: "\u56FA\u5B9A\u70B9\u6307\u5B9A\u3068\u9078\u629E\u70B9\u306E\u5DE6\u53F3\u7AEF\
+  \u62E1\u5F35\u306B\u3088\u308B\u6700\u5927\u9078\u629E\u6570"
 ---
 
-客は固定番号の席、着席済み最左の一つ左、最右の一つ右のいずれかを希望する。入場順を選べるとき、着席できる最大人数を求める。
+各要求は固定の整数位置、現在の最左選択位置の一つ左、または最右選択位置の一つ右を指定する。要求順を自由に選べるとき、相異なる位置への最大割当数を求める。
 
 ## API
 

@@ -17,7 +17,7 @@
   {
     "id": "text-least-anagram-avoiding-an-abc-order-as-subsequence",
     "family": "text",
-    "title": "指定順の3文字を部分列に持たない辞書順最小アナグラムを求める",
+    "title": "指定3文字の部分列を禁止した辞書順最小並べ替え",
     "problem": "英小文字の語とabcのある順列Tに対して、Tを部分列として含まない並べ替えのうち辞書順最小の語を求める。",
     "result": "辞書順最小の語",
     "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
@@ -47,7 +47,7 @@
   {
     "id": "text-choose-ranged-digits-absent-as-subsequence",
     "family": "text",
-    "title": "桁ごとの候補範囲から本文に部分列として出ない語を求める",
+    "title": "位置ごとの数字範囲制約を満たして指定本文の部分列でない文字列の構成",
     "problem": "各位置の下限・上限の間の数字を一つずつ選ぶ。できた語が本文の部分列ではないものを一つ求める。",
     "result": "条件を満たす数字列、全候補が現れるならなし",
     "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
@@ -62,8 +62,8 @@
   {
     "id": "text-transfer-two-stack-tops-to-break-equal-neighbors",
     "family": "text",
-    "title": "二つの塔の頂上を移して同色隣接をなくす最少手数を求める",
-    "problem": "二列それぞれで末尾を頂上とする。一方の末尾をもう一方へ移す操作で、両列が各々同字隣接を持たなくなる最少手数を求める。",
+    "title": "二列の末尾要素の相互移動で同字隣接を除く最小移動回数",
+    "problem": "二つの文字列の一方の末尾1文字を他方の末尾に移す。どちらにも隣接する同字がなくなるようにする最小操作回数を求める。",
     "result": "手数と最終左塔の長さ、不可能ならなし",
     "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
     "anchor": "text-transfer-two-stack-tops-to-break-equal-neighbors",
@@ -77,7 +77,7 @@
   {
     "id": "text-mark-one-of-two-mirrored-slots-lexicographically",
     "family": "text",
-    "title": "鏡像の二位置から毎回一方を塗り辞書順最小にする",
+    "title": "指定位置または左右対称位置の一点代入による辞書順最小列",
     "problem": "Bで埋めたM文字の列と位置列を与える。指定位置か左右対称位置をAで上書きする操作を全て実行し、最小の語を求める。",
     "result": "辞書順最小の塗り上がり",
     "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "text-detect-gapped-reembedding-of-queried-factor",
     "family": "text",
-    "title": "区間の語を隙間のある部分列として取り直せるか判定する",
+    "title": "点更新付きの区間文字列の非連続部分列としての再出現判定",
     "problem": "本文の文字更新と半開区間照会を与える。その区間の語を、選んだ隣接添字の間に少なくとも一つ隙間のある部分列として同じ本文から取り直せるか求める。",
     "result": "可能なら移す端点と代替添字の組",
     "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
@@ -137,7 +137,7 @@
   {
     "id": "text-count-core-words-tiling-with-one-neutral-letter",
     "family": "text",
-    "title": "一種類の語片と中立文字だけで全体を覆える語片の種類数を求める",
+    "title": "固定文字と単一パターンの連結になるパターンの個数",
     "problem": "本文と中立文字を与える。同じ非空語片Tを一回以上使い、残りを中立文字一文字ずつにして全文を分割できるTを数える。Tが中立文字一文字そのものの場合は除く。",
     "result": "異なる語片の個数",
     "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",

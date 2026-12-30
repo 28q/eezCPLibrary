@@ -62,11 +62,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SparseAxisSwitchMansion.hpp
 layout: document
-title: "\u5168\u6249\u306E\u958B\u304F\u8EF8\u3092\u5207\u308A\u66FF\u3048\u3089\u308C\
-  \u308B\u5DE8\u5927\u5C4B\u6577\u3092\u6700\u77ED\u3067\u629C\u3051\u308B"
+title: "\u6307\u5B9A\u9802\u70B9\u3067\u79FB\u52D5\u8EF8\u3092\u5207\u308A\u66FF\u3048\
+  \u308B\u5DE8\u5927\u758E\u683C\u5B50\u306E\u6700\u77ED\u8DEF"
 ---
 
-格子内では縦か横の一方にだけ進める。指定した部屋だけで1手使って軸を交換できる。縦移動で左上から出発し右下へ着く最少手数を求める。
+巨大整数格子の移動方向を水平か垂直の一方に制限し、指定セルに限り費用 1 で移動軸を変更できる。垂直移動で左上から出発するとき、右下への最短距離を求める。
 
 ## API
 

@@ -12,14 +12,12 @@ data:
       \u306B\u6B63\u78BA\u306B\u4E38\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/RepeatedPrizeMaximum.hpp
-    title: "\u91CD\u307F\u4ED8\u304D\u62BD\u9078\u3092\u7E70\u308A\u8FD4\u3057\u3066\
-      \u5F97\u308B\u6700\u9AD8\u666F\u54C1\u5024\u306E\u671F\u5F85\u5024\u3092\u6C42\
-      \u3081\u308B"
+    title: "\u540C\u4E00\u96E2\u6563\u5206\u5E03\u306E\u72EC\u7ACB\u8A66\u884C\u3067\
+      \u5F97\u3089\u308C\u308B\u6700\u5927\u5024\u306E\u671F\u5F85\u5024"
   - icon: ':warning:'
     path: daily/algorithm/UniformDiceSumDistribution.hpp
-    title: "\u72EC\u7ACB\u306A\u4E00\u69D8\u30C0\u30A4\u30B9\u306E\u5408\u8A08\u70B9\
-      \u304C\u6307\u5B9A\u7BC4\u56F2\u306B\u5165\u308B\u78BA\u7387\u3092\u6C42\u3081\
-      \u308B"
+    title: "\u72EC\u7ACB\u4E00\u69D8\u6574\u6570\u306E\u548C\u304C\u6307\u5B9A\u533A\
+      \u9593\u306B\u5165\u308B\u78BA\u7387"
   - icon: ':warning:'
     path: tests/multiset_expansion_11.cpp
     title: tests/multiset_expansion_11.cpp

@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoHopRootShortcutCoverage.hpp
 layout: document
-title: "\u5168\u99C5\u3092\u672C\u90E8\u304B\u3089\u4E8C\u8FBA\u4EE5\u5185\u306B\u3059\
-  \u308B\u6700\u5C11\u8FFD\u52A0\u8DEF\u7DDA"
+title: "\u6839\u304B\u3089\u306E\u5168\u9802\u70B9\u8DDD\u96E2\u30922\u4EE5\u4E0B\u306B\
+  \u3059\u308B\u6700\u5C11\u8FBA\u8FFD\u52A0"
 ---
 
 ## 問題

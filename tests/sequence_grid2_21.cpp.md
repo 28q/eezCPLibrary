@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/AllDirectionLabelPaths.hpp
-    title: "\u884C\u5148\u6A19\u8B58\u306E\u5168\u88DC\u5B8C\u3068\u53F3\u4E0B\u7D4C\
-      \u8DEF\u306E\u7D44\u3092\u6570\u3048\u308B"
+    title: "\u53F3\u30FB\u4E0B\u30FB\u4E21\u65B9\u5411\u306E\u672A\u5B9A\u7FA9\u30BB\
+      \u30EB\u306E\u88DC\u5B8C\u3068\u5358\u8ABF\u8DEF\u306E\u7D44\u6570"
   - icon: ':warning:'
     path: daily/algorithm/BitwiseMarginBoard.hpp
     title: "\u884C\u5217\u5225\u306EAND\u30FBOR\u76EE\u6A19\u306B\u4E00\u81F4\u3059\
@@ -35,8 +35,9 @@ data:
       \u540C\u6570\u306E1\u3092\u7F6E\u304F"
   - icon: ':warning:'
     path: daily/algorithm/ToggleDoorMazeRoute.hpp
-    title: "\u30B9\u30A4\u30C3\u30C1\u3067\u5168\u6249\u306E\u958B\u9589\u3092\u53CD\
-      \u8EE2\u3057\u306A\u304C\u3089\u6700\u77ED\u3067\u9032\u3080"
+    title: "\u6307\u5B9A\u30BB\u30EB\u3067\u72B6\u614B\u30D3\u30C3\u30C8\u3092\u53CD\
+      \u8EE2\u3059\u308B\u4E8C\u7A2E\u985E\u306E\u901A\u904E\u6761\u4EF6\u4ED8\u304D\
+      \u683C\u5B50\u6700\u77ED\u8DEF"
   - icon: ':warning:'
     path: daily/algorithm/TwoRowDominoColorings.hpp
     title: "\u6577\u304D\u8A70\u3081\u6E08\u307F\u4E8C\u6BB5\u30C9\u30DF\u30CE\u3092\

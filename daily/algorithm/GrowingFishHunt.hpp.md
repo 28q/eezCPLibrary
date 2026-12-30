@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GrowingFishHunt.hpp
 layout: document
-title: "\u6700\u5BC4\u308A\u306E\u5C0F\u9B5A\u3092\u98DF\u3079\u306A\u304C\u3089\u6210\
-  \u9577\u3059\u308B\u6355\u98DF\u8005\u306E\u7D4C\u8DEF"
+title: "\u73FE\u5728\u5024\u3088\u308A\u5C0F\u3055\u3044\u6700\u5BC4\u308A\u30BB\u30EB\
+  \u306E\u524A\u9664\u3068\u6BB5\u968E\u7684\u306A\u95BE\u5024\u5897\u52A0"
 ---
 
 魚の大きさが記された盤面で、初期サイズ2の捕食者は自分より大きな魚を通れず、小さな魚だけを食べる。最短距離、上の行、左の列の順に次の獲物を選び、現在サイズと同数食べるたびに成長する。停止までの移動時間と捕食順を求める。

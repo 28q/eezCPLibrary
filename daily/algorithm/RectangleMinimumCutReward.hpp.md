@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RectangleMinimumCutReward.hpp
 layout: document
-title: "\u5B8C\u5168\u306B\u5358\u30BB\u30EB\u3078\u5206\u5272\u3059\u308B\u76F4\u7DDA\
-  \u5207\u65AD\u3067\u5F97\u308B\u6700\u5927\u5831\u916C"
+title: "\u30BB\u30EB\u306B\u5206\u5272\u3059\u308B\u30AE\u30ED\u30C1\u30F3\u5207\u65AD\
+  \u306B\u3088\u308B\u6700\u5927\u5831\u916C"
 ---
 
 矩形の整数盤を、各回一枚に水平または垂直の完全な切れ目を入れて二分する。切る直前のその矩形内の最小値を得点として全セルを分離したときの最大得点を求める。

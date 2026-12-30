@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumRingJumpRoadCost.hpp
 layout: document
-title: "\u74B0\u72B6\u8DEF\u7DDA\u306E\u56FA\u5B9A\u5E45\u63A5\u7D9A\u3067\u5168\u99C5\
-  \u3092\u7D50\u3076\u6700\u5C0F\u8CBB\u7528"
+title: "\u5186\u74B0\u7FA4\u4E0A\u306E\u56FA\u5B9A\u5DEE\u8FBA\u306E\u6700\u5C0F\u5168\
+  \u57DF\u6728"
 ---
 
 ## 問題

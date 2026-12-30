@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CampaignSpeakerSwings.hpp
 layout: document
-title: "\u8A2A\u554F\u5730\u306E\u652F\u6301\u7968\u3092\u79FB\u3057\u3066\u65B0\u898F\
-  \u7968\u3082\u52A0\u3048\u3001\u904E\u534A\u5DEE\u3092\u9006\u8EE2\u3059\u308B\u6700\
-  \u5C11\u8A2A\u554F\u6570\u3092\u6C42\u3081\u308B"
+title: "\u8981\u7D20\u9078\u629E\u3067\u4E8C\u7FA4\u306E\u7DCF\u548C\u5DEE\u3092\u53B3\
+  \u5BC6\u306B\u53CD\u8EE2\u3059\u308B\u6700\u5C11\u500B\u6570"
 ---
 
 各地域 $i$ は初め相手に $A_i$ 票を与える。訪問するとそれらが自分に移り、さらに自分に $B_i$ 票入る。 自分の得票を相手より厳密に多くする最少訪問数の訪問先を返す。

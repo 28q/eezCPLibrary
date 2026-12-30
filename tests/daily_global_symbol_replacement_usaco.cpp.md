@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/GlobalSymbolReplacementPlan.hpp
-    title: "\u5168\u51FA\u73FE\u3092\u4E00\u6589\u7F6E\u63DB\u3059\u308B\u6700\u77ED\
-      \u624B\u9806"
+    title: "\u540C\u4E00\u8A18\u53F7\u306E\u5168\u51FA\u73FE\u3092\u4E00\u62EC\u7F6E\
+      \u63DB\u3059\u308B\u6700\u5C0F\u5217\u5909\u63DB\u56DE\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

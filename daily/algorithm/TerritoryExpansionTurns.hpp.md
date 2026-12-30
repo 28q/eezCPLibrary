@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TerritoryExpansionTurns.hpp
 layout: document
-title: "\u5404\u9663\u55B6\u306E\u901F\u5EA6\u3068\u624B\u756A\u306B\u5F93\u3063\u3066\
-  \u7A7A\u304D\u30DE\u30B9\u3092\u5360\u6709\u3059\u308B"
+title: "\u901F\u5EA6\u5236\u7D04\u306E\u3042\u308B\u5DE1\u56DE\u591A\u59CB\u70B9BFS\u306B\
+  \u3088\u308B\u6700\u7D42\u9818\u57DF\u5272\u5F53"
 ---
 
 壁・空きマスと各陣営の初期領土を与える。陣営0,1,…が順に、自陣から自陣と空きが使える経路で速度分以内に届く全空きセルを占有する。これを繰り返した最終領土を求める。

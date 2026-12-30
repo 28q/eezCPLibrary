@@ -72,11 +72,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BudgetRadiusPowerFloor.hpp
 layout: document
-title: "\u5BB9\u91CF\u4ED8\u304D\u306E\u767A\u96FB\u6240\u5897\u8A2D\u3067\u5217\u306E\
-  \u6700\u5C0F\u5F37\u5EA6\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u5730\u70B9\u5225\u4F7F\u7528\u56DE\u6570\u4E0A\u9650\u4ED8\u304D\u534A\u5F84\
+  \ R \u533A\u9593\u52A0\u7B97\u306B\u3088\u308B\u6700\u5C0F\u5024\u306E\u6700\u5927\
+  \u5316"
 ---
 
-初期強度 P と場所別の増設上限が与えられる。増設一回で半径 R の全地点を 1 強め、予算内で最小強度を最大にする。 達成できる最大の下限と場所別増設数。
+初期整数列 P と各位置の加算回数上限が与えられる。加算中心から距離 R 以下の全点へ1を加える操作を予算内で行い、最終列の最小値を最大化する。 達成できる最大の下限と場所別増設数。
 
 ## API
 

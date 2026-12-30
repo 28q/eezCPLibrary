@@ -54,11 +54,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoFrontDeckOptimalPlay.hpp
 layout: document
-title: "\u4E8C\u5C71\u306E\u5148\u982D\u3092\u4EA4\u4E92\u306B\u53D6\u308B\u30B2\u30FC\
-  \u30E0\u306E\u5F97\u70B9\u3068\u624B\u9806\u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u5217\u306E\u5148\u982D\u3092\u4EA4\u4E92\u306B\u524A\u9664\u3059\u308B\
+  \u30B2\u30FC\u30E0\u306E\u6700\u9069\u5F97\u70B9\u30FB\u64CD\u4F5C\u5217"
 ---
 
-整数が上から順に並ぶ二つの山がある。二人が交互に好きな山の先頭を一枚取りその値を得る。すべて取るまで両者が最善を尽くしたときの得点と手順を求める。
+二つの整数列から二人が交互に一方の先頭要素を削除してその値を得る。両列が空になるまで最善に操作した場合の各人の得点と操作列を求める。
 
 ## API
 

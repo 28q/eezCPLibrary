@@ -126,15 +126,15 @@ data:
   verifiedWith: []
 documentation_of: daily/graph/LabeledBoardingRoute.hpp
 layout: document
-title: "\u4E57\u8ECA\u6599\u91D1\u3064\u304D\u30E9\u30D9\u30EB\u4ED8\u304D\u6700\u77ED\
-  \u7D4C\u8DEF (LabeledBoardingRoute)"
+title: "\u8FBA\u30E9\u30D9\u30EB\u4ED8\u304D\u6700\u77ED\u7D4C\u8DEF\uFF08\u9023\u7D9A\
+  \u4F7F\u7528\u306E\u958B\u59CB\u8CBB\u7528\uFF09"
 ---
 
-各辺のラベルと移動費用、各頂点で各ラベルに乗り始める費用、始点と終点が与えられる。同じラベルの辺を続ける間は乗車料金を払い直さず、最小費用の経路を求める。
+ラベル付き有向辺の費用と頂点・ラベルごとの使用開始費用に対し、同じラベルの辺の連続区間では開始費用を一度だけ加える最小費用経路を求める。
 
 ## 問題例
 
-複数の鉄道会社が運行する路線で、同じ会社を使い続ける間は最初の一度だけ料金を払う。初乗りが駅・会社ごとに異なる場合や、特定の駅では乗車できない場合も扱える。[ARC061 E](https://atcoder.jp/contests/arc061/tasks/arc061_c) は初乗り一律の例。
+ラベル付き辺を連続使用する区間ごとに初回だけ開始費用を足す最短路。頂点・ラベルごとに開始可否と費用を指定できる。[ARC061 E](https://atcoder.jp/contests/arc061/tasks/arc061_c) は開始費用が一律の例。
 
 ## API
 

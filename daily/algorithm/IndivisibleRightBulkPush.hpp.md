@@ -70,11 +70,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IndivisibleRightBulkPush.hpp
 layout: document
-title: "\u3042\u308B\u4F4D\u7F6E\u306E\u5168\u91CF\u3092\u307E\u3068\u3081\u3066\u4E00\
-  \u3064\u53F3\u3078\u9001\u308B"
+title: "\u4E00\u70B9\u306E\u5168\u91CF\u306E\u53F3\u96A3\u3078\u306E\u79FB\u9001\u306B\
+  \u3088\u308B\u6700\u5C0F\u5909\u63DB\u56DE\u6570"
 ---
 
-非負列 P のある位置の中身を全部まとめて右隣へ送る操作で Q に一致させる。 最小手数と圧縮した左から右への掃引列。
+非負整数列 P の位置 i の全量を i+1 に加算し、P[i]=0 とする操作で目標列 Q に一致させる最小操作回数を求める。 最小手数と圧縮した左から右への掃引列。
 
 ## API
 

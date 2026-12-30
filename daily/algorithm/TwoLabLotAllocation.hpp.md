@@ -82,9 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoLabLotAllocation.hpp
 layout: document
-title: "\u30ED\u30C3\u30C8\u5225\u306E\u975E\u7DDA\u5F62\u691C\u67FB\u6599\u306E\u4E0B\
-  \u3067\u4E8C\u3064\u306E\u691C\u67FB\u6240\u306E\u6B63\u78BA\u306A\u51E6\u7406\u500B\
-  \u6570\u3092\u6E80\u305F\u3059"
+title: "\u4E8C\u7FA4\u306E\u500B\u6570\u6307\u5B9A\u4ED8\u304D\u30ED\u30C3\u30C8\u5206\
+  \u5272\u306E\u975E\u7DDA\u5F62\u8CBB\u7528\u6700\u5C0F\u5316"
 ---
 
 各現場の検体を二つの検査所に振り分ける。各現場・各検査所では、検体個数ごとの合計検査料が表で与えられる。 第一検査所へちょうど指定個数を送り残りを第二へ送る最小費用と、現場別の個数を返す。

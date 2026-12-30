@@ -90,9 +90,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WholePizzaTasteAllocation.hpp
 layout: document
-title: "\u4E38\u3054\u3068\u3067\u3057\u304B\u767A\u6CE8\u3067\u304D\u306A\u3044\u4E8C\
-  \u7A2E\u985E\u306E\u98DF\u4E8B\u3092\u6700\u5C11\u500B\u6570\u306B\u6291\u3048\u305F\
-  \u4E0A\u3067\u6E80\u8DB3\u5EA6\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E00\u62EC\u30B5\u30A4\u30BA\u5358\u4F4D\u3067\u4E8C\u7A2E\u985E\u306E\u8CC7\
+  \u6E90\u3092\u7528\u610F\u3059\u308B\u6700\u5C11\u500B\u6570\u4E0B\u306E\u7DDA\u5F62\
+  \u5229\u5F97\u6700\u5927\u5316"
 ---
 
 各人に必要な食数と二種類それぞれの一食の価値がある。どちらも一箱 $S$ 食入りで、箱ごとに一種類。各人の割当は種類間で分けられる。 最低箱数を購入する条件での最大価値、種類別箱数と各人の第一種類の割当量を返す。

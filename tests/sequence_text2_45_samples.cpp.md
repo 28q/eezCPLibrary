@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/BracketWalksAndLiteralAssembly.hpp
-    title: "\u62EC\u5F27\u4E0A\u306E\u6B69\u884C\u30FB\u56DE\u8EE2\u4FEE\u5FA9\u3068\
-      \u8907\u6570\u8A9E\u304B\u3089\u306E\u69CB\u6210"
+    title: "\u62EC\u5F27\u5217\u306E\u7D4C\u8DEF\u30FB\u56DE\u8EE2\u5909\u63DB\u30FB\
+      \u8F9E\u66F8\u6587\u5B57\u5217\u9023\u7D50"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DownstreamLeafLoadCap.hpp
 layout: document
-title: "\u4E0B\u6D41\u306E\u7D42\u70B9\u3078\u306E\u5206\u6563\u3067\u6700\u5927\u53CE\
-  \u5BB9\u6570\u3092\u6700\u5C0F\u5316"
+title: "\u9802\u70B9\u91CD\u307F\u3092\u5B50\u5B6B\u8449\u306B\u914D\u5206\u3059\u308B\
+  \u6700\u5927\u8449\u91CD\u307F\u306E\u6700\u5C0F\u5316"
 ---
 
 ## 問題

@@ -138,8 +138,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SequenceOrderProcesses.hpp
 layout: document
-title: "\u6307\u5B9A\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\u30FB\u5411\u304D\u30FB\u5024\
-  \u6761\u4EF6\u3092\u4F7F\u3046\u9806\u5E8F\u64CD\u4F5C10\u7A2E"
+title: "\u6307\u5B9A\u4EA4\u63DB\u5217\u30FB\u63A5\u982D\u8F9E\u53CD\u8EE2\u30FB\u5024\
+  \u6761\u4EF6\u4ED8\u304D\u306E\u9806\u5217\u64CD\u4F5C"
 ---
 
 名前空間 `eez::daily::arrangement`。位置・交換時刻は0始まり。添字付き置換は $[0,N)$ の相異なる整数。入力長上限は $10^8$。
@@ -157,7 +157,7 @@ int main() {
 
 <a id="skip-one-prescribed-swap"></a>
 
-## 既定交換列から1回省いて照合
+## 指定交換列から1操作を省いて二列が一致する全省略位置
 
 交換時刻の列が与えられる。ちょうど1時刻の交換を省くと元列から目標列が得られる省略位置をすべて返す。
 
@@ -167,7 +167,7 @@ int main() {
 
 <a id="recursively-swap-equal-halves"></a>
 
-## 再帰的な二等分の左右交換
+## 再帰的な二等分区間の左右交換による二列の一致
 
 偶数長の部分を半分に分けた分割木の節だけで左右の子を丸ごと交換して、2列を一致させる。
 
@@ -187,7 +187,7 @@ int main() {
 
 <a id="reversort-prescribed-cost"></a>
 
-## Reversort の指定コスト実現
+## 接尾辞最小値までの反転長総和を指定する Reversort の元順列
 
 各 i で未確定接尾辞の最小要素までを反転する Reversort に対し、反転長の和が C となる入力置換を作る。
 
@@ -217,9 +217,9 @@ $N\ge1$。$C$ は $N-1$ 以上 $N(N+1)/2-1$ 以下であることが必要十分
 
 <a id="sort-with-increasing-spare"></a>
 
-## 手持ちより大きい要素との交換で整列
+## 変数 x と x より大きい要素との交換による整列
 
-手持ち x と、それより真に大きい配列要素だけを交換できるとき、元列を非減少に整列する。
+整数列と整数 x に対し、x と x より真に大きい列要素を交換する操作だけで列を非減少に整列する。
 
 `increasing_spare_sort(p,spare)`：可能なら最短の交換位置列。
 
@@ -227,7 +227,7 @@ $N\ge1$。$C$ は $N-1$ 以上 $N(N+1)/2-1$ 以下であることが必要十分
 
 <a id="forced-pop-stack-hitting-time"></a>
 
-## 下降 run 強制反転の到達ラウンド
+## 極大下降連続区間の一斉反転による目標置換への初到達回数
 
 各パスで極大な連続下降部分をすべて同時に逆順にする固定規則に対し、置換が目標に初めて一致する回数を求める。
 

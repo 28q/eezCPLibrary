@@ -6,8 +6,8 @@ data:
     title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
   - icon: ':warning:'
     path: daily/string/PrefixErasureAndScreenPlans.hpp
-    title: "\u5148\u982D\u6D88\u53BB\u30FB\u753B\u9762\u30B3\u30D4\u30FC\u3068\u6587\
-      \u5B57\u5883\u754C\u306E\u7DE8\u96C6"
+    title: "\u5148\u982D\u524A\u9664\u30FB\u5168\u6587\u30B3\u30D4\u30FC\u30FB\u672B\
+      \u5C3E\u8FFD\u52A0\u306B\u3088\u308B\u6587\u5B57\u5217\u5909\u63DB"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

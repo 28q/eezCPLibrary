@@ -125,8 +125,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumDiameterRingRoadRetirement.hpp
 layout: document
-title: "\u4E00\u9589\u8DEF\u7DB2\u304B\u3089\u4E00\u672C\u9053\u8DEF\u3092\u5916\u3057\
-  \u305F\u5F8C\u306E\u76F4\u5F84\u3092\u6700\u5C0F\u5316"
+title: "\u4E00\u9589\u8DEF\u30B0\u30E9\u30D5\u3092\u6728\u306B\u3059\u308B\u4E00\u8FBA\
+  \u524A\u9664\u5F8C\u306E\u6700\u5C0F\u76F4\u5F84"
 ---
 
 ## 問題

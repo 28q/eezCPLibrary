@@ -7,14 +7,12 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/FourCityWorldTour.hpp
-    title: "\u4E92\u3044\u306B\u7570\u306A\u308B\u56DB\u90FD\u5E02\u3092\u9806\u306B\
-      \u7D50\u3076\u6700\u77ED\u8DDD\u96E2\u306E\u5408\u8A08\u3092\u6700\u5927\u306B\
-      \u3059\u308B"
+    title: "\u76F8\u7570\u306A\u308B\u56DB\u9802\u70B9 A,B,C,D \u306E\u4E09\u3064\u306E\
+      \u6700\u77ED\u8DDD\u96E2\u548C\u306E\u6700\u5927\u5024"
   - icon: ':warning:'
     path: daily/algorithm/TwoCappedRouteRoadRetention.hpp
-    title: "\u4E8C\u3064\u306E\u65C5\u7A0B\u306E\u4E0A\u9650\u624B\u6570\u3092\u540C\
-      \u6642\u306B\u4FDD\u3063\u3066\u9053\u8DEF\u3092\u6700\u591A\u5EC3\u6B62\u3059\
-      \u308B"
+    title: "\u4E8C\u7D44\u306E\u8DDD\u96E2\u4E0A\u9650\u3092\u4FDD\u3064\u6700\u5927\
+      \u8FBA\u524A\u9664\u6570"
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_13.cpp
     title: tests/sequence_transport/batch2_13.cpp

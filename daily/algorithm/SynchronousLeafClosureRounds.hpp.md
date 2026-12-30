@@ -73,13 +73,13 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SynchronousLeafClosureRounds.hpp
 layout: document
-title: "\u7AEF\u99C5\u3092\u4E00\u6589\u306B\u5EC3\u6B62\u3059\u308B\u5404\u99C5\u306E\
-  \u6D88\u6EC5\u30E9\u30A6\u30F3\u30C9"
+title: "\u6B21\u65701\u4EE5\u4E0B\u306E\u9802\u70B9\u3092\u540C\u6642\u524A\u9664\u3059\
+  \u308B\u53CD\u5FA9\u306E\u5404\u9802\u70B9\u524A\u9664\u6642\u523B"
 ---
 
 ## 問題
 
-木の次数が 1 以下の駅をラウンドごとに同時に除く。各駅が消える回と、指定回数後の残存駅数を求める。
+木の各反復において残存グラフで次数 1 以下の頂点を全て同時に削除する。各頂点の削除時刻と、指定反復回数後の残存頂点数を求める。 各頂点の削除時刻と、指定回数の反復直後に残る頂点数。
 
 ## API
 

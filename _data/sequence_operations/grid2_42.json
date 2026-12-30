@@ -2,7 +2,7 @@
   {
     "id": "chebyshev-sensor-tiling",
     "family": "grid",
-    "title": "チェビシェフ距離Kのセンサーで格子を覆う最少配置を求める",
+    "title": "チェビシェフ距離 K の球による最少整数格子点被覆",
     "problem": "長方形格子の任意のセルにセンサーを置き、行差・列差がともにK以下のセルを全て覆う。盤全体を覆う最少台数と配置を、盤面を展開せずに求める。",
     "result": "最少台数と、配置中の任意のセンサー位置をO(1)で列挙する計画。",
     "path": "daily/algorithm/ChebyshevSensorTiling.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "occluded-guard-sight",
     "family": "grid",
-    "title": "遮蔽物・他の番人で止まる四方の視線から死角を求める",
+    "title": "障害物で止まる四方向視線の非到達セル",
     "problem": "空きセル、壁、番人を配置した格子を与える。各番人は上下左右を見渡すが、壁か別の番人で停止する。どの方向からも見えない空きセルを数え、各セルの被視方向も返す。",
     "result": "死角の個数と四方向の視線ビット。",
     "path": "daily/algorithm/OccludedGuardSight.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "closed-land-components",
     "family": "grid",
-    "title": "外周に達しない陸地だけの成分・面積・所属をまとめて求める",
+    "title": "外周と非連結な二値四連結成分の面積・所属",
     "problem": "陸と水の二値格子を与える。四近傍の陸だけを使ってどの盤外辺にも達しない陸成分を列挙し、各面積・総セル数・各セルの成分番号を求める。",
     "result": "閉じた島の面積列、総陸セル数、ラベル行列。水と外周連結陸は−1。",
     "path": "daily/algorithm/ClosedLandComponents.hpp",
@@ -108,7 +108,7 @@
   {
     "id": "fence-span-square",
     "family": "grid",
-    "title": "既設の水平・垂直柵を間引いて作れる最大の正方形を求める",
+    "title": "水平・垂直の既存整数境界から等間隔の二対を選ぶ最大正方形",
     "problem": "水平柵の座標集合と垂直柵の座標集合がある。任意の内部柵を撤去でき、残す水平二本と垂直二本を四辺とする最大の正方形を求める。",
     "result": "辺長・下の水平柵と左の垂直柵の座標。作れなければnullopt。",
     "path": "daily/algorithm/FenceSpanSquare.hpp",

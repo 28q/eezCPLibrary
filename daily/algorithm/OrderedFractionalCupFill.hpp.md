@@ -64,10 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedFractionalCupFill.hpp
 layout: document
-title: "\u5BB9\u91CF\u306E\u6C7A\u307E\u3063\u305F\u5404\u5BB9\u5668\u3092\u540C\u3058\
-  \u6BD4\u7387\u4EE5\u4E0A\u6E80\u305F\u3057\u3001\u5927\u304D\u3044\u5BB9\u5668\u306E\
-  \u5272\u5F53\u304C\u5C11\u306A\u304F\u306A\u3089\u306A\u3044\u3088\u3046\u306B\u914D\
-  \u308B"
+title: "\u5BB9\u91CF\u6BD4\u4F8B\u306E\u4E0B\u9650\u3068\u5358\u8ABF\u5272\u5F53\u3092\
+  \u6E80\u305F\u3059\u6307\u5B9A\u7DCF\u548C\u306E\u6574\u6570\u914D\u5206"
 ---
 
 容器の容量、総量、共通の最低充填率 $p/q$ が与えられる。整数量を配り、容量が厳密に大きい容器には、小さい容器以上の量を入れる。 全量を分配する割当を返す。条件を満たさなければ解なし。

@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WeightLimitedBridgeQueue.hpp
 layout: document
-title: "\u8ECA\u5217\u3092\u91CD\u91CF\u5236\u9650\u306E\u6A4B\u306B\u901A\u3059\u6700\
-  \u65E9\u901A\u904E\u6642\u523B"
+title: "\u91CD\u307F\u5BB9\u91CF\u4ED8\u304D FIFO \u4E26\u884C\u51E6\u7406\u306E\u6700\
+  \u65E9\u5B8C\u4E86\u6642\u523B"
 ---
 
 ## 問題

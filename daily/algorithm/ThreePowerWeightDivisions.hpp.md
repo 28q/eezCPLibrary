@@ -68,9 +68,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreePowerWeightDivisions.hpp
 layout: document
-title: "\u540C\u3058\u91CD\u3055\u3092\u5206\u3051\u305A\u306B\u4E09\u968E\u7D1A\u3078\
-  \u5206\u3051\u3001\u5168\u968E\u7D1A\u306E\u4EBA\u6570\u3092\u4E8C\u51AA\u306B\u3059\
-  \u308B\u8FFD\u52A0\u4EBA\u6570\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u540C\u4E00\u5024\u3092\u5206\u5272\u3057\u306A\u3044\u4E09\u7FA4\u5206\u5272\
+  \u3067\u5404\u30B5\u30A4\u30BA\u3092\u4E8C\u51AA\u306B\u3059\u308B\u8FFD\u52A0\u6570\
+  \u6700\u5C0F\u5316"
 ---
 
 重さで整列した参加者を二つの境界で三階級に分ける。同じ重さの人は同じ階級に入り、空の階級も許す。各階級に新しい人を補充し、最終人数を正の二冪にする。 最少追加人数と各階級の元人数・追加人数を返す。

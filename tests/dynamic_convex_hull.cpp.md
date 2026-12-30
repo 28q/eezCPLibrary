@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/geometry/DynamicConvexHull.hpp
-    title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3068\u51F8\u5305\u306E\u9762\
-      \u7A4D\u30FB\u63A5\u7DDA\u30FB\u652F\u6301\u70B9 (DynamicConvexHull)"
+    title: "\u52D5\u7684\u51F8\u5305\u306E\u9762\u7A4D\u30FB\u63A5\u7DDA\u30FB\u652F\
+      \u6301\u70B9\uFF08\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

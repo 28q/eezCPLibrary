@@ -17,7 +17,7 @@
   {
     "id": "text-shortest-two-end-quota",
     "family": "text",
-    "title": "必要な各文字を両端から回収",
+    "title": "各文字の必要個数を満たす最小接頭辞・接尾辞取得数",
     "problem": "列と必要な文字の多重集合に対し、左右の端から最少何文字を取れば必要個数を満たすか求める。",
     "result": "取る接頭辞長と接尾辞長または不可能",
     "path": "daily/string/LocalAlphabetRepairs.hpp",
@@ -32,7 +32,7 @@
   {
     "id": "text-directional-transition-fill",
     "family": "text",
-    "title": "隣接遷移の料金で穴を埋める",
+    "title": "隣接文字の遷移費用の総和を最小化するワイルドカード補完",
     "problem": "C・J・? からなる列と向き別の料金に対し、全ての穴を埋める最小遷移費用を求める。",
     "result": "最小費用と完成列",
     "path": "daily/string/LocalAlphabetRepairs.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-neighbor-letter-caption",
     "family": "text",
-    "title": "各runが3文字以上になる最小コスト置換",
+    "title": "各極大同字連続区間を長さ3以上にする最小文字シフト費用",
     "problem": "英小文字列に対し、アルファベットで隣の文字へ置換し、同じ文字の連続部分を全て長さ3以上にする。",
     "result": "最小コストと同点で辞書順最小の列",
     "path": "daily/string/LocalAlphabetRepairs.hpp",
@@ -92,7 +92,7 @@
   {
     "id": "text-even-parities-one-erase",
     "family": "text",
-    "title": "1削除を許す偶数長の周期2化",
+    "title": "高々1文字削除と一点置換による偶数長周期2の列変換",
     "problem": "英小文字列に対し、高々1回の削除と位置置換で偶数長かつ偶数位置・奇数位置がそれぞれ同字の列にする。",
     "result": "最少操作数・削除位置・両側の文字",
     "path": "daily/string/WordFragmentsAndFilters.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "text-assemble-fixed-length-factors",
     "family": "text",
-    "title": "等長断片を全て用いた文字列復元",
+    "title": "固定長の全部分文字列の多重集合から文字列を復元",
     "problem": "同じ長さの断片の多重集合に対し、連続する窓がその多重集合に一致する列を1つ復元する。",
     "result": "復元列・断片の順序または不可能",
     "path": "daily/string/WordFragmentsAndFilters.hpp",
@@ -122,8 +122,8 @@
   {
     "id": "text-reconstruct-prefix-suffix-bag",
     "family": "text",
-    "title": "接頭辞・接尾辞の混合袋から復元",
-    "problem": "長さ n の語の全ての非空な真接頭辞と真接尾辞を混ぜた断片列に対し、可能な元の語を全て求める。",
+    "title": "全ての真接頭辞・真接尾辞の多重集合から文字列を復元",
+    "problem": "長さ n の文字列の全ての非空真接頭辞・真接尾辞の多重集合が与えられる。多重集合を実現する元文字列を全て求める。",
     "result": "各候補語とP・Sの割当例",
     "path": "daily/string/WordFragmentsAndFilters.hpp",
     "anchor": "text-reconstruct-prefix-suffix-bag",

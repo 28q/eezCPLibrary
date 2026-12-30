@@ -113,8 +113,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForestDegreeRoadCompletion.hpp
 layout: document
-title: "\u65E2\u8A2D\u9053\u8DEF\u3092\u7DAD\u6301\u3057\u3066\u6307\u5B9A\u6B21\u6570\
-  \u306E\u9053\u8DEF\u6728\u3092\u5B8C\u6210\u3059\u308B"
+title: "\u65E2\u5B58\u68EE\u6797\u3092\u6307\u5B9A\u6B21\u6570\u5217\u306E\u6728\u306B\
+  \u88DC\u5B8C\u3059\u308B\u8FBA\u8FFD\u52A0"
 ---
 
 ## 問題

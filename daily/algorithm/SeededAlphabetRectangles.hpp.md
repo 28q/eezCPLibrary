@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SeededAlphabetRectangles.hpp
 layout: document
-title: "\u4E00\u6587\u5B57\u4E00\u500B\u306E\u7A2E\u304B\u3089\u6587\u5B57\u5225\u306E\
-  \u9577\u65B9\u5F62\u9818\u57DF\u3092\u6577\u304D\u8A70\u3081\u308B"
+title: "\u7570\u306A\u308B\u65E2\u5B58\u30E9\u30D9\u30EB\u3092\u542B\u3080\u8EF8\u5E73\
+  \u884C\u9577\u65B9\u5F62\u306E\u6577\u304D\u8A70\u3081"
 ---
 
 互いに異なる英大文字と未記入セルからなる盤で、各文字が元の種を含む一つの軸平行長方形を占めるように全セルを埋める。

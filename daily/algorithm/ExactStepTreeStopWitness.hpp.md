@@ -84,8 +84,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactStepTreeStopWitness.hpp
 layout: document
-title: "\u660E\u793A\u3057\u305F\u6728\u306E\u4E57\u8ECA\u99C5\u304B\u3089\u6307\u5B9A\
-  \u6B69\u6570\u306B\u3042\u308B\u505C\u8ECA\u99C5"
+title: "\u6728\u306E\u5404\u30AF\u30A8\u30EA\u59CB\u70B9\u304B\u3089\u8DDD\u96E2 K\
+  \ \u306E\u9802\u70B9\u306E\u53D6\u5F97"
 ---
 
 ## 問題

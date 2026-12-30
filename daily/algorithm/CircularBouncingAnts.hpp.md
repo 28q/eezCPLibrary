@@ -93,8 +93,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularBouncingAnts.hpp
 layout: document
-title: "\u5186\u5468\u4E0A\u3067\u53CD\u5C04\u3059\u308B\u30A2\u30EA\u306E\u500B\u4F53\
-  \u5225\u4F4D\u7F6E\u3092\u6C42\u3081\u308B"
+title: "\u5186\u74B0\u4E0A\u306E\u7B49\u901F\u70B9\u306E\u885D\u7A81\u53CD\u8EE2\u5F8C\
+  \u306E\u30E9\u30D9\u30EB\u5225\u5EA7\u6A19"
 ---
 
 ## 問題

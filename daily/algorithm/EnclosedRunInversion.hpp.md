@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EnclosedRunInversion.hpp
 layout: document
-title: "\u4E21\u5074\u306B\u56F2\u307E\u308C\u305F\u540C\u8272\u306E\u9023\u3092\u4E38\
-  \u3054\u3068\u53CD\u8EE2\u3059\u308B"
+title: "\u4E21\u7AEF\u306B\u89E6\u308C\u306A\u3044\u6975\u5927\u540C\u5024\u533A\u9593\
+  \u306E\u30D3\u30C3\u30C8\u53CD\u8EE2\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
 二値列で、先頭・末尾に触れない極大な同色区間だけを全反転して目標列にする。 合法な最短区間列。

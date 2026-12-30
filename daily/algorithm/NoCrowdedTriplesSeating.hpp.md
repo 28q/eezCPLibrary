@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NoCrowdedTriplesSeating.hpp
 layout: document
-title: "\u7E26\u6A2A\u306E\u9023\u7D9A3\u5E2D\u3092\u3059\u3079\u3066\u57CB\u3081\u306A\
-  \u3044\u6700\u5927\u7740\u5E2D\u914D\u7F6E"
+title: "\u7E26\u6A2A\u306E\u9023\u7D9A3\u30BB\u30EB\u3092\u540C\u6642\u9078\u629E\u3057\
+  \u306A\u3044\u6700\u5927\u70B9\u96C6\u5408"
 ---
 
 H×Wの座席に対し、横または縦に3つの連続する着席席がない条件での最大人数と、その一例を求める。

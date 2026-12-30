@@ -11,8 +11,8 @@ data:
       \u3059\u308B Heavy-Light \u5206\u89E3"
   - icon: ':warning:'
     path: fast/graph/ForestPortalDistanceIndex.hpp
-    title: "\u5C11\u6570\u306E\u7279\u5225\u9802\u70B9\u3092\u9664\u304F\u3068\u68EE\
-      \u306B\u306A\u308B\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2"
+    title: "\u6307\u5B9A\u9802\u70B9\u96C6\u5408\u3092\u9664\u304F\u3068\u68EE\u306B\
+      \u306A\u308B\u30B0\u30E9\u30D5\u306E\u9802\u70B9\u5BFE\u6700\u77ED\u8DDD\u96E2"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

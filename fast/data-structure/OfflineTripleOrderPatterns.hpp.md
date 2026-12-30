@@ -171,8 +171,8 @@ data:
   verifiedWith: []
 documentation_of: fast/data-structure/OfflineTripleOrderPatterns.hpp
 layout: document
-title: "\u533A\u9593\u5185\u306E3\u6DFB\u5B57\u306E\u5927\u5C0F\u95A2\u4FC2\u3092\
-  6\u901A\u308A\u306B\u6570\u3048\u308B"
+title: "\u533A\u9593\u5185\u306E\u6DFB\u5B57\u4E09\u3064\u7D44\u306E6\u7A2E\u985E\u306E\
+  \u72ED\u7FA9\u5927\u5C0F\u9806\u5E8F\u30D1\u30BF\u30FC\u30F3\u6570"
 ---
 
 ## 問題

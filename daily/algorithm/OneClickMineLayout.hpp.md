@@ -57,8 +57,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneClickMineLayout.hpp
 layout: document
-title: "\u4E00\u5EA6\u306E\u30AF\u30EA\u30C3\u30AF\u3067\u3059\u3079\u3066\u306E\u5B89\
-  \u5168\u30DE\u30B9\u304C\u958B\u304F\u76E4\u3092\u4F5C\u308B"
+title: "\u516B\u8FD1\u508D\u969C\u5BB3\u7269\u6570\u304C0\u306E\u70B9\u304B\u3089\u306E\
+  \u518D\u5E30\u958B\u793A\u3067\u5168\u5B89\u5168\u30BB\u30EB\u3092\u958B\u793A\u3059\
+  \u308B\u4E8C\u5024\u76E4\u69CB\u6210"
 ---
 
 縦横の寸法と地雷数を指定し、8近傍に地雷がないマスの自動展開を使って、1クリックですべての安全マスを表示できる地雷配置を一つ構成する。

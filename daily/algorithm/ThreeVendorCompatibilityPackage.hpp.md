@@ -71,9 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeVendorCompatibilityPackage.hpp
 layout: document
-title: "\u4E09\u90E8\u9580\u304B\u3089\u4E00\u793E\u305A\u3064\u3001\u4E09\u3064\u306E\
-  \u76F8\u4E92\u63D0\u643A\u6761\u4EF6\u3092\u6E80\u305F\u3059\u6700\u5B89\u306E\u7D44\
-  \u3092\u9078\u3076"
+title: "\u4E09\u96C6\u5408\u304B\u3089\u76F8\u4E92\u8A31\u53EF\u6761\u4EF6\u3092\u6E80\
+  \u305F\u3059\u4E09\u3064\u7D44\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 三部門の各業者には料金がある。第一・第二、第二・第三、第三・第一の組ごとに提携可否表が与えられる。 全三対が提携する組で料金合計最小の三社を返す。ないときは解なし、同額なら添字辞書順。

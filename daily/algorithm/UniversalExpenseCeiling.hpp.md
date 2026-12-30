@@ -44,9 +44,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniversalExpenseCeiling.hpp
 layout: document
-title: "\u5404\u4EBA\u306B\u5B9F\u8CBB\u3068\u5171\u901A\u4E0A\u9650\u306E\u5C0F\u3055\
-  \u3044\u65B9\u3092\u652F\u7D66\u3057\u3001\u4E88\u7B97\u5185\u306E\u6700\u5927\u4E0A\
-  \u9650\u3092\u6C42\u3081\u308B"
+title: "\u7DCF\u548C \u03A3 min(a_i,x) \u304C\u4E0A\u9650\u4EE5\u4E0B\u3068\u306A\u308B\
+  \u6700\u5927\u306E x"
 ---
 
 非負の個別交通費 $a_i$ があり、一律の非負整数上限 $x$ を決めて支給額を $\min(a_i,x)$ とする。総支給額が予算以下でなければならない。 最大の有限上限を返し、任意上限で可能なら上限なしを返す。

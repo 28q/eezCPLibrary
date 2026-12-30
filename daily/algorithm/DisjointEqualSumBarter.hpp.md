@@ -52,11 +52,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DisjointEqualSumBarter.hpp
 layout: document
-title: "\u540C\u3058\u5408\u8A08\u4FA1\u5024\u306E\u4E8C\u54C1\u540C\u58EB\u3092\u6DFB\
-  \u5B57\u306E\u91CD\u8907\u306A\u304F\u4EA4\u63DB\u3059\u308B"
+title: "\u548C\u304C\u7B49\u3057\u3044\u56DB\u3064\u306E\u76F8\u7570\u306A\u308B\u6DFB\
+  \u5B57\u306B\u3088\u308B\u4E8C\u30DA\u30A2\u306E\u69CB\u6210"
 ---
 
-整数価値の袋から、互いに共通する添字のない二品組を二つ選ぶ。組の合計価値が等しい場合だけ交換できる。 交換できる四つの異なる元添字の例を返すか、不可能と判定する。
+整数列から共通する添字のない二つの添字対を選び、それぞれの和を一致させる。 条件を満たす四添字を返すか、不可能と判定する。
 
 ## API
 

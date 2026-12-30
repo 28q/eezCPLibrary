@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SharedDoorsForTwo.hpp
 layout: document
-title: "\u4E8C\u4EBA\u304C\u5916\u3078\u51FA\u308B\u305F\u3081\u306B\u4E00\u5EA6\u3060\
-  \u3051\u958B\u3051\u308B\u30C9\u30A2\u306E\u6700\u5C11\u6570"
+title: "\u4E8C\u59CB\u70B9\u304B\u3089\u76E4\u5916\u3078\u306E\u7D4C\u8DEF\u306E\u5171\
+  \u6709\u6709\u6599\u30BB\u30EB\u6570\u6700\u5C0F\u5316"
 ---
 
 壁・廊下・閉じたドアの長方形で、指定した二人の開始セルから盤外に出る。開けたドアは両方の経路で何度でも使える。合計で開けるドアの最少数を求める。

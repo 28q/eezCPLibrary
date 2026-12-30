@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoSheetOverlay.hpp
 layout: document
-title: "\u4E8C\u679A\u306E\u30B7\u30FC\u30C8\u3092\u5E73\u884C\u79FB\u52D5\u3057\u3066\
-  \u76EE\u6A19\u3092\u4F5C\u308B"
+title: "\u4E8C\u3064\u306E\u4E8C\u5024\u884C\u5217\u306E\u5E73\u884C\u79FB\u52D5\u30FB\
+  \u8AD6\u7406\u548C\u306B\u3088\u308B\u76EE\u6A19\u884C\u5217\u306E\u69CB\u6210"
 ---
 
 二枚の二値シートと目標盤面に対し、それぞれのシートを一度ずつ平行移動し、1 の和集合が目標の 1 に厳密に一致する配置を求める。回転・切り取りは不可。

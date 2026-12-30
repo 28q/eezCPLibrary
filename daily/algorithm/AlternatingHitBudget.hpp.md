@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingHitBudget.hpp
 layout: document
-title: "\u4EA4\u4E92\u653B\u6483\u306E\u76F8\u624B\u624B\u756A\u3092\u30B9\u30AD\u30C3\
-  \u30D7\u3057\u3066\u3068\u3069\u3081\u3092\u53D6\u308B"
+title: "\u4EA4\u4E92\u6E1B\u7B97\u306E\u76F8\u624B\u624B\u756A\u7701\u7565\u306B\u3088\
+  \u308B\u6307\u5B9A\u5074\u306E\u6700\u7D42\u6E1B\u7B97\u56DE\u6570\u6700\u5927\u5316"
 ---
 
 各山を独立に、先手が $a$、後手が $b$ ずつ減らす。0 以下になったら終了し、先手が最後なら 1 点。全体で $K$ 回、後手の番を飛ばせる。 獲得できる最大得点を求める。

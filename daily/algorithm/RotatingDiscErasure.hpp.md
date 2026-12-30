@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RotatingDiscErasure.hpp
 layout: document
-title: "\u5186\u76E4\u3092\u56DE\u3057\u3066\u96A3\u63A5\u7B49\u5024\u3092\u6D88\u3057\
-  \u3001\u6D88\u3048\u306A\u3044\u3068\u304D\u5E73\u5747\u3078\u8FD1\u4ED8\u3051\u308B"
+title: "\u884C\u306E\u5FAA\u74B0\u30B7\u30D5\u30C8\u30FB\u96A3\u63A5\u7B49\u5024\u524A\
+  \u9664\u30FB\u5E73\u5747\u3078\u306E\u5358\u4F4D\u66F4\u65B0"
 ---
 
 同じ数の目盛を持つ同心円盤に正整数を書き込む。指定番号の倍数の円盤を回し、円周または半径方向に等しい数で隣接する全セルを同時に消す。対象なしなら残った各値を全体平均に向けて1変化させる。全指示後の状態を求める。

@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BipartiteSingleRoadAdditions.hpp
 layout: document
-title: "\u4E8C\u90E8\u6027\u3092\u4FDD\u3063\u3066\u4E00\u672C\u3060\u3051\u65B0\u8A2D\
-  \u3067\u304D\u308B\u9053\u8DEF\u306E\u672C\u6570"
+title: "\u4E8C\u90E8\u6027\u3092\u4FDD\u3064\u672A\u5B58\u5728\u8FBA\u306E\u8FFD\u52A0\
+  \u6570"
 ---
 
 ## 問題

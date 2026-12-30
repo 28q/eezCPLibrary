@@ -58,11 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LongestHalvingOrderStatistic.hpp
 layout: document
-title: "\u6700\u9577\u306E\u68D2\u3092\u4E8C\u5206\u3059\u308B\u64CD\u4F5C\u306E\u5F8C\
-  \u306E\u9806\u4F4D\u9577\u3092\u6C42\u3081\u308B"
+title: "\u6700\u5927\u5024\u306E\u534A\u52062\u9805\u3078\u306E\u53CD\u5FA9\u7E2E\u7D04\
+  \u5F8C\u306E K \u756A\u76EE\u306E\u5024"
 ---
 
-正の整数長の棒がある。最長の1本を同じ長さの2本に置き換える操作を $K$ 回行った後、長い順で第 $X$ 位の長さを求める。
+正の整数列から最大値 x の1項を x/2 の2項へ置換する。K 回の操作後、大きい順で第 X 位の値を求める。
 
 ## API
 

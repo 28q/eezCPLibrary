@@ -69,8 +69,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeRouteXorPairProfile.hpp
 layout: document
-title: "\u6728\u306E\u8DEF\u7DDA\u30E9\u30D9\u30EB\u306E\u6392\u4ED6\u7684\u8AD6\u7406\
-  \u548C\u3092\u5168\u99C5\u5BFE\u3067\u96C6\u8A08"
+title: "\u6728\u306E\u8FBA XOR \u306E\u5168\u9802\u70B9\u5BFE\u96C6\u8A08"
 ---
 
 ## 問題

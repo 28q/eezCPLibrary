@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StepMatchedBags.hpp
 layout: document
-title: "\u540C\u3058\u5E45\u306E\u5897\u6E1B\u3068\u81EA\u7531\u306A\u4E26\u3079\u66FF\
-  \u3048\u3067\u76EE\u6A19\u5024\u306B\u3059\u308B"
+title: "\u56FA\u5B9A\u5DEE\u306E\u52A0\u6E1B\u7B97\u3068\u81EA\u7531\u306A\u9806\u5E8F\
+  \u5909\u66F4\u306B\u3088\u308B\u591A\u91CD\u96C6\u5408\u5909\u63DB"
 ---
 
 多重集合 $P,Q$ の各個体に、固定の幅 $h$ の加算または減算を繰り返せる。非負範囲を保つ。 到達可能なら最小手数を返す。

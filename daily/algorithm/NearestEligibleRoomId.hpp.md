@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NearestEligibleRoomId.hpp
 layout: document
-title: "\u5FC5\u8981\u9762\u7A4D\u4EE5\u4E0A\u306E\u90E8\u5C4B\u306E\u3046\u3061\u3001\
-  \u5E0C\u671B\u3059\u308B\u756A\u53F7\u306B\u6700\u3082\u8FD1\u3044\u90E8\u5C4B\u756A\
-  \u53F7\u3092\u8FD4\u3059"
+title: "\u5C5E\u6027\u4E0B\u9650\u3092\u6E80\u305F\u3059\u6DFB\u5B57\u306E\u6700\u8FD1\
+  \u508D\u30AF\u30A8\u30EA"
 ---
 
 各部屋には相異なる整数番号と面積がある。各質問で希望番号と必要面積が与えられる。番号の距離が同じときは小さい番号を選ぶ。 質問ごとに条件を満たす最近番号または該当なしかを返す。

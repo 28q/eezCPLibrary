@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NestedCircularOrbits.hpp
 layout: document
-title: "\u5165\u308C\u5B50\u306E\u5186\u8ECC\u9053\u3092\u6301\u3064\u5168\u3066\u306E\
-  \u5929\u4F53\u306E\u4F4D\u7F6E\u3092\u6642\u523B\u3054\u3068\u306B\u6C42\u3081\u308B"
+title: "\u5165\u308C\u5B50\u306E\u5186\u904B\u52D5\u306B\u304A\u3051\u308B\u5404\u70B9\
+  \u306E\u4F4D\u7F6E\u306E\u6642\u523B\u30AF\u30A8\u30EA"
 ---
 
 親の中心を回る子、その子を回る孫、という円軌道の列を与える。時刻0に各半径が正のx方向を向くとき、指定時刻で各天体の絶対座標を求める。

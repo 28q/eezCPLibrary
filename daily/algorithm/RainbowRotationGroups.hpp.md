@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RainbowRotationGroups.hpp
 layout: document
-title: "\u5171\u6709\u3067\u304D\u308B\u8679\u8272\u30D6\u30ED\u30C3\u30AF\u3067\u6700\
-  \u5927\u7FA4\u3092\u6D88\u3057\u76E4\u3092\u56DE\u3059"
+title: "\u5171\u901A\u30E9\u30D9\u30EB\u3092\u8A31\u3059\u6700\u5927\u540C\u5024\u6210\
+  \u5206\u306E\u524A\u9664\u30FB\u5217\u5727\u7E2E\u30FB\u5168\u4F53\u56DE\u8EE2"
 ---
 
 有色・虹色・固定障害・空きの正方盤で、同色と虹色からなる最大の四近傍群を一つ選んで消す。落下、反時計回り90度回転、落下を続け、得点と最終盤面を求める。

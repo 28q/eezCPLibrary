@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RecursiveBurgerLayers.hpp
 layout: document
-title: "\u518D\u5E30\u7684\u306B\u91CD\u306D\u305F\u5C64\u306E\u63A5\u982D\u8F9E\u500B\
-  \u6570\u3068\u6307\u5B9A\u5C64\u306E\u4F4D\u7F6E\u3092\u6C42\u3081\u308B"
+title: "\u518D\u5E30\u6587\u5B57\u5217 B S P S B \u306E\u63A5\u982D\u8F9E\u5185 P\
+  \ \u306E\u500B\u6570\u3068\u9078\u629E\u4F4D\u7F6E"
 ---
 
 レベル 0 は P、次のレベルは B・前レベル・P・前レベル・B の連結とする。先頭 $x$ 層の P の枚数と、第 $k$ 個の P の位置を求める。

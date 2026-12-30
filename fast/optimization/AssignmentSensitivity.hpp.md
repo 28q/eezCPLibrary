@@ -218,8 +218,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-assignment.test.cpp
 documentation_of: fast/optimization/AssignmentSensitivity.hpp
 layout: document
-title: "\u5272\u5F53\u554F\u984C\u306E\u5358\u4E00\u8FBA\u5909\u66F4\u306B\u5BFE\u3059\
-  \u308B\u611F\u5EA6\u5206\u6790"
+title: "\u5272\u5F53\u554F\u984C\u306E\u8FBA\u306E\u5FC5\u9808\u30FB\u7981\u6B62\u30FB\
+  \u8CBB\u7528\u5909\u66F4\u5F8C\u306E\u6700\u9069\u5024"
 ---
 
 固定の最小費用割当に対し、1 本の辺を強制・禁止・費用変更した場合の最適費用を

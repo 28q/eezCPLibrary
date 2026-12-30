@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/io/fastio_safe.hpp
-    title: fastio_safe
+    title: "\u9AD8\u901F\u6574\u6570\u5165\u51FA\u529B\uFF08\u7BC4\u56F2\u30FB\u5F62\
+      \u5F0F\u30C1\u30A7\u30C3\u30AF\u3042\u308A\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

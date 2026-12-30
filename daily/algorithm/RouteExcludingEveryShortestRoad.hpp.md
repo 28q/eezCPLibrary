@@ -120,8 +120,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RouteExcludingEveryShortestRoad.hpp
 layout: document
-title: "\u3069\u306E\u6700\u77ED\u884C\u7A0B\u306E\u9053\u8DEF\u3082\u4F7F\u308F\u306A\
-  \u3044\u6700\u77ED\u8FC2\u56DE\u8DEF"
+title: "\u5168\u6700\u77ED\u8DEF\u306B\u542B\u307E\u308C\u308B\u8FBA\u3092\u9664\u3044\
+  \u305F\u6700\u77ED\u8FC2\u56DE\u8DEF"
 ---
 
 ## 問題

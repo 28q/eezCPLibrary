@@ -80,13 +80,14 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeGateRace.hpp
 layout: document
-title: "\u7AF6\u4E89\u76F8\u624B\u306E\u3044\u308B\u6728\u3067\u4E00\u5EA6\u9650\u308A\
-  \u306E\u30B2\u30FC\u30C8\u5831\u916C\u3092\u5F97\u308B"
+title: "\u6839\u8449\u30D1\u30B9\u3068\u56FA\u5B9A\u7956\u5148\u30D1\u30B9\u306E\u5148\
+  \u7740\u6642\u523B\u306B\u5FDC\u3058\u305F\u9802\u70B9\u5831\u916C\u6700\u5927\u5316"
 ---
 
 ## 問題
 
-主人公は根から葉へ、相手は指定頂点から根へ毎秒1辺進む。各頂点に先着した側が全報酬、同着は半分とし、主人公の最大利益を求める。
+
+木上で一方は根から葉へのパス、もう一方は指定頂点から根へのパスを、それぞれ1時刻に1辺ずつ進む。各頂点の報酬は先着した側が全額、同時到着なら半額を得る。 根から葉へ進む側の最大報酬の2倍 `reward_twice` と実際のパス `path` を返す。
 
 ## API
 

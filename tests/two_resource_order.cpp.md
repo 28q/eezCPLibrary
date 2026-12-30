@@ -11,8 +11,8 @@ data:
       \u9802\u70B9\u88AB\u8986"
   - icon: ':warning:'
     path: fast/optimization/TwoResourceOrder.hpp
-    title: "2\u3064\u306E\u6642\u9593\u8EF8\u3092\u540C\u6642\u306B\u5B88\u308B\u9396\
-      \u3068\u6700\u5C0F\u9396\u88AB\u8986"
+    title: "2\u8EF8\u533A\u9593\u534A\u9806\u5E8F\u306E\u6700\u5927\u91CD\u307F\u9396\
+      \u30FB\u6700\u5C0F\u53CD\u9396\u5206\u5272\u30FB\u6700\u5C0F\u9396\u88AB\u8986"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

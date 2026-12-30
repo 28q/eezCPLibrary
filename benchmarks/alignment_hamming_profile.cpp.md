@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/convolution/ntt998.hpp
-    title: ntt998
+    title: "NTT \u3068\u591A\u9805\u5F0F\u7573\u307F\u8FBC\u307F\uFF08mod 998244353\uFF09"
   - icon: ':warning:'
     path: fast/string/AlignmentHammingProfile.hpp
     title: "\u5168\u4F4D\u7F6E\u306E\u30CF\u30DF\u30F3\u30B0\u8DDD\u96E2\uFF08\u51FA\

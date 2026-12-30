@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PairedBundleQuotients.hpp
 layout: document
-title: "\u5168\u54C1\u3092\u4E8C\u500B\u305A\u3064\u7D44\u306B\u3057\u3066\u3001\u7D44\
-  \u3054\u3068\u306E\u307E\u3068\u3081\u58F2\u308A\u5358\u4F4D\u6570\u306E\u5408\u8A08\
-  \u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u30DA\u30A2\u5206\u5272\u3067\u5404\u7D44\u548C\u306E\u5E8A\u9664\u7B97\u5024\
+  \u306E\u7DCF\u548C\u3092\u6700\u5927\u5316"
 ---
 
 偶数個の非負整数を二個ずつ組にする。各組 $(x,y)$ の販売単位数は $\lfloor(x+y)/K\rfloor$。 全組の合計の最大値と、実現する元添字対を返す。

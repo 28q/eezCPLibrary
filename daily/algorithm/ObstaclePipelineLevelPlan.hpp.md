@@ -77,8 +77,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ObstaclePipelineLevelPlan.hpp
 layout: document
-title: "\u969C\u5BB3\u533A\u9593\u3092\u307E\u305F\u3050\u4E8C\u6BB5\u9AD8\u30D1\u30A4\
-  \u30D7\u30E9\u30A4\u30F3\u306E\u6700\u5C0F\u8CBB\u7528"
+title: "\u7981\u6B62\u4F4D\u7F6E\u3068\u4E8C\u5024\u9AD8\u3055\u9077\u79FB\u306E\u8CBB\
+  \u7528\u4ED8\u304D\u6700\u5C0F\u8CBB\u7528\u5217"
 ---
 
 ## 問題

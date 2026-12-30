@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CappedSubsetTargetProfile.hpp
 layout: document
-title: "\u5024\u3092\u5207\u308A\u8A70\u3081\u308B\u5168\u4E0A\u9650\u306B\u3064\u3044\
-  \u3066\u76EE\u6A19\u90E8\u5206\u96C6\u5408\u548C\u3092\u5224\u5B9A\u3059\u308B"
+title: "\u5168\u4E0A\u9650 x \u306B\u5BFE\u3059\u308B min(A[i],x) \u306E\u90E8\u5206\
+  \u96C6\u5408\u548C\u5224\u5B9A"
 ---
 
 非負整数列の各要素を $\min(A_i,x)$ に置き換える。各 $x=1,\ldots,N$ について部分集合和を $K$ にできるか判定する。

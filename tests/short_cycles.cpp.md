@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/graph/ShortCycles.hpp
-    title: "\u4E09\u89D2\u5F62\u30FB\u56DB\u89D2\u5F62\u306E\u91CD\u307F\u548C\u3068\
-      \u611F\u5EA6"
+    title: "\u4E09\u89D2\u5F62\u30FB\u56DB\u89D2\u5F62\u306E\u8FBA\u91CD\u307F\u7A4D\
+      \u548C\u3068\u8FBA\u3054\u3068\u306E\u5BC4\u4E0E"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

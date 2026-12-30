@@ -89,8 +89,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ZeroFareRoadForDeliveryList.hpp
 layout: document
-title: "\u4E00\u9053\u8DEF\u306E\u7121\u6599\u5316\u3067\u5168\u914D\u9054\u306E\u5408\
-  \u8A08\u8DDD\u96E2\u3092\u6700\u5C0F\u5316"
+title: "\u4E00\u8FBA\u91CD\u307F\u30920\u306B\u3059\u308B\u3053\u3068\u3067\u5168\u6307\
+  \u5B9A\u9802\u70B9\u5BFE\u8DDD\u96E2\u548C\u3092\u6700\u5C0F\u5316"
 ---
 
 ## 問題

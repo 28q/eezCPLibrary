@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThresholdDealerStoppingPolicy.hpp
 layout: document
-title: "\u30C7\u30A3\u30FC\u30E9\u30FC\u306E\u505C\u6B62\u6761\u4EF6\u3068\u30D0\u30FC\
-  \u30B9\u30C8\u4E0A\u9650\u304B\u3089\u6700\u9069\u505C\u6B62\u65B9\u91DD\u3092\u6C42\
-  \u3081\u308B"
+title: "\u4E00\u69D8\u5897\u5206\u306E\u505C\u6B62\u95BE\u5024\u3068\u8D85\u904E\u4E0A\
+  \u9650\u3092\u6301\u3064\u78BA\u7387\u30B2\u30FC\u30E0\u306E\u6700\u9069\u505C\u6B62"
 ---
 
 公平な $D$ 面サイコロの目を加えるゲームで、ディーラーは $L$ 点以上で停止する。自分は $N$ 点超過で負け、そうでなければ相手の超過または自分の厳密な高得点で勝つ。各点数での最大勝率と停止・続行を求める。

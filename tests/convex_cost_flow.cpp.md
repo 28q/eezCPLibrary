@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/optimization/ConvexCostFlow.hpp
-    title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
+    title: "\u96E2\u6563\u51F8\u8CBB\u7528\u306E\u6700\u5C0F\u8CBB\u7528\u6D41"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

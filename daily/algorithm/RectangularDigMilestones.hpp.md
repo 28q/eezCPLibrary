@@ -67,11 +67,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RectangularDigMilestones.hpp
 layout: document
-title: "\u5404\u9577\u65B9\u5F62\u907A\u7269\u304C\u5168\u30DE\u30B9\u767A\u6398\u6E08\
-  \u307F\u306B\u306A\u308B\u6700\u521D\u306E\u6642\u523B"
+title: "\u77E9\u5F62\u5185\u306E\u5168\u30BB\u30EB\u304C\u633F\u5165\u6E08\u307F\u306B\
+  \u306A\u308B\u6700\u65E9\u6642\u523B"
 ---
 
-格子上のセルを順に掘る。多数の長方形それぞれについて、中の全セルが掘られる最初の操作回数を求める。
+整数格子のセルを順に選択済みにする。各指定長方形について、内部の全セルが選択済みになる最初の操作回数を求める。 各矩形の最初の完了時刻または未完了を返す。
 
 ## API
 

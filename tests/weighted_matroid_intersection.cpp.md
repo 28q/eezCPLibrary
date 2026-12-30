@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/optimization/WeightedMatroidIntersection.hpp
-    title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\
-      \u30C9\u4EA4\u5DEE"
+    title: "\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\u30C9\u4EA4\u5DEE\u306E\
+      \u8981\u7D20\u6570\u5225\u6700\u5927\u91CD\u307F"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

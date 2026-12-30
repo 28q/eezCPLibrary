@@ -68,9 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CompatiblePortPurchases.hpp
 layout: document
-title: "\u5C02\u7528\u7AEF\u5B50\u3068\u5171\u7528\u7AEF\u5B50\u3092\u6301\u3064\u8A2D\
-  \u5099\u306B\u3001\u6700\u591A\u6570\u306E\u6A5F\u5668\u3092\u6700\u5C11\u8CBB\u7528\
-  \u3067\u53D6\u308A\u4ED8\u3051\u308B"
+title: "\u4E8C\u7A2E\u985E\u306E\u5C02\u7528\u67A0\u3068\u5171\u901A\u67A0\u3078\u306E\
+  \u6700\u5927\u500B\u6570\u30FB\u6700\u5C0F\u8CBB\u7528\u5272\u5F53"
 ---
 
 各機器は一つの規格の端子を一つ使い、一度だけ買える。規格ごとの専用端子数と、どの規格でも使える共用端子数を与える。 設置台数を最大にし、同じ台数の中で合計代金を最小にする。購入添字と使用する端子種別を返す。

@@ -60,11 +60,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumSubsetWindowCoupons.hpp
 layout: document
-title: "\u7A93\u5185\u306E\u597D\u304D\u306A\u70B9\u3092 1 \u5897\u3084\u3059\u5238\
-  \u3092\u6700\u5C11\u679A\u6570\u9078\u3076"
+title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u4E00\u70B9\u3078\u306E\u5358\u4F4D\u52A0\
+  \u7B97\u3067\u76EE\u6A19\u5217\u3092\u4F5C\u308B\u6700\u5C0F\u533A\u9593\u4F7F\u7528\
+  \u6570"
 ---
 
-一回限りの区間券から必要なものを選び、それぞれの区間で任意の点を 1 増やして目標列を作る。 最少枚数分の元の券 ID。
+使用回数1の指定区間群から一部を選び、各区間に含まれる任意の1点へ1を加える。目標列に一致する選択区間数を最小化する。 最少枚数分の元の券 ID。
 
 ## API
 

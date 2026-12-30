@@ -84,13 +84,14 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SwitchLitRoomAccess.hpp
 layout: document
-title: "\u90E8\u5C4B\u306E\u30B9\u30A4\u30C3\u30C1\u3067\u70B9\u706F\u3057\u3066\u5165\
-  \u308C\u308B\u7BC4\u56F2\u3092\u62E1\u5F35\u3059\u308B"
+title: "\u9802\u70B9\u8A2A\u554F\u306B\u3088\u308B\u8A31\u53EF\u9802\u70B9\u96C6\u5408\
+  \u306E\u8FFD\u52A0\u3092\u4F34\u3046\u5230\u9054\u9589\u5305"
 ---
 
 ## 問題
 
-初期照明、通路、各部屋にある照明スイッチから、調査員が明るい通路先へ入りスイッチを全て入れた後の点灯集合と進入集合を求める。
+
+グラフの通路辺、初期の進入許可頂点、各頂点を訪問したとき許可状態にする頂点集合が与えられる。許可済みの隣接頂点へ進み、その頂点からの許可追加を反復する。 最終許可集合 `lit`、到達集合 `entered`、発見順 `discovery` を返す。
 
 ## API
 

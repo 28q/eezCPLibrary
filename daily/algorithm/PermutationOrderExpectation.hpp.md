@@ -6,8 +6,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -188,7 +188,7 @@ int main() {
 
 <a id="sum-minimum-signed-permutation-inversions-by-fixed-value"></a>
 
-## 位置固定の符号付き置換最小転倒数総和
+## 絶対値 v の位置を固定した符号付き順列の最小転倒数総和
 
 N と位置 K に対し、絶対値が1,…,Nの置換 P の各符号を独立に選べる。各 P の最小転倒数を、P[K] の絶対値 v=1,…,N 別に全置換で合計する。
 

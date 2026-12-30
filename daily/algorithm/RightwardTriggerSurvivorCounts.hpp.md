@@ -52,11 +52,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RightwardTriggerSurvivorCounts.hpp
 layout: document
-title: "\u53F3\u5411\u304D\u8D77\u52D5\u9023\u9396\u304C\u6B8B\u305B\u308B\u914D\u7F6E\
-  \u306E\u500B\u6570"
+title: "\u53F3\u5411\u304D\u534A\u958B\u533A\u9593\u3078\u306E\u518D\u5E30\u524A\u9664\
+  \u5F8C\u306E\u76F8\u7570\u306A\u308B\u6B8B\u5B58\u70B9\u96C6\u5408\u6570"
 ---
 
-異なる座標に置かれた装置について、起動した装置は自身の右の半開区間にある装置も再帰的に起動して消える。任意個の起動後に残る装置集合の種類数を求める。
+相異なる座標を持つ各点に右向きの半開区間を対応させる。一点を削除すると、その区間内の点も再帰的に削除される。任意個の起点を削除した後の相異なる残存点集合数を求める。
 
 ## API
 

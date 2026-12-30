@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForestEdgeSightProfile.hpp
 layout: document
-title: "\u5916\u304B\u3089\u898B\u3048\u308B\u6728\u3068\u56DB\u65B9\u306E\u8996\u8DDD\
-  \u96E2\u306E\u7A4D\u3092\u6C42\u3081\u308B"
+title: "\u884C\u30FB\u5217\u65B9\u5411\u306E\u53EF\u8996\u6027\u3068\u521D\u56DE\u906E\
+  \u853D\u8DDD\u96E2\u306E\u7A4D"
 ---
 
 高さ盤で各木から四方向を見て、初めて自分以上の高さに出会うまでの距離（その木を含む。無ければ外周まで）を調べる。方向のどれかで遮られない木の数と、四距離の積の最大を求める。

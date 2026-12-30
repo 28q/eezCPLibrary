@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeCounterTransferPlan.hpp
 layout: document
-title: "\u6307\u5B9A\u3055\u308C\u305F\u4E8C\u7A2E\u985E\u306E\u5728\u5EAB\u9593\u3067\
-  \u4E00\u3064\u305A\u3064\u878D\u901A\u3059\u308B"
+title: "\u4E09\u5909\u6570\u3067\u6307\u5B9A\u3057\u305F\u4E8C\u5909\u6570\u9593\u3092\
+  \u5358\u4F4D\u79FB\u9001\u3059\u308B\u975E\u8CA0\u6027\u5224\u5B9A"
 ---
 
 非負の在庫 $A,B,C$ がある。各手で二つの異なる種類が指定され、どちらかからもう一方へちょうど1個を移す。 どの途中在庫も負にならずに全手を行えるか判定し、各手の受取側を返す。

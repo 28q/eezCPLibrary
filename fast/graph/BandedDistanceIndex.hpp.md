@@ -192,8 +192,8 @@ data:
   verifiedWith: []
 documentation_of: fast/graph/BandedDistanceIndex.hpp
 layout: document
-title: "\u5E2F\u5E45\u306E\u5C0F\u3055\u3044\u6709\u5411\u30B0\u30E9\u30D5\u306E\u591A\
-  \u70B9\u9593\u6700\u77ED\u8DDD\u96E2"
+title: "\u6709\u754C\u5E2F\u5E45\u306E\u6709\u5411\u30B0\u30E9\u30D5\u306E\u9802\u70B9\
+  \u5BFE\u6700\u77ED\u8DDD\u96E2"
 ---
 
 ## 問題

@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FavoriteLabelHandAllocation.hpp
 layout: document
-title: "\u540C\u3058\u679A\u6570\u306E\u624B\u672D\u306B\u5206\u3051\u3001\u5404\u4EBA\
-  \u306E\u597D\u304D\u306A\u672D\u306E\u679A\u6570\u306B\u5FDC\u3058\u305F\u7DCF\u6E80\
-  \u8DB3\u5EA6\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u7B49\u30B5\u30A4\u30BA\u5206\u5272\u3067\u5404\u7FA4\u306E\u6307\u5B9A\u30E9\
+  \u30D9\u30EB\u6570\u306B\u4F9D\u5B58\u3059\u308B\u8A55\u4FA1\u548C\u6700\u5927\u5316"
 ---
 
 各人が好きなラベルを一つ持つ。全ての札を一人あたり同じ $K$ 枚に分け、好きな札が $j$ 枚なら共通の非減少満足度 $h_j$ を得る。 総満足度の最大値を返す。手札順は区別しない。

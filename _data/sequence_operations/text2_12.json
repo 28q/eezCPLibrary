@@ -2,8 +2,8 @@
   {
     "id": "text-least-cost-palindrome-from-dictionary",
     "family": "text",
-    "title": "繰返し使える語をつないで最安の非空回文を作る",
-    "problem": "非空の辞書語と各使用料金に対し、語を何度使ってもよいとして、1語以上の連結が回文になる最小料金を求める。",
+    "title": "費用付き辞書文字列の任意回連結による最小非空回文費用",
+    "problem": "非空文字列辞書と各要素の使用費用が与えられる。各要素を任意回使用できるとき、1要素以上の連結が回文になる最小費用を求める。",
     "result": "最小料金、作れなければ nullopt",
     "path": "daily/string/WordCatalogAndIntervals.hpp",
     "anchor": "text-least-cost-palindrome-from-dictionary",
@@ -32,7 +32,7 @@
   {
     "id": "text-optimize-local-word-scores",
     "family": "text",
-    "title": "1〜3文字の出現点数を持つ任意長の語を最大化",
+    "title": "長さ1〜3の部分文字列の出現重み和の最大値と非有界判定",
     "problem": "アルファベットと長さ1〜3の各語片の整数点数に対し、作る非空語の全ての語片出現点数の和が有限最大か上限なしかを求める。",
     "result": "有限なら最大点、または上限なし",
     "path": "daily/string/WordCatalogAndIntervals.hpp",
@@ -47,7 +47,7 @@
   {
     "id": "text-increasing-two-factor-cuts",
     "family": "text",
-    "title": "前半より後半が辞書順で大きい切れ目を全て求める",
+    "title": "左が右より辞書順で小さい全切断位置",
     "problem": "語を二つの非空連続片に切ったとき、左片が右片より辞書順で小さい全ての切れ目を求める。",
     "result": "条件を満たす全ての分割位置",
     "path": "daily/string/WordCatalogAndIntervals.hpp",
@@ -77,7 +77,7 @@
   {
     "id": "text-ordered-divisible-decimal-concatenations",
     "family": "text",
-    "title": "順に連結して指定整数の倍数になる異添字対を数える",
+    "title": "連結した十進整数が法で割り切れる相異なる添字対数",
     "problem": "十進表記の列と法に対し、二つの相異なる添字を順に連結した数が法で割り切れる順序対の数を求める。",
     "result": "位置を区別する対数",
     "path": "daily/string/WordCatalogAndIntervals.hpp",
@@ -122,7 +122,7 @@
   {
     "id": "text-forward-or-reverse-bracket-coloring",
     "family": "text",
-    "title": "順読みか逆読みで均衡する最少色数の括弧分け",
+    "title": "正方向または逆方向で正則となる括弧部分列への最小彩色数",
     "problem": "括弧列に対し、各色の部分列が順方向か逆方向の少なくとも一方で均衡するように最少色数で彩色する。",
     "result": "最少色数と各位置の色、または不可能",
     "path": "daily/string/WordCatalogAndIntervals.hpp",
@@ -137,8 +137,8 @@
   {
     "id": "text-equal-half-sum-ticket-concatenations",
     "family": "text",
-    "title": "左右の桁和が等しくなる切符の順序対を数える",
-    "problem": "十進切符の列に対し、2枚を順に連結すると偶数長かつ前半と後半の桁和が等しくなる順序対の数を求める。",
+    "title": "連結すると偶数長かつ前半・後半の桁和が等しい順序付き添字対数",
+    "problem": "十進表記の列に対し、2つの表記を順に連結すると偶数長となり、前半と後半の桁和が等しくなる順序対の個数を求める。",
     "result": "自己対を含む正確な順序対数",
     "path": "daily/string/WordCatalogAndIntervals.hpp",
     "anchor": "text-equal-half-sum-ticket-concatenations",

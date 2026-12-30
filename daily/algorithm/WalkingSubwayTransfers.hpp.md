@@ -83,8 +83,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WalkingSubwayTransfers.hpp
 layout: document
-title: "\u6B69\u884C\u3068\u9AD8\u901F\u306A\u5730\u4E0B\u9244\u3092\u4E57\u308A\u5408\
-  \u308F\u305B\u305F\u6700\u5C11\u65C5\u884C\u6642\u9593"
+title: "\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u8DDD\u96E2\u8FBA\u3068\u9AD8\u901F\u79FB\
+  \u52D5\u8FBA\u306E\u6700\u77ED\u8DEF"
 ---
 
 ## 問題

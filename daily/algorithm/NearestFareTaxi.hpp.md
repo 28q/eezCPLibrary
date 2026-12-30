@@ -70,8 +70,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NearestFareTaxi.hpp
 layout: document
-title: "\u8FD1\u3044\u4E57\u5BA2\u3092\u5EA7\u6A19\u9806\u306B\u9078\u3076\u30BF\u30AF\
-  \u30B7\u30FC\u306E\u71C3\u6599\u3068\u914D\u9054\u9806\u3092\u6C42\u3081\u308B"
+title: "\u6700\u5BC4\u308A\u59CB\u70B9\u3092\u9078\u3076\u6307\u5B9A\u70B9\u5BFE\u8A2A\
+  \u554F\u306E\u6B8B\u91CF\u5236\u7D04\u4ED8\u304D\u30B7\u30DF\u30E5\u30EC\u30FC\u30B7\
+  \u30E7\u30F3"
 ---
 
 壁盤、出発点、燃料と乗客ごとの乗降場所を与える。最短距離、乗車行、乗車列の順で最小の未配達客を選ぶ。移動1辺に燃料1を払い、降車成功時に実車距離の2倍を補給する。

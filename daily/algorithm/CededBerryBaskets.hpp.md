@@ -50,8 +50,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CededBerryBaskets.hpp
 layout: document
-title: "\u679C\u5B9F\u3092\u7C60\u306B\u5206\u3051\u3001\u5927\u304D\u3044\u534A\u5206\
-  \u3092\u8B72\u3063\u305F\u5F8C\u306E\u53CE\u7A6B\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "\u6574\u6570\u3092\u5206\u5272\u3057\u3066\u4E0B\u4F4D\u534A\u6570\u306E\u548C\
+  \u3092\u6700\u5927\u5316\uFF08\u7570\u306A\u308B\u5143\u8981\u7D20\u306F\u6DF7\u5408\
+  \u4E0D\u53EF\uFF09"
 ---
 
 木ごとに果実数がある。偶数 $K$ 個の籠に分け、同じ籠に異なる木の果実は入れない。取り残し・空の籠を許す。 中身の大きい $K/2$ 籠を相手に渡したあとの個数を最大化する。

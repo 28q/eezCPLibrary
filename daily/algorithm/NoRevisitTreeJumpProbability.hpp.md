@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NoRevisitTreeJumpProbability.hpp
 layout: document
-title: "\u623B\u3089\u306A\u3044\u7B49\u78BA\u7387\u8DF3\u8E8D\u306E\u6307\u5B9A\u6642\
-  \u523B\u5230\u9054\u78BA\u7387"
+title: "\u672A\u8A2A\u554F\u96A3\u63A5\u9802\u70B9\u3078\u306E\u4E00\u69D8\u79FB\u52D5\
+  \u306E\u6307\u5B9A\u6642\u523B\u78BA\u7387\uFF08\u6728\uFF09"
 ---
 
 ## 問題

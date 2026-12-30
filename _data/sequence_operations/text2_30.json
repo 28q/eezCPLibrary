@@ -18,7 +18,7 @@
     "id": "text-binary-hole-fill-weighted-ordered-pair-cost",
     "family": "text",
     "title": "01と10の部分列の異なる料金を最小化して空欄を埋める",
-    "problem": "0・1・?の列と01・10の各料金に対し、?を二進文字に置換し、異なる文字の順序付き位置対の総料金を最小化する。",
+    "problem": "0,1,? の文字列と順序対01,10の重みが与えられる。?を0または1に置換し、i<j で文字が異なる添字対の重み和を最小化する。",
     "result": "最少料金と完成語",
     "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
     "anchor": "text-binary-hole-fill-weighted-ordered-pair-cost",
@@ -62,7 +62,7 @@
   {
     "id": "text-flip-all-but-one-fixed-rounds-lex-maximum",
     "family": "text",
-    "title": "毎回1位置だけ除く全反転をちょうど指定回数行って辞書最大にする",
+    "title": "一点以外の全反転をちょうど K 回行った辞書順最大二値列",
     "problem": "二進語と回数 $K$ に対し、毎回1位置を選んでその位置以外を全て反転し、ちょうど $K$ 回後の辞書順最大語を求める。",
     "result": "最大語と各位置を除外する回数",
     "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",
@@ -77,7 +77,7 @@
   {
     "id": "text-replace-to-equal-positive-frequency-in-fixed-length-word",
     "family": "text",
-    "title": "同じ長さを保つ点置換だけで全文の正頻度を平坦にする",
+    "title": "正の各文字頻度を等しくする最小一点置換数",
     "problem": "英小文字列の好きな位置を別の文字に置き換え、現れる全ての文字の出現回数を等しくする最小置換数と語を求める。",
     "result": "最少置換回数・完成語",
     "path": "daily/string/BinaryWordBudgetsAndAssemblies.hpp",

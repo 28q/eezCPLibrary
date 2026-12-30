@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReleasedTitleReadingOrder.hpp
 layout: document
-title: "\u6642\u523B\u4ED8\u304D\u3067\u5897\u3048\u308B\u672C\u3092\u984C\u540D\u9806\
-  \u306B\u8AAD\u307F\u3001\u5404\u518A\u306E\u8AAD\u4E86\u6642\u523B\u3092\u6C42\u3081\
-  \u308B"
+title: "\u5230\u7740\u6642\u523B\u4ED8\u304D\u30BF\u30B9\u30AF\u3092\u8F9E\u66F8\u9806\
+  \u306B\u51E6\u7406\u3059\u308B\u5B8C\u4E86\u6642\u523B\u5217"
 ---
 
 各冊の到着時刻・題名・長さに対して、手が空くと到着済みのうち題名が最小の本を選び、途中で中断しない。 入力順に各冊の読了時刻を返す。同じ題名の本は入力順を優先する。

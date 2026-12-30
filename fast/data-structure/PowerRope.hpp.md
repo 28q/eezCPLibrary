@@ -210,7 +210,8 @@ data:
   - verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
 documentation_of: fast/data-structure/PowerRope.hpp
 layout: document
-title: "\u5727\u7E2E\u30FB\u7E70\u308A\u8FD4\u3057\u53EF\u80FD\u306A\u6C38\u7D9A\u5217"
+title: "\u6C38\u7D9A\u5217\u306E\u9023\u7D50\u30FB\u53CD\u5FA9\u5727\u7E2E\u30FB\u533A\
+  \u9593\u53CD\u8EE2\u30FB\u533A\u9593\u7A4D"
 ---
 
 run や assign は同じ要素の反復を葉 1 個で表し、任意の列の反復も共有したまま保持する。vector からの構築や concat では、隣り合う同じ要素を自動でまとめない（要素の等値比較は不要）。読み出し専用の列を値として返すので、切り貼り・反転・代入後も古い版をそのまま参照できる。

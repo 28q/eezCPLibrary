@@ -84,8 +84,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FewestFullBinaryTreePrunings.hpp
 layout: document
-title: "\u6839\u3092\u9078\u3073\u5B8C\u5168\u4E8C\u5206\u5C90\u3067\u6B8B\u3059\u6700\
-  \u5C11\u9802\u70B9\u524A\u9664"
+title: "\u6839\u3092\u9078\u3073\u5404\u9802\u70B9\u306E\u5B50\u306E\u500B\u6570\u3092\
+  0\u304B2\u306B\u3059\u308B\u6728\u306E\u6700\u5C11\u9802\u70B9\u524A\u9664"
 ---
 
 ## 問題

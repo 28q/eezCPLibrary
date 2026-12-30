@@ -65,11 +65,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SightlineEliminationRounds.hpp
 layout: document
-title: "\u8996\u7DDA\u4E0A\u306E\u96A3\u4EBA\u3068\u306E\u6BD4\u8F03\u3067\u540C\u6642\
-  \u8131\u843D\u3059\u308B\u7AF6\u6280\u306E\u7DCF\u5F97\u70B9"
+title: "\u4E0A\u4E0B\u5DE6\u53F3\u306E\u6700\u5BC4\u308A\u6B8B\u5B58\u30BB\u30EB\u306E\
+  \u5E73\u5747\u672A\u6E80\u3092\u540C\u6642\u524A\u9664\u3059\u308B\u53CD\u5FA9\u306E\
+  \u91CD\u307F\u548C\u7D2F\u8A08"
 ---
 
-正の得点の盤面に対し、上下左右の最寄り生存者の平均より低い参加者を各回同時に脱落させる。誰も脱落しない最終回を含む、生存者の得点和の累計を求める。
+正の整数行列に対し、各残存セルを上下左右それぞれの最寄り残存セルの平均と比較する。平均未満のセルを同時削除し、削除するセルがなくなるまで繰り返す。 削除が生じない最終反復も含む各反復開始時の残存重み和とその総和を求める。
 
 ## API
 

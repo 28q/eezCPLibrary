@@ -51,11 +51,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FruitPurchaseCoveragePlan.hpp
 layout: document
-title: "\u54C1\u756A\u3068\u540C\u6570\u306E\u5F8C\u7D9A\u5546\u54C1\u304C\u7121\u6599\
-  \u306B\u306A\u308B\u8CFC\u5165\u8A08\u753B\u3092\u5FA9\u5143\u3059\u308B"
+title: "\u4F4D\u7F6E i \u306E\u9078\u629E\u3067\u5F8C\u7D9A i \u500B\u307E\u3067\u53D6\
+  \u5F97\u3067\u304D\u308B\u6700\u5C0F\u9078\u629E\u8CBB\u7528"
 ---
 
-一始まりの品番 $i$ の商品を買うと、次に並ぶ $i$ 品まで無料にできる。無料対象もあえて購入できる。全品取得に必要な最小支払いと購入位置を求める。
+各位置 i（1始まり）に選択費用がある。i を選ぶと i 自身と次の i 個までを取得でき、既に取得した点も選択できる。全点を取得する最小選択費用と選択位置を求める。
 
 ## API
 

@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaxClearanceGridRoute.hpp
 layout: document
-title: "\u5371\u967A\u5730\u70B9\u307E\u3067\u306E\u8DDD\u96E2\u306E\u6700\u5C0F\u5024\
-  \u3092\u6700\u5927\u5316\u3057\u305F\u7D4C\u8DEF"
+title: "\u6307\u5B9A\u70B9\u96C6\u5408\u304B\u3089\u306E\u6700\u5C0F\u8DDD\u96E2\u3092\
+  \u6700\u5927\u5316\u3059\u308B\u683C\u5B50\u7D4C\u8DEF"
 ---
 
 危険地点をマークした長方形で、左上から右下まで歩く。経路上から最寄り危険地点までのマンハッタン距離の最小値を最大にし、それを満たす最短の経路を一つ求める。

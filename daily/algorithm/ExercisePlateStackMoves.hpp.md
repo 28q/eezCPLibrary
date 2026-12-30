@@ -58,9 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExercisePlateStackMoves.hpp
 layout: document
-title: "\u9806\u306B\u6307\u5B9A\u3055\u308C\u308B\u30D7\u30EC\u30FC\u30C8\u306E\u591A\
-  \u91CD\u96C6\u5408\u3092\u6700\u5C11\u306E\u7A4D\u307F\u964D\u308D\u3057\u3067\u7528\
-  \u610F\u3059\u308B"
+title: "\u6307\u5B9A\u591A\u91CD\u96C6\u5408\u5217\u3092\u5B9F\u73FE\u3059\u308B\u6700\
+  \u77ED\u30B9\u30BF\u30C3\u30AF push/pop \u5217"
 ---
 
 各運動に必要な種類別プレート枚数が順に与えられる。一本のバーの端に一枚ずつ積み降ろしする。運動時は枚数が一致すれば内側の順番は任意。 空で始まり空で終わる全手順の最少操作回数を求める。

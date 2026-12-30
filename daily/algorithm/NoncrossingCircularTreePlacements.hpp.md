@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NoncrossingCircularTreePlacements.hpp
 layout: document
-title: "\u56FA\u5B9A\u5186\u5468\u5E2D\u306B\u7121\u4EA4\u5DEE\u3067\u6728\u3092\u914D\
-  \u7F6E\u3059\u308B\u901A\u308A\u6570"
+title: "\u5186\u5468\u4E0A\u306B\u8FBA\u4EA4\u5DEE\u306A\u304F\u6728\u3092\u914D\u7F6E\
+  \u3059\u308B\u9806\u5217\u6570"
 ---
 
 ## 問題

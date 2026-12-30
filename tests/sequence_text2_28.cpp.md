@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordMorphismsAndCutProfiles.hpp
-    title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8\
-      \u96C6\u30FB\u5207\u308A\u51FA\u3057\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB"
+    title: "\u4E00\u6589\u6587\u5B57\u7F6E\u63DB\u30FB\u533A\u9593\u5225\u7DE8\u96C6\
+      \u30FB\u5206\u5272\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

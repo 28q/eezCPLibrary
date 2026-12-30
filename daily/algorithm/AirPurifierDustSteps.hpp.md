@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AirPurifierDustSteps.hpp
 layout: document
-title: "\u5FAE\u5875\u3092\u540C\u6642\u62E1\u6563\u3057\u4E0A\u4E0B\u4E8C\u3064\u306E\
-  \u5FAA\u74B0\u8DEF\u3067\u53D6\u308A\u9664\u304F"
+title: "\u683C\u5B50\u4E0A\u306E\u540C\u6642\u8FD1\u508D\u62E1\u6563\u3068\u4E8C\u9589\
+  \u8DEF\u306E\u30B7\u30D5\u30C8\u64CD\u4F5C"
 ---
 
 空気清浄機が左端の連続二段にある。毎秒、各室の微塵の5分の1を通行可能な四近傍の各室へ同時に移し、次いで上室では反時計回り・下室では時計回りの外周循環で微塵を除去する。指定手数後の水準を求める。

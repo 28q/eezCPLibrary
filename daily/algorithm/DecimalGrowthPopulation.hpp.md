@@ -54,11 +54,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DecimalGrowthPopulation.hpp
 layout: document
-title: "\u5341\u9032\u6570\u5B57\u3092\u4E00\u6589\u306B\u80B2\u3066\u5206\u88C2\u5F8C\
-  \u306E\u500B\u6570\u3092\u6C42\u3081\u308B"
+title: "\u6570\u5B57 0\u301C8 \u3092 +1\u30019 \u3092 1,0 \u306B\u7F6E\u63DB\u3059\
+  \u308B\u53CD\u5FA9\u5F8C\u306E\u7DCF\u6841\u6570"
 ---
 
-各世代に全ての数字粒を同時に 1 増やす。0～8 は次の数字一粒へ、9 は 1 と 0 の二粒になる。粒の並びは考えない。 与えられた世代数後の総粒数を剰余で求める。
+十進数字の多重集合に対し、全数字を同時に 0〜8 なら次の数字、9 なら 1 と 0 の二数字へ置き換える。 指定反復回数後の数字の総数を指定法で求める。
 
 ## API
 

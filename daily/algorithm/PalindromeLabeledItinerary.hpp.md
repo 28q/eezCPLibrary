@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PalindromeLabeledItinerary.hpp
 layout: document
-title: "\u8DEF\u7DDA\u306E\u6A19\u8B58\u5217\u304C\u56DE\u6587\u306B\u306A\u308B\u6700\
-  \u77ED\u79FB\u52D5"
+title: "\u8FBA\u30E9\u30D9\u30EB\u5217\u304C\u56DE\u6587\u3068\u306A\u308B\u30B0\u30E9\
+  \u30D5\u6700\u77ED\u8DEF"
 ---
 
 ## 問題

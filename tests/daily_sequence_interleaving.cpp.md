@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/SequenceInterleaving.hpp
-    title: "2\u5217\u306E\u6DF7\u305C\u65B9\u306E\u500B\u6570\u3068\u5207\u308A\u66FF\
-      \u3048\u56DE\u6570"
+    title: "2\u5217\u306E\u9806\u5E8F\u4FDD\u5B58\u30DE\u30FC\u30B8\u3068\u76EE\u6A19\
+      \u5217\u4E00\u81F4\u306E\u500B\u6570\u30FB\u6700\u5C0F\u5207\u66FF\u56DE\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

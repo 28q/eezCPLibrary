@@ -52,8 +52,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TimedBulbGarden.hpp
 layout: document
-title: "\u5B9A\u6642\u306B\u57CB\u3081\u76F4\u3059\u96FB\u7403\u304C\u5341\u5B57\u8FD1\
-  \u508D\u3092\u6D88\u3059\u76E4\u306E\u5DE8\u5927\u6642\u523B\u72B6\u614B"
+title: "\u5468\u671F\u7684\u5168\u88DC\u5B8C\u3068\u904E\u53BB\u8FFD\u52A0\u30BB\u30EB\
+  \u306E\u5341\u5B57\u8FD1\u508D\u524A\u9664\u306B\u3088\u308B\u4E8C\u5024\u76E4\u306E\
+  \u9577\u6642\u9593\u66F4\u65B0"
 ---
 
 時刻1の点灯盤を与える。偶数時刻は空セルに電球を置いてすべて点灯する。各奇数時刻（3以降）に3刻前に置いた電球が、自分自身と4近傍を同時に消灯する。指定時刻の点灯盤を求める。

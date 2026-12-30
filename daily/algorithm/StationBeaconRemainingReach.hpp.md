@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StationBeaconRemainingReach.hpp
 layout: document
-title: "\u500B\u5225\u534A\u5F84\u306E\u4E00\u6589\u901A\u77E5\u304C\u5C4A\u304F\u99C5\
-  \u3068\u6B8B\u308A\u5230\u9054\u529B"
+title: "\u5404\u9802\u70B9\u306E\u534A\u5F84\u4EE5\u5185\u306E\u5230\u9054\u53EF\u80FD\
+  \u6027\u3068\u6700\u5927\u6B8B\u4F59\u8DDD\u96E2"
 ---
 
 ## 問題

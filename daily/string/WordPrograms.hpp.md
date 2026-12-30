@@ -262,15 +262,15 @@ data:
   verifiedWith: []
 documentation_of: daily/string/WordPrograms.hpp
 layout: document
-title: "\u53CD\u5FA9\u8A18\u6CD5\u30FB\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u3068\
-  \u767A\u8A71\u5217\u306E\u56FA\u5B9A\u64CD\u4F5C"
+title: "\u53CD\u5FA9\u8868\u8A18\u30FB\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u5171\
+  \u901A\u5217\u30FB\u30D1\u30BF\u30FC\u30F3\u5206\u5272"
 ---
 
 各節は独立した固定操作。$N=\lvert P\rvert, M=\lvert Q\rvert$。関数は名前空間 `eez::daily` にある。
 
 <a id="text-nested-repeat-encoding"></a>
 
-## 反復ブロックで最短に符号化
+## 連結と同一ブロックの反復表記の最小符号長
 
 英小文字列に対し、文字の連結とブロック反復で最短の表記を求める。
 
@@ -280,9 +280,9 @@ title: "\u53CD\u5FA9\u8A18\u6CD5\u30FB\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9
 
 <a id="text-copied-tape-index"></a>
 
-## テープ全体の反復後の文字
+## 末尾追加と全体複製後の展開文字列での位置照会
 
-文字を追記する命令とテープ全体を複製する命令に対し、展開後の指定位置の文字を求める。
+末尾への一文字追加と現在列全体の末尾への複製を繰り返す操作列が与えられる。展開せずに最終列の指定位置の文字を求める。
 
 - **API:** `copied_tape_byte(commands, k)`。英小文字は追記、2〜9は空でないテープをその倍数にする。位置は1始まりの uint64_t。
 - **根拠:** 長さが $k$ に達するまで記録し、反復を逆にたどるたび元のコピー内の位置に戻す。
@@ -290,7 +290,7 @@ title: "\u53CD\u5FA9\u8A18\u6CD5\u30FB\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9
 
 <a id="text-shortest-common-glob"></a>
 
-## グロブ2個の最短共通展開
+## 2ワイルドカードパターンの最短共通文字列
 
 指定した文字集合と2個のワイルドカードパターンに対し、両方に一致する最短の文字列を求める。
 
@@ -300,9 +300,9 @@ title: "\u53CD\u5FA9\u8A18\u6CD5\u30FB\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9
 
 <a id="text-interleaved-actor-word"></a>
 
-## 固定語を並行して発する最小人数
+## 固定パターンの反復列への分割の最小並列列数
 
-相異なる文字からなる語と発話ログに対し、各人がその語を繰り返してログを作る最少人数を求める。
+相異なる文字からなるパターンと入力文字列に対し、各部分列がパターンの反復になるよう全添字を分割する。必要部分列数の最小値と各添字の所属を求める。
 
 - **API:** `word_actor_schedule(stream,word)`。全員が単語境界で終了する。空語・重複文字の語は invalid_argument。
 - **根拠:** 文字は進行段階を一意に決める。開始時に休止中の人を優先すれば、必要人数は同時進行数の最大になる。
@@ -310,7 +310,7 @@ title: "\u53CD\u5FA9\u8A18\u6CD5\u30FB\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9
 
 <a id="text-insert-for-universality"></a>
 
-## 全長k語を部分列として含める挿入
+## 全長 k の文字列を部分列として含む最小挿入数
 
 有限アルファベット上の列に対し、長さ k の全語を部分列として含むようにする最少挿入を求める。
 

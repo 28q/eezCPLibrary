@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TransparentDotFolds.hpp
 layout: document
-title: "\u6307\u5B9A\u306E\u6298\u7DDA\u3067\u900F\u660E\u306A\u70B9\u7FA4\u3092\u6298\
-  \u308A\u91CD\u306D\u308B"
+title: "\u5EA7\u6A19\u306E\u6307\u5B9A\u8EF8\u53CD\u5C04\u3068\u91CD\u8907\u70B9\u306E\
+  \u7D71\u5408"
 ---
 
 整数格子上の点集合と縦・横の折線列に対し、各折線より大きい座標側を鏡映して点を重ねる。折線上は保持し、重なる点は一つになる。

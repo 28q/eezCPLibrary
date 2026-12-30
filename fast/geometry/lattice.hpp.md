@@ -1266,7 +1266,8 @@ data:
   verifiedWith: []
 documentation_of: fast/geometry/lattice.hpp
 layout: document
-title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
+title: "\u4E0D\u7B49\u5F0F\u3092\u6E80\u305F\u3059\u683C\u5B50\u70B9\u306E\u500B\u6570\
+  \u30FB\u5EA7\u6A19\u548C"
 ---
 
 <!-- eez:problem-statement -->

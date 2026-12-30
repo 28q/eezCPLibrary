@@ -79,8 +79,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RepeatedPatrolUnitSquares.hpp
 layout: document
-title: "\u540C\u3058\u6563\u6B69\u3092 K \u65E5\u7D9A\u3051\u3066\u56DB\u9802\u70B9\
-  \u3092\u901A\u3063\u305F\u5358\u4F4D\u533A\u753B\u3092\u6570\u3048\u308B"
+title: "\u540C\u4E00\u79FB\u52D5\u5217\u3092 K \u56DE\u9023\u7D50\u3057\u305F\u8ECC\
+  \u8DE1\u304C\u5168\u9802\u70B9\u3092\u8986\u3046\u5358\u4F4D\u6B63\u65B9\u5F62\u6570"
 ---
 
 東西南北の移動列を K 回、前の終点から続ける。始点を含めて訪れた点で四頂点が全て覆われる単位正方形を、重複なく数える。

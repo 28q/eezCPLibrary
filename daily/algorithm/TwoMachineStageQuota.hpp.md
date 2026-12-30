@@ -56,9 +56,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoMachineStageQuota.hpp
 layout: document
-title: "\u5404\u5DE5\u7A0B\u306B\u4E8C\u6A5F\u7A2E\u304B\u3089\u8A2D\u5099\u3092\u8CB7\
-  \u3044\u3001\u6700\u3082\u9045\u3044\u5DE5\u7A0B\u306E\u80FD\u529B\u3092\u6700\u5927\
-  \u5316\u3059\u308B"
+title: "\u4E88\u7B97\u5185\u3067\u5404\u7FA4\u306E\u9078\u629E\u80FD\u529B\u548C\u306E\
+  \u6700\u5C0F\u5024\u3092\u6700\u5927\u5316\uFF08\u4E8C\u7A2E\u985E\u305A\u3064\u9078\
+  \u629E\u53EF\uFF09"
 ---
 
 各工程には能力と価格の違う二機種の設備があり、いずれも何台でも導入できる。工程の能力はその工程に買った設備能力の和。 全工程を通す共通処理能力の予算内での最大値を求める。

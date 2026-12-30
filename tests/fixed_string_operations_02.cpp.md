@@ -7,8 +7,8 @@ data:
       \u5B57\u524A\u9664\u30FB\u7F6E\u63DB"
   - icon: ':warning:'
     path: daily/string/FixedWordBuildAndRewrite.hpp
-    title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
-      \u5FA9\u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
+    title: "\u5168\u6587\u8907\u88FD\u30FB\u6587\u5B57\u4E00\u6589\u5897\u52A0\u30FB\
+      \u524A\u9664\u30ED\u30B0\u5FA9\u5143"
   - icon: ':heavy_check_mark:'
     path: daily/string/MultiStringCommonSubstring.hpp
     title: "K \u672C\u4EE5\u4E0A\u306E\u6587\u5B57\u5217\u306B\u5171\u901A\u3059\u308B\

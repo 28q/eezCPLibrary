@@ -7,8 +7,8 @@ data:
     title: benchmarks/fps_analytic998.cpp
   - icon: ':warning:'
     path: daily/fps/BivariateRational.hpp
-    title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\u884C\
-      \u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
+    title: "\u4E8C\u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u6B21\
+      \u6570\u56FA\u5B9A\u30FB\u4FC2\u6570\u62BD\u51FA"
   - icon: ':heavy_check_mark:'
     path: daily/fps/BivariateSeriesInverse.hpp
     title: "2 \u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143"
@@ -136,8 +136,9 @@ data:
       \u30B9\u30EC\u30C3\u30C8\u306E\u6570\u3048\u4E0A\u3052"
   - icon: ':heavy_check_mark:'
     path: daily/math/PartialBellPolynomials.hpp
-    title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C\
-      \u3042\u308B\u96C6\u5408\u5206\u5272"
+    title: "\u90E8\u5206 Bell \u591A\u9805\u5F0F\uFF08\u30D6\u30ED\u30C3\u30AF\u6570\
+      \u30FB\u30B5\u30A4\u30BA\u5225\u91CD\u307F\u4ED8\u304D\u96C6\u5408\u5206\u5272\
+      \uFF09"
   - icon: ':warning:'
     path: tests/daily_bivariate_series_inverse.cpp
     title: tests/daily_bivariate_series_inverse.cpp

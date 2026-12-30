@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StraightArchipelagoSpanning.hpp
 layout: document
-title: "\u5168\u3066\u306E\u5CF6\u3092\u9577\u3055\u4E8C\u4EE5\u4E0A\u306E\u76F4\u7DDA\
-  \u6A4B\u3067\u6700\u5C0F\u7DCF\u8DDD\u96E2\u306B\u7D50\u3076"
+title: "\u56DB\u9023\u7D50\u6210\u5206\u9593\u306E\u9577\u30552\u4EE5\u4E0A\u306E\u76F4\
+  \u7DDA\u8FBA\u306B\u3088\u308B\u6700\u5C0F\u5168\u57DF\u6728"
 ---
 
 陸の四連結成分を島とする。橋は同じ行か列の二島間の海だけをまっすぐ通り、少なくとも2マスの海を渡る。交差地点で乗り換えない条件で全島を結ぶ橋の最少総長と実際の橋を求める。

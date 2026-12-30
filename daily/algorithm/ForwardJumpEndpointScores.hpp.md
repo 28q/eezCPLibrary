@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForwardJumpEndpointScores.hpp
 layout: document
-title: "\u8DDD\u96E2\u306B\u51FA\u767A\u70B9\u307E\u305F\u306F\u5230\u7740\u70B9\u306E\
-  \u5024\u3092\u639B\u3051\u305F\u524D\u9032\u5F97\u70B9\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u5897\u52A0\u3059\u308B\u6DFB\u5B57\u5217\u306E\u8DDD\u96E2\xD7\u51FA\u767A\
+  \u5024\u307E\u305F\u306F\u5230\u7740\u5024\u306E\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 列の先頭から末尾まで添字を狭義増加に選び、各ジャンプの距離に出発点の値を掛ける。最大合計と、そのジャンプ列を求める。到着点基準も選べる。

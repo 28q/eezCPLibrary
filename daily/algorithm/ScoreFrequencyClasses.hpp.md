@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ScoreFrequencyClasses.hpp
 layout: document
-title: "\u500B\u5225\u52A0\u70B9\u306E\u305F\u3073\u306B\u5B58\u5728\u3059\u308B\u5F97\
-  \u70B9\u306E\u7A2E\u985E\u6570\u3092\u6C42\u3081\u308B"
+title: "\u70B9\u52A0\u7B97\u5F8C\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570\u3068\
+  \u6307\u5B9A\u5024\u306E\u983B\u5EA6"
 ---
 
 同点から開始する各選手に対し、指定した一人の点数を符号付きで更新する。 各更新直後の異なる得点の種類数と、指定得点の人数を返す。

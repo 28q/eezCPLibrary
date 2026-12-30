@@ -44,9 +44,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ShynessThresholdInvitations.hpp
 layout: document
-title: "\u65E2\u306B\u7ACB\u3063\u305F\u4EBA\u6570\u304C\u95BE\u5024\u306B\u9054\u3059\
-  \u308B\u3068\u7ACB\u3064\u89B3\u5BA2\u3092\u5168\u54E1\u7ACB\u305F\u305B\u308B\u6700\
-  \u5C11\u306E\u62DB\u5F85\u4EBA\u6570\u3092\u6C42\u3081\u308B"
+title: "\u73FE\u5728\u306E\u9078\u629E\u6570\u4EE5\u4E0B\u306E\u95BE\u5024\u3092\u6301\
+  \u3064\u8981\u7D20\u306E\u53CD\u5FA9\u8FFD\u52A0\u306B\u5FC5\u8981\u306A\u521D\u671F\
+  \u500B\u6570"
 ---
 
 閾値 $i$ の観客は、既に立った人が $i$ 人以上になった時だけ立つ。各閾値の人数が与えられ、常に最初から立てる補助客を追加できる。 全観客が立つために必要な補助客の最少人数を返す。

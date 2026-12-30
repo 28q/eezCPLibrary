@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SynchronizedHalfPeriod.hpp
 layout: document
-title: "\u958B\u59CB\u6642\u523B\u304C\u7570\u306A\u308B\u540C\u5468\u671F\u306E\u70B9\
-  \u706F\u5668\u3059\u3079\u3066\u304C\u30AA\u30F3\u306B\u306A\u308B\u6700\u521D\u306E\
-  \u533A\u9593\u3092\u6C42\u3081\u308B"
+title: "\u958B\u59CB\u6642\u523B\u306E\u7570\u306A\u308B\u5468\u671F 2K \u306E\u534A\
+  \u5468\u671F\u533A\u9593\u306E\u5171\u901A\u6700\u65E9\u6642\u523B"
 ---
 
 各装置は指定された整数時刻に点灯し、その後は $K$ 時刻オン、$K$ 時刻オフを繰り返す。全装置設置後の整数時刻を考える。 全装置が点灯する最初の閉区間を返す、存在しなければ解なし。

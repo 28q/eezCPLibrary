@@ -55,9 +55,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PaintedSkylineBoundaryScore.hpp
 layout: document
-title: "\u5404\u5217\u306E\u4E0A\u7AEF\u304B\u3089\u9ED2\u304F\u5857\u308A\u3001\u9ED2\
-  \u306E\u6A2A\u96A3\u306B\u3042\u308B\u767D\u30DE\u30B9\u306E\u5F97\u70B9\u3092\u6700\
-  \u5927\u5316\u3059\u308B"
+title: "\u5217\u3054\u3068\u306E\u63A5\u982D\u8F9E\u9ED2\u5857\u308A\u306B\u3088\u308B\
+  \u9ED2\u30BB\u30EB\u6A2A\u96A3\u306E\u767D\u30BB\u30EB\u91CD\u307F\u548C\u6700\u5927\
+  \u5316"
 ---
 
 列ごとに上から連続する任意の個数のセルを黒にする。左右の少なくとも一方に黒がある白セルの重みを一度ずつ合計するときの最大得点を求める。

@@ -42,9 +42,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GreedyJewelStallPrices.hpp
 layout: document
-title: "\u5404\u5E97\u3067\u8CB7\u3048\u308B\u3060\u3051\u8CB7\u3046\u4EBA\u306E\u7DCF\
-  \u8CFC\u5165\u6570\u3092\u3001\u4E8C\u5E97\u4EE5\u5185\u306E\u4FA1\u683C\u8A2D\u5B9A\
-  \u3067\u6307\u5B9A\u3059\u308B"
+title: "\u4E8C\u3064\u4EE5\u4E0B\u306E\u56FA\u5B9A\u5358\u4FA1\u3092\u9078\u3073\u8CAA\
+  \u6B32\u8CFC\u5165\u306E\u7DCF\u6570\u3092\u6307\u5B9A\u5024\u306B\u3059\u308B\u69CB\
+  \u6210"
 ---
 
 予算 $N$ の客は、各店でその価格の品を買えるだけ買い、残金を持って次に進む。各店は正の整数価格で在庫無制限。 最終購入数を $K$ にする価格列を二店以内で返す。どんな店数でも不可能なら解なし。

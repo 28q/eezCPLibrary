@@ -56,8 +56,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RunwayRampLines.hpp
 layout: document
-title: "\u9AD8\u3055\u306E\u6BB5\u5DEE\u306B\u9577\u3055\u4E00\u5B9A\u306E\u659C\u9762\
-  \u3092\u91CD\u306D\u305A\u7F6E\u3051\u308B\u884C\u30FB\u5217"
+title: "\u96A3\u63A5\u5DEE \xB11 \u306E\u6BB5\u5DEE\u3054\u3068\u306B\u9577\u3055\
+  \ L \u306E\u5E73\u5766\u533A\u9593\u3092\u5272\u308A\u5F53\u3066\u308B\u884C\u30FB\
+  \u5217"
 ---
 
 高さの整数盤と斜面長 L に対し、各行・列を一端から他端へ移動可能にできるか求める。高さ差1の段では低い側に L セルの平坦地が必要で、斜面同士は一セルも共有できない。

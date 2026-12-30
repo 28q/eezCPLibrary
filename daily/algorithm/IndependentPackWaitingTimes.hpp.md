@@ -55,12 +55,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IndependentPackWaitingTimes.hpp
 layout: document
-title: "\u72EC\u7ACB\u306A\u30AB\u30FC\u30C9\u3092\u542B\u3080\u30D1\u30C3\u30AF\u304B\
-  \u3089\u5FC5\u8981\u679A\u6570\u3092\u5F15\u304F\u307E\u3067\u306E\u671F\u5F85\u500B\
-  \u6570"
+title: "\u72EC\u7ACB\u30D9\u30EB\u30CC\u30FC\u30A4\u8A66\u884C\u306E\u7D44\u3092\u53CD\
+  \u5FA9\u3057\u3066\u7D2F\u7A4D\u6210\u529F\u6570\u306B\u9054\u3059\u308B\u671F\u5F85\
+  \u56DE\u6570"
 ---
 
-各カードが当たりである確率が与えられる。同じ構成のパックを何度も開け、当たりの累計が $1,\ldots,T$ 枚に達するまでの期待開封数を求める。
+独立ベルヌーイ試行の確率列が与えられる。全試行の組を独立に繰り返し、累積成功数が1,…,Tに初めて達するまでの試行組数の期待値を求める。
 
 ## API
 

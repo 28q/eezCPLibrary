@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreePathsWithOneInspectionStop.hpp
 layout: document
-title: "\u691C\u67FB\u99C5\u3092\u3061\u3087\u3046\u3069\u4E00\u3064\u901A\u308B\u6728\
-  \u306E\u99C5\u5BFE\u6570"
+title: "\u6307\u5B9A\u9802\u70B9\u3092\u3061\u3087\u3046\u3069\u4E00\u3064\u542B\u3080\
+  \u6728\u306E\u9802\u70B9\u5BFE\u6570"
 ---
 
 ## 問題

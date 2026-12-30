@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LineShortcutDistanceHistogram.hpp
 layout: document
-title: "\u4E00\u672C\u9053\u306B\u8FD1\u9053\u3092\u4E00\u672C\u52A0\u3048\u305F\u5168\
-  \u99C5\u5BFE\u306E\u8DDD\u96E2\u5206\u5E03"
+title: "\u30D1\u30B9\u30B0\u30E9\u30D5\u306B\u4E00\u8FBA\u8FFD\u52A0\u5F8C\u306E\u5168\
+  \u9802\u70B9\u5BFE\u8DDD\u96E2\u5206\u5E03"
 ---
 
 ## 問題

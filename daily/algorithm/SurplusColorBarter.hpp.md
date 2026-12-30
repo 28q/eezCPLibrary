@@ -58,8 +58,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SurplusColorBarter.hpp
 layout: document
-title: "\u540C\u8272 H \u500B\u3092\u5225\u8272 1 \u500B\u3068\u4EA4\u63DB\u3057\u3066\
-  \u6CE8\u6587\u3092\u6E80\u305F\u3059"
+title: "H \u500B\u306E\u540C\u30E9\u30D9\u30EB\u3092\u4ED6\u30E9\u30D9\u30EB1\u500B\
+  \u306B\u4EA4\u63DB\u3059\u308B\u6307\u5B9A\u983B\u5EA6\u9054\u6210\u306E\u6700\u5C11\
+  \u56DE\u6570"
 ---
 
 色別の在庫と最低必要数が与えられる。任意の 1 色の品 $H$ 個を消費し、別の 1 色の品 1 個を得る。余りは許す。 可能なら最少交換回数を求める。

@@ -145,7 +145,8 @@ data:
   - verify/verify-yosupo-fps/yosupo-multivariate-convolution.test.cpp
 documentation_of: fast/fps/BoxSeries.hpp
 layout: document
-title: "\u7BB1\u578B\u6253\u3061\u5207\u308A\u591A\u5909\u6570\u7D1A\u6570"
+title: "\u591A\u5909\u6570 FPS \u306E\u5909\u6570\u5225\u6253\u3061\u5207\u308A\u4ED8\
+  \u304D\u7A4D\u30FB\u9006\u5143\u30FB\u8EE2\u7F6E"
 ---
 
 $$x_i^{d_i}=0$$ とする箱型の打ち切り環で、積・積写像の転置・逆元を求める。次数の総和ではなく、軸ごとに上限を指定する。係数は最初の軸が最速の混合基数順に並ぶ。

@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StackedPieceMassAudit.hpp
 layout: document
-title: "\u6A39\u72B6\u306B\u7A4D\u3093\u3060\u30D4\u30FC\u30B9\u306E\u7D2F\u7A4D\u91CD\
-  \u5FC3\u304C\u652F\u6301\u7AEF\u306E\u5185\u5074\u304B\u3092\u691C\u7B97\u3059\u308B"
+title: "\u6728\u4E0A\u306E\u90E8\u5206\u6728\u91CD\u5FC3\u304C\u652F\u6301\u533A\u9593\
+  \u5185\u306B\u3042\u308B\u304B\u306E\u691C\u8A3C"
 ---
 
 同記号の四連結成分を一つの等密度格子ピースとする。各ピースが地面か単一の親に支えられる盤で、各部分木の水平重心が支持幅の厳密な内側にあるか求める。

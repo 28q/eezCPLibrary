@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/optimization/ParametricClosure.hpp
-    title: "\u30D1\u30E9\u30E1\u30C8\u30EA\u30C3\u30AF\u6700\u5927\u9589\u5305\u3068\
-      \u9078\u629E\u306E\u95BE\u5024"
+    title: "\u30D1\u30E9\u30E1\u30FC\u30BF\u4ED8\u304D\u6700\u5927\u91CD\u307F\u9589\
+      \u96C6\u5408\u306E\u5404\u9802\u70B9\u306E\u95BE\u5024"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

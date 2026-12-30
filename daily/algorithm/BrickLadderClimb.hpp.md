@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BrickLadderClimb.hpp
 layout: document
-title: "\u30EC\u30F3\u30AC\u3068\u306F\u3057\u3054\u3067\u5230\u9054\u3067\u304D\u308B\
-  \u6700\u9060\u306E\u5EFA\u7269"
+title: "\u4E0A\u6607\u5DEE\u5206\u548C\u306E\u4E88\u7B97\u3068\u514D\u9664\u500B\u6570\
+  \u4E0A\u9650\u4ED8\u304D\u6700\u9060\u5230\u9054\u4F4D\u7F6E"
 ---
 
 ## 問題

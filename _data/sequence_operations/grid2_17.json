@@ -2,7 +2,7 @@
   {
     "id": "colored-hopscotch-paths",
     "family": "grid",
-    "title": "色を変えて右下へ跳ぶ経路の総数",
+    "title": "行・列がともに増加し隣接値が異なる格子経路数",
     "problem": "色付き格子で行・列がともに大きく色が異なるマスへ跳ぶとき、左上から右下へ至る跳び方の数を求める。",
     "result": "正の指定法での経路数。",
     "path": "daily/algorithm/ColoredHopscotchPaths.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "inverted-gravity-rescue",
     "family": "grid",
-    "title": "足場で重力を反転し目的地を通過する",
+    "title": "垂直移動を強制する格子で指定セルを通る最少方向反転数",
     "problem": "壁付き格子を下向きの重力で開始する。落下中は落ち続け、支えがあるときだけ横移動または重力反転を行える。目的地を通る最少反転数を求める。",
     "result": "反転数。盤外へ落ちるしかなければ −1。",
     "path": "daily/algorithm/InvertedGravityRescue.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "expanding-robot-footprint",
     "family": "grid",
-    "title": "周期ごとに四方へ広がるロボット群の到達領域",
+    "title": "周期的な十字近傍増殖と共通方向移動で占有可能な全セル",
     "problem": "岩壁に囲まれた盤で一つの開始点を選び、全機を同じ方向に動かす。移動を一定回数繰り返すたびに各機の四方にも新たな機体が現れる。岩と衝突せずに機体が占めうる全マスを求める。",
     "result": "到達可能マスを1で示す盤。",
     "path": "daily/algorithm/ExpandingRobotFootprint.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "routed-border-herd",
     "family": "grid",
-    "title": "東南の標識を反転した後の出口料金の総和",
+    "title": "右・下の機能グラフの一点反転と出口重みの全始点総和",
     "problem": "各マスに1頭ずついる長方形の盤で、全員が各マスの東・南の標識に従い、出口別の料金を払う。一点の標識を反転するたびに全員の合計料金を求める。",
     "result": "初期値と動的な出口料金総和。",
     "path": "daily/algorithm/RoutedBorderHerd.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "carved-cube-lines",
     "family": "grid",
-    "title": "立方体を彫って棒が通る軸平行の穴を数える",
+    "title": "三次元格子の点削除と軸平行の全長直線の個数",
     "problem": "一辺 N の立方体から単位立方体を順に取り除く。各手の後、長さ N の直線状の棒を入れられる軸平行の位置の数を求める。",
     "result": "各削除後の貫通穴の総数。",
     "path": "daily/algorithm/CarvedCubeLines.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "two-row-toggle-corridor",
     "family": "grid",
-    "title": "二段の迷路の開閉後に対角の端点がつながるか",
+    "title": "2×W の二値格子のセル反転と対角端点間連結性",
     "problem": "幅 W の二段通路の各マスを順に閉鎖・開放する。各変更後、左上から右下まで四近傍で通り抜けられるかを判定する。",
     "result": "各更新直後の到達可否。",
     "path": "daily/algorithm/TwoRowToggleCorridor.hpp",

@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CopyingBoardDie.hpp
 layout: document
-title: "\u76E4\u9762\u3068\u5E95\u9762\u306E\u6570\u3092\u5199\u3059\u30B5\u30A4\u30B3\
-  \u30ED\u3092\u8EE2\u304C\u3059"
+title: "\u7ACB\u65B9\u4F53\u306E\u9762\u306E\u56DE\u8EE2\u3068\u30BB\u30EB\u30FB\u5E95\
+  \u9762\u306E\u5024\u4EA4\u63DB\u306E\u30B7\u30DF\u30E5\u30EC\u30FC\u30B7\u30E7\u30F3"
 ---
 
 盤上の数入りサイコロを指示どおり転がす。移動先が0なら底面の値を書き込み、0でなければセル値を底面に写してセルを0にする。各有効移動後の上面と最終状態を求める。

@@ -84,8 +84,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LineSweepAgents.hpp
 layout: document
-title: "\u8907\u6570\u306E\u8D70\u8005\u3067\u6570\u76F4\u7DDA\u4E0A\u306E\u5730\u70B9\
-  \u3092\u3059\u3079\u3066\u5DE1\u308B"
+title: "\u8907\u6570\u59CB\u70B9\u306E\u6570\u76F4\u7DDA\u4E0A\u6307\u5B9A\u70B9\u88AB\
+  \u8986\u306E\u6700\u77ED\u6642\u9593"
 ---
 
 ## 問題

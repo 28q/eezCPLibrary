@@ -87,8 +87,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SkybridgeStairIndex.hpp
 layout: document
-title: "\u9AD8\u5C64\u8857\u306E\u7A7A\u4E2D\u901A\u8DEF\u3092\u4F7F\u3046\u968E\u6BB5\
-  \u306E\u6700\u5C11\u6BB5\u6570\u3092\u4E8C\u70B9\u9593\u3067\u5F15\u304F"
+title: "\u96A3\u63A5\u5217\u9593\u306E\u540C\u9AD8\u3055\u79FB\u52D5\u8CBB 0\u30FB\
+  \u5217\u5185\u306E\u5782\u76F4\u79FB\u52D5\u8CBB 1 \u306E\u6700\u77ED\u8DDD\u96E2\
+  \u30AF\u30A8\u30EA"
 ---
 
 各区画に指定階数の建物があり、隣の建物の同じ階へは無料で渡れる。建物内の上下には一階につき1かかる。出発階・到着階を含む各問い合わせに対する最少の階段段数を求める。

@@ -8,12 +8,12 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/AlternatingDepthSubtreeCredits.hpp
-    title: "\u914D\u9001\u6728\u306E\u4E0B\u6D41\u3067\u4E16\u4EE3\u3054\u3068\u306B\
-      \u5897\u6E1B\u304C\u53CD\u8EE2\u3059\u308B\u52A0\u7B97"
+    title: "\u6DF1\u3055\u306E\u5076\u5947\u3067\u7B26\u53F7\u304C\u53CD\u8EE2\u3059\
+      \u308B\u90E8\u5206\u6728\u52A0\u7B97"
   - icon: ':warning:'
     path: daily/algorithm/DownstreamFillUpstreamDrain.hpp
-    title: "\u679D\u4E0B\u5168\u8CAF\u6C34\u69FD\u306E\u5145\u586B\u3068\u6839\u65B9\
-      \u5411\u306E\u6392\u6C34"
+    title: "\u90E8\u5206\u6728\u306E\u4E00\u62EC\u8A2D\u5B9A\u3068\u6839\u3078\u306E\
+      \u30D1\u30B9\u306E\u4E00\u62EC\u89E3\u9664"
   - icon: ':warning:'
     path: daily/algorithm/UniformSingleOverwriteExpectation.hpp
     title: "\u533A\u9593\u306E\u4E00\u8981\u7D20\u3092\u4E00\u69D8\u306B\u9078\u3076\

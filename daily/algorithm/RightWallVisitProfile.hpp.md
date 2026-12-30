@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RightWallVisitProfile.hpp
 layout: document
-title: "\u53F3\u624B\u3067\u58C1\u3092\u305F\u3069\u3063\u3066\u51FA\u767A\u30BB\u30EB\
-  \u306B\u623B\u308B\u307E\u3067\u306E\u8A2A\u554F\u56DE\u6570\u3092\u6C42\u3081\u308B"
+title: "\u53F3\u624B\u6CD5\u306B\u3088\u308B\u683C\u5B50\u9589\u8DEF\u306E\u30BB\u30EB\
+  \u5225\u8A2A\u554F\u56DE\u6570"
 ---
 
 壁を1、通路を0とする迷路で、右・直進・左・後退の優先順で行ける方を選ぶ。初めて開始セルに帰るまでの各セルへの進入回数を集計し、孤立・帰還・別の周期を区別する。

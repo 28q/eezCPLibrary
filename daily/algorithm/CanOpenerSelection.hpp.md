@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CanOpenerSelection.hpp
 layout: document
-title: "\u7F36\u5207\u308A\u3082\u6301\u8FBC\u67A0\u3092\u4F7F\u3046\u3068\u304D\u7F36\
-  \u306E\u4FA1\u5024\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "\u88DC\u52A9\u8981\u7D20\u3082\u9078\u629E\u6570\u306B\u542B\u3081\u308B\u89E3\
+  \u9664\u5236\u7D04\u4ED8\u304D\u6700\u5927\u4FA1\u5024\u9078\u629E"
 ---
 
 そのまま食べる缶、缶切りが必要な缶、最大 $c_i$ 缶を開ける缶切りがある。持込枠 $K$ は缶切りにも 1 枠かかる。 食べられる缶の価値の最大和を求める。

@@ -65,12 +65,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleMaltedFlavorPreferences.hpp
 layout: document
-title: "\u5404\u5BA2\u306E\u597D\u307F\u306B\u4E00\u3064\u4EE5\u4E0A\u5FDC\u3048\u306A\
-  \u304C\u3089\u9EA6\u82BD\u5165\u308A\u306B\u3059\u308B\u5473\u306E\u6570\u3092\u6700\
-  \u5C0F\u5316\u3059\u308B"
+title: "\u6B63\u30EA\u30C6\u30E9\u30EB\u304C\u5404\u7BC0\u9AD8\u3005\u4E00\u500B\u306E\
+  \ CNF \u3092\u6E80\u305F\u3059\u6700\u5C11\u771F\u5909\u6570\u6570"
 ---
 
-各味を通常か麦芽入りの片方だけで用意する。客は複数の通常味と高々一つの麦芽味を好み、そのいずれかがあると満足する。 全員を満足させる最小の麦芽入り集合をビット列で返す。不可能なら解なし。
+各変数は 0 または 1 を取る。各節は複数の否定リテラルと高々一つの正リテラルを含み、いずれかが真になる必要がある。 全節を満たす真変数数最小の割当を返す。不可能なら解なし。
 
 ## API
 

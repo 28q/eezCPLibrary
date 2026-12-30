@@ -90,8 +90,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicTimetableTaskSpan.hpp
 layout: document
-title: "\u5DE1\u56DE\u6642\u8A08\u306E\u5B9F\u884C\u6642\u523B\u3068\u524D\u63D0\u8DEF\
-  \u304B\u3089\u5168\u5DE5\u7A0B\u306E\u6700\u77ED\u5E45"
+title: "DAG\u306E\u5148\u884C\u5236\u7D04\u3068\u5468\u671F\u6642\u523B\u5236\u7D04\
+  \u4ED8\u304D\u6700\u5C0F\u5B9F\u884C\u671F\u9593"
 ---
 
 ## 問題

@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EditableRandomThreeStopPerimeter.hpp
 layout: document
-title: "\u9053\u8DEF\u9577\u306E\u66F4\u65B0\u306B\u8FFD\u5F93\u3059\u308B\u7121\u4F5C\
-  \u70BA\u4E09\u99C5\u5468\u56DE\u306E\u5E73\u5747\u8DDD\u96E2"
+title: "\u8FBA\u91CD\u307F\u66F4\u65B0\u4ED8\u304D\u306E\u4E00\u69D8\u4E09\u9802\u70B9\
+  \u306E\u5468\u56DE\u8DDD\u96E2\u306E\u671F\u5F85\u5024"
 ---
 
 ## 問題

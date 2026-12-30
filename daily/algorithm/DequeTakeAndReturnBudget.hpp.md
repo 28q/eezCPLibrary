@@ -55,11 +55,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DequeTakeAndReturnBudget.hpp
 layout: document
-title: "\u4E21\u7AEF\u304B\u3089\u306E\u53D6\u308A\u51FA\u3057\u3068\u8FD4\u5374\u3092\
-  \u4E88\u7B97\u5185\u3067\u9078\u3076"
+title: "\u4E21\u7AEF\u524A\u9664\u30FB\u518D\u633F\u5165\u3092\u9AD8\u3005 K \u56DE\
+  \u884C\u3063\u3066\u53D6\u308A\u51FA\u3057\u305F\u8981\u7D20\u306E\u548C\u3092\u6700\
+  \u5927\u5316"
 ---
 
-整数価値が並ぶ両端キューがある。左右端から一個取るか、持ち物一個を任意の端に戻す操作を高々 $K$ 回行い、最後の持ち物の価値総和を最大化する。
+整数列の左右端から1項を取り出すか、取り出した項を任意の端に戻す。高々 K 回の操作後に取り出したままの値の総和を最大化する。
 
 ## API
 

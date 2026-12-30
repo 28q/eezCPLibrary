@@ -54,11 +54,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReflectingDieFirstArrival.hpp
 layout: document
-title: "\u7D42\u7AEF\u3067\u6298\u308A\u8FD4\u3059\u30B5\u30A4\u30B3\u30ED\u306E\u521D\
-  \u5230\u9054\u78BA\u7387\u3092\u624B\u6570\u5225\u306B\u6C42\u3081\u308B"
+title: "\u53F3\u7AEF\u53CD\u5C04\u306E\u96E2\u6563\u4E00\u69D8\u30E9\u30F3\u30C0\u30E0\
+  \u30A6\u30A9\u30FC\u30AF\u306E\u521D\u5230\u9054\u78BA\u7387\uFF08\u56DE\u6570\u5225\
+  \uFF09"
 ---
 
-位置 0 から正整数 $N$ の終点へ進む。公平な $M$ 面サイコロで進み、超過分は折り返す。各手で初めて終点に止まる確率を求める。
+位置0から各回に 1,…,M の整数を一様に選び加算する。終点 N を超える移動は終点で反射する。各回数に初めて終点 N に到達する確率を求める。
 
 ## API
 

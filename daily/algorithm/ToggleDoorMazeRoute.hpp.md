@@ -59,11 +59,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ToggleDoorMazeRoute.hpp
 layout: document
-title: "\u30B9\u30A4\u30C3\u30C1\u3067\u5168\u6249\u306E\u958B\u9589\u3092\u53CD\u8EE2\
-  \u3057\u306A\u304C\u3089\u6700\u77ED\u3067\u9032\u3080"
+title: "\u6307\u5B9A\u30BB\u30EB\u3067\u72B6\u614B\u30D3\u30C3\u30C8\u3092\u53CD\u8EE2\
+  \u3059\u308B\u4E8C\u7A2E\u985E\u306E\u901A\u904E\u6761\u4EF6\u4ED8\u304D\u683C\u5B50\
+  \u6700\u77ED\u8DEF"
 ---
 
-壁・二種類の扉・スイッチのある格子で、スイッチに入るごと全ての扉の開閉が逆転する。始点から終点までの最少歩数を求める。
+壁、状態ビットが 0 または 1 の場合だけ通過可能な二種類のセル、状態ビットを反転するセルからなる格子で、始点から終点への最小移動辺数を求める。
 
 ## API
 

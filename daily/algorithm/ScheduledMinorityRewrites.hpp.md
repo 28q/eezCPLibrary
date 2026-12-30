@@ -88,8 +88,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ScheduledMinorityRewrites.hpp
 layout: document
-title: "\u6307\u5B9A\u533A\u9593\u304C\u5358\u8272\u306E\u3068\u304D\u3060\u3051\u534A\
-  \u6570\u672A\u6E80\u3092\u5909\u3048\u308B"
+title: "\u5168\u9805\u540C\u5024\u306E\u6307\u5B9A\u533A\u9593\u3067\u534A\u6570\u672A\
+  \u6E80\u306E\u30D3\u30C3\u30C8\u3092\u53CD\u8EE2\u3059\u308B\u5217\u5909\u63DB"
 ---
 
 指定順に二値列の区間を処理し、処理前に全て同色であれば半数未満を書き換えて目標列にする。 到達判定と、各操作直前の一様ビット。

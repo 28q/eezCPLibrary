@@ -48,9 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ProportionalUrnRace.hpp
 layout: document
-title: "\u5F15\u3044\u305F\u8272\u3092\u4E00\u500B\u305A\u3064\u88DC\u5145\u3057\u3001\
-  \u3069\u308C\u304B\u304C\u4E0A\u9650\u306B\u306A\u308B\u307E\u3067\u306E\u671F\u5F85\
-  \u56DE\u6570\u3092\u6C42\u3081\u308B"
+title: "\u73FE\u5728\u983B\u5EA6\u306B\u6BD4\u4F8B\u3057\u305F\u4E00\u6210\u5206\u52A0\
+  \u7B97\u306E\u95BE\u5024\u5230\u9054\u671F\u5F85\u56DE\u6570"
 ---
 
 三色の玉から一個を等確率で引き、戻すとともに同色をもう一個入れる。各色の初期個数と共通の終了上限 $H$ が与えられる。 どれかの色が $H$ 個以上になるまでの期待抽選回数を返す。

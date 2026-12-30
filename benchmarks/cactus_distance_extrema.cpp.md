@@ -11,8 +11,9 @@ data:
       \u96E2"
   - icon: ':warning:'
     path: fast/graph/CactusDistanceExtrema.hpp
-    title: "\u30AB\u30AF\u30BF\u30B9\u68EE\u306E\u5404\u9802\u70B9\u304B\u3089\u6700\
-      \u826F\u30FB\u6700\u60AA\u306E\u884C\u304D\u5148"
+    title: "\u30AB\u30AF\u30BF\u30B9\u68EE\u306E\u5168\u9802\u70B9\u304B\u3089\u306E\
+      \u8DDD\u96E2\uFF0B\u9802\u70B9\u91CD\u307F\u306E\u6700\u5C0F\u5024\u30FB\u6700\
+      \u5927\u5024"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

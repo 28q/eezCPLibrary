@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RobinHoodMultisetDistance.hpp
 layout: document
-title: "\u5927\u304D\u3044\u5C71\u304B\u3089\u5C0F\u3055\u3044\u5C71\u3078 1 \u500B\
-  \u79FB\u3057\u3066\u76EE\u6A19\u306B\u3059\u308B"
+title: "\u5927\u304D\u3044\u8981\u7D20\u304B\u3089\u5C0F\u3055\u3044\u8981\u7D20\u3078\
+  \u306E\u5358\u4F4D\u79FB\u9001\u306B\u3088\u308B\u591A\u91CD\u96C6\u5408\u5909\u63DB"
 ---
 
 非負整数の山の多重集合 $P,Q$ が与えられる。差が 2 以上の 2 山を選び、高い方から低い方へ 1 個移す。並べ替えは自由。 到達可能なら最小移動数を求める。

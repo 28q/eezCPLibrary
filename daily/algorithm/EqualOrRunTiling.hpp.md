@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualOrRunTiling.hpp
 layout: document
-title: "\u540C\u5024\u306E\u4E8C\u30FB\u4E09\u8981\u7D20\u307E\u305F\u306F\u4E09\u9023\
-  \u756A\u3067\u5217\u3092\u6577\u304D\u8A70\u3081\u308B"
+title: "\u540C\u50242\u30FB3\u9805\u307E\u305F\u306F\u516C\u5DEE1\u306E3\u9805\u3078\
+  \u306E\u9023\u7D9A\u5206\u5272\u306E\u53EF\u5426"
 ---
 
 整数列を、同じ値の 2 個、同じ値の 3 個、または公差 1 の増加する 3 個のブロックに分割できるか判定する。

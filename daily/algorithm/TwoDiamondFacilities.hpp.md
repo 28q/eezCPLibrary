@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoDiamondFacilities.hpp
 layout: document
-title: "\u4E8C\u5730\u70B9\u306B\u8A2D\u5099\u3092\u7F6E\u3044\u3066\u8DDD\u96E2\u5185\
-  \u306E\u5E8A\u306E\u548C\u96C6\u5408\u3092\u6700\u5927\u5316"
+title: "\u4E8C\u3064\u306E\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u7403\u306B\
+  \u3088\u308B\u6709\u52B9\u30BB\u30EB\u306E\u6700\u5927\u88AB\u8986\u6570"
 ---
 
 床と使用禁止セルの盤に、異なる床を二つ選んで設備を置く。いずれかからマンハッタン距離 D 以内の床の数を最大化する。障害物は距離の計算を遮らない。

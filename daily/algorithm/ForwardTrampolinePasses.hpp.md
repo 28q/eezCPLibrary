@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForwardTrampolinePasses.hpp
 layout: document
-title: "\u4EE5\u524D\u306E\u8DF3\u8E8D\u5E45\u3067\u524D\u9032\u3057\u3064\u3064\u5404\
-  \u53F0\u30921\u3078\u6E1B\u3089\u3059\u6700\u5C11\u8D70\u67FB"
+title: "\u73FE\u5728\u5024\u3092\u6B69\u5E45\u3068\u3057\u3066\u53F3\u79FB\u52D5\u3057\
+  \u5358\u4F4D\u6E1B\u7B97\u3059\u308B\u6700\u5C0F\u8D70\u67FB\u56DE\u6570"
 ---
 
 正の整数列の任意の位置から走査を開始する。現在値 $s$ だけ右へ跳び、踏んだ点の値は $\max(1,s-1)$ にする。列外で一走査を終える。全点を 1 にする最少走査数を求める。

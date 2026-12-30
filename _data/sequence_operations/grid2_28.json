@@ -2,7 +2,7 @@
   {
     "id": "single-depot-cover-radius",
     "family": "grid",
-    "title": "配送所を高々一つ増やしたときの最悪配達距離",
+    "title": "一つの点追加による最近傍マンハッタン距離最大値の最小化",
     "problem": "配送所を示す二値盤に対し、空きマス一つまでを配送所に変えた後の、全マスから最寄り配送所までのマンハッタン距離の最大値を最小化する。",
     "result": "最小半径と、必要なら増設する座標。",
     "path": "daily/algorithm/SingleDepotCoverRadius.hpp",
@@ -41,9 +41,9 @@
   {
     "id": "sightline-elimination-rounds",
     "family": "grid",
-    "title": "視線上の隣人との比較で同時脱落する競技の総得点",
-    "problem": "正の得点の盤面に対し、上下左右の最寄り生存者の平均より低い参加者を各回同時に脱落させる。誰も脱落しない最終回を含む、生存者の得点和の累計を求める。",
-    "result": "累計と各回の開始時の得点和。",
+    "title": "上下左右の最寄り残存セルの平均未満を同時削除する反復の重み和累計",
+    "problem": "正の整数行列に対し、各残存セルを上下左右それぞれの最寄り残存セルの平均と比較する。平均未満のセルを同時削除し、削除するセルがなくなるまで繰り返す。",
+    "result": "削除が生じない最終反復も含む各反復開始時の残存重み和とその総和を求める。",
     "path": "daily/algorithm/SightlineEliminationRounds.hpp",
     "aliases": [
       "Code Jam 2020 Square Dance",
@@ -54,7 +54,7 @@
   {
     "id": "supported-letter-assembly",
     "family": "grid",
-    "title": "すべての下面を支えて色ブロックを積む順序",
+    "title": "直下のラベルからの半順序制約付きラベル配置順",
     "problem": "大文字で表された長方形の壁に対し、同じ文字の部分を同時に置き、各マスの直下を床か既設ブロックで支える組立順を求める。",
     "result": "辞書順最小の組立順。支えが循環するなら nullopt。",
     "path": "daily/algorithm/SupportedLetterAssembly.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "double-arm-elbow-plots",
     "family": "grid",
-    "title": "一方の辺がもう一方の2倍となるL字畑の数",
+    "title": "二値格子で直交する長さ比 1:2 の連続区間の組数",
     "problem": "二値盤の1の連続列から、同じ端点で直交する2本の線分を選ぶ。両方の長さが2以上で、一方がもう一方のちょうど2倍となる異なる組の数を求める。",
     "result": "全方向のL字の総数。",
     "path": "daily/algorithm/DoubleArmElbowPlots.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "rectangular-hole-survival",
     "family": "grid",
-    "title": "長方形の穴を避けて右下に到達する確率",
+    "title": "長方形禁止領域付きの右下ランダムウォーク到達確率",
     "problem": "右か下に等確率で進み、外周で一方しか選べなければ必ずその方向に進むロボットに対し、欠落した長方形を避けて左上から右下へ到達する確率を求める。",
     "result": "確率の浮動小数近似。",
     "path": "daily/algorithm/RectangularHoleSurvival.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "triangular-painting-duel",
     "family": "grid",
-    "title": "三角形の部屋で未塗装の隣室を奪い合う二人零和ゲーム",
+    "title": "三角格子上の未訪問隣接セルを選択する零和ゲームの得点差",
     "problem": "辺長 S の三角形を単位三角形の部屋に分けた盤、二人の開始部屋、閉鎖室に対し、交互に空いている隣室へ移動・着色する。動けなければパスし、両者が動けなくなるまでの最適な塗色数の差を求める。",
     "result": "先手の塗色数から後手の塗色数を引いたミニマックス値。",
     "path": "daily/algorithm/TriangularPaintingDuel.hpp",

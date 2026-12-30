@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CompleteSeriesBonuses.hpp
 layout: document
-title: "\u5404\u7D44\u3092\u5B8C\u7B54\u3057\u305F\u6642\u3060\u3051\u306E\u30DC\u30FC\
-  \u30CA\u30B9\u3092\u542B\u3081\u3066\u76EE\u6A19\u70B9\u306B\u5C4A\u304F"
+title: "\u30B0\u30EB\u30FC\u30D7\u5168\u9078\u629E\u30DC\u30FC\u30CA\u30B9\u4ED8\u304D\
+  \u95BE\u5024\u5230\u9054\u306E\u6700\u5C11\u8981\u7D20\u6570"
 ---
 
 各組には同じ配点の問題が複数あり、組の全問題を解くと一度だけ追加点を得る。組をまたいで解いてよい。 目標に到達する最少問数と、組ごとの解答数を返す。

@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IsolatedStationRoadUpdates.hpp
 layout: document
-title: "\u9053\u8DEF\u5897\u8A2D\u3068\u4E00\u99C5\u306E\u5168\u7DDA\u64A4\u53BB\u5F8C\
-  \u306E\u5B64\u7ACB\u99C5\u6570"
+title: "\u8FBA\u8FFD\u52A0\u30FB\u6307\u5B9A\u9802\u70B9\u306E\u5168\u63A5\u7D9A\u8FBA\
+  \u524A\u9664\u5F8C\u306E\u5B64\u7ACB\u9802\u70B9\u6570"
 ---
 
 ## 問題

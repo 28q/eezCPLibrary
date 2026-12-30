@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoundedTripReimbursements.hpp
 layout: document
-title: "\u6700\u7D42\u8CA0\u62C5\u3092\u4E00\u30BB\u30F3\u30C8\u4EE5\u5185\u306B\u305D\
-  \u308D\u3048\u308B\u65C5\u884C\u7CBE\u7B97\u3067\u3001\u304A\u91D1\u3092\u52D5\u304B\
-  \u3059\u7DCF\u91CF\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u6574\u6570\u914D\u5206\u5DEE\u304C 1 \u4EE5\u4E0B\u3068\u306A\u308B\u6700\
+  \u5C11\u79FB\u9001\u91CF"
 ---
 
 各人の支払済み額を最小通貨単位の非負整数で与える。任意の二人間で、整数額の精算を行う。 最終負担の差を高々1にするときの最小移動金額と、達成できる各人の最終負担を返す。

@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonotoneWageJourney.hpp
 layout: document
-title: "\u9014\u4E2D\u306E\u30DE\u30B9\u3067\u50CD\u3044\u3066\u901A\u884C\u6599\u3092\
-  \u6255\u3044\u53F3\u4E0B\u3078\u9032\u3080"
+title: "\u9802\u70B9\u3067\u306E\u6B8B\u91CF\u5897\u52A0\u30FB\u6709\u6599\u8FBA\u79FB\
+  \u52D5\u306B\u3088\u308B\u53F3\u4E0B\u5358\u8ABF\u8DEF\u306E\u6700\u5C11\u624B\u6570"
 ---
 
 各マスの日給、右・下の辺ごとの通行料が与えられる。所持金0から、その場で1日働くか通行料を払って1日で次のマスに進む。左上から右下に達する最少日数を求める。

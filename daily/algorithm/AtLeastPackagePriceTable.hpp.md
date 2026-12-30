@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AtLeastPackagePriceTable.hpp
 layout: document
-title: "\u4F59\u5206\u306A\u8CFC\u5165\u3092\u8A31\u3057\u3066\u5404\u5FC5\u8981\u500B\
-  \u6570\u4EE5\u4E0A\u3092\u5165\u624B\u3059\u308B\u6700\u5B89\u4FA1\u683C\u8868\u3092\
-  \u4F5C\u308B"
+title: "\u7121\u5236\u9650\u30B5\u30A4\u30BA\u30FB\u8CBB\u7528\u306E\u9078\u629E\u3067\
+  \u6307\u5B9A\u7DCF\u91CF\u4EE5\u4E0A\u306E\u6700\u5C0F\u8CBB\u7528\u8868"
 ---
 
 各パックの個数と価格があり、どれも無制限に買える。購入量が需要を超えてもよく、余った品は捨てられる。 0から指定最大需要までの各最小費用を返す。パックがない場合の正需要は解なし。

@@ -56,11 +56,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoTariffEviction.hpp
 layout: document
-title: "\u4E8C\u7A2E\u985E\u306E\u524A\u9664\u8CBB\u7528\u3067\u5FC5\u8981\u306A\u7A7A\
-  \u304D\u5BB9\u91CF\u3092\u78BA\u4FDD\u3059\u308B"
+title: "\u91CD\u307F\u306E\u7DCF\u548C\u3092 T \u4EE5\u4E0A\u306B\u3059\u308B\u8CBB\
+  \u7528 1\u30FB2 \u306E\u90E8\u5206\u96C6\u5408\u9078\u629E"
 ---
 
-各アプリに解放容量と削除費用 1 または 2 が与えられる。一度削除したアプリを重ねて選べない。 合計で少なくとも $T$ を解放する削除費用の最小値を求める。
+各要素には重みと費用 1 または 2 が与えられる。各要素は高々一度選べる。 重みの総和が $T$ 以上となる最小費用を求める。
 
 ## API
 

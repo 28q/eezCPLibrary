@@ -62,11 +62,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ClippedLightsOutLine.hpp
 layout: document
-title: "\u4E2D\u592E\u3068\u4E21\u96A3\u306E\u6D88\u706F\uFF1A\u6545\u969C\u30B9\u30A4\
-  \u30C3\u30C1\u3068\u4FA1\u683C"
+title: "\u4E2D\u5FC3\u3068\u4E21\u96A3\u306E\u30D3\u30C3\u30C8\u53CD\u8EE2\u306B\u3088\
+  \u308B\u6700\u5C0F\u8CBB\u7528\u5909\u63DB\uFF08\u7981\u6B62\u6DFB\u5B57\u3042\u308A\
+  \uFF09"
 ---
 
-直線状の二値列に対し、スイッチの位置と存在する両隣を同時に反転して、目標へ変える最小費用を求める。
+直線状の二値列 $P,Q$ が与えられる。許可された添字 $i$ を選び、$i$ と存在する両隣のビットを一斉に反転する。添字別の操作費用が与えられたとき、$P$ を $Q$ にする最小費用を求める。
 
 ## API
 

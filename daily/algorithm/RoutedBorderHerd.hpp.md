@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoutedBorderHerd.hpp
 layout: document
-title: "\u6771\u5357\u306E\u6A19\u8B58\u3092\u53CD\u8EE2\u3057\u305F\u5F8C\u306E\u51FA\
-  \u53E3\u6599\u91D1\u306E\u7DCF\u548C"
+title: "\u53F3\u30FB\u4E0B\u306E\u6A5F\u80FD\u30B0\u30E9\u30D5\u306E\u4E00\u70B9\u53CD\
+  \u8EE2\u3068\u51FA\u53E3\u91CD\u307F\u306E\u5168\u59CB\u70B9\u7DCF\u548C"
 ---
 
 各マスに1頭ずついる長方形の盤で、全員が各マスの東・南の標識に従い、出口別の料金を払う。一点の標識を反転するたびに全員の合計料金を求める。

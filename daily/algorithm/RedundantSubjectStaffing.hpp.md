@@ -76,9 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RedundantSubjectStaffing.hpp
 layout: document
-title: "\u65E2\u4EFB\u3092\u542B\u3081\u3001\u5168\u79D1\u76EE\u3092\u5FC5\u8981\u4EBA\
-  \u6570\u4EE5\u4E0A\u304C\u62C5\u5F53\u3067\u304D\u308B\u6700\u5B89\u306E\u63A1\u7528\
-  \u3092\u6C42\u3081\u308B"
+title: "\u96C6\u5408\u306E\u591A\u91CD\u88AB\u8986\u3067\u5404\u8981\u7D20\u306E\u88AB\
+  \u8986\u6570\u4E0B\u9650\u3092\u6E80\u305F\u3059\u6700\u5C0F\u8CBB\u7528"
 ---
 
 教員は担当可能な全科目を兼任できる。必須の既任と追加で雇える候補に給与があり、各科目に必要担当人数が定まる。 全科目の人数を満たす最小給与総額を返す。達成不可能なら解なし。

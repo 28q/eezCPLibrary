@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CylindricalOtherContinents.hpp
 layout: document
-title: "\u5DE6\u53F3\u304C\u3064\u306A\u304C\u308B\u5730\u56F3\u3067\u73FE\u5728\u5730\
-  \u4EE5\u5916\u306E\u540C\u5730\u5F62\u5927\u9678\u3092\u5217\u6319\u3059\u308B"
+title: "\u5186\u7B52\u683C\u5B50\u306E\u6307\u5B9A\u30BB\u30EB\u3068\u540C\u5024\u306E\
+  \u4ED6\u306E\u56DB\u9023\u7D50\u6210\u5206\u5217\u6319"
 ---
 
 左右端がつながり上下端はつながらない文字地図で、現在位置と同じ文字の四連結領域を調べる。現在の大陸と、それ以外の大陸の面積・代表点を求める。

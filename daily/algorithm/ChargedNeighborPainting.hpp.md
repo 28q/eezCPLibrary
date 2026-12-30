@@ -76,11 +76,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ChargedNeighborPainting.hpp
 layout: document
-title: "\u96A3\u3092\u5857\u308C\u308B\u56DE\u6570\u304C\u70B9\u5225\u306B\u9055\u3046\
-  \u5217\u306E\u6700\u5C11\u7A2E\u70B9\u3092\u5FA9\u5143\u3059\u308B"
+title: "\u70B9\u3054\u3068\u306E\u96A3\u63A5\u6709\u52B9\u5316\u56DE\u6570\u4E0A\u9650\
+  \u4ED8\u304D\u3067\u5168\u70B9\u3092\u6709\u52B9\u5316\u3059\u308B\u6700\u5C0F\u521D\
+  \u671F\u70B9"
 ---
 
-初めすべて白の列で、一点を有料で赤くするか、赤い点の残回数を一消費し白い隣点を赤くできる。全赤にする最少の有料点と無料操作の順を求める。
+初め全点が無効な列で、一点を有料で有効にするか、有効点の残回数を1消費して隣接無効点を有効にする。全点を有効にする最少初期点と操作順を求める。
 
 ## API
 

@@ -11,8 +11,8 @@ data:
       \u7528\u3044\u305F\u7DB4\u308A"
   - icon: ':warning:'
     path: daily/string/WordAssemblyPuzzles.hpp
-    title: "\u8A9E\u65B9\u9663\u30FBZuma\u30FB\u5236\u7D04\u4ED8\u304D\u5358\u8A9E\
-      \u306E\u7D44\u7ACB\u3066"
+    title: "\u5BFE\u79F0\u6587\u5B57\u5217\u884C\u5217\u30FB\u9023\u9396\u524A\u9664\
+      \u30FB\u6587\u5B57\u5217\u306E\u69CB\u6210"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

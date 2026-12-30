@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ProperPalettePathDistance.hpp
 layout: document
-title: "\u96A3\u63A5\u8272\u3092\u4E00\u81F4\u3055\u305B\u305A\u5186\u5F62\u8272\u9806\
-  \u3092\u4E00\u6BB5\u305A\u3064\u52D5\u304B\u3059"
+title: "\u96A3\u63A5\u7570\u5024\u5236\u7D04\u4ED8\u304D\u306E\u4E00\u70B9 mod \u52A0\
+  \u6E1B\u7B97\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
 隣同士の色を異なるまま保ち、一点の色を環状の色順で一段だけ進退して指定列へ変える。 最小操作回数または到達不能。

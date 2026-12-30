@@ -2,8 +2,8 @@
   {
     "id": "text-distinct-rhyming-suffix-matching",
     "family": "text",
-    "title": "異なる韻を一度ずつ使い最多の語を組にする",
-    "problem": "単語列に対し、各語を高々1回使い、各ペアに共通の非空接尾辞を一つ割り当てて、選ばれた接尾辞も重ならないように最多の語をペアにする。",
+    "title": "相異なる非空共通接尾辞を割り当てる文字列の最大ペア数",
+    "problem": "文字列群の一部の添字を、互いに添字が重ならないペアに分ける。各ペアに両文字列に共通の非空接尾辞を一つ割り当て、ペア間の指定接尾辞も互いに異ならせる。選択する文字列数を最大化する。",
     "result": "ペアにできる語数の最大値",
     "path": "daily/string/WordTrainAndFrontier.hpp",
     "anchor": "text-distinct-rhyming-suffix-matching",
@@ -17,8 +17,8 @@
   {
     "id": "text-single-run-letter-train",
     "family": "text",
-    "title": "全ブロックをつなぎ各文字を一つのランに集める",
-    "problem": "語片の列に対し、語片を壊さず全て1回ずつ連結し、各文字が高々一つの連続ランを作る順序を求める。",
+    "title": "文字列のブロック順変更で各文字の出現を連続区間にする構成",
+    "problem": "入力の文字列を壊さずに全て1回ずつ任意順で連結する。各文字の全出現が一つの連続区間をなす並べ替えを求める。",
     "result": "語片の添字順、または不可能",
     "path": "daily/string/WordTrainAndFrontier.hpp",
     "anchor": "text-single-run-letter-train",
@@ -47,7 +47,7 @@
   {
     "id": "text-missing-column-alphabet-word",
     "family": "text",
-    "title": "各列の既出文字で未掲載の語を作る",
+    "title": "位置別使用文字制約付きの辞書にない辞書順最小文字列",
     "problem": "非空の等長語辞書に対し、第i文字に辞書第i列に現れる文字のみを使い、辞書に含まれない辞書順最小の語を求める。",
     "result": "最小の未掲載語、または不可能",
     "path": "daily/string/WordTrainAndFrontier.hpp",
@@ -107,8 +107,8 @@
   {
     "id": "text-independent-round-uniform-erasure",
     "family": "text",
-    "title": "隣り合わない文字の同時削除で一色にする最少日数",
-    "problem": "文字列に対し、各回に現在の列で互いに隣り合わない位置を同時に削除して非空の同字列にする最少回数を求める。",
+    "title": "重ならない非隣接位置の同時削除による等値化の最小回数",
+    "problem": "文字列の隣接しない添字を複数選び、その文字を同時に削除する。非空の同値列にする最少操作回数を求める。",
     "result": "最少回数と残す文字、空入力では0と文字なし",
     "path": "daily/string/WordTrainAndFrontier.hpp",
     "anchor": "text-independent-round-uniform-erasure",
@@ -138,8 +138,8 @@
   {
     "id": "text-rotated-copy-tape-probe",
     "family": "text",
-    "title": "一文字右回転した複製を追記する無限語を読む",
-    "problem": "非空の初期語に対し、現在語を一文字右回転した語を後ろに加えて倍化する操作を繰り返す。この無限語の1始まり指定位置を求める。",
+    "title": "S→S+right_rotate(S,1) の反復による指定位置の文字",
+    "problem": "非空初期列に対し、現在の列を右に1つ巡回シフトした列を末尾に連結する操作を無限に繰り返す。1始まりの指定位置の文字を求める。",
     "result": "指定位置にある1バイト",
     "path": "daily/string/WordTrainAndFrontier.hpp",
     "anchor": "text-rotated-copy-tape-probe",

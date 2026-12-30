@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonotoneSuccessorStationLabelings.hpp
 layout: document
-title: "\u5F8C\u7D99\u99C5\u3067\u5024\u3092\u4E0B\u3052\u306A\u3044\u5168\u99C5\u3078\
-  \u306E\u6BB5\u968E\u5272\u5F53\u6570"
+title: "\u6A5F\u80FD\u30B0\u30E9\u30D5\u4E0A\u3067\u975E\u6E1B\u5C11\u3068\u306A\u308B\
+  \u9802\u70B9\u5024\u5272\u5F53\u6570"
 ---
 
 ## 問題

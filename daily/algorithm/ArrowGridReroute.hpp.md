@@ -70,7 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ArrowGridReroute.hpp
 layout: document
-title: "\u77E2\u5370\u3092\u66F8\u304D\u63DB\u3048\u3066\u76EE\u6A19\u3078\u5C0E\u304F"
+title: "\u683C\u5B50\u306E\u6A5F\u80FD\u30B0\u30E9\u30D5\u3067\u6307\u5B9A\u7D42\u70B9\
+  \u3078\u5230\u9054\u3055\u305B\u308B\u6700\u5C11\u65B9\u5411\u5909\u66F4"
 ---
 
 上下左右の矢印と壁からなる格子に対し、いくつかのセルの矢印を一度ずつ書き換え、始点から矢印に従うと終点に着くようにする。最小の変更数を求める。

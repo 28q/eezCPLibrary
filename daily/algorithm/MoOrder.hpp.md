@@ -12,7 +12,8 @@ data:
       \u5206\u5E03"
   - icon: ':heavy_check_mark:'
     path: daily/algorithm/OfflineRangeInversions.hpp
-    title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
+    title: "\u533A\u9593\u8EE2\u5012\u6570\u30FB\u533A\u9593\u53CD\u8EE2\u6570\u306E\
+      \u4E00\u62EC\u8A08\u7B97"
   - icon: ':warning:'
     path: daily/algorithm/OfflineRangeModeByValue.hpp
     title: "\u70B9\u5909\u66F4\u5C65\u6B74\u3068\u5024\u57DF\u3092\u6307\u5B9A\u3059\

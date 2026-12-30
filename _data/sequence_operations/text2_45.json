@@ -32,7 +32,7 @@
   {
     "id": "text-assemble-target-from-multiple-source-factors-at-least-two",
     "family": "text",
-    "title": "複数の参照語の長さ2以上の連続片で目標語を構成する",
+    "title": "辞書の長さ2以上の部分文字列から目標文字列を構成",
     "problem": "参照語集合の連続部分語で長さ2以上のものを何度でも使える。目標語をそれらに分け、各片に対応する出典語と位置を返す。",
     "result": "出典行・開始位置・長さの列、またはなし",
     "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-shorten-by-repainting-and-merging-equal-letter-pairs",
     "family": "text",
-    "title": "等しい隣接二字を任意一字に合成して最短語を作る",
+    "title": "隣接等字2文字を任意1文字に縮約する最短文字列",
     "problem": "隣接する同字対を任意の一文字に置き換えられる。達成可能な最短長と、そこまでの具体的な操作列を求める。",
     "result": "最少長、各手の現在位置と置き換え文字",
     "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
@@ -77,7 +77,7 @@
   {
     "id": "text-least-word-after-exactly-k-reverse-or-mirror-append-steps",
     "family": "text",
-    "title": "反転・鏡像追記を厳密にK回行った辞書最小語を求める",
+    "title": "全文反転・逆順追記をちょうど K 回行う辞書順最小列",
     "problem": "各手で全語を反転するか、現在語の末尾にその逆順を追加する。厳密にK回後の語で辞書順最小なものを、巨大な反復を展開せず求める。",
     "result": "辞書順最小語",
     "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
@@ -92,8 +92,8 @@
   {
     "id": "text-insert-one-key-to-maximize-neighbor-transition-typing-score",
     "family": "text",
-    "title": "一文字の挿入で同字連打と異字遷移の入力得点を最大化する",
-    "problem": "先頭は2点、以後は直前と同じなら1点、異なるなら2点とする。許容字から一字を一箇所に挿入して得点を最大化する。",
+    "title": "隣接文字の一致・不一致得点を最大化する一文字挿入",
+    "problem": "先頭は2点、以降は直前と異なる文字なら2点、同じ文字なら1点とする。許可文字集合から1文字を選び任意位置に挿入して、総得点を最大化する。",
     "result": "挿入添字・文字・得点。許容字なしは不可",
     "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",
     "anchor": "text-insert-one-key-to-maximize-neighbor-transition-typing-score",
@@ -137,7 +137,7 @@
   {
     "id": "text-erase-selected-first-occurrences-to-reach-target",
     "family": "text",
-    "title": "文字を選んでその最左出現を消す操作で目標を残せるか判定する",
+    "title": "選択文字の最左出現の削除による目標部分列への到達判定",
     "problem": "毎回一種類の文字を選び、現在語でその最左の一個を消す。指定した目標語を残せるか判定し、可能なら元の削除添字を実行順に返す。",
     "result": "実行できる削除列、またはなし",
     "path": "daily/string/BracketWalksAndLiteralAssembly.hpp",

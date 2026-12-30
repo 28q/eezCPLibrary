@@ -64,9 +64,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SharedDiscountRetagProfit.hpp
 layout: document
-title: "\u65E7\u5024\u672D\u3092\u8EE2\u7528\u3059\u308B\u4E00\u6589\u5272\u5F15\u3067\
-  \u3001\u518D\u5370\u5237\u8CBB\u3092\u5F15\u3044\u305F\u53CE\u5165\u3092\u6700\u5927\
-  \u5316\u3059\u308B"
+title: "\u5168\u5024\u306E\u5171\u901A\u9664\u6570\u306B\u3088\u308B\u5207\u308A\u4E0A\
+  \u3052\u3068\u591A\u91CD\u96C6\u5408\u306E\u5DEE\u306E\u8CBB\u7528\u3092\u542B\u3080\
+  \u6700\u5927\u7DCF\u548C"
 ---
 
 全商品の価格を同じ整数 $d\ge2$ で割って切り上げる。旧値札を別商品にも使えるが、不足の値札には固定費用がかかる。 最大正味収入と、最も小さい最適除数を返す。

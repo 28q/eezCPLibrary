@@ -86,8 +86,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IsolatedIntersectingIntervalPairs.hpp
 layout: document
-title: "\u4EA4\u5DEE\u3059\u308B\u4E8C\u672C\u7D44\u3060\u3051\u3092\u4E92\u3044\u306B\
-  \u96E2\u3057\u3066\u6B8B\u3059"
+title: "\u540C\u3058\u7D44\u306E\u4E8C\u533A\u9593\u306F\u4EA4\u5DEE\u3057\u7570\u306A\
+  \u308B\u7D44\u306F\u4EA4\u5DEE\u3057\u306A\u3044\u6700\u5927\u7D44\u6570"
 ---
 
 閉区間の列から何本かを削る。残りを、同じ組の二本は共通点を持ち、異なる組の区間は共通点を持たないよう分ける。最大数の組を残す。

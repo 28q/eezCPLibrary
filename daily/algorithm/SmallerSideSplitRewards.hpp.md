@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SmallerSideSplitRewards.hpp
 layout: document
-title: "\u5C0F\u3055\u3044\u548C\u306E\u5074\u3092\u6B8B\u3059\u5206\u5272\u30B2\u30FC\
-  \u30E0\u306E\u6700\u5927\u7DCF\u5F97\u70B9"
+title: "\u5206\u5272\u3057\u3066\u548C\u306E\u5C0F\u3055\u3044\u5074\u3092\u6B8B\u3059\
+  \u53CD\u5FA9\u64CD\u4F5C\u306E\u7D2F\u7A4D\u548C\u6700\u5927\u5316"
 ---
 
 正整数列を二つの非空区間に切り、和の小さい側を残してその和を得点に加える。同点時は好きな側を残す。これを繰り返す最大総得点を求める。

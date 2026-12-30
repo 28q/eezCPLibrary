@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DestructiveColorBoxUnions.hpp
 layout: document
-title: "\u7BB1\u306E\u5168\u54C1\u3092\u5225\u7BB1\u306B\u79FB\u3057\u3066\u79FB\u52D5\
-  \u5148\u306E\u8272\u6570\u3092\u7B54\u3048\u308B"
+title: "\u591A\u91CD\u96C6\u5408\u9593\u306E\u7834\u58CA\u7684\u30DE\u30FC\u30B8\u3068\
+  \u7570\u306A\u308B\u5024\u306E\u500B\u6570"
 ---
 
 各箱には初め一個ずつ色付きの品がある。操作は箱 $a$ の全商品を箱 $b$ に移し、元の箱を空にする。 各移動直後の移動先の異なる色数を求める。

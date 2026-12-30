@@ -67,11 +67,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NeighborSponsoredHolidayBlock.hpp
 layout: document
-title: "\u4E21\u96A3\u304B\u3089\u7121\u6599\u5316\u3067\u304D\u308B\u9023\u7D9A\u4F11\
-  \u65E5\u3092\u6700\u5C0F\u8CBB\u7528\u3067\u4F5C\u308B"
+title: "\u9078\u629E\u70B9\u306E\u4E21\u96A3\u304C\u65E2\u9078\u629E\u306A\u3089\u8CBB\
+  \u75280\u3068\u306A\u308B\u9023\u7D9A K \u70B9\u306E\u6700\u5C0F\u9078\u629E\u8CBB\
+  \u7528"
 ---
 
-各日を有料で選ぶか、既に両隣が選ばれた日を無料で追加できる。連続して少なくとも $K$ 日を選ぶための最小費用と購入日を求める。
+各位置の選択費用があり、既に両隣が選択されている位置は費用0で追加できる。少なくとも K 点連続して選択されるようにする最小費用と有料選択位置を求める。
 
 ## API
 

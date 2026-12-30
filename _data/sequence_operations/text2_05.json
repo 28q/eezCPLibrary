@@ -32,7 +32,7 @@
   {
     "id": "text-three-run-mirror-subsequence",
     "family": "text",
-    "title": "左右が同じ長さの三ブロック回文部分列",
+    "title": "同一文字の左右同長部分と一種類の中央文字からなる最長部分列",
     "problem": "バイト列に対し、同一文字の左右両翼と、1種類の中央文字からなる回文部分列の最長長を求める。",
     "result": "長さの最大値",
     "path": "daily/string/WordSelectionAndBrackets.hpp",
@@ -47,7 +47,7 @@
   {
     "id": "text-balanced-depth-coloring",
     "family": "text",
-    "title": "括弧列を色分けして最大ネスト深さを最小化",
+    "title": "括弧列の正則部分列への彩色で最大括弧深さを最小化",
     "problem": "正しい括弧列と色数に対し、各色の部分列が正しく、各色の最大深さの最大値が最小となる彩色を求める。",
     "result": "各位置の色番号",
     "path": "daily/string/WordSelectionAndBrackets.hpp",

@@ -51,8 +51,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalancedTwoRowIntervalSelections.hpp
 layout: document
-title: "\u533A\u9593\u3054\u3068\u306B\u4E0A\u4E0B\u304B\u3089\u4E00\u3064\u305A\u3064\
-  \u9078\u3093\u3067\u4E0A\u4E0B\u306E\u5408\u8A08\u3092\u7B49\u3057\u304F\u3059\u308B"
+title: "\u4E8C\u5217\u306E\u5404\u4F4D\u7F6E\u304B\u3089\u4E00\u65B9\u3092\u9078\u3093\
+  \u3067\u9078\u629E\u5143\u3054\u3068\u306E\u548C\u304C\u7B49\u3057\u3044\u533A\u9593\
+  \u6570"
 ---
 
 長さの等しい整数列 $A,B$ に対して非空の連続区間を選び、各位置で上列または下列の一方を採用する。上列の採用値の和と下列の採用値の和が等しい選び方を、右端別に数える。

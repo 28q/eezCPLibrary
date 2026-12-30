@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformLeafDepthPruning.hpp
 layout: document
-title: "\u8449\u306E\u6DF1\u3055\u304C\u63C3\u3046\u307E\u3067\u306E\u6700\u5C11\u526A\
-  \u5B9A"
+title: "\u5168\u8449\u306E\u6DF1\u3055\u304C\u4E00\u81F4\u3059\u308B\u3088\u3046\u306B\
+  \u6728\u306E\u8449\u3092\u524A\u9664\u3059\u308B\u6700\u5C11\u56DE\u6570"
 ---
 
 ## 問題

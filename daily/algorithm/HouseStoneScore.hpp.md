@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HouseStoneScore.hpp
 layout: document
-title: "\u5186\u306B\u89E6\u308C\u308B\u77F3\u306E\u3046\u3061\u76F8\u624B\u306E\u6700\
-  \u3082\u8FD1\u3044\u77F3\u3088\u308A\u9060\u304F\u306A\u3044\u81EA\u8ECD\u306E\u500B\
-  \u6570\u3092\u6570\u3048\u308B"
+title: "\u5186\u306B\u63A5\u3059\u308B\u4E8C\u7FA4\u306E\u70B9\u306E\u539F\u70B9\u8DDD\
+  \u96E2\u6BD4\u8F03\u306B\u3088\u308B\u8A72\u5F53\u70B9\u6570"
 ---
 
 二チームの同半径の円盤が平面上に置かれる。中心が原点の円に少しでも触れる円盤だけを対象にする。 各チームで相手のどの有効な円盤よりも遠くない円盤の個数を返す。

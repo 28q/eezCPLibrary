@@ -83,8 +83,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaximumDistanceTerminalPairing.hpp
 layout: document
-title: "\u5168\u65C5\u5BA2\u306E\u5BFE\u3092\u7D50\u3076\u6728\u4E0A\u7D4C\u8DEF\u9577\
-  \u306E\u7DCF\u548C\u6700\u5927\u5316"
+title: "\u6728\u306E\u7AEF\u70B9\u96C6\u5408\u306E\u30DA\u30A2\u5206\u5272\u3067\u6728\
+  \u8DDD\u96E2\u548C\u3092\u6700\u5927\u5316"
 ---
 
 ## 問題

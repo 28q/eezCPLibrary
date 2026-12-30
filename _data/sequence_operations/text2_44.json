@@ -2,7 +2,7 @@
   {
     "id": "text-shortest-flat-decimal-count-and-repeat-block-code",
     "family": "text",
-    "title": "回数と生の語片を並べる平坦な最短符号を求める",
+    "title": "反復回数と文字列の連結による平坦な最短符号",
     "problem": "各語片を十進の繰り返し回数と文字列で記録する。各記録を展開して元の語に一致する表現の最小長と分割を求める。",
     "result": "最小符号長と各片の開始・周期・回数",
     "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
@@ -48,7 +48,7 @@
   {
     "id": "text-stable-sort-fixed-width-words-under-alternating-collation",
     "family": "text",
-    "title": "桁ごとに昇順・降順が交替する辞書順で等長語を並べる",
+    "title": "添字偶奇で昇順・降順を交替させた等長文字列の整列",
     "problem": "同じ長さの語を並べ替える。最初に異なる桁が0始まり偶数ならバイト昇順、奇数なら降順とし、完全に等しい語は入力順を保つ。",
     "result": "元の添字の順列",
     "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
@@ -138,7 +138,7 @@
   {
     "id": "text-minimum-flips-for-each-exact-overlapping-pattern-count",
     "family": "text",
-    "title": "二進の指定語の出現回数ごとに最小反転数を求める",
+    "title": "指定二値パターンの出現数ごとの最小ビット反転回数",
     "problem": "二進列の各ビットを反転できる。指定した非空の二進語の連続出現がちょうどK個になる最少反転数を、可能な全てのKで求める。",
     "result": "個数別の最少反転数。不能は−1",
     "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",

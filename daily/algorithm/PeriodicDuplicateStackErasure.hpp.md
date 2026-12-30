@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PeriodicDuplicateStackErasure.hpp
 layout: document
-title: "\u5468\u671F\u5217\u3092\u8AAD\u307F\u3001\u91CD\u8907\u3057\u305F\u5024\u307E\
-  \u3067\u5DFB\u304D\u623B\u3057\u305F\u5F8C\u306E\u5217"
+title: "\u65E2\u51FA\u5024\u304B\u3089\u306E\u63A5\u5C3E\u8F9E\u524A\u9664\u3092\u5468\
+  \u671F\u5217\u306B\u9069\u7528\u3057\u305F\u6700\u7D42\u5217"
 ---
 
 整数列を $K$ 回繰り返して順に読む。読んだ値がスタックにないなら追加し、あるならその位置から末尾までを消して今回は追加しない。最終スタックを求める。

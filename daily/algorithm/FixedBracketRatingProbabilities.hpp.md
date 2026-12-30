@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FixedBracketRatingProbabilities.hpp
 layout: document
-title: "\u56FA\u5B9A\u3055\u308C\u305F\u52DD\u3061\u629C\u304D\u8868\u3067\u5404\u30E9\
-  \u30A6\u30F3\u30C9\u3092\u901A\u904E\u3059\u308B\u78BA\u7387"
+title: "\u56FA\u5B9A\u4E8C\u5206\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306B\u304A\u3051\
+  \u308B\u5404\u8981\u7D20\u306E\u52DD\u5229\u6570\u5225\u5230\u9054\u78BA\u7387"
 ---
 
 強さが整数レーティングの選手が、並び順を固定した二分トーナメントで争う。選手ごとに、各ラウンドを生き残る確率を求める。

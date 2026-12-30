@@ -306,8 +306,8 @@ data:
   verifiedWith: []
 documentation_of: fast/optimization/RankedIntervalScheduleIndex.hpp
 layout: document
-title: "\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\u306E\u9045\u5EF6\u9806\u4F4D\
-  \u5217\u6319"
+title: "\u91CD\u307F\u4ED8\u304D\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\
+  \u30B0\u306E\u9078\u629E\u96C6\u5408\u3092\u7DCF\u91CD\u307F\u9806\u306B\u5217\u6319"
 ---
 
 ## 問題

@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThresholdPatienceRemoval.hpp
 layout: document
-title: "\u5C71\u672D\u3092\u9802\u4E0A\u306E\u9806\u306B\u7F6E\u304D\u3001\u898F\u5B9A\
-  \u679A\u6570\u3067\u5C71\u3054\u3068\u53D6\u308A\u9664\u304F"
+title: "\u4E0A\u7AEF\u6700\u5C0F\u9078\u629E\u3067\u4F5C\u308B\u5358\u8ABF\u30B9\u30BF\
+  \u30C3\u30AF\u306E\u30B5\u30A4\u30BA K \u5230\u9054\u6642\u523B"
 ---
 
 値が互いに異なるカードが順に到着する。値以上の頂上のうち最小の山に置き、なければ新しい山を作る。山の枚数が $K$ に達したら山全体を除去する。 到着添字ごとに除去された手数を返す。

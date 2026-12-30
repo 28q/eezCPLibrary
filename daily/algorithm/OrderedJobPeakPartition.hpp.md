@@ -82,11 +82,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedJobPeakPartition.hpp
 layout: document
-title: "\u4ED5\u4E8B\u9806\u3092\u4FDD\u3061\u65E5\u3054\u3068\u306E\u6700\u5927\u96E3\
-  \u5EA6\u306E\u5408\u8A08\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "D \u533A\u9593\u3078\u306E\u5206\u5272\u3067\u533A\u9593\u6700\u5927\u5024\
+  \u306E\u7DCF\u548C\u3092\u6700\u5C0F\u5316"
 ---
 
-仕事列を順序を保ってちょうど $D$ 個の非空な日に分割する。一日の費用がその日の仕事の最大難度であるとき、総費用を最小化する。
+整数列をちょうど D 個の非空連続区間に分割する。各区間の費用をその最大値として、区間費用の総和を最小化する。
 
 ## API
 

@@ -77,8 +77,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BestArrivalBeforeWindowClose.hpp
 layout: document
-title: "\u9589\u5E97\u307E\u3067\u306B\u7A93\u53E3\u3092\u5229\u7528\u3067\u304D\u308B\
-  \u6700\u5C11\u5F85\u3061\u306E\u5230\u7740\u6642\u523B"
+title: "\u6642\u9593\u7A93\u5185\u306E\u5229\u7528\u6642\u9593\u5236\u7D04\u4ED8\u304D\
+  \u6700\u5C0F\u5F85\u3061\u6642\u9593"
 ---
 
 ## 問題

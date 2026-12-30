@@ -170,8 +170,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingDepthSubtreeCredits.hpp
 layout: document
-title: "\u914D\u9001\u6728\u306E\u4E0B\u6D41\u3067\u4E16\u4EE3\u3054\u3068\u306B\u5897\
-  \u6E1B\u304C\u53CD\u8EE2\u3059\u308B\u52A0\u7B97"
+title: "\u6DF1\u3055\u306E\u5076\u5947\u3067\u7B26\u53F7\u304C\u53CD\u8EE2\u3059\u308B\
+  \u90E8\u5206\u6728\u52A0\u7B97"
 ---
 
 ## 問題

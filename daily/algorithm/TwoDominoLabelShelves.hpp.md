@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoDominoLabelShelves.hpp
 layout: document
-title: "\u4E21\u7AEF\u306B\u756A\u53F7\u3092\u6301\u3064\u672D\u3092\u3001\u540C\u3058\
-  \u756A\u53F7\u304C\u91CD\u306A\u3089\u306A\u3044\u4E8C\u3064\u306E\u68DA\u3078\u5206\
-  \u3051\u308B"
+title: "\u6574\u6570\u5BFE\u3092\u4E8C\u7FA4\u306B\u5206\u3051\u5404\u7FA4\u3067\u6210\
+  \u5206\u306E\u30E9\u30D9\u30EB\u3092\u91CD\u8907\u3055\u305B\u306A\u3044\u5272\u5F53"
 ---
 
 各札には番号が二つ記される。全札をいずれかの棚に置き、一本の棚に同じ番号の出現が二つ以上あってはいけない。 二分できるなら各札の棚番号を、できないなら解なしを返す。

@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedLotTypeMatching.hpp
 layout: document
-title: "\u7A2E\u985E\u3068\u500B\u6570\u3067\u307E\u3068\u3081\u305F\u4E8C\u672C\u306E\
-  \u51FA\u8377\u5217\u3092\u9806\u306B\u7A81\u304D\u5408\u308F\u305B\u3001\u540C\u7A2E\
-  \u306E\u5BFE\u3092\u6700\u591A\u306B\u3059\u308B"
+title: "\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\u5727\u7E2E\u3055\u308C\u305F\u4E8C\u5217\
+  \u306E\u6700\u9577\u5171\u901A\u90E8\u5206\u5217\u9577"
 ---
 
 二本の列の各ロットには種類と個数がある。一部を捨てられるが並び替えはできず、同じ種類の品どうしを一対にする。 作れる対の最大個数を、ロットを個品へ展開せず返す。

@@ -93,8 +93,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DoubleStackRailYard.hpp
 layout: document
-title: "2\u672C\u306E\u4E26\u5217\u30B9\u30BF\u30C3\u30AF\u3067\u5217\u8ECA\u3092\u4E26\
-  \u3079\u66FF\u3048\u308B"
+title: "\u4E8C\u672C\u306E\u4E26\u5217\u30B9\u30BF\u30C3\u30AF\u306B\u3088\u308B\u9806\
+  \u5217\u5909\u63DB"
 ---
 
 ## 問題

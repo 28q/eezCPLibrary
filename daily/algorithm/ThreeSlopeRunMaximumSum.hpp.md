@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeSlopeRunMaximumSum.hpp
 layout: document
-title: "\u5897\u52A0\u30FB\u6E1B\u5C11\u30FB\u5897\u52A0\u306E\u4E09\u76F8\u3092\u5099\
-  \u3048\u305F\u9023\u7D9A\u533A\u9593\u548C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u72ED\u7FA9\u5897\u52A0\u30FB\u6E1B\u5C11\u30FB\u5897\u52A0\u306E3\u533A\u9593\
+  \u3092\u6301\u3064\u533A\u9593\u548C\u306E\u6700\u5927\u5316"
 ---
 
 連続区間を山と谷で三つに分け、狭義増加、狭義減少、狭義増加の順で各相に一辺以上含める。区間和の最大値と折返点を求める。

@@ -89,8 +89,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MomentumFrogRoute.hpp
 layout: document
-title: "\u76F4\u524D\u306E\u8DF3\u8E8D\u8DDD\u96E2\u304B\u30891\u3060\u3051\u4F38\u7E2E\
-  \u3057\u3066\u77F3\u3092\u6E21\u308B"
+title: "\u524D\u56DE\u8DF3\u8E8D\u8DDD\u96E2\xB11\u306E\u9077\u79FB\u5236\u7D04\u4ED8\
+  \u304D\u4E00\u6B21\u5143\u70B9\u9593\u5230\u9054"
 ---
 
 ## 問題

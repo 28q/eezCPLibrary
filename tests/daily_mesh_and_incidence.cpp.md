@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/geometry/GridIslandStats.hpp
-    title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5CF6\u30E9\u30D9\u30EB\u30FB\u9762\u7A4D\
-      \u30FB\u5468\u9577\u30FB\u5916\u63A5\u67A0"
+    title: "\u4E8C\u5024\u683C\u5B50\u306E4\u8FD1\u508D\u9023\u7D50\u6210\u5206\u30FB\
+      \u9762\u7A4D\u30FB\u5468\u9577\u30FB\u5916\u63A5\u77E9\u5F62"
   - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"

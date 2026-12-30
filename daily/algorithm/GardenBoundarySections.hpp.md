@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GardenBoundarySections.hpp
 layout: document
-title: "\u540C\u3058\u4F5C\u7269\u306E\u5404\u9023\u7D50\u533A\u753B\u3092\u56F2\u3080\
-  \u67F5\u306E\u9577\u3055\u3068\u76F4\u7DDA\u672C\u6570"
+title: "\u540C\u5024\u56DB\u9023\u7D50\u6210\u5206\u3054\u3068\u306E\u9762\u7A4D\u30FB\
+  \u5468\u9577\u30FB\u5883\u754C\u76F4\u7DDA\u533A\u9593\u6570"
 ---
 
 文字盤の同じ文字で四連結な各区画について、面積、露出辺の長さ、外周と穴を取り囲む最大直線区間の本数を求める。同じ直線上でも離れた柵は別々に数える。

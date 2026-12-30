@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/ParallelSwapRounds.hpp
-    title: "\u4F4D\u7F6E\u3092\u5171\u6709\u3057\u306A\u3044 swap \u3092\u540C\u6642\
-      \u306B\u884C\u3046\u6700\u5C0F\u30E9\u30A6\u30F3\u30C9\u6570"
+    title: "\u6DFB\u5B57\u306E\u91CD\u306A\u3089\u306A\u3044\u5BFE\u306E\u540C\u6642\
+      \u4EA4\u63DB\u306B\u3088\u308B\u5217\u5909\u63DB\u306E\u6700\u5C0F\u56DE\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

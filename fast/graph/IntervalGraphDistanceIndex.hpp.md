@@ -173,13 +173,13 @@ data:
   verifiedWith: []
 documentation_of: fast/graph/IntervalGraphDistanceIndex.hpp
 layout: document
-title: "\u533A\u9593\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2\u3068\u7D4C\u8DEF\
-  \u5FA9\u5143"
+title: "\u533A\u9593\u4EA4\u5DEE\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2\u30FB\
+  \u7D4C\u8DEF\u5FA9\u5143"
 ---
 
 ## 問題
 
-$N$ 個の区間が与えられる。重なる 2 区間の間を 1 回で移動できるとき、指定した 2 区間間の**最少移動回数**を求める。区間の包含・重複を許し、辺を列挙しない。同じ入力に対して何度も問い合わせる場合に使う。
+$N$ 個の区間が与えられる。各区間を頂点とし、交差する区間同士を辺で結ぶ無向グラフを定める。指定した2頂点の最短距離（経路の辺数）と経路を求める。区間の包含・重複を許し、辺を列挙しない。
 
 ## API
 

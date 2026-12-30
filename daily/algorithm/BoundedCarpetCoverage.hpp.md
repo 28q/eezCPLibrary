@@ -58,11 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BoundedCarpetCoverage.hpp
 layout: document
-title: "\u56FA\u5B9A\u9577\u306E\u6577\u7269\u3067\u91CD\u307F\u4ED8\u304D\u306E\u70B9\
-  \u3092\u96A0\u3059"
+title: "\u9577\u3055 L \u4EE5\u4E0B\u306E\u533A\u9593\u3092\u9AD8\u3005 C \u500B\u9078\
+  \u3076\u672A\u88AB\u8986\u91CD\u307F\u548C\u306E\u6700\u5C0F\u5316"
 ---
 
-非負の重みの列に高々 $C$ 枚の敷物を置く。一枚が連続する高々 $L$ 点を覆うとき、覆われない重みの最小和を求める。
+非負重み列に対し、長さ L 以下の区間を高々 C 個選び、どの区間にも含まれない位置の重み和を最小化する。
 
 ## API
 

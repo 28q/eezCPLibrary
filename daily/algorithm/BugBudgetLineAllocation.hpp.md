@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BugBudgetLineAllocation.hpp
 layout: document
-title: "\u3061\u3087\u3046\u3069\u6307\u5B9A\u884C\u6570\u3092\u62C5\u5F53\u8005\u306B\
-  \u914D\u308A\u3001\u8AA4\u308A\u7DCF\u6570\u304C\u4E0A\u9650\u5185\u3068\u306A\u308B\
-  \u914D\u5206\u6570\u3092\u6C42\u3081\u308B"
+title: "\u91CD\u307F\u4ED8\u304D\u975E\u8CA0\u6574\u6570\u914D\u5206\u3067\u500B\u6570\
+  \u7DCF\u548C\u3068\u91CD\u307F\u548C\u4E0A\u9650\u3092\u6E80\u305F\u3059\u89E3\u6570"
 ---
 
 担当者 $i$ が書く一行には必ず $a_i$ 個の誤りがある。担当者ごとの非負の行数を選び、総行数を指定値に合わせる。 誤りが上限以下となる異なる担当行数ベクトルの個数を指定法で返す。行の並び順は区別しない。

@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LeafDeparturesUntilTarget.hpp
 layout: document
-title: "\u6307\u5B9A\u99C5\u3092\u8449\u3068\u3057\u3066\u5916\u3059\u307E\u3067\u306E\
-  \u6700\u5C11\u5EC3\u99C5\u6570"
+title: "\u8449\u524A\u9664\u3067\u6307\u5B9A\u9802\u70B9\u3092\u9664\u53BB\u3067\u304D\
+  \u308B\u307E\u3067\u306E\u6700\u5C11\u9802\u70B9\u6570"
 ---
 
 ## 問題

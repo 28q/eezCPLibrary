@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaxCoordinateSteps.hpp
 layout: document
-title: "\u5927\u304D\u3044\u65B9\u306E\u5EA7\u6A19\u3092\u7247\u5074\u306B\u8DB3\u3057\
-  \u3066\u6307\u5B9A\u70B9\u3078\u79FB\u308B\u6700\u77ED\u624B\u9806\u3092\u6C42\u3081\
-  \u308B"
+title: "\u4E00\u65B9\u306E\u5EA7\u6A19\u3078\u73FE\u5728\u4E8C\u5EA7\u6A19\u306E\u6700\
+  \u5927\u5024\u3092\u52A0\u7B97\u3059\u308B\u6700\u77ED\u7D4C\u8DEF"
 ---
 
 非負座標(x,y)に対し、現在のmax(x,y)を一方の座標だけに加える。既知の始点・終点が与えられたとき、最小手数の経路を求める。

@@ -9,8 +9,8 @@ data:
     title: "\u884C\u5217\u7A4D\u306E\u6700\u9069\u306A\u62EC\u308A\u65B9"
   - icon: ':heavy_check_mark:'
     path: daily/fps/ConsecutiveSampleShift.hpp
-    title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
-      \u52D5"
+    title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\uFF08\u8A55\
+      \u4FA1\u5024\uFF09\u306E\u5E73\u884C\u79FB\u52D5"
   - icon: ':heavy_check_mark:'
     path: daily/math/CoprimeRectangleCounter.hpp
     title: "\u4E8C\u3064\u306E\u6574\u6570\u533A\u9593\u306E\u4E92\u3044\u306B\u7D20\

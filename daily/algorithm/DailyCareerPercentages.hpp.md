@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DailyCareerPercentages.hpp
 layout: document
-title: "\u4ECA\u65E5\u306E\u8A66\u5408\u6570\u306E\u4E0A\u9650\u3092\u5B88\u3063\u3066\
-  \u4ECA\u65E5\u3068\u901A\u7B97\u306E\u4E8C\u3064\u306E\u52DD\u7387\u3092\u540C\u6642\
-  \u306B\u5B9F\u73FE\u3059\u308B"
+title: "\u4E8C\u3064\u306E\u5206\u6570\u3092\u6574\u6570\u30D1\u30FC\u30BB\u30F3\u30C8\
+  \u306B\u4E00\u81F4\u3055\u305B\u308B\u5206\u6BCD\u4E0A\u9650\u5236\u7D04"
 ---
 
 今日少なくとも一試合、多くても $N$ 試合行う。今日の勝率と過去を含む通算勝率がそれぞれ指定した整数パーセントにぴったり一致する必要がある。 実現できる勝敗数の一例を今日と過去に分けて返す。

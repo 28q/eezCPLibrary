@@ -18,8 +18,8 @@ data:
       \ \u533A\u9593\u548C"
   - icon: ':warning:'
     path: fast/data-structure/SparseInversionEditIndex.hpp
-    title: "\u5C11\u6570\u306E\u4EEE\u7F6E\u63DB\u306B\u3088\u308B\u91CD\u307F\u4ED8\
-      \u304D\u8EE2\u5012\u30B9\u30B3\u30A2\u306E\u5909\u5316"
+    title: "\u5C11\u6570\u4F4D\u7F6E\u306E\u4EEE\u7F6E\u63DB\u306B\u3088\u308B\u533A\
+      \u9593\u91CD\u307F\u4ED8\u304D\u8EE2\u5012\u6570\u306E\u5DEE\u5206"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PairedGiftEqualization.hpp
 layout: document
-title: "\u540C\u4E00\u306E\u7BB1\u3067 2 \u7A2E\u306E\u54C1\u3092\u4E00\u7DD2\u306B\
-  \u6E1B\u3089\u3057\u3066\u5168\u7BB1\u3092\u305D\u308D\u3048\u308B"
+title: "\u5404\u5BFE\u306E\u4E8C\u6210\u5206\u306E\u5171\u901A\u6E1B\u7B97\u3068\u5168\
+  \u5BFE\u306E\u4E00\u81F4"
 ---
 
 各箱に品 A・品 B がある。一手は 1 箱だけで A を 1 減らす、B を 1 減らす、または両方を 1 減らす。 全箱の A 個数と B 個数をそれぞれ等しくする最少手数を求める。

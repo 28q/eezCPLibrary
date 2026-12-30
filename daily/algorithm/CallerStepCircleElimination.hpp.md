@@ -111,9 +111,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CallerStepCircleElimination.hpp
 layout: document
-title: "\u8AAD\u307F\u624B\u56FA\u6709\u306E\u6B69\u6570\u3067\u6570\u3048\u76F4\u3059\
-  \u5186\u74B0\u304B\u3089\u3001\u5168\u54E1\u306E\u8131\u843D\u9806\u3092\u6C42\u3081\
-  \u308B"
+title: "\u73FE\u5728\u8981\u7D20\u306B\u4F9D\u5B58\u3059\u308B\u6B69\u6570\u306E\u30E8\
+  \u30BB\u30D5\u30B9\u9806\u5217"
 ---
 
 読み手を1と数え、指定された歩数の位置にいる人を除く。その直後の人が次の読み手となる。初期の読み手も指定する。 生存者を末尾に含む除去順を返す。

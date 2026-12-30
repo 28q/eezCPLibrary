@@ -80,8 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalancedColorHalfSubsets.hpp
 layout: document
-title: "\u534A\u5206\u305A\u3064\u306B\u5206\u3051\u3066\u4E21\u888B\u306E\u7A2E\u985E\
-  \u6570\u3092\u7B49\u3057\u304F\u3059\u308B\u65B9\u6CD5\u6570"
+title: "\u7B49\u30B5\u30A4\u30BA\u5206\u5272\u3067\u4E21\u96C6\u5408\u306E\u7570\u306A\
+  \u308B\u5024\u306E\u500B\u6570\u304C\u4E00\u81F4\u3059\u308B\u5206\u5272\u6570"
 ---
 
 色別の個数が与えられる。個体を区別して半数を左袋、残りを右袋に入れ、両袋の種類数を等しくする。 選び方の数を与えた法で返す。

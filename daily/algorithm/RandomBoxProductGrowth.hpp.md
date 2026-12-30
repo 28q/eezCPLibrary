@@ -116,9 +116,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RandomBoxProductGrowth.hpp
 layout: document
-title: "\u91CD\u307F\u4ED8\u304D\u62BD\u9078\u3067\u7403\u3092\u4E00\u500B\u305A\u3064\
-  \u8FFD\u52A0\u3057\u305F\u5F8C\u306E\u3001\u7BB1\u5185\u500B\u6570\u306E\u7A4D\u306E\
-  \u671F\u5F85\u5024\u3092\u6C42\u3081\u308B"
+title: "\u91CD\u307F\u306B\u6BD4\u4F8B\u3057\u305F\u72EC\u7ACB\u30E9\u30F3\u30C0\u30E0\
+  \u6210\u5206\u52A0\u7B97\u5F8C\u306E\u6210\u5206\u7A4D\u306E\u671F\u5F85\u5024"
 ---
 
 各箱の初期個数と抽選重みがあり、各回独立に重み比例で一箱を選んで一個足す。 指定回数後の全箱の個数の積の期待値を法998244353で返す。

@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TideCauseway.hpp
 layout: document
-title: "\u6F6E\u306E\u6E80\u3061\u5F15\u304D\u3092\u5F85\u3063\u3066\u6D45\u702C\u3092\
-  \u6E21\u308B"
+title: "\u4E09\u89D2\u6CE2\u306E\u6642\u9593\u4F9D\u5B58\u5236\u7D04\u4ED8\u304D\u4E00\
+  \u6B21\u5143\u9077\u79FB\u306E\u5230\u9054\u6027"
 ---
 
 ## 問題

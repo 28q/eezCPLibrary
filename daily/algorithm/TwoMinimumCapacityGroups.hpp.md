@@ -66,9 +66,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoMinimumCapacityGroups.hpp
 layout: document
-title: "\u4EBA\u6570\u3068\u6700\u5C0F\u80FD\u529B\u306E\u7A4D\u304C\u5404\u81EA\u306E\
-  \u76EE\u6A19\u3092\u6E80\u305F\u3059\u3001\u91CD\u306A\u3089\u306A\u3044\u4E8C\u30C1\
-  \u30FC\u30E0\u3092\u69CB\u6210\u3059\u308B"
+title: "\u4E8C\u3064\u306E\u30B5\u30A4\u30BA\xD7\u6700\u5C0F\u5024\u4E0B\u9650\u3092\
+  \u6E80\u305F\u3059\u4E92\u3044\u306B\u7D20\u306A\u90E8\u5206\u96C6\u5408\u306E\u69CB\
+  \u6210"
 ---
 
 正の能力を持つ人を一人一チームまで割り当てる。各チームの能力は人数と最小個人能力の積。二つの別々の下限を両方満たす。 可能なら二つの非空チームの元添字を返す。使わない人を許す。

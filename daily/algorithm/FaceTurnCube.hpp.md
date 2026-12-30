@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FaceTurnCube.hpp
 layout: document
-title: "\u8272\u4ED8\u304D\u7ACB\u65B9\u4F53\u306E\u6307\u793A\u3055\u308C\u305F\u9762\
-  \u3060\u3051\u3092\u9806\u306B\u56DE\u8EE2\u3059\u308B"
+title: "3 \u6B21\u5143\u7ACB\u65B9\u4F53\u306E\u5404\u9762\u306E\u6307\u5B9A\u56DE\
+  \u8EE2\u5217\u306E\u53CD\u6620"
 ---
 
 完成状態の3×3×3立方体と既知の面回転列を与える。各手をその面の外から見た向きに適用した後の6面の色を求める。

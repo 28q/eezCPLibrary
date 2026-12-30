@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FirstFitNotebookStickers.hpp
 layout: document
-title: "\u56DE\u8EE2\u9806\u30FB\u4F4D\u7F6E\u9806\u3092\u5B88\u3063\u3066\u629C\u304D\
-  \u578B\u30B7\u30FC\u30EB\u3092\u9806\u306B\u8CBC\u308B"
+title: "\u56F3\u5F62\u306E 90 \u5EA6\u56DE\u8EE2\u4ED8\u304D\u8F9E\u66F8\u9806\u6700\
+  \u521D\u306E\u975E\u4EA4\u5DEE\u914D\u7F6E\u306E\u9010\u6B21\u69CB\u6210"
 ---
 
 空の方眼ノートと二値シール列に対し、各シールを0・90・180・270度の順、各向きでは左上座標の行優先順で試す。既存の着色部と重ならない最初の位置に貼り、なければ飛ばす。

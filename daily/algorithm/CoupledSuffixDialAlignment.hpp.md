@@ -66,11 +66,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CoupledSuffixDialAlignment.hpp
 layout: document
-title: "\u5897\u52A0\u304C\u5F8C\u7D9A\u3078\u9023\u52D5\u3059\u308B\u5341\u9032\u30C0\
-  \u30A4\u30E4\u30EB\u5217\u3092\u76EE\u6A19\u306B\u5408\u308F\u305B\u308B"
+title: "\u63A5\u5C3E\u8F9E +1 \u3068\u4E00\u70B9 \u22121 \u306E mod 10 \u64CD\u4F5C\
+  \u306B\u3088\u308B\u5217\u5909\u63DB\u306E\u6700\u5C0F\u56DE\u6570"
 ---
 
-十進数字列の位置 $i$ で、接尾辞全体を 1 増やすか、その一点だけを 1 減らす。数字は 10 で循環する。目標列までの最小回転数を求める。
+各要素が0,…,9 の列に対し、接尾辞全体に1加えるか一点だけ1減らす（法10）操作で目標列へ一致させる最小回数を求める。
 
 ## API
 

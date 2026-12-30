@@ -82,7 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/dp/RookPolynomial.hpp
 layout: document
-title: "Rook \u591A\u9805\u5F0F"
+title: "Rook \u591A\u9805\u5F0F\uFF08\u884C\u30FB\u5217\u3092\u5171\u6709\u3057\u306A\
+  \u3044\u30BB\u30EB\u9078\u629E\u306E\u500B\u6570\u5225\u91CD\u307F\u548C\uFF09"
 ---
 
 ## 問題

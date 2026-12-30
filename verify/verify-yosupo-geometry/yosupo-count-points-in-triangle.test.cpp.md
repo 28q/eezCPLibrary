@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/geometry/PolygonWeights.hpp
-    title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
-      \u5916\u5074\u306E\u91CD\u307F\u548C"
+    title: "\u591A\u89D2\u5F62\u5185\u30FB\u5883\u754C\u30FB\u5916\u306E\u70B9\u306E\
+      \u91CD\u307F\u548C\uFF08\u767B\u9332\u9802\u70B9\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

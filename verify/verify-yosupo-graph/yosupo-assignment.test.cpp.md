@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/optimization/AssignmentSensitivity.hpp
-    title: "\u5272\u5F53\u554F\u984C\u306E\u5358\u4E00\u8FBA\u5909\u66F4\u306B\u5BFE\
-      \u3059\u308B\u611F\u5EA6\u5206\u6790"
+    title: "\u5272\u5F53\u554F\u984C\u306E\u8FBA\u306E\u5FC5\u9808\u30FB\u7981\u6B62\
+      \u30FB\u8CBB\u7528\u5909\u66F4\u5F8C\u306E\u6700\u9069\u5024"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

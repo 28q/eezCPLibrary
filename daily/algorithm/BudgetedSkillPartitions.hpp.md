@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BudgetedSkillPartitions.hpp
 layout: document
-title: "\u73ED\u3054\u3068\u306E\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\
-  \u306E\u5408\u8A08\u304C\u4E88\u7B97\u4EE5\u4E0B\u306B\u306A\u308B\u73ED\u5206\u3051\
-  \u3092\u6570\u3048\u308B"
+title: "\u30B0\u30EB\u30FC\u30D7\u5185\u306E\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\
+  \u306E\u5DEE\u306E\u7DCF\u548C\u3092\u5236\u9650\u3057\u305F\u5206\u5272\u6570"
 ---
 
 番号付きの人がそれぞれ一つの技能値を持つ。全員を無名の空でない班へ分ける。各班の費用は最大技能値から最小技能値を引いたもの。 全班の費用合計が上限以下となる分け方の個数を指定法で求める。

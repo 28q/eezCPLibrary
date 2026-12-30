@@ -126,8 +126,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LeastEdgeSimpleRoadCycle.hpp
 layout: document
-title: "\u6700\u3082\u8EFD\u3044\u8FBA\u3092\u542B\u3081\u3089\u308C\u308B\u5358\u7D14\
-  \u5468\u56DE\u3092\u5FA9\u5143\u3059\u308B"
+title: "\u5168\u5358\u7D14\u9589\u8DEF\u306B\u304A\u3051\u308B\u6700\u5C0F\u8FBA\u91CD\
+  \u307F\u306E\u6700\u5C0F\u5316\u3068\u9589\u8DEF\u5FA9\u5143"
 ---
 
 ## 問題

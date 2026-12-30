@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CardDuelOutcomeTable.hpp
 layout: document
-title: "\u52DD\u6557\u6570\u3092\u6307\u5B9A\u3057\u305F\u3068\u304D\u4E8C\u4EBA\u306E\
-  \u672D\u9806\u306E\u7D44\u3092\u6570\u3048\u308B"
+title: "\u53B3\u5BC6\u306A\u5927\u5C0F\u95A2\u4FC2\u306E\u500B\u6570\u3092\u6307\u5B9A\
+  \u3057\u305F\u4E8C\u5217\u306E\u9806\u5217\u5BFE\u306E\u6570"
 ---
 
 二人がそれぞれ $1$ から $N$ を一枚ずつ持ち、全札を一枚ずつ出す。値が大きい人が勝ち、同値は引分とする。 それぞれが $A,B$ 回勝つ二つの札順の組数と、条件を満たす一例を求める。

@@ -47,11 +47,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularNeighborConsensus.hpp
 layout: document
-title: "\u5186\u74B0\u3067\u96A3\u306E\u5024\u3092\u540C\u671F\u30B3\u30D4\u30FC\u3057\
-  \u3066\u5168\u4F53\u3092\u540C\u3058\u5024\u306B\u3059\u308B"
+title: "\u5186\u74B0\u4E0A\u306E\u5DE6\u53F3\u96A3\u63A5\u5024\u306E\u540C\u6642\u30B3\
+  \u30D4\u30FC\u306B\u3088\u308B\u7B49\u5024\u5316\u306E\u6700\u5C0F\u56DE\u6570\uFF08\
+  \u5024\u5225\uFF09"
 ---
 
-整数の円環が与えられる。毎ラウンド、全点が同時に自分または左右隣の直前の値を選ぶ。各出現値ごとに、円環全体をその値にする最短ラウンド数を求める。
+整数の円環が与えられる。各操作で全点が同時に自分または左右隣の直前の値を選ぶ。各出現値について円環全体をその値にする最小操作回数を求める。
 
 ## API
 

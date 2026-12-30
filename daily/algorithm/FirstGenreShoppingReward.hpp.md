@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FirstGenreShoppingReward.hpp
 layout: document
-title: "\u5404\u30B8\u30E3\u30F3\u30EB\u306E\u521D\u8CFC\u5165\u306B\u52A0\u70B9\u304C\
-  \u3042\u308B\u8CB7\u3044\u7269\u306E\u6E80\u8DB3\u5EA6\u3092\u6700\u5927\u306B\u3059\
-  \u308B"
+title: "\u30E9\u30D9\u30EB\u5225\u521D\u56DE\u30DC\u30FC\u30CA\u30B9\u4ED8\u304D 0/1\
+  \ \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
 ---
 
 商品には価格、満足度、ジャンルがあり、予算内で各商品を1回まで買える。購入した各ジャンルについて一度ずつ共通ボーナス $K$ を得る。 得られる最大満足度を求める。

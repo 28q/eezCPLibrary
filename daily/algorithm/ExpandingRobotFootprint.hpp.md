@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExpandingRobotFootprint.hpp
 layout: document
-title: "\u5468\u671F\u3054\u3068\u306B\u56DB\u65B9\u3078\u5E83\u304C\u308B\u30ED\u30DC\
-  \u30C3\u30C8\u7FA4\u306E\u5230\u9054\u9818\u57DF"
+title: "\u5468\u671F\u7684\u306A\u5341\u5B57\u8FD1\u508D\u5897\u6B96\u3068\u5171\u901A\
+  \u65B9\u5411\u79FB\u52D5\u3067\u5360\u6709\u53EF\u80FD\u306A\u5168\u30BB\u30EB"
 ---
 
 岩壁に囲まれた盤で一つの開始点を選び、全機を同じ方向に動かす。移動を一定回数繰り返すたびに各機の四方にも新たな機体が現れる。岩と衝突せずに機体が占めうる全マスを求める。

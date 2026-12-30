@@ -57,8 +57,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReplicatedIntervalOverlapGrowth.hpp
 layout: document
-title: "\u540C\u3058\u533A\u9593\u30DA\u30A2\u306E\u8907\u88FD\u3092\u4F38\u3070\u3057\
-  \u7DCF\u5171\u901A\u9577\u3092\u5B89\u304F\u78BA\u4FDD\u3059\u308B"
+title: "\u540C\u3058\u533A\u9593\u5BFE\u3092 N \u7D44\u7528\u610F\u3057\u5171\u901A\
+  \u533A\u9593\u9577\u306E\u548C\u3092\u5897\u3084\u3059\u6700\u5C0F\u7AEF\u70B9\u79FB\
+  \u52D5\u8CBB\u7528"
 ---
 
 同じ二つの区間を $N$ 組用意する。単位費用で選んだ一区間の片端を一だけ外へ伸ばし、対応ペアごとの共通長の合計を $K$ 以上にする最少費用を求める。

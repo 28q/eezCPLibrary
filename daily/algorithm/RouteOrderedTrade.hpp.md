@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RouteOrderedTrade.hpp
 layout: document
-title: "\u524D\u5411\u304D\u8857\u9053\u3067\u79FB\u52D5\u524D\u5F8C\u306B\u4E00\u5EA6\
-  \u305A\u3064\u53D6\u5F15\u3059\u308B\u3068\u304D\u306E\u6700\u5927\u5DEE\u76CA"
+title: "DAG\u4E0A\u306E\u5230\u9054\u53EF\u80FD\u9802\u70B9\u5BFE\u306E\u91CD\u307F\
+  \u5DEE\u6700\u5927\u5316"
 ---
 
 ## 問題

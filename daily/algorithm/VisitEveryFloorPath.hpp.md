@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/VisitEveryFloorPath.hpp
 layout: document
-title: "\u969C\u5BB3\u306E\u306A\u3044\u5168\u30BB\u30EB\u3092\u4E00\u5EA6\u305A\u3064\
-  \u901A\u3063\u3066\u7D42\u70B9\u306B\u7740\u304F\u6B69\u884C\u6570"
+title: "\u969C\u5BB3\u7269\u4ED8\u304D\u683C\u5B50\u306E\u7AEF\u70B9\u6307\u5B9A\u30CF\
+  \u30DF\u30EB\u30C8\u30F3\u8DEF\u306E\u500B\u6570"
 ---
 
 壁以外が20セル以下の盤で、指定開始点から指定終点へ4近傍移動する。全ての壁以外のセルをちょうど一度ずつ訪れる歩行の数を求める。

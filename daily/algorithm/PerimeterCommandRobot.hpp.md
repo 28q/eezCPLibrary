@@ -53,9 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PerimeterCommandRobot.hpp
 layout: document
-title: "\u9577\u65B9\u5F62\u306E\u7E01\u3092\u53CD\u6642\u8A08\u56DE\u308A\u306B\u9032\
-  \u3080\u30ED\u30DC\u30C3\u30C8\u306E\u4F4D\u7F6E\u3068\u5230\u7740\u65B9\u5411\u3092\
-  \u5F97\u308B"
+title: "\u683C\u5B50\u9577\u65B9\u5F62\u306E\u5468\u4E0A\u306E\u5DE1\u56DE\u79FB\u52D5\
+  \u3068\u63A5\u7DDA\u65B9\u5411\u306E\u8A08\u7B97"
 ---
 
 左下から東を向いて進み、次の一歩で外に出るときだけ左へ90度曲がる。複数の大量歩行命令の後の位置と向きを求める。

@@ -47,12 +47,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SelfLoopDieBoardExpectations.hpp
 layout: document
-title: "\u4F4D\u7F6E\u5225\u306B\u9762\u6570\u304C\u7570\u306A\u308B\u505C\u6EDE\u3042\
-  \u308A\u306E\u30B5\u30A4\u30B3\u30ED\u306E\u6B8B\u308A\u624B\u6570\u3092\u6C42\u3081\
-  \u308B"
+title: "\u4F4D\u7F6E i \u304B\u3089\u4E00\u69D8\u306B 0,\u2026,A[i] \u9032\u3080\u78BA\
+  \u7387\u904E\u7A0B\u306E\u671F\u5F85\u5230\u9054\u56DE\u6570"
 ---
 
-位置 $i$ から $0,1,\ldots,A_i$ マスが等確率で進める。終点を超えない前進盤で、各初期位置から終点へ到達するまでの期待手数を求める。
+位置 i から 0,…,A[i] の整数だけ等確率で右へ進む。終点を超えない前進過程で、各開始位置から終点に到達するまでの期待操作回数を求める。
 
 ## API
 

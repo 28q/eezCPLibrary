@@ -55,11 +55,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RotatingMonochromeBoxIntake.hpp
 layout: document
-title: "\u5186\u74B0\u306E\u5404\u59CB\u70B9\u304B\u3089\u5358\u8272\u7BB1\u3092\u57CB\
-  \u3081\u3066\u53D7\u3051\u5165\u308C\u308B\u500B\u6570\u3092\u6C42\u3081\u308B"
+title: "\u5186\u74B0\u4E0A\u306E\u5404\u59CB\u70B9\u3067\u5BB9\u91CF K \u306E\u540C\
+  \u5024\u30B0\u30EB\u30FC\u30D7 M \u500B\u3078\u306E\u6700\u5927\u5272\u5F53\u6570"
 ---
 
-色列を任意の位置から一周読む。到着した色を同色の空き箱、なければ未使用箱、どちらもなければ廃棄とする。容量 $K$ の単色箱 $M$ 個で受け入れる個数を全始点について求める。
+色番号列を円環上の任意の始点から1周走査する。到着した値を、同じ値だけを持つ空き容量のある群、なければ未使用群に割り当て、いずれもなければ除外する。容量 K の群 M 個への割当数を全始点について求める。
 
 ## API
 

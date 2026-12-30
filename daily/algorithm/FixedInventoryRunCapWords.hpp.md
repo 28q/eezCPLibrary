@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FixedInventoryRunCapWords.hpp
 layout: document
-title: "\u4E8C\u5024\u306E\u500B\u6570\u3068\u5404\u5024\u306E\u9023\u9577\u4E0A\u9650\
-  \u3092\u56FA\u5B9A\u3057\u3066\u5217\u3092\u6570\u3048\u308B"
+title: "0\u30681\u306E\u500B\u6570\u3068\u6700\u5927\u9023\u7D9A\u9577\u3092\u6307\
+  \u5B9A\u3057\u305F\u4E8C\u5024\u5217\u6570"
 ---
 
 0と1の総数と、それぞれが連続してよい最大長を与える。両方の連長制約を満たす並べ方を数える。

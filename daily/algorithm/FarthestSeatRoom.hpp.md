@@ -74,11 +74,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FarthestSeatRoom.hpp
 layout: document
-title: "\u6700\u8FD1\u508D\u304B\u3089\u6700\u3082\u9060\u3044\u5EA7\u5E2D\u3078\u9806\
-  \u306B\u7740\u5E2D\u3059\u308B"
+title: "\u6700\u8FD1\u508D\u9078\u629E\u70B9\u304B\u3089\u306E\u8DDD\u96E2\u3092\u6700\
+  \u5927\u306B\u3059\u308B\u7A7A\u70B9\u306E\u633F\u5165\u30FB\u524A\u9664"
 ---
 
-一列の席で到着者は他の人との最短距離が最大の空席に座る。同距離なら左を優先し、途中で指定席から退出できる。各着席位置を求める。
+1列の N 点から、選択済みのどの点にも属さない位置を追加する。最近傍選択点との距離が最大の点を選び、同距離なら最左を選ぶ。指定点の削除操作も処理する。
 
 ## API
 

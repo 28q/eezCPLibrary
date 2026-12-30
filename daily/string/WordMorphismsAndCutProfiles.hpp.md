@@ -4,8 +4,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/string/BinaryWordBudgetsAndAssemblies.hpp
-    title: "\u4E8C\u9032\u8A9E\u306E\u64CD\u4F5C\u4E88\u7B97\u30FB\u77ED\u8A9E\u306E\
-      \u7D44\u307F\u7ACB\u3066\u30FB\u983B\u5EA6\u306E\u4FEE\u5FA9"
+    title: "\u4E8C\u5024\u5217\u306E\u8CBB\u7528\u4ED8\u304D\u64CD\u4F5C\u30FB\u30D1\
+      \u30BF\u30FC\u30F3\u9023\u7D50\u30FB\u983B\u5EA6\u5747\u4E00\u5316"
   - icon: ':warning:'
     path: tests/sequence_text2_28.cpp
     title: tests/sequence_text2_28.cpp
@@ -281,15 +281,15 @@ data:
   verifiedWith: []
 documentation_of: daily/string/WordMorphismsAndCutProfiles.hpp
 layout: document
-title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8\u96C6\
-  \u30FB\u5207\u308A\u51FA\u3057\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB"
+title: "\u4E00\u6589\u6587\u5B57\u7F6E\u63DB\u30FB\u533A\u9593\u5225\u7DE8\u96C6\u30FB\
+  \u5206\u5272\u6570"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
 
 <a id="text-cyclic-successor-expansion-letter-histogram"></a>
 
-## 文字ごとの連続後続字への一斉展開後の頻度を求める
+## 文字別の連続後続文字への一斉置換 T 回後の文字頻度
 
 英小文字列と文字別幅に対し、各字をアルファベット円環上の次の指定個数の字で一斉置換し、$T$ 回後の各文字の個数を求める。
 
@@ -309,7 +309,7 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 
 <a id="text-partition-disjoint-swaps-reversal-replacement-cost"></a>
 
-## 分割した各片で反転・互いに素な交換・置換を使って一致させる
+## 同じ境界で分割して区間反転・添字の重ならない交換・置換による最小変換費用
 
 等長の英小文字列 $S,T$ に対し同じ境界で分割し、各片を高々1反転・頂点の重ならない交換・各位置高々1置換で対応片へ変換する最少操作数を求める。
 
@@ -339,9 +339,9 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 
 <a id="text-query-expanded-three-key-display-character"></a>
 
-## 複製・反転・末尾削除のキー列から完成表示の指定文字を求める
+## 全文複製・反転・末尾削除後の文字列の指定位置照会
 
-文字入力と、全文複製・全文反転・末尾削除を表す固定キー列が与えられる。表示全体を展開せずに最終長と指定位置の文字を求める。
+各文字の末尾追加、全文複製、全文反転、末尾削除の操作列が与えられる。文字列を展開せずに最終長と指定位置の文字を求める。
 
 - **API:** `ThreeKeyDisplayIndex(keys); size(); at(k)`。英小文字の入力、* は末尾削除、# は複製、% は反転。途中長がuint64を超える場合は例外。
 - **根拠:** 各キー後の長さを記録し、問合せ文字の位置を末尾から逆算する。反転では鏡映し、複製では後半の位置を前半へ戻す。追加された末尾に達したとき文字が確定する。
@@ -361,9 +361,9 @@ title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8
 
 <a id="text-first-mark-round-covering-substrings"></a>
 
-## 指定順の位置に印をつけ、印を含む部分文字列が閾値へ達する時点を求める
+## 指定点の順次有効化で有効点を含む区間数が K 以上となる最初の時刻
 
-長さ $N$ の列で指定位置に順に印をつける。印を少なくとも1個含む非空連続区間の数が初めて $K$ 以上となる操作回数を求める。
+長さ N の列で指定順に一点を有効化する。有効点を一つ以上含む非空区間の個数が初めて K 以上になる操作番号を求める。
 
 - **API:** `first_mark_round_covering_substrings(n,order,need)`。重複した印は変化なし。閾値0は0回、初回操作は1回。
 - **根拠:** 追加した印を初めて含む区間は、左の直前の印と右の直後の印の間で両端を選ぶ区間だけ。左右の選択肢数の積を加算し、閾値を超えるかは先に除算比較する。

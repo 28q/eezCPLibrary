@@ -95,8 +95,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularHoleSlide.hpp
 layout: document
-title: "\u5186\u74B0\u306E1\u7A7A\u6240\u3092\u96A3\u306E\u99D2\u3068\u4EA4\u63DB\u3059\
-  \u308B"
+title: "\u5186\u74B0\u4E0A\u306E\u7A7A\u6240\u3068\u306E\u96A3\u63A5\u4EA4\u63DB\u306B\
+  \u3088\u308B\u6700\u5C11\u914D\u7F6E\u5909\u63DB"
 ---
 
 ## 問題

@@ -38,11 +38,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HeaviestStoneCollisions.hpp
 layout: document
-title: "\u6BCE\u56DE\u3044\u3061\u3070\u3093\u91CD\u3044\u4E8C\u77F3\u3092\u885D\u7A81\
-  \u3055\u305B\u308B"
+title: "\u6700\u5927\u4E8C\u8981\u7D20\u3092\u5DEE\u3067\u7F6E\u63DB\u3059\u308B\u591A\
+  \u91CD\u96C6\u5408\u306E\u7E2E\u7D04"
 ---
 
-石の重さの多重集合に対し、毎回最も重い二石を取り除く。差が正ならその重さの石を戻す。 最後に残る重さ（なければ 0）を求める。
+非負整数の多重集合から最大の二要素を取り除き、差が正ならその差を追加する操作を繰り返す。 最後に残る値を求める。空集合なら 0。
 
 ## API
 

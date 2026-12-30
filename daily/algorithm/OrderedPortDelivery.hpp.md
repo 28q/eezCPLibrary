@@ -79,8 +79,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedPortDelivery.hpp
 layout: document
-title: "\u8377\u7269\u306E\u9806\u756A\u3092\u5B88\u3063\u3066\u6E2F\u3078\u307E\u3068\
-  \u3081\u3066\u904B\u3076"
+title: "\u9806\u5E8F\u56FA\u5B9A\u8981\u7D20\u306E\u5BB9\u91CF\u30FB\u8DDD\u96E2\u5236\
+  \u7D04\u4ED8\u304D\u6700\u5C0F\u79FB\u52D5\u8CBB\u7528"
 ---
 
 ## 問題

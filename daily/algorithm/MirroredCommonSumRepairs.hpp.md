@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MirroredCommonSumRepairs.hpp
 layout: document
-title: "\u93E1\u4F4D\u7F6E\u306E\u5168\u30DA\u30A2\u3092\u5171\u901A\u548C\u306B\u63C3\
-  \u3048\u308B\u6700\u5C11\u66F8\u63DB\u3048\u3092\u5FA9\u5143\u3059\u308B"
+title: "\u5BFE\u79F0\u4F4D\u7F6E\u306E\u5024\u306E\u548C\u3092\u3059\u3079\u3066\u7B49\
+  \u3057\u304F\u3059\u308B\u6700\u5C0F\u4E00\u70B9\u7F6E\u63DB\u6570"
 ---
 
 偶数長列の各値は $1\ldots K$。値を同範囲の別の整数へ書き換えて、全ての鏡位置ペアの和を一致させる最少手数を求める。

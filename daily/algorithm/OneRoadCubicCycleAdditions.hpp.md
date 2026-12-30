@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneRoadCubicCycleAdditions.hpp
 layout: document
-title: "\u8FBA\u4E00\u672C\u3067\u5168\u3066\u4E09\u53C9\u8DEF\u306E\u74B0\u3092\u4F5C\
-  \u308B\u99C5\u5BFE"
+title: "\u6728\u306B\u4E00\u8FBA\u8FFD\u52A0\u3057\u3066\u5168\u9802\u70B9\u6B21\u6570\
+  3\u306E\u552F\u4E00\u9589\u8DEF\u3092\u4F5C\u308B\u9802\u70B9\u5BFE\u6570"
 ---
 
 ## 問題

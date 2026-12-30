@@ -1,7 +1,7 @@
 [
   {
     "id": "paint-toggle",
-    "label": "塗装・反転・上書きの逆算",
+    "label": "部分行列上書き・反転・逆変換",
     "ids": [
       "fixed-rectangle-bit-brush",
       "monochrome-layer-printer",
@@ -55,7 +55,7 @@
   },
   {
     "id": "matrix-transform",
-    "label": "行・列の並べ替えと盤面変形",
+    "label": "行・列の置換と行列変換",
     "ids": [
       "ordered-submatrix-deletion",
       "prefix-rectangle-unit-plan",
@@ -118,7 +118,7 @@
   },
   {
     "id": "route-maze",
-    "label": "盤上の移動・迷路・脱出",
+    "label": "格子グラフの最短路・到達性",
     "ids": [
       "uniform-monotone-path-flips",
       "single-box-push-maze",
@@ -237,7 +237,7 @@
   },
   {
     "id": "terrain-connect",
-    "label": "地形の変化・連結・到達範囲",
+    "label": "格子の動的連結成分・到達可能領域",
     "ids": [
       "simultaneous-line-erosion",
       "falling-bricks-after-hits",
@@ -358,7 +358,7 @@
   },
   {
     "id": "place-construct",
-    "label": "駒の配置・色分け・盤面構成",
+    "label": "格子配置・彩色・行列構成",
     "ids": [
       "rook-round-decomposition",
       "diagonal-palette-assignment",
@@ -451,7 +451,7 @@
   },
   {
     "id": "game-puzzle",
-    "label": "対戦ゲーム・落下・物理パズル",
+    "label": "組合せゲーム・格子シミュレーション",
     "ids": [
       "sliding-tile-reachability",
       "othello-one-move",
@@ -619,7 +619,7 @@
   },
   {
     "id": "crossword-latin",
-    "label": "文字盤・ラテン方格・数独",
+    "label": "文字行列・パターン・ラテン方格",
     "ids": [
       "latin-rectangle-completion",
       "visible-abcboard",

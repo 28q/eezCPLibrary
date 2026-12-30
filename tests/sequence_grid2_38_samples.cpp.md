@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/DistinctBlackRectangleOutcomes.hpp
-    title: "\u4E00\u56DE\u306E\u9ED2\u9577\u65B9\u5F62\u5857\u308A\u3067\u3067\u304D\
-      \u308B\u7570\u306A\u308B\u76E4\u9762\u6570\u3092\u6570\u3048\u308B"
+    title: "\u9577\u65B9\u5F62\u30921\u3067\u4E0A\u66F8\u304D\u3057\u3066\u5F97\u308B\
+      \u7570\u306A\u308B\u4E8C\u5024\u884C\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/EqualScorePathCompletion.hpp
     title: "\u3069\u306E\u53F3\u4E0B\u5358\u8ABF\u7D4C\u8DEF\u3067\u3082\u5408\u8A08\
@@ -28,8 +28,8 @@ data:
       \u306E\u6700\u5C0F\u9762\u7A4D\u3068\u4F4D\u7F6E\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/QuadrantHalfTurnStream.hpp
-    title: "\u7E26\u6A2A\u306E\u5207\u308C\u76EE\u3067\u56DB\u5206\u3057\u305F\u5404\
-      \u9818\u57DF\u306E\u534A\u56DE\u8EE2\u3092\u4E00\u62EC\u9069\u7528\u3059\u308B"
+    title: "\u56DB\u5206\u5272\u3057\u305F\u5404\u90E8\u5206\u884C\u5217\u306E\u534A\
+      \u56DE\u8EE2\u5217\u306E\u4E00\u62EC\u9069\u7528"
   - icon: ':warning:'
     path: daily/algorithm/RookPawnSeparationCapacity.hpp
     title: "\u4E92\u3044\u3092\u653B\u6483\u3057\u306A\u3044\u30EB\u30FC\u30AF\u3068\

@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BlockedRoomLampSight.hpp
 layout: document
-title: "\u969C\u5BB3\u7269\u3067\u906E\u3089\u308C\u308B\u56DB\u65B9\u5411\u706F\u306E\
-  \u7167\u660E\u57DF\u3068\u8FFD\u52A0\u706F\u306E\u6700\u9069\u4F4D\u7F6E"
+title: "\u969C\u5BB3\u7269\u4ED8\u304D\u56DB\u65B9\u5411\u53EF\u8996\u9818\u57DF\u3068\
+  \u8FFD\u52A0\u4E00\u59CB\u70B9\u306E\u6700\u5927\u5897\u5206"
 ---
 
 壁と床、設置済みの灯りを与える。各灯りは壁まで四方向を照らす。現在の照明域を求め、さらに空いている床に1灯を追加して新しく照らせる最大セル数とその位置を求める。

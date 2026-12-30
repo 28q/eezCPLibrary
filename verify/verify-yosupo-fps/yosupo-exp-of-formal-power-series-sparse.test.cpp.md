@@ -6,7 +6,8 @@ data:
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/fps/EulerEquation.hpp
-    title: "Euler \u4F5C\u7528\u7D20\u306E\u758E\u306A\u4FC2\u6570\u65B9\u7A0B\u5F0F"
+    title: "Euler\u4F5C\u7528\u7D20\u306B\u3088\u308B\u758E\u306A FPS \u7DDA\u5F62\
+      \u5FAE\u5206\u65B9\u7A0B\u5F0F\u3068\u4FC2\u6570\u56FA\u5B9A"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

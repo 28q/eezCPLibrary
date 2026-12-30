@@ -157,8 +157,8 @@ data:
   verifiedWith: []
 documentation_of: daily/geometry/PointKdTree.hpp
 layout: document
-title: "\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u63A2\u7D22\u3068\u77E9\u5F62\
-  \u691C\u7D22"
+title: "k-d \u6728\u306B\u3088\u308B\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\
+  \u63A2\u7D22\u30FB\u77E9\u5F62\u691C\u7D22"
 ---
 
 整数座標の点集合と問い合わせ点、または閉長方形が与えられる。最近点とその入力番号、または長方形に含まれる点を求める。

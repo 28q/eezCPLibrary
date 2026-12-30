@@ -66,9 +66,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RenewableActivityEnergy.hpp
 layout: document
-title: "\u56DE\u5FA9\u91CF\u3068\u5BB9\u91CF\u306E\u3042\u308B\u30A8\u30CD\u30EB\u30AE\
-  \u30FC\u3092\u56FA\u5B9A\u9806\u306E\u4ED5\u4E8B\u306B\u914D\u5206\u3057\u8A55\u4FA1\
-  \u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u5BB9\u91CF\u3068\u5B9A\u91CF\u56DE\u5FA9\u306E\u3042\u308B\u8CC7\u6E90\u3092\
+  \u56FA\u5B9A\u9806\u306E\u7DDA\u5F62\u5229\u5F97\u3078\u914D\u5206\u3059\u308B\u6700\
+  \u5927\u5024"
 ---
 
 容量 $E$ で満充電から始める。仕事 $i$ にエネルギーを任意の整数単位使うと単位あたり $v_i$ を得て、終了後に容量を超えない範囲で $R$ 回復する。 最大評価と各仕事で使う整数エネルギーを返す。

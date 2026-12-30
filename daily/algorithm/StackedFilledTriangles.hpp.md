@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StackedFilledTriangles.hpp
 layout: document
-title: "\u571F\u53F0\u306B\u3064\u306A\u304C\u308B\u7DD1\u306E\u4E09\u89D2\u5F62\u3092\
-  \u3061\u3087\u3046\u3069K\u6BB5\u7A4D\u3093\u3060\u6700\u5927\u9762\u7A4D"
+title: "\u4E0A\u4E0B\u306B\u63A5\u7D9A\u3059\u308B K \u500B\u306E\u5145\u586B\u4E8C\
+  \u7B49\u8FBA\u4E09\u89D2\u5F62\u306E\u6700\u5927\u9762\u7A4D"
 ---
 
 二値盤で、下に向けて各段が2マスずつ広がる中身の埋まった三角形をK個縦に積む。直下の三角形の頂点を直上の底辺の真下に置くとき、覆える最大面積を求める。

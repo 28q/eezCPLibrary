@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BatchedFifoStackTranscript.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u5C71\u3067\u3001\u5148\u7740\u9806\u306E\u5165\u8377\u3068\
-  \u51FA\u8377\u3092\u5B9F\u73FE\u3059\u308B\u4E00\u62EC\u547D\u4EE4\u5217\u3092\u4F5C\
-  \u308B"
+title: "\u4E8C\u3064\u306E\u30B9\u30BF\u30C3\u30AF\u3067 FIFO \u306E\u4E00\u62EC\u633F\
+  \u5165\u30FB\u524A\u9664\u3092\u5B9F\u73FE\u3059\u308B\u64CD\u4F5C\u5217"
 ---
 
 品の入荷個数と先着順の出荷個数が順に与えられる。二つの山は上から一つずつ取り出せ、山間移動も一個ずつである。 各要求に対する一括の入荷・山間移動・出荷を返す。在庫不足なら解なし。

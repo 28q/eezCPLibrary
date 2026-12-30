@@ -64,9 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RepeatedCookieTopTotals.hpp
 layout: document
-title: "\u3061\u3087\u3046\u3069K\u500B\u3092\u91CD\u8907\u53EF\u3067\u9078\u3076\u5168\
-  \u591A\u91CD\u96C6\u5408\u306E\u4E0A\u4F4DX\u500B\u306E\u8A55\u4FA1\u5408\u8A08\u3092\
-  \u6C42\u3081\u308B"
+title: "\u91CD\u8907\u53EF\u306E K \u8981\u7D20\u9078\u629E\u3067\u4E0A\u4F4D X \u500B\
+  \u306E\u8A55\u4FA1\u5024\u3092\u5408\u8A08"
 ---
 
 各品種には評価値があり、同一品種を何個でも選べる。個数がちょうど $K$ の選び方は品種ごとの個数だけで区別する。 評価合計の降順上位 $X$ 個を返す。同点でも異なる品種個数なら重複して返し、全通りより多い要求は全て返す。

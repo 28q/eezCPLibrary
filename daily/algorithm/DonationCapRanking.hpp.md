@@ -74,9 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DonationCapRanking.hpp
 layout: document
-title: "\u81EA\u5206\u306E\u5F97\u70B9\u3092\u6E21\u3057\u3066\u76F8\u624B\u304C\u4E0A\
-  \u9650\u3092\u8D85\u3048\u308B\u3068\u9664\u5916\u3055\u308C\u308B\u9806\u4F4D\u8868\
-  \u3067\u3001\u6700\u9AD8\u9806\u4F4D\u3092\u6C42\u3081\u308B"
+title: "\u5F97\u70B9\u306E\u79FB\u9001\u3067\u95BE\u5024\u8D85\u904E\u3057\u305F\u76F8\
+  \u624B\u3092\u524A\u9664\u3059\u308B\u6700\u826F\u9806\u4F4D"
 ---
 
 自分と相手の得点が与えられる。自分の得点を相手へ分けてよい。相手の得点が個別上限を超えると順位表から除外される。同点は上位に数えない。 到達可能な最高順位と、その順位を実現する相手への移転額を返す。

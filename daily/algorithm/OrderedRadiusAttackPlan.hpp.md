@@ -66,11 +66,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedRadiusAttackPlan.hpp
 layout: document
-title: "\u4E00\u6B21\u5143\u306E\u7BC4\u56F2\u30C0\u30E1\u30FC\u30B8\u3067\u5168\u3066\
-  \u306E\u6575\u3092\u5012\u3059"
+title: "\u56FA\u5B9A\u534A\u5F84\u306E\u4E00\u62EC\u6E1B\u7B97\u3067\u5168\u70B9\u306E\
+  \u5024\u30920\u4EE5\u4E0B\u306B\u3059\u308B\u6700\u5C0F\u56DE\u6570"
 ---
 
-数直線上の各点に体力がある。任意の中心から距離 $R$ 以下の全点に同じダメージを与えて全体を倒す最少回数を求める。
+数直線上の各点の正の初期値と定数 R が与えられる。任意の中心から距離 R 以下の全点の値を指定の同じ量だけ減らす操作で、全点を0以下にする最小回数を求める。
 
 ## API
 

@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BasketMinimumExchange.hpp
 layout: document
-title: "2 \u3064\u306E\u888B\u3092\u5024\u306E\u5B89\u3044\u4EA4\u63DB\u3067\u540C\
-  \u3058\u306B\u3059\u308B"
+title: "\u4E8C\u591A\u91CD\u96C6\u5408\u9593\u306E\u8981\u7D20\u4EA4\u63DB\u306B\u3088\
+  \u308B\u4E00\u81F4\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 非負整数の 2 袋から 1 個ずつ選び交換する。コストは交換する 2 値の小さい方である。 両袋の多重集合を一致させる最小コストを求める。

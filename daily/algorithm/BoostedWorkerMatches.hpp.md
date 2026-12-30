@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BoostedWorkerMatches.hpp
 layout: document
-title: "\u88DC\u52A9\u5238\u4ED8\u304D\u306E\u4F5C\u696D\u8005\u306B\u5272\u308A\u5F53\
-  \u3066\u3089\u308C\u308B\u4EF6\u6570\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "P \u8981\u7D20\u307E\u3067\u80FD\u529B\u5024\u3092\u52A0\u7B97\u3067\u304D\
+  \u308B\u4E8C\u90E8\u95BE\u5024\u30DE\u30C3\u30C1\u30F3\u30B0"
 ---
 
 作業ごとの必要能力と各人の能力が与えられる。各人は 1 件を担当でき、全体で $P$ 人までその人の能力に $B$ を足せる。 担当可能な最大件数を求める。

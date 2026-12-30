@@ -89,8 +89,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FenceHorizontalVerticalStrokes.hpp
 layout: document
-title: "\u6A2A\u4E00\u6BB5\u3068\u7E26\u4E00\u5217\u306E\u4E8C\u7A2E\u985E\u3067\u67F5\
-  \u3092\u5857\u308B"
+title: "\u533A\u9593\u52A0\u7B971\u3068\u4E00\u70B9\u306E\u76EE\u6A19\u5024\u4EE3\u5165\
+  \u306B\u3088\u308B\u6700\u5C0F\u5909\u63DB\u56DE\u6570"
 ---
 
 高さ列 $P,Q$ に対し、区間一段の積み増しか、単独一列を目標高まで仕上げる操作で一致させる最小手数を求める。

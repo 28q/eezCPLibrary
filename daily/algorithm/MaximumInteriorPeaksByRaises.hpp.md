@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaximumInteriorPeaksByRaises.hpp
 layout: document
-title: "\u5185\u70B9\u306E\u5C71\u3092\u6700\u591A\u4F5C\u308B\u6700\u5C0F\u52A0\u7B97\
-  \u91CF\u3068\u4F4D\u7F6E\u3092\u6C42\u3081\u308B"
+title: "\u5358\u4F4D\u52A0\u7B97\u3067\u5C40\u6240\u6700\u5927\u6570\u3092\u6700\u5927\
+  \u5316\u3059\u308B\u6700\u5C0F\u7DCF\u52A0\u7B97\u91CF"
 ---
 
 整数列の任意の位置に1ずつ足せる。両隣より高い内点の個数を最大化し、その中で総加算量が最少となる山と追加量を求める。

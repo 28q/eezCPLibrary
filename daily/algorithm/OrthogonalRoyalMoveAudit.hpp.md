@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrthogonalRoyalMoveAudit.hpp
 layout: document
-title: "\u76F4\u4EA4\u4E8C\u99D2\u306E\u6307\u793A\u624B\u3092\u9055\u53CD\u30FB\u7D99\
-  \u7D9A\u30FB\u624B\u8A70\u307E\u308A\u306B\u5206\u985E\u3059\u308B"
+title: "\u76F4\u4EA4\u79FB\u52D5\u4E8C\u70B9\u306E\u64CD\u4F5C\u5408\u6CD5\u6027\u3068\
+  \u505C\u6B62\u6761\u4EF6\u306E\u5224\u5B9A"
 ---
 
 一歩の直交駒Kと飛車型の駒Qがあり、相手が到達可能なマスには動けない。Qの指示手に対し、状態違反・移動違反・相手隣接・継続・手詰まりを区別する。

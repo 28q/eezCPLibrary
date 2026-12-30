@@ -6,7 +6,8 @@ data:
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/fps/RecurrenceWindow.hpp
-    title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u9023\u7D9A\u9805\u3068\u8EE2\u7F6E"
+    title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u9023\u7D9A\u9805\uFF08\u4EFB\u610F\
+      \u958B\u59CB\u6DFB\u5B57\uFF09\u3068\u8EE2\u7F6E"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

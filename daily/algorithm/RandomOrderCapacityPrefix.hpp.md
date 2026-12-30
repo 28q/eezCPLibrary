@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RandomOrderCapacityPrefix.hpp
 layout: document
-title: "\u7121\u4F5C\u70BA\u306A\u5230\u7740\u9806\u3067\u3001\u521D\u3081\u3066\u5BB9\
-  \u91CF\u3092\u8D85\u3048\u308B\u307E\u3067\u306B\u53D7\u3051\u5165\u308C\u308B\u500B\
-  \u6570\u5206\u5E03\u3092\u6C42\u3081\u308B"
+title: "\u7121\u4F5C\u70BA\u9806\u5217\u306E\u63A5\u982D\u8F9E\u548C\u304C\u5BB9\u91CF\
+  \u3092\u521D\u3081\u3066\u8D85\u3048\u308B\u4F4D\u7F6E\u306E\u5206\u5E03"
 ---
 
 非負の個別使用量を持つ客を一様な無作為順で受け入れる。次の客が残り容量に収まらなければ、その時点で打ち切る。 少なくとも各人数を受け入れられる確率と人数の期待値を返す。

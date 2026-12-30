@@ -115,8 +115,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoHubDegreeBudgetRoadTree.hpp
 layout: document
-title: "\u4E8C\u99C5\u306E\u6B21\u6570\u4E88\u7B97\u3092\u5B88\u308B\u5168\u57DF\u9053\
-  \u8DEF\u6728"
+title: "\u4E8C\u6307\u5B9A\u9802\u70B9\u306E\u6B21\u6570\u4E0A\u9650\u4ED8\u304D\u5168\
+  \u57DF\u6728\u306E\u69CB\u6210"
 ---
 
 ## 問題

@@ -6,8 +6,8 @@ data:
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/fps/ConsecutiveSampleShift.hpp
-    title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
-      \u52D5"
+    title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\uFF08\u8A55\
+      \u4FA1\u5024\uFF09\u306E\u5E73\u884C\u79FB\u52D5"
   - icon: ':warning:'
     path: daily/fps/ContinuedFraction.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u5206\u6570\u30FB\u4E09\u9805\u6F38\u5316\
@@ -47,7 +47,8 @@ data:
       \u591A\u9805\u5F0F\u884C\u5217\u306E\u9023\u7D9A\u7A4D"
   - icon: ':heavy_check_mark:'
     path: daily/fps/PolynomialPointTree.hpp
-    title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
+    title: "\u591A\u9805\u5F0F\u306E\u7A4D\u6728\uFF08Product Tree\uFF09\u306B\u3088\
+      \u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
   - icon: ':warning:'
     path: daily/fps/PolynomialSamples.hpp
     title: "\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u304B\u3089\u306E\u7B49\u6BD4\u91CD\

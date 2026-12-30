@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoFacedDistinctDisplays.hpp
 layout: document
-title: "\u4E8C\u8272\u306E\u9762\u304C\u3042\u308B\u5168\u3066\u306E\u672D\u306B\u3064\
-  \u3044\u3066\u4E00\u9762\u3092\u9078\u3073\u3001\u898B\u3048\u308B\u8272\u6570\u3092\
-  \u6700\u5927\u5316\u3059\u308B"
+title: "\u5404\u6574\u6570\u5BFE\u304B\u3089\u4E00\u5024\u3092\u9078\u3073\u7570\u306A\
+  \u308B\u5024\u306E\u500B\u6570\u3092\u6700\u5927\u5316"
 ---
 
 各札の表と裏に色番号が一つずつ書かれている。札ごとに見せる面を独立に一つ選ぶ。 同時に見える異なる色の最大数を求める。

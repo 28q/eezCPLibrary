@@ -3,44 +3,45 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/AcyclicFunctionalRoadReversals.hpp
-    title: "\u5404\u99C5\u306B\u5F8C\u7D99\u9053\u8DEF\u304C\u4E00\u672C\u3042\u308B\
-      \u7DB2\u306E\u7121\u9589\u8DEF\u53CD\u8EE2\u6570"
+    title: "\u6A5F\u80FD\u30B0\u30E9\u30D5\u306E\u7121\u9589\u8DEF\u306A\u8FBA\u5411\
+      \u304D\u4ED8\u3051\u6570"
   - icon: ':warning:'
     path: daily/algorithm/AlternatingDepthSubtreeCredits.hpp
-    title: "\u914D\u9001\u6728\u306E\u4E0B\u6D41\u3067\u4E16\u4EE3\u3054\u3068\u306B\
-      \u5897\u6E1B\u304C\u53CD\u8EE2\u3059\u308B\u52A0\u7B97"
+    title: "\u6DF1\u3055\u306E\u5076\u5947\u3067\u7B26\u53F7\u304C\u53CD\u8EE2\u3059\
+      \u308B\u90E8\u5206\u6728\u52A0\u7B97"
   - icon: ':warning:'
     path: daily/algorithm/BinaryCargoSubtreeReshuffleCost.hpp
-    title: "\u90E8\u5206\u6728\u3054\u3068\u306E\u5358\u4FA1\u3067\u4E8C\u8272\u7A4D\
-      \u8377\u3092\u76EE\u6A19\u914D\u7F6E\u3078\u4E26\u3079\u66FF\u3048\u308B"
+    title: "\u90E8\u5206\u6728\u5225\u8CBB\u7528\u4ED8\u304D\u4E8C\u5024\u30E9\u30D9\
+      \u30EB\u4EA4\u63DB\u306E\u6728\u4E0A\u6700\u5C0F\u8CBB\u7528"
   - icon: ':warning:'
     path: daily/algorithm/DownstreamFillUpstreamDrain.hpp
-    title: "\u679D\u4E0B\u5168\u8CAF\u6C34\u69FD\u306E\u5145\u586B\u3068\u6839\u65B9\
-      \u5411\u306E\u6392\u6C34"
+    title: "\u90E8\u5206\u6728\u306E\u4E00\u62EC\u8A2D\u5B9A\u3068\u6839\u3078\u306E\
+      \u30D1\u30B9\u306E\u4E00\u62EC\u89E3\u9664"
   - icon: ':warning:'
     path: daily/algorithm/EditableRandomThreeStopPerimeter.hpp
-    title: "\u9053\u8DEF\u9577\u306E\u66F4\u65B0\u306B\u8FFD\u5F93\u3059\u308B\u7121\
-      \u4F5C\u70BA\u4E09\u99C5\u5468\u56DE\u306E\u5E73\u5747\u8DDD\u96E2"
+    title: "\u8FBA\u91CD\u307F\u66F4\u65B0\u4ED8\u304D\u306E\u4E00\u69D8\u4E09\u9802\
+      \u70B9\u306E\u5468\u56DE\u8DDD\u96E2\u306E\u671F\u5F85\u5024"
   - icon: ':warning:'
     path: daily/algorithm/FarthestTourAfterStationExclusions.hpp
-    title: "\u8907\u6570\u99C5\u3092\u901A\u884C\u6B62\u3081\u306B\u3057\u305F\u6728\
-      \u3067\u306E\u6700\u9060\u884C\u7A0B"
+    title: "\u6728\u3067\u6307\u5B9A\u9802\u70B9\u96C6\u5408\u3092\u9664\u5916\u3057\
+      \u305F\u6700\u9060\u9802\u70B9\u8DDD\u96E2\u30AF\u30A8\u30EA"
   - icon: ':warning:'
     path: daily/algorithm/HistoricalUpwardDocumentItineraries.hpp
-    title: "\u89AA\u304C\u9806\u6B21\u6C7A\u307E\u308B\u68EE\u306E\u767A\u9001\u6642\
-      \u70B9\u306E\u6587\u66F8\u7D4C\u8DEF"
+    title: "\u89AA\u8FBA\u306E\u9010\u6B21\u8FFD\u52A0\u3068\u904E\u53BB\u6642\u70B9\
+      \u306E\u7956\u5148\u95A2\u4FC2\u30AF\u30A8\u30EA"
   - icon: ':warning:'
     path: daily/algorithm/RewindClockStationCoverTour.hpp
-    title: "\u6642\u8A08\u3060\u3051\u5DFB\u304D\u623B\u305B\u308B\u5168\u99C5\u9589\
-      \u8DEF\u306E\u6700\u5C0F\u6642\u523B\u4E0A\u9650"
+    title: "\u6642\u523B\u5DFB\u304D\u623B\u3057\u64CD\u4F5C\u3092\u8A31\u3059\u5168\
+      \u9802\u70B9\u8A2A\u554F\u9589\u6B69\u9053\u306E\u6700\u5C0F\u6642\u523B\u4E0A\
+      \u9650"
   - icon: ':warning:'
     path: daily/algorithm/SameGenerationAncestorCohorts.hpp
-    title: "\u540C\u3058\u4E16\u4EE3\u3067\u6307\u5B9A\u4EE3\u6570\u306E\u7956\u5148\
-      \u3092\u5171\u6709\u3059\u308B\u99C5\u306E\u6570"
+    title: "\u6307\u5B9A k \u7956\u5148\u3092\u5171\u6709\u3059\u308B\u540C\u6DF1\u3055\
+      \u306E\u9802\u70B9\u6570"
   - icon: ':warning:'
     path: daily/algorithm/SingleRoadRemovalsForTwoZones.hpp
-    title: "\u9053\u8DEF\u3092\u4E00\u672C\u3060\u3051\u5916\u3057\u3066\u4E8C\u90E8\
-      \u306B\u5206\u3051\u3089\u308C\u308B\u5168\u5019\u88DC"
+    title: "\u8FBA\u4E00\u3064\u306E\u524A\u9664\u3067\u4E8C\u90E8\u30B0\u30E9\u30D5\
+      \u3068\u306A\u308B\u5168\u5019\u88DC\u8FBA"
   - icon: ':warning:'
     path: daily/algorithm/detail/TransportPreorder.hpp
     title: daily/algorithm/detail/TransportPreorder.hpp
@@ -64,7 +65,8 @@ data:
       \u6210\u5206\u4E00\u89A7\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/tree/OfflineLCA.hpp
-    title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
+    title: "\u30AA\u30D5\u30E9\u30A4\u30F3 LCA\uFF08\u6700\u8FD1\u5171\u901A\u7956\
+      \u5148\uFF09\u306E\u4E00\u62EC\u8A08\u7B97"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

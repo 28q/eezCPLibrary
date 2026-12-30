@@ -3,25 +3,25 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/DistinctDivisibilityBudgetWindows.hpp
-    title: "\u500D\u6570\u306E\u500B\u6570\u304C\u5236\u9650\u5185\u306B\u3042\u308B\
-      \u7570\u306A\u308B\u9023\u7D9A\u5024\u5217\u3092\u6570\u3048\u308B"
+    title: "P \u306E\u500D\u6570\u3092\u9AD8\u3005 K \u9805\u542B\u3080\u76F8\u7570\
+      \u306A\u308B\u9023\u7D9A\u90E8\u5206\u5217\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/algorithm/EqualPairThresholdEnds.hpp
     title: "\u540C\u3058\u5024\u306E\u6DFB\u5B57\u5BFE\u3092\u6240\u5B9A\u6570\u542B\
       \u3080\u6700\u77ED\u53F3\u7AEF\u3068\u5168\u533A\u9593\u6570"
   - icon: ':warning:'
     path: daily/algorithm/ForwardJumpEndpointScores.hpp
-    title: "\u8DDD\u96E2\u306B\u51FA\u767A\u70B9\u307E\u305F\u306F\u5230\u7740\u70B9\
-      \u306E\u5024\u3092\u639B\u3051\u305F\u524D\u9032\u5F97\u70B9\u3092\u6700\u5927\
-      \u5316\u3059\u308B"
+    title: "\u5897\u52A0\u3059\u308B\u6DFB\u5B57\u5217\u306E\u8DDD\u96E2\xD7\u51FA\
+      \u767A\u5024\u307E\u305F\u306F\u5230\u7740\u5024\u306E\u7DCF\u548C\u6700\u5927\
+      \u5316"
   - icon: ':warning:'
     path: daily/algorithm/LowerBoundedLabeledBipartitions.hpp
     title: "\u5DE6\u53F3\u306E\u548C\u304C\u5225\u3005\u306E\u4E0B\u9650\u4EE5\u4E0A\
       \u3068\u306A\u308B\u5206\u914D\u3092\u6570\u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/SeparatedCoprimeRollSequences.hpp
-    title: "\u96A3\u63A5\u304C\u4E92\u3044\u306B\u7D20\u3067\u8FD1\u63A5\u518D\u4F7F\
-      \u7528\u3057\u306A\u3044\u51FA\u76EE\u5217\u3092\u6570\u3048\u308B"
+    title: "\u96A3\u63A5 GCD=1 \u304B\u3064\u7B49\u5024\u306E\u6DFB\u5B57\u5DEE\u2265\
+      3 \u3092\u6E80\u305F\u3059 1,\u2026,6 \u306E\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/SubsequenceSumUnionBits.hpp
     title: "\u5168\u90E8\u5206\u5217\u548C\u306E\u3069\u308C\u304B\u3067\u7ACB\u3064\

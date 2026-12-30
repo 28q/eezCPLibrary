@@ -92,8 +92,8 @@ data:
   verifiedWith: []
 documentation_of: daily/dp/StockTradePlan.hpp
 layout: document
-title: "\u624B\u6570\u6599\u30FB\u51B7\u5374\u671F\u9593\u3064\u304D\u306E\u6700\u5927\
-  \u53D6\u5F15\u76CA"
+title: "\u4FA1\u683C\u5217\u306E\u6700\u5927\u53D6\u5F15\u76CA DP\uFF08\u56DE\u6570\
+  \u4E0A\u9650\u30FB\u624B\u6570\u6599\u30FB\u58F2\u5374\u5F8C\u5F85\u6A5F\uFF09"
 ---
 
 日ごとの価格、取引回数の上限、手数料、待機日数が与えられる。1単位だけ保有できるときの最大取引益と取引日を求める。

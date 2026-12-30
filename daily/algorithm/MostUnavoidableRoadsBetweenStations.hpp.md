@@ -124,8 +124,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MostUnavoidableRoadsBetweenStations.hpp
 layout: document
-title: "\u4E8C\u99C5\u9593\u3067\u907F\u3051\u3088\u3046\u306E\u306A\u3044\u9053\u8DEF\
-  \u306E\u6700\u5927\u672C\u6570"
+title: "\u4E8C\u9802\u70B9\u9593\u306E\u5168\u7D4C\u8DEF\u306E\u5FC5\u9808\u8FBA\u6570\
+  \u306E\u6700\u5927\u5024"
 ---
 
 ## 問題

@@ -88,8 +88,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ProportionalWageSelection.hpp
 layout: document
-title: "\u6700\u4F4E\u8981\u6C42\u3092\u6E80\u305F\u3059\u6BD4\u4F8B\u914D\u5206\u3067\
-  \ K \u4EBA\u3092\u9078\u3076"
+title: "\u500B\u5225\u4E0B\u9650\u3092\u6E80\u305F\u3059\u6BD4\u4F8B\u914D\u5206\u306E\
+  \ K \u8981\u7D20\u9078\u629E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 各人は正の品質 $q_i$ と最低額 $w_i$ を持つ。選んだ全員の配分は品質に比例し、各人の最低額以上とする。 ちょうど $K$ 人の総配分の最小値を既約分数で返す。

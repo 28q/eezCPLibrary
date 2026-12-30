@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularOneTimePrizeWalk.hpp
 layout: document
-title: "\u5186\u5468\u4E0A\u306E\u4E00\u5EA6\u9650\u308A\u306E\u5831\u916C\u3068\u6B69\
-  \u884C\u8CBB\u306E\u6700\u5927\u5DEE"
+title: "\u5186\u5468\u4E0A\u306E\u4E00\u5EA6\u9650\u308A\u306E\u9802\u70B9\u5831\u916C\
+  \u2212\u79FB\u52D5\u8DDD\u96E2\u306E\u6700\u5927\u5316"
 ---
 
 ## 問題

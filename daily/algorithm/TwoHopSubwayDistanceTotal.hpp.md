@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoHopSubwayDistanceTotal.hpp
 layout: document
-title: "\u4E8C\u99C5\u5148\u3078\u306E\u76F4\u901A\u3092\u52A0\u3048\u305F\u5168\u99C5\
-  \u5BFE\u8DDD\u96E2\u306E\u548C"
+title: "\u6728\u306E\u8DDD\u96E22\u306E\u5168\u9802\u70B9\u5BFE\u306B\u8FBA\u3092\u8FFD\
+  \u52A0\u3057\u305F\u5168\u9802\u70B9\u5BFE\u8DDD\u96E2\u548C"
 ---
 
 ## 問題

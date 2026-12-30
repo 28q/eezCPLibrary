@@ -8,8 +8,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/string/NamedWordPrefixesAndBoundaryPlans.hpp
-    title: "\u8F9E\u66F8\u540D\u306E\u77ED\u7E2E\u30FB\u6307\u5B9A\u4E00\u81F4\u9806\
-      \u30FB\u7D42\u7AEF\u4F4D\u7F6E\u3064\u304D\u8A55\u4FA1"
+    title: "\u63A5\u982D\u8F9E\u3078\u306E\u5358\u5C04\u5272\u5F53\u30FB\u4E00\u81F4\
+      \u9806\u5E8F\u30FB\u51FA\u73FE\u983B\u5EA6\u306E\u6700\u5927\u5316"
   - icon: ':warning:'
     path: daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
     title: "\u5165\u308C\u5B50\u306E\u6587\u5B57\u4EA4\u63DB\u30FB\u90E8\u5206\u5217\

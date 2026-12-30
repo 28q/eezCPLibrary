@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReciprocalExchangePartners.hpp
 layout: document
-title: "\u51FA\u767A\u5730\u3068\u5E0C\u671B\u5148\u304C\u4E92\u3044\u306B\u9006\u306E\
-  \u4EA4\u63DB\u76F8\u624B\u3092\u5168\u54E1\u306B\u4E00\u4EBA\u305A\u3064\u5272\u308A\
-  \u5F53\u3066\u308B"
+title: "\u9806\u5E8F\u5BFE (a,b) \u3068\u9006\u9806\u5E8F\u5BFE (b,a) \u306E\u5168\
+  \u8981\u7D20\u30DE\u30C3\u30C1\u30F3\u30B0"
 ---
 
 各人が一つの出発地と一つの希望先を登録する。相手の出発地が自分の希望先であり、逆も同じときだけ二人を組にできる。 全員をペアにした相手番号を返す。不可能なら解なし。

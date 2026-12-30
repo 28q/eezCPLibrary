@@ -80,8 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FuelCountedCityWalks.hpp
 layout: document
-title: "\u71C3\u6599\u5185\u3067\u90FD\u5E02\u9593\u3092\u5F80\u6765\u3059\u308B\u7D4C\
-  \u8DEF\u306E\u500B\u6570"
+title: "\u4E00\u6B21\u5143\u5168\u7D50\u5408\u30B0\u30E9\u30D5\u306E\u8DDD\u96E2\u548C\
+  \u4E88\u7B97\u5185\u306E\u6B69\u9053\u6570"
 ---
 
 ## 問題

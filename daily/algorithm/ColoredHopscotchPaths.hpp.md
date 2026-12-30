@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ColoredHopscotchPaths.hpp
 layout: document
-title: "\u8272\u3092\u5909\u3048\u3066\u53F3\u4E0B\u3078\u8DF3\u3076\u7D4C\u8DEF\u306E\
-  \u7DCF\u6570"
+title: "\u884C\u30FB\u5217\u304C\u3068\u3082\u306B\u5897\u52A0\u3057\u96A3\u63A5\u5024\
+  \u304C\u7570\u306A\u308B\u683C\u5B50\u7D4C\u8DEF\u6570"
 ---
 
 色付き格子で行・列がともに大きく色が異なるマスへ跳ぶとき、左上から右下へ至る跳び方の数を求める。

@@ -49,8 +49,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RotateSettlingBox.hpp
 layout: document
-title: "\u7BB1\u3092\u6642\u8A08\u56DE\u308A\u306B\u56DE\u3057\u3066\u77F3\u3092\u969C\
-  \u5BB3\u7269\u307E\u3067\u843D\u3068\u3059"
+title: "\u884C\u5217\u306E 90 \u5EA6\u56DE\u8EE2\u3068\u969C\u5BB3\u7269\u4ED8\u304D\
+  \u5217\u5727\u7E2E"
 ---
 
 石・固定された障害物・空きセルからなる箱を90度時計回りに回す。石が同時に下へ落ちて停止した配置を求める。

@@ -97,8 +97,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReturningWorkerDispatch.hpp
 layout: document
-title: "\u4F5C\u696D\u54E1\u304C\u5FA9\u5E30\u3059\u308B\u5F85\u3061\u884C\u5217\u306B\
-  \u8377\u3092\u6E21\u3059"
+title: "\u96E2\u5E2D\u6642\u9593\u4ED8\u304D\u6700\u5C0F\u756A\u53F7\u306E\u7A7A\u304D\
+  \u51E6\u7406\u5668\u3078\u306E\u9010\u6B21\u5272\u5F53"
 ---
 
 ## 問題

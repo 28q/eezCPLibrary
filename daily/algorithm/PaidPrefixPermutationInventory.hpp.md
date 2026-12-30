@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PaidPrefixPermutationInventory.hpp
 layout: document
-title: "\u6709\u6599\u306E\u633F\u5165\u3068\u524A\u9664\u3067\u6B63\u6574\u6570\u306E\
-  \u521D\u671F\u533A\u9593\u3092\u4E00\u500B\u305A\u3064\u305D\u308D\u3048\u308B"
+title: "\u591A\u91CD\u96C6\u5408\u306E\u633F\u5165\u30FB\u524A\u9664\u3067\u6B63\u6574\
+  \u6570\u306E\u521D\u671F\u533A\u9593\u3092\u4F5C\u308B\u6700\u5C0F\u8CBB\u7528"
 ---
 
 多重集合から一要素を一律費用で削除し、任意の正整数を一律費用で挿入できる。最終形はある $m\ge1$ に対し $1,\dots,m$ を一つずつ含む。 最小費用と、その達成形の最小の $m$ を返す。

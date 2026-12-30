@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LineHarvestBudget.hpp
 layout: document
-title: "\u6B69\u6570\u4E88\u7B97\u5185\u3067\u76F4\u7DDA\u4E0A\u306E\u53CE\u7A6B\u91CF\
-  \u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E00\u6B21\u5143\u7D4C\u8DEF\u306E\u8DDD\u96E2\u4E88\u7B97\u5185\u3067\u521D\
+  \u56DE\u56DE\u53CE\u91CD\u307F\u548C\u6700\u5927\u5316"
 ---
 
 ## 問題

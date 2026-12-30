@@ -168,7 +168,8 @@ data:
   - verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
 documentation_of: fast/linear-algebra/HafnianMinors.hpp
 layout: document
-title: "\u30CF\u30D5\u30CB\u30A2\u30F3\u3068\u51682\u9802\u70B9\u524A\u9664"
+title: "\u30CF\u30D5\u30CB\u30A2\u30F3\u30FB\u4EFB\u610F\u306E2\u9802\u70B9\u524A\u9664\
+  \u5F8C\u306E\u5B8C\u5168\u30DE\u30C3\u30C1\u30F3\u30B0\u91CD\u307F\u7A4D\u548C"
 ---
 
 偶数頂点の重み付き無向グラフについて、完全マッチングの重み積の総和

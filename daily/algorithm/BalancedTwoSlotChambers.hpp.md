@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalancedTwoSlotChambers.hpp
 layout: document
-title: "\u5404\u5BA4\u4E8C\u54C1\u307E\u3067\u3067\u90E8\u5C4B\u306E\u91CD\u3055\u3092\
-  \u5E73\u5747\u306B\u8FD1\u3065\u3051\u308B"
+title: "\u5404\u7D44\u30B5\u30A4\u30BA 2 \u4EE5\u4E0B\u306E\u5206\u5272\u3067\u7D44\
+  \u548C\u3068\u5E73\u5747\u306E\u7D76\u5BFE\u5DEE\u7DCF\u548C\u3092\u6700\u5C0F\u5316"
 ---
 
 質量のある品を、各室に高々二品ずつ全て割り当てる。室内の総質量と全室平均との絶対差を各室で取る。 絶対差の総和を最小にする部屋割りと、最小値の厳密な分子を返す。

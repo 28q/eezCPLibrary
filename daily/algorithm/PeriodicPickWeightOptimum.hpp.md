@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PeriodicPickWeightOptimum.hpp
 layout: document
-title: "\u5468\u671F\u7684\u306A\u53D6\u5F97\u500D\u7387\u3067\u90E8\u5206\u5217\u30B9\
-  \u30B3\u30A2\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u5468\u671F\u91CD\u307F\u4ED8\u304D\u90E8\u5206\u5217\u548C\u306E\u6700\u5927\
+  \u5316"
 ---
 
 整数列から一部を順に選ぶ。選んだ回数に応じて指定の重み列を周期的に掛けた総和を最大にする。

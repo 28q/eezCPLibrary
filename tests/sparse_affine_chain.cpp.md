@@ -3,9 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/dp/SparseAffineChain.hpp
-    title: "2\u5217\u306E\u5019\u88DC\u4F4D\u7F6E\u304B\u3089\u30AE\u30E3\u30C3\u30D7\
-      \u7F70\u5247\u4ED8\u304D\u6700\u5927\u5F97\u70B9\u306E\u5897\u52A0\u5217\u3092\
-      \u9078\u3076"
+    title: "\u30A2\u30D5\u30A3\u30F3\u30AE\u30E3\u30C3\u30D7\u8CBB\u7528\u4ED8\u304D\
+      \u6700\u5927\u91CD\u307F\u4E8C\u6B21\u5143\u5897\u52A0\u70B9\u5217"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

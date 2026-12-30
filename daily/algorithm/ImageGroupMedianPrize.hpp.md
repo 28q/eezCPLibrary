@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ImageGroupMedianPrize.hpp
 layout: document
-title: "\u5168\u54C1\u3092\u975E\u7A7A\u306E\u6307\u5B9A\u7FA4\u6570\u306B\u5206\u3051\
-  \u3001\u5404\u7FA4\u306E\u4E2D\u592E\u5024\u306E\u548C\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u6307\u5B9A\u500B\u6570\u306E\u975E\u7A7A\u30B0\u30EB\u30FC\u30D7\u5206\u5272\
+  \u3067\u4E2D\u592E\u5024\u306E\u7DCF\u548C\u3092\u6700\u5927\u5316"
 ---
 
 整数評価の列を $M$ 個の空でないグループに分ける。偶数個の中央値は中央二項の算術平均とする。 最大の中央値和の2倍を、半整数の丸めなしで返す。

@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OptimalDivisionServices.hpp
 layout: document
-title: "\u6C7A\u307E\u3063\u305F\u6570\u3067\u5272\u308B\u65B9\u6CD5\u3068\u30C0\u30A4\
-  \u30B9\u3067\u5272\u308B\u65B9\u6CD5\u304B\u3089\u671F\u5F85\u652F\u6255\u984D\u3092\
-  \u6700\u5C0F\u306B\u3059\u308B"
+title: "\u5B9A\u6570\u9664\u7B97\u307E\u305F\u306F\u4E00\u69D8\u78BA\u7387\u9664\u7B97\
+  \u3067 0 \u306B\u81F3\u308B\u6700\u5C0F\u671F\u5F85\u8CBB\u7528"
 ---
 
 残数 $n$ に対し、料金 $X$ で $A$ による床除算、または料金 $Y$ で一様六面ダイスの出目による床除算ができる。 残数を0にするまでの最小期待支払額を求める。

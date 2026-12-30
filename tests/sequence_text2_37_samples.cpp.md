@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/IntervalAndInventoryWordRepairs.hpp
-    title: "\u533A\u9593\u53CD\u8EE2\u30FB\u5728\u5EAB\u306E\u5076\u5947\u30FB\u7834\
-      \u68C4\u4E88\u7B97\u3054\u3068\u306E\u8A9E\u7247\u6570"
+    title: "\u533A\u9593\u53CD\u8EE2\u30FB\u6587\u5B57\u983B\u5EA6\u306E\u5076\u5947\
+      \u30FB\u524A\u9664\u6570\u5225\u51FA\u73FE\u6570"
   - icon: ':warning:'
     path: daily/string/PrefixFunction.hpp
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"

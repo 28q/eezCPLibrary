@@ -56,11 +56,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactKPositionFlips.hpp
 layout: document
-title: "\u76F8\u7570\u306A\u308B\u3061\u3087\u3046\u3069 K \u70B9\u3092\u540C\u6642\
-  \u306B\u53CD\u8EE2\u3059\u308B"
+title: "\u7570\u306A\u308B\u3061\u3087\u3046\u3069 K \u6DFB\u5B57\u306E\u540C\u6642\
+  \u30D3\u30C3\u30C8\u53CD\u8EE2\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
-各手で相異なるちょうど K 個の位置を選び、目標の二値列に一致させる。 最小操作回数。固定長の連続区間ではない。
+各操作で異なるちょうど K 個の添字を選び、そのビットを反転して目標二値列に一致させる。 最小操作回数。固定長の連続区間ではない。
 
 ## API
 

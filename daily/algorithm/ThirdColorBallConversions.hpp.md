@@ -44,9 +44,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThirdColorBallConversions.hpp
 layout: document
-title: "\u7570\u8272\u4E8C\u7403\u3092\u7B2C\u4E09\u8272\u4E8C\u7403\u306B\u5909\u3048\
-  \u3001\u8272\u3054\u3068\u306E\u5358\u8272\u5316\u6700\u77ED\u56DE\u6570\u3092\u6C42\
-  \u3081\u308B"
+title: "\u4E09\u6210\u5206\u306E\u7570\u306A\u308B\u4E8C\u6210\u5206\u3092 1 \u6E1B\
+  \u3089\u3057\u7B2C\u4E09\u6210\u5206\u3092 2 \u5897\u3084\u3059\u5358\u4E00\u6210\
+  \u5206\u5316"
 ---
 
 三色の球の個数が与えられる。一手で異なる二色から一球ずつ取り、残り一色の球二個に変える。 各色を最終色にする最短手数を返し、不可能な色は解なしとする。

@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordMorphismsAndCutProfiles.hpp
-    title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8\
-      \u96C6\u30FB\u5207\u308A\u51FA\u3057\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB"
+    title: "\u4E00\u6589\u6587\u5B57\u7F6E\u63DB\u30FB\u533A\u9593\u5225\u7DE8\u96C6\
+      \u30FB\u5206\u5272\u6570"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/sequence_text2_30.cpp
@@ -318,8 +318,8 @@ data:
   verifiedWith: []
 documentation_of: daily/string/BinaryWordBudgetsAndAssemblies.hpp
 layout: document
-title: "\u4E8C\u9032\u8A9E\u306E\u64CD\u4F5C\u4E88\u7B97\u30FB\u77ED\u8A9E\u306E\u7D44\
-  \u307F\u7ACB\u3066\u30FB\u983B\u5EA6\u306E\u4FEE\u5FA9"
+title: "\u4E8C\u5024\u5217\u306E\u8CBB\u7528\u4ED8\u304D\u64CD\u4F5C\u30FB\u30D1\u30BF\
+  \u30FC\u30F3\u9023\u7D50\u30FB\u983B\u5EA6\u5747\u4E00\u5316"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
@@ -338,7 +338,7 @@ title: "\u4E8C\u9032\u8A9E\u306E\u64CD\u4F5C\u4E88\u7B97\u30FB\u77ED\u8A9E\u306E
 
 ## 01と10の部分列の異なる料金を最小化して空欄を埋める
 
-0・1・?の列と01・10の各料金に対し、?を二進文字に置換し、異なる文字の順序付き位置対の総料金を最小化する。
+0,1,? の文字列と順序対01,10の重みが与えられる。?を0または1に置換し、i<j で文字が異なる添字対の重み和を最小化する。
 
 - **API:** `fill_binary_holes_minimizing_pair_penalties(s,c01,c10)`。料金は非負。全位置対数×高い方の料金がint64に収まる場合を扱う。
 - **根拠:** 01が安いとき、?に代入した1とその右の?の0を入れ替えると費用は上がらない。二点間の各字による差もこの方向で同符号だからである。従って?に限って先に0、後に1という全境界だけ試せばよく、移す1字の寄与を左右の0・1数から更新する。10が安ければ文字を逆に扱う。
@@ -366,7 +366,7 @@ title: "\u4E8C\u9032\u8A9E\u306E\u64CD\u4F5C\u4E88\u7B97\u30FB\u77ED\u8A9E\u306E
 
 <a id="text-flip-all-but-one-fixed-rounds-lex-maximum"></a>
 
-## 毎回1位置だけ除く全反転をちょうど指定回数行って辞書最大にする
+## 一点以外の全反転をちょうど K 回行った辞書順最大二値列
 
 二進語と回数 $K$ に対し、毎回1位置を選んでその位置以外を全て反転し、ちょうど $K$ 回後の辞書順最大語を求める。
 
@@ -376,7 +376,7 @@ title: "\u4E8C\u9032\u8A9E\u306E\u64CD\u4F5C\u4E88\u7B97\u30FB\u77ED\u8A9E\u306E
 
 <a id="text-replace-to-equal-positive-frequency-in-fixed-length-word"></a>
 
-## 同じ長さを保つ点置換だけで全文の正頻度を平坦にする
+## 正の各文字頻度を等しくする最小一点置換数
 
 英小文字列の好きな位置を別の文字に置き換え、現れる全ての文字の出現回数を等しくする最小置換数と語を求める。
 

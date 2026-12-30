@@ -50,8 +50,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumSkillTeamPacking.hpp
 layout: document
-title: "\u4EBA\u6570\u3068\u6700\u4F4E\u6280\u80FD\u306E\u7A4D\u304C\u57FA\u6E96\u3092\
-  \u6E80\u305F\u3059\u30C1\u30FC\u30E0\u3092\u4F5C\u308B"
+title: "\u30B0\u30EB\u30FC\u30D7\u30B5\u30A4\u30BA\u3068\u6700\u5C0F\u5024\u306E\u7A4D\
+  \u304C\u95BE\u5024\u4EE5\u4E0A\u3068\u306A\u308B\u30B0\u30EB\u30FC\u30D7\u6570\u6700\
+  \u5927\u5316"
 ---
 
 各人の技能と基準値 $T$ に対し、同じ人を二度使わず、人数と最低技能の積が $T$ 以上のチームを作る。 作れる非空チームの最大数を求める。

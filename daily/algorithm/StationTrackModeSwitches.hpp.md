@@ -73,13 +73,13 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StationTrackModeSwitches.hpp
 layout: document
-title: "\u6307\u5B9A\u99C5\u306E\u8EE2\u63DB\u5668\u3067\u901A\u308C\u308B\u7DDA\u8DEF\
-  \u306E\u7A2E\u985E\u3092\u66FF\u3048\u308B"
+title: "\u8FBA\u8272\u4E8C\u7A2E\u985E\u30FB\u6307\u5B9A\u9802\u70B9\u3067\u306E\u5229\
+  \u7528\u53EF\u80FD\u8272\u53CD\u8EE2\u4ED8\u304D\u30B0\u30E9\u30D5\u6700\u77ED\u8DEF"
 ---
 
 ## 問題
 
-二種類の線路がある無向網で、転換駅にいるときだけ利用できる線路種を無料で反転する。出発モードからの最少乗車区間数。
+無向グラフの各辺には二種類のうち一つのラベルが付く。現在の状態ビットと同じラベルの辺だけを通過でき、指定頂点で無料で状態ビットを反転できる。 初期状態から各頂点への最少辺通過数を求める。
 
 ## API
 

@@ -190,8 +190,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SubarraySpreadOrder.hpp
 layout: document
-title: "\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u3067\u533A\u9593\u3092\
-  \u6570\u3048\u308B\u30FB\u9806\u4F4D\u4ED8\u3051\u3059\u308B"
+title: "\u5168\u9023\u7D9A\u533A\u9593\u306E\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\
+  \u306E\u5DEE\uFF08\u9806\u5E8F\u7D71\u8A08\uFF09"
 ---
 
 整数列と、採用する連続区間の長さの範囲が与えられる。

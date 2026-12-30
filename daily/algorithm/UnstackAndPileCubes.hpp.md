@@ -56,8 +56,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UnstackAndPileCubes.hpp
 layout: document
-title: "\u4E0A\u306E\u7A4D\u6728\u3092\u500B\u5225\u306B\u5E8A\u3078\u623B\u3057\u3066\
-  \u304B\u3089\u6307\u5B9A\u306E\u5C71\u9802\u306B\u8F09\u305B\u308B"
+title: "\u8907\u6570\u30B9\u30BF\u30C3\u30AF\u306E\u6307\u5B9A\u8981\u7D20\u4E0A\u306E\
+  \u63A5\u5C3E\u8F9E\u79FB\u52D5\u3068\u5143\u30B9\u30BF\u30C3\u30AF\u3078\u306E\u8FD4\
+  \u5374"
 ---
 
 一個ずつ床に置かれた積木に対し、選んだ積木より上の物を床に戻し、選んだ積木を指定先の山頂または床へ移す。同じ山で既に選んだ積木が指定先より上なら無視する。

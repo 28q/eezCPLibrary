@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SignedLeftDonorPlan.hpp
 layout: document
-title: "\u5DE6\u306E +1\u30FB\u22121 \u3092\u4F7F\u3063\u3066\u53F3\u306E\u8981\u7D20\
-  \u3092\u52D5\u304B\u3059"
+title: "\u5024\xB11\u306E\u5DE6\u8981\u7D20\u3092\u53F3\u5074\u306E\u8981\u7D20\u306B\
+  \u52A0\u3048\u308B\u5217\u5909\u63DB"
 ---
 
 左にある値 +1 または −1 を一つ選び、右側の要素に加えて目標列へ変える。 最短の donor・変更先・符号・反復数。

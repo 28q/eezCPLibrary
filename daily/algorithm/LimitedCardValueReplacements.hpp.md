@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LimitedCardValueReplacements.hpp
 layout: document
-title: "\u4E0A\u66F8\u304D\u3067\u304D\u308B\u679A\u6570\u306B\u4E0A\u9650\u304C\u3042\
-  \u308B\u5024\u672D\u3067\u624B\u672D\u306E\u7DCF\u548C\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u4E0A\u66F8\u304D\u500B\u6570\u5236\u9650\u4ED8\u304D\u306E\u5024\u7F6E\u63DB\
+  \u3067\u7DCF\u548C\u3092\u6700\u5927\u5316"
 ---
 
 各提案は手札から高々 $b$ 枚を選び、値を $c$ に上書きできる。使わない提案や同じ札への複数回の使用も許す。 最終的な手札の最大総和と、それを達成する元の順番の値列を返す。

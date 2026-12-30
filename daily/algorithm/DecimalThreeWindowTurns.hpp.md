@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DecimalThreeWindowTurns.hpp
 layout: document
-title: "\u9023\u7D9A 1\uFF5E3 \u8272\u3092\u5341\u8272\u74B0\u3067\u4E00\u6BB5\u56DE\
-  \u3059"
+title: "\u9577\u30551\u301C3\u306E\u533A\u9593\u3078\u306E mod 10 \u306E\u540C\u6642\
+  \xB11\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
 0～9 の色列で、連続する 1～3 点を一緒に一段進めるか戻して目標配色にする。 最小回転回数。

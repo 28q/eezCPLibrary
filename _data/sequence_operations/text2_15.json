@@ -17,8 +17,8 @@
   {
     "id": "text-permute-inventory-pattern-occurrences",
     "family": "text",
-    "title": "文字袋を並べ替えて固定パターンの連続出現数を最大化する",
-    "problem": "文字の多重集合と非空パターンに対し、全文字を並べ替えてパターンの部分文字列としての出現数を最大化する。",
+    "title": "文字の多重集合から固定パターンの非交差出現数を最大化",
+    "problem": "文字の多重集合と固定パターンが与えられる。全文字を並べ替え、互いに重ならない固定パターンの出現数を最大化する。",
     "result": "最大出現数と一つの配置語",
     "path": "daily/string/EditableWordSchedules.hpp",
     "anchor": "text-permute-inventory-pattern-occurrences",
@@ -32,7 +32,7 @@
   {
     "id": "text-erase-one-interval-to-monochrome",
     "family": "text",
-    "title": "一区間を消して残りが単色になる切り方を数える",
+    "title": "残りが同一文字だけとなる区間削除方法数",
     "problem": "語に対し、空でない連続区間を一度削除して、残りを空または単一種類の文字だけにできる区間数を求める。",
     "result": "削除する半開区間の個数",
     "path": "daily/string/EditableWordSchedules.hpp",
@@ -47,7 +47,7 @@
   {
     "id": "text-erase-live-interval-literal",
     "family": "text",
-    "title": "削除後の現在位置で区間指定し特定文字だけ消す",
+    "title": "現在位置での区間内指定文字削除クエリ",
     "problem": "語と順序付き編集列に対し、各回の現存語の指定区間にある指定文字を全て消し、最後の語を求める。",
     "result": "編集完了後の語",
     "path": "daily/string/EditableWordSchedules.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-palindromic-recursive-degree-histogram",
     "family": "text",
-    "title": "半分も再帰的に回文となる次数ごとに部分語数を集計する",
+    "title": "再帰的な半分の回文性の次数別部分文字列数",
     "problem": "語に対し、各次数について、その次数以上の回文部分文字列の出現数を求める。非回文は0次、非空回文は左半分の次数に1を足す。",
     "result": "1次以上、2次以上、の順の頻度列",
     "path": "daily/string/EditableWordSchedules.hpp",

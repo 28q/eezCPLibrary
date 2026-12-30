@@ -162,7 +162,8 @@ data:
   - verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
 documentation_of: fast/fps/EulerProduct.hpp
 layout: document
-title: "\u6709\u9650 Euler \u7A4D\u3068\u9078\u629E\u6570\u306E\u611F\u5EA6"
+title: "\u6709\u9650 Euler \u7A4D\u306E\u4FC2\u6570\u30FB\u6307\u6570\u611F\u5EA6\u30FB\
+  \u9078\u629E\u500B\u6570\u306E\u7DCF\u548C"
 ---
 
 <!-- eez:problem-statement -->

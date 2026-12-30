@@ -6,8 +6,8 @@ data:
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"
   - icon: ':warning:'
     path: daily/string/WildcardEmbeddingsAndShuffles.hpp
-    title: "\u7A74\u57CB\u3081\u30FB\u90E8\u5206\u5217\u8FFD\u8A18\u30FB\u4E00\u533A\
-      \u9593\u30B7\u30E3\u30C3\u30D5\u30EB"
+    title: "\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u88DC\u5B8C\u30FB\u90E8\u5206\
+      \u5217\u8FFD\u52A0\u30FB\u533A\u9593\u4E26\u3079\u66FF\u3048"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -44,11 +44,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ParallelDescentErosion.hpp
 layout: document
-title: "\u5DE6\u96A3\u3088\u308A\u4F4E\u3044\u70B9\u3092\u5404\u30E9\u30A6\u30F3\u30C9\
-  \u3067\u4E00\u6589\u306B\u6D88\u3059"
+title: "\u6B8B\u5B58\u5DE6\u96A3\u3088\u308A\u5C0F\u3055\u3044\u8981\u7D20\u3092\u4E00\
+  \u6589\u524A\u9664\u3059\u308B\u5B89\u5B9A\u5316\u56DE\u6570\u3068\u5404\u524A\u9664\
+  \u6642\u523B"
 ---
 
-各ラウンドの開始時に左隣より小さい全要素を同時に消す。全要素が消えるラウンドまたは最後まで残ることを求める。 安定までのラウンド数と元添字別の消滅時刻。
+各操作の直前に、残存左隣より小さい全要素を同時に削除する。各要素が削除される操作番号または最後まで残るかを求める。 安定までのラウンド数と元添字別の消滅時刻。
 
 ## API
 

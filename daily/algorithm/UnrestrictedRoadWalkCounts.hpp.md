@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UnrestrictedRoadWalkCounts.hpp
 layout: document
-title: "\u99C5\u5BFE\u5225\u306B\u975E\u7A7A\u884C\u7A0B\u306E\u500B\u6570\u3068\u7121\
-  \u9650\u306B\u306A\u308B\u5BFE\u3092\u5206\u985E"
+title: "\u5168\u9802\u70B9\u5BFE\u306E\u975E\u7A7A\u6709\u5411\u6B69\u9053\u6570\u3068\
+  \u7121\u9650\u6027"
 ---
 
 ## 問題

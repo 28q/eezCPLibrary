@@ -80,8 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DyadicLiteralRepaint.hpp
 layout: document
-title: "\u4E8C\u5206\u533A\u9593\u3092\u4EFB\u610F\u8272\u3067\u5857\u308A\u76F4\u3059\
-  \u6700\u5C0F\u8CBB\u7528"
+title: "\u5B8C\u5168\u4E8C\u5206\u6728\u306E\u7BC0\u70B9\u533A\u9593\u3078\u306E\u4E00\
+  \u62EC\u4EE3\u5165\u306B\u3088\u308B\u6700\u5C0F\u5909\u63DB\u8CBB\u7528"
 ---
 
 完全二分木の節点に対応する区間を任意色で塗りつぶし、指定の配色へ変える。 最安の費用・節点・塗る色。

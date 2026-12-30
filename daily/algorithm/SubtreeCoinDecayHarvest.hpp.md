@@ -77,8 +77,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SubtreeCoinDecayHarvest.hpp
 layout: document
-title: "\u5B50\u5B6B\u4E00\u6589\u306E\u534A\u4FA1\u5316\u3068\u5FB4\u53CE\u8CBB\u7528\
-  \u3092\u9078\u3076\u6728\u306E\u53CE\u76CA"
+title: "\u90E8\u5206\u6728\u3078\u306E\u534A\u6E1B\u3068\u56FA\u5B9A\u8CBB\u7528\u306E\
+  \u9078\u629E\u3092\u4F34\u3046\u6728DP"
 ---
 
 ## 問題

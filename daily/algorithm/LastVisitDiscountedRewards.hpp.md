@@ -62,11 +62,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LastVisitDiscountedRewards.hpp
 layout: document
-title: "\u7D4C\u904E\u65E5\u6570\u3067\u4FA1\u5024\u304C\u4E0B\u304C\u308B\u50AC\u3057\
-  \u3092\u9AD8\u3005 K \u56DE\u9078\u3076"
+title: "\u524D\u56DE\u9078\u629E\u6642\u523B\u3068\u306E\u5DEE\u3092\u6E1B\u70B9\u3068\
+  \u3059\u308B\u9AD8\u3005 K \u70B9\u9078\u629E\u306E\u6700\u5927\u91CD\u307F\u548C"
 ---
 
-日に一つの催しがあり、参加価値は基礎点から前回参加後の経過日数と係数 $D$ の積を引いた値。初日は時刻一、初期の参加時刻は零として最高得点を求める。
+時刻 t の基礎重み A[t] から、直前の選択時刻との差に D を掛けた値を減算する。初期の選択時刻は0とし、高々 K 個の時刻を選ぶ総重みの最大値を求める。
 
 ## API
 

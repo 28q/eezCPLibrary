@@ -4,12 +4,12 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/PricedIntervalToggles.hpp
-    title: "\u4FA1\u683C\u4ED8\u304D\u306E\u6307\u5B9A\u533A\u9593\u3060\u3051\u3092\
-      \u53CD\u8EE2\u3059\u308B"
+    title: "\u8CBB\u7528\u4ED8\u304D\u6307\u5B9A\u533A\u9593\u306E\u30D3\u30C3\u30C8\
+      \u53CD\u8EE2\u306B\u3088\u308B\u6700\u5C0F\u5909\u63DB\u8CBB\u7528"
   - icon: ':warning:'
     path: daily/algorithm/UndirectedStreetInspection.hpp
-    title: "\u3059\u3079\u3066\u306E\u9053\u8DEF\u3092\u5DE1\u56DE\u3057\u3066\u6307\
-      \u5B9A\u306E\u7D42\u70B9\u306B\u7740\u304F"
+    title: "\u6307\u5B9A\u59CB\u70B9\u7D42\u70B9\u306E\u5168\u8FBA\u5DE1\u56DE\u6700\
+      \u77ED\u8DEF\uFF08\u4E2D\u56FD\u4EBA\u90F5\u4FBF\u914D\u9054\u554F\u984C\uFF09"
   - icon: ':warning:'
     path: tests/daily_small_terminal_t_join.cpp
     title: tests/daily_small_terminal_t_join.cpp

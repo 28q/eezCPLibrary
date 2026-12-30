@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CandyCrossTotals.hpp
 layout: document
-title: "\u884C\u3068\u5217\u306E\u548C\u96C6\u5408\u306B\u3061\u3087\u3046\u3069K\u500B\
-  \u306E\u98F4\u304C\u3042\u308B\u4EA4\u70B9\u6570"
+title: "\u884C\u3068\u5217\u306E\u548C\u96C6\u5408\u4E0A\u306E\u6307\u5B9A\u70B9\u6570\
+  \u304C K \u3068\u306A\u308B\u884C\u5217\u6DFB\u5B57\u5BFE\u6570"
 ---
 
 疎な飴の座標を与える。行と列を1本ずつ選び、両者の和集合に含まれる飴がちょうど K 個となる交点の数を求める。

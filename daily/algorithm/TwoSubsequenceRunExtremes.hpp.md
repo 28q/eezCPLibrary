@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoSubsequenceRunExtremes.hpp
 layout: document
-title: "\u4E8C\u8272\u306E\u90E8\u5206\u5217\u3067\u540C\u5024\u306E\u9023\u306E\u5408\
-  \u8A08\u3092\u6700\u5C0F\u30FB\u6700\u5927\u306B\u3059\u308B"
+title: "\u4E8C\u90E8\u5206\u5217\u3078\u306E\u5206\u5272\u306B\u304A\u3051\u308B\u540C\
+  \u5024\u9023\u7D9A\u533A\u9593\u6570\u306E\u548C\u306E\u6700\u5C0F\u30FB\u6700\u5927"
 ---
 
 整数列を二色に分け、各色だけを元の順番で読む。同じ値の連続を一個と数えた二列の連数の合計について、その最小と最大を求める。

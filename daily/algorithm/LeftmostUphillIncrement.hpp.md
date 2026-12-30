@@ -54,11 +54,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LeftmostUphillIncrement.hpp
 layout: document
-title: "\u5DE6\u7AEF\u306E\u4E0A\u308A\u5742\u3092\u6301\u3061\u4E0A\u3052\u308B\u7B2C\
-  \ K \u624B\u3092\u7279\u5B9A\u3059\u308B"
+title: "A[i]<A[i+1] \u306E\u6700\u5DE6\u6DFB\u5B57\u3078\u306E\u5358\u4F4D\u52A0\u7B97\
+  \u306E K \u56DE\u76EE"
 ---
 
-右隣より低い最左の添字を選んで高さを一段増やす。指定された第 K 手がどの添字に当たるかを求める。 0 始まりの添字。
+A[i]<A[i+1] を満たす最左位置 i の値を1増やす。反復した第 K 回の更新位置を求める。 0 始まりの添字。
 
 ## API
 

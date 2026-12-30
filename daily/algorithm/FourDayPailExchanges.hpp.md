@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FourDayPailExchanges.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u5009\u5EAB\u9593\u3067\u5BB9\u5668\u3054\u3068\u4EA4\u4E92\
-  \u306B\u56DB\u56DE\u904B\u3073\u3001\u6700\u521D\u306E\u5009\u5EAB\u306E\u6B63\u5473\
-  \u5909\u5316\u3092\u5217\u6319\u3059\u308B"
+title: "\u4E8C\u3064\u306E\u591A\u91CD\u96C6\u5408\u9593\u306E\u56DB\u56DE\u306E\u4EA4\
+  \u4E92\u79FB\u9001\u3067\u5230\u9054\u3059\u308B\u7DCF\u548C\u5DEE\u306E\u5217\u6319"
 ---
 
 各倉庫に容量が既知の容器がある。初日は第一から第二、二日目は逆向き、以降も交互に、出発側の容器一個を満たして運び、中身を移し容器も到着側に残す。各倉庫の液は十分にある。 四日後に第一倉庫で生じうる正味液量変化を、重複なし昇順で返す。

@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BrokenMineralCave.hpp
 layout: document
-title: "\u6C34\u5E73\u306B\u9271\u77F3\u3092\u4E00\u3064\u7815\u304D\u6D6E\u3044\u305F\
-  \u584A\u3092\u4E0B\u3078\u843D\u3068\u3059"
+title: "\u884C\u65B9\u5411\u306E\u5148\u982D\u30BB\u30EB\u524A\u9664\u3068\u975E\u652F\
+  \u6301\u56DB\u9023\u7D50\u6210\u5206\u306E\u843D\u4E0B"
 ---
 
 床に支えられた鉱石の洞窟に、指定された行へ左・右交互に棒を投げる。最初の鉱石を砕き、床と四連結でなくなった一つの塊を形のまま垂直に落とす。全投擲後の盤面を求める。

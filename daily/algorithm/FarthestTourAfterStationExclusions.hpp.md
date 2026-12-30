@@ -122,8 +122,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FarthestTourAfterStationExclusions.hpp
 layout: document
-title: "\u8907\u6570\u99C5\u3092\u901A\u884C\u6B62\u3081\u306B\u3057\u305F\u6728\u3067\
-  \u306E\u6700\u9060\u884C\u7A0B"
+title: "\u6728\u3067\u6307\u5B9A\u9802\u70B9\u96C6\u5408\u3092\u9664\u5916\u3057\u305F\
+  \u6700\u9060\u9802\u70B9\u8DDD\u96E2\u30AF\u30A8\u30EA"
 ---
 
 ## 問題

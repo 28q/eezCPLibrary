@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/ConstrainedWordBagsAndPrefixes.hpp
-    title: "\u56DE\u6587\u63A5\u982D\u8F9E\u306E\u69CB\u6210\u30FB\u6587\u5B57\u306E\
-      \u914D\u5206\u30FB\u6D88\u53BB\u3068\u751F\u5B58"
+    title: "\u56DE\u6587\u69CB\u6210\u30FB\u6587\u5B57\u591A\u91CD\u96C6\u5408\u30FB\
+      \u524A\u9664\u5236\u7D04"
   - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\

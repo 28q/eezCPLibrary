@@ -3,16 +3,16 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/graph/FuelPriceRouting.hpp
-    title: "\u71C3\u6599\u8CFC\u5165\u3068\u79FB\u52D5\u306E\u6700\u5C0F\u8CBB\u7528\
-      \ (FuelPriceRouting)"
+    title: "\u9802\u70B9\u3067\u306E\u8CC7\u6E90\u8FFD\u52A0\u8CBB\u7528\u30FB\u8FBA\
+      \u3067\u306E\u8CC7\u6E90\u6D88\u8CBB\u4ED8\u304D\u6700\u77ED\u8DEF"
   - icon: ':warning:'
     path: daily/graph/FunctionalGraph.hpp
     title: "\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u9589\u8DEF\u5206\u89E3\u30FB\u30B8\
       \u30E3\u30F3\u30D7\u30FB\u8DDD\u96E2"
   - icon: ':warning:'
     path: daily/graph/FunctionalRendezvous.hpp
-    title: "\u95A2\u6570\u30B0\u30E9\u30D5\u4E0A\u306E\u4E8C\u8005\u306E\u521D\u56DE\
-      \u5408\u6D41 (FunctionalRendezvous)"
+    title: "\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u56FA\u5B9A\u6B69\u5E45\u306B\u3088\
+      \u308B\u6700\u5C0F\u540C\u6642\u5230\u9054\u6642\u523B"
   - icon: ':warning:'
     path: daily/tree/MinimumTreePathStabbing.hpp
     title: "\u68EE\u306E\u6307\u5B9A\u30D1\u30B9\u3092\u8986\u3046\u6700\u5C0F\u9802\

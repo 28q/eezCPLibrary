@@ -21,8 +21,8 @@ data:
       \u9006\u5143"
   - icon: ':warning:'
     path: daily/math/JosephusSurvivor.hpp
-    title: "\u30E8\u30BB\u30D5\u30B9\u554F\u984C\u306E\u6700\u5F8C\u306E\u751F\u5B58\
-      \u8005"
+    title: "\u30E8\u30BB\u30D5\u30B9\u554F\u984C\uFF08\u5186\u74B0\u4E0A\u306E k \u756A\
+      \u76EE\u9664\u53BB\u5F8C\u306E\u6700\u5F8C\u306E\u6DFB\u5B57\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"

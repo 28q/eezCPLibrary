@@ -52,11 +52,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OverlappingApprovalQuotas.hpp
 layout: document
-title: "\u4E8C\u4EBA\u306E\u652F\u6301\u4EF6\u6570\u3092\u6E80\u305F\u3059\u54C1\u3092\
-  \u5171\u901A\u306E\u4E88\u7B97\u304B\u3089\u9078\u3076"
+title: "\u4E8C\u7A2E\u985E\u306E\u9078\u629E\u6570\u4E0B\u9650\u3092\u540C\u6642\u306B\
+  \u6E80\u305F\u3059\u6700\u5C0F\u8CBB\u7528\u90E8\u5206\u96C6\u5408"
 ---
 
-各候補に非負費用と、それぞれの人が支持するかを表す 2 個の印がある。両者が支持する品は両者の必要件数に数える。 両者の指定下限を同時に満たす最小総費用を求める。
+各要素は非負費用と二つの二値属性を持つ。選んだ要素の各属性が 1 である個数を独立に数える。 両属性の個数下限を満たす最小費用を求める。
 
 ## API
 

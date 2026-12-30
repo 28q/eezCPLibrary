@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FallingBallChutes.hpp
 layout: document
-title: "\u6307\u5B9A\u3057\u305F\u5217\u5225\u7740\u5730\u6570\u3092\u6E80\u305F\u3059\
-  \u6700\u3082\u4F4E\u3044\u843D\u7403\u76E4"
+title: "\u5217\u3054\u3068\u306E\u5230\u9054\u500B\u6570\u6307\u5B9A\u3092\u6E80\u305F\
+  \u3059\u6709\u5411\u683C\u5B50\u9077\u79FB\u884C\u5217\u306E\u6700\u5C0F\u9AD8\u3055"
 ---
 
 各列の上端から一個ずつ落ちる玉を `/` と逆スラッシュで一行一列ずつ横へ送る。指定された着地数を実現する最少行数の板を求める。

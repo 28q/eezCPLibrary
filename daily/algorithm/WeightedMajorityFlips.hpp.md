@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WeightedMajorityFlips.hpp
 layout: document
-title: "\u5C40\u6240\u591A\u6570\u3067\u5F97\u308B\u91CD\u307F\u306E\u7DCF\u548C\u3092\
-  \u904E\u534A\u6570\u306B\u3059\u308B"
+title: "\u5C40\u6240\u591A\u6570\u6C7A\u3092\u53CD\u8EE2\u3057\u3066\u91CD\u307F\u4ED8\
+  \u304D\u591A\u6570\u3092\u5B9F\u73FE\u3059\u308B\u6700\u5C0F\u5909\u66F4\u6570"
 ---
 
 各箱に A 個体・B 個体と重みがある。1 手で B の 1 個を A に変える。箱は A の個数が B を厳密に超えるとその重みを獲得する。 獲得重みを全体の過半数にする最少手数を求める。

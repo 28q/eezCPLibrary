@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RunningRewardThresholds.hpp
 layout: document
-title: "\u73FE\u5728\u70B9\u3088\u308A\u984D\u9762\u304C\u5927\u304D\u3044\u5831\u916C\
-  \u3060\u3051\u3092\u53D6\u5F97\u3057\u3066\u3001\u6700\u7D42\u5F97\u70B9\u3092\u6700\
-  \u5927\u306B\u3059\u308B"
+title: "\u73FE\u5728\u306E\u7DCF\u548C\u3088\u308A\u5927\u304D\u3044\u672A\u4F7F\u7528\
+  \u8981\u7D20\u3060\u3051\u3092\u52A0\u3048\u308B\u6700\u5927\u5230\u9054\u548C"
 ---
 
 0点から始め、未使用の報酬 $x$ が現在の得点より真に大きい場合だけ取得して $x$ 点を加えられる。取得順は選べる。 到達できる最終得点の最大値を返す。

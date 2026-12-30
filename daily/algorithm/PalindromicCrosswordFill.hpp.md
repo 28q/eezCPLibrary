@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PalindromicCrosswordFill.hpp
 layout: document
-title: "\u7E26\u6A2A\u306E\u5168\u5358\u8A9E\u304C\u56DE\u6587\u306B\u306A\u308B\u30AF\
-  \u30ED\u30B9\u30EF\u30FC\u30C9\u306E\u5F37\u5236\u6587\u5B57"
+title: "\u5168\u6C34\u5E73\u30FB\u5782\u76F4\u6975\u5927\u9023\u7D9A\u533A\u9593\u306E\
+  \u56DE\u6587\u5236\u7D04\u306B\u3088\u308B\u5F37\u5236\u30E9\u30D9\u30EB"
 ---
 
 壁と一部の大文字が書かれた盤で、縦横の各極大な連続非壁区間を回文にする。矛盾の有無と、全ての完成盤で共通に定まる文字を求める。

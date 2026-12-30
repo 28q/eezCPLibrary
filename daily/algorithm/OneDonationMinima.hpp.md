@@ -44,8 +44,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneDonationMinima.hpp
 layout: document
-title: "\u5404\u888B\u304B\u3089\u9AD8\u3005\u4E00\u54C1\u3060\u3051\u5BC4\u4ED8\u3057\
-  \u3066\u888B\u306E\u6700\u5C0F\u5024\u306E\u548C\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "\u5404\u591A\u91CD\u96C6\u5408\u304B\u3089\u9AD8\u3005\u4E00\u8981\u7D20\u3092\
+  \u79FB\u3057\u3066\u6700\u5C0F\u5024\u306E\u7DCF\u548C\u3092\u6700\u5927\u5316"
 ---
 
 各袋に 2 品以上入っている。各袋は元の品のうち高々一つを他の任意の袋へ送れる。受け取る品数は無制限。 操作後の各袋の最小値の総和の最大値を求める。

@@ -49,11 +49,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MarkedRandomSwapLaw.hpp
 layout: document
-title: "\u7121\u4F5C\u70BA\u306A\u4E8C\u4F4D\u7F6E\u4EA4\u63DB\u5F8C\u306E\u4E00\u30DE\
-  \u30FC\u30AB\u30FC\u306E\u5206\u5E03\u3068\u671F\u5F85\u4F4D\u7F6E"
+title: "\u4E00\u69D8\u306A\u4EFB\u610F2\u4F4D\u7F6E\u306E\u4EA4\u63DB\u3092 K \u56DE\
+  \u884C\u3063\u305F\u6307\u5B9A\u8981\u7D20\u306E\u4F4D\u7F6E\u5206\u5E03\u30FB\u671F\
+  \u5F85\u5024"
 ---
 
-一列の指定位置に一つマーカーがある。二つの位置を独立に一様抽出し、同位置なら何もせず、それ以外なら交換する操作を $K$ 回行う。マーカーの位置分布と期待位置を求める。
+初期位置を1つ指定する。二つの添字を独立一様に選び、異なれば交換する操作を K 回行う。指定要素の位置分布と期待位置を求める。
 
 ## API
 

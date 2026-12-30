@@ -48,11 +48,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ComingOfAgeStoneGifts.hpp
 layout: document
-title: "\u6210\u4EBA\u9806\u306B\u6E21\u305B\u308B\u9650\u308A\u4E00\u500B\u305A\u3064\
-  \u8D08\u3063\u305F\u5F8C\u306E\u6240\u6301\u6570"
+title: "\u5404 i \u3078\u5168 j<i \u306E\u6B63\u306E\u8981\u7D20\u304B\u30891\u305A\
+  \u3064\u79FB\u9001\u3059\u308B\u6700\u7D42\u5217"
 ---
 
-一列の人が左から一人ずつ成人する。成人済みで石を持つ全員が、新成人へそれぞれ一個を渡す。全員成人した後の所持数を求める。
+非負整数列 A を先頭から順に処理する。位置 i を処理するとき、各 j<i で A[j]>0 を満たす要素から1を減らし、その分を A[i] に加える。全位置を処理した後の列を求める。
 
 ## API
 

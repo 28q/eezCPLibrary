@@ -327,8 +327,8 @@ data:
   verifiedWith: []
 documentation_of: daily/string/StructuredWordRepairsAndRepetitionQueries.hpp
 layout: document
-title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u8A9E\u306E\u7167\u5408\u30FB\
-  \u898F\u5247\u3092\u6E80\u305F\u3059\u8A9E\u7247\u306E\u8A08\u6570"
+title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u6587\u5B57\u5217\u306E\u7167\
+  \u5408\u30FB\u90E8\u5206\u6587\u5B57\u5217\u6570"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
@@ -365,7 +365,7 @@ title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u8A9E\u306E\u7167\u5408
 
 <a id="text-minimum-edits-for-semi-palindromic-partition"></a>
 
-## 各剰余部分列が回文になる語片へ分割する最少変更数を求める
+## 各区間の添字剰余別部分列を回文にする K 分割の最小置換回数
 
 語をちょうどK片に分ける。各片の長さの真の正約数dを一つ選び、各添字をdで割った余りごとの文字列が回文になるようにする。最少置換数を求める。
 
@@ -375,9 +375,9 @@ title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u8A9E\u306E\u7167\u5408
 
 <a id="text-partition-word-into-pieces-with-exact-marker-count"></a>
 
-## 全ての区間が同数の印を持つ切り分け方を数える
+## 指定文字が各区間にちょうど K 個となる連続分割数
 
-文字列を非空な連続区間に分け、各区間の指定文字数を正のKに揃える。全ての分割位置の選び方を求める。
+指定文字と正整数 K が与えられる。文字列を非空連続区間に分割し、各区間で指定文字の出現数が K となる分割数を求める。
 
 - **API:** `count_partitions_with_exactly_k_markers(s,k,marker)`。印以外は全て中立文字。全印数が0のときは0。
 - **根拠:** 印の順序は保たれるのでK個ずつの組分けは一意。ある組の最後の印と次の組の最初の印の間だけで境界を選べ、候補数は両位置の差。各境界の選択は独立。
@@ -385,7 +385,7 @@ title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u8A9E\u306E\u7167\u5408
 
 <a id="text-locate-a-repeated-word-in-another-finite-repetition"></a>
 
-## 有限回反復した語の中で別の反復語の最左位置を求める
+## A の X 回反復内の B の Y 回反復の最左出現位置
 
 語AをX回連結した有限語の中で、語BをY回つなげたものが部分文字列となる最左位置を求める。
 
@@ -395,7 +395,7 @@ title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u8A9E\u306E\u7167\u5408
 
 <a id="text-reorder-all-fixed-width-blocks-to-match-word"></a>
 
-## 等幅ブロックの並べ替えで目標語を作る順序を求める
+## 等長ブロックの並べ替えによる二文字列の一致構成
 
 二語をそれぞれK個の等幅ブロックに切る。元の全ブロックを各一度使い目標語と完全一致する順序を一つ求める。
 

@@ -3,12 +3,12 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/AlternatingDiceFinishRace.hpp
-    title: "\u7570\u306A\u308B\u30B5\u30A4\u30B3\u30ED\u3067\u4EA4\u4E92\u306B\u9032\
-      \u3080\u4E8C\u4EBA\u306E\u5148\u7740\u52DD\u7387"
+    title: "\u7570\u306A\u308B\u96E2\u6563\u4E00\u69D8\u5897\u5206\u306E\u4EA4\u4E92\
+      \u524D\u9032\u306B\u3088\u308B\u521D\u5230\u9054\u52DD\u7387"
   - icon: ':warning:'
     path: daily/algorithm/CardFlipVisibleSumCosts.hpp
-    title: "\u8868\u88CF\u306E\u30AB\u30FC\u30C9\u3092\u8FD4\u3057\u3066\u4F5C\u308C\
-      \u308B\u5404\u5408\u8A08\u306E\u6700\u5C11\u53CD\u8EE2\u6570"
+    title: "\u5404\u6DFB\u5B57\u306E\u4E8C\u5019\u88DC\u304B\u3089\u9078\u3076\u5404\
+      \u7DCF\u548C\u306E\u6700\u5C0F\u7B2C2\u5019\u88DC\u9078\u629E\u6570"
   - icon: ':heavy_check_mark:'
     path: daily/algorithm/MoOrder.hpp
     title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\
@@ -23,8 +23,8 @@ data:
       \u6700\u5927\u6570\u3068\u540C\u5024\u4E09\u70B9\u7D44\u306E\u6570"
   - icon: ':warning:'
     path: daily/algorithm/RankedMixtureConcentration.hpp
-    title: "\u4E8C\u7FA4\u304B\u3089\u4E00\u672C\u305A\u3064\u6DF7\u305C\u305F\u6FC3\
-      \u5EA6\u3092\u9806\u4F4D\u3067\u9078\u3076"
+    title: "\u4E8C\u7FA4\u304B\u3089\u4E00\u7D44\u305A\u3064\u9078\u3076\u6BD4 (a+c)/(a+b+c+d)\
+      \ \u306E K \u756A\u76EE"
   - icon: ':warning:'
     path: daily/algorithm/TwoColorsPerWindowWordCount.hpp
     title: "\u9577\u3055K\u306E\u5168\u7A93\u3067\u9AD8\u3005\u4E8C\u8272\u3068\u306A\

@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/data-structure/Int32MinTree.hpp
-    title: "\u70B9\u4EE3\u5165\u3068\u7B26\u53F7\u4ED8\u304D32\u30D3\u30C3\u30C8\u533A\
-      \u9593\u6700\u5C0F\u306EAVX2\u6728"
+    title: "\u7B26\u53F7\u4ED8\u304D32\u30D3\u30C3\u30C8\u5217\u306E\u70B9\u4EE3\u5165\
+      \u30FB\u533A\u9593\u6700\u5C0F\u5024\u30FB\u95BE\u5024\u63A2\u7D22\uFF08AVX2\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

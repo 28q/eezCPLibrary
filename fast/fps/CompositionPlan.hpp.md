@@ -186,8 +186,8 @@ data:
   - verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp
 documentation_of: fast/fps/CompositionPlan.hpp
 layout: document
-title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u8EE2\u7F6E\u30FB\
-  \u9006\u7D1A\u6570"
+title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u51AA\u5C04\u5F71\
+  \u30FB\u5408\u6210\u9006\u5143"
 ---
 
 定数項が 0 の形式的冪級数 $$g$$ を固定し、別の級数との合成と、合成写像の転置を同じ前計算で求める。合成逆級数にも対応。素数法だけでなく、可換環（標数 2 や零因子を含む法など）上で使える。

@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StackedBrickSupports.hpp
 layout: document
-title: "\u4E09\u6B21\u5143\u30EC\u30F3\u30AC\u3092\u6C88\u964D\u3055\u305B\u3066\u76F4\
-  \u63A5\u652F\u6301\u3068\u5B89\u5168\u306A\u53D6\u308A\u9664\u304D\u3092\u6C42\u3081\
-  \u308B"
+title: "\u4E09\u6B21\u5143\u76F4\u65B9\u4F53\u306E\u4E0B\u964D\u5F8C\u306E\u652F\u6301\
+  DAG\u3068\u524A\u9664\u53EF\u80FD\u6027"
 ---
 
 整列した軸平行な整数直方体のレンガは、地面z=0と他のレンガを通り抜けず真下に落ちる。安定後の高さ、直接支えるレンガの集合、どの一個なら残りが一つも動かないかを求める。

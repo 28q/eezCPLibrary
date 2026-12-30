@@ -88,8 +88,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FibonacciTerritoryCuts.hpp
 layout: document
-title: "\u30D5\u30A3\u30DC\u30CA\u30C3\u30C1\u9802\u70B9\u6570\u3092\u4FDD\u3064\u533A\
-  \u57DF\u306E\u518D\u5E30\u5206\u5272"
+title: "\u30D5\u30A3\u30DC\u30CA\u30C3\u30C1\u9802\u70B9\u6570\u306E\u4E8C\u90E8\u5206\
+  \u6728\u3078\u306E\u518D\u5E30\u5206\u5272"
 ---
 
 ## 問題

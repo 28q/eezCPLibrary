@@ -59,9 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RevisitCaptureExpectation.hpp
 layout: document
-title: "\u5404\u5730\u70B9\u3067\u4E00\u5EA6\u3060\u3051\u6210\u529F\u3059\u308B\u8A66\
-  \u884C\u306E\u671F\u5F85\u53CE\u96C6\u6570\u3092\u6700\u5927\u5316\u3059\u308B\u7D4C\
-  \u8DEF"
+title: "\u518D\u8A2A\u554F\u53EF\u80FD\u306A\u9802\u70B9\u5225\u72EC\u7ACB\u6210\u529F\
+  \u8A66\u884C\u306E\u671F\u5F85\u6210\u529F\u9802\u70B9\u6570\u6700\u5927\u5316"
 ---
 
 セルごとの独立な成功確率、開始点と歩数 S に対し、上下左右へ S 回歩く固定経路を選ぶ。入るたびに未収集のセルで試行し、成功時はそのセルを以後収集できないときの最大期待収集数を求める。

@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoPaintOrderOmissions.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u5857\u88C5\u6307\u793A\u3092\u53D6\u308A\u6D88\u3057\u3066\
-  \u88AB\u8986\u70B9\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u6307\u5B9A\u533A\u9593\u3092\u3061\u3087\u3046\u30692\u500B\u524A\u9664\u3057\
+  \u305F\u3068\u304D\u306E\u6700\u5927\u88AB\u8986\u70B9\u6570"
 ---
 
 点列に塗る区間が複数与えられる。ちょうど二つの指示を取り消し、残る指示が一回以上塗る点の総数を最大化する。

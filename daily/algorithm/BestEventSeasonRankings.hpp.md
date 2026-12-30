@@ -82,9 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BestEventSeasonRankings.hpp
 layout: document
-title: "\u5927\u4F1A\u306E\u91CD\u307F\u4ED8\u304D\u9806\u4F4D\u70B9\u306E\u4E0A\u4F4D\
-  \u6240\u5B9A\u4EF6\u3060\u3051\u3092\u6570\u3048\u3066\u30B7\u30FC\u30BA\u30F3\u9806\
-  \u4F4D\u3092\u4ED8\u3051\u308B"
+title: "\u91CD\u307F\u4ED8\u304D\u9806\u4F4D\u5024\u306E\u4E0A\u4F4D K \u500B\u548C\
+  \u306B\u3088\u308B\u9806\u4F4D\u4ED8\u3051"
 ---
 
 順位ごとの基礎点、各大会の重みと入賞者名が与えられる。各選手が得た重み付き順位点のうち上位 $M$ 件のみを集計する。 全入賞者の合計得点と順位を返す。同点は同順位、同点内は名前順。

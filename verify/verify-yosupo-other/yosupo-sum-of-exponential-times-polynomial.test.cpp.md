@@ -6,8 +6,8 @@ data:
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/fps/GeometricSum.hpp
-    title: "\u6307\u6570\u591A\u9805\u5F0F\u306E\u548C\u3068\u5DEE\u5206\u9006\u6F14\
-      \u7B97"
+    title: "\u6307\u6570\u91CD\u307F\u4ED8\u304D\u591A\u9805\u5F0F\u306E\u7D2F\u7A4D\
+      \u548C\u30FB\u5DEE\u5206\u65B9\u7A0B\u5F0F"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

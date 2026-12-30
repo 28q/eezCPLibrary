@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ResendingNetworkIdleTime.hpp
 layout: document
-title: "\u518D\u9001\u3092\u4F34\u3046\u8FD4\u4FE1\u7DB2\u304C\u7A7A\u304F\u6700\u521D\
-  \u306E\u6642\u523B"
+title: "\u56FA\u5B9A\u5468\u671F\u306E\u518D\u9001\u3068\u6700\u77ED\u8DEF\u5F80\u5FA9\
+  \u6642\u9593\u306B\u3088\u308B\u5168\u901A\u4FE1\u7D42\u4E86\u6642\u523B"
 ---
 
 ## 問題

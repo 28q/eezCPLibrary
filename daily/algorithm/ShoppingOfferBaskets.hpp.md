@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ShoppingOfferBaskets.hpp
 layout: document
-title: "\u8907\u6570\u306E\u5546\u54C1\u306E\u6570\u91CF\u6307\u5B9A\u3092\u8A70\u3081\
-  \u5408\u308F\u305B\u5272\u5F15\u3067\u6700\u5B89\u8CFC\u5165\u3059\u308B"
+title: "\u6210\u5206\u5225\u76EE\u6A19\u91CF\u306B\u4E00\u81F4\u3055\u305B\u308B\u7121\
+  \u5236\u9650\u30D9\u30AF\u30C8\u30EB\u9078\u629E\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 商品には定価がある。同時に決まった個数ずつをまとめて買える詰め合わせが複数あり、どれも何度でも使える。指定数を超えて買うことはできない。 全商品の必要数ちょうどをそろえる最少費用を求める。

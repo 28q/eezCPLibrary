@@ -89,8 +89,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HomeJumpExcursion.hpp
 layout: document
-title: "\u9023\u7D9A\u5F8C\u9000\u3092\u7981\u6B62\u3057\u305F\u8DF3\u8E8D\u3067\u5BB6\
-  \u3078\u5E30\u308B"
+title: "\u9023\u7D9A\u5F8C\u65B9\u30B8\u30E3\u30F3\u30D7\u7981\u6B62\u30FB\u7981\u6B62\
+  \u5EA7\u6A19\u4ED8\u304D\u4E00\u6B21\u5143\u6700\u77ED\u8DEF"
 ---
 
 ## 問題

@@ -65,11 +65,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DailySnowMelt.hpp
 layout: document
-title: "\u6BCE\u65E5\u8FFD\u52A0\u3055\u308C\u308B\u96EA\u5C71\u304C\u4E00\u6589\u306B\
-  \u6EB6\u3051\u308B\u91CF\u3092\u8A08\u7B97\u3059\u308B"
+title: "\u5404\u6642\u523B\u306B\u8981\u7D20\u3092\u8FFD\u52A0\u3057\u5168\u6B8B\u5B58\
+  \u5024\u304B\u3089\u4E00\u5B9A\u91CF\u3092\u6E1B\u7B97\u3059\u308B\u7DCF\u6E1B\u5C11\
+  \u91CF"
 ---
 
-各日の朝に雪山が一つ加わり、その日の気温に応じて各山が独立に一定量まで溶ける。日ごとに全山から溶ける量の合計を求める。
+時刻ごとに正の量を持つ要素を1個追加し、その時刻の指定量だけ各要素を独立に0を下限として減らす。毎時刻の総減少量を求める。
 
 ## API
 

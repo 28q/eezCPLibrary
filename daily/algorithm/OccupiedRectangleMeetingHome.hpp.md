@@ -65,9 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OccupiedRectangleMeetingHome.hpp
 layout: document
-title: "\u4F4F\u5B85\u9577\u65B9\u5F62\u306E\u5B9F\u5728\u3059\u308B\u5BB6\u304B\u3089\
-  \u7DCF\u79FB\u52D5\u8DDD\u96E2\u6700\u5C0F\u306E\u96C6\u5408\u5834\u6240\u3092\u9078\
-  \u3076"
+title: "\u9577\u65B9\u5F62\u5185\u306E\u683C\u5B50\u70B9\u304B\u3089\u30DE\u30F3\u30CF\
+  \u30C3\u30BF\u30F3\u8DDD\u96E2\u7DCF\u548C\u6700\u5C0F\u306E\u70B9\u3092\u9078\u629E"
 ---
 
 重ならない閉整数長方形内の各格子点に一世帯ずつ住む。参加者宅のうち全世帯からのマンハッタン距離の和が最小で、同点時は座標辞書順が最小の家を求める。

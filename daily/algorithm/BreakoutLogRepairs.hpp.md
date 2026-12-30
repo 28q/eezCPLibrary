@@ -54,8 +54,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BreakoutLogRepairs.hpp
 layout: document
-title: "\u30EA\u30BB\u30C3\u30C8\u56DE\u6570\u3054\u3068\u306B\u7D4C\u904E\u65E5\u6570\
-  \u306E\u8A18\u9332\u3092\u6700\u5C11\u8A02\u6B63\u3059\u308B"
+title: "\u30EA\u30BB\u30C3\u30C8\u5F8C\u306E\u7D4C\u904E\u6642\u523B\u5217\u3092\u6574\
+  \u5408\u3055\u305B\u308B\u6700\u5C0F\u8A02\u6B63\u6570\uFF08\u30EA\u30BB\u30C3\u30C8\
+  \u56DE\u6570\u5225\uFF09"
 ---
 
 各日には直近のリセット日からの経過日数が記録されている。初日は必ずリセットするとして、回数 $K$ ごとの最小訂正数をすべて求める。

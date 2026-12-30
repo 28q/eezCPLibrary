@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DoublingTicketChance.hpp
 layout: document
-title: "\u4E00\u69D8\u306A\u521D\u671F\u5F97\u70B9\u304B\u3089\u5931\u6557\u305B\u305A\
-  \u500D\u3005\u306B\u8CED\u3051\u3066\u95BE\u5024\u3078\u5C4A\u304F\u78BA\u7387\u3092\
-  \u6C42\u3081\u308B"
+title: "\u4E00\u69D8\u306A\u521D\u671F\u5024\u3092\u78BA\u7387 1/2 \u3067\u500D\u5897\
+  \u3055\u305B\u95BE\u5024\u306B\u9054\u3059\u308B\u78BA\u7387"
 ---
 
 初期得点は1から $N$ で一様。未達の間、公平なコインを投げ、表なら得点が倍、裏なら即失敗。目標 $T$ 以上なら終了。 成功確率と、必要な表の回数ごとの初期得点数を返す。

@@ -62,11 +62,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RatedIntervalIncrementBatch.hpp
 layout: document
-title: "\u73FE\u5728\u5024\u304C\u6307\u5B9A\u5E2F\u57DF\u306B\u5165\u308B\u3068\u6607\
-  \u683C\u3059\u308B\u66F4\u65B0\u306E\u4E00\u62EC\u9069\u7528"
+title: "\u5024\u304C\u6307\u5B9A\u533A\u9593\u5185\u306E\u8981\u7D20\u3059\u3079\u3066\
+  \u3078\u306E +1 \u306E\u4E00\u62EC\u66F4\u65B0"
 ---
 
-複数人の初期値と閉区間列が与えられる。各区間を順に処理し、現在値が区間内にある全員を 1 増やした後の最終値を元の人順で求める。
+整数列と指定閉区間の列が与えられる。各閉区間を順に処理し、その時点の値が区間内にある要素をすべて1増やす。最終列を元の添字順で求める。
 
 ## API
 

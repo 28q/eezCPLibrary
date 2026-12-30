@@ -56,11 +56,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/JointStockTwoRecipes.hpp
 layout: document
-title: "\u5171\u901A\u5728\u5EAB\u3067\u4E8C\u7A2E\u985E\u306E\u6599\u7406\u3092\u5408\
-  \u308F\u305B\u3066\u4F55\u76BF\u4F5C\u308C\u308B\u304B\u6C42\u3081\u308B"
+title: "\u4E8C\u7A2E\u985E\u306E\u975E\u8CA0\u30D9\u30AF\u30C8\u30EB\u306E\u6700\u5927\
+  \u500B\u6570\uFF08\u6210\u5206\u3054\u3068\u306E\u7DCF\u548C\u4E0A\u9650\uFF09"
 ---
 
-各材料の在庫と、料理 A・B を 1 皿作るための必要量が与えられる。材料は購入・交換できない。 在庫の範囲で二種類合計の皿数が最大となる A と B の皿数を返す。
+各成分の上限ベクトルと、二種類の非負消費ベクトルが与えられる。各種類の選択数は非負整数。 選択した二種類のベクトル数を返す。
 
 ## API
 

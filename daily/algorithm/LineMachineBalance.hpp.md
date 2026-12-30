@@ -67,13 +67,14 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LineMachineBalance.hpp
 layout: document
-title: "\u6D17\u6FEF\u6A5F\u304C1\u56DE\u305A\u3064\u96A3\u306B\u6E21\u3057\u3066\u5728\
-  \u5EAB\u3092\u5747\u7B49\u5316\u3059\u308B"
+title: "\u96A3\u63A5\u8981\u7D20\u3078\u306E\u540C\u6642\u5358\u4F4D\u79FB\u9001\u3067\
+  \u5168\u8981\u7D20\u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u6642\u523B"
 ---
 
 ## 問題
 
-道上の各機械の在庫が与えられる。各ラウンド、各機械は開始時の在庫から高々1個をどちらかの隣へ渡せる。全機械を同数にする最少ラウンド数を求める。
+
+非負整数列が与えられる。各整数時刻に各位置は開始時の残量から高々一単位を左右いずれかの隣へ送れる。 全成分を同値にする最少時刻を求める。不可能なら解なし。
 
 ## API
 

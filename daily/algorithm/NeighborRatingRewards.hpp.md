@@ -50,11 +50,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NeighborRatingRewards.hpp
 layout: document
-title: "\u4E21\u96A3\u3068\u306E\u8A55\u70B9\u5DEE\u3092\u5B88\u308B\u6700\u5C11\u306E\
-  \u6B63\u6574\u6570\u5831\u916C\u3092\u6C42\u3081\u308B"
+title: "\u96A3\u63A5\u3059\u308B\u5143\u306E\u5024\u306E\u5927\u5C0F\u95A2\u4FC2\u3092\
+  \u4FDD\u3064\u6B63\u6574\u6570\u5217\u306E\u6700\u5C0F\u7DCF\u548C"
 ---
 
-整数の評点列に対し各人へ正整数の報酬を配る。隣り合い一方の評点が高ければその報酬も厳密に大きくする。総数が最小の配分を求める。
+整数列 A に対し、隣接2項の A の値が異なるとき B も同じ厳密な大小関係を満たす正整数列 B を選び、総和を最小化する。
 
 ## API
 

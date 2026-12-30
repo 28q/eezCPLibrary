@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneSharedGiftShop.hpp
 layout: document
-title: "\u53D7\u53D6\u4EBA\u6570\u3088\u308A\u4E00\u3064\u5C11\u306A\u3044\u5E97\u6570\
-  \u3067\u3001\u6700\u3082\u4F4E\u3044\u8D08\u308A\u7269\u306E\u6E80\u8DB3\u5EA6\u3092\
-  \u6700\u5927\u5316\u3059\u308B"
+title: "\u884C\u3054\u3068\u306E\u9078\u629E\u4E0B\u9650\u3068\u4F7F\u7528\u53EF\u80FD\
+  \u5217\u6570\u5236\u7D04\u4ED8\u304D\u30DC\u30C8\u30EB\u30CD\u30C3\u30AF\u5272\u5F53"
 ---
 
 店と受取人ごとの満足度表がある。各人へ一つずつ贈り、訪ねられる店数は人数 $N$ より一つ少ない。各店で複数人分を購入できる。 各人の満足度の最小値を最大化し、その値と店の割当を返す。

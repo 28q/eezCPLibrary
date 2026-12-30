@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StationCapacityReportCheck.hpp
 layout: document
-title: "\u4E57\u964D\u4EBA\u6570\u3068\u4E57\u308A\u6B8B\u3057\u306E\u99C5\u5225\u8A18\
-  \u9332\u304B\u3089\u3001\u6700\u521D\u306B\u77DB\u76FE\u3059\u308B\u99C5\u3092\u6C42\
-  \u3081\u308B"
+title: "\u5BB9\u91CF\u4E0A\u9650\u4ED8\u304D\u5897\u6E1B\u30FB\u5F85\u6A5F\u8A18\u9332\
+  \u306E\u521D\u56DE\u77DB\u76FE\u691C\u51FA"
 ---
 
 定員一定、初終点は空車とする。駅ごとの降車・乗車・待機の順に記録が与えられる。満員以外の待機と終点の待機は禁止する。 全駅の記録が有効なら空、それ以外は最初の矛盾駅を返す。

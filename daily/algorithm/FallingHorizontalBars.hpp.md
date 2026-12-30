@@ -67,7 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FallingHorizontalBars.hpp
 layout: document
-title: "\u540C\u6642\u306B\u843D\u4E0B\u3059\u308B\u6A2A\u68D2\u306E\u505C\u6B62\u884C"
+title: "\u4E92\u3044\u306B\u91CD\u306A\u3089\u306A\u3044\u6C34\u5E73\u533A\u9593\u306E\
+  \u5782\u76F4\u79FB\u52D5\u5F8C\u306E\u505C\u6B62\u5EA7\u6A19"
 ---
 
 長方形の盤に重ならない横棒を置き、他の棒や床に支えられるまで全てを下へ落とす。すべてが停止したときの各棒の行番号を求める。

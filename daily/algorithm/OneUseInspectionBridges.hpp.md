@@ -113,8 +113,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneUseInspectionBridges.hpp
 layout: document
-title: "\u6307\u5B9A\u8FBA\u3060\u3051\u3092\u5404\u4E00\u5EA6\u4F7F\u3046\u8857\u8DEF\
-  \u5DE1\u56DE\u306E\u53EF\u5426"
+title: "\u6307\u5B9A\u8FBA\u3092\u5404\u4E00\u5EA6\u3001\u4ED6\u8FBA\u3092\u4EFB\u610F\
+  \u56DE\u901A\u308B\u6B69\u9053\u306E\u69CB\u6210"
 ---
 
 ## 問題

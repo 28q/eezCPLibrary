@@ -54,8 +54,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExplicitSubsetGcdHistogram.hpp
 layout: document
-title: "\u9078\u3093\u3060\u54C1\u306E\u6700\u5927\u516C\u7D04\u6570\u3054\u3068\u306B\
-  \u90E8\u5206\u96C6\u5408\u306E\u6570\u3092\u96C6\u8A08\u3059\u308B"
+title: "\u975E\u7A7A\u90E8\u5206\u96C6\u5408\u306E GCD \u3054\u3068\u306E\u500B\u6570"
 ---
 
 明示された小さな正整数の袋から空でない添字集合を選ぶ。 各正整数 $d$ について、選んだ値の最大公約数が $d$ に等しい場合の数を指定法で求める。

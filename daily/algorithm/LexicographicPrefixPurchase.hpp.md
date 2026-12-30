@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LexicographicPrefixPurchase.hpp
 layout: document
-title: "\u63A5\u982D\u8F9E\u3092\u4E88\u7B97\u5185\u3067\u8CB7\u3063\u3066\u5F97\u308B\
-  \u52A0\u7B97\u5217\u3092\u8F9E\u66F8\u9806\u6700\u5927\u306B\u3059\u308B"
+title: "\u8CBB\u7528\u4ED8\u304D\u63A5\u982D\u8F9E\u52A0\u7B97\u306E\u4E88\u7B97\u5185\
+  \u3067\u306E\u8F9E\u66F8\u9806\u6700\u5927\u5217"
 ---
 
 長さごとに価格が定まる接頭辞への $+1$ を予算内で何度でも買える。ゼロ列から作れる辞書順最大の列を求める。

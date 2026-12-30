@@ -74,9 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GeometricThematicContests.hpp
 layout: document
-title: "\u5225\u3005\u306E\u5206\u91CE\u3092\u4F7F\u3044\u3001\u4E00\u5B9A\u500D\u7387\
-  \u3067\u5897\u3048\u308B\u65E5\u5225\u51FA\u984C\u6570\u306E\u7DCF\u548C\u3092\u6700\
-  \u5927\u5316\u3059\u308B"
+title: "\u7570\u306A\u308B\u30E9\u30D9\u30EB\u306E\u5BB9\u91CF\u306B\u53CE\u307E\u308B\
+  \u7B49\u6BD4\u6570\u5217\u306E\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 各分野の問題在庫が与えられる。各開催日は一つの異なる分野だけを使い、翌日の出題数は前日の正確に $g$ 倍。初日の問題数と日数を選べる。 使える最多問題数と、日順の分野・使用個数を返す。

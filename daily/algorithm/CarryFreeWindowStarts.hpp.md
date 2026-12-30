@@ -46,8 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CarryFreeWindowStarts.hpp
 layout: document
-title: "\u30D3\u30C3\u30C8\u885D\u7A81\u306E\u306A\u3044\u9023\u7D9A\u533A\u9593\u306E\
-  \u6700\u5DE6\u7AEF\u3092\u6C42\u3081\u308B"
+title: "\u5168\u76F8\u7570\u9805\u5BFE\u306E bitwise AND \u304C0\u3068\u306A\u308B\
+  \u533A\u9593\u306E\u6700\u5DE6\u7AEF"
 ---
 
 非負整数列に対して、区間内のどの二要素にも共通の立ちビットがないような最左端を右端ごとに求める。

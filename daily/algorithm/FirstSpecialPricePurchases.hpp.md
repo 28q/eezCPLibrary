@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FirstSpecialPricePurchases.hpp
 layout: document
-title: "\u6700\u521D\u306E\u4E00\u54C1\u3060\u3051\u5C02\u7528\u4FA1\u683C\u3067\u8CB7\
-  \u3063\u3066\u8CFC\u5165\u6570\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "\u5404\u8981\u7D20\u306E\u521D\u56DE\u9078\u629E\u8CBB\u7528\u3068\u901A\u5E38\
+  \u8CBB\u7528\u304C\u7570\u306A\u308B\u4E88\u7B97\u5185\u6700\u5927\u9078\u629E\u6570"
 ---
 
 商品ごとに「最初に買う価格」と「二品目以降の通常価格」がある。各商品は 1 回までで、何か買うなら必ず一品を最初の価格で買う。 予算内の最大購入数と最初に選ぶ商品を含む購入順を求める。

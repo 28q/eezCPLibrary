@@ -103,8 +103,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SameGenerationAncestorCohorts.hpp
 layout: document
-title: "\u540C\u3058\u4E16\u4EE3\u3067\u6307\u5B9A\u4EE3\u6570\u306E\u7956\u5148\u3092\
-  \u5171\u6709\u3059\u308B\u99C5\u306E\u6570"
+title: "\u6307\u5B9A k \u7956\u5148\u3092\u5171\u6709\u3059\u308B\u540C\u6DF1\u3055\
+  \u306E\u9802\u70B9\u6570"
 ---
 
 ## 問題

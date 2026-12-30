@@ -94,8 +94,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreePathStationMexProfile.hpp
 layout: document
-title: "\u5358\u7D14\u8DEF\u4E0A\u306E\u99C5\u756A\u53F7 MEX \u5225\u306E\u65C5\u7A0B\
-  \u6570"
+title: "\u6728\u306E\u5358\u7D14\u8DEF\u306E\u9802\u70B9\u30E9\u30D9\u30EB MEX \u5206\
+  \u5E03"
 ---
 
 ## 問題

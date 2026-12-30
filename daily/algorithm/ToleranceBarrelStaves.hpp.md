@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ToleranceBarrelStaves.hpp
 layout: document
-title: "\u540C\u6570\u306E\u677F\u306B\u5206\u3051\u3001\u6700\u77ED\u677F\u306E\u5DEE\
-  \u3092\u6291\u3048\u306A\u304C\u3089\u5404\u7D44\u306E\u6700\u77ED\u677F\u306E\u7DCF\
-  \u548C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u7B49\u30B5\u30A4\u30BA\u5206\u5272\u3067\u7FA4\u6700\u5C0F\u5024\u306E\u5DEE\
+  \u3092\u5236\u9650\u3057\u305F\u6700\u5C0F\u5024\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 全板を $N$ 組へ同じ本数ずつ分ける。各組の容量はその組の最短板の長さで、全組の容量の差は $L$ 以下でなければならない。 容量総和の最大値を返す。条件を満たせないなら解なし。

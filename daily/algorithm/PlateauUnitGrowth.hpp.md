@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PlateauUnitGrowth.hpp
 layout: document
-title: "\u540C\u3058\u9AD8\u3055\u306E\u6975\u5927\u533A\u9593\u3092\u4E00\u6BB5\u305A\
-  \u3064\u6301\u3061\u4E0A\u3052\u308B"
+title: "\u6975\u5927\u540C\u5024\u533A\u9593\u3078\u306E\u5358\u4F4D\u52A0\u7B97\u306B\
+  \u3088\u308B\u5217\u5909\u63DB"
 ---
 
 整数列 P の極大な等値区間を一つ選んで全要素に 1 を加え、Q に一致させる。 最小手数。

@@ -15,7 +15,7 @@
   {
     "id": "rightward-higher-meeting-index",
     "family": "range",
-    "title": "二つの出発位置から右の高い場所へ移って会える最左点",
+    "title": "右方向の厳密増加値への移動で二始点から共通到達する最左位置",
     "problem": "列の各位置から、自分より右かつ値が厳密に大きい位置に何度でも移れる。二つの出発位置から共に到達できる最左位置を、値の一点変更も許して求める。",
     "result": "到達可能な最左の添字。不可能なら -1。同じ位置から出発すればそこが答え。",
     "path": "daily/algorithm/RightwardHigherMeetingIndex.hpp",
@@ -42,8 +42,8 @@
   {
     "id": "audience-and-role-assignment",
     "family": "range",
-    "title": "異なる役割の担当者と一般枠の参加者を同時に選ぶ",
-    "problem": "各候補に一般枠の価値と役割別の価値が与えられる。各役割に一人ずつ異なる候補を配し、残った候補から最大 $K$ 人を一般枠に選んで合計価値を最大化する。",
+    "title": "役割別重みの単射割当と残余の高々 K 個の選択の最大重み和",
+    "problem": "各要素に一般選択の重みと役割別の重みが与えられる。各役割へ相異なる要素を1つずつ割り当て、残った要素から高々 K 個を一般選択として追加し、総重み和を最大化する。",
     "result": "最大価値。必要な役割を埋められなければ nullopt。",
     "path": "daily/algorithm/AudienceAndRoleAssignment.hpp",
     "aliases": [
@@ -68,8 +68,8 @@
   {
     "id": "tree-local-two-color-baskets",
     "family": "range",
-    "title": "単色または同一産地の果実で定数個の籠を最大化する",
-    "problem": "産地ごとの赤・青の個数と、籠一個のサイズ $K$ が与えられる。単色なら産地を混ぜてよく、二色を含む籠は一産地のみとする。作れる籠数の最大値を求める。",
+    "title": "各群の二値個数を K 個ずつの同値または同一群に分ける最大組数",
+    "problem": "群ごとの二値要素数と整数 K が与えられる。K 個を1組として、すべて同じ値なら異なる群から選んでもよく、二値を含む組は同じ群のみから選ぶ。作れる組数を最大化する。",
     "result": "満杯にできる籠の最大数を int64_t で返す。余りは捨ててよい。",
     "path": "daily/algorithm/TreeLocalTwoColorBaskets.hpp",
     "aliases": [

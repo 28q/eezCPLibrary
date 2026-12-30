@@ -66,9 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/QuantityDependentBasket.hpp
 layout: document
-title: "\u8CFC\u5165\u500B\u6570\u306B\u5FDC\u3058\u3066\u54C1\u3054\u3068\u306B\u7570\
-  \u306A\u308B\u4E0A\u4E57\u305B\u304C\u3042\u308B\u5E02\u5834\u3067\u6700\u591A\u54C1\
-  \u6570\u3068\u6700\u5C0F\u4EE3\u91D1\u3092\u6C42\u3081\u308B"
+title: "\u9078\u629E\u6570 k \u306B\u4F9D\u5B58\u3059\u308B\u8CBB\u7528 a_i+k b_i\
+  \ \u306E\u4E88\u7B97\u5185\u6700\u5927\u90E8\u5206\u96C6\u5408"
 ---
 
 各品は一つまで買え、$k$ 品買うと品 $i$ の価格は $a_i+k b_i$ になる。基礎額と上乗せ係数は非負。予算を超えない。 買える最大品数、その品数での最小代金、選んだ添字を返す。

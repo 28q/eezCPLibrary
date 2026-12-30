@@ -124,8 +124,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HistoricalUpwardDocumentItineraries.hpp
 layout: document
-title: "\u89AA\u304C\u9806\u6B21\u6C7A\u307E\u308B\u68EE\u306E\u767A\u9001\u6642\u70B9\
-  \u306E\u6587\u66F8\u7D4C\u8DEF"
+title: "\u89AA\u8FBA\u306E\u9010\u6B21\u8FFD\u52A0\u3068\u904E\u53BB\u6642\u70B9\u306E\
+  \u7956\u5148\u95A2\u4FC2\u30AF\u30A8\u30EA"
 ---
 
 ## 問題

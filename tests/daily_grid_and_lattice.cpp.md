@@ -7,8 +7,8 @@ data:
       \u30E0\u306E\u6700\u5927\u9577\u65B9\u5F62"
   - icon: ':warning:'
     path: daily/geometry/BinaryGridRectangles.hpp
-    title: "\u3059\u3079\u3066\u771F\u306E\u9577\u65B9\u5F62\u306E\u500B\u6570\u3068\
-      \u6700\u5927\u9762\u7A4D"
+    title: "\u4E8C\u5024\u683C\u5B50\u306E\u5168\u8981\u7D20 1 \u306E\u9577\u65B9\u5F62\
+      \u306E\u500B\u6570\u30FB\u6700\u5927\u9762\u7A4D"
   - icon: ':warning:'
     path: daily/geometry/GridDistanceTransform.hpp
     title: "\u30B0\u30EA\u30C3\u30C9\u306E\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u8DDD\

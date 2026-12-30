@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumFrontQueueRemoval.hpp
 layout: document
-title: "\u5148\u982D\u304C\u6700\u5C0F\u306A\u3089\u6D88\u3057\u3001\u305D\u3046\u3067\
-  \u306A\u3051\u308C\u3070\u672B\u5C3E\u3078\u56DE\u3059"
+title: "\u5148\u982D\u6700\u5C0F\u5024\u306E\u524A\u9664\u3068\u305D\u306E\u4ED6\u306E\
+  \u672B\u5C3E\u79FB\u52D5\u306B\u3088\u308B\u7A7A\u5217\u5316\u306E\u64CD\u4F5C\u6570"
 ---
 
 現在の先頭がキューの最小値なら削除し、違えば先頭を末尾へ移す。空になるまでの操作数を求める。 総操作回数と、各削除直前の回転数・削除する元添字。

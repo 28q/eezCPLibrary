@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/StockedRangeChminPlan.hpp
-    title: "\u5728\u5EAB\u4ED8\u304D\u533A\u9593 chmin\u30FBchmax \u3067\u5217\u3092\
-      \u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
+    title: "\u4F7F\u7528\u56DE\u6570\u5236\u9650\u4ED8\u304D\u533A\u9593 chmin\u30FB\
+      chmax \u306B\u3088\u308B\u5217\u5909\u63DB"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

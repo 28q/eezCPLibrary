@@ -85,8 +85,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FlightCouponItinerary.hpp
 layout: document
-title: "\u822A\u7A7A\u5238\u3092\u4F7F\u3044\u5207\u308B\u8F9E\u66F8\u9806\u6700\u5C0F\
-  \u306E\u65C5\u7A0B"
+title: "\u8F9E\u66F8\u9806\u6700\u5C0F\u306E\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF"
 ---
 
 ## 問題

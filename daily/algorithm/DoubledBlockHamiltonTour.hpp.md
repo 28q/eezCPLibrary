@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DoubledBlockHamiltonTour.hpp
 layout: document
-title: "2\u500D\u62E1\u5927\u3057\u305F\u7A7A\u5730\u3092\u5168\u30DE\u30B9\u4E00\u5EA6\
-  \u305A\u3064\u5DE1\u308B\u9589\u8DEF\u3092\u69CB\u6210\u3059\u308B"
+title: "2\u500D\u62E1\u5927\u3057\u305F\u9023\u7D50\u30BB\u30EB\u96C6\u5408\u306E\u30CF\
+  \u30DF\u30EB\u30C8\u30F3\u9589\u8DEF\u69CB\u6210"
 ---
 
 各マスが一様な2×2区画に対応する空地・建物の盤に対し、展開後の左上から空きセルをすべて一度ずつ巡って戻る直交移動列を求める。

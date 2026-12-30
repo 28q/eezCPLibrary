@@ -2,8 +2,8 @@
   {
     "id": "decreasing-speed-train-groups",
     "family": "range",
-    "title": "点減速後の追従列車グループを求める",
-    "problem": "各列車は前方の全車より速く走れない。指定車の上限速度を順次下げたとき、実速度が等しい連続グループを求める。",
+    "title": "接頭辞最小値列の極大同値区間を点減算で更新",
+    "problem": "整数列の各位置の実値を、その接頭辞の最小値とする。一点の元の値を順次減らしたとき、実値が等しい極大連続区間を求める。",
     "result": "グループ数・各位置の実速度・先頭位置列。",
     "path": "daily/algorithm/PrefixRecordTrainGroups.hpp",
     "aliases": [
@@ -29,7 +29,7 @@
   {
     "id": "stride-chain-monotone-repair",
     "family": "range",
-    "title": "歩幅ごとの非減少列にする最少置換を復元する",
+    "title": "i と i+K の値が非減少になる最小一点置換数",
     "problem": "整数列の任意の点を書き換え、すべての $i$ で $a_i\\le a_{i+K}$ にする。変更点が最少の完成列を求める。",
     "result": "最少変更数と、変更後の列そのもの。",
     "path": "daily/algorithm/StrideMonotoneReplacements.hpp",
@@ -56,7 +56,7 @@
   {
     "id": "affordable-contiguous-robot-block",
     "family": "range",
-    "title": "最大起動費と累積運転費で稼働可能な最長区間",
+    "title": "max C[i]+区間長×sum R[i] が上限以下の最長区間",
     "problem": "起動費 $C_i$ と単位運転費 $R_i$ を持つロボット列がある。連続区間を稼働させる費用が $\\max C_i+L\\sum R_i$ のとき、予算内で最長の区間を求める。",
     "result": "最長区間の半開端点。並ぶときは最左。",
     "path": "daily/algorithm/ContiguousRobotBudget.hpp",
@@ -69,7 +69,7 @@
   {
     "id": "periodic-prefix-harvest-resets",
     "family": "range",
-    "title": "周期的な接頭辞加算と全消去で固定点収穫を最大化",
+    "title": "周期的な接頭辞加算か固定点数の加算と全代入0を選ぶ最大得点",
     "problem": "$D$ 日間、毎日その日の指定接頭辞に一を足すか、$a_i=i+1$ の個数を得点に加えて全列を零に戻す。接頭辞長の列は周期的に繰り返す。得点の最大値を求める。",
     "result": "最大得点と最初に全消去する日（1始まり、日数ゼロなら0）。",
     "path": "daily/algorithm/PeriodicPrefixHarvest.hpp",

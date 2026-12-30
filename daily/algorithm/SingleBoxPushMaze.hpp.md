@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleBoxPushMaze.hpp
 layout: document
-title: "\u7BB1\u4E00\u500B\u306E\u5009\u5EAB\u756A\u3092\u6700\u5C11\u62BC\u3057\u3067\
-  \u89E3\u304F"
+title: "\u79FB\u52D5\u4E3B\u4F53\u306B\u3088\u308B\u4E00\u70B9\u306E\u62BC\u3057\u64CD\
+  \u4F5C\u306E\u6700\u5C11\u56DE\u6570\uFF08\u5009\u5EAB\u756A\uFF09"
 ---
 
 壁付き格子で作業者と箱一個の初期位置、および箱の目的地が与えられる。作業者は隣接セルへ歩き、箱の先が空いているときだけ直線に一マス押せる。必要な最小押下回数を求める。

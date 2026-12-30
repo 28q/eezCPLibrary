@@ -58,11 +58,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DominatedOrBlockEraseCost.hpp
 layout: document
-title: "\u5F37\u3044\u96A3\u4EBA\u306B\u3088\u308B\u5358\u72EC\u524A\u9664\u3068\u56FA\
-  \u5B9A\u9577\u524A\u9664\u3067\u90E8\u5206\u5217\u3092\u6B8B\u3059"
+title: "\u5927\u304D\u3044\u96A3\u63A5\u5024\u304C\u3042\u308B\u70B9\u306E\u5358\u72EC\
+  \u524A\u9664\u3068\u56FA\u5B9A\u9577\u524A\u9664\u306B\u3088\u308B\u6700\u5C0F\u90E8\
+  \u5206\u5217\u5FA9\u5143\u8CBB\u7528"
 ---
 
-値が相異なる列から、より大きな隣人を持つ一要素の削除と、現在の連続 $K$ 個の一括削除を使って目標列を残す。最少費用を求める。
+相異なる値の列に対し、隣接するより大きい値がある一点の削除と、長さ K の連続区間削除を許す。各操作の費用が異なるとき、指定部分列を残す最小費用を求める。
 
 ## API
 

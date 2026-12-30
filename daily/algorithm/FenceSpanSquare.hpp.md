@@ -54,8 +54,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FenceSpanSquare.hpp
 layout: document
-title: "\u65E2\u8A2D\u306E\u6C34\u5E73\u30FB\u5782\u76F4\u67F5\u3092\u9593\u5F15\u3044\
-  \u3066\u4F5C\u308C\u308B\u6700\u5927\u306E\u6B63\u65B9\u5F62\u3092\u6C42\u3081\u308B"
+title: "\u6C34\u5E73\u30FB\u5782\u76F4\u306E\u65E2\u5B58\u6574\u6570\u5883\u754C\u304B\
+  \u3089\u7B49\u9593\u9694\u306E\u4E8C\u5BFE\u3092\u9078\u3076\u6700\u5927\u6B63\u65B9\
+  \u5F62"
 ---
 
 水平柵の座標集合と垂直柵の座標集合がある。任意の内部柵を撤去でき、残す水平二本と垂直二本を四辺とする最大の正方形を求める。

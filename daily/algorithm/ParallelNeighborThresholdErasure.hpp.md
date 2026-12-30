@@ -78,11 +78,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ParallelNeighborThresholdErasure.hpp
 layout: document
-title: "\u4E21\u96A3\u306E\u5024\u306E\u5408\u8A08\u304C\u8010\u91CF\u3092\u8D85\u3048\
-  \u308B\u70B9\u3092\u540C\u6642\u6D88\u53BB"
+title: "\u5DE6\u53F3\u306E\u6B8B\u5B58\u96A3\u63A5\u8981\u7D20\u306E\u91CD\u307F\u548C\
+  \u304C\u95BE\u5024\u3092\u8D85\u3048\u308B\u70B9\u306E\u540C\u6642\u524A\u9664"
 ---
 
-各点に隣へ与える重みと自身の耐量がある。各ラウンド開始時、左右の現存する最近点の重み和が耐量を超えた点を同時に全て消す。消去順と最後の生存点を求める。
+各点に重みと閾値がある。各操作の直前に左右の現存する最近点の重み和が自身の閾値を超える点を一斉に削除する。削除順と最後の残存点を求める。
 
 ## API
 

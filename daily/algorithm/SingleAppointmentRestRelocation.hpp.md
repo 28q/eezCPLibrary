@@ -62,11 +62,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleAppointmentRestRelocation.hpp
 layout: document
-title: "\u4E88\u5B9A\u65E5\u3092\u4E00\u3064\u52D5\u304B\u3057\u3066\u5404\u4E88\u5B9A\
-  \u76F4\u524D\u306E\u6700\u77ED\u4F11\u307F\u3092\u5EF6\u3070\u3059"
+title: "\u4E00\u70B9\u79FB\u52D5\u5F8C\u306E\u5DE6\u96A3\u9078\u629E\u70B9\u3068\u306E\
+  \u6700\u5C0F\u9593\u9694\u306E\u6700\u5927\u5316"
 ---
 
-異なる日に一件ずつ予定がある。高々一件を空き日のどこかに移した後、各予定の直前にある連続した空き日数の最小を最大化する。
+相異なる選択時刻が与えられる。高々1つを未選択時刻に移動した後、各選択時刻の直前にある連続未選択位置数の最小値を最大化する。
 
 ## API
 

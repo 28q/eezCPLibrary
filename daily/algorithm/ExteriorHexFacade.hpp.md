@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExteriorHexFacade.hpp
 layout: document
-title: "\u516D\u89D2\u5F62\u306E\u5EFA\u7269\u3067\u5916\u304B\u3089\u98FE\u308C\u308B\
-  \u58C1\u306E\u9577\u3055\u3092\u6570\u3048\u308B"
+title: "\u516D\u89D2\u683C\u5B50\u306B\u304A\u3051\u308B\u7A74\u306E\u5468\u9577\u3092\
+  \u9664\u3044\u305F\u5916\u5468\u9577"
 ---
 
 六角格子上の建物の並びに対し、外から空地だけを通って到達できる壁の辺数を求める。建物に囲まれた中庭の壁は含めない。

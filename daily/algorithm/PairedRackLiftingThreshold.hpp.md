@@ -64,9 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PairedRackLiftingThreshold.hpp
 layout: document
-title: "\u540C\u91CD\u91CF\u3092\u540C\u3058\u68DA\u306E\u96A3\u540C\u58EB\u306B\u3059\
-  \u308B\u305F\u3081\u3001\u6301\u3061\u4E0A\u3052\u308B\u6700\u5927\u91CD\u91CF\u3092\
-  \u6700\u5C0F\u5316\u3059\u308B"
+title: "\u8907\u6570\u5217\u3067\u540C\u5024\u8981\u7D20\u3092\u96A3\u63A5\u3055\u305B\
+  \u308B\u79FB\u52D5\u53EF\u80FD\u5024\u306E\u6700\u5927\u5024\u6700\u5C0F\u5316"
 ---
 
 各重量の物が二個ずつ複数の棚にある。棚での前後順を保つ横移動は無料、持ち上げた物は任意の棚・位置へ移せる。 全ての同重量ペアを隣接させる最小の持ち上げ上限を返す。

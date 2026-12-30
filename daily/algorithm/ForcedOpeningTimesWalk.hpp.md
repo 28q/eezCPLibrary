@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForcedOpeningTimesWalk.hpp
 layout: document
-title: "\u8DB3\u8E0F\u307F\u3067\u304D\u306A\u3044\u683C\u5B50\u3067\u89E3\u7981\u6642\
-  \u523B\u3092\u6E80\u305F\u3059\u6700\u77ED\u5230\u7740"
+title: "\u30BB\u30EB\u306E\u901A\u904E\u53EF\u5426\u958B\u59CB\u6642\u523B\u4ED8\u304D\
+  \u683C\u5B50\u306E\u5F85\u6A5F\u4E0D\u53EF\u6700\u77ED\u8DEF"
 ---
 
 各セルに初めて進入可能な時刻がある盤面で、左上から毎秒必ず四近傍の一つへ移る。元のセルで待機できないとき、右下へ着く最少時刻を求める。

@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LayeredDiamondLanding.hpp
 layout: document
-title: "\u5DE6\u53F3\u306B\u6ED1\u308A\u843D\u3061\u308B\u83F1\u5F62\u306E\u7A4D\u307F\
-  \u4E0A\u3052\u3067\u4E00\u70B9\u304C\u57CB\u307E\u308B\u78BA\u7387"
+title: "\u4E8C\u65B9\u5411\u306E\u5BB9\u91CF\u5236\u9650\u4ED8\u304D\u4E00\u69D8\u9078\
+  \u629E\u306B\u3088\u308B\u83F1\u5F62\u683C\u5B50\u70B9\u306E\u5360\u6709\u78BA\u7387"
 ---
 
 菱形を原点の鉛直線から順に落とす。空いた斜面が二つなら等確率で左右を選び、一方が満杯なら他方に落ちる。N個後に指定座標が占有される確率を求める。

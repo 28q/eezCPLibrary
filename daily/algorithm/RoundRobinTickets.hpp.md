@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoundRobinTickets.hpp
 layout: document
-title: "1\u679A\u305A\u3064\u767A\u5238\u3057\u3066\u4E26\u3073\u76F4\u3059\u5404\u5BA2\
-  \u306E\u5B8C\u4E86\u6642\u523B"
+title: "\u5DE1\u56DE\u30AD\u30E5\u30FC\u3067\u306E\u56FA\u5B9A\u5FC5\u8981\u56DE\u6570\
+  \u306E\u5404\u8981\u7D20\u5B8C\u4E86\u6642\u523B"
 ---
 
 ## 問題

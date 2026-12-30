@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AllDirectionLabelPaths.hpp
 layout: document
-title: "\u884C\u5148\u6A19\u8B58\u306E\u5168\u88DC\u5B8C\u3068\u53F3\u4E0B\u7D4C\u8DEF\
-  \u306E\u7D44\u3092\u6570\u3048\u308B"
+title: "\u53F3\u30FB\u4E0B\u30FB\u4E21\u65B9\u5411\u306E\u672A\u5B9A\u7FA9\u30BB\u30EB\
+  \u306E\u88DC\u5B8C\u3068\u5358\u8ABF\u8DEF\u306E\u7D44\u6570"
 ---
 
 右・下・両方を許す標識と未指定マスのある盤を与える。各未指定を三種いずれかに決め、許可された方向で左上から右下へ進む経路との組を何通り作れるか求める。

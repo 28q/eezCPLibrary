@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ClassSuccessAllocation.hpp
 layout: document
-title: "\u8FFD\u52A0\u306E\u6210\u529F\u3092\u5404\u96C6\u56E3\u306B\u914D\u3063\u3066\
-  \u6210\u529F\u7387\u306E\u5E73\u5747\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "\u4E8C\u9805\u6BD4\u306E\u5206\u5B50\u30FB\u5206\u6BCD\u540C\u6642\u5897\u5206\
+  \u306B\u3088\u308B\u5E73\u5747\u6BD4\u6700\u5927\u5316"
 ---
 
 各集団の成功数と試行数がある。追加の 1 個を集団に配ると、その成功数と試行数がともに 1 増える。 指定個数を配る最適な追加数ベクトルを返す。

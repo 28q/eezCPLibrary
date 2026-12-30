@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ComfortableCowClosure.hpp
 layout: document
-title: "\u56DB\u8FD1\u508D\u306E\u4E09\u65B9\u5411\u304C\u57CB\u307E\u3063\u305F\u725B\
-  \u3078\u8DB3\u308A\u306A\u3044\u4EF2\u9593\u3092\u8FFD\u52A0\u3059\u308B"
+title: "\u56DB\u8FD1\u508D\u306B\u3061\u3087\u3046\u30693\u70B9\u3092\u6301\u3064\u70B9\
+  \u306E\u6B20\u640D\u8FD1\u508D\u3092\u53CD\u5FA9\u8FFD\u52A0\u3059\u308B\u9589\u5305"
 ---
 
 指定された格子点に牛を1頭ずつ置く。四近傍のうち丁度3セルに仲間がいる牛があれば、残り1セルにも牛を追加する。これをなくなるまで繰り返すとき、各指定挿入後の追加頭数の最小値を求める。

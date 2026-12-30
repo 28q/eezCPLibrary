@@ -68,9 +68,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeLabelTimedPlaylists.hpp
 layout: document
-title: "\u4E09\u7A2E\u306E\u30E9\u30D9\u30EB\u3092\u9023\u7D9A\u3055\u305B\u305A\u3001\
-  \u6307\u5B9A\u6642\u9593\u3061\u3087\u3046\u3069\u306E\u518D\u751F\u9806\u3092\u6570\
-  \u3048\u308B"
+title: "\u96A3\u63A5\u30E9\u30D9\u30EB\u304C\u7570\u306A\u308B\u90E8\u5206\u96C6\u5408\
+  \u9806\u5217\u3067\u91CD\u307F\u548C\u304C\u6307\u5B9A\u5024\u3068\u306A\u308B\u500B\
+  \u6570"
 ---
 
 正の長さと三値の分類を持つ相異なる曲が与えられる。各曲を高々一度使い、同じ分類を隣にせずに並べる。 総時間が指定値に等しい列の数を指定法で返す（時間0は空列一つ）。

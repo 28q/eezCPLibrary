@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctEqualPairWindow.hpp
 layout: document
-title: "\u5404\u5024\u304C\u7B49\u3057\u3044\u4E8C\u500B\u7D44\u3060\u3051\u306B\u4E00\
-  \u56DE\u305A\u3064\u73FE\u308C\u308B\u6700\u9577\u533A\u9593\u3092\u6B8B\u3059"
+title: "\u96A3\u63A5\u540C\u5024\u30DA\u30A2\u304B\u3089\u306A\u308A\u5404\u5024\u304C\
+  1\u30DA\u30A2\u3060\u3051\u73FE\u308C\u308B\u6700\u9577\u533A\u9593"
 ---
 
 両端を好きな個数ずつ削り、残る列を「同じ値 2 個ずつの組からなり、各値の組は一度だけ」の形にする。残せる最長区間を求める。

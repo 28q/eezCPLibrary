@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RootCreditByDescendantLevies.hpp
 layout: document
-title: "\u90E8\u5206\u6728\u5168\u4F53\u3078\u306E\u5FB4\u53CE\u3067\u6839\u306E\u6B8B\
-  \u9AD8\u3092\u6700\u5927\u5316"
+title: "\u53B3\u5BC6\u5B50\u5B6B\u5168\u4F53\u306E\u5358\u4F4D\u6E1B\u7B97\u3068\u89AA\
+  \u5074\u4E00\u70B9\u52A0\u7B97\u306B\u3088\u308B\u6839\u5024\u6700\u5927\u5316"
 ---
 
 ## 問題

@@ -107,8 +107,8 @@ data:
   verifiedWith: []
 documentation_of: daily/geometry/BinaryGridRectangles.hpp
 layout: document
-title: "\u3059\u3079\u3066\u771F\u306E\u9577\u65B9\u5F62\u306E\u500B\u6570\u3068\u6700\
-  \u5927\u9762\u7A4D"
+title: "\u4E8C\u5024\u683C\u5B50\u306E\u5168\u8981\u7D20 1 \u306E\u9577\u65B9\u5F62\
+  \u306E\u500B\u6570\u30FB\u6700\u5927\u9762\u7A4D"
 ---
 
 真偽値の長方形グリッドに対して、全マスが真の非空長方形の総数と、最大面積を持つそのような長方形を求める。

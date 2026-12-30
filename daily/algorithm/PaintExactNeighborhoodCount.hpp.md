@@ -118,8 +118,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PaintExactNeighborhoodCount.hpp
 layout: document
-title: "\u65E2\u7740\u8272\u70B9\u3092\u4FDD\u3063\u3066\u8272\u306E\u9023\u7D9A\u533A\
-  \u9593\u6570\u3092\u6307\u5B9A\u3059\u308B"
+title: "\u65E2\u77E5\u306E\u8272\u3092\u4FDD\u3064\u6975\u5927\u540C\u5024\u533A\u9593\
+  \u6570\u6307\u5B9A\u306E\u6700\u5C0F\u5F69\u8272\u8CBB\u7528"
 ---
 
 固定された色と未着色点をもつ列で、未着色点の各色の価格が与えられる。着色後の極大単色区間数をちょうど G にする。 最小費用と全ての最終色。

@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HitEveryRequestedTreeRoute.hpp
 layout: document
-title: "\u5168\u6307\u5B9A\u6728\u9053\u306B\u691C\u67FB\u8FBA\u3092\u7F6E\u304F\u65B9\
-  \u6CD5\u6570"
+title: "\u5168\u6307\u5B9A\u6728\u30D1\u30B9\u3068\u4EA4\u5DEE\u3059\u308B\u8FBA\u90E8\
+  \u5206\u96C6\u5408\u306E\u500B\u6570"
 ---
 
 ## 問題

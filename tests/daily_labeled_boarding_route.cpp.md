@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/graph/LabeledBoardingRoute.hpp
-    title: "\u4E57\u8ECA\u6599\u91D1\u3064\u304D\u30E9\u30D9\u30EB\u4ED8\u304D\u6700\
-      \u77ED\u7D4C\u8DEF (LabeledBoardingRoute)"
+    title: "\u8FBA\u30E9\u30D9\u30EB\u4ED8\u304D\u6700\u77ED\u7D4C\u8DEF\uFF08\u9023\
+      \u7D9A\u4F7F\u7528\u306E\u958B\u59CB\u8CBB\u7528\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

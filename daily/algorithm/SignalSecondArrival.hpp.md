@@ -87,8 +87,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SignalSecondArrival.hpp
 layout: document
-title: "\u540C\u671F\u4FE1\u53F7\u306E\u4E0B\u30672\u756A\u76EE\u306B\u65E9\u304F\u5230\
-  \u7740\u3059\u308B"
+title: "\u5468\u671F\u7684\u306A\u5168\u9802\u70B9\u306E\u51FA\u767A\u53EF\u5426\u5236\
+  \u7D04\u4ED8\u304D\u7B2C\u4E8C\u6700\u65E9\u5230\u7740\u6642\u523B"
 ---
 
 ## 問題

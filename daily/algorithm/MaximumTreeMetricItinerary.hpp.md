@@ -78,8 +78,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaximumTreeMetricItinerary.hpp
 layout: document
-title: "\u6A39\u4E0A\u8DDD\u96E2\u3092\u79FB\u52D5\u8CBB\u3068\u3059\u308B\u5168\u90FD\
-  \u5E02\u5DE1\u56DE\u9806\u3067\u7DCF\u8DDD\u96E2\u3092\u6700\u5927\u5316"
+title: "\u5168\u9802\u70B9\u9806\u5217\u306E\u96A3\u63A5\u6728\u8DDD\u96E2\u548C\u6700\
+  \u5927\u5316"
 ---
 
 ## 問題

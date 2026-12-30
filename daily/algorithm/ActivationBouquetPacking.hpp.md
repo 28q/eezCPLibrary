@@ -70,12 +70,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ActivationBouquetPacking.hpp
 layout: document
-title: "\u958B\u82B1\u65E5\u306E\u5217\u304B\u3089\u9023\u7D9A\u3057\u305F\u82B1\u675F\
-  \u3092\u5FC5\u8981\u6570\u4F5C\u308C\u308B\u6700\u521D\u306E\u65E5\u3092\u6C42\u3081\
-  \u308B"
+title: "\u5404\u8981\u7D20\u306E\u6709\u52B9\u5316\u6642\u523B\u304B\u3089\u9577\u3055\
+  \ K \u306E\u975E\u4EA4\u5DEE\u533A\u9593 M \u500B\u3092\u9078\u3079\u308B\u6700\u5C0F\
+  \u6642\u523B"
 ---
 
-各花が利用可能になる日が与えられる。重ならない長さ $K$ の連続区間を $M$ 個採れる最も早い日を求める。
+各位置が有効になる時刻が与えられる。全位置が有効な長さ K の互いに重ならない区間を M 個選べる最小時刻を求める。
 
 ## API
 

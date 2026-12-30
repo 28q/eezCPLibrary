@@ -87,8 +87,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoBankFerryQueue.hpp
 layout: document
-title: "\u4E21\u5CB8\u306B\u6642\u523B\u9806\u306E\u5F85\u3061\u884C\u5217\u304C\u3067\
-  \u304D\u308B\u6E21\u8239"
+title: "\u5BB9\u91CF\u30FB\u6642\u523B\u4ED8\u304D\u4E8C\u3064\u306EFIFO\u5217\u306E\
+  \u4EA4\u4E92\u79FB\u9001\u306E\u5230\u7740\u6642\u523B"
 ---
 
 ## 問題

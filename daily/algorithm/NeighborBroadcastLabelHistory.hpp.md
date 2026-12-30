@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NeighborBroadcastLabelHistory.hpp
 layout: document
-title: "\u6307\u5B9A\u99C5\u306E\u73FE\u5728\u306E\u8868\u793A\u3092\u96A3\u99C5\u3078\
-  \u540C\u6642\u306B\u5199\u3059"
+title: "\u4E00\u70B9\u306E\u30E9\u30D9\u30EB\u3092\u96A3\u63A5\u5168\u9802\u70B9\u306B\
+  \u30B3\u30D4\u30FC\u3059\u308B\u53CD\u5FA9\u66F4\u65B0"
 ---
 
 ## 問題

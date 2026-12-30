@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RowQuotaHarvest.hpp
 layout: document
-title: "\u53F3\u4E0B\u3078\u9032\u307F\u5404\u884C\u306E\u4E0A\u9650\u307E\u3067\u306E\
-  \u5546\u54C1\u3092\u56DE\u53CE\u3059\u308B"
+title: "\u884C\u3054\u3068\u306E\u9078\u629E\u6570\u4E0A\u9650\u4ED8\u304D\u53F3\u4E0B\
+  \u5358\u8ABF\u8DEF\u306E\u6700\u5927\u91CD\u307F\u548C"
 ---
 
 各セルに一つの価値と行ごとの回収上限がある。左上から右・下だけで右下まで進み、通ったセルの品を任意に回収するときの最大合計価値を求める。

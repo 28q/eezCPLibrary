@@ -50,11 +50,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SequentialAttributeChecks.hpp
 layout: document
-title: "\u4E8C\u7A2E\u306E\u80FD\u529B\u5024\u3078\u7372\u5F97\u70B9\u3092\u914D\u308A\
-  \u6642\u7CFB\u5217\u306E\u6761\u4EF6\u3092\u6700\u5927\u6570\u6E80\u305F\u3059"
+title: "\u4E8C\u5909\u6570\u3078\u306E\u5358\u4F4D\u5897\u52A0\u5272\u5F53\u306B\u3088\
+  \u308B\u6642\u7CFB\u5217\u306E\u4E0B\u9650\u5236\u7D04\u5145\u8DB3\u6570\u6700\u5927\
+  \u5316"
 ---
 
-時系列イベント列で、0 なら二つの能力の片方を 1 上げ、正の値は第一能力、負の値は第二能力に対する下限制約を表す。満たせる条件の最大数を求める。
+時系列の整数列を処理する。0 なら二つの変数の片方を1増やす。正の値は第1変数、負の値は第2変数への下限制約（絶対値）とし、充足した制約数を最大化する。
 
 ## API
 

@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AsymmetricTreeActivationTimes.hpp
 layout: document
-title: "\u99C5\u5225\u306E\u53D7\u4FE1\u9045\u5EF6\u3067\u5168\u99C5\u306B\u5E83\u304C\
-  \u308B\u307E\u3067\u306E\u6642\u9593"
+title: "\u9802\u70B9\u5225\u5230\u9054\u9045\u5EF6\u306E\u3042\u308B\u6728\u306E\u5168\
+  \u9802\u70B9\u306E\u96E2\u5FC3\u5EA6"
 ---
 
 ## 問題

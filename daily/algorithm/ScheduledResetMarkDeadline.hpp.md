@@ -58,12 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ScheduledResetMarkDeadline.hpp
 layout: document
-title: "\u6307\u5B9A\u65E5\u306E\u30EA\u30BB\u30C3\u30C8\u3068\u81EA\u7531\u306A\u6E1B\
-  \u7B97\u30FB\u5B8C\u4E86\u5370\u3067\u5168\u9805\u3092\u7D42\u3048\u308B\u6700\u521D\
-  \u306E\u65E5"
+title: "\u4E00\u70B9\u6E1B\u7B97\u30FB\u6642\u523B\u5225\u8A31\u53EF\u4F4D\u7F6E\u306E\
+  0\u4EE3\u5165\u30FB0\u78BA\u5B9A\u306E\u6700\u5C0F\u5B8C\u4E86\u6642\u523B"
 ---
 
-非負カウンターと日ごとのリセット可能な添字がある。一日で任意の正値を 1 減らす、当日指定の値を 0 にする、任意の 0 を完了扱いにする、または待つ。全項を完了できる最小日数を求める。
+非負整数列と時刻ごとの指定添字が与えられる。各時刻に正の任意要素を1減らす、当日指定の要素を0にする、任意の0要素を確定する、または何もしない。全要素を確定できる最小時刻を求める。
 
 ## API
 

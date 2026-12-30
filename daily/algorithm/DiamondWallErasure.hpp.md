@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiamondWallErasure.hpp
 layout: document
-title: "\u8907\u6570\u306E\u83F1\u5F62\u6D88\u53BB\u3092\u540C\u6642\u306B\u76E4\u3078\
-  \u9069\u7528\u3059\u308B"
+title: "\u8907\u6570\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u7403\u306B\u3088\
+  \u308B\u30BB\u30EB\u306E\u4E00\u62EC\u524A\u9664"
 ---
 
 壁と床の盤で、指定中心からマンハッタン半径以内の壁をすべて消す。複数の消去を重ねた最終盤面を求める。既存の壁は消去を遮らない。

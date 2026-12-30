@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp
 layout: document
-title: "\u6728\u306E\u706F\u53F0\u304C\u7167\u3089\u3059\u99C5\u306E\u7B26\u53F7\u4ED8\
-  \u304D\u4FA1\u5024\u548C\u6700\u5927\u5316"
+title: "\u6728\u306E\u9589\u8FD1\u508D\u548C\u96C6\u5408\u306E\u7B26\u53F7\u4ED8\u304D\
+  \u91CD\u307F\u548C\u6700\u5927\u5316"
 ---
 
 ## 問題

@@ -244,7 +244,8 @@ data:
   - verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
 documentation_of: fast/tree/CommonIntervalIndex.hpp
 layout: document
-title: "\u8907\u6570\u9806\u5217\u306E\u5171\u901A\u533A\u9593\u7D22\u5F15"
+title: "\u8907\u6570\u9806\u5217\u3067\u5024\u96C6\u5408\u304C\u9023\u7D9A\u3059\u308B\
+  \u5171\u901A\u533A\u9593\u306E\u5224\u5B9A\u30FB\u500B\u6570"
 ---
 
 同じ長さの順列を複数与える。位置区間 `[l,r)` が、全ての行で

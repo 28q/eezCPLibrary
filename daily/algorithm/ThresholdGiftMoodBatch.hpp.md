@@ -59,11 +59,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThresholdGiftMoodBatch.hpp
 layout: document
-title: "\u3057\u304D\u3044\u5024\u4ED8\u304D\u8D08\u308A\u7269\u5217\u306E\u7D50\u679C\
-  \u3092\u521D\u671F\u5024\u3054\u3068\u306B\u6C42\u3081\u308B"
+title: "\u95BE\u5024\u4ED8\u304D\u52A0\u7B97\u30FB\u6E1B\u7B97\uFF08\u4E0B\u96500\uFF09\
+  \u306E\u5408\u6210\u95A2\u6570\u306E\u591A\u70B9\u8A55\u4FA1"
 ---
 
-各操作は、現在値がしきい値以下なら指定量を足し、超えていれば指定量を引いて 0 で打ち止める。公開された初期値の列に対し全操作の終値を求める。
+各写像は入力 x が指定閾値以下なら x+a、超えるなら max(0,x−b) に写す。順番に合成した値を、指定された複数の初期値について求める。
 
 ## API
 

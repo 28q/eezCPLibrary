@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CornerMotifFlagCompletions.hpp
 layout: document
-title: "\u4E09\u6587\u5B57\u306EL\u5B57\u6A21\u69D8\u3092\u542B\u3080\u65D7\u306E\u88DC\
-  \u5B8C\u6570\u3092\u6570\u3048\u308B"
+title: "\u4E09\u6587\u5B57\u306E\u6307\u5B9A L \u5B57\u30D1\u30BF\u30FC\u30F3\u3092\
+  \u5C11\u306A\u304F\u3068\u3082\u4E00\u3064\u542B\u3080\u88DC\u5B8C\u6570"
 ---
 
 J・O・I と空欄でできた旗を三文字で埋める。J の右が O、同じ J の下が I となる位置を一つ以上持つ補完数を求める。

@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FirstCircularRelayTimes.hpp
 layout: document
-title: "\u74B0\u72B6\u306B\u6E21\u3059\u54C1\u7269\u3092\u5404\u90FD\u5E02\u304C\u521D\
-  \u3081\u3066\u53D7\u3051\u53D6\u308B\u6642\u523B"
+title: "\u6709\u5411\u5186\u74B0\u306E\u591A\u59CB\u70B9\u6700\u77ED\u5230\u9054\u6642\
+  \u523B"
 ---
 
 ## 問題

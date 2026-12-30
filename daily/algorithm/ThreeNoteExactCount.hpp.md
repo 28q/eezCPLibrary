@@ -105,8 +105,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeNoteExactCount.hpp
 layout: document
-title: "\u4E09\u7A2E\u985E\u306E\u984D\u9762\u3067\u7DCF\u984D\u3068\u5408\u8A08\u679A\
-  \u6570\u3092\u540C\u6642\u306B\u5408\u308F\u305B\u308B"
+title: "\u4E09\u7A2E\u985E\u306E\u6574\u6570\u4FC2\u6570\u306E\u975E\u8CA0\u6574\u6570\
+  \u89E3\uFF08\u5909\u6570\u306E\u7DCF\u548C\u3082\u6307\u5B9A\uFF09"
 ---
 
 互いに異なる三つの正の額面がある。使う紙幣の合計枚数と支払う総額の両方が指定される。 すべての非負枚数解の個数と、可能なら一つの内訳を求める。

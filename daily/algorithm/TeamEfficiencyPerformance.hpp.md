@@ -50,11 +50,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TeamEfficiencyPerformance.hpp
 layout: document
-title: "\u5404\u4EBA\u306E\u901F\u5EA6\u3068\u52B9\u7387\u304B\u3089\u6700\u826F\u30C1\
-  \u30FC\u30E0\u3092\u9078\u3076"
+title: "K \u8981\u7D20\u4EE5\u4E0B\u306E\u9078\u629E\u3067\u7DCF\u548C\u3068\u6700\
+  \u5C0F\u5024\u306E\u7A4D\u3092\u6700\u5927\u5316"
 ---
 
-人 $i$ の速度 $s_i$ と効率 $e_i$ が与えられる。チームの評価は速度の総和とメンバーの最低効率の積。 高々 $K$ 人で得られる最大の評価値を求める。
+各要素は値 $s_i,e_i$ を持つ。空でない選択集合について $s_i$ の総和と $e_i$ の最小値の積で評価する。 高々 $K$ 要素を選んだときの最大評価値を求める。
 
 ## API
 

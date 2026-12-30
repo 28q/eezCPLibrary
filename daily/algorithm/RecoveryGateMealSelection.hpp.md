@@ -54,12 +54,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RecoveryGateMealSelection.hpp
 layout: document
-title: "\u56DE\u5FA9\u6599\u7406\u3092\u631F\u3080\u5236\u7D04\u306E\u3082\u3068\u3067\
-  \u9806\u5E8F\u4ED8\u304D\u6599\u7406\u306E\u7DCF\u4FA1\u5024\u3092\u6700\u5927\u5316\
-  \u3059\u308B"
+title: "\u9806\u5E8F\u4ED8\u304D\u4E8C\u7A2E\u985E\u306E\u9805\u3067\u4E00\u65B9\u306E\
+  \u9023\u7D9A\u9078\u629E\u3092\u7981\u6B62\u3059\u308B\u6700\u5927\u90E8\u5206\u5217\
+  \u548C"
 ---
 
-食べるか見送るかを順番に選ぶ。注意が必要な料理を取ると、次に同種を取る前に回復料理を食べなければならない。取った料理の価値合計を最大にする。
+時系列の二種類の値から任意の部分列を選ぶ。一方の種類を選んだ後、次に同じ種類を選ぶまでにはもう一方の種類を少なくとも1つ選ばなければならない。選択値の総和を最大化する。
 
 ## API
 

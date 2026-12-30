@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/StarSwapPlan.hpp
-    title: "\u6307\u5B9A\u3057\u305F 1 \u4F4D\u7F6E\u3092\u7D4C\u7531\u3059\u308B\u6700\
-      \u77ED\u4EA4\u63DB\u5217\uFF08\u91CD\u8907\u53EF\uFF09"
+    title: "\u56FA\u5B9A\u6DFB\u5B57\u3068\u306E\u4EA4\u63DB\u3060\u3051\u3067\u5217\
+      \u3092\u5909\u63DB\u3059\u308B\u6700\u5C0F\u56DE\u6570\uFF08\u91CD\u8907\u53EF\
+      \uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/graph/EulerTrailCover.hpp
     title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\

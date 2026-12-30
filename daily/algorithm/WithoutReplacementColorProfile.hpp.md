@@ -92,9 +92,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WithoutReplacementColorProfile.hpp
 layout: document
-title: "\u975E\u5FA9\u5143\u62BD\u51FA\u306E\u500B\u6570\u3054\u3068\u306B\u3001\u5F97\
-  \u3089\u308C\u308B\u8272\u306E\u7A2E\u985E\u6570\u306E\u671F\u5F85\u5024\u3092\u6C42\
-  \u3081\u308B"
+title: "\u975E\u5FA9\u5143\u62BD\u51FA\u3057\u305F\u8981\u7D20\u306E\u7570\u306A\u308B\
+  \u30E9\u30D9\u30EB\u6570\u306E\u671F\u5F85\u5024\uFF08\u5168\u62BD\u51FA\u6570\uFF09"
 ---
 
 各色の品の個数が与えられる。個体を区別し、全体から一様にちょうど $K$ 個を非復元抽出する。 抽出サイズ $K=0,\ldots,N$ ごとの異色数の期待値を法998244353で返す。

@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedBagProductTriples.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u54C1\u306E\u5024\u306E\u7A4D\u304C\u7B2C\u4E09\u306E\u54C1\
-  \u306E\u5024\u306B\u7B49\u3057\u3044\u4E09\u3064\u7D44\u3092\u6570\u3048\u308B"
+title: "\u7A4D a_i a_j = a_k \u3092\u6E80\u305F\u3059\u9806\u5E8F\u4ED8\u304D\u6DFB\
+  \u5B57\u4E09\u3064\u7D44\u306E\u500B\u6570"
 ---
 
 小さな正整数の袋があり、三つの添字を順序付きで選ぶ。同じ添字を何度使ってもよい。 積 $a_i a_j=a_k$ を満たす三つ組数を求める。

@@ -96,9 +96,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TeamSizeConsentSplits.hpp
 layout: document
-title: "\u5404\u4EBA\u304C\u8A31\u3059\u4EBA\u6570\u533A\u9593\u3092\u5B88\u3063\u3066\
-  \u4E8C\u30C1\u30FC\u30E0\u306B\u5206\u304B\u308C\u308B\u65B9\u6CD5\u3092\u6570\u3048\
-  \u308B"
+title: "\u500B\u5225\u30B5\u30A4\u30BA\u8A31\u5BB9\u533A\u9593\u4ED8\u304D\u306E\u4E8C\
+  \u7FA4\u5206\u5272\u6570"
 ---
 
 各人には自分の所属チームに許容する人数の閉区間がある。人を区別し、全員を空でない名前付き二チームに分ける。 許容条件を全て満たす分け方を、第一チームの人数ごとに法998244353で返す。

@@ -28,7 +28,7 @@
   {
     "id": "two-port-street-route",
     "family": "grid",
-    "title": "各タイルの二つの出口が噛み合う街路で経路を復元する",
+    "title": "二方向の接続条件を持つ格子セル間の連結経路",
     "problem": "各セルに直線または曲がり角の二出口タイルを固定する。隣接する双方の出口が向かい合う辺だけを通って、指定セル間を結ぶ最短経路を返す。",
     "result": "順に通過するセル列、または nullopt。",
     "path": "daily/algorithm/TwoPortStreetRoute.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "apple-garden-boundary",
     "family": "grid",
-    "title": "距離に応じた実の格子を指定個数以上含む中心正方形を求める",
+    "title": "原点からの距離で与えられる格子点値の中心正方形範囲和閾値",
     "problem": "整数格子の点(x,y)に |x|+|y| 個の実がある。原点中心の軸平行正方形を格子点まで拡げ、指定した総数に達する最小の半辺長と周長を求める。",
     "result": "最小半辺長・周長。必要数0ならどちらも0。",
     "path": "daily/algorithm/AppleGardenBoundary.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "knight-keypad-word-counts",
     "family": "grid",
-    "title": "電話テンキー上のナイト移動で作る桁列を始点・終点別に数える",
+    "title": "固定テンキーグラフ上のナイト移動による桁列の数",
     "problem": "電話テンキー上の数字を始点とし、各次桁へチェスのナイトと同じ跳躍をする。長さLの桁列を始点・終点ごとに数え、任意の正の32bit法で返す。",
     "result": "始点×終点の10×10個数行列。",
     "path": "daily/algorithm/KnightKeypadWordCounts.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "unique-label-square-radius",
     "family": "grid",
-    "title": "ラベル重複を起こさない原点中心の正方形に入る点を最大化する",
+    "title": "原点中心の正方形内でラベルが重複しない最大点数",
     "problem": "座標とラベルを持つ点列を与える。原点中心で軸平行な閉正方形に、同じラベルの点が二つ入らないよう半辺長を決める。同時に入る境界点を分離せず、最大個数を求める。",
     "result": "含める点の添字と、含めると初めて条件が壊れる半辺長（なければ nullopt）。重複が原点で生じれば、空の採用集合とし実現不能フラグを返す。",
     "path": "daily/algorithm/UniqueLabelSquareRadius.hpp",

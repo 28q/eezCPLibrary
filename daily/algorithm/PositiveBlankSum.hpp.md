@@ -44,8 +44,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PositiveBlankSum.hpp
 layout: document
-title: "\u7A7A\u6B04\u3092\u6B63\u6574\u6570\u3067\u57CB\u3081\u3066\u4E8C\u3064\u306E\
-  \u888B\u306E\u5408\u8A08\u3092\u4E00\u81F4\u3055\u305B\u308B"
+title: "\u4E8C\u5217\u306E 0 \u3092\u6B63\u6574\u6570\u306B\u7F6E\u63DB\u3057\u3066\
+  \u7DCF\u548C\u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u5024"
 ---
 
 0 は空欄、他の正整数は変更不可とする。各袋の空欄すべてを個別に任意の正整数に置き換える。 両袋で一致させられる最小の総和を求める。

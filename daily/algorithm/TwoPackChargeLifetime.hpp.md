@@ -38,8 +38,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoPackChargeLifetime.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u96FB\u6C60\u3092\u4EA4\u4E92\u306B\u5145\u653E\u96FB\u3057\
-  \u3066\u904A\u3079\u308B\u6700\u5927\u6642\u9593\u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u8CC7\u6E90\u306E\u4EA4\u4E92\u5145\u653E\u96FB\u306B\u3088\u308B\u6700\
+  \u5927\u7D99\u7D9A\u6642\u9593"
 ---
 
 毎分、一方の電池を1充電し、他方から2消費する。開始時に両方が正で、消費側に2以上ある分だけ動かせる。消費側が0になる最後の一分も数える。 どちらを充電するかを自由に選んだ最大分数を返す。

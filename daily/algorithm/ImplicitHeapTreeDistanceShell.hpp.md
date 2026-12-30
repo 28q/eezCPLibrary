@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ImplicitHeapTreeDistanceShell.hpp
 layout: document
-title: "\u5DE8\u5927\u306A\u756A\u53F7\u4ED8\u304D\u4E8C\u5206\u6728\u306E\u6307\u5B9A\
-  \u8DDD\u96E2\u306B\u3042\u308B\u99C5\u6570"
+title: "\u6697\u9ED9\u5B8C\u5168\u4E8C\u5206\u6728\u306B\u304A\u3051\u308B\u6307\u5B9A\
+  \u8DDD\u96E2\u306E\u9802\u70B9\u6570"
 ---
 
 ## 問題

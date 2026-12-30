@@ -76,11 +76,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LowerNeighborErasure.hpp
 layout: document
-title: "\u5024\u304C\u4E00\u3064\u5C0F\u3055\u3044\u96A3\u306E\u52A9\u3051\u3067\u4E00\
-  \u70B9\u3092\u6D88\u3059"
+title: "\u5024 x\u22121 \u304C\u96A3\u63A5\u3057\u3066\u3044\u308B\u8981\u7D20 x \u306E\
+  \u524A\u9664\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
-値 x−1 の隣人が生き残っている時だけ x を消し、指定された列を残す。 各削除位置と実行時に隣接している donor の元添字。
+現在隣接している値のどちらかが x−1 のときに限り x の位置を削除できる。目標列を残せるか判定する。 各削除位置と実行時に隣接している donor の元添字。
 
 ## API
 

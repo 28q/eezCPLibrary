@@ -627,8 +627,8 @@ data:
   verifiedWith: []
 documentation_of: daily/fps/BivariateRational.hpp
 layout: document
-title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\u884C\
-  \u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
+title: "\u4E8C\u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u6B21\u6570\
+  \u56FA\u5B9A\u30FB\u4FC2\u6570\u62BD\u51FA"
 ---
 
 ## 問題

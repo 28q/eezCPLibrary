@@ -6,11 +6,12 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstraintCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
+    title: "\u63A5\u982D\u8F9E\u5236\u7D04\u4ED8\u304D\u9806\u5217\u306E\u500B\u6570\
+      \u30FB\u8EE2\u5012\u6570\u96C6\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationCycleColoringGame.hpp
     title: "\u7F6E\u63DB\u306E\u30B5\u30A4\u30AF\u30EB\u3092\u4E00\u8272\u306B\u3059\
@@ -25,12 +26,12 @@ data:
       \u5217\u306E\u7167\u4F1A"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/SmallPermutationMoveDistances.hpp
-    title: "\u5C0F\u7F6E\u63DB\u306E\u7570\u306A\u308B\u56FA\u5B9A\u64CD\u4F5C\u3067\
-      \u306E\u53B3\u5BC6\u6700\u77ED\u8DDD\u96E2"
+    title: "\u5C0F\u898F\u6A21\u9806\u5217\u306E\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\
+      \u30FB\u533A\u9593\u53CD\u8EE2\u306E\u6700\u77ED\u624B\u9806"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp

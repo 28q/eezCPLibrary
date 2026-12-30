@@ -66,11 +66,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MirrorCreaseFolding.hpp
 layout: document
-title: "\u91CD\u306A\u308B\u6570\u5B57\u304C\u5168\u3066\u4E00\u81F4\u3059\u308B\u3088\
-  \u3046\u306B\u5E2F\u306E\u7AEF\u3092\u6298\u308B"
+title: "\u7AEF\u533A\u9593\u306E\u9006\u9806\u304C\u96A3\u63A5\u533A\u9593\u306B\u4E00\
+  \u81F4\u3059\u308B\u5834\u5408\u306E\u524A\u9664\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
-帯の左または右の一部を折り、鏡写しで対面する数値が全て同じときだけ折った側をたたむ。残る列を Q にする。 最少回の折り方（元区間、側、幅）。
+列の左端または右端の区間を選ぶ。その区間の逆順が隣接する残存区間と一致する場合に限り、選択区間を削除できる。現在列を目標列にする最小削除回数を求める。 最少回の折り方（元区間、側、幅）。
 
 ## API
 

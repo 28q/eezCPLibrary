@@ -56,11 +56,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForcedStopSellerRemoval.hpp
 layout: document
-title: "\u5F37\u5236\u4F11\u6B62\u70B9\u3092\u4E00\u3064\u5916\u3057\u305F\u3068\u304D\
-  \u306E\u6700\u5C11\u4F11\u6B62\u56DE\u6570"
+title: "\u56FA\u5B9A\u9593\u9694\u3068\u6307\u5B9A\u70B9\u3067\u306E\u8A2A\u554F\u3092\
+  \u4E00\u4EF6\u9664\u5916\u3057\u305F\u3068\u304D\u306E\u6700\u5C0F\u8A2A\u554F\u56DE\
+  \u6570"
 ---
 
-位置 1 から終点に進み、開始点・指定の店・直前の休止から $D$ 進んだ位置で休む。一つだけ店を取り除いたときの最少休止回数を求める。
+位置1から終点へ進み、指定点または直前訪問位置から D 離れた位置で必ず訪問する。指定点をちょうど1個取り除いたときの最小訪問回数を求める。
 
 ## API
 

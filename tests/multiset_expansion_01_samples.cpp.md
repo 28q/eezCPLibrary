@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/ForbiddenMenuPairs.hpp
-    title: "\u7981\u6B62\u3055\u308C\u305F\u30BB\u30C3\u30C8\u3092\u907F\u3051\u3066\
-      \u7570\u306A\u308B\u68DA\u304B\u3089\u4E00\u54C1\u305A\u3064\u9078\u3076"
+    title: "\u7981\u6B62\u6DFB\u5B57\u5BFE\u3092\u9664\u304F\u4E8C\u5217\u306E\u6700\
+      \u5927\u5024\u548C"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

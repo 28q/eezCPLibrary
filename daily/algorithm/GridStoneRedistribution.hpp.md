@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GridStoneRedistribution.hpp
 layout: document
-title: "\u96A3\u306E\u30DE\u30B9\u3078\u306E\u77F3\u79FB\u52D5\u3067\u5206\u5E03\u3092\
-  \u4E00\u81F4\u3055\u305B\u308B"
+title: "\u96A3\u63A5\u30BB\u30EB\u9593\u306E\u5358\u4F4D\u79FB\u9001\u306B\u3088\u308B\
+  \u4E8C\u975E\u8CA0\u6574\u6570\u884C\u5217\u4E00\u81F4\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 非負整数盤面 $P,Q$ に対し、一回に一個の石を上下左右の隣接セルへ運んで $P$ を $Q$ にする最少移動回数を求める。壁や容量制限はない。

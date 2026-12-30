@@ -106,8 +106,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PriorityBridgeRelay.hpp
 layout: document
-title: "\u5F85\u6A5F\u512A\u5148\u9806\u4F4D\u306E\u3042\u308B1\u672C\u6A4B\u3067\u8377\
-  \u7269\u3092\u904B\u3076"
+title: "\u512A\u5148\u6761\u4EF6\u4ED8\u304D\u6392\u4ED6\u8CC7\u6E90\u3092\u5F80\u5FA9\
+  \u3059\u308B\u30BF\u30B9\u30AF\u306E\u6700\u7D42\u5B8C\u4E86\u6642\u523B"
 ---
 
 ## 問題

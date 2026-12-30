@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CommonEastBuildingVisibility.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u89B3\u6E2C\u70B9\u306E\u4E21\u65B9\u304B\u3089\u898B\u3048\
-  \u308B\u53F3\u5074\u306E\u5EFA\u7269\u6570"
+title: "2\u4F4D\u7F6E\u3088\u308A\u53F3\u5074\u3067\u4E21\u65B9\u306E\u53EF\u8996\u6761\
+  \u4EF6\u3092\u6E80\u305F\u3059\u6DFB\u5B57\u6570"
 ---
 
 高さ列に対し、建物は自分との間にそれより高い建物がなければ見える。二点 $l<r$ の指定ごとに、$r$ より右で両方から見える建物数を求める。

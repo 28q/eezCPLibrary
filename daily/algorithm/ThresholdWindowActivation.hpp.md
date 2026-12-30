@@ -82,8 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThresholdWindowActivation.hpp
 layout: document
-title: "\u70B9\u706F\u6570\u304C\u95BE\u5024\u4EE5\u4E0A\u306E\u7A93\u3092\u5168\u70B9\
-  \u706F\u3059\u308B"
+title: "1\u306E\u500B\u6570\u304C\u95BE\u5024\u4EE5\u4E0A\u306E\u56FA\u5B9A\u9577\u533A\
+  \u9593\u3078\u306E\u4E00\u62EC\u4EE3\u51651\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
 長さ K の窓に T 個以上の 1 があれば全て 1 にできる。指定された二値列へ到達する手順を求める。 合法な窓の始点列。最短手数の保証なし。

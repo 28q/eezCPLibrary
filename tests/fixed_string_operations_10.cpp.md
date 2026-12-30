@@ -7,8 +7,8 @@ data:
       Corasick\uFF09"
   - icon: ':warning:'
     path: daily/string/LocalAlphabetRepairs.hpp
-    title: "run\u30FB\u6587\u5B57\u306E\u96A3\u63A5\u5236\u7D04\u3068\u8F9E\u66F8\u9806\
-      \u7DE8\u96C6"
+    title: "\u540C\u5B57\u9023\u7D9A\u9577\u30FB\u96A3\u63A5\u6587\u5B57\u5236\u7D04\
+      \u3068\u8F9E\u66F8\u9806\u7DE8\u96C6"
   - icon: ':warning:'
     path: daily/string/WordFragmentsAndFilters.hpp
     title: "\u8F9E\u66F8\u56DE\u907F\u30FB\u65AD\u7247\u7D44\u7ACB\u30FB\u898F\u5247\

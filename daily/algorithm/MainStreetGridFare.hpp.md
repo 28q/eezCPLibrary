@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MainStreetGridFare.hpp
 layout: document
-title: "\u4E00\u5B9A\u9593\u9694\u306E\u5927\u901A\u308A\u3060\u3051\u5B89\u3044\u7121\
-  \u9650\u683C\u5B50\u306E\u6700\u5C11\u904B\u8CC3"
+title: "\u5468\u671F\u7684\u306A\u4F4E\u8CBB\u7528\u884C\u30FB\u5217\u3092\u6301\u3064\
+  \u7121\u9650\u683C\u5B50\u6700\u77ED\u8DEF"
 ---
 
 B の倍数の行に沿う水平移動、または B の倍数の列に沿う垂直移動は1、その他の1辺は K の格子を考える。二つの整数座標間の最少料金を求める。

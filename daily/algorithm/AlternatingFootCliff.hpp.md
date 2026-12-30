@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingFootCliff.hpp
 layout: document
-title: "\u5DE6\u53F3\u306E\u8DB3\u3092\u4EA4\u4E92\u306B\u7F6E\u304F\u8DB3\u5834\u76E4\
-  \u306E\u6700\u5C0F\u6240\u8981\u6642\u9593\u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u7A2E\u985E\u306E\u70B9\u3092\u4EA4\u4E92\u306B\u79FB\u3059\u683C\u5B50\
+  \u6700\u77ED\u8DEF"
 ---
 
 足場格子で左右どちらの足からも開始でき、以後交互に置く。右足は左足より右列で、両足のマンハッタン距離は3以下。着地点の滑り費用の総和を最小にする。

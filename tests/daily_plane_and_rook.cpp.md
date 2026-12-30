@@ -28,8 +28,8 @@ data:
       \u9577\u65B9\u5F62\u3054\u3068\u306E\u76F8\u624B\u6570"
   - icon: ':warning:'
     path: daily/geometry/RookGridShortestPaths.hpp
-    title: "\u969C\u5BB3\u7269\u3064\u304D\u30B0\u30EA\u30C3\u30C9\u306E\u98DB\u8ECA\
-      \u79FB\u52D5\u6700\u77ED\u8DEF"
+    title: "\u969C\u5BB3\u7269\u4ED8\u304D\u683C\u5B50\u306E\u6C34\u5E73\u30FB\u5782\
+      \u76F4\u76F4\u7DDA\u79FB\u52D5\u306E\u6700\u5C0F\u56DE\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

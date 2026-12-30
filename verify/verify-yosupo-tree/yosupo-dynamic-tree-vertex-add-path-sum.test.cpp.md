@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/tree/PathActionForest.hpp
-    title: "\u52D5\u7684\u306A\u68EE\u306E\u4F4D\u7F6E\u4ED8\u304D\u30D1\u30B9\u4F5C\
-      \u7528"
+    title: "\u52D5\u7684\u68EE\u306E\u30D1\u30B9\u3078\u306E\u4F4D\u7F6E\u4F9D\u5B58\
+      \u4F5C\u7528\u30FB\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -30,7 +30,7 @@
   {
     "id": "swap-pair-with-gcd-equal-global-min",
     "family": "perm",
-    "title": "最大公約数が列の最小値である2項を交換",
+    "title": "gcd(A[i],A[j])=min(A) のときに限る交換の到達判定",
     "problem": "正整数列の2項の最大公約数が列全体の最小値なら交換できる。目標列への到達可否を求める。",
     "result": "整列目標に限らない判定。",
     "path": "daily/algorithm/GuardedOrderArrangements.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "sort-with-prime-interval-lengths",
     "family": "perm",
-    "title": "端点を含む長さが素数のときだけ交換",
+    "title": "j−i+1 が素数の添字対の交換による置換整列",
     "problem": "置換に対し、j−i+1 が素数の位置 i,j の交換だけで整列する。",
     "result": "実行可能な交換列。最短・5N 回以下を約束するAPIではない。",
     "path": "daily/algorithm/GuardedOrderArrangements.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "avoid-all-equalities-with-index-price",
     "family": "perm",
-    "title": "添字の和を払う交換で全位置を不一致にする",
+    "title": "i+j を費用とする交換で全位置を不一致にする最小費用",
     "problem": "列 A の位置 i,j を費用 i+j で交換し、すべての位置で A と禁止列 B が異なる最小費用を求める。",
     "result": "最小費用。存在しない場合は nullopt。",
     "path": "daily/algorithm/GuardedOrderArrangements.hpp",
@@ -128,8 +128,8 @@
   {
     "id": "reconstruct-queue-by-taller-predecessors",
     "family": "perm",
-    "title": "身長以上の先行人数から並び順を復元",
-    "problem": "各人の身長と、自分以上の身長で前にいる人数から、全条件を満たす行列を復元する。",
+    "title": "各要素以上の先行要素数から順序を復元",
+    "problem": "各要素の値と、自身の値以上の先行要素数が与えられる。全条件を満たす並べ替えを求める。",
     "result": "IDを並べた適合順序。矛盾すれば nullopt。",
     "path": "daily/algorithm/GuardedOrderArrangements.hpp",
     "anchor": "reconstruct-queue-by-taller-predecessors",

@@ -48,9 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MovableBallotLeadTraces.hpp
 layout: document
-title: "\u4E00\u7968\u3060\u3051\u3092\u597D\u304D\u306A\u4F4D\u7F6E\u306B\u633F\u305B\
-  \u308B\u958B\u7968\u3067\u3001\u9014\u4E2D\u512A\u52E2\u306E\u767A\u8868\u5217\u306E\
-  \u7A2E\u985E\u6570\u3092\u6C42\u3081\u308B"
+title: "\u4E00\u8981\u7D20\u633F\u5165\u3067\u751F\u3058\u308B\u63A5\u982D\u8F9E\u548C\
+  \u306E\u7B26\u53F7\u5217\u306E\u7A2E\u985E\u6570"
 ---
 
 A票・B票が固定順に並び、もう一枚だけ自由な位置に挿入できる。開票ごとにA優勢、B優勢、同点のどれかを発表する。 挿入位置をすべて変えたときの相異なる発表列の数を返す。

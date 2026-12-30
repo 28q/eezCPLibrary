@@ -55,8 +55,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CompassArrowRetention.hpp
 layout: document
-title: "\u5168\u77E2\u5370\u304B\u3089\u76E4\u5916\u3078\u51FA\u306A\u3044\u305F\u3081\
-  \u306E\u6700\u5C11\u56DE\u8EE2"
+title: "\u65B9\u5411\u4ED8\u304D\u53EF\u8996\u30B0\u30E9\u30D5\u3092\u76E4\u5916\u3078\
+  \u9077\u79FB\u3057\u306A\u3044\u3088\u3046\u306B\u3059\u308B\u6700\u5C11\u70B9\u5909\
+  \u66F4"
 ---
 
 空マスと四方向の矢印からなる盤に対し、各矢印に到達した駒がその方向の次の矢印へ直進する。どの矢印から開始しても盤外へ出ないようにする最少の矢印変更数を求める。

@@ -6,8 +6,8 @@ data:
     title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
   - icon: ':warning:'
     path: daily/string/WordSupplyAndMatching.hpp
-    title: "\u8A9E\u306E\u5728\u5EAB\u30FB\u8F9E\u66F8\u63A5\u982D\u8F9E\u30FB\u7167\
-      \u5408\u306E\u7DE8\u96C6"
+    title: "\u6587\u5B57\u983B\u5EA6\u30FB\u8F9E\u66F8\u63A5\u982D\u8F9E\u30FB\u6587\
+      \u5B57\u5217\u7167\u5408"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ModalCourseBundles.hpp
 layout: document
-title: "\u5C65\u4FEE\u9806\u3092\u533A\u5225\u305B\u305A\u79D1\u76EE\u306E\u7D44\u5408\
-  \u305B\u3092\u96C6\u8A08\u3057\u3001\u4E00\u756A\u4EBA\u6C17\u306E\u7D44\u5408\u305B\
-  \u306B\u5C5E\u3059\u308B\u4EBA\u6570\u3092\u6C42\u3081\u308B"
+title: "\u8981\u7D20\u9806\u3092\u533A\u5225\u3057\u306A\u3044\u96C6\u5408\u306E\u6700\
+  \u983B\u5024\u306B\u5C5E\u3059\u308B\u5165\u529B\u6570"
 ---
 
 各人の選んだ科目リストを与える。科目の順序、同じリスト内の同じ科目の重複は無視して組合せを比較する。 最多の履修人数、その人数で並んだ組合せの一覧、それらに属する人数の合計を返す。

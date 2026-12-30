@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IntervalChampionEliminations.hpp
 layout: document
-title: "\u5404\u533A\u9593\u3067\u4E00\u4EBA\u4EE5\u5916\u306E\u751F\u5B58\u70B9\u3092\
-  \u6D88\u3057\u3001\u6700\u521D\u306B\u6D88\u3057\u305F\u4EE3\u8868\u3092\u8A18\u9332"
+title: "\u6307\u5B9A\u533A\u9593\u306E1\u70B9\u3092\u9664\u304F\u4E00\u62EC\u524A\u9664\
+  \u3068\u5404\u70B9\u306E\u521D\u56DE\u524A\u9664\u4EE3\u8868"
 ---
 
 順番に与えられる半開区間で、その時点の生存点のうち指定の代表一人以外を消す。各位置を初めて消した代表を求める。

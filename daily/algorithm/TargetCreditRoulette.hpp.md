@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TargetCreditRoulette.hpp
 layout: document
-title: "\u5F97\u70B9\u304F\u3058\u3092\u9078\u3073\u3001\u76EE\u6A19\u70B9\u307E\u3067\
-  \u306E\u671F\u5F85\u8CBB\u7528\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u8907\u6570\u306E\u4E00\u69D8\u5206\u5E03\u304B\u3089\u9078\u629E\u3059\u308B\
+  \u95BE\u5024\u5230\u9054\u306E\u6700\u5C0F\u671F\u5F85\u8CBB\u7528"
 ---
 
 各くじには正の購入費と等確率の非負整数の出目列がある。各回、過去の得点を見て購入するくじを選べる。 目標以上を得る最小期待費用と残り点数別の購入先を求める。

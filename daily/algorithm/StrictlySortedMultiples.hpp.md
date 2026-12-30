@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StrictlySortedMultiples.hpp
 layout: document
-title: "\u4F4D\u7F6E\u56FA\u6709\u306E\u4E00\u6B69\u5E45\u3067\u5897\u6E1B\u3057\u3066\
-  \u72ED\u7FA9\u5897\u52A0\u5217\u3092\u6700\u5C11\u624B\u3067\u69CB\u6210"
+title: "\u5404\u4F4D\u7F6E\u306E\u6307\u5B9A\u5E45\u306E\u6574\u6570\u500D\u3067\u72ED\
+  \u7FA9\u5897\u52A0\u5217\u3092\u4F5C\u308B\u6700\u5C0F\u52A0\u6E1B\u7B97\u56DE\u6570"
 ---
 
 位置 $i$ は 0 から始まり、一手でその値を $a_i$ だけ増減できる。狭義増加列を作る最小総手数と各位置の符号付き手数を求める。

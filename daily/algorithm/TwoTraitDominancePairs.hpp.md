@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoTraitDominancePairs.hpp
 layout: document
-title: "2 \u5C5E\u6027\u3068\u3082\u5C0F\u3055\u3044\u54C1\u3092\u5927\u304D\u3044\
-  \u54C1\u306B 1 \u5BFE 1 \u3067\u53CE\u3081\u308B"
+title: "\u4E8C\u5C5E\u6027\u3068\u3082\u53B3\u5BC6\u306B\u5C0F\u3055\u3044\u8981\u7D20\
+  \u5BFE\u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0"
 ---
 
 赤と青の 2 種類の品はそれぞれ 2 属性を持つ。赤の両属性が青より厳密に小さいときのみまとめて消費できる。 最大個数の対応を元添字ペアで返す。

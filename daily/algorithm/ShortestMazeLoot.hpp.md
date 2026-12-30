@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ShortestMazeLoot.hpp
 layout: document
-title: "\u51FA\u53E3\u307E\u3067\u306E\u6700\u5C0F\u6B69\u6570\u3092\u4FDD\u3063\u305F\
-  \u307E\u307E\u62FE\u3048\u308B\u5831\u916C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u6700\u77ED\u8DDD\u96E2\u3092\u4FDD\u3064\u683C\u5B50\u8DEF\u306E\u6700\u5927\
+  \u56DE\u53CE\u91CD\u307F"
 ---
 
 障害物と非負報酬の迷路、入口と出口に対し、上下左右に移動する最小歩数と、それを満たす経路中の報酬和の最大値を求める。

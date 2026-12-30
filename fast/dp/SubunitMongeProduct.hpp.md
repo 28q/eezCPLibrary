@@ -161,8 +161,8 @@ data:
   - verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
 documentation_of: fast/dp/SubunitMongeProduct.hpp
 layout: document
-title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E min-plus\
-  \ \u7A4D"
+title: "Subunit Monge \u884C\u5217\u306E min-plus \u7A4D\uFF08\u90E8\u5206\u7F6E\u63DB\
+  \u8868\u73FE\uFF09"
 ---
 
 行と列に高々 1 点ずつある密度を、部分置換として持つ Monge 行列の min-plus 積です。

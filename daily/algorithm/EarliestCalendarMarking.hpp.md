@@ -94,11 +94,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EarliestCalendarMarking.hpp
 layout: document
-title: "\u6307\u5B9A\u65E5\u306B\u3060\u3051\u5370\u3092\u4ED8\u3051\u3066\u5168\u30AB\
-  \u30A6\u30F3\u30BF\u30FC\u3092\u5B8C\u4E86\u3055\u305B\u308B"
+title: "\u4E00\u70B9\u5358\u4F4D\u6E1B\u7B97\u30FB\u6642\u523B\u5225\u6307\u5B9A0\u8981\
+  \u7D20\u306E\u78BA\u5B9A\u306B\u3088\u308B\u6700\u5C0F\u5B8C\u4E86\u6642\u523B"
 ---
 
-各日に正の任意カウンターを 1 減らす、当日指定の値 0 のカウンターに印を付ける、または待つ。全てに印が付く最短日数を求める。 最短日程の全操作。
+非負整数列と時刻ごとの指定添字が与えられる。各時刻に正の任意要素を1減らす、当日指定の0要素を確定する、または何もしない。全要素を確定する最短時刻を求める。 最短日程の全操作。
 
 ## API
 

@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctTableTeamSeating.hpp
 layout: document
-title: "\u540C\u3058\u30C1\u30FC\u30E0\u306E\u53C2\u52A0\u8005\u3092\u5225\u3005\u306E\
-  \u5353\u306B\u3064\u3051\u308B\u5E2D\u5272\u308A\u3092\u69CB\u6210\u3059\u308B"
+title: "\u30B0\u30EB\u30FC\u30D7\u5185\u306E\u8981\u7D20\u3092\u4E92\u3044\u306B\u7570\
+  \u306A\u308B\u5BB9\u91CF\u5236\u7D04\u67A0\u3078\u5272\u5F53"
 ---
 
 各チームの人数と、各卓に座れる人数の上限が与えられる。同じチームから同じ卓には一人まで配置できる。 全員が座れるかを判定し、可能なら各チームが使う卓を返す。

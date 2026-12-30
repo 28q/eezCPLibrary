@@ -51,11 +51,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SavedPageStack.hpp
 layout: document
-title: "\u30B9\u30BF\u30C3\u30AF\u3092\u30DA\u30FC\u30B8\u5225\u306B\u4FDD\u5B58\u30FB\
-  \u5FA9\u5E30\u3057\u3066\u672B\u5C3E\u5024\u3092\u53C2\u7167\u3059\u308B"
+title: "\u6C38\u7D9A\u30B9\u30BF\u30C3\u30AF\u306E\u756A\u53F7\u4ED8\u304D\u30B9\u30CA\
+  \u30C3\u30D7\u30B7\u30E7\u30C3\u30C8\u4FDD\u5B58\u30FB\u5FA9\u5143"
 ---
 
-整数列に対する末尾追加・削除に加えて、現在の列をページ番号に上書き保存し、任意のページを読み込む。各操作の直後の末尾と必要な時点の列全体を求める。
+整数列への末尾追加・削除、現在列の番号付き保存、番号指定による復元を処理する。各操作後の末尾値と、必要時点の列全体を求める。
 
 ## API
 

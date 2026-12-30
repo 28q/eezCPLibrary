@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoColorJewelDescent.hpp
 layout: document
-title: "\u8D64\u9752\u306E\u5B9D\u77F3\u3092\u30EC\u30D9\u30EB\u5225\u306E\u56FA\u5B9A\
-  \u898F\u5247\u3067\u5C55\u958B\u3057\u3001\u6700\u4F4E\u30EC\u30D9\u30EB\u306E\u9752\
-  \u500B\u6570\u3092\u6570\u3048\u308B"
+title: "\u4E8C\u7A2E\u985E\u306E\u500B\u6570\u306E\u30EC\u30D9\u30EB\u4ED8\u304D\u7F6E\
+  \u63DB\u898F\u5247\u306B\u3088\u308B\u6700\u4E0B\u5C64\u500B\u6570"
 ---
 
 レベル $n>1$ の赤1個を、下の赤1個と同レベルの青 $X$ 個にする。青1個は下の赤1個と下の青 $Y$ 個になる。 所定レベルの赤または青を一個から開始したとき得られるレベル1の青の最大個数を返す。

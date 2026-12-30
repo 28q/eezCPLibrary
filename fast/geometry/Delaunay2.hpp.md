@@ -7,8 +7,8 @@ data:
     title: benchmarks/euclidean_color_separation.cpp
   - icon: ':warning:'
     path: fast/geometry/EuclideanColorSeparation.hpp
-    title: "\u8272\u304C\u7570\u306A\u308B\u70B9\u306E\u6700\u8FD1\u5BFE\u3068\u3001\
-      \u6307\u5B9A\u96C6\u5408\u3092\u307E\u305F\u3050\u6700\u8FD1\u5BFE"
+    title: "\u52D5\u7684\u70B9\u8272\u306B\u5BFE\u3059\u308B\u7570\u8272\u30E6\u30FC\
+      \u30AF\u30EA\u30C3\u30C9\u6700\u8FD1\u70B9\u5BFE"
   - icon: ':warning:'
     path: tests/delaunay2.cpp
     title: tests/delaunay2.cpp

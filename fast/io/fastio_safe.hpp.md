@@ -718,7 +718,8 @@ data:
   - verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
 documentation_of: fast/io/fastio_safe.hpp
 layout: document
-title: fastio_safe
+title: "\u9AD8\u901F\u6574\u6570\u5165\u51FA\u529B\uFF08\u7BC4\u56F2\u30FB\u5F62\u5F0F\
+  \u30C1\u30A7\u30C3\u30AF\u3042\u308A\uFF09"
 ---
 
 ## 概要

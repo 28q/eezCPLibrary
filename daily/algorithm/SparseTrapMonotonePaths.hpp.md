@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SparseTrapMonotonePaths.hpp
 layout: document
-title: "\u5927\u304D\u306A\u76E4\u3067\u5217\u6319\u3055\u308C\u305F\u5C11\u6570\u306E\
-  \u7F60\u3092\u8E0F\u307E\u306A\u3044\u53F3\u4E0B\u7D4C\u8DEF\u6570"
+title: "\u758E\u306A\u7981\u6B62\u30BB\u30EB\u4ED8\u304D\u5DE8\u5927\u683C\u5B50\u306E\
+  \u53F3\u4E0B\u5358\u8ABF\u8DEF\u6570"
 ---
 
 縦横が大きく罠の座標だけが少数与えられる盤で、左上から右下へ右・下移動を行う。どの罠にも着地しない経路の個数を法10^9+7で求める。

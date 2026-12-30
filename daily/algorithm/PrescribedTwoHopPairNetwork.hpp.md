@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PrescribedTwoHopPairNetwork.hpp
 layout: document
-title: "\u3061\u3087\u3046\u3069\u4E8C\u99C5\u9593\u9694\u306E\u5BFE\u304C\u6307\u5B9A\
-  \u6570\u306B\u306A\u308B\u9053\u8DEF\u7DB2\u306E\u69CB\u6210"
+title: "\u8DDD\u96E2\u304C2\u3068\u306A\u308B\u9802\u70B9\u5BFE\u6570\u3092\u6307\u5B9A\
+  \u3057\u305F\u30B0\u30E9\u30D5\u306E\u69CB\u6210"
 ---
 
 ## 問題

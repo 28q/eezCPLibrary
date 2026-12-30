@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonotonePointErasure.hpp
 layout: document
-title: "\u4E21\u96A3\u306E\u9593\u306B\u3042\u308B\u5024\u3060\u3051\u3092\u5217\u304B\
-  \u3089\u6D88\u3059"
+title: "\u4E21\u96A3\u306E\u5024\u306E\u9593\u306B\u3042\u308B\u8981\u7D20\u306E\u524A\
+  \u9664\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
 両隣の値で挟まれた内部の点だけを取り除き、元の順序を保ちながら目標列にする。 消す元添字の合法な順番。

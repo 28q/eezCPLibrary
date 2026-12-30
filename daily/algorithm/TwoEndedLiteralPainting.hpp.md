@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoEndedLiteralPainting.hpp
 layout: document
-title: "\u63A5\u982D\u8F9E\u30FB\u63A5\u5C3E\u8F9E\u3092\u5358\u8272\u3067\u5857\u308A\
-  \u76F4\u3059"
+title: "\u63A5\u982D\u8F9E\u307E\u305F\u306F\u63A5\u5C3E\u8F9E\u306E\u4E00\u62EC\u4EE3\
+  \u5165\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
 色列 $P,Q$ に対し、任意の色で接頭辞または接尾辞を上書きして一致させる最小手順を求める。

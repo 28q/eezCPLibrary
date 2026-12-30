@@ -4,9 +4,8 @@ data:
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
     path: daily/graph/GraphAlgorithms.hpp
-    title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
-      \u5FA9\u5143\u30FB\u9023\u7D50\u6027\u30FB\u5168\u57DF\u68EE\u3092\u6C42\u3081\
-      \u308B"
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u306E\u63A2\u7D22\u30FB\u7D4C\u8DEF\u5FA9\
+      \u5143\u30FB\u9023\u7D50\u6210\u5206\u30FB\u5168\u57DF\u68EE"
   - icon: ':warning:'
     path: tests/graph_template.cpp
     title: tests/graph_template.cpp

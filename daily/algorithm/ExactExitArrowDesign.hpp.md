@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactExitArrowDesign.hpp
 layout: document
-title: "\u3061\u3087\u3046\u3069K\u500B\u306E\u51FA\u767A\u30DE\u30B9\u304C\u76E4\u5916\
-  \u306B\u629C\u3051\u308B\u77E2\u5370\u76E4\u3092\u4F5C\u308B"
+title: "\u76E4\u5916\u3078\u306E\u6709\u5411\u9077\u79FB\u3092\u6301\u3064\u9802\u70B9\
+  \u6570\u3092\u6307\u5B9A\u3057\u305F\u6A5F\u80FD\u30B0\u30E9\u30D5\u69CB\u6210"
 ---
 
 H×W盤の各マスに東西南北の矢印を一つ置く。出発点から矢印に従ったとき、ちょうど K 箇所の出発点でいずれ盤外へ出る配置を構成する。

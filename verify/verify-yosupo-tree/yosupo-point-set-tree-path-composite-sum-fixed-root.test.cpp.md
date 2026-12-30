@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/tree/DynamicReroot.hpp
-    title: "\u5024\u66F4\u65B0\u4ED8\u304D\u5168\u65B9\u4F4D\u6728 DP"
+    title: "\u9802\u70B9\u30FB\u8FBA\u306E\u5024\u66F4\u65B0\u4ED8\u304D\u5168\u65B9\
+      \u4F4D\u6728 DP"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

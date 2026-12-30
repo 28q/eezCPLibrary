@@ -57,8 +57,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PeriodicInkRectangle.hpp
 layout: document
-title: "\u7121\u9650\u306B\u53CD\u5FA9\u3059\u308B\u4E8C\u5024\u30BF\u30A4\u30EB\u306E\
-  \u6307\u5B9A\u77E9\u5F62\u306B\u3042\u308B\u30A4\u30F3\u30AF\u7DCF\u91CF"
+title: "\u4E8C\u6B21\u5143\u5468\u671F\u5217\u306E\u77E9\u5F62\u7BC4\u56F2\u548C"
 ---
 
 H×W の二値タイルを第1象限に縦横に繰り返す。与えた半開矩形に含まれる黒セル数を各クエリで求める。

@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ConsecutiveMarkLimitedLeafArrivals.hpp
 layout: document
-title: "\u9023\u7D9A\u3059\u308B\u6307\u5B9A\u99C5\u6570\u306E\u4E0A\u9650\u3092\u5B88\
-  \u3063\u3066\u7740\u3051\u308B\u7D42\u7AEF\u99C5"
+title: "\u6839\u304B\u3089\u306E\u30D1\u30B9\u4E0A\u306E\u9023\u7D9A\u6307\u5B9A\u30E9\
+  \u30D9\u30EB\u6570\u4E0A\u9650\u3092\u6E80\u305F\u3059\u8449\u6570"
 ---
 
 ## 問題

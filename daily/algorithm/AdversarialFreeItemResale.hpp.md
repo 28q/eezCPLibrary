@@ -80,9 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AdversarialFreeItemResale.hpp
 layout: document
-title: "\u8CB7\u3044\u624B\u304C\u6307\u5B9A\u500B\u6570\u3092\u7121\u6599\u3067\u53D6\
-  \u308C\u308B\u518D\u8CA9\u58F2\u3067\u3001\u4ED5\u5165\u308C\u5074\u306E\u4FDD\u8A3C\
-  \u5229\u76CA\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u6307\u5B9A\u500B\u6570\u306E\u7121\u6599\u53D6\u5F97\u306B\u3088\u308B\u6700\
+  \u60AA\u5024\u3092\u8003\u616E\u3057\u305F\u6700\u5927\u4FDD\u8A3C\u5229\u76CA"
 ---
 
 品ごとに仕入れ値と再販売値がある。仕入れる部分集合を選ぶと、買い手はそこから最大 $K$ 個を無料にし、残りを再販売値で引き取る。 最悪の無料選択に対する最大利益と、仕入品・その一つの最悪無料集合を返す。

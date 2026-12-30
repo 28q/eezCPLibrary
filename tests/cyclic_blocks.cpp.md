@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/linear-algebra/CyclicBlocks.hpp
-    title: "\u884C\u5217\u306E\u5DE1\u56DE\u30D6\u30ED\u30C3\u30AF\u5206\u89E3\u3068\
-      \u7D2F\u4E57"
+    title: "\u884C\u5217\u306E\u5DE1\u56DE\u30D6\u30ED\u30C3\u30AF\u5206\u89E3\u30FB\
+      \u7D2F\u4E57\u30FB\u7D2F\u4E57\u30D9\u30AF\u30C8\u30EB\u7A4D"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

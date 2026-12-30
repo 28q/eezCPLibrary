@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ConsecutiveRoomRun.hpp
 layout: document
-title: "\u9023\u756A\u306E\u90E8\u5C4B\u3060\u3051\u306B\u9032\u3081\u308B\u8FF7\u8DEF\
-  \u306E\u6700\u9577\u8A2A\u554F\u5217\u3092\u6C42\u3081\u308B"
+title: "\u5024\u304C 1 \u305A\u3064\u5897\u52A0\u3059\u308B\u683C\u5B50\u96A3\u63A5\
+  \u8DEF\u306E\u6700\u5927\u9577"
 ---
 
 1..HWの異なる番号の部屋から、隣のちょうど1大きい番号にだけ進める。四近傍の最長訪問列を求め、同長なら最も小さい開始番号を選ぶ。

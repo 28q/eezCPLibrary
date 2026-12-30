@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LadderIdentityRepairs.hpp
 layout: document
-title: "\u3042\u307F\u3060\u304F\u3058\u306B\u6A2A\u68D2\u3092\u9AD8\u30053\u672C\u8DB3\
-  \u3057\u3066\u6052\u7B49\u306B\u3059\u308B"
+title: "\u96A3\u63A5\u4EA4\u63DB\u3092\u9AD8\u30053\u500B\u8FFD\u52A0\u3057\u3066\u9806\
+  \u5217\u3092\u6052\u7B49\u306B\u3059\u308B\u69CB\u6210"
 ---
 
 複数の縦線と段ごとの横棒の配置に対し、横棒を高々3本追加し、すべての縦線が最上段から同じ番号の最下段へ着くようにする。可能なら最少の追加と位置を求める。

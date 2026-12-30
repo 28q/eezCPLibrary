@@ -79,8 +79,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LineRepairDepots.hpp
 layout: document
-title: "\u30ED\u30DC\u30C3\u30C8\u3092\u5BB9\u91CF\u4ED8\u304D\u306E\u4FEE\u7406\u5DE5\
-  \u5834\u3078\u5272\u308A\u5F53\u3066\u308B"
+title: "\u4E00\u6B21\u5143\u70B9\u306E\u5BB9\u91CF\u4ED8\u304D\u5272\u5F53\u306B\u3088\
+  \u308B\u7D76\u5BFE\u5DEE\u548C\u6700\u5C0F\u5316"
 ---
 
 ## 問題

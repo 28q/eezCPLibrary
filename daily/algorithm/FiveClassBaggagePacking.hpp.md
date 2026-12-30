@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FiveClassBaggagePacking.hpp
 layout: document
-title: "1\u301C5\u306E\u91CD\u3055\u5225\u500B\u6570\u3092\u3001\u5BB9\u91CF1\u301C\
-  5\u306E\u6301\u3061\u4E3B\u3078\u5168\u3066\u914D\u308C\u308B\u304B\u5224\u5B9A\u3059\
-  \u308B"
+title: "\u5024 1\u301C5 \u306E\u6709\u9650\u591A\u91CD\u96C6\u5408\u3092\u5BB9\u91CF\
+  \ 1\u301C5 \u306E\u67A0\u3078\u5272\u308A\u5F53\u3066\u308B\u53EF\u5426\u5224\u5B9A"
 ---
 
 重量1から5の荷物が各何個あり、容量1から5の運搬者が各何人いるかが与えられる。一人には容量以下の荷物を何個でも渡せる。 個数を展開せず、全荷物を割り振れるかを判定する。

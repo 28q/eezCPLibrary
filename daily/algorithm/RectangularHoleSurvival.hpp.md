@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RectangularHoleSurvival.hpp
 layout: document
-title: "\u9577\u65B9\u5F62\u306E\u7A74\u3092\u907F\u3051\u3066\u53F3\u4E0B\u306B\u5230\
-  \u9054\u3059\u308B\u78BA\u7387"
+title: "\u9577\u65B9\u5F62\u7981\u6B62\u9818\u57DF\u4ED8\u304D\u306E\u53F3\u4E0B\u30E9\
+  \u30F3\u30C0\u30E0\u30A6\u30A9\u30FC\u30AF\u5230\u9054\u78BA\u7387"
 ---
 
 右か下に等確率で進み、外周で一方しか選べなければ必ずその方向に進むロボットに対し、欠落した長方形を避けて左上から右下へ到達する確率を求める。

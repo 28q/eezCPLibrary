@@ -6,8 +6,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationOrderExpectation.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u8EE2\u5012\u6700\u5C0F\u30FB\u64CD\u4F5C\u9806\
@@ -264,7 +264,7 @@ N とL,Dが与えられる。最長増加部分列長が厳密にL、最長減�
 
 <a id="maximum-signed-division-index-permutation-weight"></a>
 
-## 2種類倍数位置の加減符号付き順位内積最大
+## Xの倍数添字の値和−Yの倍数添字の値和を最大化する順列
 
 1,…,Nの置換Pに対し、位置がXの倍数の値和からYの倍数の値和を引いた量を最大化する。
 

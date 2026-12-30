@@ -152,7 +152,8 @@ data:
   - verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp
 documentation_of: fast/string/PalindromeDeque.hpp
 layout: document
-title: "\u4E21\u7AEF\u66F4\u65B0\u3067\u304D\u308B\u56DE\u6587\u6728"
+title: "\u4E21\u7AEF\u8FFD\u52A0\u30FB\u524A\u9664\u4ED8\u304D\u6700\u9577\u56DE\u6587\
+  \u90E8\u5206\u6587\u5B57\u5217\uFF08\u56DE\u6587\u6728\uFF09"
 ---
 
 編集中の列の両端から文字を追加・削除し、現在の回文を集計する。例えば両端を動かす窓で、異なる回文の個数や端から始まる回文の個数を逐次管理できる。

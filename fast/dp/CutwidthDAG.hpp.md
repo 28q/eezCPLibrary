@@ -306,8 +306,8 @@ data:
   verifiedWith: []
 documentation_of: fast/dp/CutwidthDAG.hpp
 layout: document
-title: "\u56FA\u5B9A\u9806\u5E8F\u30FB\u30AB\u30C3\u30C8\u5E45\u4ED8\u304D\u52D5\u7684\
-  \ DAG"
+title: "\u30AB\u30C3\u30C8\u5E45\u5236\u9650\u4ED8\u304D\u52D5\u7684 DAG \u306E\u7D4C\
+  \u8DEF\u91CD\u307F\u7A4D\u548C"
 ---
 
 <!-- eez:problem-statement -->

@@ -49,11 +49,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NeighborDistinctFaceChoices.hpp
 layout: document
-title: "\u4E21\u9762\u30AB\u30FC\u30C9\u306E\u96A3\u540C\u58EB\u304C\u7570\u306A\u308B\
-  \u5411\u304D\u306E\u6570\u3092\u6C42\u3081\u308B"
+title: "\u5404\u4F4D\u7F6E\u306E2\u5019\u88DC\u304B\u3089\u9078\u3073\u96A3\u63A5\u5024\
+  \u304C\u7570\u306A\u308B\u5217\u306E\u500B\u6570"
 ---
 
-各位置に整数二つを記した両面カードがある。各カードの向きを選び、隣接する表示値がすべて異なるようにする選び方を数える。
+各位置に整数の候補が二つずつある。位置ごとに片方を選び、すべての隣接項が異なる選び方を数える。二候補が同値でも選択を区別する。
 
 ## API
 

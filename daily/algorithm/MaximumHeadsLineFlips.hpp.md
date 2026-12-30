@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaximumHeadsLineFlips.hpp
 layout: document
-title: "\u884C\u30FB\u5217\u306E\u88CF\u8FD4\u3057\u3067\u8868\u3092\u6700\u591A\u306B\
-  \u3059\u308B"
+title: "\u4EFB\u610F\u884C\u30FB\u5217\u306E\u53CD\u8EE2\u306B\u3088\u308B\u4E8C\u5024\
+  1\u30BB\u30EB\u6570\u306E\u6700\u5927\u5316"
 ---
 
 一行または一列をまとめて反転できる硬貨盤に対し、表の枚数の最大値と、それを実現する反転を求める。

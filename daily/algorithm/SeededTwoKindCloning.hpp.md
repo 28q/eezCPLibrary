@@ -42,8 +42,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SeededTwoKindCloning.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u8907\u88FD\u898F\u5247\u3067\u76EE\u6A19\u306E\u5143\u54C1\
-  \u6570\u3068\u30B3\u30D4\u30FC\u6570\u3092\u4F5C\u308C\u308B\u304B\u6C42\u3081\u308B"
+title: "\u4E8C\u6210\u5206\u306E\u6574\u6570\u52A0\u7B97\u898F\u5247\u306B\u3088\u308B\
+  \u6307\u5B9A\u30D9\u30AF\u30C8\u30EB\u306E\u5230\u9054\u5224\u5B9A"
 ---
 
 元品一つから開始。元品からは元品一つとコピー一つを増やせ、コピーからはコピー二つを増やせる。元手は消えず、廃棄できない。 到達できる場合に、元品規則とコピー規則を使う回数を返す。

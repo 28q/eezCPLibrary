@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedPointRepainting.hpp
 layout: document
-title: "\u6C7A\u307E\u3063\u305F\u9806\u306E\u8272\u3067\u70B9\u3092\u5857\u308A\u76F4\
-  \u3059"
+title: "\u6307\u5B9A\u5024\u5217\u3092\u9806\u306B\u4E00\u70B9\u4EE3\u5165\u3059\u308B\
+  \u76EE\u6A19\u5217\u3078\u306E\u5909\u63DB"
 ---
 
 列 $P,Q$ と時系列に並んだ色列 $C$ に対し、毎手ちょうど 1 点をその時刻の色で上書きして $Q$ を得られるかを求める。

@@ -57,9 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ClosedLandComponents.hpp
 layout: document
-title: "\u5916\u5468\u306B\u9054\u3057\u306A\u3044\u9678\u5730\u3060\u3051\u306E\u6210\
-  \u5206\u30FB\u9762\u7A4D\u30FB\u6240\u5C5E\u3092\u307E\u3068\u3081\u3066\u6C42\u3081\
-  \u308B"
+title: "\u5916\u5468\u3068\u975E\u9023\u7D50\u306A\u4E8C\u5024\u56DB\u9023\u7D50\u6210\
+  \u5206\u306E\u9762\u7A4D\u30FB\u6240\u5C5E"
 ---
 
 陸と水の二値格子を与える。四近傍の陸だけを使ってどの盤外辺にも達しない陸成分を列挙し、各面積・総セル数・各セルの成分番号を求める。

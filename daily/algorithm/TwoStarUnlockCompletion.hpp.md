@@ -56,11 +56,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoStarUnlockCompletion.hpp
 layout: document
-title: "\u4E8C\u6BB5\u968E\u306E\u661F\u6761\u4EF6\u3092\u6E80\u305F\u3057\u3066\u5168\
-  \u30B9\u30C6\u30FC\u30B8\u3092\u6700\u5C11\u624B\u6570\u3067\u5B8C\u4E86\u3059\u308B"
+title: "\u4E8C\u6BB5\u968E\u306E\u5230\u9054\u6761\u4EF6\u3068 1\u30FB2 \u306E\u52A0\
+  \u7B97\u5024\u3092\u3082\u3064\u64CD\u4F5C\u306E\u6700\u5C0F\u5B9F\u884C\u56DE\u6570"
 ---
 
-ステージごとに 1 星・2 星クリアの現在星数しきい値がある。2 星は直接クリアでき、各ステージから得る星は合計 2 まで。 全ステージで 2 星にする最少プレイ回数と順番を求める。
+各対象に現在の合計値が満たすべき 1 段階目・2 段階目の下限がある。直接 2 段階目を実行してよく、その対象で初めて得た増分と残りの増分を合わせて対象ごとに合計 2 を得る。 全対象を 2 段階目まで実行する最少回数と順序を求める。
 
 ## API
 

@@ -57,9 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AllLampSubsetIllumination.hpp
 layout: document
-title: "\u30E9\u30F3\u30D7\u914D\u7F6E\u306E\u5168\u3066\u306E\u90E8\u5206\u96C6\u5408\
-  \u306B\u3064\u3044\u3066\u7167\u3089\u3055\u308C\u308B\u5E8A\u6570\u3092\u5408\u8A08\
-  \u3059\u308B"
+title: "\u5168\u59CB\u70B9\u90E8\u5206\u96C6\u5408\u306B\u5BFE\u3059\u308B\u56DB\u65B9\
+  \u5411\u53EF\u8996\u30BB\u30EB\u548C\uFF08\u906E\u853D\u3042\u308A\uFF09"
 ---
 
 壁に遮られるまで上下左右を照らすランプを、任意の床の部分集合に置く。全ての配置について照らされる床数の合計を指定法で求める。

@@ -129,11 +129,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StockedPricedIntervalSteps.hpp
 layout: document
-title: "\u5728\u5EAB\u3068\u4FA1\u683C\u306E\u3042\u308B\u533A\u9593 \xB11 \u64CD\u4F5C\
-  \u3092\u8CFC\u5165\u3059\u308B"
+title: "\u4F7F\u7528\u56DE\u6570\u4E0A\u9650\u3068\u8CBB\u7528\u4ED8\u304D\u6307\u5B9A\
+  \u533A\u9593 \xB11 \u306E\u6700\u5C0F\u5909\u63DB\u8CBB\u7528"
 ---
 
-各道具の区間、固定方向、在庫、単価が与えられる。区間への単位加減算で指定列にする。 最小費用と道具別の使用回数。
+各操作について区間、+1 または −1 の方向、使用回数上限、費用が与えられる。区間の全値への単位加減算で目標列を作る最小費用を求める。 最小費用と道具別の使用回数。
 
 ## API
 

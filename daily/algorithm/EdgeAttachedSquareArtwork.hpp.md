@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EdgeAttachedSquareArtwork.hpp
 layout: document
-title: "\u6307\u5B9A\u30BF\u30A4\u30EB\u306E\u96A3\u306B\u9806\u756A\u306B\u63A5\u7740\
-  \u3057\u3066\u5916\u67A0\u3068\u91CD\u306A\u308A\u3092\u8ABF\u3079\u308B"
+title: "\u683C\u5B50\u6B63\u65B9\u5F62\u306E\u8FBA\u63A5\u7D9A\u306B\u3088\u308B\u5EA7\
+  \u6A19\u914D\u7F6E\u3068\u5916\u63A5\u77E9\u5F62\u30FB\u91CD\u8907\u5224\u5B9A"
 ---
 
 最初の単位タイルを原点に置く。各追加タイルを、以前に置いた任意の一枚の指定辺に接着する。全座標・外枠を求め、同じ位置を使う指示を検出する。

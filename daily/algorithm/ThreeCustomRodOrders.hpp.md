@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeCustomRodOrders.hpp
 layout: document
-title: "\u68D2\u3092\u3064\u306A\u304E\u9577\u3055\u3092\u8ABF\u7BC0\u3057\u3001\u6307\
-  \u5B9A\u3055\u308C\u305F\u4E09\u672C\u3092\u6700\u5C0F\u8CBB\u7528\u3067\u4F5C\u308B"
+title: "\u4E09\u3064\u306E\u76EE\u6A19\u548C\u3078\u306E\u90E8\u5206\u96C6\u5408\u5206\
+  \u5272\u3068\u7D50\u5408\u30FB\u5DEE\u5206\u8CBB\u7528\u306E\u6700\u5C0F\u5316"
 ---
 
 各材料棒は三注文のいずれかに一度使うか捨てられる。一注文に複数本を接合するたび定額費用がかかり、合計長は単位費用で伸縮できる。各注文に材料が少なくとも一本必要。 最少費用と材料別の割り当てを返す。

@@ -240,7 +240,7 @@ data:
   - verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
 documentation_of: fast/math/modint998.hpp
 layout: document
-title: modint998
+title: "\u56FA\u5B9A modint\uFF08mod 998244353\u30FBMontgomery \u8868\u73FE\uFF09"
 ---
 
 ## 概要

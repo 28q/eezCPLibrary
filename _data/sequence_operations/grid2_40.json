@@ -2,7 +2,7 @@
   {
     "id": "two-color-knight-hole",
     "family": "grid",
-    "title": "二色のナイトと空き一マスの5×5盤を十手以内に移す",
+    "title": "1 空きセルの 5×5 格子における二値ナイト移動の制限深さ到達性",
     "problem": "5×5盤に二色のナイトを12個ずつと空き一マスを置く。空きへ通常のナイト跳躍を繰り返して指定の目標盤に移す最小手数を、上限十手以内で求める。",
     "result": "最小手数。上限内に解なしなら nullopt（永久に不可能とは断定しない）。",
     "path": "daily/algorithm/TwoColorKnightHole.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "color-wheel-monocycle",
     "family": "grid",
-    "title": "前進ごとに接地色が変わる一輪車を指定色でゴールさせる",
+    "title": "移動回数の剰余に制約がある向き付き格子最短路",
     "problem": "壁付き格子で一輪車の向きと車輪の接地色を与える。左右へその場で90度回転するか前進し、前進だけが色を循環させる。終点へ要求色で着く最短時間を求める。",
     "result": "最短時間、到達できなければ nullopt。",
     "path": "daily/algorithm/ColorWheelMonocycle.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "equal-connected-districts",
     "family": "grid",
-    "title": "等面積分割の色ごとの面積と連結成分数を検算する",
+    "title": "ラベルごとの等面積かつ連結な格子分割の検証",
     "problem": "各セルに地区番号が付いた格子を与える。指定数の全地区が同じ面積を持ち、それぞれ四近傍で連結か検査し、不正な地区を特定する。",
     "result": "各地区のセル数・成分数、全条件の成否。",
     "path": "daily/algorithm/EqualConnectedDistricts.hpp",
@@ -54,8 +54,8 @@
   {
     "id": "cyclic-dominance-rounds",
     "family": "grid",
-    "title": "循環する優先順位で隣のセルを同時に取り込む盤面を求める",
-    "problem": "K色の格子で各ラウンドに色iが四近傍の色(i+1) mod Kを塗り替える。全セルの判定はラウンド開始時の盤面を使う。指定回数後の盤面を返す。",
+    "title": "K 値の循環優越関係による四近傍同時置換の反復",
+    "problem": "K 種類のセル値を持つ格子で、値 $i$ は四近傍の値 $(i+1)\\bmod K$ を置換する。全セルの判定は更新前の盤面を使う。指定回数適用した盤面を求める。",
     "result": "最終盤と、最初から安定するまでに実際に適用した更新回数（指定回数が上限）。",
     "path": "daily/algorithm/CyclicDominanceRounds.hpp",
     "aliases": [
@@ -67,7 +67,7 @@
   {
     "id": "right-wall-visit-profile",
     "family": "grid",
-    "title": "右手で壁をたどって出発セルに戻るまでの訪問回数を求める",
+    "title": "右手法による格子閉路のセル別訪問回数",
     "problem": "壁を1、通路を0とする迷路で、右・直進・左・後退の優先順で行ける方を選ぶ。初めて開始セルに帰るまでの各セルへの進入回数を集計し、孤立・帰還・別の周期を区別する。",
     "result": "進入数の行列と終了理由。帰還なら最後の開始セル進入も1回。",
     "path": "daily/algorithm/RightWallVisitProfile.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "edge-warning-explorers",
     "family": "grid",
-    "title": "転落位置に印を残す探査駒の命令列を順に実行する",
+    "title": "格子外遷移が発生した位置を保存する複数移動命令の実行",
     "problem": "有限長方形格子上で各駒の開始位置・向き・左右回転/前進列を順に与える。境界から落ちた駒は消え、その地点からの以降の盤外前進は方向によらず無効になる。各駒の最終位置と落下を求める。",
     "result": "各駒の最後の盤内セル、向き、落下フラグ。",
     "path": "daily/algorithm/EdgeWarningExplorers.hpp",

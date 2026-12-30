@@ -3,12 +3,13 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/ClippedLightsOutLine.hpp
-    title: "\u4E2D\u592E\u3068\u4E21\u96A3\u306E\u6D88\u706F\uFF1A\u6545\u969C\u30B9\
-      \u30A4\u30C3\u30C1\u3068\u4FA1\u683C"
+    title: "\u4E2D\u5FC3\u3068\u4E21\u96A3\u306E\u30D3\u30C3\u30C8\u53CD\u8EE2\u306B\
+      \u3088\u308B\u6700\u5C0F\u8CBB\u7528\u5909\u63DB\uFF08\u7981\u6B62\u6DFB\u5B57\
+      \u3042\u308A\uFF09"
   - icon: ':warning:'
     path: daily/algorithm/DictionarySetOneCover.hpp
-    title: "\u6307\u5B9A\u533A\u9593\u3092\u8CB7\u3063\u3066\u5FC5\u8981\u306A\u30D3\
-      \u30C3\u30C8\u3060\u3051\u3092\u7ACB\u3066\u308B"
+    title: "\u8CBB\u7528\u4ED8\u304D\u6307\u5B9A\u533A\u9593\u306E\u4E00\u62EC\u4EE3\
+      \u51651\u306B\u3088\u308B\u4E8C\u5024\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/DyadicIntervalFlipCost.hpp
     title: "\u4E8C\u5206\u533A\u9593\u3060\u3051\u3092\u53CD\u8EE2\u3059\u308B\u6700\
@@ -18,24 +19,24 @@ data:
     title: "\u5DE6\u304C 1 \u306E\u4F4D\u7F6E\u3060\u3051\u70B9\u53CD\u8EE2\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/EqualBitPairFlipDistance.hpp
-    title: "\u96A3\u308A\u5408\u3046\u540C\u8272\u306E 2 \u30D3\u30C3\u30C8\u3092\u53CD\
-      \u8EE2\u3059\u308B"
+    title: "\u96A3\u63A5\u3059\u308B 00\u219411 \u306E\u7F6E\u63DB\u306B\u3088\u308B\
+      \u4E8C\u5024\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/FenceHorizontalVerticalStrokes.hpp
-    title: "\u6A2A\u4E00\u6BB5\u3068\u7E26\u4E00\u5217\u306E\u4E8C\u7A2E\u985E\u3067\
-      \u67F5\u3092\u5857\u308B"
+    title: "\u533A\u9593\u52A0\u7B971\u3068\u4E00\u70B9\u306E\u76EE\u6A19\u5024\u4EE3\
+      \u5165\u306B\u3088\u308B\u6700\u5C0F\u5909\u63DB\u56DE\u6570"
   - icon: ':warning:'
     path: daily/algorithm/OrderedPointRepainting.hpp
-    title: "\u6C7A\u307E\u3063\u305F\u9806\u306E\u8272\u3067\u70B9\u3092\u5857\u308A\
-      \u76F4\u3059"
+    title: "\u6307\u5B9A\u5024\u5217\u3092\u9806\u306B\u4E00\u70B9\u4EE3\u5165\u3059\
+      \u308B\u76EE\u6A19\u5217\u3078\u306E\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/StartAnchoredUnitIntervals.hpp
     title: "\u958B\u59CB\u4F4D\u7F6E\u3054\u3068\u306B\u7D42\u70B9\u304C\u6C7A\u307E\
       \u3063\u305F\u533A\u9593\u52A0\u7B97"
   - icon: ':warning:'
     path: daily/algorithm/TwoEndedLiteralPainting.hpp
-    title: "\u63A5\u982D\u8F9E\u30FB\u63A5\u5C3E\u8F9E\u3092\u5358\u8272\u3067\u5857\
-      \u308A\u76F4\u3059"
+    title: "\u63A5\u982D\u8F9E\u307E\u305F\u306F\u63A5\u5C3E\u8F9E\u306E\u4E00\u62EC\
+      \u4EE3\u5165\u306B\u3088\u308B\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/TwoEndedUnitIncrement.hpp
     title: "\u63A5\u982D\u8F9E\u307E\u305F\u306F\u63A5\u5C3E\u8F9E\u306B 1 \u52A0\u7B97\

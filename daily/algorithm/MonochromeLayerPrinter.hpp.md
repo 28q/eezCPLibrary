@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonochromeLayerPrinter.hpp
 layout: document
-title: "\u5404\u8272\u4E00\u5EA6\u306E\u9577\u65B9\u5F62\u5370\u5237\u3092\u5FA9\u5143\
-  \u3059\u308B"
+title: "\u8272\u5225\u4E00\u5EA6\u306E\u9577\u65B9\u5F62\u4E0A\u66F8\u304D\u306B\u3088\
+  \u308B\u76EE\u6A19\u884C\u5217\u306E\u69CB\u6210"
 ---
 
 空白盤面と非負整数の目標盤面 $Q$ に対し、正の各色を高々一度、単色の長方形として重ね塗りして $Q$ を作れるかを判定する。$0$ は塗れない空白。

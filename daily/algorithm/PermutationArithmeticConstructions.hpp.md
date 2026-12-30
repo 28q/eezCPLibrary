@@ -106,8 +106,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationArithmeticConstructions.hpp
 layout: document
-title: "\u7B97\u8853\u8FF0\u8A9E\u4ED8\u304D\u7F6E\u63DB\u30FB\u7A93\u76EE\u7684\u69CB\
-  \u6210\u30FB\u5186\u74B0\u516C\u958B\u9077\u79FB"
+title: "\u7D20\u6570\u30FBGCD\u30FB\u96A3\u63A5\u5024\u30FB\u56FA\u5B9A\u9577\u533A\
+  \u9593\u306E\u6761\u4EF6\u4ED8\u304D\u9806\u5217\u69CB\u6210"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・通常の置換は $0$ 始まり。算術述語 API では明記された値開始番号に従う。区間は半開区間。操作規則を以下から選ぶ。
@@ -157,7 +157,7 @@ N≥5なら偶数を並べて4で終え、5から奇数群を続ける。同偶�
 
 <a id="balanced-directional-typewriter-resets-permutation"></a>
 
-## 昇順書込みの左右カーソルリセット数を等しくする置換
+## 各値を昇順に配置する左右の走査回数が等しい順列の構成
 
 空列の位置を左端（または右端）から移動するカーソルで指定し、小さい値から未記入位置へ書く。逆方向へ移動するには初期端へリセットが必要。左右方式の最少リセット数が同じとなる置換を求める。
 
@@ -217,9 +217,9 @@ K=1なら最大値2Nが強制。K≥2では値Nを含む窓から下界N+1を得
 
 <a id="construct-permutation-step-lengths-from-circular-leader-walk"></a>
 
-## 円環のリーダー遷移列に整合する各位置一意歩数
+## 円環上の遷移列から移動距離が順列となる割当を復元
 
-円環N位置について公開された連続リーダー位置列Lが与えられる。現在位置iから時計回りにS_i進む操作でLを再現するよう、歩数Sが1,…,Nの置換となる割当を求める。
+円環 N 位置の連続訪問位置列 L に対し、位置 i から時計回りに S[i] 進むと L を再現でき、S が 1,…,N の順列となる割当を求める。
 
 `circular_leader_walk_step_permutation(n,leaders)`：値1始まりの歩数置換または nullopt。位置列は0始まり。
 
@@ -227,7 +227,7 @@ K=1なら最大値2Nが強制。K≥2では値Nを含む窓から下界N+1を得
 
 <a id="maximum-distinct-differences-by-permutation-assignment"></a>
 
-## 値差が全て異なる置換ラベル割当
+## 差 A[i]−P[i] の異値数を最大化する順列
 
 任意整数列Aに対し、1,…,Nの置換Bを割り当てて差 $A_i-B_i$ の相異なる値の個数を最大化する。
 

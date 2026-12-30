@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WildcardColorPairs.hpp
 layout: document
-title: "\u7121\u8272\u306E\u54C1\u3092\u542B\u3080\u5DE6\u53F3\u4E8C\u888B\u304B\u3089\
-  \u6700\u5927\u6570\u306E\u540C\u8272\u30DA\u30A2\u3092\u4F5C\u308B"
+title: "\u4EFB\u610F\u30E9\u30D9\u30EB\u306B\u4E00\u81F4\u3059\u308B\u8981\u7D20\u3092\
+  \u542B\u3080\u4E8C\u96C6\u5408\u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0"
 ---
 
 左と右から一品ずつ使う。通常は同じ色だけ組めるが、無色の品はどの色・無色ともペアにできる。各品は一度しか使えない。 作れる最大個数のペアを元添字で返す。

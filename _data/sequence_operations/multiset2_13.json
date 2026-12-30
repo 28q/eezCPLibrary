@@ -2,7 +2,7 @@
   {
     "id": "bag-first-genre-reward-shopping",
     "family": "multiset",
-    "title": "各ジャンルの初購入に加点がある買い物の満足度を最大にする",
+    "title": "ラベル別初回ボーナス付き 0/1 ナップサック",
     "problem": "商品には価格、満足度、ジャンルがあり、予算内で各商品を1回まで買える。購入した各ジャンルについて一度ずつ共通ボーナス $K$ を得る。",
     "result": "得られる最大満足度を求める",
     "path": "daily/algorithm/FirstGenreShoppingReward.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-public-lower-card-exchange",
     "family": "multiset",
-    "title": "小さい場札を任意に拾える捨て札ゲームの勝者を判定する",
+    "title": "手元集合・共有集合間の値減少交換ゲームの勝敗",
     "problem": "二人の手札と共通の場札はすべて公開されている。手番では手札を一枚場に捨て、もともと場にあったそれより小さい札を任意で一枚取る。",
     "result": "空の手札で手番を迎えた方が負けるとき、先手が必勝かを返す",
     "path": "daily/algorithm/PublicLowerCardExchange.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-two-machine-stage-quota",
     "family": "multiset",
-    "title": "各工程に二機種から設備を買い、最も遅い工程の能力を最大化する",
+    "title": "予算内で各群の選択能力和の最小値を最大化（二種類ずつ選択可）",
     "problem": "各工程には能力と価格の違う二機種の設備があり、いずれも何台でも導入できる。工程の能力はその工程に買った設備能力の和。",
     "result": "全工程を通す共通処理能力の予算内での最大値を求める",
     "path": "daily/algorithm/TwoMachineStageQuota.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-optimal-division-service",
     "family": "multiset",
-    "title": "決まった数で割る方法とダイスで割る方法から期待支払額を最小にする",
+    "title": "定数除算または一様確率除算で 0 に至る最小期待費用",
     "problem": "残数 $n$ に対し、料金 $X$ で $A$ による床除算、または料金 $Y$ で一様六面ダイスの出目による床除算ができる。",
     "result": "残数を0にするまでの最小期待支払額を求める",
     "path": "daily/algorithm/OptimalDivisionServices.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-destructive-color-box-unions",
     "family": "multiset",
-    "title": "箱の全品を別箱に移して移動先の色数を答える",
+    "title": "多重集合間の破壊的マージと異なる値の個数",
     "problem": "各箱には初め一個ずつ色付きの品がある。操作は箱 $a$ の全商品を箱 $b$ に移し、元の箱を空にする。",
     "result": "各移動直後の移動先の異なる色数を求める",
     "path": "daily/algorithm/DestructiveColorBoxUnions.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-die-product-hit-chance",
     "family": "multiset",
-    "title": "出目を順に掛けて初めて目標以上になった値が目標自身である確率を求める",
+    "title": "独立一様整数の累積積が初めて N 以上になり N と一致する確率",
     "problem": "積を1から始め、目標 $n$ 以上になるまで一様六面ダイスの出目を掛ける。",
     "result": "停止時の積がちょうど $n$ である確率を法998244353で返す",
     "path": "daily/algorithm/DieProductHitChance.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-finite-reroll-stop-value",
     "family": "multiset",
-    "title": "残りの振り直しを失う代わりに出目を確定できるゲームの最適期待得点を求める",
+    "title": "回数制限付き一様分布の最適停止期待値",
     "problem": "同じ確率で選ばれる面得点の列と、ダイスを振れる最大回数がある。各回の出目を見て確定するか、捨ててもう一度振るか選ぶ。最後の出目は確定させる。",
     "result": "最適な停止方針の期待得点と、残り回数ごとの継続価値を返す",
     "path": "daily/algorithm/FiniteRerollStoppingValue.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "bag-campaign-speaker-swings",
     "family": "multiset",
-    "title": "訪問地の支持票を移して新規票も加え、過半差を逆転する最少訪問数を求める",
+    "title": "要素選択で二群の総和差を厳密に反転する最少個数",
     "problem": "各地域 $i$ は初め相手に $A_i$ 票を与える。訪問するとそれらが自分に移り、さらに自分に $B_i$ 票入る。",
     "result": "自分の得票を相手より厳密に多くする最少訪問数の訪問先を返す",
     "path": "daily/algorithm/CampaignSpeakerSwings.hpp",
@@ -133,9 +133,9 @@
   {
     "id": "bag-swiss-gesture-tournament",
     "family": "multiset",
-    "title": "各ラウンド直前の順位順に二人ずつ対戦させて最終順位を求める",
-    "problem": "偶数人の各ラウンドのじゃんけんの手が与えられる。隣接順位同士で対戦し、勝者に1点、引き分けは双方0点。次の順位は勝数降順、同点は元番号昇順。",
-    "result": "最終の順位順に元番号と勝数を返す",
+    "title": "3 値の勝敗関係と順位隣接ペアによる反復順位更新",
+    "problem": "偶数個の要素について、各反復時の 3 値ラベルが与えられる。順位で隣接する二要素を組にし、循環的勝敗関係で勝者へ 1 加算する。順位は得点降順、同点は元添字昇順。",
+    "result": "反復終了後の順位と得点を返す。",
     "path": "daily/algorithm/SwissGestureTournament.hpp",
     "aliases": [
       "ABC222C",

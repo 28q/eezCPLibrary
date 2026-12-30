@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RangeMinCollapseOutcomes.hpp
 layout: document
-title: "\u533A\u9593\u3092\u6700\u5C0F\u5024\u4E00\u500B\u3078\u6F70\u3057\u3066\u5F97\
-  \u3089\u308C\u308B\u7570\u306A\u308B\u5217\u3092\u6570\u3048\u308B"
+title: "\u533A\u9593\u3092\u6700\u5C0F\u50241\u9805\u306B\u7E2E\u7D04\u3057\u3066\u5F97\
+  \u3089\u308C\u308B\u76F8\u7570\u306A\u308B\u5217\u306E\u500B\u6570"
 ---
 
 相異なる整数列の連続区間を、その最小値一個に置き換えられる。何回でも行って得られる相異なる列の個数を所定の法で求める。

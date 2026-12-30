@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IslandDisconnectPlan.hpp
 layout: document
-title: "\u5CF6\u304C\u4E00\u500B\u3067\u306A\u304F\u306A\u308B\u6700\u5C11\u524A\u9664\
-  \u30BB\u30EB\u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u5024\u30BB\u30EB\u96C6\u5408\u306E\u56DB\u9023\u7D50\u6210\u5206\u6570\
+  \u30921\u4EE5\u5916\u306B\u3059\u308B\u6700\u5C11\u9802\u70B9\u524A\u9664"
 ---
 
 四近傍の二値盤面に対し、陸を一セルずつ海に変え、島の数を一以外（零を含む）にする最少の削除集合を求める。

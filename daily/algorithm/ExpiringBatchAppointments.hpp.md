@@ -54,8 +54,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExpiringBatchAppointments.hpp
 layout: document
-title: "\u958B\u5C01\u5F8C\u306E\u671F\u9650\u3068\u5F85\u3061\u6642\u9593\u3092\u5B88\
-  \u308B\u6700\u5C11\u30D0\u30C3\u30C1"
+title: "\u6307\u5B9A\u6642\u523B\u306E\u5217\u3092\u6700\u5927\u5F85\u3061\u6642\u9593\
+  \u30FB\u6709\u52B9\u671F\u9593\u30FB\u500B\u6570\u5236\u9650\u3067\u5206\u5272\u3059\
+  \u308B\u6700\u5C0F\u7FA4\u6570"
 ---
 
 到着時刻の昇順列がある。各人は到着後 $W$ まで待て、一バッチは開封後 $D$ まで、最大 $K$ 人に利用できる。全員を処理する最少のバッチ数を求める。

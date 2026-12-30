@@ -57,11 +57,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RemainingRankPurchaseCost.hpp
 layout: document
-title: "\u6B8B\u3063\u305F\u54C1\u306E\u9806\u4F4D\u3067\u52A0\u7B97\u3055\u308C\u308B\
-  \u8CBB\u7528\u306E\u3082\u3068\u3067\u5FC5\u9808\u54C1\u3092\u96C6\u3081\u308B"
+title: "\u6B8B\u5B58\u5217\u5185\u9806\u4F4D\u306B\u3088\u308B\u8FFD\u52A0\u8CBB\u7528\
+  \u3067\u6307\u5B9A\u6DFB\u5B57\u96C6\u5408\u3092\u524A\u9664\u3059\u308B\u6700\u5C0F\
+  \u8CBB\u7528"
 ---
 
-品の列、品ごとの基本価格、残っている品の中での順位ごとの追加費用が与えられる。任意の順番で買い、必須添字をすべて取得する最少総額を求める。
+各位置の基本費用と残存列内の順位別追加費用が与えられる。任意順に一点ずつ削除し、指定添字の全てを削除する最小総費用を求める。
 
 ## API
 

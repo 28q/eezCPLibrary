@@ -88,10 +88,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SaturatingAdjacentAbsorption.hpp
 layout: document
-title: "\u96A3\u63A5\u4E8C\u8981\u7D20\u306E\u98FD\u548C\u6E1B\u7B97\u5438\u53CE"
+title: "\u96A3\u63A5\u3059\u308B (x,y) \u306E max(0,x\u2212y) \u307E\u305F\u306F max(0,y\u2212\
+  x) \u3078\u306E\u7E2E\u7D04"
 ---
 
-隣接するどちらかが他方を吸収して非負の差だけを残す操作で、指定した列を作る。 到達判定と元区間に対する吸収手順。
+隣接する非負整数 x,y を max(0,x−y) または max(0,y−x) の1要素へ縮約する操作を繰り返し、目標列にできるか判定する。 到達判定と元区間に対する吸収手順。
 
 ## API
 

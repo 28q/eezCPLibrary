@@ -2,7 +2,7 @@
   {
     "id": "editable-histogram-stroke-cost",
     "family": "range",
-    "title": "高さ変更を K 列まで許してヒストグラムの横塗り回数を最小化する",
+    "title": "高々 K 項変更後のヒストグラム水平連結成分数の最小化",
     "problem": "非負整数の高さ列が与えられる。高々 $K$ 本を任意の非負高さに変更した後、完成図形内の同じ行の連続マスを一回ずつ塗るときの最少回数を求める。",
     "result": "変更後の高さ列を列挙せず、必要な横ストローク数を返す。",
     "path": "daily/algorithm/EditableHistogramStrokeCost.hpp",
@@ -54,8 +54,8 @@
   {
     "id": "half-threshold-removal-rounds",
     "family": "range",
-    "title": "個別に先取りして最大値の半分超を消すラウンド数を減らす",
-    "problem": "正の高さの列からまず高々 $K$ 本を個別に抜く。次に残存最大高 $H$ の半分より高いものを一括で抜く。ラウンド数を最小にし、その範囲で個別除去数も最小にする。",
+    "title": "高々 K 点の事前削除後に最大値の半分を超える項を一斉削除する最小回数",
+    "problem": "正整数列からまず高々 K 個を個別に削除する。次に残存最大値 H の半分より大きい項を一斉に削除する操作を空列になるまで繰り返す。一斉削除回数を最小化し、同率なら事前削除数を最小化する。",
     "result": "{ラウンド数,個別除去数} の辞書式最小値を返す。",
     "path": "daily/algorithm/HalfThresholdRemovalRounds.hpp",
     "aliases": [

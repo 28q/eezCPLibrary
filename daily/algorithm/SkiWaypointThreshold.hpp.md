@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SkiWaypointThreshold.hpp
 layout: document
-title: "\u5168\u30A6\u30A7\u30A4\u30DD\u30A4\u30F3\u30C8\u3092\u5F80\u6765\u3067\u304D\
-  \u308B\u6700\u5C0F\u306E\u9AD8\u4F4E\u5DEE\u5236\u9650"
+title: "\u6307\u5B9A\u9802\u70B9\u96C6\u5408\u3092\u9023\u7D50\u3059\u308B\u96A3\u63A5\
+  \u7D76\u5BFE\u5DEE\u306E\u6700\u5C0F\u95BE\u5024"
 ---
 
 標高盤と複数の必須地点に対し、高低差が D 以下の隣接セルだけを移動してすべての必須地点を往来できるような最小 D を求める。

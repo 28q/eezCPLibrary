@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BudgetPrefixRecordGifts.hpp
 layout: document
-title: "\u914D\u5E03\u4E88\u7B97\u3068\u500B\u5225\u4E0A\u9650\u3092\u5B88\u308A\u3001\
-  \u5404\u6642\u70B9\u306E\u6700\u9AD8\u914D\u5E03\u6570\u306E\u7DCF\u548C\u3092\u6700\
-  \u5927\u5316\u3059\u308B"
+title: "\u500B\u5225\u4E0A\u9650\u30FB\u7DCF\u548C\u4E0A\u9650\u4ED8\u304D\u306E\u5168\
+  \u63A5\u982D\u8F9E\u6700\u5927\u5024\u306E\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 順に届く荷の個別上限と総予算 $K$ を与える。各位置に非負整数を配る。 全接頭辞での最大配布数の合計を最大化した値を返す。

@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SparseExitCircularJourneys.hpp
 layout: document
-title: "\u5C11\u6570\u306E\u8FFD\u52A0\u51FA\u53E3\u3092\u6301\u3064\u9806\u65B9\u5411\
-  \u74B0\u72B6\u7DDA\u306E\u6307\u5B9A\u624B\u6570\u306E\u65C5\u7A0B\u6570"
+title: "\u6709\u5411\u5186\u74B0\u3068\u758E\u306A\u8FFD\u52A0\u8FBA\u306E K \u6B69\
+  \u306E\u6B69\u9053\u6570"
 ---
 
 ## 問題

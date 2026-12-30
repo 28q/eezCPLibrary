@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PostmanAltitudeBand.hpp
 layout: document
-title: "\u51FA\u767A\u70B9\u304B\u3089\u5168\u5BB6\u3092\u8A2A\u554F\u3067\u304D\u308B\
-  \u6700\u3082\u72ED\u3044\u6A19\u9AD8\u5E2F\u3092\u6C42\u3081\u308B"
+title: "\u6A19\u9AD8\u7BC4\u56F2\u3092\u5236\u9650\u3057\u305F\u9023\u7D50\u6027\u306E\
+  \u6700\u5C0F\u5024\u5E45"
 ---
 
 標高盤・出発点・家の集合に対し、縦横斜めに隣り合うセルを歩いて全家を訪問する。経路上の最高標高と最低標高の差を最小化する。

@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DisplayGiftOrCash.hpp
 layout: document
-title: "\u5404\u4EBA\u306B\u9650\u5B9A\u54C1\u304B\u5E0C\u671B\u984D\u306E\u73FE\u91D1\
-  \u3092\u8D08\u308A\u7DCF\u652F\u51FA\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u5404\u8981\u7D20\u306E\u6DFB\u5B57\u4E0A\u9650\u4ED8\u304D\u4E00\u5BFE\u4E00\
+  \u5272\u5F53\u3068\u500B\u5225\u306E\u4EE3\u66FF\u8CBB\u7528\u306E\u6700\u5C0F\u5316"
 ---
 
 商品価格は番号順に非減少で、各実物の在庫は 1 個。希望番号 $k_i$ の人には番号 $j\le k_i$ の未使用品を買うか、$k_i$ 番商品の価格と同額の現金を渡せる。 全員に贈る最少支出と商品・現金の内訳を求める。

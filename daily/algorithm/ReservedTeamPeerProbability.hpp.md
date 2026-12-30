@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReservedTeamPeerProbability.hpp
 layout: document
-title: "\u4E00\u4EBA\u3092\u78BA\u4FDD\u3057\u305F\u30C1\u30FC\u30E0\u306B\u540C\u3058\
-  \u6240\u5C5E\u306E\u4EF2\u9593\u304C\u5165\u308B\u78BA\u7387\u3092\u6C42\u3081\u308B"
+title: "\u4E00\u8981\u7D20\u3092\u56FA\u5B9A\u3057\u305F\u975E\u5FA9\u5143\u62BD\u51FA\
+  \u3067\u540C\u30E9\u30D9\u30EB\u306E\u5225\u8981\u7D20\u3092\u542B\u3080\u78BA\u7387"
 ---
 
 指定の一人を確定し、残りは全員から一様に非復元抽出する。所属先別の人数と選抜人数を与える。 同所属の他の人を少なくとも一人選ぶ確率を返す。チームが組めなければ解なし。

@@ -72,9 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AbsentBidderAuction.hpp
 layout: document
-title: "\u4E00\u90E8\u306E\u5165\u672D\u8005\u3092\u4E00\u6642\u7684\u306B\u9664\u3044\
-  \u305F\u7AF6\u58F2\u3067\u3001\u843D\u672D\u8005\u3068\u5B9F\u969B\u306E\u843D\u672D\
-  \u984D\u3092\u6C42\u3081\u308B"
+title: "\u9664\u5916\u8981\u7D20\u96C6\u5408\u4ED8\u304D\u306E\u6700\u4E0A\u4F4D\u30FB\
+  \u6B21\u70B9\u306B\u57FA\u3065\u304F\u7AF6\u58F2\u984D\u30AF\u30A8\u30EA"
 ---
 
 金額が厳密に増加する入札履歴を前処理する。各質問では指定した入札者を除き、同一者が連続する入札はその最初だけを採用する。 各質問で最後に採用される入札者とその金額を返す。参加者がいなければ解なし。

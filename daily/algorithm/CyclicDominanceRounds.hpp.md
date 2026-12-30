@@ -55,11 +55,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicDominanceRounds.hpp
 layout: document
-title: "\u5FAA\u74B0\u3059\u308B\u512A\u5148\u9806\u4F4D\u3067\u96A3\u306E\u30BB\u30EB\
-  \u3092\u540C\u6642\u306B\u53D6\u308A\u8FBC\u3080\u76E4\u9762\u3092\u6C42\u3081\u308B"
+title: "K \u5024\u306E\u5FAA\u74B0\u512A\u8D8A\u95A2\u4FC2\u306B\u3088\u308B\u56DB\
+  \u8FD1\u508D\u540C\u6642\u7F6E\u63DB\u306E\u53CD\u5FA9"
 ---
 
-K色の格子で各ラウンドに色iが四近傍の色(i+1) mod Kを塗り替える。全セルの判定はラウンド開始時の盤面を使う。指定回数後の盤面を返す。
+K 種類のセル値を持つ格子で、値 $i$ は四近傍の値 $(i+1)\bmod K$ を置換する。全セルの判定は更新前の盤面を使う。指定回数適用した盤面を求める。
 
 ## API
 

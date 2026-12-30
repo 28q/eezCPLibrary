@@ -64,8 +64,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ClusteredCutEntryCosts.hpp
 layout: document
-title: "\u5207\u308C\u76EE\u306E\u5E83\u304C\u308A\u3092\u5236\u9650\u3057\u3066\u533A\
-  \u9593\u5148\u982D\u5024\u306E\u7DCF\u548C\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u5148\u982D\u4EE5\u5916\u306E\u5207\u65AD\u4F4D\u7F6E\u306E\u5E45\u5236\u9650\
+  \u4ED8\u304D K \u5206\u5272\u306E\u533A\u9593\u5148\u982D\u5024\u548C\u6700\u5C0F\
+  \u5316"
 ---
 
 整数列を $K$ 個の非空区間に分け、その先頭値を足す。最初の区間以外の開始位置の最大差が $D$ 以下となる最小値を求める。

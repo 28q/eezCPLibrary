@@ -2,7 +2,7 @@
   {
     "id": "irregular-keypad-stroke",
     "family": "grid",
-    "title": "穴のあるキーパッドで方向列の各行末に指すキーを読む",
+    "title": "不規則格子の方向指定移動と各命令列後のラベル列",
     "problem": "文字キーと空所を持つ盤、始点、方向列のリストに対し、上下左右の移動を順に行い、各列の終了時の文字を求める。盤外または空所へ向かう一歩は無視する。",
     "result": "各ストロークの末端座標と文字列。",
     "path": "daily/algorithm/IrregularKeypadStroke.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "pixel-panel-commands",
     "family": "grid",
-    "title": "点灯矩形と行・列スクロールを受ける表示盤を更新する",
+    "title": "矩形一括設定と行・列循環シフトによる二値行列更新",
     "problem": "初めは消灯した表示盤に対し、左上矩形の点灯、指定行の右回転、指定列の下回転を順番に適用し、表示と点灯数を得る。",
     "result": "操作後の全点灯マスクと点灯数。",
     "path": "daily/algorithm/PixelPanelCommands.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "turning-tube-letter-trace",
     "family": "grid",
-    "title": "交差では直進し曲がり印でだけ折れる線路図の文字を読む",
+    "title": "直進・曲がり角の経路上のラベル列の取得",
     "problem": "空白・線・英大文字・曲がり印+の盤を上辺の入口から下向きに辿る。通常は直進し、+で左右にあるただ一つの線へ曲がる。通過する文字とセル数を求める。",
     "result": "読み取る文字と歩数。入口なし・曖昧な分岐・循環は nullopt。",
     "path": "daily/algorithm/TurningTubeLetterTrace.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "dihedral-patch-enlargement",
     "family": "grid",
-    "title": "回転・鏡映を同一視する2×2・3×3タイル置換で絵を拡大する",
+    "title": "二面体群で同一視する部分行列置換による反復拡大",
     "problem": "二値正方形を辺長が偶数なら2×2、そうでなければ3×3に分割する。各小片を回転・鏡映同値な書換表の対応する3×3・4×4絵柄に置き換え、指定回数後の盤を求める。出力タイルは回さずそのまま置く。",
     "result": "全体の拡大画像。表にない小片や分割不能は nullopt。",
     "path": "daily/algorithm/DihedralPatchEnlargement.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "reading-order-rail-collision",
     "family": "grid",
-    "title": "読書順に走るトロッコが最初に衝突するマスと時刻を求める",
+    "title": "順序付き格子上の複数点移動の初回衝突時刻と座標",
     "problem": "レール図のトロッコが上から下・左から右の順で各tickに一歩進む。曲線で向きを変え、交差点では各車が左・直進・右を繰り返す。指定tickまでの最初の同一マス衝突を求める。",
     "result": "衝突マスと1始まりのtick、指定期限までに無ければ nullopt。",
     "path": "daily/algorithm/ReadingOrderRailCollision.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "asteroid-sight-stations",
     "family": "grid",
-    "title": "同一直線上の手前の点だけを見通せる観測地点を探す",
+    "title": "整数点集合から方向ベクトルの種類数を最大化する点を求める",
     "problem": "格子上の複数の点を与える。各点を観測地点としたとき、同じ半直線上の近い点に隠されない他の点の個数を求め、最多を達成する全観測地点を返す。",
     "result": "各地点の視認数と最多地点の入力添字。空の集合も扱う。",
     "path": "daily/algorithm/AsteroidSightStations.hpp",
@@ -93,9 +93,9 @@
   {
     "id": "cascading-flash-raster",
     "family": "grid",
-    "title": "8近傍へ連鎖する発光盤の総発光数と初回同期を求める",
-    "problem": "各セルに0〜9の値を与える。毎ラウンドすべてを1増やし、9を超えたセルがそのラウンドに一度だけ発光して8近傍を1増やす。発光セルを最後に0にする。指定ラウンド後の値、合計発光数、全セル同時発光の初回を求める。",
-    "result": "最終値・総発光数・期限内の初回同期ラウンド（無ければ nullopt）。",
+    "title": "八近傍への連鎖加算・閾値リセットの反復回数と全点同期時刻",
+    "problem": "各セルに0〜9の値を与える。各反復で全セルを1増やし、9を超えたセルはその反復で一度だけ八近傍を1増やす。その反復で閾値を超えたセルを最後に0にする。",
+    "result": "指定回数後の盤面・総リセット数・全セルが同時リセットする最初の反復番号（存在しなければ nullopt）。",
     "path": "daily/algorithm/CascadingFlashRaster.hpp",
     "aliases": [
       "AoC2021D11",
@@ -106,7 +106,7 @@
   {
     "id": "crowding-seat-equilibrium",
     "family": "grid",
-    "title": "周囲の混み具合で一斉に着席・離席する座席盤を安定まで更新する",
+    "title": "近傍占有数に依存する二値同時更新の安定状態",
     "problem": "床・空席・使用中席からなる盤で、周囲8セルに誰もいない空席は埋まり、4席以上埋まった隣接席を持つ使用中席は空く。すべてを同時に更新し、指定回数以内の安定盤を調べる。",
     "result": "最後の盤・使用中席数・更新回数・固定点が確認できたか。上限到達と安定を区別。",
     "path": "daily/algorithm/CrowdingSeatEquilibrium.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "two-phase-torus-traffic",
     "family": "grid",
-    "title": "東行群・南行群が順に一斉移動するトーラス盤の停止時刻を調べる",
+    "title": "東向き・南向きの二段階同時移動トーラス格子の停止時刻",
     "problem": "環状の長方形で、各tickに東行群が移動開始時に空いていた隣セルへ一斉に一歩進み、その後南行群が同じ規則で進む。期限内に全員が動かない初回tickを求める。",
     "result": "期限または停止時の盤と、確認できた最初の不動tick。期限内に停止しなければ nullopt。",
     "path": "daily/algorithm/TwoPhaseTorusTraffic.hpp",

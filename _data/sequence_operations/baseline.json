@@ -2,8 +2,8 @@
   {
     "id": "directional-token-slide",
     "family": "text",
-    "title": "左右に一方向だけ動く駒の最短スライド",
-    "problem": "L は左、R は右にのみ進める盤面 P, Q に対し、空きマスに駒を動かして P から Q に至る最小手数を求める。",
+    "title": "L の左移動・R の右移動による空欄付き文字列の最小変換回数",
+    "problem": "文字 L、R、空欄 _ のいずれかからなる等長の列 P,Q に対し、L は左隣の空欄、R は右隣の空欄とだけ交換できる。P を Q にする最小操作回数を求める。",
     "result": "時間 O(N)、判定・手数のみの追加空間 O(1)。圧縮手順は O(N) 件。",
     "path": "daily/string/DirectionalTokenSlide.hpp",
     "aliases": [
@@ -110,7 +110,7 @@
   {
     "id": "star-swap-plan",
     "family": "perm",
-    "title": "指定した 1 位置を経由する最短交換列（重複可）",
+    "title": "固定添字との交換だけで列を変換する最小回数（重複可）",
     "problem": "列 P, Q と固定した中心 h に対し、h と他の位置の交換で P を Q にする最小手数を求める。",
     "result": "時間 O(N log N)、領域 O(N)。",
     "path": "daily/algorithm/StarSwapPlan.hpp",
@@ -161,7 +161,7 @@
   {
     "id": "global-symbol-replacement-plan",
     "family": "text",
-    "title": "全出現を一斉置換する最短手順",
+    "title": "同一記号の全出現を一括置換する最小列変換回数",
     "problem": "列 P, Q と使用可能な記号に対し、同じ記号の全出現を一斉に別の記号へ変えて一致させる最小手数を求める。",
     "result": "時間 O(N + K)、追加空間 O(K)（K は記号数）。",
     "path": "daily/string/GlobalSymbolReplacementPlan.hpp",
@@ -197,8 +197,8 @@
   {
     "id": "stable-partition-rounds",
     "family": "perm",
-    "title": "安定 k 分割で順列を作る最小ラウンド数",
-    "problem": "区別できる要素の列 P, Q に対し、各要素を k 個の箱に安定に分けて番号順に連結し、P を Q にする最小ラウンド数と箱割当を求める。",
+    "title": "安定 k 分割による順列変換の最小操作回数",
+    "problem": "相異なる要素の列 P, Q に対し、各操作で全要素を k 群に分け、群内の相対順序を保って群番号の昇順に連結する。P を Q にする最小操作回数と各回の群割当を求める。",
     "result": "元添字からの構築 O(N)、一般ラベルから O(N log N)。L ラウンドの圧縮手順 O(N+L)、各回の割当の展開 O(N)。空間 O(N)。",
     "path": "daily/algorithm/StablePartitionRounds.hpp",
     "aliases": [
@@ -274,8 +274,8 @@
   {
     "id": "parallel-swap-rounds",
     "family": "perm",
-    "title": "位置を共有しない swap を同時に行う最小ラウンド数",
-    "problem": "列 P, Q に対し、添字の重ならない任意のペアを同時に交換して P を Q にする最小ラウンド数と、各回の交換対を求める。",
+    "title": "添字の重ならない対の同時交換による列変換の最小回数",
+    "problem": "列 P,Q に対し、添字を共有しない任意の対をいくつか選んで同時に交換する。P を Q にする最小操作回数と各操作の添字対を求める。",
     "result": "元添字の順列は O(N) 時間、重複を許す一般の列は O(N log N) 時間。どちらも O(N) 空間。",
     "path": "daily/algorithm/ParallelSwapRounds.hpp",
     "aliases": [
@@ -311,8 +311,8 @@
   {
     "id": "inversion-only-adjacent-swaps",
     "family": "perm",
-    "title": "逆転した隣接対だけを交換する列変換（最短手順・反証）",
-    "problem": "逆順の隣接対だけを交換し、指定した列に一致させる。",
+    "title": "逆転隣接対の交換による列変換の可否・最小回数",
+    "problem": "整数列 P, Q に対し、P[i]>P[i+1] を満たす隣接対の交換だけで P を Q にできるか判定し、可能なら最短手順を求める。",
     "result": "最小手数と圧縮手順、または不可の証拠",
     "path": "daily/algorithm/InversionOnlyAdjacentSwaps.hpp",
     "aliases": [
@@ -361,8 +361,8 @@
   {
     "id": "stocked-range-chmin-plan",
     "family": "range",
-    "title": "在庫付き区間 chmin・chmax で列を一致させる最小回数",
-    "problem": "各工具を高々一度使って区間に上限を課し、目標列を作る。",
+    "title": "使用回数制限付き区間 chmin・chmax による列変換",
+    "problem": "各上限値を1回ずつ使える値列 H と列 P,Q が与えられる。未使用の H[j] と区間を選び、区間の各要素を chmin(H[j]) で更新する。P を Q にする最小操作回数を求める。chmax のみの場合も扱い、chmin と chmax の混在は不可。",
     "result": "工具在庫つき最短手順・双対の下限制約",
     "path": "daily/algorithm/StockedRangeChminPlan.hpp",
     "aliases": [
@@ -403,8 +403,8 @@
   {
     "id": "parallel-binary-traffic",
     "family": "text",
-    "title": "隣接する 10 を同時に 01 にする最小ラウンド数",
-    "problem": "各ラウンドで重ならない 10 をいくつか 01 にして目標列を作る。",
+    "title": "重ならない隣接10の一斉01置換による最小変換回数",
+    "problem": "各操作で添字の重ならない隣接部分10をいくつか選び、同時に01へ置換する。二値列を目標列にする最小操作回数を求める。",
     "result": "最小ラウンド数・指定回数のスケジュール",
     "path": "daily/string/ParallelBinaryTraffic.hpp",
     "aliases": [

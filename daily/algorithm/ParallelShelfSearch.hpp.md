@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ParallelShelfSearch.hpp
 layout: document
-title: "\u691C\u7D22\u901F\u5EA6\u306E\u9055\u3046\u62C5\u5F53\u8005\u306E\u68DA\u306B\
-  \u54C1\u3092\u914D\u308A\u3001\u9700\u8981\u91CD\u307F\u4ED8\u304D\u306E\u691C\u7D22\
-  \u6642\u9593\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u51E6\u7406\u901F\u5EA6\u304C\u7570\u306A\u308B\u5217\u3078\u306E\u91CD\u307F\
+  \u4ED8\u304D\u7DDA\u5F62\u63A2\u7D22\u8CBB\u6700\u5C0F\u5316"
 ---
 
 各品を一人の棚の一箇所に置く。担当者 $j$ の棚の先頭から $k$ 番目の品を見つけるまでの時間は $k s_j$。品ごとに検索の重みがある。 重み付き検索時間の合計が最少となる、各棚の先頭からの品の元添字列を返す。

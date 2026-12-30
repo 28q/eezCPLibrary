@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SlipperySteppingRows.hpp
 layout: document
-title: "\u4E00\u884C\u98DB\u3070\u3057\u56DE\u6570\u3092\u5236\u9650\u3057\u3066\u6ED1\
-  \u308B\u77F3\u306E\u5DDD\u3092\u6700\u5C11\u5371\u967A\u3067\u6E21\u308B"
+title: "\u4E00\u884C\u98DB\u3070\u3057\u306E\u56DE\u6570\u5236\u9650\u3068\u96A3\u63A5\
+  \u5217\u5DEE\u306E\u91CD\u307F\u4ED8\u304D\u6700\u77ED\u7D4C\u8DEF"
 ---
 
 各行の石に列座標と滑り度がある。次行へのジャンプのほか、高々 K 回だけ二行進める。石同士の危険度は滑り度の和×列差の絶対値、岸の発着は0。総危険度を最小化する。

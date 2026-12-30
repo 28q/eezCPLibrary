@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AcyclicFunctionalRoadReversals.hpp
 layout: document
-title: "\u5404\u99C5\u306B\u5F8C\u7D99\u9053\u8DEF\u304C\u4E00\u672C\u3042\u308B\u7DB2\
-  \u306E\u7121\u9589\u8DEF\u53CD\u8EE2\u6570"
+title: "\u6A5F\u80FD\u30B0\u30E9\u30D5\u306E\u7121\u9589\u8DEF\u306A\u8FBA\u5411\u304D\
+  \u4ED8\u3051\u6570"
 ---
 
 ## 問題

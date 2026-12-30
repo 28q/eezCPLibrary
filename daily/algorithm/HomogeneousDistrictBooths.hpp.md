@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HomogeneousDistrictBooths.hpp
 layout: document
-title: "\u5404\u5730\u57DF\u306B\u5C02\u7528\u7A93\u53E3\u3092\u5272\u308A\u5F53\u3066\
-  \u3001\u6700\u3082\u6DF7\u3080\u7A93\u53E3\u306E\u62C5\u5F53\u4EBA\u6570\u3092\u6700\
-  \u5C0F\u5316\u3059\u308B"
+title: "\u5404\u7FA4\u3092\u5C02\u7528\u67A0\u306B\u5206\u5272\u3057\u3001\u6700\u5927\
+  \u306E\u67A0\u30B5\u30A4\u30BA\u3092\u6700\u5C0F\u5316"
 ---
 
 各地域に最低一窓口を配る。窓口は一地域専用だが、同じ地域の人は複数の窓口に分けられる。 最大一窓口当たり人数の最小値を返す。窓口不足は解なし。

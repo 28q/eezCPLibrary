@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RestrictedCrewUnionRequests.hpp
 layout: document
-title: "\u540C\u5C45\u7981\u6B62\u3092\u4FDD\u3064\u5408\u6D41\u8981\u6C42\u306E\u9010\
-  \u6B21\u63A1\u5426"
+title: "\u7981\u6B62\u9802\u70B9\u5BFE\u306E\u540C\u6210\u5206\u6240\u5C5E\u3092\u907F\
+  \u3051\u308B\u6210\u5206\u4F75\u5408\u30AF\u30A8\u30EA"
 ---
 
 ## 問題

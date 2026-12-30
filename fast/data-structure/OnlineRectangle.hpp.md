@@ -328,8 +328,8 @@ data:
   verifiedWith: []
 documentation_of: fast/data-structure/OnlineRectangle.hpp
 layout: document
-title: "\u5B8C\u5168\u30AA\u30F3\u30E9\u30A4\u30F3\u4E8C\u6B21\u5143\u77E9\u5F62\u96C6\
-  \u7D04"
+title: "\u30AA\u30F3\u30E9\u30A4\u30F3\u4E8C\u6B21\u5143\u70B9\u4EE3\u5165\u30FB\u70B9\
+  \u524A\u9664\u30FB\u9577\u65B9\u5F62\u96C6\u7D04"
 ---
 
 <!-- eez:problem-statement -->

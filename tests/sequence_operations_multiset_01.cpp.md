@@ -3,12 +3,12 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/BagSplitCap.hpp
-    title: "\u5206\u5272\u56DE\u6570\u3092\u5236\u9650\u3057\u3066\u6700\u5927\u306E\
-      \u5C71\u3092\u5C0F\u3055\u304F\u3059\u308B"
+    title: "\u5206\u5272\u56DE\u6570\u3092\u5236\u9650\u3057\u305F\u6700\u5927\u8981\
+      \u7D20\u306E\u6700\u5C0F\u5316"
   - icon: ':warning:'
     path: daily/algorithm/BasketMinimumExchange.hpp
-    title: "2 \u3064\u306E\u888B\u3092\u5024\u306E\u5B89\u3044\u4EA4\u63DB\u3067\u540C\
-      \u3058\u306B\u3059\u308B"
+    title: "\u4E8C\u591A\u91CD\u96C6\u5408\u9593\u306E\u8981\u7D20\u4EA4\u63DB\u306B\
+      \u3088\u308B\u4E00\u81F4\u306E\u6700\u5C0F\u8CBB\u7528"
   - icon: ':warning:'
     path: daily/algorithm/ConsecutiveHandErasure.hpp
     title: "\u516C\u5DEE\u56FA\u5B9A\u306E\u7B49\u5DEE\u6570\u5217\u3092 1 \u7D44\u305A\
@@ -34,12 +34,13 @@ data:
       \u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/RobinHoodMultisetDistance.hpp
-    title: "\u5927\u304D\u3044\u5C71\u304B\u3089\u5C0F\u3055\u3044\u5C71\u3078 1 \u500B\
-      \u79FB\u3057\u3066\u76EE\u6A19\u306B\u3059\u308B"
+    title: "\u5927\u304D\u3044\u8981\u7D20\u304B\u3089\u5C0F\u3055\u3044\u8981\u7D20\
+      \u3078\u306E\u5358\u4F4D\u79FB\u9001\u306B\u3088\u308B\u591A\u91CD\u96C6\u5408\
+      \u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/SameLevelCarryTransform.hpp
-    title: "\u540C\u30EC\u30D9\u30EB K \u500B\u3092\u6B21\u306E\u30EC\u30D9\u30EB\u3078\
-      \u5408\u6210\u3059\u308B"
+    title: "K \u500B\u306E\u540C\u5024\u8981\u7D20\u3092\u6B21\u306E\u5024\u3078\u7E70\
+      \u308A\u4E0A\u3052\u308B\u591A\u91CD\u96C6\u5408\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/UniqueFrequencyPruning.hpp
     title: "\u524A\u9664\u5F8C\u306E\u6B63\u983B\u5EA6\u3092\u76F8\u7570\u306A\u3089\

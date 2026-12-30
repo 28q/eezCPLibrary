@@ -73,11 +73,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AsymmetricSlopeLowering.hpp
 layout: document
-title: "\u5404\u8FBA\u306E\u4E0A\u308A\u5E45\u30FB\u4E0B\u308A\u5E45\u306E\u5236\u9650\
-  \u306B\u5408\u308F\u305B\u3066\u9AD8\u3055\u3092\u524A\u308B"
+title: "\u8FBA\u3054\u3068\u306E\u4E0A\u4E0B\u65B9\u5411\u306E\u96A3\u63A5\u5DEE\u5236\
+  \u7D04\u3092\u6E80\u305F\u3059\u6700\u5C0F\u6E1B\u7B97\u91CF"
 ---
 
-高さ列 P の各点を 1 ずつ低くして、辺ごとに指定された上り幅・下り幅の上限を両方満たす。 最小手数と全点で最大の完成列。
+整数列 P の各要素を1ずつ減らし、各辺ごとに与えられた右方向の値の増加幅上限・減少幅上限を満たす。最小総減算量を求める。 最小手数と全点で最大の完成列。
 
 ## API
 

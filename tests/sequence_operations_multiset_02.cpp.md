@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/AbsorbableStartingPiles.hpp
-    title: "\u4ED6\u306E\u5C71\u3092\u3059\u3079\u3066\u5438\u53CE\u3067\u304D\u308B\
-      \u521D\u671F\u5C71\u3092\u5217\u6319\u3059\u308B"
+    title: "\u4ED6\u306E\u5168\u8981\u7D20\u3092\u5438\u53CE\u3067\u304D\u308B\u521D\
+      \u671F\u8981\u7D20\u306E\u6DFB\u5B57\u5217\u6319"
   - icon: ':warning:'
     path: daily/algorithm/BoostValueMultiplicity.hpp
     title: "\u52A0\u7B97\u306E\u4E88\u7B97\u5185\u3067\u4E00\u3064\u306E\u5024\u306E\
@@ -35,8 +35,9 @@ data:
       \u624B\u6570"
   - icon: ':warning:'
     path: daily/algorithm/MinimumSkillTeamPacking.hpp
-    title: "\u4EBA\u6570\u3068\u6700\u4F4E\u6280\u80FD\u306E\u7A4D\u304C\u57FA\u6E96\
-      \u3092\u6E80\u305F\u3059\u30C1\u30FC\u30E0\u3092\u4F5C\u308B"
+    title: "\u30B0\u30EB\u30FC\u30D7\u30B5\u30A4\u30BA\u3068\u6700\u5C0F\u5024\u306E\
+      \u7A4D\u304C\u95BE\u5024\u4EE5\u4E0A\u3068\u306A\u308B\u30B0\u30EB\u30FC\u30D7\
+      \u6570\u6700\u5927\u5316"
   - icon: ':warning:'
     path: daily/algorithm/OneTrimStickRectangles.hpp
     title: "\u5404\u68D2\u3092 1 \u4EE5\u5185\u3060\u3051\u524A\u3063\u3066\u9577\u65B9\
@@ -47,12 +48,13 @@ data:
       \u3088\u3046\u786C\u8CA8\u3092\u8FFD\u52A0\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/SuitMeldDecomposition.hpp
-    title: "\u6570\u724C\u3092\u9806\u5B50\u3068\u523B\u5B50\u3001\u6307\u5B9A\u306A\
-      \u3089\u96C0\u982D\u306B\u5206\u3051\u308B"
+    title: "\u6574\u6570\u591A\u91CD\u96C6\u5408\u306E\u9023\u7D9A\u4E09\u5024\u30FB\
+      \u540C\u5024\u4E09\u500B\u30FB\u540C\u5024\u4E8C\u500B\u3078\u306E\u5206\u5272\
+      \u5224\u5B9A"
   - icon: ':warning:'
     path: daily/algorithm/TwoSeatPacking.hpp
-    title: "\u5BB9\u91CF\u5236\u9650\u306E\u3042\u308B 2 \u4EBA\u4E57\u308A\u30DC\u30FC\
-      \u30C8\u306B\u8A70\u3081\u308B"
+    title: "\u5404\u7D44\u30B5\u30A4\u30BA2\u4EE5\u4E0B\u30FB\u548C\u306E\u4E0A\u9650\
+      \u4ED8\u304D\u306E\u6700\u5C11\u7D44\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

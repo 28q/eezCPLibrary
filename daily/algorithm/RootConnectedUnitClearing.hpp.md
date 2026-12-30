@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RootConnectedUnitClearing.hpp
 layout: document
-title: "\u6839\u3092\u542B\u3080\u9023\u7D50\u533A\u57DF\u306E\u5358\u4F4D\u52A0\u6E1B\
-  \u3067\u6728\u3092\u96F6\u5316"
+title: "\u6839\u3092\u542B\u3080\u9023\u7D50\u9802\u70B9\u96C6\u5408\u306E\u5358\u4F4D\
+  \u52A0\u6E1B\u7B97\u306B\u3088\u308B\u5168\u96F6\u5316"
 ---
 
 ## 問題

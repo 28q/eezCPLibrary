@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DisjointTwoRoadExcursions.hpp
 layout: document
-title: "\u9053\u8DEF\u3092\u91CD\u8907\u4F7F\u7528\u3057\u306A\u3044\u4E8C\u8FBA\u65C5\
-  \u7A0B\u306E\u6700\u5927\u672C\u6570"
+title: "\u8FBA\u7D20\u306A\u9577\u30552\u306E\u5358\u7D14\u8DEF\u306E\u6700\u5927\u672C\
+  \u6570"
 ---
 
 ## 問題

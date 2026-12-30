@@ -125,8 +125,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HeaviestRoadPathFrequencies.hpp
 layout: document
-title: "\u5358\u7D14\u8DEF\u3067\u6700\u3082\u91CD\u3044\u9053\u8DEF\u306B\u9078\u3070\
-  \u308C\u308B\u5168\u9053\u8DEF\u5225\u983B\u5EA6"
+title: "\u5358\u7D14\u8DEF\u306E\u6700\u5927\u8FBA\u91CD\u307F\u306B\u9078\u3070\u308C\
+  \u308B\u5404\u8FBA\u306E\u983B\u5EA6"
 ---
 
 ## 問題

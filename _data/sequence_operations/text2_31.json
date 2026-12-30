@@ -2,8 +2,8 @@
   {
     "id": "text-maximize-minimum-letter-run-in-wildcard-word",
     "family": "text",
-    "title": "各文字に保証される最長単色ランの最小値を最大化する",
-    "problem": "$K$ 種の文字と?から成る語で各?を1字に決める。全種類について最長単色ランを求めたとき、その最小値が最大になる埋め方を求める。",
+    "title": "各文字の最長連続長の最小値を最大化するワイルドカード補完",
+    "problem": "K 種類の文字とワイルドカード ? からなる列が与えられる。各 ? に一文字を割り当て、各文字の最長同字連続区間長の最小値を最大化する。",
     "result": "最大の保証長と完成語",
     "path": "daily/string/WordCompositionAndRailRepairs.hpp",
     "anchor": "text-maximize-minimum-letter-run-in-wildcard-word",
@@ -47,7 +47,7 @@
   {
     "id": "text-adjacent-reorder-equal-letter-batch-promotions",
     "family": "text",
-    "title": "自由な隣接交換と等字の一括昇格で目標語に到達する",
+    "title": "隣接交換と長さ K の同字区間の一段増加による列変換",
     "problem": "英小文字列2本と幅 $k$ に対し、任意の隣接交換と同字が並ぶ幅 $k$ 区間の1段昇格で、一方を他方へ変えられるかを求める。",
     "result": "到達可否と文字ごとの必要な昇格バッチ数",
     "path": "daily/string/WordCompositionAndRailRepairs.hpp",
@@ -92,7 +92,7 @@
   {
     "id": "text-literal-template-separating-two-from-third",
     "family": "text",
-    "title": "位置ごとの一致・不一致の文字指定で二語を通し第三語を拒否する",
+    "title": "位置別文字制約で A,B に一致し C を除外するパターン構成",
     "problem": "等長の英小文字列 $A,B,C$ に対し、各位置で1字の完全一致または特定字以外を指定するテンプレートを作り、前二語を受理し第三語だけを拒否する。",
     "result": "具体的な大小英字テンプレート、または存在しない",
     "path": "daily/string/WordCompositionAndRailRepairs.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "text-count-words-from-uniform-source-literal-a-replacements",
     "family": "text",
-    "title": "aだけの語から1字を固定語へ置換して得る相異語数を分類する",
+    "title": "a→T の反復書換えで到達する相異なる文字列数・非有界判定",
     "problem": "aを $N$ 個並べた語で、aの一つを同じ固定の非空語 $T$ に繰り返し置換できる。到達語が無限か、有限なら何通りかを求める。",
     "result": "無限フラグ、有限なら厳密個数を2の指数で返す",
     "path": "daily/string/WordCompositionAndRailRepairs.hpp",
@@ -137,7 +137,7 @@
   {
     "id": "text-rotate-one-subsequence-to-form-identical-binary-twins",
     "family": "text",
-    "title": "一つの部分列を1回転して全位置を同一な二部分列に分割する",
+    "title": "一部分列の巡回シフトによる同一二部分列への分割",
     "problem": "二進列で増加順に選んだ位置の値だけを右へ1循環させる。その後、全位置を読み取る語が同じになる2本の部分列へ分割する手順を求める。",
     "result": "回転位置列と2つの分割位置列、または不可能",
     "path": "daily/string/WordCompositionAndRailRepairs.hpp",

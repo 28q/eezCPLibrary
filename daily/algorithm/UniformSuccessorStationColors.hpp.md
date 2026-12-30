@@ -101,8 +101,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformSuccessorStationColors.hpp
 layout: document
-title: "\u540C\u8272\u99C5\u306E\u5168\u884C\u5148\u304C\u540C\u8272\u3068\u306A\u308B\
-  \u6700\u5927\u8272\u6570\u306E\u99C5\u5206\u985E"
+title: "\u540C\u8272\u9802\u70B9\u306E\u5168\u5F8C\u7D99\u304C\u540C\u8272\u3068\u306A\
+  \u308B\u9802\u70B9\u5F69\u8272\u306E\u6700\u5927\u8272\u6570"
 ---
 
 ## 問題

@@ -104,8 +104,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonotoneLevelRoadScore.hpp
 layout: document
-title: "\u6A19\u9AD8\u3092\u4E0B\u3052\u305A\u306B\u9032\u3080\u65C5\u7A0B\u306E\u6700\
-  \u5927\u6BB5\u968E\u6570"
+title: "\u9802\u70B9\u5024\u975E\u6E1B\u5C11\u7D4C\u8DEF\u306E\u7570\u306A\u308B\u5024\
+  \u306E\u500B\u6570\u6700\u5927\u5316"
 ---
 
 ## 問題

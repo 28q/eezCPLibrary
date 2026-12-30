@@ -224,8 +224,8 @@ data:
   verifiedWith: []
 documentation_of: daily/string/LocalAlphabetRepairs.hpp
 layout: document
-title: "run\u30FB\u6587\u5B57\u306E\u96A3\u63A5\u5236\u7D04\u3068\u8F9E\u66F8\u9806\
-  \u7DE8\u96C6"
+title: "\u540C\u5B57\u9023\u7D9A\u9577\u30FB\u96A3\u63A5\u6587\u5B57\u5236\u7D04\u3068\
+  \u8F9E\u66F8\u9806\u7DE8\u96C6"
 ---
 
 各節は独立した固定操作。$N=\lvert P\rvert, M=\lvert Q\rvert$。関数は名前空間 `eez::daily` にある。
@@ -242,7 +242,7 @@ title: "run\u30FB\u6587\u5B57\u306E\u96A3\u63A5\u5236\u7D04\u3068\u8F9E\u66F8\u9
 
 <a id="text-shortest-two-end-quota"></a>
 
-## 必要な各文字を両端から回収
+## 各文字の必要個数を満たす最小接頭辞・接尾辞取得数
 
 列と必要な文字の多重集合に対し、左右の端から最少何文字を取れば必要個数を満たすか求める。
 
@@ -252,7 +252,7 @@ title: "run\u30FB\u6587\u5B57\u306E\u96A3\u63A5\u5236\u7D04\u3068\u8F9E\u66F8\u9
 
 <a id="text-directional-transition-fill"></a>
 
-## 隣接遷移の料金で穴を埋める
+## 隣接文字の遷移費用の総和を最小化するワイルドカード補完
 
 C・J・? からなる列と向き別の料金に対し、全ての穴を埋める最小遷移費用を求める。
 
@@ -272,7 +272,7 @@ C・J・? からなる列と向き別の料金に対し、全ての穴を埋め�
 
 <a id="text-neighbor-letter-caption"></a>
 
-## 各runが3文字以上になる最小コスト置換
+## 各極大同字連続区間を長さ3以上にする最小文字シフト費用
 
 英小文字列に対し、アルファベットで隣の文字へ置換し、同じ文字の連続部分を全て長さ3以上にする。
 

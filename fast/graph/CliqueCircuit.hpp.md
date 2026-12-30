@@ -242,8 +242,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp
 documentation_of: fast/graph/CliqueCircuit.hpp
 layout: document
-title: "\u5168\u30AF\u30EA\u30FC\u30AF\u306E\u91CD\u307F\u30FB\u611F\u5EA6\u30FB\u9806\
-  \u4F4D\u30A2\u30AF\u30BB\u30B9"
+title: "\u5168\u975E\u7A7A\u30AF\u30EA\u30FC\u30AF\u306E\u9802\u70B9\u91CD\u307F\u7A4D\
+  \u548C\u30FB\u5F62\u5F0F\u5FAE\u5206\u30FB\u9806\u4F4D\u5217\u6319"
 ---
 
 <!-- eez:problem-statement -->

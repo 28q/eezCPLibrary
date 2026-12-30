@@ -292,8 +292,8 @@ data:
   - verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
 documentation_of: fast/linear-algebra/CyclicBlocks.hpp
 layout: document
-title: "\u884C\u5217\u306E\u5DE1\u56DE\u30D6\u30ED\u30C3\u30AF\u5206\u89E3\u3068\u7D2F\
-  \u4E57"
+title: "\u884C\u5217\u306E\u5DE1\u56DE\u30D6\u30ED\u30C3\u30AF\u5206\u89E3\u30FB\u7D2F\
+  \u4E57\u30FB\u7D2F\u4E57\u30D9\u30AF\u30C8\u30EB\u7A4D"
 ---
 
 体上の固定正方行列を、不変な巡回部分空間の直和へ決定的に分解する。多項式の因数分解、乱数、体の大きさの仮定は不要。分解を保存して、異なる指数の行列累乗やベクトルへの適用に再利用できる。

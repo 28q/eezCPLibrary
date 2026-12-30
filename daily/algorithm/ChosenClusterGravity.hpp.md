@@ -59,9 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ChosenClusterGravity.hpp
 layout: document
-title: "\u9078\u3093\u3060\u540C\u5024\u6210\u5206\u3092\u6D88\u3057\u3066\u4E0B\u8A70\
-  \u3081\u30FB\u5DE6\u8A70\u3081\u3059\u308B\u6307\u793A\u5217\u3092\u518D\u751F\u3059\
-  \u308B"
+title: "\u6307\u5B9A\u540C\u5024\u56DB\u9023\u7D50\u6210\u5206\u306E\u524A\u9664\u30FB\
+  \u5217\u4E0B\u8A70\u3081\u30FB\u884C\u5DE6\u8A70\u3081\u306E\u53CD\u5FA9"
 ---
 
 文字盤で指定座標を順に選ぶ。同じ値の四連結成分が2個以上なら除去し、各列を下に詰めて空列を右へ寄せる。孤立・空・盤外指定は無視する。

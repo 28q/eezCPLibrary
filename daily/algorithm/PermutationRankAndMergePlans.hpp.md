@@ -6,16 +6,16 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstructiveProfiles.hpp
-    title: "\u7F6E\u63DB\u306E\u5C40\u6240\u89B3\u6E2C\u30FB\u8F9E\u66F8\u9806\u30FB\
-      \u5897\u6E1B\u90E8\u5206\u5217\u306E\u69CB\u6210"
+    title: "\u5C40\u6240\u6761\u4EF6\u30FB\u8F9E\u66F8\u9806\u30FBLIS/LDS \u306B\u3088\
+      \u308B\u9806\u5217\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -156,8 +156,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationRankAndMergePlans.hpp
 layout: document
-title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\u306B\
-  \u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
+title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u4E8C\u5217\u306E\u30DE\u30FC\u30B8\u30FB\u9806\
+  \u5217\u306E\u6570\u3048\u4E0A\u3052"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -186,7 +186,7 @@ int main() {
 
 <a id="ranked-layered-almost-sorted-permutation"></a>
 
-## 下がり幅1以下の置換の辞書順 K 番目
+## P[i+1]≥P[i]−1 を満たす順列の辞書順 K 番目
 
 全隣接位置で P[i+1]≥P[i]−1 を満たす長さ N の置換を辞書順に並べ、1始まりの順位 K に対応する置換を求める。
 
@@ -226,7 +226,7 @@ int main() {
 
 <a id="sort-permutation-with-prescribed-increasing-suffix-adds"></a>
 
-## 時刻ごとの増分を接尾辞に加える整列計画
+## 各 t で接尾辞に t を加算して非減少にする構成
 
 0始まり置換 P に対し時刻 t=1,…,N に、任意の非空接尾辞の全値へ t を加える。最終列を昇順にできる接尾辞の開始位置を求める。
 
@@ -246,7 +246,7 @@ int main() {
 
 <a id="maximize-resetting-accumulator-permutation"></a>
 
-## 閾値でリセットする加算器の最大化
+## x←x+p（x<p）、それ以外は0とする漸化式の最大最終値
 
 1,…,N の順列を使い、初期値 x=0 から順に p を読む。x<p なら x←x+p、それ以外は x←0 とする。最終値を最大化する順列を求める。
 
@@ -266,7 +266,7 @@ int main() {
 
 <a id="count-pair-orders-unsorted-in-both-coordinates"></a>
 
-## 2座標のどちらでも非整列なペア順序を数える
+## 2座標とも非減少ではない整数対の並べ替え数
 
 N 個の添字で区別された整数ペア (a[i],b[i]) を並べ替える。第1座標列も第2座標列も非減少列ではない順番を数える。
 
@@ -276,7 +276,7 @@ N 個の添字で区別された整数ペア (a[i],b[i]) を並べ替える。�
 
 <a id="unmerge-competitive-head-selection"></a>
 
-## 未整列2列から先頭の小さい方を取る合流の逆問題
+## 二列の先頭最小値を順に取るマージ結果からの元列復元
 
 置換 P と左列の長さ L が与えられる。未整列の2列から毎回先頭値の小さい方を取得し連結した結果が P となる元の2列を求める。
 
@@ -286,7 +286,7 @@ N 個の添字で区別された整数ペア (a[i],b[i]) を並べ替える。�
 
 <a id="minimum-l1-priority-group-reranking"></a>
 
-## 優先グループを上位にする最小 L1 再順位付け
+## 二値フラグで順位を分離する順位変化絶対値和の最小化
 
 項目の元順位置換 P と0/1優先フラグが与えられる。全1項目の順位値を全0項目より大きくしたうえで、元順位からの絶対変化和を最小化する新順位置換を求める。
 

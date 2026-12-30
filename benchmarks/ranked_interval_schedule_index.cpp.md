@@ -3,16 +3,17 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: daily/graph/KShortestWalk.hpp
-    title: "\u540C\u3058\u7D42\u70B9\u3078\u306E\u77ED\u3044\u6B69\u9053\u3092\u9806\
-      \u306B\u5217\u6319 (KShortestWalk)"
+    title: "\u59CB\u70B9\u304B\u3089\u7D42\u70B9\u3078\u306E\u77ED\u3044\u30A6\u30A9\
+      \u30FC\u30AF K \u672C\u306E\u5217\u6319\uFF08\u518D\u8A2A\u53EF\uFF09"
   - icon: ':warning:'
     path: daily/optimization/KBestIntervalSchedules.hpp
     title: "\u91CD\u307F\u306E\u5927\u304D\u3044\u9806\u306B\u5217\u6319\u3059\u308B\
       \u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB"
   - icon: ':warning:'
     path: fast/optimization/RankedIntervalScheduleIndex.hpp
-    title: "\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\u306E\u9045\u5EF6\u9806\
-      \u4F4D\u5217\u6319"
+    title: "\u91CD\u307F\u4ED8\u304D\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\
+      \u30F3\u30B0\u306E\u9078\u629E\u96C6\u5408\u3092\u7DCF\u91CD\u307F\u9806\u306B\
+      \u5217\u6319"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

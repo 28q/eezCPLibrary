@@ -80,8 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualLevelNeighborMerges.hpp
 layout: document
-title: "\u540C\u3058\u5024\u306E\u96A3\u63A5\u4E8C\u8981\u7D20\u3092\u4E00\u6BB5\u4E0A\
-  \u3078\u4F75\u5408\u3059\u308B"
+title: "\u96A3\u63A5\u3059\u308B (x,x)\u2192x+1 \u306E\u7E2E\u7D04\u306B\u3088\u308B\
+  \u5217\u5909\u63DB"
 ---
 
 隣接する x, x を一要素 x+1 に置き換えて指定した列に一致できるかを求める。 元の区間を使う併合証明。回数は N−M。

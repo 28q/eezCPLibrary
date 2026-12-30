@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PrescribedMexXorBag.hpp
 layout: document
-title: "MEX\u3068\u5168\u8981\u7D20\u306EXOR\u304C\u6307\u5B9A\u5024\u306B\u306A\u308B\
-  \u6700\u77ED\u306E\u975E\u8CA0\u6574\u6570\u888B\u3092\u69CB\u6210\u3059\u308B"
+title: "MEX \u3068 XOR \u304C\u6307\u5B9A\u5024\u306B\u306A\u308B\u6700\u5C0F\u30B5\
+  \u30A4\u30BA\u306E\u975E\u8CA0\u6574\u6570\u591A\u91CD\u96C6\u5408"
 ---
 
 二つの非負整数 $A,B$ に対し、最小未出現値が $A$、全体の排他的論理和が $B$ になる多重集合を選ぶ。 最小件数の解を、必須の連続範囲と高々二つの追加値で表して返す。

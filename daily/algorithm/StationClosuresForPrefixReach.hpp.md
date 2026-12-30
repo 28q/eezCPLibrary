@@ -99,8 +99,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StationClosuresForPrefixReach.hpp
 layout: document
-title: "\u5230\u9054\u99C5\u3092\u756A\u53F7\u306E\u5148\u982D\u533A\u9593\u3068\u4E00\
-  \u81F4\u3055\u305B\u308B\u6700\u5C11\u9589\u9396\u6570"
+title: "\u59CB\u70B9\u9023\u7D50\u6210\u5206\u3092\u756A\u53F7\u63A5\u982D\u8F9E\u306B\
+  \u3059\u308B\u6700\u5C11\u9802\u70B9\u524A\u9664"
 ---
 
 ## 問題

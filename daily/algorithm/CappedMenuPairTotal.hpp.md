@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CappedMenuPairTotal.hpp
 layout: document
-title: "\u4E8C\u7FA4\u304B\u3089\u4E00\u54C1\u305A\u3064\u306E\u5168\u30BB\u30C3\u30C8\
-  \u306B\u3064\u3044\u3066\u4E0A\u9650\u4ED8\u304D\u4FA1\u683C\u306E\u7DCF\u548C\u3092\
-  \u6C42\u3081\u308B"
+title: "\u4E8C\u5217\u306E\u5168\u6DFB\u5B57\u5BFE\u306B\u3064\u3044\u3066 min(a_i+b_j,P)\
+  \ \u306E\u7DCF\u548C"
 ---
 
 二群の非負価格から各一品を組にする。セット価格は二品の合計と定額上限 $P$ の小さい方。別の品なら価格が同じでも区別する。 全組のセット価格の合計を返す。

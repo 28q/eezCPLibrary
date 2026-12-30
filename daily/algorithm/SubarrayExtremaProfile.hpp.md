@@ -4,8 +4,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/HistogramAnchorRectangles.hpp
-    title: "\u6307\u5B9A\u3057\u305F\u5404\u68D2\u3092\u5FC5\u305A\u542B\u3080\u6700\
-      \u5927\u9577\u65B9\u5F62\u3092\u6C42\u3081\u308B"
+    title: "\u6307\u5B9A\u6DFB\u5B57\u3092\u542B\u3080\u30D2\u30B9\u30C8\u30B0\u30E9\
+      \u30E0\u5185\u306E\u6700\u5927\u9577\u65B9\u5F62"
   - icon: ':warning:'
     path: daily/algorithm/MaximumSignedSubarrayMinProduct.hpp
     title: "\u533A\u9593\u6700\u5C0F\u5024\u3068\u533A\u9593\u548C\u306E\u7A4D\u304C\
@@ -134,8 +134,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SubarrayExtremaProfile.hpp
 layout: document
-title: "\u5168\u533A\u9593\u9577\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\u5024\u96C6\
-  \u8A08"
+title: "\u5168\u533A\u9593\u9577\u5225\u306E\u533A\u9593\u6700\u5C0F\u5024\u30FB\u6700\
+  \u5927\u5024\u306E\u7DCF\u548C\u3068\u6975\u5024"
 ---
 
 長さ $N$ の列が与えられる。

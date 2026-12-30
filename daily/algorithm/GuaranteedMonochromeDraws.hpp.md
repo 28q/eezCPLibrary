@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GuaranteedMonochromeDraws.hpp
 layout: document
-title: "\u898B\u305A\u306B\u5F15\u3044\u3066\u540C\u8272 H \u500B\u306E\u7D44\u3092\
-  \ K \u7D44\u4FDD\u8A3C\u3059\u308B"
+title: "\u672A\u77E5\u306E\u9078\u629E\u9806\u3067\u540C\u30E9\u30D9\u30EB H \u500B\
+  \u306E\u7D44\u3092 K \u7D44\u4FDD\u8A3C\u3059\u308B\u62BD\u51FA\u6570"
 ---
 
 色別在庫がある。中を見ずに何個か引き、各色から同色 $H$ 個組をいくつでも作れる。 任意の引き方で合計 $K$ 組を保証する最少取得数を求める。

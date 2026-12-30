@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/linear-algebra/BinarySystem.hpp
-    title: "\u30D3\u30C3\u30C8\u8A70\u3081\u4E8C\u5143\u9023\u7ACB\u65B9\u7A0B\u5F0F"
+    title: "\u4E8C\u5143\u4F53 GF(2) \u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\
+      \u30FB\u6838\u30FB\u9006\u884C\u5217\uFF08\u30D3\u30C3\u30C8\u8A70\u3081\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -48,11 +48,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneDrinkFruitFeast.hpp
 layout: document
-title: "\u4E00\u5EA6\u3060\u3051\u6E80\u8179\u5EA6\u3092\u534A\u5206\u306B\u3057\u4E8C\
-  \u7A2E\u985E\u306E\u679C\u7269\u3092\u98DF\u3079\u308B"
+title: "A\u30FBB \u306E\u52A0\u7B97\u3068\u4E00\u5EA6\u306E\u5E8A\u534A\u6E1B\u3067\
+  \u4E0A\u9650\u4EE5\u4E0B\u306E\u6700\u5927\u5024\u3092\u6C42\u3081\u308B"
 ---
 
-初め満腹度は 0。上限 $T$ を超えない範囲で、食べるたびに $A$ または $B$ を加えられる。途中で一度だけ水を飲むと切り捨て半分になる。 到達できる最大の満腹度を求める。
+初期値は 0。上限 $T$ を超えない範囲で $A$ または $B$ を任意回加えられる。途中で一度だけ現在値を切り捨て半分にできる。 到達できる最大値を求める。
 
 ## API
 

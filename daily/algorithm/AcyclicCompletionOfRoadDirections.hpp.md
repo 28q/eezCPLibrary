@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AcyclicCompletionOfRoadDirections.hpp
 layout: document
-title: "\u5411\u304D\u304C\u672A\u5B9A\u306E\u9053\u8DEF\u3092\u6709\u5411\u9589\u8DEF\
-  \u306A\u3057\u306B\u5272\u308A\u5F53\u3066\u308B"
+title: "\u6709\u5411\u9589\u8DEF\u3092\u4F5C\u3089\u306A\u3044\u672A\u5B9A\u8FBA\u306E\
+  \u5411\u304D\u4ED8\u3051"
 ---
 
 ## 問題

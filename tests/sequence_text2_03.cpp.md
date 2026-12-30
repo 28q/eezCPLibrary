@@ -6,8 +6,8 @@ data:
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"
   - icon: ':warning:'
     path: daily/string/WordSplicesAndFactors.hpp
-    title: "\u8A9E\u306E\u63A5\u5408\u30FB\u53CD\u5FA9\u30FB\u5207\u65AD\u3068\u5FA9\
-      \u5143"
+    title: "\u6587\u5B57\u5217\u306E\u9023\u7D50\u30FB\u5468\u671F\u53CD\u5FA9\u30FB\
+      \u5207\u65AD\u3068\u5FA9\u5143"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

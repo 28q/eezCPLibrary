@@ -233,8 +233,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonochromeLeafTreeRegions.hpp
 layout: document
-title: "\u672B\u7AEF\u99C5\u304C\u3059\u3079\u3066\u540C\u3058\u8272\u306E\u9023\u7D50\
-  \u306A\u6A39\u72B6\u8DEF\u7DDA\u533A"
+title: "\u5168\u8449\u306E\u30E9\u30D9\u30EB\u304C\u4E00\u81F4\u3059\u308B\u6728\u306E\
+  \u9023\u7D50\u8A98\u5C0E\u90E8\u5206\u6728\u6570"
 ---
 
 ## 問題

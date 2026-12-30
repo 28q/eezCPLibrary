@@ -4,8 +4,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/FirstRoadPrefixForStationBand.hpp
-    title: "\u9023\u756A\u306E\u5168\u99C5\u9593\u3092\u884C\u304D\u6765\u3067\u304D\
-      \u308B\u6700\u521D\u306E\u9053\u8DEF\u958B\u901A\u6642\u70B9"
+    title: "\u8FBA\u306E\u9806\u6B21\u8FFD\u52A0\u3067\u756A\u53F7\u533A\u9593\u306E\
+      \u5168\u9802\u70B9\u304C\u9023\u7D50\u3059\u308B\u6700\u65E9\u6642\u523B"
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_27.cpp
     title: tests/sequence_transport/batch2_27.cpp

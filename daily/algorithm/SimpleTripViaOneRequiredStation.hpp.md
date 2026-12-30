@@ -130,8 +130,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SimpleTripViaOneRequiredStation.hpp
 layout: document
-title: "\u4E2D\u9593\u99C5\u3092\u901A\u308B\u91CD\u8907\u306E\u306A\u3044\u4E8C\u99C5\
-  \u9593\u884C\u7A0B\u306E\u53EF\u5426"
+title: "\u4E09\u6307\u5B9A\u9802\u70B9\u306B\u5BFE\u3059\u308B\u4E2D\u9593\u9802\u70B9\
+  \u3092\u7D4C\u7531\u3059\u308B\u5358\u7D14\u8DEF\u306E\u5B58\u5728\u5224\u5B9A"
 ---
 
 ## 問題

@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingWaterEqualization.hpp
 layout: document
-title: "\u5947\u6570\u65E5\u3068\u5076\u6570\u65E5\u3067\u6210\u9577\u91CF\u304C\u9055\
-  \u3046\u5217\u3092\u6700\u901F\u3067\u63C3\u3048\u308B"
+title: "\u5947\u6570\u56DE\u306F +1\u30FB\u5076\u6570\u56DE\u306F +2 \u306E\u4E00\u70B9\
+  \u52A0\u7B97\u306B\u3088\u308B\u7B49\u5024\u5316\u306E\u6700\u5C0F\u56DE\u6570"
 ---
 
 奇数日は選んだ一項を一、偶数日は二だけ増やせる。どの日も休んでよい。全ての高さを同じにする最少の日数を求める。

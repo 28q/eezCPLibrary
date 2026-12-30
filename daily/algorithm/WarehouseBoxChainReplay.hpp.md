@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WarehouseBoxChainReplay.hpp
 layout: document
-title: "\u4E0E\u3048\u305F\u79FB\u52D5\u5217\u3067\u5009\u5EAB\u306E\u7BB1\u306E\u9023\
-  \u9396\u62BC\u3057\u3092\u518D\u751F\u3059\u308B"
+title: "\u683C\u5B50\u4E0A\u306E\u96A3\u63A5\u7269\u4F53\u306E\u9023\u9396\u5E73\u884C\
+  \u79FB\u52D5\u306E\u30B7\u30DF\u30E5\u30EC\u30FC\u30B7\u30E7\u30F3"
 ---
 
 壁・床・1セル箱・作業駒の長方形を与える。駒は指示方向に進み、箱列はその直後が床の場合だけ全体を一マス押す。命令後の倉庫と押し操作数を求める。

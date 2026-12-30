@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OffsetMemoryPairLayouts.hpp
 layout: document
-title: "\u6307\u5B9A\u76F8\u5BFE\u4F4D\u7F6E\u3092\u6E80\u305F\u3059\u795E\u7D4C\u8870\
-  \u5F31\u306E\u30DA\u30A2\u914D\u7F6E\u6570\u3092\u6C42\u3081\u308B"
+title: "\u8A31\u53EF\u5909\u4F4D\u3092\u6301\u3064\u683C\u5B50\u70B9\u5BFE\u306E\u5B8C\
+  \u5168\u30DE\u30C3\u30C1\u30F3\u30B0\u6570"
 ---
 
 長方形盤に同じ札の組を並べる。各組の2マスの差が許可された変位またはその逆であるとき、札名の付け替えを同一視した全マスのペア分割数を求める。

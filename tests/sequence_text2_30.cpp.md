@@ -3,12 +3,12 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/BinaryWordBudgetsAndAssemblies.hpp
-    title: "\u4E8C\u9032\u8A9E\u306E\u64CD\u4F5C\u4E88\u7B97\u30FB\u77ED\u8A9E\u306E\
-      \u7D44\u307F\u7ACB\u3066\u30FB\u983B\u5EA6\u306E\u4FEE\u5FA9"
+    title: "\u4E8C\u5024\u5217\u306E\u8CBB\u7528\u4ED8\u304D\u64CD\u4F5C\u30FB\u30D1\
+      \u30BF\u30FC\u30F3\u9023\u7D50\u30FB\u983B\u5EA6\u5747\u4E00\u5316"
   - icon: ':warning:'
     path: daily/string/WordMorphismsAndCutProfiles.hpp
-    title: "\u6587\u5B57\u306E\u4E00\u6589\u5C55\u958B\u30FB\u533A\u9593\u5225\u7DE8\
-      \u96C6\u30FB\u5207\u308A\u51FA\u3057\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB"
+    title: "\u4E00\u6589\u6587\u5B57\u7F6E\u63DB\u30FB\u533A\u9593\u5225\u7DE8\u96C6\
+      \u30FB\u5206\u5272\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

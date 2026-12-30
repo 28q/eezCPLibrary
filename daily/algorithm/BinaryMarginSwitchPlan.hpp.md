@@ -58,11 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BinaryMarginSwitchPlan.hpp
 layout: document
-title: "\u4E8C\u5024\u884C\u5217\u306E\u5468\u8FBA\u548C\u3092\u4FDD\u3064\u30B9\u30A4\
-  \u30C3\u30C1\u3092\u69CB\u6210\u3059\u308B"
+title: "\u4E8C\u5024\u884C\u5217\u306E\u884C\u548C\u30FB\u5217\u548C\u3092\u4FDD\u3064\
+  2\u884C2\u5217\u306E4\u30BB\u30EB\u53CD\u8EE2\u306B\u3088\u308B\u5909\u63DB"
 ---
 
-二値行列 $P,Q$ に対し、任意の異なる二行と二列の交点が市松状のときだけ、四つの値を反転できる。$P$ を $Q$ にできるかを判定し、操作列を求める。
+二値行列 $P,Q$ に対し、任意の異なる二行と二列の交点の2×2小行列で、対角の値は等しく隣接値は異なる場合だけ四セルを同時反転できる。$P$ を $Q$ に変換できるかを判定し、操作列を求める。
 
 ## API
 

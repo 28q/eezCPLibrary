@@ -64,11 +64,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TopPairSumReceipts.hpp
 layout: document
-title: "\u7570\u306A\u308B\u5DE6\u53F3\u306E\u7D44\u304B\u3089\u4E0A\u4F4D K \u4EF6\
-  \u306E\u548C\u306E\u7DCF\u984D\u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u6570\u5217\u306E\u76F4\u7A4D\u304B\u3089\u548C\u304C\u5927\u304D\u3044\
+  \u4E0A\u4F4D K \u500B\u306E\u7DCF\u548C"
 ---
 
-二つの非負整数袋から添字対を選ぶ。組 $(i,j)$ の金額は $a_i+b_j$。同じ値の組でも添字が異なれば別に使える。 ちょうど $K$ 種類の添字対の金額合計を最大化する。
+非負整数列 $A,B$ の添字対 $(i,j)$ に値 $a_i+b_j$ を割り当てる。同値でも異なる添字対は区別する。 ちょうど $K$ 個の異なる添字対の値の総和の最大値を求める。
 
 ## API
 

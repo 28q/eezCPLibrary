@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LatestPassengerBoarding.hpp
 layout: document
-title: "\u6E80\u54E1\u30D0\u30B9\u306B\u4E57\u308C\u308B\u8FFD\u52A0\u5BA2\u306E\u6700\
-  \u7D42\u5230\u7740\u6642\u523B"
+title: "\u5BB9\u91CF\u4ED8\u304D\u6642\u523B\u9806\u5272\u5F53\u306B\u8FFD\u52A0\u3067\
+  \u304D\u308B\u8981\u7D20\u306E\u6700\u9045\u5230\u7740\u6642\u523B"
 ---
 
 ## 問題

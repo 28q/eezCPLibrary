@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CompressedAccelerationPeak.hpp
 layout: document
-title: "\u7B49\u52A0\u901F\u5EA6\u306E\u533A\u9593\u5217\u304B\u3089\u4E8C\u91CD\u7D2F\
-  \u7A4D\u548C\u306E\u6700\u9AD8\u4F4D\u7F6E\u3092\u8A08\u7B97"
+title: "\u533A\u9593\u3054\u3068\u306B\u4E00\u5B9A\u5897\u5206\u306E\u4E8C\u91CD\u7D2F\
+  \u7A4D\u548C\u306E\u6700\u5927\u5024"
 ---
 
 初速と初期位置を 0 とし、各ステップで「速度に加速度を足し、その新速度を位置に足す」。区間ごとに一定加速度と反復数が与えられたとき、1 ステップ目以降の最高位置を求める。

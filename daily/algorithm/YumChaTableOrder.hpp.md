@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/YumChaTableOrder.hpp
 layout: document
-title: "\u5353\u5168\u4F53\u306E\u8336\u4EE3\u30FB\u30B5\u30FC\u30D3\u30B9\u6599\u30FB\
-  \u76BF\u6570\u5236\u9650\u3092\u6E80\u305F\u3057\u3066\u70B9\u5FC3\u306E\u8A55\u4FA1\
-  \u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u9078\u629E\u6570\u4E0A\u9650\u3068\u56FA\u5B9A\u8CBB\u30FB\u6BD4\u4F8B\u624B\
+  \u6570\u6599\u4ED8\u304D\u306E\u6709\u754C\u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
 ---
 
 卓人数 $P$ と一人あたり予算・茶代、各皿の価格と全員分の合計評価がある。各種類の皿は二皿まで、卓には合計 $2P$ 皿まで。茶と料理の合計に10%のサービス料を加え、合計は単位通貨に切り上げる。 予算内の最大評価合計を返す。平均評価はこれを人数で割る。

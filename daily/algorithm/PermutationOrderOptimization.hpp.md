@@ -108,8 +108,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationOrderOptimization.hpp
 layout: document
-title: "\u5171\u901A\u306E\u4E26\u3079\u66FF\u3048\u30FB\u53CD\u8EE2\u7D50\u679C\u306E\
-  \u9806\u4F4D\u30FB\u90E8\u5206\u5217\u9078\u629E"
+title: "\u540C\u6642\u4E26\u3079\u66FF\u3048\u30FB\u533A\u9593\u53CD\u8EE2\u306E\u8F9E\
+  \u66F8\u9806\u4F4D\u30FB\u90E8\u5206\u5217\u6700\u9069\u5316"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。

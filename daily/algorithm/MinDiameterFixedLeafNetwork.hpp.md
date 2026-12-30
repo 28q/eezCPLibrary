@@ -63,8 +63,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinDiameterFixedLeafNetwork.hpp
 layout: document
-title: "\u8449\u306E\u99C5\u6570\u3092\u6307\u5B9A\u3057\u3066\u76F4\u5F84\u304C\u6700\
-  \u5C0F\u306E\u6728\u72B6\u7DB2\u3092\u3064\u304F\u308B"
+title: "N \u9802\u70B9 K \u8449\u306E\u6728\u306E\u6700\u5C0F\u76F4\u5F84\u69CB\u6210"
 ---
 
 ## 問題

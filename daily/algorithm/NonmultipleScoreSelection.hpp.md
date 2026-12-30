@@ -48,9 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NonmultipleScoreSelection.hpp
 layout: document
-title: "\u5408\u8A08\u304C\u6307\u5B9A\u306E\u6B63\u6574\u6570\u306E\u500D\u6570\u3067\
-  \u306A\u3044\u3088\u3046\u306B\u5F97\u70B9\u3092\u9078\u3093\u3067\u6700\u5927\u5316\
-  \u3059\u308B"
+title: "\u548C\u304C\u6307\u5B9A\u5024\u306E\u500D\u6570\u3067\u306A\u3044\u90E8\u5206\
+  \u96C6\u5408\u306E\u6700\u5927\u548C"
 ---
 
 各得点は非負整数で、使わない得点を任意に捨てられる。合計が正整数 $d$ の倍数ではないことを要求する。 可能なら最大得点と、捨てた添字（高々一個）を返す。

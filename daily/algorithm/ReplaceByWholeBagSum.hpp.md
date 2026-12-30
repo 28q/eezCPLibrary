@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReplaceByWholeBagSum.hpp
 layout: document
-title: "\u3059\u3079\u3066 1 \u306E\u5C71\u304B\u3089\u4E00\u5C71\u3092\u5168\u4F53\
-  \u548C\u3067\u7F6E\u304D\u63DB\u3048\u308B"
+title: "\u5168\u8981\u7D20 1 \u304B\u3089\u4E00\u8981\u7D20\u3092\u7DCF\u548C\u3067\
+  \u7F6E\u63DB\u3059\u308B\u914D\u5217\u69CB\u7BC9"
 ---
 
 目標と同数の山がすべて 1 から始まる。1 手で一山を、その手の直前の全体和に置き換える。 目標多重集合に到達できるなら最少手数を返す。

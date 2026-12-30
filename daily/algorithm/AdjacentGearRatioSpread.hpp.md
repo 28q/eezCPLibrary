@@ -68,9 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AdjacentGearRatioSpread.hpp
 layout: document
-title: "\u524D\u5F8C\u306E\u6B6F\u8ECA\u304B\u3089\u5F97\u3089\u308C\u308B\u96A3\u63A5\
-  \u30AE\u30A2\u6BD4\u306E\u6700\u5927\u500D\u7387\u3092\u6709\u7406\u6570\u3067\u6C42\
-  \u3081\u308B"
+title: "\u4E8C\u5217\u306E\u76F4\u7A4D\u306E\u6BD4\u3092\u6607\u9806\u306B\u4E26\u3079\
+  \u305F\u96A3\u63A5\u6BD4\u306E\u6700\u5927\u5024"
 ---
 
 前側と後側の歯数候補から一つずつ選ぶ。得られる相異なる後歯数/前歯数を小さい順に並べる。 隣り合う二つの比の倍率の最大値を既約分数で返す。異なる比が二つ未満なら解なし。

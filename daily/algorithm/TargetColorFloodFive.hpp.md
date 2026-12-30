@@ -61,9 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TargetColorFloodFive.hpp
 layout: document
-title: "\u5DE6\u4E0A\u306E\u9023\u7D50\u6210\u5206\u3092\u4E94\u56DE\u5857\u308A\u66FF\
-  \u3048\u6307\u5B9A\u8272\u306B\u306A\u308B\u6700\u5927\u9762\u7A4D\u3092\u6C42\u3081\
-  \u308B"
+title: "\u5DE6\u4E0A\u3092\u542B\u3080\u540C\u5024\u6210\u5206\u306E5\u56DE\u8272\u5909\
+  \u66F4\u3067\u6307\u5B9A\u8272\u6210\u5206\u9762\u7A4D\u6700\u5927\u5316"
 ---
 
 六色の格子で、左上の同色四連結領域を任意の色に置き換える。同色に接すれば結合する。五手後に指定色の領域をどこまで広げられるかを求める。

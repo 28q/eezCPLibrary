@@ -182,8 +182,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TaxiFleetChains.hpp
 layout: document
-title: "\u4E88\u7D04\u6E08\u307F\u306E\u4E57\u964D\u3092\u62C5\u5F53\u3059\u308B\u6700\
-  \u5C11\u30BF\u30AF\u30B7\u30FC\u53F0\u6570\u3092\u6C42\u3081\u308B"
+title: "\u6642\u523B\u30FB\u5EA7\u6A19\u5236\u7D04\u4ED8\u304DDAG\u306E\u6700\u5C0F\
+  \u30D1\u30B9\u88AB\u8986"
 ---
 
 ## 問題

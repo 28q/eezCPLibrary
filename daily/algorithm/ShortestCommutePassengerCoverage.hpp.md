@@ -80,8 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ShortestCommutePassengerCoverage.hpp
 layout: document
-title: "\u6700\u77ED\u8DDD\u96E2\u3067\u5E30\u308B\u904B\u8EE2\u8005\u3067\u9001\u8FCE\
-  \u3067\u304D\u308B\u540C\u4E57\u8005\u6570"
+title: "\u7D42\u70B9\u3078\u306E\u6700\u77ED\u7D4C\u8DEF\u96C6\u5408\u306E\u9078\u629E\
+  \u3067\u6307\u5B9A\u9802\u70B9\u88AB\u8986\u6570\u3092\u6700\u5927\u5316"
 ---
 
 ## 問題

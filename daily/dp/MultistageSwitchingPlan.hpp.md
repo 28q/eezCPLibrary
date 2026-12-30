@@ -106,8 +106,8 @@ data:
   verifiedWith: []
 documentation_of: daily/dp/MultistageSwitchingPlan.hpp
 layout: document
-title: "\u4E00\u6B21\u5143\u306E\u5207\u66FF\u8CBB\u7528\u4ED8\u304D\u591A\u6BB5\u968E\
-  \u8A08\u753B"
+title: "\u5404\u6BB5\u968E\u306E\u72B6\u614B\u9078\u629E\u3068\u8DDD\u96E2\u6BD4\u4F8B\
+  \u5207\u66FF\u8CBB\u7528\u306E\u6700\u5C0F\u5316 DP"
 ---
 
 昇順の状態座標、各段階の状態費用、段階間の切替係数に対して、状態費用と座標差に比例する切替費用の総和を最小にする経路を求める。

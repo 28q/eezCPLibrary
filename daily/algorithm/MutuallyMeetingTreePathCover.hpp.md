@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MutuallyMeetingTreePathCover.hpp
 layout: document
-title: "\u3069\u306E\u4E8C\u8DEF\u7DDA\u3082\u540C\u3058\u99C5\u306B\u505C\u307E\u308B\
-  \u6728\u306E\u8FBA\u5206\u89E3"
+title: "\u6728\u306E\u5168\u8FBA\u3092\u4E92\u3044\u306B\u4EA4\u5DEE\u3059\u308B\u5358\
+  \u7D14\u8DEF\u306B\u5206\u89E3\u3059\u308B\u69CB\u6210"
 ---
 
 ## 問題

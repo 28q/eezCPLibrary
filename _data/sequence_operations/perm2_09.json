@@ -2,7 +2,7 @@
   {
     "id": "sum-minimum-signed-permutation-inversions-by-fixed-value",
     "family": "perm",
-    "title": "位置固定の符号付き置換最小転倒数総和",
+    "title": "絶対値 v の位置を固定した符号付き順列の最小転倒数総和",
     "problem": "N と位置 K に対し、絶対値が1,…,Nの置換 P の各符号を独立に選べる。各 P の最小転倒数を、P[K] の絶対値 v=1,…,N 別に全置換で合計する。",
     "result": "各 v の総和 mod 998244353。N≤3,000,000、Kは0始まり。",
     "path": "daily/algorithm/PermutationOrderExpectation.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "minimum-synchronous-value-fixing-two-permutations",
     "family": "perm",
-    "title": "二順列で同じラベルを正位置へ交換する最少手",
+    "title": "同じ値を固定点にする二順列同時交換の最小回数",
     "problem": "置換 A,B が与えられる。1回でラベル i を選び、AとBのそれぞれにおいて i が正位置になるよう交換する。両方を恒等置換にする最少の選択列を求める。",
     "result": "選ぶラベルの列（長さが最少手数）。",
     "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
@@ -100,7 +100,7 @@
   {
     "id": "count-permutations-under-expiring-label-swap-strength",
     "family": "perm",
-    "title": "期限付きラベル交換後の部分目標置換数",
+    "title": "時刻 i の交換値を [i,i+S] に制限した部分順列完成数",
     "problem": "初期置換 A と部分指定の目標 B（未指定は−1）、強さ S に対し、時刻 i=0,…,N−1 には値域[i,i+S]内の2ラベルだけを交換できる（同一値を選んでもよい）。到達可能な B の完成数を求める。",
     "result": "個数 mod（合成数も可）。",
     "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
@@ -114,7 +114,7 @@
   {
     "id": "lex-maximum-mountain-relabel-without-extra-inversions",
     "family": "perm",
-    "title": "山型ラベル列再割当の辞書最大",
+    "title": "転倒数を増やさず山型列の値に順列を適用した辞書順最大列",
     "problem": "列1,2,…,K,K−1,…,2K−N（K≤N<2K）の全ラベルを同じ置換で再割当する。転倒数を増やさず辞書順最大にする割当を求める。",
     "result": "再割当置換（API値0始まり）。",
     "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "minimum-single-item-tail-moves-for-contiguous-colors",
     "family": "perm",
-    "title": "単品末尾移動で色を連続化する最小手",
+    "title": "要素の末尾移動で各値の出現を連続区間にする最小回数",
     "problem": "整数色ラベル列 A から任意の1要素を抜き、末尾へ動かす。各色が1つの連続区間に集まる最少回数を求める（色の並び順は任意）。",
     "result": "最少操作回数。",
     "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
@@ -142,7 +142,7 @@
   {
     "id": "permutation-value-multiple-jump-normal-game",
     "family": "perm",
-    "title": "ラベル倍数距離の上昇ジャンプゲーム",
+    "title": "値が増加し距離が現在値+1の倍数の移動ゲームの勝敗",
     "problem": "長さNの置換 P 上で、現在位置iから距離がP[i]+1の正の整数倍かつ値が大きい位置だけへ移れる。手がない側が負けるゲームの全開始位置の勝敗を求める。",
     "result": "各開始位置が必勝かの真偽配列。",
     "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
@@ -156,7 +156,7 @@
   {
     "id": "maximum-stay-or-cycle-step-reward",
     "family": "perm",
-    "title": "順列で停留か次位置へ進む固定手数得点最大",
+    "title": "置換写像または自己ループを K 回辿る最大報酬",
     "problem": "置換 P、各位置の整数報酬 A、開始位置 s と手数 K が与えられる。各手で現在位置の報酬を得て、同じ位置に停留かP[i]へ進む。ちょうどK手の最大得点を求める。",
     "result": "最大得点と、最初に何歩進んで以後停留するか。K≤10^9。",
     "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
@@ -170,7 +170,7 @@
   {
     "id": "first-decrement-and-swap-normal-game",
     "family": "perm",
-    "title": "先頭減算して交換する交互ゲーム",
+    "title": "先頭を1減らして任意の添字と交換するゲームの勝敗",
     "problem": "非負整数列 A（長さ2以上）で、先頭が0なら手番負け。そうでなければ先頭を1減らし任意の他位置と交換する。先手の勝敗を求める。",
     "result": "先手必勝なら true。",
     "path": "daily/algorithm/PermutationTwoTrackProcesses.hpp",
@@ -254,7 +254,7 @@
   {
     "id": "kth-permutation-label-in-two-adic-order",
     "family": "perm",
-    "title": "2進付値順のK番目ラベル",
+    "title": "2進付値と値で昇順ソートした整数の K 番目",
     "problem": "1,…,Nを2で割り切れる回数の昇順、同じ場合は値の昇順に並べる。K番目の値を求める。",
     "result": "1始まり順位・1始まり値。N,Kはuint64。",
     "path": "daily/algorithm/PermutationImplicitOrderQueries.hpp",
@@ -282,7 +282,7 @@
   {
     "id": "minimum-positive-reflection-sorted-tail",
     "family": "perm",
-    "title": "端側反射で正の昇順へし末尾最小",
+    "title": "軸の片側を 2A[i]−A[j] に置換して正の非減少列にする最小末尾値",
     "problem": "正整数列 A で任意の軸位置iを選び、その厳密な左側か右側全要素を $2A_i-A_j$ へ反射できる。全要素正かつ非減少な列にしたときの末尾値の最小を求める。",
     "result": "最小末尾値（64bit）。",
     "path": "daily/algorithm/PermutationValueSortingObjectives.hpp",
@@ -296,7 +296,7 @@
   {
     "id": "maximum-permutation-dot-product-minus-largest-term",
     "family": "perm",
-    "title": "最大項を差し引く順列内積最大",
+    "title": "ΣiP[i]−max(iP[i]) を最大化する順列",
     "problem": "長さNの置換P（数式は1始まり）について $\\sum_i iP_i-\\max_i iP_i$ を最大にする置換を求める。",
     "result": "最大値と最適置換（返却値は0始まり）。1≤N≤500。",
     "path": "daily/algorithm/PermutationValueSortingObjectives.hpp",
@@ -310,7 +310,7 @@
   {
     "id": "sort-by-rightward-three-index-difference-assignment",
     "family": "perm",
-    "title": "右二値差の左位置代入整列",
+    "title": "x<y<z に対する A[x]←A[y]−A[z] による整列構成",
     "problem": "整数列 A に対し x<y<z を選び、A[x] を A[y]−A[z] にできる。高々N手で非減少整列する操作列を求める。",
     "result": "(x,y,z) 列、または nullopt（不可能）。中間差の計算には64bitを使用すること。",
     "path": "daily/algorithm/PermutationValueSortingObjectives.hpp",

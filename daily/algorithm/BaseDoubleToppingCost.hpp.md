@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BaseDoubleToppingCost.hpp
 layout: document
-title: "\u4E00\u3064\u306E\u30D9\u30FC\u30B9\u3068\u5404\u4E8C\u53E3\u307E\u3067\u306E\
-  \u30C8\u30C3\u30D4\u30F3\u30B0\u3067\u76EE\u6A19\u4FA1\u683C\u306B\u8FD1\u3065\u3051\
-  \u308B"
+title: "\u4E00\u5217\u304B\u3089\u4E00\u8981\u7D20\u3068\u4ED6\u5217\u304B\u3089\u5404\
+  \ 0\u301C2 \u500B\u3092\u9078\u3076\u6700\u8FD1\u90E8\u5206\u548C"
 ---
 
 一つのベースを選び、各トッピングを0・1・2個から選ぶ。総額と目標価格の絶対差を小さくする。同差なら安い方を優先する。 最良の価格、ベースの元添字、各トッピングの個数を返す。

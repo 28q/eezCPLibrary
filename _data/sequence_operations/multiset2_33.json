@@ -2,7 +2,7 @@
   {
     "id": "bag-gift-box-or-upgrade-allocation",
     "family": "multiset",
-    "title": "箱の品質か追加料金で贈答条件を満たし、満足する人数を最大化する",
+    "title": "一対一割当または追加費用で個別閾値を満たす最大個数",
     "problem": "各人に最低価格の品を渡す。品質の足りる箱を一箱使うか、品を指定額まで値上げするとその人が満足する。",
     "result": "全員の最低価格を支払えるときの最大満足人数を返す。予算不足は解なし",
     "path": "daily/algorithm/GiftBoxOrUpgradeAllocation.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-shared-discount-retag-profit",
     "family": "multiset",
-    "title": "旧値札を転用する一斉割引で、再印刷費を引いた収入を最大化する",
+    "title": "全値の共通除数による切り上げと多重集合の差の費用を含む最大総和",
     "problem": "全商品の価格を同じ整数 $d\\ge2$ で割って切り上げる。旧値札を別商品にも使えるが、不足の値札には固定費用がかかる。",
     "result": "最大正味収入と、最も小さい最適除数を返す",
     "path": "daily/algorithm/SharedDiscountRetagProfit.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-budget-prefix-record-gifts",
     "family": "multiset",
-    "title": "配布予算と個別上限を守り、各時点の最高配布数の総和を最大化する",
+    "title": "個別上限・総和上限付きの全接頭辞最大値の総和最大化",
     "problem": "順に届く荷の個別上限と総予算 $K$ を与える。各位置に非負整数を配る。",
     "result": "全接頭辞での最大配布数の合計を最大化した値を返す",
     "path": "daily/algorithm/BudgetPrefixRecordGifts.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-common-and-private-round-stock",
     "family": "multiset",
-    "title": "共有箱と個人箱をすべて空にできる担当の巡回順を数える",
+    "title": "共有・個別の非負整数残量を巡回順に全消費できる順列数",
     "problem": "担当者は自分の順に、共用か自分専用の箱から一つ消費する。途中で手を飛ばさず全在庫を使い切る。",
     "result": "条件を満たす巡回順の総数を、指定法で返す",
     "path": "daily/algorithm/CommonAndPrivateRoundStock.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-major-minor-stock-queue",
     "family": "multiset",
-    "title": "多い側・少ない側の在庫を一つ取る二種類の客を全員受け入れられるか判定する",
+    "title": "二成分の最大側・最小側を単位減算する指示の実行順可否",
     "problem": "二種類の在庫があり、各客は現在の多数側か少数側のどちらか決まった側から一つ取る。同数時には両タイプが異なる側を選ぶ。",
     "result": "客を並べ替えて全員に渡せるかを返す",
     "path": "daily/algorithm/MajorMinorStockQueue.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-removable-coverage-providers",
     "family": "multiset",
-    "title": "資源別の必要担当人数を保ったまま外せる担当者を全て求める",
+    "title": "多重集合被覆の必要頻度を保つ単一集合の削除可能性",
     "problem": "各担当者の受け持つ資源と各資源の必要人数を与える。同じ人の同じ資源への重複登録は一人と数える。",
     "result": "一人だけ外しても全資源が必要人数に届く担当者番号を返す",
     "path": "daily/algorithm/RemovableCoverageProviders.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-adaptive-winner-stays-tournament",
     "family": "multiset",
-    "title": "勝者居残りの試合で次の挑戦者を適応的に選び、指定選手の優勝確率を最大化する",
+    "title": "確率行列付き逐次対戦の適応的な順序選択による指定要素の最終勝率最大化",
     "problem": "選手間の対戦勝率が既知。初戦の二人を選び、以降は結果を見て未出場者を一人ずつ勝者に対戦させる。",
     "result": "全員が出場した時点で指定選手が優勝する確率の最大を返す",
     "path": "daily/algorithm/AdaptiveWinnerStaysTournament.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-reserved-team-peer-probability",
     "family": "multiset",
-    "title": "一人を確保したチームに同じ所属の仲間が入る確率を求める",
+    "title": "一要素を固定した非復元抽出で同ラベルの別要素を含む確率",
     "problem": "指定の一人を確定し、残りは全員から一様に非復元抽出する。所属先別の人数と選抜人数を与える。",
     "result": "同所属の他の人を少なくとも一人選ぶ確率を返す。チームが組めなければ解なし",
     "path": "daily/algorithm/ReservedTeamPeerProbability.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-seeded-two-kind-cloning",
     "family": "multiset",
-    "title": "二つの複製規則で目標の元品数とコピー数を作れるか求める",
+    "title": "二成分の整数加算規則による指定ベクトルの到達判定",
     "problem": "元品一つから開始。元品からは元品一つとコピー一つを増やせ、コピーからはコピー二つを増やせる。元手は消えず、廃棄できない。",
     "result": "到達できる場合に、元品規則とコピー規則を使う回数を返す",
     "path": "daily/algorithm/SeededTwoKindCloning.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-incumbent-streak-champion",
     "family": "multiset",
-    "title": "勝者を先頭に残す列で、初めて指定連勝数に達した人と試合数を求める",
+    "title": "先頭二値の最大を先頭、最小を末尾に置く操作の連続勝利回数",
     "problem": "先頭二人が勝負し、強い人が先頭に残り、負けた人は末尾へ移る。同点なら先頭が勝つ。",
     "result": "最初に連続 $K$ 勝する人の元番号と、そこまでの試合数を返す",
     "path": "daily/algorithm/IncumbentStreakChampion.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-unlabeled-circular-group-counts",
     "family": "multiset",
-    "title": "指定した人数ごとに輪へ分け、回転と同サイズの輪の交換を除いた配置数を求める",
+    "title": "区別する要素の指定サイズ巡回置換への分割数",
     "problem": "全員を区別し、各グループの大きさの多重集合を与える。一つの輪の回転、同じ人数の輪の交換は同じ配置として数える。",
     "result": "厳密整数または指定法での配置数を返す。鏡映は区別する",
     "path": "daily/algorithm/UnlabeledCircularGroupCounts.hpp",

@@ -49,8 +49,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BatchedQuarterReductionRounds.hpp
 layout: document
-title: "\u6574\u6570\u533A\u9593\u3092\u540C\u6642\u4E8C\u9805\u306E\u56DB\u5206\u306E\
-  \u4E00\u5207\u308A\u6368\u3066\u3067\u30BC\u30ED\u306B\u3059\u308B"
+title: "\u7570\u306A\u308B2\u9805\u3092 floor(x/4) \u306B\u7F6E\u63DB\u3057\u3066\u5168\
+  \u98050\u306B\u3059\u308B\u6700\u5C0F\u56DE\u6570"
 ---
 
 整数区間 $[L,R]$ の各値を1個ずつ並べる。一手で異なる二位置を選び、それぞれを4で割って切り捨てる。すべてを0にする最少回数を各区間について求める。

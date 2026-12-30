@@ -204,7 +204,8 @@ data:
   - verify/verify-yosupo-ds/yosupo-range-chmin-chmax-add-range-sum.test.cpp
 documentation_of: fast/data-structure/TravelBeats.hpp
 layout: document
-title: "\u533A\u9593\u5236\u9650\u30FB\u52A0\u7B97\u3068\u7D2F\u7A4D\u79FB\u52D5\u91CF"
+title: "\u533A\u9593\u52A0\u7B97\u30FBchmin\u30FBchmax \u3068\u66F4\u65B0\u6642\u306E\
+  \u7D2F\u7A4D\u7D76\u5BFE\u5DEE"
 ---
 
 区間加算・上下からの切り詰めを続けながら、現在の区間統計と、各添字の値が初期状態からこれまでに動いた距離の合計を得る。終点の差だけでなく、往復した変化も加算する。

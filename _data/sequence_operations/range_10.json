@@ -16,7 +16,7 @@
   {
     "id": "paint-exact-neighborhood-count",
     "family": "range",
-    "title": "既着色点を保って色の連続区間数を指定する",
+    "title": "既知の色を保つ極大同値区間数指定の最小彩色費用",
     "problem": "固定された色と未着色点をもつ列で、未着色点の各色の価格が与えられる。着色後の極大単色区間数をちょうど G にする。",
     "result": "最小費用と全ての最終色。",
     "path": "daily/algorithm/PaintExactNeighborhoodCount.hpp",
@@ -30,8 +30,8 @@
   {
     "id": "two-road-checkpoint-collection",
     "family": "range",
-    "title": "共通の値で乗り換えながら二列の値を回収する",
-    "problem": "狭義増加する二列のどちらかの先頭から進み、共通値の地点でのみ乗り換えていずれかの末尾まで進む。通った値の総和を最大化する。",
+    "title": "狭義増加二列の共通値での遷移による経路重み最大化",
+    "problem": "狭義増加する二列のどちらかの先頭から右へ進み、同じ値の位置でのみ他方の列へ移動できる。いずれかの末尾までに通った値の総和を最大化する。",
     "result": "最大総和と各列を読んだ半開区間の列。",
     "path": "daily/algorithm/TwoRoadCheckpointCollection.hpp",
     "aliases": [
@@ -44,8 +44,8 @@
   {
     "id": "earliest-calendar-marking",
     "family": "range",
-    "title": "指定日にだけ印を付けて全カウンターを完了させる",
-    "problem": "各日に正の任意カウンターを 1 減らす、当日指定の値 0 のカウンターに印を付ける、または待つ。全てに印が付く最短日数を求める。",
+    "title": "一点単位減算・時刻別指定0要素の確定による最小完了時刻",
+    "problem": "非負整数列と時刻ごとの指定添字が与えられる。各時刻に正の任意要素を1減らす、当日指定の0要素を確定する、または何もしない。全要素を確定する最短時刻を求める。",
     "result": "最短日程の全操作。",
     "path": "daily/algorithm/EarliestCalendarMarking.hpp",
     "aliases": [
@@ -58,8 +58,8 @@
   {
     "id": "illegal-car-removal-costs",
     "family": "range",
-    "title": "両端削除と個別除去を使い分けて全ての印を取り除く",
-    "problem": "二値列を両端から各定額で取り除くか、内部の 1 を位置別単価で取り除き、印 1 を全てなくす。",
+    "title": "両端削除と内部の1の削除による全1除去の最小費用",
+    "problem": "二値列の左右端の削除と、任意位置の1の個別削除を許す。各操作に費用があるとき、全ての1を削除する最小費用を求める。",
     "result": "最小費用、左右から刈る元の範囲の長さと個別除去する元添字。",
     "path": "daily/algorithm/IllegalCarRemovalCosts.hpp",
     "aliases": [
@@ -72,8 +72,8 @@
   {
     "id": "ordered-cooldown-waits",
     "family": "range",
-    "title": "順序を変えずに同じ種類の仕事の間へ待機を挿入する",
-    "problem": "単位時間の仕事列、開始可能時刻、その回の実行後に同じ種類を待たせる時間が与えられる。順序を保って全仕事を終了する。",
+    "title": "同種要素の選択時間間隔下限付きの最小終了時刻",
+    "problem": "単位時間の操作の種類列と、種類ごとの実行間隔の下限が与えられる。操作順を保って必要な待機時刻を挿入し、全操作の最小終了時刻を求める。",
     "result": "最短終了時刻と各仕事の開始時刻。",
     "path": "daily/algorithm/OrderedCooldownWaits.hpp",
     "aliases": [
@@ -100,8 +100,8 @@
   {
     "id": "indivisible-right-bulk-push",
     "family": "range",
-    "title": "ある位置の全量をまとめて一つ右へ送る",
-    "problem": "非負列 P のある位置の中身を全部まとめて右隣へ送る操作で Q に一致させる。",
+    "title": "一点の全量の右隣への移送による最小変換回数",
+    "problem": "非負整数列 P の位置 i の全量を i+1 に加算し、P[i]=0 とする操作で目標列 Q に一致させる最小操作回数を求める。",
     "result": "最小手数と圧縮した左から右への掃引列。",
     "path": "daily/algorithm/IndivisibleRightBulkPush.hpp",
     "aliases": [
@@ -114,8 +114,8 @@
   {
     "id": "asymmetric-slope-lowering",
     "family": "range",
-    "title": "各辺の上り幅・下り幅の制限に合わせて高さを削る",
-    "problem": "高さ列 P の各点を 1 ずつ低くして、辺ごとに指定された上り幅・下り幅の上限を両方満たす。",
+    "title": "辺ごとの上下方向の隣接差制約を満たす最小減算量",
+    "problem": "整数列 P の各要素を1ずつ減らし、各辺ごとに与えられた右方向の値の増加幅上限・減少幅上限を満たす。最小総減算量を求める。",
     "result": "最小手数と全点で最大の完成列。",
     "path": "daily/algorithm/AsymmetricSlopeLowering.hpp",
     "aliases": [

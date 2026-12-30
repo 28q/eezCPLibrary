@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FavoriteNeighborCircleInvites.hpp
 layout: document
-title: "\u6307\u540D\u76F8\u624B\u306E\u96A3\u306B\u5EA7\u308C\u308B\u5186\u5353\u306E\
-  \u6700\u5927\u62DB\u5F85\u4EBA\u6570"
+title: "\u6A5F\u80FD\u30B0\u30E9\u30D5\u306E\u5F8C\u7D99\u9802\u70B9\u304C\u5186\u5468\
+  \u96A3\u63A5\u3059\u308B\u6700\u5927\u9802\u70B9\u96C6\u5408"
 ---
 
 ## 問題

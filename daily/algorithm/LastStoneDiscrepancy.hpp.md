@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LastStoneDiscrepancy.hpp
 layout: document
-title: "2 \u500B\u306E\u77F3\u3092\u3076\u3064\u3051\u3066\u6700\u5F8C\u306E\u77F3\
-  \u3092\u8EFD\u304F\u3059\u308B"
+title: "\u4E8C\u8981\u7D20\u3092\u5DEE\u306B\u7F6E\u63DB\u3057\u3066\u6700\u7D42\u6B8B\
+  \u91CF\u3092\u6700\u5C0F\u5316"
 ---
 
 任意の 2 石 $a,b$ を選び、差の絶対値の石 1 個に置き換える。差 0 は消える。 石が高々 1 個になるまで操作したときの最小残量を求める。

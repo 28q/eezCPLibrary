@@ -45,8 +45,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LateralCostRowSelection.hpp
 layout: document
-title: "\u884C\u3054\u3068\u306B\u4E00\u3064\u306E\u5024\u3092\u53D6\u308A\u6A2A\u79FB\
-  \u52D5\u306E\u8CBB\u7528\u3092\u5F15\u304F"
+title: "\u9023\u7D9A\u884C\u306E\u9078\u629E\u5217\u9593\u306E\u7D76\u5BFE\u5DEE\u8CBB\
+  \u7528\u4ED8\u304D\u884C\u5225\u9078\u629EDP"
 ---
 
 整数の得点表から各行ちょうど一セルを選ぶ。次行に移るとき、列の違いの絶対値と指定された単価の積だけ費用を払う。合計得点から費用を引いた最大値を求める。

@@ -69,9 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ChooseBroadcastSites.hpp
 layout: document
-title: "\u5019\u88DC\u5730\u70B9\u3092\u6307\u5B9A\u6570\u3060\u3051\u8D77\u52D5\u3057\
-  \u3066\u5168\u3066\u306E\u5BFE\u8C61\u30BB\u30EB\u306B\u5C4A\u304F\u6700\u5C11\u6642\
-  \u9593"
+title: "\u5019\u88DC\u304B\u3089 M \u59CB\u70B9\u3092\u9078\u3076\u591A\u59CB\u70B9\
+  \u5230\u9054\u6642\u523B\u6700\u5927\u5024\u306E\u6700\u5C0F\u5316"
 ---
 
 壁・対象セル・起動候補の盤で、候補からちょうど M 個を選ぶ。4近傍に1刻で伝播する信号が全ての対象セルに届く最少時間を求める。未選択の候補も通過できるが、そこに届く必要はない。

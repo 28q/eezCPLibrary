@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EvenBoundaryStationMarkings.hpp
 layout: document
-title: "\u7570\u8272\u3092\u7D50\u3076\u9053\u8DEF\u304C\u5076\u6570\u306B\u306A\u308B\
-  \u99C5\u306E\u8272\u5206\u3051\u6570"
+title: "\u5883\u754C\u8FBA\u6570\u304C\u5076\u6570\u3068\u306A\u308B K \u9802\u70B9\
+  \u90E8\u5206\u96C6\u5408\u6570"
 ---
 
 ## 問題

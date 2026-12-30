@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PairwiseEquidistantTreeMeetings.hpp
 layout: document
-title: "\u53C2\u52A0\u99C5\u304C\u4E92\u3044\u306B\u7B49\u8DDD\u96E2\u3068\u306A\u308B\
-  \u4F1A\u5408\u306E\u6570"
+title: "\u6728\u3067\u4EFB\u610F\u4E8C\u9802\u70B9\u304C\u540C\u8DDD\u96E2\u3068\u306A\
+  \u308B K \u9802\u70B9\u96C6\u5408\u306E\u500B\u6570"
 ---
 
 ## 問題

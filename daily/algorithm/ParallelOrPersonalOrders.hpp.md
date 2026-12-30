@@ -44,11 +44,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ParallelOrPersonalOrders.hpp
 layout: document
-title: "\u4E26\u884C\u914D\u9001\u3068\u4E00\u4EBA\u306E\u9010\u6B21\u53D7\u53D6\u3092\
-  \u7D44\u307F\u5408\u308F\u305B\u308B"
+title: "\u4E26\u5217\u51E6\u7406\u3068\u76F4\u5217\u51E6\u7406\u3092\u9078\u3079\u308B\
+  \u30BF\u30B9\u30AF\u306E\u6700\u77ED\u5B8C\u4E86\u6642\u523B"
 ---
 
-品ごとに配送に任せたときの時間 $a_i$ と、自分が取りに行く時間 $b_i$ がある。配送は全件同時開始、自分は受取を一件ずつ行い、両方を並行できる。 すべて受け取るまでの最短時間を求める。
+タスク $i$ について並列処理なら時間 $a_i$、共有の直列処理器なら時間 $b_i$ がかかる。並列処理は同時に開始でき、直列処理とも同時進行できる。 全タスクの最短完了時刻を求める。
 
 ## API
 

@@ -82,8 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctGroupSpread.hpp
 layout: document
-title: "\u7B49\u4EBA\u6570\u30FB\u540C\u5024\u306A\u3057\u306E\u73ED\u7DE8\u6210\u3067\
-  \u73ED\u5185\u306E\u5E45\u5408\u8A08\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u7B49\u30B5\u30A4\u30BA\u304B\u3064\u540C\u5024\u3092\u542B\u307E\u306A\u3044\
+  \u5206\u5272\u306E\u7FA4\u5E45\u7DCF\u548C\u6700\u5C0F\u5316"
 ---
 
 多重集合を $K$ 個の非空・同人数の班に完全分割する。同一班の値はすべて相異なる。 各班の最大値と最小値の差の総和の最小値を求める。

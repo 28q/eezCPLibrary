@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StockedStripePainting.hpp
 layout: document
-title: "\u5728\u5EAB\u306E\u3042\u308B\u8272\u3067\u5E45\u4E8C\u4EE5\u4E0A\u306E\u5E2F\
-  \u3092\u6577\u304F"
+title: "\u8272\u5225\u500B\u6570\u4E0A\u9650\u4ED8\u304D\u5E452\u4EE5\u4E0A\u306E\u5358\
+  \u8272\u5E2F\u306B\u3088\u308B\u5168\u76E4\u6577\u304D\u8A70\u3081"
 ---
 
 高さ $H$、幅 $W$ の盤面と色別の塗料個数に対し、盤面全体を同方向の帯で覆う。各色は高々一本、帯幅は二以上、各セルが塗料一個を消費する。

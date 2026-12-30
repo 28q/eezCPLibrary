@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CheapestNeighborMarks.hpp
 layout: document
-title: "\u6700\u5B89\u306E\u672A\u51E6\u7406\u70B9\u3068\u5143\u306E\u96A3\u3092\u5370\
-  \u4ED8\u3051\u3057\u3066\u9078\u629E\u9806\u3092\u6C42\u3081\u308B"
+title: "\u672A\u51E6\u7406\u6700\u5C0F\u8981\u7D20\u3068\u5143\u306E\u96A3\u63A5\u4F4D\
+  \u7F6E\u3092\u524A\u9664\u3059\u308B\u9806\u5E8F"
 ---
 
 値と元の添字の辞書順が最小の未処理点を選び、そこおよび元の両隣を処理済みにする。この操作を全点が処理済みになるまで繰り返す。

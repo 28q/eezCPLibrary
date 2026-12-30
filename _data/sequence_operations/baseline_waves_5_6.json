@@ -2,9 +2,9 @@
   {
     "id": "strict-neighbor-absorption",
     "path": "daily/algorithm/StrictNeighborAbsorption.hpp",
-    "title": "正整数列を隣接吸収で縮める",
+    "title": "大小の異なる隣接対の和への縮約による列変換",
     "family": "range",
-    "problem": "隣り合う異なる2値で、大きい方が小さい方を吸収して列を目標に一致させる。",
+    "problem": "正整数列 P,Q が与えられる。隣接する異なる値 x,y を選び、大きい方に小さい方を加算して小さい方を削除する。この操作で P を Q にできるか判定する。",
     "result": "可否と N−M 回の手順。",
     "aliases": [
       "隣接 吸収",
@@ -27,7 +27,7 @@
   {
     "id": "suffix-front-rotation-walks",
     "path": "daily/algorithm/SuffixFrontRotationWalks.hpp",
-    "title": "接尾辞移動を正確に K 回行う",
+    "title": "接尾辞の先頭移動をちょうど K 回行う変換の数",
     "family": "perm",
     "problem": "空でない真の接尾辞を先頭へ移し、ちょうど K 回後に目標列を得る。",
     "result": "可否とシフト列の通り数。任意の正の64ビット法。",
@@ -76,7 +76,7 @@
   {
     "id": "binary-adjacent-swap-flip",
     "path": "daily/string/BinaryAdjacentSwapFlip.hpp",
-    "title": "隣接交換と1点反転の料金を最小化する",
+    "title": "隣接交換と一点ビット反転による最小列変換費用",
     "family": "text",
     "problem": "二値列に対する隣接交換と1ビット反転を使い、指定列への変換費用を最小化する。",
     "result": "最小費用と圧縮手順。",

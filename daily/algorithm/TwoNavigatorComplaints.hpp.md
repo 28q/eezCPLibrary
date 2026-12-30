@@ -80,13 +80,13 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoNavigatorComplaints.hpp
 layout: document
-title: "\u4E8C\u53F0\u306E\u7D4C\u8DEF\u6848\u5185\u304B\u3089\u306E\u8B66\u544A\u6570\
-  \u304C\u6700\u5C0F\u306B\u306A\u308B\u9053\u9806"
+title: "\u4E8C\u3064\u306E\u8FBA\u8CBB\u7528\u4F53\u7CFB\u306E\u6700\u77ED\u8DEF\u304B\
+  \u3089\u306E\u9038\u8131\u6570\u5408\u8A08\u306E\u6700\u77ED\u8DEF"
 ---
 
 ## 問題
 
-各有向道路には二台の経路案内用の別々の費用がつく。現在地から目的地への最短路に含められない次の道路を選ぶと、その案内から警告を1回受ける。始点から終点までの最少警告数を求める。
+各有向辺には二種類の費用がある。それぞれの費用で見て、現在の頂点から終点への最短路に含まれない辺を選ぶと逸脱数を 1 増やす。 二体系の逸脱数合計の最小値を求める。
 
 ## API
 

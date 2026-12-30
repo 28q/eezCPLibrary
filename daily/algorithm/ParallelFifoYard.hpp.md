@@ -73,8 +73,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ParallelFifoYard.hpp
 layout: document
-title: "\u4E26\u5217\u306EFIFO\u5F15\u8FBC\u7DDA\u3067\u51FA\u5EAB\u9806\u3092\u7D44\
-  \u3080"
+title: "\u8907\u6570FIFO\u30AD\u30E5\u30FC\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
 ---
 
 ## 問題

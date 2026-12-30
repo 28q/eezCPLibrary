@@ -77,8 +77,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LastDryCrossing.hpp
 layout: document
-title: "\u6D78\u6C34\u5F8C\u3082\u4E0A\u4E0B\u3092\u6E21\u308C\u308B\u6700\u5F8C\u306E\
-  \u6642\u70B9\u3092\u6C42\u3081\u308B"
+title: "\u70B9\u524A\u9664\u5F8C\u306B\u4E0A\u8FBA\u3068\u4E0B\u8FBA\u304C\u9023\u7D50\
+  \u306A\u6700\u5F8C\u306E\u6642\u523B"
 ---
 
 最初はすべて陸の長方形と、順番に浸水するセルが与えられる。上から下へ四近傍で渡れる最後の操作接頭辞と、その時点での渡り方を求める。

@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FixedAncestorPileGameAllRoots.hpp
 layout: document
-title: "\u8377\u7269\u3092\u6307\u5B9A\u6BB5\u6570\u4E0A\u306E\u7956\u5148\u3078\u79FB\
-  \u3059\u30B2\u30FC\u30E0\u306E\u6839\u5225\u52DD\u6557"
+title: "\u5C71\u306E\u4EFB\u610F\u6B63\u500B\u6570\u3092 K \u7956\u5148\u3078\u79FB\
+  \u3059\u30B2\u30FC\u30E0\u306E\u5168\u6839\u52DD\u6557"
 ---
 
 ## 問題

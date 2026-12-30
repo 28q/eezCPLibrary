@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/WordRepetitionAndSelection.hpp
-    title: "\u8907\u88FD\u30FB\u90E8\u5206\u5217\u3068\u8A9E\u306E\u7E2E\u7D04"
+    title: "\u6587\u5B57\u5217\u306E\u53CD\u5FA9\u30FB\u90E8\u5206\u5217\u9078\u629E\
+      \u30FB\u7E2E\u7D04"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

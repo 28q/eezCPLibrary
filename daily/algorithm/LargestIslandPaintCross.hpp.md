@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LargestIslandPaintCross.hpp
 layout: document
-title: "\u4E00\u884C\u3068\u4E00\u5217\u3092\u9678\u306B\u3057\u3066\u6700\u5927\u306E\
-  \u5CF6\u3092\u4F5C\u308B"
+title: "\u4E00\u884C\u3068\u4E00\u5217\u30921\u306B\u3057\u3066\u6700\u5927\u56DB\u9023\
+  \u7D50\u6210\u5206\u30B5\u30A4\u30BA\u3092\u6700\u5927\u5316"
 ---
 
 二値盤面に対し、一行と一列を選び、その全セルを陸にする。四近傍で連結な最大の島の面積と選択する行列を求める。

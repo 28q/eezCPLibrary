@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/convolution/Convolution64.hpp
-    title: "64\u30D3\u30C3\u30C8\u6CD5\u306E\u591A\u9805\u5F0F\u7573\u307F\u8FBC\u307F"
+    title: "\u4EFB\u610F\u306E64\u30D3\u30C3\u30C8\u6CD5\u30FBmod 2\u2076\u2074 \u306E\
+      \u591A\u9805\u5F0F\u7573\u307F\u8FBC\u307F"
   - icon: ':warning:'
     path: fast/convolution/SparseNonnegativeConvolution.hpp
     title: "\u975E\u8CA0\u6574\u6570\u4FC2\u6570\u306E\u758E\u306A\u7573\u307F\u8FBC\

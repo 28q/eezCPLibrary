@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RechargeLitterTour.hpp
 layout: document
-title: "\u5145\u96FB\u5730\u70B9\u306E\u3042\u308B\u6559\u5BA4\u3067\u5168\u3066\u306E\
-  \u3054\u307F\u3092\u56DE\u53CE\u3059\u308B\u6700\u5C11\u6B69\u6570"
+title: "\u6700\u5927\u6B8B\u79FB\u52D5\u6570\u306E\u30EA\u30BB\u30C3\u30C8\u70B9\u4ED8\
+  \u304D\u5168\u6307\u5B9A\u9802\u70B9\u8A2A\u554F\u6700\u77ED\u8DEF"
 ---
 
 壁付き盤に開始点・ごみ・充電セルがある。1歩ごとに残量1を消費し、充電セル到着時は必ず満充電に戻る。すべてのごみを少なくとも一度訪れる最少歩数を求める。

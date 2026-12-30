@@ -44,11 +44,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ChainExtensionOutlets.hpp
 layout: document
-title: "\u96FB\u6E90\u30BF\u30C3\u30D7\u3092\u3064\u306A\u3044\u3067\u5FC5\u8981\u53E3\
-  \u6570\u3092\u78BA\u4FDD\u3059\u308B"
+title: "\u5404\u8981\u7D20\u3092\u4E00\u5EA6\u3060\u3051 a_i\u22121 \u306E\u5897\u5206\
+  \u3068\u3057\u3066\u52A0\u3048\u308B\u6700\u5C0F\u56DE\u6570"
 ---
 
-初期の空きコンセントに、未使用の電源タップを一つずつ挿せる。タップは空き口を一つ消費し、そのタップの全口が使えるようになる。 指定数以上の空き口を得る最少タップ数を求める。
+初期値が与えられ、未選択の正整数 $a_i$ を一つ選ぶ操作で現在値に $a_i-1$ を加える。 現在値を指定値以上にする最小操作回数を求める。
 
 ## API
 

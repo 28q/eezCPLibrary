@@ -7,8 +7,8 @@ data:
       \u9593\u548C\uFF09"
   - icon: ':warning:'
     path: daily/tree/DynamicTreeMedian.hpp
-    title: "\u9700\u8981\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u4E0A\u306E\u91CD\
-      \u307F\u4ED8\u304D\u4E2D\u592E\u5024 (DynamicTreeMedian)"
+    title: "\u6728\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u4E2D\u592E\u5024\uFF08\u9802\
+      \u70B9\u91CD\u307F\u66F4\u65B0\u30FB\u8DDD\u96E2\u548C\u6700\u5C0F\u5316\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\

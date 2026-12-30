@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/geometry/ActiveHull.hpp
-    title: "\u767B\u9332\u70B9\u306E\u52D5\u7684\u51F8\u5305\u3068\u51F8\u5C64\u5206\
-      \u89E3"
+    title: "\u9759\u7684\u5EA7\u6A19\u306E\u70B9\u6709\u52B9\u5316\u30FB\u7121\u52B9\
+      \u5316\u4ED8\u304D\u52D5\u7684\u51F8\u5305\u3068\u51F8\u5C64\u5206\u89E3"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

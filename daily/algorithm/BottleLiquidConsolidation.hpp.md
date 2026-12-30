@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BottleLiquidConsolidation.hpp
 layout: document
-title: "\u5168\u91CF\u3092\u6700\u5C11\u672C\u6570\u306E\u74F6\u306B\u96C6\u3081\u3001\
-  \u6CE8\u3050\u91CF\u3082\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u5168\u91CF\u3092\u4FDD\u6301\u3059\u308B\u6700\u5C11\u5BB9\u5668\u6570\u3068\
+  \u6700\u5C0F\u79FB\u9001\u91CF"
 ---
 
 各瓶の容量と現在量が与えられる。瓶の間で液体をこぼさず移せる。 空でない瓶数を最小化し、その中で移動した総量を最小化する。

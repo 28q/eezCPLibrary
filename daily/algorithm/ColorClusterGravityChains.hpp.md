@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ColorClusterGravityChains.hpp
 layout: document
-title: "\u540C\u8272\u306E\u5927\u304D\u306A\u9023\u7D50\u6210\u5206\u3092\u540C\u6642\
-  \u306B\u6D88\u3057\u3066\u843D\u3068\u3059"
+title: "\u540C\u5024\u56DB\u9023\u7D50\u6210\u5206\u306E\u30B5\u30A4\u30BA\u95BE\u5024\
+  \u4ED8\u304D\u540C\u6642\u524A\u9664\u30FB\u5217\u5727\u7E2E"
 ---
 
 色と空白からなる盤で、指定個数以上の同色四連結成分を全て同時に消し、各列を落下させる。消去を伴う回数および静止盤を求める。

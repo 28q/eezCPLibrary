@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LargestPileStrikeOrder.hpp
 layout: document
-title: "\u6700\u5927\u306E\u5C71\u3092\u5B9A\u6570\u305A\u3064\u524A\u3063\u305F\u3068\
-  \u304D\u306E\u6D88\u6EC5\u9806"
+title: "\u6700\u5927\u8981\u7D20\u306E\u5B9A\u91CF\u6E1B\u7B97\u306B\u3088\u308B\u524A\
+  \u9664\u9806"
 ---
 
 毎手、今もっとも高い正の山から $K$ 個を取り除く（0 で打ち切る）。同じ高さなら元添字が小さい方を選ぶ。 全山の消滅順を求める。

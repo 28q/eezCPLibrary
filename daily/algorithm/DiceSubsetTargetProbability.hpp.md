@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiceSubsetTargetProbability.hpp
 layout: document
-title: "\u72EC\u7ACB\u306A\u51FA\u76EE\u3092\u9078\u3093\u3067\u76EE\u6A19\u548C\u3092\
-  \u4F5C\u308C\u308B\u78BA\u7387"
+title: "\u72EC\u7ACB\u306A\u96E2\u6563\u4E00\u69D8\u5206\u5E03\u306E\u90E8\u5206\u96C6\
+  \u5408\u548C\u304C\u6307\u5B9A\u5024\u306B\u306A\u308B\u78BA\u7387"
 ---
 
 面数の異なる公平なサイコロを独立に振る。出目の部分集合で指定した総和を作れる確率を求める。作り方が複数でもその出目列は一度だけ数える。

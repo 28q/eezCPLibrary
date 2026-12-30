@@ -91,8 +91,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThresholdTruckTollsOnRootRoad.hpp
 layout: document
-title: "\u7A4D\u8F09\u91CF\u3092\u95BE\u5024\u3068\u3057\u3066\u5E30\u8DEF\u306B\u304B\
-  \u304B\u308B\u901A\u884C\u6599\u306E\u6700\u5927\u516C\u7D04\u6570"
+title: "\u6839\u30D1\u30B9\u306E\u95BE\u5024\u6761\u4EF6\u4ED8\u304D\u8FBA\u91CD\u307F\
+  GCD\u30AF\u30A8\u30EA"
 ---
 
 ## 問題

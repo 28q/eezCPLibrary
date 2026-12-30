@@ -48,12 +48,13 @@ data:
   verifiedWith: []
 documentation_of: daily/math/JosephusSurvivor.hpp
 layout: document
-title: "\u30E8\u30BB\u30D5\u30B9\u554F\u984C\u306E\u6700\u5F8C\u306E\u751F\u5B58\u8005"
+title: "\u30E8\u30BB\u30D5\u30B9\u554F\u984C\uFF08\u5186\u74B0\u4E0A\u306E k \u756A\
+  \u76EE\u9664\u53BB\u5F8C\u306E\u6700\u5F8C\u306E\u6DFB\u5B57\uFF09"
 ---
 
 ## 問題
 
-円状に並ぶ $$n$$ 人を先頭から数え、$$k$$ 人目を除去する操作を繰り返す。最後に残る人の番号を求める。
+円環上に並ぶ $n$ 個の要素から、現在位置を含め $k$ 番目の要素を削除する操作を繰り返す。最後に残る要素の元の添字を求める。
 
 ## API
 

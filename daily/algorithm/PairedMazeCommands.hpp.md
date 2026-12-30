@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PairedMazeCommands.hpp
 layout: document
-title: "\u4E8C\u4EBA\u306B\u540C\u3058\u65B9\u5411\u3092\u6307\u793A\u3057\u3066\u5408\
-  \u6D41\u3055\u305B\u308B"
+title: "\u540C\u65B9\u5411\u547D\u4EE4\u306B\u5BFE\u3059\u308B\u4E8C\u3064\u306E\u683C\
+  \u5B50\u72B6\u614B\u306E\u6700\u77ED\u5408\u6D41\u547D\u4EE4\u5217"
 ---
 
 壁付き格子の二点に対し、二人に毎回同じ上下左右の命令を出し、同じセルに到達させる最短命令列を求める。移動先が壁か盤外の人だけがその場に残る。

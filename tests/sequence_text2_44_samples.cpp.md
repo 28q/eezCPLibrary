@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/FlatRepetitionAndWordTraceRepairs.hpp
-    title: "\u5E73\u5766\u306A\u53CD\u5FA9\u7B26\u53F7\u30FB\u96A3\u63A5\u30DA\u30A2\
-      \u524A\u9664\u3068\u6841\u8868\u8A18"
+    title: "\u53CD\u5FA9\u7B26\u53F7\u30FB\u96A3\u63A5\u30DA\u30A2\u524A\u9664\u30FB\
+      \u6570\u5024\u8868\u8A18"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LargestRemainderSeats.hpp
 layout: document
-title: "\u4EBA\u6570\u6BD4\u306B\u5F93\u3044\u4F59\u308A\u9806\u3067\u6574\u6570\u306E\
-  \u67A0\u6570\u3092\u914D\u308B"
+title: "\u6BD4\u4F8B\u914D\u5206\u3092\u5E8A\u3068\u4F59\u308A\u306E\u964D\u9806\u3067\
+  \u6574\u6570\u5316\u3059\u308B\u65B9\u6CD5"
 ---
 
 非負の人数 $w_i$ と配る枠数 $H$ が与えられる。各群の理想枠数は $Hw_i/\sum w_i$。まず床を配り、残りは小数部分が大きい群から 1 枠ずつ配る。 同じ余りは小さい添字を優先した配分を厳密な整数計算で返す。

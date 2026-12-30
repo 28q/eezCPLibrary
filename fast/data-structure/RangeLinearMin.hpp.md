@@ -182,8 +182,8 @@ data:
   - verify/verify-yosupo-ds/yosupo-range-linear-add-range-min.test.cpp
 documentation_of: fast/data-structure/RangeLinearMin.hpp
 layout: document
-title: "\u4E00\u6B21\u5F0F\u306E\u533A\u9593\u52A0\u7B97\u3068\u50BE\u304D\u4ED8\u304D\
-  \u6700\u5C0F\u5024"
+title: "\u533A\u9593\u4E00\u6B21\u5F0F\u52A0\u7B97\u30FB\u50BE\u304D\u4ED8\u304D\u533A\
+  \u9593\u6700\u5C0F\u5024\u3068 argmin"
 ---
 
 整数配列に対し、任意区間に一次式を加え、区間内の

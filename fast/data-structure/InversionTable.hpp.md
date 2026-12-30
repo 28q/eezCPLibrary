@@ -166,7 +166,7 @@ data:
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
 documentation_of: fast/data-structure/InversionTable.hpp
 layout: document
-title: "\u9759\u7684\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\u8EE2\u5012\u548C"
+title: "\u9759\u7684\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\u8EE2\u5012\u6570"
 ---
 
 固定列の区間を任意の順序で受け取り、キーの**狭義**の転倒に重みを掛けて合計する。クエリの事前登録は不要。キーと重みは変更できない。重みの積の左右は固定で、行列のように積が非可換の環も扱う。

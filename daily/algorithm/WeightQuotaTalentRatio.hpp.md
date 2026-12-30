@@ -66,9 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WeightQuotaTalentRatio.hpp
 layout: document
-title: "\u6700\u4F4E\u7DCF\u91CD\u91CF\u3092\u6E80\u305F\u3057\u306A\u304C\u3089\u5358\
-  \u4F4D\u91CD\u91CF\u3042\u305F\u308A\u306E\u80FD\u529B\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u91CD\u91CF\u4E0B\u9650\u3092\u6E80\u305F\u3059\u90E8\u5206\u96C6\u5408\u306E\
+  \u4FA1\u5024\u91CD\u91CF\u6BD4\u6700\u5927\u5316"
 ---
 
 各品は正の重さと非負の能力を持ち、高々一度使える。選んだ品の総重量は $W$ 以上でなければならない。 能力総和を重量総和で割った値の最大値について、指定倍率を掛けた床を整数で求める。

@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FewMonotonePathCanvas.hpp
 layout: document
-title: "\u5358\u8ABF\u8DEF\u304C\u3061\u3087\u3046\u3069\u6307\u5B9A\u672C\u6570\u306B\
-  \u306A\u308B\u969C\u5BB3\u7269\u76E4\u3092\u69CB\u6210\u3059\u308B"
+title: "\u53F3\u4E0B\u5358\u8ABF\u8DEF\u6570\u304C\u6307\u5B9A\u3055\u308C\u305F\u4E8C\
+  \u5024\u969C\u5BB3\u7269\u76E4\u306E\u69CB\u6210"
 ---
 
 H×W盤の左上から右下へ右または下に進む経路がちょうどK本になるように障害物を配置する。ここで0≤K≤4。

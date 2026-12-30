@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WalletAndTillExchange.hpp
 layout: document
-title: "\u6709\u9650\u306E\u8CA1\u5E03\u304B\u3089\u652F\u6255\u3044\u3001\u91E3\u92AD\
-  \u3082\u542B\u3081\u305F\u53D7\u6E21\u679A\u6570\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u6709\u9650\u500B\u6570\u306E\u786C\u8CA8\u3067\u904E\u6255\u3044\u30FB\u91E3\
+  \u92AD\u3092\u8A31\u3059\u6700\u5C11\u4F7F\u7528\u679A\u6570"
 ---
 
 客の額面別在庫と店が無制限に使える釣銭の額面が与えられる。買物額より多く渡しても、差額をすべて釣銭で受け取ればよい。 受け渡す総枚数の最小値と最適な支払額を求める。

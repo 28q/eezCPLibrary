@@ -64,9 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RemoveOrTrainAverage.hpp
 layout: document
-title: "\u4EBA\u3092\u4E00\u4EBA\u5916\u3059\u304B\u500B\u4EBA\u306B\u9650\u5EA6\u4ED8\
-  \u304D\u306E\u5358\u4F4D\u8A13\u7DF4\u3092\u4F7F\u3044\u3001\u6B8B\u3063\u305F\u4EBA\
-  \u306E\u5E73\u5747\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u8981\u7D20\u524A\u9664\u3068\u500B\u5225\u4E0A\u9650\u4ED8\u304D\u5358\u4F4D\
+  \u52A0\u7B97\u3067\u5E73\u5747\u5024\u3092\u6700\u5927\u5316"
 ---
 
 一操作で一人を除外するか、残す人一人の能力を1上げる。一人の上昇量に共通の上限があり、総操作予算内で少なくとも一人を残す。 達成できる最高平均を正確な分数で、除外人数とともに返す。

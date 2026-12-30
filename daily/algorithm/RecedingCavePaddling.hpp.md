@@ -62,8 +62,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RecedingCavePaddling.hpp
 layout: document
-title: "\u6C34\u4F4D\u304C\u4E0B\u304C\u308B\u6D1E\u7A9F\u3067\u6F15\u3050\u30FB\u5F15\
-  \u304F\u3092\u5207\u308A\u66FF\u3048\u308B\u6700\u77ED\u8131\u51FA\u6642\u9593"
+title: "\u6642\u9593\u306B\u4F9D\u5B58\u3059\u308B\u901A\u904E\u6761\u4EF6\u3068\u79FB\
+  \u52D5\u8CBB\u7528\u3092\u6301\u3064\u683C\u5B50\u306E\u6700\u77ED\u5230\u7740\u6642\
+  \u523B"
 ---
 
 床高と天井高を持つ格子洞窟で、初期水位から毎0.1秒に1 cm水位が下がる。通行に必要な高さ50 cmと、出発床上の水深20 cmによる1秒/10秒の速度差を満たす最短到着時間を求める。

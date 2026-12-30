@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StraightRunRepair.hpp
 layout: document
-title: "\u4E00\u76F4\u7DDA\u306B\u6307\u5B9A\u500B\u6570\u306E\u5370\u3092\u5B8C\u6210\
-  \u3059\u308B\u6700\u5C11\u306E\u88DC\u4FEE"
+title: "\u6A2A\u30FB\u7E26\u306E\u9577\u3055 K \u306E\u9023\u7D9A\u533A\u9593\u3092\
+  \u5168\u6307\u5B9A\u5024\u306B\u3059\u308B\u6700\u5C0F\u70B9\u5909\u66F4\u6570"
 ---
 
 良品 o、補修可能 .、補修不能 x からなる盤で、横または縦に連続した K マスをすべて良品にする最少補修数と位置を求める。

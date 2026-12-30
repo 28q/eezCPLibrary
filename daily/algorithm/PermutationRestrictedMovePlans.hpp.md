@@ -22,28 +22,29 @@ data:
       \u6570\u3048\u4E0A\u3052\u7D71\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdvancedProcessQueries.hpp
-    title: "\u9806\u5217\u64CD\u4F5C\u306E\u9006\u50CF\u30FB\u6700\u9069\u533A\u9593\
-      \u5206\u5272\u30FB\u52D5\u7684\u6570\u3048\u4E0A\u3052"
+    title: "\u9806\u5217\u306E\u64CD\u4F5C\u9006\u50CF\u6570\u30FB\u533A\u9593\u4E26\
+      \u3079\u66FF\u3048\u30FB\u6BD4\u8F03\u4EA4\u63DB\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdversarialPaths.hpp
-    title: "\u6642\u7CFB\u5217\u76EE\u6A19\u7F6E\u63DB\u30FB\u6575\u5BFE\u7684\u4E26\
-      \u3079\u66FF\u3048\u30FB\u4E21\u7AEF\u8EE2\u9001"
+    title: "\u6642\u7CFB\u5217\u7F6E\u63DB\u306E\u5831\u916C\u6700\u5927\u5316\u30FB\
+      GCD\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FBLIS\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstrainedConstructs.hpp
     title: "\u6307\u5B9A\u6761\u4EF6\u304B\u3089\u306E\u7F6E\u63DB\u69CB\u6210\u30FB\
       \u5C40\u6240\u4EA4\u63DB\u8A08\u753B"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstrainedSortingCosts.hpp
-    title: "\u30DE\u30FC\u30AB\u30FC\u5236\u7D04\u30FB\u5024\u533A\u5206\u30FB\u63A5\
-      \u982D\u8F9E\u63A5\u5C3E\u8F9E\u30BD\u30FC\u30C8\u8CBB\u7528"
+    title: "\u96A3\u63A5\u30DE\u30FC\u30AB\u30FC\u4ED8\u304D\u518D\u633F\u5165\u30FB\
+      \u4E8C\u7FA4\u306E\u5024\u5206\u96E2\u30FB\u533A\u9593\u30BD\u30FC\u30C8\u8CBB\
+      \u7528"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstraintCompletion.hpp
     title: "\u7F6E\u63DB\u306E\u5408\u540C\u30FB\u53EF\u63DB\u5236\u7D04\u3068\u7279\
       \u6B8A\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstructiveProfiles.hpp
-    title: "\u7F6E\u63DB\u306E\u5C40\u6240\u89B3\u6E2C\u30FB\u8F9E\u66F8\u9806\u30FB\
-      \u5897\u6E1B\u90E8\u5206\u5217\u306E\u69CB\u6210"
+    title: "\u5C40\u6240\u6761\u4EF6\u30FB\u8F9E\u66F8\u9806\u30FBLIS/LDS \u306B\u3088\
+      \u308B\u9806\u5217\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/PermutationDynamicSortability.hpp
     title: "\u52D5\u7684\u6DFB\u5B57\u5236\u7D04\u30FB\u5270\u4F59\u5236\u7D04\u306B\
@@ -74,8 +75,8 @@ data:
       \u9806\u5217\u7D71\u8A08\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRankAndMergePlans.hpp
-    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\
-      \u306B\u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
+    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u4E8C\u5217\u306E\u30DE\u30FC\u30B8\u30FB\
+      \u9806\u5217\u306E\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/algorithm/PermutationStatisticalCounts.hpp
     title: "\u6700\u77ED\u64CD\u4F5C\u56DE\u6570\u5206\u5E03\u3068\u90E8\u5206\u7F6E\
@@ -86,8 +87,8 @@ data:
       \u30B5\u30A4\u30AF\u30EB\u9078\u629E\u306E\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/algorithm/PermutationWeightedCounting.hpp
-    title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
-      \u4E26\u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
+    title: "\u90E8\u5206\u7F6E\u63DB\u306E\u88DC\u5B8C\u30FB\u5B89\u5B9A\u30BD\u30FC\
+      \u30C8\u64CD\u4F5C\u5217\u30FB\u8EE2\u5012\u6570\u96C6\u8A08"
   - icon: ':warning:'
     path: tests/sequence_perm2_01.cpp
     title: tests/sequence_perm2_01.cpp
@@ -332,8 +333,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationRestrictedMovePlans.hpp
 layout: document
-title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\u63DB\
-  \u8A08\u753B"
+title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\u30FB\
+  \u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -354,7 +355,7 @@ int main() {
 
 <a id="sort-by-proper-subarray-sorts"></a>
 
-## 全体以外の区間ソートで最少操作
+## 真部分区間の昇順ソートで順列を整列する最小回数
 
 置換 P に対して、列全体ではない1区間を1手で昇順に整列できる。全体を昇順にする最小手数を求める。
 
@@ -374,7 +375,7 @@ int main() {
 
 <a id="three-index-simultaneous-array-swaps"></a>
 
-## 同じ中心の異なる辺交換を二列で同時実行
+## 共通添字を持つ2種類の同時交換による二列の一致判定・構成
 
 整数列 A,B が与えられる。相異なる i,j,k を選び、A の (i,j) と B の (i,k) を同時に交換する操作で一致させる。
 
@@ -394,7 +395,7 @@ int main() {
 
 <a id="position-drift-adjacent-swaps"></a>
 
-## 値増減を伴う隣接交換で列を変換
+## 隣接対 (x,y)→(y+h,x−h) による列変換の最小回数
 
 整数列 A,B と整数 h に対し、隣接対 (x,y) を (y+h,x−h) に置換する操作の最小回数を求める。
 
@@ -424,9 +425,9 @@ int main() {
 
 <a id="sort-by-unlocking-adjacent-indices"></a>
 
-## ロック解除回数に制約のある隣接整列
+## 交換可能にする添字数を K 以下に制限した隣接交換整列
 
-置換と各位置のロックフラグが与えられる。高々 K 回の永久解除と、両端が解除済みの隣接交換で昇順にする。
+置換と交換を禁止する位置の集合が与えられる。この集合から高々 K 個の位置を永久に除き、禁止されていない2隣接位置間の交換だけで昇順にする最小交換回数を求める。
 
 `minimum_unlock_adjacent_sort(p,locked,k)`：最少隣接交換回数と必要な解除位置、または nullopt。総手数は交換数＋解除位置数。
 
@@ -464,7 +465,7 @@ int main() {
 
 <a id="least-order-under-arbitrary-swap-budget"></a>
 
-## 任意交換回数予算内の辞書順最小置換
+## 任意交換高々 K 回で得られる辞書順最小置換
 
 置換 P を任意の2位置の交換で高々 K 回変更し、辞書順最小の置換を得る。
 

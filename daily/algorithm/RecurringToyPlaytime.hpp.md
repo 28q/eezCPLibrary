@@ -64,9 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RecurringToyPlaytime.hpp
 layout: document
-title: "\u4F11\u6B62\u6642\u9593\u306E\u5FC5\u8981\u306A\u304A\u3082\u3061\u3083\u3092\
-  \u9593\u5F15\u304D\u3001\u4E00\u5468\u9806\u3092\u7E70\u308A\u8FD4\u305B\u308B\u6642\
-  \u9593\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u90E8\u5206\u5217\u3092\u5468\u671F\u7684\u306B\u51E6\u7406\u3059\u308B\u518D\
+  \u5B9F\u884C\u9593\u9694\u5236\u7D04\u4ED8\u304D\u6700\u9577\u5B9F\u884C\u6642\u9593"
 ---
 
 各おもちゃには一回の遊び時間 $E_i$ と、遊び終えてから再使用までの最短待ち時間 $R_i$ がある。いくつか捨て、残りを元順で一周ずつ繰り返す。次のおもちゃが間に合わなければ終了する。 可能なら無限に遊ぶ最少廃棄数、そうでなければ最長の遊び時間とその最少廃棄数を返す。

@@ -48,8 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PrescribedLineMinorities.hpp
 layout: document
-title: "\u5168\u884C\u30FB\u5168\u5217\u3067\u5C11\u6570\u8272\u306E\u500B\u6570\u3092\
-  \u6307\u5B9A\u3059\u308B"
+title: "\u5168\u884C\u30FB\u5168\u5217\u3067 min(0 \u306E\u500B\u6570,1 \u306E\u500B\
+  \u6570) \u3092\u6307\u5B9A\u3057\u305F\u4E8C\u5024\u884C\u5217\u69CB\u6210"
 ---
 
 二値長方形の各行で少ない方の色を A 個、各列で少ない方の色を B 個とする盤を一つ求める。各線でどちらの色が少ないかは固定しない。

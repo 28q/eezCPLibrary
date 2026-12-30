@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BoundedCollectiveInspectionWalks.hpp
 layout: document
-title: "\u8907\u6570\u306E\u77ED\u3044\u70B9\u691C\u6B69\u884C\u3067\u5168\u99C5\u3092\
-  \u5C11\u306A\u304F\u3068\u3082\u4E00\u5EA6\u8A2A\u308C\u308B"
+title: "\u9577\u3055\u5236\u9650\u3055\u308C\u305F K \u500B\u306E\u6B69\u9053\u306B\
+  \u3088\u308B\u5168\u9802\u70B9\u88AB\u8986"
 ---
 
 ## 問題

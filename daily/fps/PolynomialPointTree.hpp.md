@@ -249,7 +249,8 @@ data:
   - verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
 documentation_of: daily/fps/PolynomialPointTree.hpp
 layout: document
-title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
+title: "\u591A\u9805\u5F0F\u306E\u7A4D\u6728\uFF08Product Tree\uFF09\u306B\u3088\u308B\
+  \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
 ---
 
 固定した点列と多項式の係数列に対して、各点での値を求める。逆に、各点での値から所定の次数未満の多項式を求める。点の積木（product tree）を照会間で使い回せる。

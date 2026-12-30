@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingWalkExit.hpp
 layout: document
-title: "\u5357\u6771\u306E\u77E2\u5370\u3092\u53CD\u8EE2\u3057\u306A\u304C\u3089\u6B69\
-  \u304F\u7B2C K \u56DE\u306E\u51FA\u53E3\u3092\u6C42\u3081\u308B"
+title: "\u53F3\u30FB\u4E0B\u306E\u9077\u79FB\u3092\u901A\u904E\u3054\u3068\u306B\u53CD\
+  \u8EE2\u3059\u308B\u7B2C K \u56DE\u306E\u51FA\u53E3\u5EA7\u6A19"
 ---
 
 各マスに東または南の初期矢印がある。毎回左上から歩き、矢印に従い進んだ直後にその矢印を反転する。盤外に出たら次の回を始める。第 K 回の出口を求める。

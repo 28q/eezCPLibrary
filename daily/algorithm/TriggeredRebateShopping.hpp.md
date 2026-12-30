@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TriggeredRebateShopping.hpp
 layout: document
-title: "\u4E00\u5B9A\u984D\u3092\u8D85\u3059\u3068\u9084\u5143\u3055\u308C\u308B\u5E97\
-  \u3067\u6E80\u8DB3\u5EA6\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "\u9078\u629E\u8CBB\u7528\u306E\u95BE\u5024\u8D85\u904E\u6642\u306B\u5B9A\u984D\
+  \u63A7\u9664\u3059\u308B\u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
 ---
 
 各品を高々一度買う。値札総計がしきい値を厳密に超えたときだけ一定額の還元を受け、それ以外は値札通り支払う。 精算後の負担が予算以下になる購入の最大満足度と、その値札総計を求める。

@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedLeagueMatchDays.hpp
 layout: document
-title: "\u5404\u9078\u624B\u306E\u5BFE\u6226\u9806\u3092\u5B88\u308B\u7DCF\u5F53\u305F\
-  \u308A\u306E\u6700\u77ED\u958B\u50AC\u65E5\u7A0B"
+title: "\u9802\u70B9\u3054\u3068\u306E\u5168\u96A3\u63A5\u8FBA\u51E6\u7406\u9806\u5E8F\
+  \u5236\u7D04\u4ED8\u304D\u6700\u77ED\u65E5\u6570"
 ---
 
 ## 問題

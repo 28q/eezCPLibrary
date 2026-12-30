@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DivisibleLoadTreeRegions.hpp
 layout: document
-title: "\u5404\u533A\u57DF\u306E\u8377\u91CD\u548C\u304C\u5272\u308A\u5207\u308C\u308B\
-  \u6728\u306E\u6700\u5927\u5206\u5272"
+title: "\u6210\u5206\u91CD\u307F\u7DCF\u548C\u304C\u6307\u5B9A\u5024\u306E\u500D\u6570\
+  \u3068\u306A\u308B\u6728\u306E\u6700\u5927\u5206\u5272\u6570"
 ---
 
 ## 問題

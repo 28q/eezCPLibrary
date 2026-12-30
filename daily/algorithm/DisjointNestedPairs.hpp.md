@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DisjointNestedPairs.hpp
 layout: document
-title: "\u500D\u7387\u6761\u4EF6\u3092\u6E80\u305F\u3059\u5927\u5C0F\u306E\u7BB1\u3092\
-  \ 1 \u5BFE 1 \u306B\u91CD\u306D\u308B"
+title: "\u500D\u7387\u6761\u4EF6\u3092\u6E80\u305F\u3059\u4E8C\u8981\u7D20\u306E\u6700\
+  \u5927\u30DA\u30A2\u6570"
 ---
 
 箱を互いに重ならない大小のペアにし、内箱 $x$ に対し外箱 $y$ は $y\ge rx$ を満たす必要がある。箱を 2 段以上連鎖させない。 作れるペア数の最大値を返す。

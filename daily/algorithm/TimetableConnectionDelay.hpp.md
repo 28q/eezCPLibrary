@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TimetableConnectionDelay.hpp
 layout: document
-title: "\u6642\u523B\u8868\u306E\u4E57\u7D99\u3092\u3059\u3079\u3066\u4FDD\u5B58\u3059\
-  \u308B\u6700\u5C0F\u9045\u5EF6\u5217"
+title: "\u6642\u523B\u4ED8\u304D\u8FBA\u306E\u65E2\u5B58\u63A5\u7D9A\u3092\u4FDD\u3064\
+  \u9045\u5EF6\u4F1D\u64AD\u306E\u6700\u5C0F\u5024"
 ---
 
 ## 問題

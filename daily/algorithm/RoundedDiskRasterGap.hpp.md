@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoundedDiskRasterGap.hpp
 layout: document
-title: "\u5186\u76E4\u3092\u8DDD\u96E2\u4E38\u3081\u3068\u5186\u5468\u306E\u91CD\u306D\
-  \u63CF\u304D\u3067\u63CF\u3044\u305F\u3068\u304D\u306E\u5DEE\u5206\u753B\u7D20\u6570"
+title: "\u4E8C\u7A2E\u985E\u306E\u6574\u6570\u4E38\u3081\u306B\u3088\u308B\u5186\u76E4\
+  \u683C\u5B50\u70B9\u96C6\u5408\u306E\u5BFE\u79F0\u5DEE\u306E\u500B\u6570"
 ---
 
 半径Rの円盤を「原点距離を最寄り整数に丸めてR以下」とする描画と、整数半径0からRまで各円周の一方の座標を丸めて対称点を塗る描画で比較する。色の異なる格子点の数を求める。

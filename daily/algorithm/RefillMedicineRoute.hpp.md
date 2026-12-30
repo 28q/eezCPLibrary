@@ -53,11 +53,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RefillMedicineRoute.hpp
 layout: document
-title: "\u4E00\u5EA6\u304D\u308A\u306E\u56DE\u5FA9\u85AC\u3067\u79FB\u52D5\u30A8\u30CD\
-  \u30EB\u30AE\u30FC\u3092\u88DC\u3046"
+title: "\u5730\u70B9\u3054\u3068\u306E\u6B8B\u79FB\u52D5\u6570\u306E\u4E00\u5EA6\u9650\
+  \u308A\u306E\u7F6E\u63DB\u306B\u3088\u308B\u683C\u5B50\u5230\u9054\u5224\u5B9A"
 ---
 
-床と壁、任意地点の使い切り薬が与えられる。初期エネルギー0から隣接移動で1消費し、その場の薬で値を指定量に置換して終点に着けるか判定する。
+障害物付き格子と、指定セルで高々一度ずつ残量を指定値に置換できる操作群が与えられる。初期残量は 0、隣接移動の費用は 1。同じセルに複数の操作があってよい。 指定終点への到達可否を返す。
 
 ## API
 

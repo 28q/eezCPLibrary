@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PreferenceClassSeating.hpp
 layout: document
-title: "\u597D\u304D\u306A\u96A3\u4EBA\u30FB\u7A7A\u304D\u96A3\u5E2D\u30FB\u5EA7\u6A19\
-  \u306E\u9806\u306B\u6559\u5BA4\u306E\u5E2D\u3092\u6C7A\u3081\u308B"
+title: "\u96A3\u63A5\u6307\u5B9A\u8981\u7D20\u6570\u30FB\u7A7A\u304D\u8FD1\u508D\u6570\
+  \u30FB\u5EA7\u6A19\u9806\u3067\u6C7A\u3081\u308B\u9010\u6B21\u683C\u5B50\u914D\u7F6E"
 ---
 
 N×Nの教室に生徒を指定順に座らせる。各生徒は(1)上下左右に好きな人が多い、(2)上下左右に空席が多い、(3)行、列が小さい、の優先順で空席を選ぶ。最後の座席と満足度を求める。

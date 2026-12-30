@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IrregularKeypadStroke.hpp
 layout: document
-title: "\u7A74\u306E\u3042\u308B\u30AD\u30FC\u30D1\u30C3\u30C9\u3067\u65B9\u5411\u5217\
-  \u306E\u5404\u884C\u672B\u306B\u6307\u3059\u30AD\u30FC\u3092\u8AAD\u3080"
+title: "\u4E0D\u898F\u5247\u683C\u5B50\u306E\u65B9\u5411\u6307\u5B9A\u79FB\u52D5\u3068\
+  \u5404\u547D\u4EE4\u5217\u5F8C\u306E\u30E9\u30D9\u30EB\u5217"
 ---
 
 文字キーと空所を持つ盤、始点、方向列のリストに対し、上下左右の移動を順に行い、各列の終了時の文字を求める。盤外または空所へ向かう一歩は無視する。

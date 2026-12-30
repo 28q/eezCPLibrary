@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoRowClearingDuel.hpp
 layout: document
-title: "\u4E8C\u6BB5\u306E\u9053\u3092\u5148\u624B\u304C\u6D88\u3057\u305F\u5F8C\u306E\
-  \u5F8C\u624B\u306E\u6700\u5927\u5F97\u70B9\u3092\u6291\u3048\u308B"
+title: "\u4E8C\u884C\u683C\u5B50\u306E\u5358\u8ABF\u8DEF\u6D88\u53BB\u30B2\u30FC\u30E0\
+  \u306E minimax \u91CD\u307F\u548C"
 ---
 
 非負得点の2行盤で、先手と後手が順に左上から右下まで右・下に歩く。先手は自分が通った得点を0にし、後手は通った残存得点を集める。先手が後手の最大得点を最小にする値と両者の最善経路を求める。

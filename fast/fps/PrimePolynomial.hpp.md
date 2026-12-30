@@ -282,7 +282,8 @@ data:
   - verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp
 documentation_of: fast/fps/PrimePolynomial.hpp
 layout: document
-title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u5206\u89E3\u3068\u65E2\u7D04\u6027"
+title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u65E2\u7D04\u5224\u5B9A\u30FB\
+  \u56E0\u6570\u5206\u89E3"
 ---
 
 実行時に指定する素数法で、モニック多項式を重複度付きで既約因子分解する。既約判定と、与えられた分解の決定的検証も使える。

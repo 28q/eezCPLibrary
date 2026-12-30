@@ -59,9 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleWallOpeningSizes.hpp
 layout: document
-title: "\u5404\u58C1\u3092\u72EC\u7ACB\u306B1\u500B\u3060\u3051\u958B\u3044\u305F\u3068\
-  \u304D\u305D\u306E\u4F4D\u7F6E\u304B\u3089\u5C4A\u304F\u5E83\u3055\u3092\u6C42\u3081\
-  \u308B"
+title: "\u5404\u58C1\u30BB\u30EB\u3092\u72EC\u7ACB\u306B\u901A\u904E\u53EF\u80FD\u306B\
+  \u3057\u305F\u5F8C\u306E\u56DB\u9023\u7D50\u6210\u5206\u30B5\u30A4\u30BA"
 ---
 
 二値盤の各壁について、その壁だけを空きセルに変えた盤を考える。元の壁位置を含めて4近傍で到達可能なセル数をすべての壁について求める。

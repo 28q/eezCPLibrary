@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DownDiagonalInkClosures.hpp
 layout: document
-title: "\u4E0B\u3068\u53F3\u4E0B\u306B\u9589\u3058\u308B\u5857\u308A\u8DB3\u3057\u3092\
-  \u6570\u3048\u308B"
+title: "\u9078\u629E\u30BB\u30EB\u3092\u4E0B\u30FB\u53F3\u4E0B\u65B9\u5411\u306B\u9589\
+  \u5305\u3059\u308B\u4E8C\u5024\u884C\u5217\u306E\u500B\u6570"
 ---
 
 既に黒いマスを保って任意の床を塗り足す。全ての黒マスの直下・右下も（存在すれば）黒となる完成盤の個数を求める。

@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalancedSiblingPrizeRoutes.hpp
 layout: document
-title: "\u304D\u3087\u3046\u3060\u3044\u306E\u901A\u884C\u672C\u6570\u304C\u307B\u307C\
-  \u7B49\u3057\u3044\u8CDE\u54C1\u7D4C\u8DEF"
+title: "\u5144\u5F1F\u3078\u306E\u901A\u904E\u672C\u6570\u5DEE\u304C1\u4EE5\u4E0B\u306E\
+  \ K \u6839\u30D1\u30B9\u306E\u6700\u5927\u91CD\u307F\u548C"
 ---
 
 ## 問題

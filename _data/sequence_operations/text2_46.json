@@ -2,7 +2,7 @@
   {
     "id": "text-minimize-numeral-over-injective-digit-assignments",
     "family": "text",
-    "title": "異なる記号を異なる桁に割り当てて数を最小化する",
+    "title": "記号から十進数字への単射割当による数値最小化",
     "problem": "空でない記号列に対し、基数と記号から相異なる桁への対応を自由に選ぶ。先頭を0にできないときの最小の数を求める。",
     "result": "最適基数・全桁・64ビットに収まる場合の数値",
     "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
@@ -34,7 +34,7 @@
   {
     "id": "text-equalize-many-word-runs-by-neighbor-replication",
     "family": "text",
-    "title": "同字の複製・間引きで複数の語を一つに揃える",
+    "title": "同字連続区間の伸縮で複数文字列を一致させる最小回数",
     "problem": "隣の同じ文字一つを取り去るか、一文字をその場で複製できる。全ての語を同一語にするための総操作数の最小値を求める。",
     "result": "達成する共通語と最小総手数、または不可能",
     "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
@@ -50,8 +50,8 @@
   {
     "id": "text-compare-random-and-optimal-keyboard-occurrence-counts",
     "family": "text",
-    "title": "ランダムなタイプで指定語が現れる期待数と最大数を求める",
-    "problem": "各キーを一様独立に押す。重複ラベルのあるキーボード、打鍵数、目標語から、目標語が部分語として出現する個数の期待値と最大可能値を求める。",
+    "title": "独立文字抽出によるパターンの期待出現数と最大出現数",
+    "problem": "重複を許す文字多重集合から毎回独立一様に抽出して長さ N の文字列を得る。指定パターンの重複を許す出現数の期待値と最大値を求める。",
     "result": "最大個数と期待個数",
     "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
     "anchor": "text-compare-random-and-optimal-keyboard-occurrence-counts",
@@ -114,8 +114,8 @@
   {
     "id": "text-count-independent-copy-from-neighbor-spellings",
     "family": "text",
-    "title": "各位置に元の隣人の文字を写して作れる異なる語数を求める",
-    "problem": "各位置で元の同位置または左右隣の文字から独立に一字を選ぶ。一斉に書き出す結果の異なる語数を求める。",
+    "title": "各位置の自身または隣接文字の一斉コピーによる相異なる文字列数",
+    "problem": "各位置について元の同位置または左右隣の文字から独立に一文字を選ぶ。全位置の一斉置換で得られる相異なる文字列の個数を求める。",
     "result": "任意の正の32ビット法での個数",
     "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
     "anchor": "text-count-independent-copy-from-neighbor-spellings",
@@ -130,7 +130,7 @@
   {
     "id": "text-maximize-prefix-length-sum-of-equal-sized-word-groups",
     "family": "text",
-    "title": "K語ずつのグループの共通接頭辞長の合計を最大化する",
+    "title": "K 要素ごとの文字列グループ分けで共通接頭辞長の総和を最大化",
     "problem": "辞書の各語は一度だけ使い、K語ずつのグループを作る。余りを残してよいとき、各組の最長共通接頭辞長の合計の最大を求める。",
     "result": "最大合計",
     "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
@@ -146,7 +146,7 @@
   {
     "id": "text-type-on-duplicate-key-strip-with-free-start",
     "family": "text",
-    "title": "同じキーが複数ある一直線の入力盤で移動距離を最小化する",
+    "title": "文字が重複する一次元座標列で目標順に読む最小移動距離",
     "problem": "キーラベルを一直線に並べた盤と目標ラベル列を与える。開始位置を自由に選べる一本指の打鍵で、移動距離の合計の最小値を求める。",
     "result": "最小距離、または打鍵不能",
     "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",

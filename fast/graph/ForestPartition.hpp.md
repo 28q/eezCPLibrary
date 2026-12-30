@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/linear-algebra/MinorIndex.hpp
-    title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
+    title: "\u884C\u30FB\u5217\u524A\u9664\u307E\u305F\u306F\u6210\u5206\u52A0\u7B97\
+      \u5F8C\u306E\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/forest_partition.cpp
@@ -260,8 +261,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
 documentation_of: fast/graph/ForestPartition.hpp
 layout: document
-title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\u304D\
-  \u7DCF\u548C"
+title: "\u6839\u4ED8\u304D\u5168\u57DF\u68EE\u306E\u91CD\u307F\u7A4D\u548C\uFF08\u6307\
+  \u5B9A\u8FBA\u306E\u5FC5\u9808\u30FB\u7981\u6B62\u30FB\u91CD\u307F\u7F6E\u63DB\uFF09"
 ---
 
 根ごとの重みを外部頂点への辺で表し、根付き森の重み積和を求める。固定グラフに対して、少数の辺の必須・禁止・重み置換を繰り返し問い合わせる。各更新は独立で、元のグラフは変わらない。

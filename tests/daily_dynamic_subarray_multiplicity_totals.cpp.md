@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/data-structure/DynamicSubarrayMultiplicityTotals.hpp
-    title: "\u70B9\u66F4\u65B0\u5F8C\u306E\u5168\u533A\u9593\u306E\u51FA\u73FE\u56DE\
-      \u6570\u3092\u96C6\u8A08\u3059\u308B"
+    title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u30FB\u5168\u9023\u7D9A\u533A\u9593\u306E\
+      \u51FA\u73FE\u983B\u5EA6\u5225\u7A2E\u985E\u6570\u306E\u7DCF\u548C"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -56,8 +56,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedSkewerPacking.hpp
 layout: document
-title: "\u4E09\u8272\u3092\u9806\u306B\u901A\u308B\u6C34\u5E73\u30FB\u5782\u76F4\u306E\
-  \u4E32\u3092\u91CD\u306D\u305A\u6700\u591A\u672C\u53D6\u308B"
+title: "\u4E09\u8272\u306E\u6307\u5B9A\u30D1\u30BF\u30FC\u30F3\u3092\u306A\u3059\u6C34\
+  \u5E73\u30FB\u5782\u76F4\u4E09\u9023\u7D9A\u30BB\u30EB\u306E\u6700\u5927\u975E\u91CD\
+  \u8907\u9078\u629E"
 ---
 
 三種類の異なる色の盤で、指定の三色が順に並ぶ横右・縦下の連続三マスを一本の串とする。マスを共有せずに選べる最多本数を求める。

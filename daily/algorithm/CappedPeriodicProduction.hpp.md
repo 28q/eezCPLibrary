@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CappedPeriodicProduction.hpp
 layout: document
-title: "\u751F\u7523\u5468\u671F\u3068\u53F0\u6570\u4E0A\u9650\u304B\u3089\u76EE\u6A19\
-  \u5728\u5EAB\u306E\u5B8C\u6210\u6642\u523B\u3092\u6C42\u3081\u308B"
+title: "\u8907\u6570\u5468\u671F\u5217\u3068\u4F7F\u7528\u53EF\u80FD\u6570\u4E0A\u9650\
+  \u3067\u76EE\u6A19\u500B\u6570\u306B\u5230\u9054\u3059\u308B\u6700\u65E9\u6642\u523B"
 ---
 
 機械 $i$ は時刻 $p_i,2p_i,\ldots$ に 1 個ずつ生産し、合計 $c_i$ 個で停止する。 総在庫が $T$ に達する最初の時刻を求める。

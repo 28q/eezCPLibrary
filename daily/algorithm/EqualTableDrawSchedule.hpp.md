@@ -48,9 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualTableDrawSchedule.hpp
 layout: document
-title: "\u5168\u30C1\u30FC\u30E0\u304C\u540C\u70B9\u306B\u306A\u308B\u7DCF\u5F53\u305F\
-  \u308A\u306E\u7D50\u679C\u3092\u6700\u5C11\u5F15\u304D\u5206\u3051\u6570\u3067\u69CB\
-  \u6210\u3059\u308B"
+title: "\u7DCF\u5F53\u305F\u308A\u306E\u52DD\u6557\u5272\u5F53\u3067\u5168\u5F97\u70B9\
+  \u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C11\u5F15\u5206\u6570"
 ---
 
 全チームが他の各チームと一試合ずつ対戦する。勝ちは3点、引き分けは双方1点、負けは0点。 全員同点となる結果のうち引き分けが最少のものを定数時間で個別照会できる形で返す。

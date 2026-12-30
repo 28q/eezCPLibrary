@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationValueSortingObjectives.hpp
 layout: document
-title: "\u533A\u9593sort\u8CBB\u7528\u30FB\u53CD\u5C04\u30FB\u7B97\u8853\u6574\u5217\
-  \u306E\u6700\u9069\u5316"
+title: "\u533A\u9593\u30BD\u30FC\u30C8\u8CBB\u7528\u30FB\u7247\u5074\u53CD\u5C04\u30FB\
+  \u6574\u6570\u52A0\u6E1B\u7B97\u306B\u3088\u308B\u6574\u5217"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -115,7 +115,7 @@ int main() {
 
 <a id="minimum-positive-reflection-sorted-tail"></a>
 
-## 端側反射で正の昇順へし末尾最小
+## 軸の片側を 2A[i]−A[j] に置換して正の非減少列にする最小末尾値
 
 正整数列 A で任意の軸位置iを選び、その厳密な左側か右側全要素を $2A_i-A_j$ へ反射できる。全要素正かつ非減少な列にしたときの末尾値の最小を求める。
 
@@ -125,7 +125,7 @@ int main() {
 
 <a id="maximum-permutation-dot-product-minus-largest-term"></a>
 
-## 最大項を差し引く順列内積最大
+## ΣiP[i]−max(iP[i]) を最大化する順列
 
 長さNの置換P（数式は1始まり）について $\sum_i iP_i-\max_i iP_i$ を最大にする置換を求める。
 
@@ -135,7 +135,7 @@ int main() {
 
 <a id="sort-by-rightward-three-index-difference-assignment"></a>
 
-## 右二値差の左位置代入整列
+## x<y<z に対する A[x]←A[y]−A[z] による整列構成
 
 整数列 A に対し x<y<z を選び、A[x] を A[y]−A[z] にできる。高々N手で非減少整列する操作列を求める。
 

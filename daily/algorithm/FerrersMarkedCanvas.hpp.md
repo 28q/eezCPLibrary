@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FerrersMarkedCanvas.hpp
 layout: document
-title: "\u758E\u306A\u8272\u6307\u5B9A\u3092\u6E80\u305F\u3059\u5DE6\u4E0A\u9589\u5305\
-  \u306E\u76E4\u9762\u3092\u4F5C\u308B"
+title: "\u6307\u5B9A 0/1 \u30BB\u30EB\u3092\u6E80\u305F\u3059\u5DE6\u4E0A\u9589\u5305\
+  \u884C\u5217\u306E\u69CB\u6210"
 ---
 
 黒いセルの左上にある全セルも黒でなければならない。巨大な盤で指定された黒と白を保つ塗り方が存在するか判定し、最小の黒領域を圧縮して返す。

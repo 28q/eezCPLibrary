@@ -89,8 +89,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HomecomingFirstVisitPrizes.hpp
 layout: document
-title: "\u5E30\u7740\u671F\u9650\u5185\u306E\u65C5\u3067\u521D\u8A2A\u554F\u5730\u70B9\
-  \u306E\u8CDE\u54C1\u3092\u6700\u5927\u5316"
+title: "\u5E30\u7740\u671F\u9650\u5185\u306E\u6B69\u9053\u3067\u521D\u8A2A\u554F\u9802\
+  \u70B9\u3060\u3051\u306E\u5229\u5F97\u548C\u6700\u5927\u5316"
 ---
 
 ## 問題

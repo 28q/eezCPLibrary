@@ -145,13 +145,13 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleRoundStockDelivery.hpp
 layout: document
-title: "\u914D\u9054\u3092\u4E2D\u7D99\u305B\u305A1\u30E9\u30A6\u30F3\u30C9\u3067\u5728\
-  \u5EAB\u3092\u5408\u308F\u305B\u308B"
+title: "\u4E2D\u7D99\u306A\u3057\u306E\u5BB9\u91CF\u4ED8\u304D\u8FBA\u79FB\u9001\u3067\
+  \u4E8C\u5206\u5E03\u3092\u4E00\u81F4\u3055\u305B\u308B\u53EF\u5426"
 ---
 
 ## 問題
 
-頂点ごとの初期在庫 $P$、目標 $Q$、容量つきの有向路線が与えられる。各荷物を留めるか1辺だけ運び、1ラウンドで $Q$ を作れるか求める。
+各頂点の初期量 $P$、目標量 $Q$、容量付き有向辺を与える。各単位を元の頂点に残すか一辺だけ移送して、目標配置 $Q$ を実現できるか求める。
 
 ## API
 

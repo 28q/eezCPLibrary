@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/SubarrayExtremaProfile.hpp
-    title: "\u5168\u533A\u9593\u9577\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\u5024\
-      \u96C6\u8A08"
+    title: "\u5168\u533A\u9593\u9577\u5225\u306E\u533A\u9593\u6700\u5C0F\u5024\u30FB\
+      \u6700\u5927\u5024\u306E\u7DCF\u548C\u3068\u6975\u5024"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

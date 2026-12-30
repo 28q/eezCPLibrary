@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GrowingComponentFloodPaint.hpp
 layout: document
-title: "\u4E00\u3064\u306E\u8D77\u70B9\u306E\u9023\u3060\u3051\u3092\u5857\u3063\u3066\
-  \u5168\u4F53\u3092\u540C\u8272\u306B\u3059\u308B"
+title: "\u6307\u5B9A\u70B9\u3092\u542B\u3080\u6975\u5927\u540C\u5024\u533A\u9593\u306E\
+  \u4E00\u62EC\u4EE3\u5165\u306B\u3088\u308B\u7B49\u5024\u5316"
 ---
 
 起点を一つ選び、そこを含む極大同色区間全体の塗り替えだけで指定色の一様列を作る。 最小手数の起点と塗り替え色列。

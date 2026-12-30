@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ColoredShapeOverprint.hpp
 layout: document
-title: "\u5186\u3068\u6B63\u65B9\u5F62\u306E\u6DF7\u8272\u5370\u5237\u304B\u3089\u6307\
-  \u5B9A\u70B9\u306ERGB\u3092\u6C42\u3081\u308B"
+title: "\u5186\u30FB\u6B63\u65B9\u5F62\u306E\u91CD\u8907\u88AB\u8986\u306B\u304A\u3051\
+  \u308B\u70B9\u306E\u8272\u6210\u5206\u5E73\u5747"
 ---
 
 整数座標の着色円・軸平行正方形を重ねる。いずれかの輪郭上は黒、被覆されなければ白、他は内部図形のRGB成分の平均を四捨五入した色を返す。

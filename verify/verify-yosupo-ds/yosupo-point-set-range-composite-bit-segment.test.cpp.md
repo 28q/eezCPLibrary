@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/data-structure/BitSegmentTree.hpp
-    title: "\u70B9\u4EE3\u5165\u3068\u975E\u53EF\u63DB\u533A\u9593\u7A4D\u306E\u30D3\
-      \u30C3\u30C8\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+    title: "\u70B9\u4EE3\u5165\u30FB\u975E\u53EF\u63DB\u533A\u9593\u7A4D\u30FB\u5883\
+      \u754C\u63A2\u7D22\uFF08\u30D3\u30C3\u30C8\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\
+      \uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

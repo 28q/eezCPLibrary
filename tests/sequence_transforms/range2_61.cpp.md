@@ -12,9 +12,8 @@ data:
       \u308B"
   - icon: ':warning:'
     path: daily/algorithm/CappedSubsetTargetProfile.hpp
-    title: "\u5024\u3092\u5207\u308A\u8A70\u3081\u308B\u5168\u4E0A\u9650\u306B\u3064\
-      \u3044\u3066\u76EE\u6A19\u90E8\u5206\u96C6\u5408\u548C\u3092\u5224\u5B9A\u3059\
-      \u308B"
+    title: "\u5168\u4E0A\u9650 x \u306B\u5BFE\u3059\u308B min(A[i],x) \u306E\u90E8\
+      \u5206\u96C6\u5408\u548C\u5224\u5B9A"
   - icon: ':warning:'
     path: daily/algorithm/EqualEndpointsInteriorSums.hpp
     title: "\u4E21\u7AEF\u304C\u5185\u90E8\u548C\u306B\u7B49\u3057\u3044\u533A\u9593\

@@ -67,8 +67,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RedPivotLineErasure.hpp
 layout: document
-title: "\u8D64\u3044\u652F\u70B9\u3060\u3051\u3092\u9078\u3076\u884C\u30FB\u5217\u306E\
-  \u767D\u5857\u308A\u3067\u6700\u5927\u9762\u7A4D\u3092\u4F5C\u308B"
+title: "\u6B8B\u5B58\u6307\u5B9A\u30E9\u30D9\u30EB\u306E\u30BB\u30EB\u3092\u4F7F\u3063\
+  \u305F\u884C\u30FB\u5217\u5168\u4F53\u524A\u9664\u306B\u3088\u308B\u6700\u5927\u524A\
+  \u9664\u9762\u7A4D"
 ---
 
 赤または青のマスから始め、残った赤マスを選んでその行全体か列全体を白にできる。最終的な白マス数を最大化する操作列を求める。

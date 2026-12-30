@@ -189,8 +189,8 @@ data:
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicBoundedSubarraySums.hpp
 layout: document
-title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u9577\u3055\u5236\u7D04\u90E8\u5206\u914D\u5217\
-  \u548C"
+title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u30FB\u9577\u3055\u5236\u7D04\u4ED8\u304D\u90E8\
+  \u5206\u914D\u5217\u548C\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\u5024"
 ---
 
 整数列と、採用する連続区間の長さの範囲 $[A,B]$ が与えられる。

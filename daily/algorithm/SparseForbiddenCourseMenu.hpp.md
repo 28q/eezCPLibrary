@@ -88,9 +88,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SparseForbiddenCourseMenu.hpp
 layout: document
-title: "\u96A3\u306E\u54C1\u3068\u76F8\u5BB9\u308C\u306A\u3044\u7D44\u304C\u758E\u306A\
-  \u30B3\u30FC\u30B9\u304B\u3089\u3001\u5168\u6BB5\u4E00\u54C1\u305A\u3064\u306E\u6700\
-  \u5B89\u30E1\u30CB\u30E5\u30FC\u3092\u9078\u3076"
+title: "\u96A3\u63A5\u3059\u308B\u6BB5\u306E\u7981\u6B62\u6DFB\u5B57\u5BFE\u4ED8\u304D\
+  \u6700\u5C0F\u7DCF\u548C\u9078\u629E"
 ---
 
 各段に料理候補と料金があり、隣接する二段の間だけに禁止組が列挙される。各段から一つずつ選ぶ。 禁止組を避ける最小総額と段ごとの選択添字を返す。無理なら解なし。

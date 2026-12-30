@@ -72,9 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GiftBoxOrUpgradeAllocation.hpp
 layout: document
-title: "\u7BB1\u306E\u54C1\u8CEA\u304B\u8FFD\u52A0\u6599\u91D1\u3067\u8D08\u7B54\u6761\
-  \u4EF6\u3092\u6E80\u305F\u3057\u3001\u6E80\u8DB3\u3059\u308B\u4EBA\u6570\u3092\u6700\
-  \u5927\u5316\u3059\u308B"
+title: "\u4E00\u5BFE\u4E00\u5272\u5F53\u307E\u305F\u306F\u8FFD\u52A0\u8CBB\u7528\u3067\
+  \u500B\u5225\u95BE\u5024\u3092\u6E80\u305F\u3059\u6700\u5927\u500B\u6570"
 ---
 
 各人に最低価格の品を渡す。品質の足りる箱を一箱使うか、品を指定額まで値上げするとその人が満足する。 全員の最低価格を支払えるときの最大満足人数を返す。予算不足は解なし。

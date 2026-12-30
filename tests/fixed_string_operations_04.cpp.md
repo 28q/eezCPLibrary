@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/KeyboardSpellingOperations.hpp
-    title: "\u6587\u5B57\u76E4\u30FB\u30B7\u30FC\u30EB\u30FB\u5DE6\u53F3\u8D70\u67FB\
-      \u3067\u8A9E\u3092\u7DB4\u308B\u64CD\u4F5C"
+    title: "\u96A3\u63A5\u79FB\u52D5\u30FB\u5186\u74B0\u30B7\u30D5\u30C8\u30FB\u6587\
+      \u5B57\u591A\u91CD\u96C6\u5408\u306E\u69CB\u6210"
   - icon: ':warning:'
     path: daily/string/LiteralExpansionOperations.hpp
     title: "\u56FA\u5B9A\u8A9E\u306E\u5C55\u958B\u30FB\u633F\u5165\u3068\u524A\u9664\

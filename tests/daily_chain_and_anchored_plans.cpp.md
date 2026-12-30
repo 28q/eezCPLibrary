@@ -15,8 +15,8 @@ data:
       \u90E8\u5206\u914D\u5217\u306E\u6700\u5927\u548C"
   - icon: ':warning:'
     path: daily/dp/MultistageSwitchingPlan.hpp
-    title: "\u4E00\u6B21\u5143\u306E\u5207\u66FF\u8CBB\u7528\u4ED8\u304D\u591A\u6BB5\
-      \u968E\u8A08\u753B"
+    title: "\u5404\u6BB5\u968E\u306E\u72B6\u614B\u9078\u629E\u3068\u8DDD\u96E2\u6BD4\
+      \u4F8B\u5207\u66FF\u8CBB\u7528\u306E\u6700\u5C0F\u5316 DP"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

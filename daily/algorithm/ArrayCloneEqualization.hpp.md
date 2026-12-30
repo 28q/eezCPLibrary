@@ -48,8 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ArrayCloneEqualization.hpp
 layout: document
-title: "\u888B\u5168\u4F53\u306E\u8907\u88FD\u3068\u4EA4\u63DB\u3067\u4E00\u8272\u306E\
-  \u888B\u3092\u4F5C\u308B"
+title: "\u5168\u591A\u91CD\u96C6\u5408\u306E\u8907\u88FD\u3068\u8981\u7D20\u4EA4\u63DB\
+  \u306B\u3088\u308B\u5168\u5024\u4E00\u81F4"
 ---
 
 袋の複製に 1 手、任意の 2 袋間で品を 1 個ずつ交換するのに 1 手かかる。初めに袋は 1 個。 いずれかの袋を一色にする最小手数を求める。

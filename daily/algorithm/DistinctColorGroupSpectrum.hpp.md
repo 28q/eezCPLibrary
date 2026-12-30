@@ -54,9 +54,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctColorGroupSpectrum.hpp
 layout: document
-title: "\u540C\u8272\u3092\u540C\u3058\u73ED\u306B\u5165\u308C\u306A\u3044\u30E9\u30D9\
-  \u30EB\u4ED8\u304D\u500B\u4EBA\u306E\u73ED\u5206\u3051\u3092\u3001\u5168\u73ED\u6570\
-  \u306B\u3064\u3044\u3066\u6570\u3048\u308B"
+title: "\u540C\u4E00\u30E9\u30D9\u30EB\u304C\u91CD\u8907\u3057\u306A\u3044\u533A\u5225\
+  \u4ED8\u304D\u8981\u7D20\u5206\u5272\u6570\uFF08\u5168\u30B0\u30EB\u30FC\u30D7\u6570\
+  \uFF09"
 ---
 
 色ごとの人数が与えられる。人は区別し、同一色から各班に入る人数は高々一人とする。班には名前がなく空班は作らない。 班数ごとの相異なる分割数を指定した法で返す。

@@ -82,7 +82,7 @@
   {
     "id": "maximize-strict-pairwise-wins",
     "family": "perm",
-    "title": "相手列に厳密勝利する位置数を最大化",
+    "title": "対応する値より真に大きい位置の個数を最大化する並べ替え",
     "problem": "元列を並べ替え、対応する相手列の値より真に大きい位置をできるだけ多く作る。",
     "result": "最大勝数と元要素の割り当て。",
     "path": "daily/algorithm/BlockRearrangementPlans.hpp",
@@ -110,7 +110,7 @@
   {
     "id": "cap-cycle-lengths-by-swaps",
     "family": "perm",
-    "title": "置換サイクルの長さに上限を課す",
+    "title": "置換の全サイクル長を K 以下にする最小交換回数",
     "problem": "置換の2位置の行き先を交換して、全サイクル長を K 以下にする最小交換列を求める。",
     "result": "任意交換の最短手順。目標置換は固定しない。",
     "path": "daily/algorithm/BlockRearrangementPlans.hpp",
@@ -123,7 +123,7 @@
   {
     "id": "longest-equal-run-one-swap",
     "family": "perm",
-    "title": "1回の任意交換で同値 run を最大化",
+    "title": "任意交換高々1回後の最長同値連続区間",
     "problem": "元列内の2位置を高々1回交換し、全要素が等しい連続区間の最大長を求める。",
     "result": "最大長。値は重複可。",
     "path": "daily/algorithm/BlockRearrangementPlans.hpp",

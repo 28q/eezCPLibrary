@@ -2,7 +2,7 @@
   {
     "id": "bag-stable-gap-bridges",
     "family": "multiset",
-    "title": "補助の数を挿入し値が連なる班数を最小にする",
+    "title": "整数挿入で隣接差 D 以下の連結成分数を最小化",
     "problem": "整数を昇順に並べ、値の差が $D$ を超える隣り合う品は違う班に置く。好きな整数を高々 $K$ 個挿入してよい。",
     "result": "最少班数と、それを達成するのに埋めるギャップを返す",
     "path": "daily/algorithm/StableGapBridges.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-ranked-quarters-pursuit",
     "family": "multiset",
-    "title": "下位四分の一を除く採点で相手に追いつく追加試合数を求める",
+    "title": "下位四分の一を除く二列の和を逆転するための要素追加数",
     "problem": "同数の得点を持つ二人について、それぞれ全試合の下位 $\\lfloor N/4\\rfloor$ 回を捨てて合計点を出す。追加試合では自分が満点 $M$、相手が0点を得る。",
     "result": "自分の合計点が相手以上になる最少の追加試合数を求める",
     "path": "daily/algorithm/RankedQuartersPursuit.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-rising-daily-store-prices",
     "family": "multiset",
-    "title": "毎日値上がりする店で全期間の購入個数を最大にする",
+    "title": "全価格が日ごとに 1 増えるとき固定予算で選べる累計個数",
     "problem": "各店には毎日一品ずつ在庫が入る。初日の価格は店ごとに異なり、全店で一日ごとに1上がる。予算は日ごとに同じ額へ戻り、繰越不可。",
     "result": "購入できる全期間の最大個数を返す",
     "path": "daily/algorithm/RisingDailyStorePrices.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-extreme-one-or-two-disposals",
     "family": "multiset",
-    "title": "最小二品か最大一品を捨てて残価を最大にする",
+    "title": "最小二要素または最大一要素を K 回削除する残存和最大化",
     "problem": "整数の袋から、現在最小の二品を一緒に取り除くか、最大の一品を取り除く手をちょうど $K$ 回行う。",
     "result": "残る総和の最大値と二品除去の回数を返す",
     "path": "daily/algorithm/ExtremeOneOrTwoDisposals.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-priority-quantum-completions",
     "family": "multiset",
-    "title": "最大残量優先で定量処理する完了順を求める",
+    "title": "最大要素から固定量を減算し正でなくなるまでの削除順",
     "problem": "正の作業量を持つ品を処理する。毎手、残量最大（同じなら元添字が小さい）の品を選び、残量を $K$ だけ減らす。0以下の品は完了する。",
     "result": "全品の完了順を、手を一回ずつ再現せずに返す",
     "path": "daily/algorithm/PriorityQuantumCompletions.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-exact-two-component-purchase",
     "family": "multiset",
-    "title": "二色の成分比を厳密に合わせて購入費を最小にする",
+    "title": "二成分和の比を指定した部分集合の最小費用",
     "problem": "各セットは二色の顔料を非負量含み、購入価格がある。各セットは一度だけ使える。二成分量がともに正で指定した比率に一致するよう選ぶ。",
     "result": "実現できる最小購入額を返す",
     "path": "daily/algorithm/ExactTwoComponentPurchase.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-complete-series-bonuses",
     "family": "multiset",
-    "title": "各組を完答した時だけのボーナスを含めて目標点に届く",
+    "title": "グループ全選択ボーナス付き閾値到達の最少要素数",
     "problem": "各組には同じ配点の問題が複数あり、組の全問題を解くと一度だけ追加点を得る。組をまたいで解いてよい。",
     "result": "目標に到達する最少問数と、組ごとの解答数を返す",
     "path": "daily/algorithm/CompleteSeriesBonuses.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-changing-output-leaders",
     "family": "multiset",
-    "title": "一人の実績が変わったあと首位の顔ぶれが変わったか調べる",
+    "title": "点更新前後の最大値をとる添字集合の変化判定",
     "problem": "全員が同じ初期得点で始め、一回に一人の得点だけが増減する。最高点の全員を順位表の首位として掲示する。",
     "result": "各更新で首位集合が変わったかと現在の最高得点を求める",
     "path": "daily/algorithm/ChangingOutputLeaders.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-two-choice-priority-suffix",
     "family": "multiset",
-    "title": "第一候補がなければ第二候補を受け取る配布を全接尾辞で評価する",
+    "title": "二候補への貪欲割当で成功する個数を全接尾辞について求める",
     "problem": "各人は二つの品種を希望し、品は各一つ。先頭から順に、残っている第一候補を選び、なければ第二候補を選ぶ。どちらもなければ何も得ない。",
     "result": "先頭の何人かが欠席した全ての場合に、受け取れた人数を求める",
     "path": "daily/algorithm/TwoChoicePrioritySuffix.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-weighted-completion-dishes",
     "family": "multiset",
-    "title": "料理の採用と調理順を選び日順で重み付けした満足度を最大にする",
+    "title": "部分集合の順列における選択順と値の積の総和最大化",
     "problem": "各料理は一日かかり、採用しないこともできる。空き日なしで料理を順に作ると、$t$ 日目の寄与は $t$ とその料理の満足度の積になる。",
     "result": "最大の満足度総和と実現する料理の元添字順を求める",
     "path": "daily/algorithm/WeightedCompletionDishes.hpp",
@@ -145,9 +145,9 @@
   {
     "id": "bag-round-weighted-pair-scores",
     "family": "multiset",
-    "title": "ラウンドが進むほど重くなる最大公約数ペア得点を最大化する",
-    "problem": "偶数個の品から未使用の二品を毎回選び、$r$ 回目には二値の最大公約数の $r$ 倍を得る。全品を一度ずつ使う。",
-    "result": "総得点の最大値と、その得点を出す添字対の順番を求める",
+    "title": "GCD ペアを組む順序で重み付き GCD 和を最大化",
+    "problem": "偶数長の正整数列を添字対に分割し、順に並べた第 $r$ 対へ $r\\operatorname{gcd}(A_i,A_j)$ を加える。全添字を一度ずつ使う。",
+    "result": "総和の最大値と添字対の順序を求める。",
     "path": "daily/algorithm/RoundWeightedPairScores.hpp",
     "aliases": [
       "LC1799",

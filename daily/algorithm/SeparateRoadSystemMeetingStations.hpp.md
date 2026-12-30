@@ -123,8 +123,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SeparateRoadSystemMeetingStations.hpp
 layout: document
-title: "\u4E8C\u4EBA\u304C\u5225\u3005\u306E\u9053\u8DEF\u7DB2\u3092\u4F7F\u3046\u3068\
-  \u304D\u306E\u6700\u5C0F\u8CBB\u7528\u5408\u6D41\u5730"
+title: "\u5225\u3005\u306E\u30B0\u30E9\u30D5\u306E\u4E8C\u59CB\u70B9\u304B\u3089\u306E\
+  \u8DDD\u96E2\u548C\u304C\u6700\u5C0F\u306E\u5168\u9802\u70B9"
 ---
 
 ## 問題

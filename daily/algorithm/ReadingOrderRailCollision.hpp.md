@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReadingOrderRailCollision.hpp
 layout: document
-title: "\u8AAD\u66F8\u9806\u306B\u8D70\u308B\u30C8\u30ED\u30C3\u30B3\u304C\u6700\u521D\
-  \u306B\u885D\u7A81\u3059\u308B\u30DE\u30B9\u3068\u6642\u523B\u3092\u6C42\u3081\u308B"
+title: "\u9806\u5E8F\u4ED8\u304D\u683C\u5B50\u4E0A\u306E\u8907\u6570\u70B9\u79FB\u52D5\
+  \u306E\u521D\u56DE\u885D\u7A81\u6642\u523B\u3068\u5EA7\u6A19"
 ---
 
 レール図のトロッコが上から下・左から右の順で各tickに一歩進む。曲線で向きを変え、交差点では各車が左・直進・右を繰り返す。指定tickまでの最初の同一マス衝突を求める。

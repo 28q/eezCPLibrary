@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctAxisItemTriples.hpp
 layout: document
-title: "\u9078\u3093\u3060\u4E09\u54C1\u306E\u3046\u3061\u3001\u5C11\u306A\u304F\u3068\
-  \u3082\u7247\u65B9\u306E\u5C5E\u6027\u304C\u5168\u54C1\u3067\u7570\u306A\u308B\u9078\
-  \u3073\u65B9\u3092\u6570\u3048\u308B"
+title: "\u4E8C\u5C5E\u6027\u306E\u5C11\u306A\u304F\u3068\u3082\u4E00\u65B9\u304C\u5168\
+  \u8981\u7D20\u3067\u76F8\u7570\u306A\u308B\u4E09\u3064\u7D44\u6570"
 ---
 
 相異なる二属性の組 $(x_i,y_i)$ を持つ品から、相異なる添字を三つ選ぶ。 三つの第一属性が相異なるか、三つの第二属性が相異なる選び方を重複なしで数える。

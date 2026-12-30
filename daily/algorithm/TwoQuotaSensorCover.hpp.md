@@ -63,11 +63,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoQuotaSensorCover.hpp
 layout: document
-title: "\u4E8C\u7A2E\u306E\u6709\u9650\u30BB\u30F3\u30B5\u30FC\u3067\u72EC\u7ACB\u306A\
-  \u533A\u9593\u3092\u8986\u3046\u6700\u5C11\u8CBB\u7528"
+title: "\u5404\u533A\u9593\u9577\u3092\u4E8C\u7A2E\u306E\u9577\u3055\u306E\u6709\u9650\
+  \u500B\u6570\u3067\u8986\u3046\u6700\u5C0F\u8CBB\u7528"
 ---
 
-覆うべき区間長の列と、長さ・単価・総在庫の決まった二種のセンサーが与えられる。区間をまたぐ流用を許さず、すべてを覆う最少費用を求める。
+区間長の列と、2種類それぞれの長さ・単価・使用個数上限が与えられる。各個体を1区間だけに割り当て、全ての区間を覆う最小費用を求める。
 
 ## API
 

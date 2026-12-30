@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BandedFenceConstruction.hpp
 layout: document
-title: "\u5404\u70B9\u306E\u8A31\u5BB9\u533A\u9593\u3068\u8FBA\u3054\u3068\u306E\u6BB5\
-  \u5DEE\u304B\u3089\u9AD8\u3055\u5217\u3092\u69CB\u6210\u3059\u308B"
+title: "\u5404\u8981\u7D20\u306E\u533A\u9593\u5236\u7D04\u3068\u96A3\u63A5\u7D76\u5BFE\
+  \u5DEE\u4E0A\u9650\u3092\u6E80\u305F\u3059\u5217\u306E\u69CB\u6210"
 ---
 
 各位置の高さを整数区間から選ぶ。隣接する高さの差の絶対値が辺ごとの上限を超えない列を一つ求める。

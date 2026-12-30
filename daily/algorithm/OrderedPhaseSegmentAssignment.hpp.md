@@ -56,12 +56,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedPhaseSegmentAssignment.hpp
 layout: document
-title: "\u56FA\u5B9A\u9806\u306E\u5C40\u9762\u306B\u975E\u7A7A\u533A\u9593\u3092\u4E00\
-  \u3064\u305A\u3064\u5272\u5F53\u3066\u308B\u6700\u9069\u5207\u308C\u76EE\u3092\u6C42\
-  \u3081\u308B"
+title: "\u9806\u5E8F\u56FA\u5B9A\u306E\u72B6\u614B\u5225\u5F97\u70B9\u5217\u3092\u975E\
+  \u7A7A\u533A\u9593\u306B\u5206\u5272\u3059\u308B\u6700\u5927\u548C"
 ---
 
-局面別の得点列が与えられる。全位置を各局面に順番に、非空の連続区間として割り当てて得点和を最大化する。
+状態ごとの時刻別重み列が与えられる。全位置を状態の順に非空連続区間へ割り当て、各位置の割当先状態の重み和を最大化する。
 
 ## API
 

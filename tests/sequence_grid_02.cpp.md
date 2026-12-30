@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/BinaryMarginSwitchPlan.hpp
-    title: "\u4E8C\u5024\u884C\u5217\u306E\u5468\u8FBA\u548C\u3092\u4FDD\u3064\u30B9\
-      \u30A4\u30C3\u30C1\u3092\u69CB\u6210\u3059\u308B"
+    title: "\u4E8C\u5024\u884C\u5217\u306E\u884C\u548C\u30FB\u5217\u548C\u3092\u4FDD\
+      \u30642\u884C2\u5217\u306E4\u30BB\u30EB\u53CD\u8EE2\u306B\u3088\u308B\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/BoardParityRepair.hpp
     title: "\u5404\u884C\u30FB\u5404\u5217\u306E\u5076\u5947\u3092\u6700\u5C11\u306E\

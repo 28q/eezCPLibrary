@@ -177,8 +177,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationAdvancedMoves.hpp
 layout: document
-title: "\u9806\u5217\u306E\u5230\u9054\u9806\u5E8F\u30FB\u5236\u7D04\u4ED8\u304D\u79FB\
-  \u52D5\u30FB\u8CBB\u7528\u6700\u9069\u5316"
+title: "\u9006\u8EE2\u5BFE\u4EA4\u63DB\u30FB\u95BE\u5024\u4ED8\u304D\u4EA4\u63DB\u30FB\
+  \u633F\u5165\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -198,7 +198,7 @@ int main() {
 
 <a id="arbitrary-inversion-only-swap-reachability"></a>
 
-## 任意位置の逆転対だけ交換できる可否
+## 逆転対 i<j, P[i]>P[j] の任意交換による到達判定
 
 2置換 P,Q が与えられる。i<j かつ現在 P[i]>P[j] の任意位置交換だけで Q にできるか判定する。
 
@@ -208,9 +208,9 @@ int main() {
 
 <a id="capacity-fatigue-permutation-sort"></a>
 
-## 現在の値の重さ制約つき交換整列
+## 位置・値ごとの不等式制約付き任意交換整列
 
-置換 P と位置ごとの耐荷重 A[i]、値ごとの重量 B[x] に対し、現在荷重が耐荷重未満の2位置だけを交換して昇順にする。
+置換 P と位置ごとの整数 A[i]、値ごとの整数 B[x] に対し、両端それぞれで B[P[i]]<A[i] を満たす2位置だけを交換して昇順にする。
 
 `minimum_capacity_guarded_sort(p,cap,weight)`：可否と最短任意交換列。
 
@@ -218,7 +218,7 @@ int main() {
 
 <a id="inverse-position-valued-insertion"></a>
 
-## 挿入位置を値とする追加手順の逆構成
+## 長さが増える列への位置 j・値 j の挿入列復元
 
 空列から、現在の位置 j に値 j を挿入する操作を繰り返す（0始まり）。指定列と一致する手順を求める。
 
@@ -238,7 +238,7 @@ int main() {
 
 <a id="least-permutation-disjoint-swaps-budget"></a>
 
-## 各位置1回だけ交換できる予算内辞書最小
+## 各添字高々1回かつ任意交換高々 K 回の辞書順最小置換
 
 置換 P と K に対し、任意の2位置を高々 K 回交換する。各位置は交換に高々一度しか使えない。
 
@@ -258,7 +258,7 @@ int main() {
 
 <a id="minimum-arbitrary-swaps-to-alternate-classes"></a>
 
-## 任意交換で2種類のクラスを交互にする最短
+## 二値列を任意交換で交互列にする最小回数
 
 0と1の列を任意の2位置の交換によって交互列にする。最初のビットは自由。
 
@@ -268,7 +268,7 @@ int main() {
 
 <a id="weighted-end-or-arbitrary-reinsertion-sort"></a>
 
-## 先頭末尾と任意挿入の費用が別の整列
+## 任意位置・先頭・末尾の値別移動費用による最小整列費用
 
 置換に対し値ごとに任意位置・先頭・末尾に移動する3つの非負費用 A,B,C が与えられる。昇順整列の最小費用を求める。
 
@@ -278,7 +278,7 @@ int main() {
 
 <a id="minimum-inversion-stable-interleaving"></a>
 
-## 2列の順序を保つ合流で転倒数最小
+## 二列の相対順序を保つマージでの最小転倒数
 
 2つの整数列 A,B を各列内部の順序を変えずに混ぜ、最終列の転倒数を最小化する。
 

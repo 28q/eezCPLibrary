@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoDayConsecutiveStudy.hpp
 layout: document
-title: "1\u6642\u9593\u30FB2\u6642\u9593\u30FB3\u6642\u9593\u2026\u306E\u7570\u306A\
-  \u308B\u6559\u6750\u3092\u4E8C\u65E5\u306E\u4E88\u7B97\u3067\u6700\u591A\u6570\u9078\
-  \u3076"
+title: "\u6B63\u6574\u6570 1,2,\u2026 \u306E\u4E8C\u5BB9\u91CF\u3078\u306E\u91CD\u8907\
+  \u306A\u3057\u6700\u5927\u500B\u6570\u5272\u5F53"
 ---
 
 教材 $i$ は正整数 $i$ 時間を要し、一冊を二日に分けることはできない。二日それぞれの時間上限が与えられる。 読める最大冊数を達成する、重複しない二日分の教材番号を返す。

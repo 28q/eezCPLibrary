@@ -32,7 +32,8 @@ data:
       \u30EB\u6700\u5C0F\u5316\u3068 min-plus \u7573\u307F\u8FBC\u307F"
   - icon: ':warning:'
     path: daily/dp/CausalMongeDP.hpp
-    title: "\u56E0\u679C\u9806\u5E8F\u3092\u5B88\u308B Monge DP"
+    title: "\u56E0\u679C\u9806\u5E8F\u4ED8\u304D Monge DP\uFF08\u78BA\u5B9A\u6E08\u307F\
+      \ DP \u5024\u3067\u9077\u79FB\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexFarthest.hpp
     title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\

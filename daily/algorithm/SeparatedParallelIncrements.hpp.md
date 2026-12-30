@@ -60,11 +60,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SeparatedParallelIncrements.hpp
 layout: document
-title: "\u9593\u9694\u3092\u7A7A\u3051\u3066\u540C\u6642\u52A0\u7B97\u3059\u308B\u6700\
-  \u5C11\u30E9\u30A6\u30F3\u30C9"
+title: "\u9078\u629E\u6DFB\u5B57\u9593\u306E\u8DDD\u96E2\u304C K \u4EE5\u4E0A\u306E\
+  \u540C\u6642\u5358\u4F4D\u52A0\u7B97\u306E\u6700\u5C0F\u56DE\u6570"
 ---
 
-一ラウンドに選ぶ位置同士の距離を K 以上に保ち、選んだ全位置に 1 加算して目標列にする。 最少ラウンド数と位置別の巡回区間。
+各操作で互いの添字差が K 以上となる位置を選び、その全位置に1を加算する。元列を目標列にする最小操作回数を求める。 最少ラウンド数と位置別の巡回区間。
 
 ## API
 

@@ -82,8 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IntervalWaypointLeaps.hpp
 layout: document
-title: "\u533A\u9593\u3092\u9806\u756A\u306B\u8A2A\u308C\u308B\u6700\u5C0F\u306E\u6700\
-  \u5927\u8DF3\u8E8D\u5E45"
+title: "\u533A\u9593\u5217\u306E\u9806\u6B21\u8A2A\u554F\u306B\u304A\u3051\u308B\u6700\
+  \u5927\u79FB\u52D5\u8DDD\u96E2\u306E\u6700\u5C0F\u5316"
 ---
 
 ## 問題

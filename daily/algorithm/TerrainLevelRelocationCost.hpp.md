@@ -66,9 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TerrainLevelRelocationCost.hpp
 layout: document
-title: "\u8FFD\u52A0\u30FB\u9664\u53BB\u30FB\u5217\u9593\u79FB\u52D5\u306B\u8CBB\u7528\
-  \u304C\u3042\u308B\u67F1\u3092\u6700\u5C0F\u8CBB\u7528\u3067\u7B49\u9AD8\u5316\u3059\
-  \u308B"
+title: "\u5358\u4F4D\u52A0\u6E1B\u7B97\u30FB\u8981\u7D20\u9593\u79FB\u9001\u306E\u8CBB\
+  \u7528\u4ED8\u304D\u5168\u8981\u7D20\u540C\u5024\u5316"
 ---
 
 各柱の高さと、一単位の追加・除去・他の柱への移動の三つの費用が与えられる。 すべてを同じ高さにする最小費用と、それを達成する最小の高さを返す。

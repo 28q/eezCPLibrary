@@ -104,8 +104,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CommonForestRoadAugmentations.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u68EE\u306B\u540C\u6642\u8FFD\u52A0\u3067\u304D\u308B\u6700\
-  \u591A\u306E\u9053\u8DEF"
+title: "\u4E8C\u68EE\u6797\u306E\u4E21\u65B9\u3092\u975E\u5DE1\u56DE\u306B\u4FDD\u3064\
+  \u6700\u5927\u5171\u901A\u8FBA\u8FFD\u52A0"
 ---
 
 ## 問題

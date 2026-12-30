@@ -6,8 +6,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationImplicitOrderQueries.hpp
     title: "\u6697\u9ED9\u8F9E\u66F8\u9806\u30FB\u6DFB\u5B57XOR\u66F4\u65B0\u30FB\u96A3\
@@ -22,8 +22,8 @@ data:
       \u30FB\u7F6E\u63DB\u30B2\u30FC\u30E0"
   - icon: ':warning:'
     path: daily/algorithm/PermutationValueSortingObjectives.hpp
-    title: "\u533A\u9593sort\u8CBB\u7528\u30FB\u53CD\u5C04\u30FB\u7B97\u8853\u6574\
-      \u5217\u306E\u6700\u9069\u5316"
+    title: "\u533A\u9593\u30BD\u30FC\u30C8\u8CBB\u7528\u30FB\u7247\u5074\u53CD\u5C04\
+      \u30FB\u6574\u6570\u52A0\u6E1B\u7B97\u306B\u3088\u308B\u6574\u5217"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp

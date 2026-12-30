@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BudgetHorizontalTowerSlices.hpp
 layout: document
-title: "\u9AD8\u3055\u4E00\u62EC\u5207\u4E0B\u3052\u306E\u4E00\u56DE\u306E\u91CF\u3092\
-  \u5236\u9650\u3057\u3066\u6700\u5C11\u56DE\u3067\u63C3\u3048\u308B"
+title: "1\u56DE\u306E\u7DCF\u6E1B\u7B97\u91CF\u5236\u9650\u4ED8\u304D\u306E\u5168\u5217\
+  \ chmin \u306B\u3088\u308B\u6700\u5C0F\u7B49\u5024\u5316\u56DE\u6570"
 ---
 
 各操作で高さ $h$ を選び、これを超える全ての塔を $h$ に切り下げる。一操作で削除できる総量に上限があるとき、全てを同じ高さにする最少回数を求める。

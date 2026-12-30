@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaximumRouteLabelMultiplicity.hpp
 layout: document
-title: "\u7D4C\u8DEF\u4E0A\u306E\u540C\u4E00\u6A19\u8B58\u306E\u6700\u5927\u51FA\u73FE\
-  \u6570"
+title: "\u6709\u5411\u30B0\u30E9\u30D5\u6B69\u9053\u306E\u540C\u4E00\u9802\u70B9\u30E9\
+  \u30D9\u30EB\u6700\u5927\u51FA\u73FE\u6570"
 ---
 
 ## 問題

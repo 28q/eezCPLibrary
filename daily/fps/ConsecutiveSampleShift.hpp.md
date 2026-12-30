@@ -115,7 +115,8 @@ data:
   - verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
 documentation_of: daily/fps/ConsecutiveSampleShift.hpp
 layout: document
-title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\u52D5"
+title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\uFF08\u8A55\u4FA1\
+  \u5024\uFF09\u306E\u5E73\u884C\u79FB\u52D5"
 ---
 
 次数が $N$ 未満である多項式の値 $f(0),\dots,f(N-1)$ と $c$ に対して、$f(c),\dots,f(c+M-1)$ を求める。

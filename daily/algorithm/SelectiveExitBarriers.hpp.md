@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SelectiveExitBarriers.hpp
 layout: document
-title: "\u826F\u3044\u99D2\u3060\u3051\u304C\u51FA\u53E3\u3078\u5C4A\u304F\u3088\u3046\
-  \u7A7A\u304D\u5E8A\u3092\u585E\u3050"
+title: "\u4E00\u65B9\u306E\u9802\u70B9\u96C6\u5408\u3060\u3051\u3092\u51FA\u53E3\u3078\
+  \u9023\u7D50\u3067\u304D\u308B\u969C\u5BB3\u30BB\u30EB\u914D\u7F6E"
 ---
 
 壁、空き床、良い駒 G と悪い駒 B の配置がある。空き床の一部を壁にしてすべての G を右下の出口に通し、どの B も出口に届かなくする配置を求める。

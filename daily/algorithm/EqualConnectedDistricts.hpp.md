@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualConnectedDistricts.hpp
 layout: document
-title: "\u7B49\u9762\u7A4D\u5206\u5272\u306E\u8272\u3054\u3068\u306E\u9762\u7A4D\u3068\
-  \u9023\u7D50\u6210\u5206\u6570\u3092\u691C\u7B97\u3059\u308B"
+title: "\u30E9\u30D9\u30EB\u3054\u3068\u306E\u7B49\u9762\u7A4D\u304B\u3064\u9023\u7D50\
+  \u306A\u683C\u5B50\u5206\u5272\u306E\u691C\u8A3C"
 ---
 
 各セルに地区番号が付いた格子を与える。指定数の全地区が同じ面積を持ち、それぞれ四近傍で連結か検査し、不正な地区を特定する。

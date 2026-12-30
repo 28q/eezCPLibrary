@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TrainingMultiplierBottleneck.hpp
 layout: document
-title: "\u6E1B\u7B97\u8A13\u7DF4\u3068\u500D\u7387\u306E\u5272\u308A\u5F53\u3066\u3067\
-  \u6700\u5927\u7A4D\u3092\u4E0B\u3052\u308B"
+title: "\u5358\u4F4D\u6E1B\u7B97\u4E88\u7B97\u3068\u500D\u7387\u306E\u5272\u5F53\u3067\
+  \u6700\u5927\u306E\u7A4D\u3092\u6700\u5C0F\u5316"
 ---
 
 値 $a_i$ と倍率 $f_j$ の 2 袋を一対一に割り当てる。先に $K$ 手まで値を単位減算でき、負にはできない。 割り当て後の最大積を最小化する。

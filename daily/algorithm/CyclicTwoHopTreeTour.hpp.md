@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicTwoHopTreeTour.hpp
 layout: document
-title: "\u6728\u306E\u99C5\u3092\u4E8C\u6B69\u4EE5\u5185\u306E\u30B8\u30E3\u30F3\u30D7\
-  \u3067\u4E00\u5DE1\u3059\u308B"
+title: "\u6728\u306E\u5168\u9802\u70B9\u306E\u8DDD\u96E22\u4EE5\u4E0B\u306E\u5DE1\u56DE\
+  \u9806\u5217"
 ---
 
 ## 問題

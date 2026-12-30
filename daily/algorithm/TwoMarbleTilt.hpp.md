@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoMarbleTilt.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u7389\u3092\u540C\u6642\u306B\u50BE\u3051\u8D64\u3060\u3051\
-  \u3092\u7A74\u306B\u843D\u3068\u3059"
+title: "\u4E8C\u3064\u306E\u70B9\u306E\u540C\u6642\u76F4\u9032\u79FB\u52D5\u306B\u3088\
+  \u308B\u6307\u5B9A\u70B9\u306E\u307F\u306E\u5438\u53CE\u5230\u9054"
 ---
 
 壁、穴、赤玉、青玉の盤を一方向に傾けると両方の玉が止まるまで転がる。指定した手数以内で、青玉を落とさず赤玉を落とす最短列を求める。

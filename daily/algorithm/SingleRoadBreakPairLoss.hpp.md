@@ -119,8 +119,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleRoadBreakPairLoss.hpp
 layout: document
-title: "\u4E00\u672C\u9053\u8DEF\u306E\u901A\u884C\u6B62\u3081\u3067\u5206\u304B\u308C\
-  \u308B\u99C5\u5BFE\u3092\u6700\u5927\u5316"
+title: "\u4E00\u8FBA\u524A\u9664\u5F8C\u306B\u9023\u7D50\u306A\u9802\u70B9\u5BFE\u6570\
+  \u306E\u6700\u5C0F\u5024"
 ---
 
 ## 問題

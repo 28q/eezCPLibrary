@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactHalfSumCuts.hpp
 layout: document
-title: "\u4E00\u8981\u7D20\u3092\u534A\u5206\u306B\u3057\u3066\u888B\u306E\u7DCF\u548C\
-  \u3092\u534A\u6E1B\u3055\u305B\u308B"
+title: "\u8981\u7D20\u306E\u534A\u6E1B\u64CD\u4F5C\u3067\u7DCF\u548C\u3092\u521D\u671F\
+  \u5024\u306E\u534A\u5206\u4EE5\u4E0B\u306B\u3059\u308B\u6700\u5C0F\u56DE\u6570"
 ---
 
 非負整数列の要素を選んで正確に半分にする操作を繰り返す（小数も残る）。 総和を初期値の半分以下にする最少回数と各要素の切断回数を求める。

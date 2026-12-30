@@ -316,8 +316,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp
 documentation_of: fast/graph/WeightedBlossom.hpp
 layout: document
-title: "\u91CD\u307F\u4ED8\u304D\u4E00\u822C\u30B0\u30E9\u30D5\u30DE\u30C3\u30C1\u30F3\
-  \u30B0\u3068\u6700\u9069\u6027\u8A3C\u660E"
+title: "\u4E00\u822C\u30B0\u30E9\u30D5\u306E\u6700\u5927\u91CD\u307F\u30DE\u30C3\u30C1\
+  \u30F3\u30B0\uFF08Blossom\u30FB\u6700\u9069\u6027\u8A3C\u660E\uFF09"
 ---
 
 二部とは限らない無向多重グラフで、端点を共有しない辺集合を重み付きで最適化する。最終解に加え、到達した辺数までの最適値と、最終解の双対証明書を返す。

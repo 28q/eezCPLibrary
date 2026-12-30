@@ -49,8 +49,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OpposedChuteBallExits.hpp
 layout: document
-title: "\u9006\u5411\u304D\u306E\u659C\u677F\u306E\u9593\u3067\u8A70\u307E\u308B\u7403\
-  \u306E\u843D\u4E0B\u5148"
+title: "\u5404\u884C\u306E\u96A3\u63A5\u65B9\u5411\u4E00\u81F4\u3067\u5B9A\u307E\u308B\
+  \u5217\u9077\u79FB\u306E\u6700\u7D42\u5230\u9054\u5217"
 ---
 
 すべてのセルに左または右へ傾いた斜板がある。上端の各列に球を入れる。斜板の向く側が壁、または隣の斜板とV字を作るなら球は詰まり、それ以外なら隣の列へ移って一段下に落ちる。各球の出口を求める。

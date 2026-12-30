@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LargestSmallestCutRegion.hpp
 layout: document
-title: "\u6307\u5B9A\u672C\u6570\u306E\u5207\u65AD\u5F8C\u306E\u6700\u5C0F\u533A\u57DF\
-  \u30B5\u30A4\u30BA\u3092\u6700\u5927\u5316"
+title: "K \u8FBA\u524A\u9664\u5F8C\u306E\u6700\u5C0F\u6728\u9023\u7D50\u6210\u5206\
+  \u30B5\u30A4\u30BA\u6700\u5927\u5316"
 ---
 
 ## 問題

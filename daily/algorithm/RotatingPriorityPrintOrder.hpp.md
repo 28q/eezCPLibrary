@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RotatingPriorityPrintOrder.hpp
 layout: document
-title: "\u9AD8\u512A\u5148\u5EA6\u304C\u6B8B\u308B\u9593\u306F\u5148\u982D\u3092\u672B\
-  \u5C3E\u306B\u56DE\u3059\u5370\u5237\u30AD\u30E5\u30FC\u306E\u5B8C\u4E86\u9806\u3092\
-  \u6C42\u3081\u308B"
+title: "\u5148\u982D\u79FB\u52D5\u30FB\u6700\u5927\u512A\u5148\u5EA6\u524A\u9664\u3092\
+  \u7E70\u308A\u8FD4\u3059\u30AD\u30E5\u30FC\u306E\u524A\u9664\u9806"
 ---
 
 優先度つきジョブが順に並ぶ。先頭が今の最高優先度なら印刷し、それ以外は列末尾へ回す。 全ジョブの実行順と各ジョブの完了順位を返す。

@@ -6,20 +6,20 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdvancedProcessQueries.hpp
-    title: "\u9806\u5217\u64CD\u4F5C\u306E\u9006\u50CF\u30FB\u6700\u9069\u533A\u9593\
-      \u5206\u5272\u30FB\u52D5\u7684\u6570\u3048\u4E0A\u3052"
+    title: "\u9806\u5217\u306E\u64CD\u4F5C\u9006\u50CF\u6570\u30FB\u533A\u9593\u4E26\
+      \u3079\u66FF\u3048\u30FB\u6BD4\u8F03\u4EA4\u63DB\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/PermutationWeightedCounting.hpp
-    title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
-      \u4E26\u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
+    title: "\u90E8\u5206\u7F6E\u63DB\u306E\u88DC\u5B8C\u30FB\u5B89\u5B9A\u30BD\u30FC\
+      \u30C8\u64CD\u4F5C\u5217\u30FB\u8EE2\u5012\u6570\u96C6\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -135,8 +135,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationAdversarialPaths.hpp
 layout: document
-title: "\u6642\u7CFB\u5217\u76EE\u6A19\u7F6E\u63DB\u30FB\u6575\u5BFE\u7684\u4E26\u3079\
-  \u66FF\u3048\u30FB\u4E21\u7AEF\u8EE2\u9001"
+title: "\u6642\u7CFB\u5217\u7F6E\u63DB\u306E\u5831\u916C\u6700\u5927\u5316\u30FBGCD\u5236\
+  \u7D04\u4ED8\u304D\u4EA4\u63DB\u30FBLIS\u6700\u9069\u5316"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -155,7 +155,7 @@ int main() {
 
 <a id="maximize-timed-adjacent-swap-target-rewards"></a>
 
-## 各時刻高々1隣接交換で報酬目標置換を訪問
+## 各時刻で隣接交換高々1回の目標置換一致報酬最大化
 
 初期置換は昇順。各時刻 i で高々1隣接交換をした後、指定目標 P[i] と一致すれば報酬 C[i] を得られる。全時刻を処理して得られる最大報酬を求める。
 
@@ -165,7 +165,7 @@ int main() {
 
 <a id="minimax-coprime-adjacent-swap-arrangement"></a>
 
-## 自由並べ替え後の互いに素隣接交換ゲーム
+## 添字の重ならない隣接対の交換で得られる辞書順最大列の最小化
 
 正整数列 A が与えられる。先手は自由に並べ替え、後手はGCDが1の隣接2項を何度でも交換して辞書順最大化する。その最悪結果を辞書順最小にする値列を求める。
 
@@ -185,7 +185,7 @@ int main() {
 
 <a id="min-cost-lis-under-local-inversion-thresholds"></a>
 
-## 先行大値個数の下限違反を最小化するLIS長分布
+## 先行する大きい値の個数の下限制約違反と LIS 長の最適化
 
 各位置 i の閾値 A[i]（0≤A[i]≤i）が与えられる。置換 P で、iより前のP[i]より大きい項数がA[i]未満ならその位置の費用を1とする。各目標LIS長 k=1,…,N 以上を実現する最小総費用を求める。
 

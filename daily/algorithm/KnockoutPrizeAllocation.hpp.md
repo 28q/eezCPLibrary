@@ -55,11 +55,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/KnockoutPrizeAllocation.hpp
 layout: document
-title: "\u52DD\u5229\u6570\u5225\u306E\u8CDE\u91D1\u304C\u3042\u308B\u52DD\u3061\u629C\
-  \u304D\u8868\u306E\u6700\u5927\u8CDE\u91D1\u3092\u6C42\u3081\u308B"
+title: "\u5B8C\u5168\u4E8C\u5206\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u9078\u624B\
+  \u30FB\u52DD\u5229\u6570\u5225\u91CD\u307F\u306E\u6700\u5927\u7DCF\u548C"
 ---
 
-選手順を固定した完全二分トーナメントで、全試合の勝者を自由に決められる。選手別・最終勝利数別の賞金が与えられたとき、総賞金の最大値を求める。
+葉の順序が固定された完全二分トーナメントで、各節点は左右の子の選択の一方を選ぶ。葉ごとの勝利回数別の重みが与えられるとき、全葉の重み和を最大化する。
 
 ## API
 

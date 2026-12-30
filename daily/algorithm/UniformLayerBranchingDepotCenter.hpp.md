@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformLayerBranchingDepotCenter.hpp
 layout: document
-title: "\u5168\u8449\u306E\u6DF1\u3055\u3068\u6700\u5C0F\u5206\u5C90\u6570\u3092\u6E80\
-  \u305F\u3059\u4E2D\u5FC3\u99C5"
+title: "\u5168\u8449\u306E\u6DF1\u3055\u4E00\u5B9A\u30FB\u5185\u90E8\u9802\u70B9\u306E\
+  \u5B50\u6570\u4E0B\u9650\u3092\u6E80\u305F\u3059\u6728\u306E\u6839"
 ---
 
 ## 問題

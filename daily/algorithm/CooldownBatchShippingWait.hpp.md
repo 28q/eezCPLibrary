@@ -62,9 +62,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CooldownBatchShippingWait.hpp
 layout: document
-title: "\u767A\u9001\u9593\u9694\u3068\u7A4D\u8F09\u4E0A\u9650\u3092\u5B88\u3063\u3066\
-  \u6CE8\u6587\u306E\u5F85\u3061\u6642\u9593\u7DCF\u548C\u3092\u6700\u5C0F\u5316\u3059\
-  \u308B"
+title: "\u767A\u751F\u6642\u523B\u4ED8\u304D\u8981\u7D20\u3092\u51E6\u7406\u9593\u9694\
+  \u30FB\u500B\u6570\u4E0A\u9650\u4ED8\u304D\u3067\u51E6\u7406\u3059\u308B\u7DCF\u5F85\
+  \u3061\u6642\u9593\u6700\u5C0F\u5316"
 ---
 
 発注時刻が昇順の注文列が与えられる。一度に最大 $K$ 件を発送し、次の発送まで最低 $X$ 時間待つ。総待ち時間の最小値を求める。

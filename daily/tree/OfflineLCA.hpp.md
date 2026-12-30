@@ -4,26 +4,26 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/HypotheticalSingleLineFarePaths.hpp
-    title: "\u4E00\u3064\u306E\u8DEF\u7DDA\u8272\u3060\u3051\u5358\u4FA1\u3092\u5909\
-      \u3048\u305F\u3068\u304D\u306E\u6728\u4E0A\u904B\u8CC3"
+    title: "\u8FBA\u8272\u4E00\u7A2E\u985E\u3060\u3051\u306E\u91CD\u307F\u3092\u5909\
+      \u66F4\u3057\u305F\u6728\u8DDD\u96E2\u30AF\u30A8\u30EA"
   - icon: ':warning:'
     path: daily/algorithm/IndependentTreeTripDiscounts.hpp
-    title: "\u96A3\u63A5\u3057\u306A\u3044\u90FD\u5E02\u306B\u5272\u5F15\u3092\u9069\
-      \u7528\u3057\u3066\u6728\u306E\u5168\u65C5\u7A0B\u3092\u6700\u5B89\u306B\u3059\
-      \u308B"
+    title: "\u6728\u306E\u72EC\u7ACB\u9802\u70B9\u96C6\u5408\u306E\u901A\u904E\u8CBB\
+      \u534A\u6E1B\u306B\u3088\u308B\u5168\u6307\u5B9A\u7D4C\u8DEF\u8CBB\u7528\u6700\
+      \u5C0F\u5316"
   - icon: ':warning:'
     path: daily/algorithm/RechargingStationCapacity.hpp
-    title: "\u88DC\u7D66\u5730\u70B9\u306E\u9593\u3092\u4F55\u5EA6\u3067\u3082\u6E80\
-      \u5145\u96FB\u3057\u306A\u304C\u3089\u79FB\u52D5\u3059\u308B\u6700\u5C0F\u96FB\
-      \u6C60\u5BB9\u91CF"
+    title: "\u88DC\u7D66\u70B9\u9593\u306E\u8DDD\u96E2\u4E0A\u9650\u306E\u6700\u5C0F\
+      \u5024\uFF08\u88DC\u7D66\u70B9\u5BFE\u30DC\u30C8\u30EB\u30CD\u30C3\u30AF\u8DDD\
+      \u96E2\uFF09"
   - icon: ':warning:'
     path: daily/algorithm/SimultaneousDirectedTripDemands.hpp
-    title: "\u5168\u3066\u306E\u6307\u5B9A\u65C5\u7A0B\u3092\u540C\u6642\u306B\u5B9F\
-      \u73FE\u3059\u308B\u9053\u8DEF\u306E\u4E00\u65B9\u901A\u884C\u5316"
+    title: "\u6307\u5B9A\u5168\u6709\u5411\u5230\u9054\u8981\u6C42\u3092\u6E80\u305F\
+      \u3059\u7121\u5411\u30B0\u30E9\u30D5\u5411\u304D\u4ED8\u3051"
   - icon: ':warning:'
     path: daily/algorithm/SingleRoadRemovalsForTwoZones.hpp
-    title: "\u9053\u8DEF\u3092\u4E00\u672C\u3060\u3051\u5916\u3057\u3066\u4E8C\u90E8\
-      \u306B\u5206\u3051\u3089\u308C\u308B\u5168\u5019\u88DC"
+    title: "\u8FBA\u4E00\u3064\u306E\u524A\u9664\u3067\u4E8C\u90E8\u30B0\u30E9\u30D5\
+      \u3068\u306A\u308B\u5168\u5019\u88DC\u8FBA"
   - icon: ':warning:'
     path: daily/algorithm/SwapRearrangement.hpp
     title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
@@ -179,10 +179,11 @@ data:
   - verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
 documentation_of: daily/tree/OfflineLCA.hpp
 layout: document
-title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
+title: "\u30AA\u30D5\u30E9\u30A4\u30F3 LCA\uFF08\u6700\u8FD1\u5171\u901A\u7956\u5148\
+  \uFF09\u306E\u4E00\u62EC\u8A08\u7B97"
 ---
 
-親配列で表された根付き森と頂点対の列に対し、各対の最小共通祖先を入力順に求める。
+根付き森と頂点対の一覧に対し、各頂点対の最近共通祖先（LCA）を一括で求める。
 
 親の値は頂点番号（$0$ 始まり）または根を表す `-1`。親の番号順に制約はありません。
 異なる木の対には `-1`、同じ頂点の対にはその頂点を返します。

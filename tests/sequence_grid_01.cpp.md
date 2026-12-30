@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/CrossLightsOutPlan.hpp
-    title: "\u4E0A\u4E0B\u5DE6\u53F3\u3068\u81EA\u8EAB\u306E\u540C\u6642\u53CD\u8EE2\
-      \u3092\u6700\u77ED\u3067\u89E3\u304F"
+    title: "\u5341\u5B57\u8FD1\u508D\u306E\u540C\u6642 XOR \u306B\u3088\u308B\u4E8C\
+      \u5024\u884C\u5217\u5909\u63DB\u306E\u6700\u5C11\u56DE\u6570"
   - icon: ':warning:'
     path: daily/algorithm/FixedRectangleBitBrush.hpp
     title: "\u56FA\u5B9A\u30B5\u30A4\u30BA\u306E\u9577\u65B9\u5F62\u3092\u53CD\u8EE2\
@@ -14,8 +14,8 @@ data:
     title: "\u884C\u30FB\u5217\u3092\u5358\u8272\u3067\u4E0A\u66F8\u304D\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/MonochromeLayerPrinter.hpp
-    title: "\u5404\u8272\u4E00\u5EA6\u306E\u9577\u65B9\u5F62\u5370\u5237\u3092\u5FA9\
-      \u5143\u3059\u308B"
+    title: "\u8272\u5225\u4E00\u5EA6\u306E\u9577\u65B9\u5F62\u4E0A\u66F8\u304D\u306B\
+      \u3088\u308B\u76EE\u6A19\u884C\u5217\u306E\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/OrderedSubmatrixDeletion.hpp
     title: "\u884C\u5217\u304B\u3089\u884C\u30FB\u5217\u3092\u6D88\u3057\u3066\u4E00\

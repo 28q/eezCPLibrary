@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StreamingDequeDispatch.hpp
 layout: document
-title: "\u7247\u5074\u304B\u3089\u5165\u5EAB\u3057\u4E21\u5074\u304B\u3089\u51FA\u5EAB\
-  \u3059\u308B"
+title: "Deque \u306E\u7247\u7AEF\u633F\u5165\u30FB\u4E21\u7AEF\u524A\u9664\u306B\u3088\
+  \u308B\u6307\u5B9A\u5217\u5909\u63DB"
 ---
 
 ## 問題

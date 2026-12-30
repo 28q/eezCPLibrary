@@ -2,7 +2,7 @@
   {
     "id": "single-retreat-capital-layers",
     "family": "transport",
-    "title": "首都から一度だけ後退できる道路旅程",
+    "title": "始点距離非増加の辺を高々一度通る最小到達距離層",
     "problem": "有向道路網と全駅に到達できる首都に対し、首都からの距離が増えない辺を高々一度使って各駅から到達できる最小距離層を求める。",
     "result": "全駅それぞれから到達できる最も首都寄りの層。",
     "path": "daily/algorithm/SingleRetreatCapitalLayers.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "hit-every-requested-tree-route",
     "family": "transport",
-    "title": "全指定木道に検査辺を置く方法数",
+    "title": "全指定木パスと交差する辺部分集合の個数",
     "problem": "木と指定された複数の頂点対に対し、各指定路に少なくとも 1 本の検査辺があるような辺部分集合の個数を求める。",
     "result": "指定路を全て被覆する辺部分集合の正確な個数。",
     "path": "daily/algorithm/HitEveryRequestedTreeRoute.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "pairwise-equidistant-tree-meetings",
     "family": "transport",
-    "title": "参加駅が互いに等距離となる会合の数",
+    "title": "木で任意二頂点が同距離となる K 頂点集合の個数",
     "problem": "木と K に対し、異なる K 駅からなる集合で、どの二駅間の距離も等しいものを数える。",
     "result": "等距離の駅集合の個数を指定法で返す。",
     "path": "daily/algorithm/PairwiseEquidistantTreeMeetings.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "interval-station-level-differences",
     "family": "transport",
-    "title": "駅の許容段位から道路差の合計を最大化",
+    "title": "木の各頂点に区間内値を割り当てる隣接絶対差和の最大化",
     "problem": "木の各駅で許容整数区間から値を選び、隣接駅の値の絶対差の総和を最大化する。最大値と割当を求める。",
     "result": "最大差分総和と、それを達成する各駅の段位。",
     "path": "daily/algorithm/IntervalStationLevelDifferences.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "ordered-road-discovery-sweeps",
     "family": "transport",
-    "title": "順番固定の道路走査で町を描く周回数",
+    "title": "順序固定の辺緩和を反復して全木頂点を発見する最少走査回数",
     "problem": "木の道路を固定順に繰り返し走査し、既知の町につながる道路を見たら新しい町を描く。全て描く最小周回数を求める。",
     "result": "すべての駅を発見するまでの周回数。",
     "path": "daily/algorithm/OrderedRoadDiscoverySweeps.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "disjoint-peak-profit-territories",
     "family": "transport",
-    "title": "平均利益が最大の互いに素な担当区域",
+    "title": "互いに素な非空連結部分集合の一区画平均利益最大化",
     "problem": "重み付き木から互いに素な非空連結区域を選ぶ。一区域当たり利益を最大化し、同率なら区域数を最大にする。",
     "result": "最大平均（整数）、最大区域数、選ばれる区域の合計利益。",
     "path": "daily/algorithm/DisjointPeakProfitTerritories.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "minimum-tree-to-line-rewires",
     "family": "transport",
-    "title": "道路網を一本の道にする最少差し替え",
+    "title": "木の辺を付け替えてパスグラフにする最少操作数",
     "problem": "木から辺を 1 本外して別の辺を張り、各手の後も木を保つ。一本の道にする最少手順を求める。",
     "result": "道路の削除・追加端点列。各手後も連結で最少。",
     "path": "daily/algorithm/MinimumTreeToLineRewires.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "incomparable-tree-crew-pairs",
     "family": "transport",
-    "title": "祖先関係を避けた二人組の最大数",
+    "title": "祖先関係にない頂点の最大非重複ペア数",
     "problem": "組織木から、どちらも他方の祖先でない二人を組にする。一人一組までのとき最大組数を求める。",
     "result": "上司と部下を同じ組にしない最大の二人組数。",
     "path": "daily/algorithm/IncomparableTreeCrewPairs.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "downstream-leaf-load-cap",
     "family": "transport",
-    "title": "下流の終点への分散で最大収容数を最小化",
+    "title": "頂点重みを子孫葉に配分する最大葉重みの最小化",
     "problem": "根付き木の各地点に人数があり、全員をそれぞれ子孫の葉へ送る。葉に集まる人数の最大値を最小化する。",
     "result": "最適に分配したときの葉の最大人数。",
     "path": "daily/algorithm/DownstreamLeafLoadCap.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "priced-tree-road-halvings",
     "family": "transport",
-    "title": "料金別の道路長半減で全終点距離を圧縮",
+    "title": "費用1・2の辺重み半減操作で根から葉への距離和を閾値以下にする最小費用",
     "problem": "重み付き根付き木で、道路ごとに 1 または 2 の費用で長さを切り捨て半減できる。全葉への距離和を上限以下にする最小費用を求める。",
     "result": "全葉距離の予算を満たす最小操作費用。",
     "path": "daily/algorithm/PricedTreeRoadHalvings.hpp",

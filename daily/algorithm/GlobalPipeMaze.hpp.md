@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GlobalPipeMaze.hpp
 layout: document
-title: "\u76E4\u5168\u4F53\u3092\u56DE\u8EE2\u3059\u308B\u914D\u7BA1\u8FF7\u8DEF\u306E\
-  \u6700\u77ED\u64CD\u4F5C\u5217"
+title: "\u5168\u9802\u70B9\u306E\u65B9\u5411\u5C5E\u6027\u306E\u4E00\u6589\u56DE\u8EE2\
+  \u4ED8\u304D\u683C\u5B50\u6700\u77ED\u8DEF"
 ---
 
 通路の口が描かれた各マスを上下左右に進むか、全マスの口を一斉に時計回りに90度回せる。始点から終点までの最少操作列を求める。

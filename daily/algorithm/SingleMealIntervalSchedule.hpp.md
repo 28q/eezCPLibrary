@@ -68,11 +68,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleMealIntervalSchedule.hpp
 layout: document
-title: "\u5404\u6765\u8A2A\u533A\u9593\u3092\u4E00\u56DE\u307E\u3067\u7D66\u990C\u3057\
-  \u5408\u8A08\u5831\u916C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u6307\u5B9A\u533A\u9593\u3092\u9AD8\u30051\u70B9\u3067\u88AB\u8986\u3059\u308B\
+  \u9078\u629E\u306E\u91CD\u307F\u548C\u6700\u5927\u5316"
 ---
 
-各対象は決まった期間に滞在し、一回だけ給餌されると報酬を得る。日を選ぶとその日に滞在中の全対象へ給餌する。同じ対象への二回給餌を禁止して報酬合計を最大にする。
+重み付きの区間が与えられる。任意の時点を選ぶと、その時点を含む区間の重みを得る。各区間が高々1つの選択時点を含むように選び、得られる重み和を最大化する。
 
 ## API
 

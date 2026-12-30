@@ -228,8 +228,8 @@ data:
   - verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
 documentation_of: fast/optimization/SeriesParallelOrder.hpp
 layout: document
-title: "\u76F4\u4E26\u5217\u306E\u5148\u884C\u5236\u7D04\u4ED8\u304D\u9806\u5E8F\u6700\
-  \u9069\u5316"
+title: "\u76F4\u4E26\u5217\u30FB\u6839\u4ED8\u304D\u68EE\u306E\u5148\u884C\u5236\u7D04\
+  \u4ED8\u304D\u9806\u5E8F\u6700\u9069\u5316"
 ---
 
 仕事を「左をすべて実行してから右」または「左右を自由に混ぜて実行」で組み合わせた制約の下で、目的値を最適化する。親が全子に先行する根付き森も扱える。一般 DAG の入力・直並列分解の発見は対象外。

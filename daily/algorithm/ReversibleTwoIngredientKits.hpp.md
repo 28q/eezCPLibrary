@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReversibleTwoIngredientKits.hpp
 layout: document
-title: "\u4E8C\u8272\u306E\u6750\u6599\u6BD4\u3092\u5165\u308C\u66FF\u3048\u3089\u308C\
-  \u308B\u4E8C\u7A2E\u985E\u306E\u8D08\u7B54\u30BB\u30C3\u30C8\u3092\u6700\u591A\u6570\
-  \u4F5C\u308B"
+title: "\u4E8C\u6210\u5206\u306E\u4FC2\u6570\u3092\u5165\u308C\u66FF\u3048\u305F\u6D88\
+  \u8CBB\u30D9\u30AF\u30C8\u30EB\u306E\u6700\u5927\u500B\u6570"
 ---
 
 一セットには赤 $A$・青 $B$、または赤 $B$・青 $A$ が必要。二色それぞれの在庫が与えられる。 最多セット数と最初・二番目の配合で作る個数を返す。

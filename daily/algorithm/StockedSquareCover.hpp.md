@@ -67,8 +67,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StockedSquareCover.hpp
 layout: document
-title: "\u5404\u8FBA\u9577\u306E\u5728\u5EAB\u304C\u9650\u3089\u308C\u308B\u6B63\u65B9\
-  \u5F62\u7D19\u3067\u5370\u3060\u3051\u3092\u8986\u3046\u6700\u5C11\u679A\u6570"
+title: "\u500B\u6570\u4E0A\u9650\u4ED8\u304D\u6B63\u65B9\u5F62\u306B\u3088\u308B\u4E8C\
+  \u50241\u30BB\u30EB\u306E\u975E\u91CD\u8907\u5B8C\u5168\u88AB\u8986\u306E\u6700\u5C11\
+  \u500B\u6570"
 ---
 
 10×10以下の二値盤で、1..5の各辺長に有限の在庫がある。1セルちょうど全部を、0セルにかからず重ならない正方形紙で覆うときの最少枚数と貼り方を求める。

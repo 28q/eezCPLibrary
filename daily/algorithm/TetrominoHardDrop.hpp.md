@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TetrominoHardDrop.hpp
 layout: document
-title: "\u30C6\u30C8\u30ED\u30DF\u30CE\u306E\u76F4\u4E0B\u843D\u3068\u3057\u4E00\u624B\
-  \u3092\u9006\u7B97\u3059\u308B"
+title: "\u30C6\u30C8\u30ED\u30DF\u30CE\u843D\u4E0B\u30FB\u5B8C\u6210\u884C\u524A\u9664\
+  \u306B\u3088\u308B\u4E8C\u5024\u76E4\u5909\u63DB\u306E\u9006\u7B97"
 ---
 
 固定済み二値盤面とテトロミノ一個に対し、向きと列を決めて真下に落とす。一度に完成行をすべて消した結果が目標盤面になる全配置を求める。

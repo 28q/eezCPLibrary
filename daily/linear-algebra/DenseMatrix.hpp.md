@@ -4,8 +4,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
-    title: "\u7121\u4F5C\u70BA\u306A\u9053\u8DEF\u306E\u4E21\u7AEF\u3092\u5E73\u5747\
-      \u5316\u3059\u308B\u53CD\u5FA9\u5F8C\u306E\u671F\u5F85\u91CF"
+    title: "\u4E00\u69D8\u306B\u8FBA\u3092\u9078\u3093\u3067\u7AEF\u70B9\u3092\u5E73\
+      \u5747\u5316\u3059\u308B\u53CD\u5FA9\u5F8C\u306E\u671F\u5F85\u5024\u5217"
   - icon: ':warning:'
     path: daily/fps/ReedSolomonDecode.hpp
     title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\

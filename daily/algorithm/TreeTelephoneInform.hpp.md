@@ -76,13 +76,14 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeTelephoneInform.hpp
 layout: document
-title: "1\u5BFE1\u306E\u901A\u8A71\u3067\u6728\u306E\u6307\u5B9A\u9802\u70B9\u306B\
-  \u4F1D\u8A00\u3059\u308B"
+title: "\u6728\u4E0A\u306E\u6642\u523B\u3054\u3068\u306E\u4E00\u5BFE\u4E00\u4F1D\u64AD\
+  \u3067\u6307\u5B9A\u70B9\u3092\u8986\u3046\u6700\u77ED\u6642\u9593"
 ---
 
 ## 問題
 
-根だけが情報を持つ木と対象頂点集合が与えられる。各ラウンドで既知の人が隣の1人に電話できるとき、全対象に知らせる最小ラウンド数を求める。
+
+根付き木と指定頂点集合が与えられる。初め根のみを到達済みとし、各整数時刻の開始時に到達済みの各頂点は隣接頂点を高々一つ到達済みにできる。 全指定頂点への到達が完了する最少時刻と各時刻の伝播辺を求める。
 
 ## API
 

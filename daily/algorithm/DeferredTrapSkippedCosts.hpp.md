@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DeferredTrapSkippedCosts.hpp
 layout: document
-title: "\u98DB\u3070\u3059\u305F\u3073\u5F8C\u7D9A\u304C\u5272\u5897\u306B\u306A\u308B\
-  \u5217\u306E\u6700\u5C0F\u652F\u6255\u984D"
+title: "\u9AD8\u3005 K \u9805\u3092\u98DB\u3070\u3059\u3068\u4EE5\u964D\u306E\u52A0\
+  \u7B97\u8CBB\u7528\u304C\u5897\u3048\u308B\u6700\u5C0F\u53D6\u5F97\u8CBB\u7528"
 ---
 
 列の各位置を通って基礎額に過去のスキップ数を加えた額を払うか、その位置を無料で飛ばす。高々 $K$ 回飛ばせるとき、総支払額を最小化する。

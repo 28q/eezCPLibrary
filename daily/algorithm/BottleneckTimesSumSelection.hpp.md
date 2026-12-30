@@ -74,9 +74,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BottleneckTimesSumSelection.hpp
 layout: document
-title: "\u3061\u3087\u3046\u3069K\u54C1\u306E\u7B2C\u4E00\u5C5E\u6027\u306E\u6700\u5927\
-  \u5024\u3068\u7B2C\u4E8C\u5C5E\u6027\u306E\u7DCF\u548C\u306E\u7A4D\u3092\u6700\u5C0F\
-  \u5316\u3059\u308B"
+title: "K \u8981\u7D20\u90E8\u5206\u96C6\u5408\u306B\u304A\u3051\u308B\u7B2C\u4E00\
+  \u6210\u5206\u6700\u5927\u5024\u3068\u7B2C\u4E8C\u6210\u5206\u7DCF\u548C\u306E\u7A4D\
+  \u306E\u6700\u5C0F\u5316"
 ---
 
 非負整数の二属性対 $(a_i,b_i)$ から異なる $K$ 個を選ぶ。第一属性の最悪値と第二属性の総量の積を評価する。 最小の積と、その値を実現する選択添字を返す。

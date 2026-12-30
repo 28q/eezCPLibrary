@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RepeatableRoadBitAndFares.hpp
 layout: document
-title: "\u540C\u3058\u9053\u8DEF\u3092\u518D\u8A2A\u3067\u304D\u308B\u3068\u304D\u306E\
-  \u904B\u8CC3 AND \u6700\u5C0F"
+title: "\u4EFB\u610F\u56DE\u306E\u8FBA\u901A\u904E\u3092\u8A31\u3059\u6B69\u9053\u8FBA\
+  \u91CD\u307F\u306E\u30D3\u30C3\u30C8AND\u6700\u5C0F\u5316"
 ---
 
 ## 問題

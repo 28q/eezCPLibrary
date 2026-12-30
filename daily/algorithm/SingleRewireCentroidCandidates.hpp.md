@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleRewireCentroidCandidates.hpp
 layout: document
-title: "\u4E00\u8FBA\u306E\u4ED8\u3051\u66FF\u3048\u3067\u91CD\u5FC3\u306B\u3067\u304D\
-  \u308B\u99C5"
+title: "\u6728\u306E\u8FBA\u4E00\u7AEF\u4ED8\u3051\u66FF\u3048\u3067\u91CD\u5FC3\u306B\
+  \u306A\u308C\u308B\u5168\u9802\u70B9"
 ---
 
 ## 問題

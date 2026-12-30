@@ -105,7 +105,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationRoundAndWeightedTransforms.hpp
 layout: document
-title: "\u4EA4\u63DB\u30E9\u30A6\u30F3\u30C9\u30FB\u4E21\u96A3\u30B3\u30D4\u30FC\u30FB\
+title: "\u540C\u6642\u96A3\u63A5\u4EA4\u63DB\u30FB\u96A3\u63A5\u30B3\u30D4\u30FC\u30FB\
   \u91CD\u307F\u4ED8\u304D\u6574\u5217"
 ---
 
@@ -134,7 +134,7 @@ int main() {
 
 <a id="permutation-target-reachable-by-bilateral-neighbor-copy"></a>
 
-## 両側の隣接コピーで置換から重複目標へ到達
+## 隣接要素の相互コピーだけで順列から目標整数列への到達判定
 
 置換Pと同長の整数列Aが与えられる。隣接する2要素のどちらかを他方へ上書きする操作を繰り返し、PをAにできるか判定する。
 
@@ -174,7 +174,7 @@ int main() {
 
 <a id="queue-front-reinsert-by-backward-comparisons-sort"></a>
 
-## 先頭末尾移送後の逆向き比較交換での整列回数
+## 先頭要素を末尾に移して逆向き隣接交換する整列回数
 
 整数列の先頭を末尾へ移し、その要素が直前の値以下である限り左へ隣接交換する操作を反復する。全体が非減少となるまでの最少回数を求める。
 

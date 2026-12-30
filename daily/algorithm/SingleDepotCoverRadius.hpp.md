@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleDepotCoverRadius.hpp
 layout: document
-title: "\u914D\u9001\u6240\u3092\u9AD8\u3005\u4E00\u3064\u5897\u3084\u3057\u305F\u3068\
-  \u304D\u306E\u6700\u60AA\u914D\u9054\u8DDD\u96E2"
+title: "\u4E00\u3064\u306E\u70B9\u8FFD\u52A0\u306B\u3088\u308B\u6700\u8FD1\u508D\u30DE\
+  \u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u6700\u5927\u5024\u306E\u6700\u5C0F\u5316"
 ---
 
 配送所を示す二値盤に対し、空きマス一つまでを配送所に変えた後の、全マスから最寄り配送所までのマンハッタン距離の最大値を最小化する。

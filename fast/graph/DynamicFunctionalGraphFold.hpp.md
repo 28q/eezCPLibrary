@@ -219,8 +219,8 @@ data:
   verifiedWith: []
 documentation_of: fast/graph/DynamicFunctionalGraphFold.hpp
 layout: document
-title: "\u66F4\u65B0\u3067\u304D\u308B\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u9806\u5E8F\
-  \u4ED8\u304D\u96C6\u7D04"
+title: "\u52D5\u7684\u95A2\u6570\u30B0\u30E9\u30D5\u306E k \u30B9\u30C6\u30C3\u30D7\
+  \u5148\u30FB\u7D4C\u8DEF\u30E2\u30CE\u30A4\u30C9\u7A4D"
 ---
 
 ## 問題

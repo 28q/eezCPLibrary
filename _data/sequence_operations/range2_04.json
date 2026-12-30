@@ -2,7 +2,7 @@
   {
     "id": "adjacent-band-fence-construction",
     "family": "range",
-    "title": "各点の許容区間と辺ごとの段差から高さ列を構成する",
+    "title": "各要素の区間制約と隣接絶対差上限を満たす列の構成",
     "problem": "各位置の高さを整数区間から選ぶ。隣接する高さの差の絶対値が辺ごとの上限を超えない列を一つ求める。",
     "result": "条件を満たす高さ列、または構成不能。",
     "path": "daily/algorithm/BandedFenceConstruction.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "interval-preference-fewest-resets",
     "family": "range",
-    "title": "各点の許容範囲を満たす設定値の変更を最少化する",
+    "title": "各要素の許容区間を満たす列の隣接変化数の最小化",
     "problem": "時刻ごとに許容される整数区間が与えられる。各時刻の設定値を一つ選び、隣接時刻で値を変更する回数を最小化する。",
     "result": "最少個数の定値区間。各区間の右端は開区間、位置は 0 始まり。",
     "path": "daily/algorithm/IntervalPreferenceResets.hpp",
@@ -67,8 +67,8 @@
   {
     "id": "reflected-house-paint-cost",
     "family": "range",
-    "title": "左右対称の対も異色になるよう三色で家を塗る",
-    "problem": "偶数個の家に 3 色の塗装費用が与えられる。隣接する家同士と、左右対称の家同士が異色になる塗り方の最小費用を求める。",
+    "title": "隣接位置と左右対称位置が異色になる3彩色の最小費用",
+    "problem": "偶数長の列の各位置に3色の費用が与えられる。隣接位置および左右対称位置の両端を異色にする最小彩色費用を求める。",
     "result": "最小塗装費用。費用は負でもよい。",
     "path": "daily/algorithm/ReflectedHousePainting.hpp",
     "aliases": [
@@ -80,7 +80,7 @@
   {
     "id": "tile-equal-or-consecutive-blocks",
     "family": "range",
-    "title": "同値の二・三要素または三連番で列を敷き詰める",
+    "title": "同値2・3項または公差1の3項への連続分割の可否",
     "problem": "整数列を、同じ値の 2 個、同じ値の 3 個、または公差 1 の増加する 3 個のブロックに分割できるか判定する。",
     "result": "分割可能なら各ブロックの右端（0 始まり、右端を含まない）。",
     "path": "daily/algorithm/EqualOrRunTiling.hpp",
@@ -93,8 +93,8 @@
   {
     "id": "earliest-adjacent-bouquet-packing",
     "family": "range",
-    "title": "開花日の列から連続した花束を必要数作れる最初の日を求める",
-    "problem": "各花が利用可能になる日が与えられる。重ならない長さ $K$ の連続区間を $M$ 個採れる最も早い日を求める。",
+    "title": "各要素の有効化時刻から長さ K の非交差区間 M 個を選べる最小時刻",
+    "problem": "各位置が有効になる時刻が与えられる。全位置が有効な長さ K の互いに重ならない区間を M 個選べる最小時刻を求める。",
     "result": "最初の日と、選択した花束の開始位置。",
     "path": "daily/algorithm/ActivationBouquetPacking.hpp",
     "aliases": [
@@ -106,7 +106,7 @@
   {
     "id": "cheapest-neighbor-mark-history",
     "family": "range",
-    "title": "最安の未処理点と元の隣を印付けして選択順を求める",
+    "title": "未処理最小要素と元の隣接位置を削除する順序",
     "problem": "値と元の添字の辞書順が最小の未処理点を選び、そこおよび元の両隣を処理済みにする。この操作を全点が処理済みになるまで繰り返す。",
     "result": "選んだ位置の順序と値の総和。",
     "path": "daily/algorithm/CheapestNeighborMarks.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "breakout-log-repair-spectrum",
     "family": "range",
-    "title": "リセット回数ごとに経過日数の記録を最少訂正する",
+    "title": "リセット後の経過時刻列を整合させる最小訂正数（リセット回数別）",
     "problem": "各日には直近のリセット日からの経過日数が記録されている。初日は必ずリセットするとして、回数 $K$ ごとの最小訂正数をすべて求める。",
     "result": "添字 $K$ にちょうど $K$ 回リセットする最小訂正数。達成不能は $-1$。",
     "path": "daily/algorithm/BreakoutLogRepairs.hpp",

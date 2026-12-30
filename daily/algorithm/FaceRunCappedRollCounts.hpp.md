@@ -53,11 +53,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FaceRunCappedRollCounts.hpp
 layout: document
-title: "\u9762\u3054\u3068\u306E\u9023\u7D9A\u4E0A\u9650\u3092\u6E80\u305F\u3059\u51FA\
-  \u76EE\u5217\u3092\u6570\u3048\u308B"
+title: "\u5404\u8A18\u53F7\u306E\u6700\u5927\u9023\u7D9A\u51FA\u73FE\u56DE\u6570\u5236\
+  \u7D04\u3092\u6E80\u305F\u3059\u5217\u6570"
 ---
 
-各面 $j$ に連続して現れてよい最大回数 $R_j$ が与えられる。長さ $N$ の出目列の数と、最後の面別の内訳を求める。
+各記号 j に最大連続出現長 R[j] が与えられる。長さ N の列で全制約を満たす総数と末尾記号別内訳を求める。
 
 ## API
 

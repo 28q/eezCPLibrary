@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/JumpAndSlideDepthItinerary.hpp
 layout: document
-title: "\u8DF3\u8E8D\u5F8C\u306B\u6ED1\u308A\u623B\u308B\u6DF1\u3055\u5217\u306E\u6700\
-  \u77ED\u8131\u51FA"
+title: "\u4F4D\u7F6E\u5225\u306E\u8DF3\u8E8D\u5E45\u3068\u7740\u5730\u5F8C\u5F37\u5236\
+  \u9077\u79FB\u306E\u6700\u77ED\u5230\u9054\u56DE\u6570"
 ---
 
 ## 問題

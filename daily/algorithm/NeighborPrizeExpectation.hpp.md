@@ -52,9 +52,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NeighborPrizeExpectation.hpp
 layout: document
-title: "\u8F2A\u4E0A\u306E\u72EC\u7ACB\u306A\u6574\u6570\u62BD\u9078\u3067\u3001\u96A3\
-  \u306E\u3069\u3061\u3089\u304B\u306B\u6307\u5B9A\u500D\u6570\u304C\u51FA\u308B\u8FBA\
-  \u6570\u306E\u671F\u5F85\u5024\u3092\u6C42\u3081\u308B"
+title: "\u5186\u74B0\u306E\u96A3\u63A5\u4E8C\u5909\u6570\u306E\u5C11\u306A\u304F\u3068\
+  \u3082\u4E00\u65B9\u304C\u6307\u5B9A\u500D\u6570\u3068\u306A\u308B\u8FBA\u6570\u306E\
+  \u671F\u5F85\u5024"
 ---
 
 各参加者が、自分の正整数閉区間から独立かつ一様に値を一つ選ぶ。円順に並ぶ各隣接辺に対し、端点の少なくとも一方が $K$ の倍数なら1点。 全辺の合計点の期待値を返す。二人なら円周の二辺を別に数える。

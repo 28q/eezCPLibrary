@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FallingMazeShelter.hpp
 layout: document
-title: "\u4E00\u6589\u306B\u4E0B\u304C\u308B\u58C1\u3092\u907F\u3051\u3066\u76E4\u5185\
-  \u3092\u79FB\u52D5\u3059\u308B"
+title: "\u6642\u523B\u3054\u3068\u306B\u4E00\u884C\u4E0B\u964D\u3059\u308B\u969C\u5BB3\
+  \u7269\u3092\u907F\u3051\u308B\u683C\u5B50\u5230\u9054\u5224\u5B9A"
 ---
 
 毎手8近傍に移動または停止した後に壁が全て一行落ちる。移動前後の壁に当たらず指定点に到達できるかを求める。

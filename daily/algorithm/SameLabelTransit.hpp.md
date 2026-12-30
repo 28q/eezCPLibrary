@@ -79,8 +79,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SameLabelTransit.hpp
 layout: document
-title: "\u540C\u3058\u30E9\u30D9\u30EB\u306E\u99C5\u306B\u98DB\u3073\u79FB\u308B\u6700\
-  \u77ED\u7D4C\u8DEF"
+title: "\u96A3\u63A5\u4F4D\u7F6E\u307E\u305F\u306F\u540C\u5024\u30E9\u30D9\u30EB\u3078\
+  \u306E\u9077\u79FB\u3092\u8A31\u3059\u4E00\u6B21\u5143\u6700\u77ED\u8DEF"
 ---
 
 ## 問題

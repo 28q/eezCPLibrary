@@ -64,11 +64,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedBookShelfHeight.hpp
 layout: document
-title: "\u9806\u5E8F\u3092\u4FDD\u3063\u3066\u672C\u68DA\u306B\u8A70\u3081\u308B\u7DCF\
-  \u6BB5\u9AD8\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u533A\u9593\u5185\u306E\u5E45\u7DCF\u548C\u5236\u7D04\u4ED8\u304D\u3067\u533A\
+  \u9593\u6700\u5927\u5024\u306E\u548C\u3092\u6700\u5C0F\u5316\u3059\u308B\u5206\u5272"
 ---
 
-順序が決まった本を連続区間ごとの棚に並べる。各棚は幅制限があり、その段高は載せた本の最大高さ。全段の高さの和を最小化する。
+各要素に幅と高さがある。各区間の幅和が上限以下となる連続分割を選び、区間ごとの最大高さの総和を最小化する。
 
 ## API
 

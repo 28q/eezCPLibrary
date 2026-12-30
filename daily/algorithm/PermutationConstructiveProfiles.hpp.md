@@ -6,8 +6,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -18,8 +18,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/algorithm/PermutationRankAndMergePlans.hpp
-    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\
-      \u306B\u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
+    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u4E8C\u5217\u306E\u30DE\u30FC\u30B8\u30FB\
+      \u9806\u5217\u306E\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: tests/sequence_perm2_04.cpp
     title: tests/sequence_perm2_04.cpp
@@ -189,8 +189,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationConstructiveProfiles.hpp
 layout: document
-title: "\u7F6E\u63DB\u306E\u5C40\u6240\u89B3\u6E2C\u30FB\u8F9E\u66F8\u9806\u30FB\u5897\
-  \u6E1B\u90E8\u5206\u5217\u306E\u69CB\u6210"
+title: "\u5C40\u6240\u6761\u4EF6\u30FB\u8F9E\u66F8\u9806\u30FBLIS/LDS \u306B\u3088\
+  \u308B\u9806\u5217\u69CB\u6210"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -228,7 +228,7 @@ int main() {
 
 <a id="maximize-directed-gcd-pair-score"></a>
 
-## 倍数付きGCD比較の成立組数を並べ替えで最大
+## gcd(A[i],2A[j])>1 となる i<j の個数を最大化する並べ替え
 
 正整数列を自由に並べ替える。i<j について gcd(A[i],2A[j])>1 が成立する組数を最大化する。
 
@@ -288,7 +288,7 @@ LIS長 N−1 を実現するには差が $1,2,\ldots,N-1$ の順である必要�
 
 <a id="restore-circular-prefix-record-counts"></a>
 
-## 全循環回転の接頭辞記録最大数を満たす置換
+## 巡回シフトごとの接頭辞最大値更新回数から順列を復元
 
 0,…,N−1 回右循環させたそれぞれの接頭辞最大値更新数が与えられる。全更新数を実現する置換を求める。
 

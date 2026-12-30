@@ -30,7 +30,7 @@
   {
     "id": "enclosed-run-inversion",
     "family": "range",
-    "title": "両側に囲まれた同色の連を丸ごと反転する",
+    "title": "両端に触れない極大同値区間のビット反転による列変換",
     "problem": "二値列で、先頭・末尾に触れない極大な同色区間だけを全反転して目標列にする。",
     "result": "合法な最短区間列。",
     "path": "daily/algorithm/EnclosedRunInversion.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "neighbor-supported-growth",
     "family": "range",
-    "title": "隣の高さを足場に一点を伸ばす",
+    "title": "隣接する値が自身以上の位置だけに1を加算する列変換",
     "problem": "現在値以上の高さの隣がある位置だけを 1 増やし、指定した高さ列へ成長させる。",
     "result": "到達可能なら強制される最小手数。",
     "path": "daily/algorithm/NeighborSupportedGrowth.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "banded-walk-corner-flips",
     "family": "range",
-    "title": "上下限のある ±1 歩道で山と谷を入れ替える",
+    "title": "隣接差±1・各点上下限付きの局所極値反転による列変換",
     "problem": "各歩幅が ±1 の高度列を、各点の許容高度帯から出ずに内側の山と谷を入れ替えて変形する。",
     "result": "最小反転数。端点は固定。",
     "path": "daily/algorithm/BandedWalkCornerFlips.hpp",
@@ -101,8 +101,8 @@
   {
     "id": "multiseed-line-broadcast",
     "family": "range",
-    "title": "複数の起点から隣へ一人ずつ並列に知らせる",
-    "problem": "一次元の複数の起点から、毎ラウンド各既知点が隣一人にだけ通知して指定範囲を埋める。",
+    "title": "複数初期1から隣接0を同時に1にする最小操作回数",
+    "problem": "初期二値列 P の1から開始する。各同時操作の開始時に値1である位置は、隣接する0を高々1点ずつ1へ変更できる。目標二値列 Q に一致する最小同時操作回数を求める。",
     "result": "最少ラウンドと、各種点からの両腕の広げ方。",
     "path": "daily/algorithm/MultiseedLineBroadcast.hpp",
     "aliases": [
@@ -115,7 +115,7 @@
   {
     "id": "decimal-three-window-turns",
     "family": "range",
-    "title": "連続 1～3 色を十色環で一段回す",
+    "title": "長さ1〜3の区間への mod 10 の同時±1による列変換",
     "problem": "0～9 の色列で、連続する 1～3 点を一緒に一段進めるか戻して目標配色にする。",
     "result": "最小回転回数。",
     "path": "daily/algorithm/DecimalThreeWindowTurns.hpp",
@@ -129,8 +129,8 @@
   {
     "id": "saturating-adjacent-absorption",
     "family": "range",
-    "title": "隣接二要素の飽和減算吸収",
-    "problem": "隣接するどちらかが他方を吸収して非負の差だけを残す操作で、指定した列を作る。",
+    "title": "隣接する (x,y) の max(0,x−y) または max(0,y−x) への縮約",
+    "problem": "隣接する非負整数 x,y を max(0,x−y) または max(0,y−x) の1要素へ縮約する操作を繰り返し、目標列にできるか判定する。",
     "result": "到達判定と元区間に対する吸収手順。",
     "path": "daily/algorithm/SaturatingAdjacentAbsorption.hpp",
     "aliases": [

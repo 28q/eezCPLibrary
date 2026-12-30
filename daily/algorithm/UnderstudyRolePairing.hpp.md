@@ -58,9 +58,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UnderstudyRolePairing.hpp
 layout: document
-title: "\u5404\u5F79\u306E\u4E8C\u4EBA\u304C\u540C\u6642\u306B\u6B20\u3051\u308B\u306E\
-  \u3092\u907F\u3051\u3001\u516C\u6F14\u6210\u7ACB\u306E\u78BA\u7387\u3092\u6700\u5927\
-  \u5316\u3059\u308B"
+title: "\u72EC\u7ACB\u6545\u969C\u78BA\u7387\u4ED8\u304D\u30DA\u30A2\u5206\u5272\u3067\
+  \u5168\u30DA\u30A2\u306B\u751F\u5B58\u8981\u7D20\u304C\u3042\u308B\u78BA\u7387\u3092\
+  \u6700\u5927\u5316"
 ---
 
 偶数人が独立に指定確率で欠席する。全員を二人一組にして、すべての組で少なくとも一人が出席したときに公演が成立する。 最大成立確率、その自然対数、最適ペアの元添字を返す。

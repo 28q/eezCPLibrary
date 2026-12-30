@@ -66,7 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MatrixRingRotationPlan.hpp
 layout: document
-title: "\u540C\u5FC3\u306E\u5916\u5468\u3054\u3068\u306B\u72EC\u7ACB\u306B\u56DE\u3059"
+title: "\u540C\u5FC3\u9577\u65B9\u5F62\u5916\u5468\u306E\u72EC\u7ACB\u5FAA\u74B0\u79FB\
+  \u52D5\u306B\u3088\u308B\u884C\u5217\u4E00\u81F4\u306E\u6700\u5C11\u7DCF\u624B\u6570"
 ---
 
 二つの整数盤面に対し、同心長方形の各外周を独立に一セルずつ両方向へ循環移動して一致させる最小総手数を求める。中央に残る一直線のセルは動かない。

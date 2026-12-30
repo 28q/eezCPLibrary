@@ -64,9 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PriorityFallbackRoundDraft.hpp
 layout: document
-title: "\u500B\u5225\u306E\u5E0C\u671B\u30EA\u30B9\u30C8\u3092\u512A\u5148\u3059\u308B\
-  \u5DE1\u56DE\u30C9\u30E9\u30D5\u30C8\u306E\u5404\u30C1\u30FC\u30E0\u306E\u7372\u5F97\
-  \u9806\u3092\u6C42\u3081\u308B"
+title: "\u500B\u5225\u9806\u4F4D\u30EA\u30B9\u30C8\u3068\u5171\u901A\u9806\u4F4D\u8868\
+  \u3092\u7528\u3044\u305F\u5DE1\u56DE\u8CAA\u6B32\u5272\u5F53"
 ---
 
 全員で共有する公開順位と各チームの希望順がある。各巡で全チームが一人ずつ、希望の最上位の未獲得者、いなければ公開順位最上位の未獲得者を選ぶ。 指名終了時の各チームの選手番号列を取得順に返す。

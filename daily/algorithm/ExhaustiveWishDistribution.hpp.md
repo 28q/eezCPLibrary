@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExhaustiveWishDistribution.hpp
 layout: document
-title: "\u5728\u5EAB\u3092\u4E00\u500B\u3082\u4F59\u3089\u305B\u305A\u3001\u5E0C\u671B\
-  \u3074\u3063\u305F\u308A\u306E\u53D7\u53D6\u4EBA\u6570\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u975E\u8CA0\u6574\u6570\u306E\u6307\u5B9A\u7DCF\u548C\u914D\u5206\u3067\u76EE\
+  \u6A19\u5024\u3068\u306E\u4E00\u81F4\u6570\u3092\u6700\u5927\u5316"
 ---
 
 非負の個別希望数と在庫がある。各人に任意の非負整数を配り、全在庫を配り切る。 希望をちょうど満たせた最大人数と、元の人数順での配分を返す。

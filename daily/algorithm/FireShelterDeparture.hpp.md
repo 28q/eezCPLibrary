@@ -67,17 +67,17 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FireShelterDeparture.hpp
 layout: document
-title: "\u5E83\u304C\u308B\u706B\u3092\u907F\u3051\u3066\u907F\u96E3\u6240\u3078\u7740\
-  \u3051\u308B\u6700\u9045\u306E\u51FA\u767A\u3092\u6C42\u3081\u308B"
+title: "\u591A\u70B9 BFS \u3067\u5B9A\u307E\u308B\u9802\u70B9\u5230\u9054\u671F\u9650\
+  \u4ED8\u304D\u683C\u5B50\u7D4C\u8DEF\u306E\u6700\u5927\u958B\u59CB\u6642\u523B"
 ---
 
-火は毎分四近傍に広がり、壁を通らない。出発を遅らせてから毎分一歩ずつ避難所へ進む。通常のマスでは火より先に去り、避難所だけ同着を許すとき、最も長く待てる時間を求める。
+障害物付き格子と複数の初期頂点、始点 $s$、終点 $t$ が与えられる。初期頂点集合からの4近傍最短距離 $d(v)$ を多点 BFS で求める（到達不能なら無限大）。$s$ から毎時刻1辺進む経路について、終点以外の各頂点（始点を含む） $v$ では到着時刻 $<d(v)$、終点では $\le d(t)$ を許すとき、始点で待てる最大時間を求める。
 
-カタログでは一般グラフ向けの[共通操作](EscapeBeforeSpread.hpp.html)に統合した。この盤面専用APIと例は従来どおり利用できる。
+関連する一般版: [到達期限付き経路](EscapeBeforeSpread.hpp.html)。
 
 ## API
 
-`fire_shelter_departure(board,start,shelter)`。.は床、Fは初期火、#は壁。possible=trueでlatestが空なら無制限。
+`fire_shelter_departure(board,start,shelter)`。. は通行可能、F は初期頂点、# は障害物。possible=trueでlatestが空なら無制限。
 
 名前空間は `eez::daily::board`。座標は0始まり。
 
@@ -94,7 +94,7 @@ int main() {
 
 ## 正当性
 
-多点BFSで火の到着時刻を固定する。ある出発時刻での避難は、火の締切を満たしたセルだけに進むBFSで判定でき、待ち時間について単調。全マス数分待っても到着できれば、経路の全マスは火の到達成分の外である。
+多点 BFS で各頂点の到達期限を求める。開始時刻を固定した実行可能性は期限を満たす頂点だけを通る BFS で判定でき、開始時刻について単調。頂点数以上待てる場合、経路の全頂点の期限は無限大。
 
 ## 計算量・制約
 

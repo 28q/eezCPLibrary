@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RectangleTokenAssignments.hpp
 layout: document
-title: "\u9577\u65B9\u5F62\u5236\u7D04\u3064\u304D\u306E\u99D2\u3092\u5225\u3005\u306E\
-  \u884C\u30FB\u5217\u306B\u3067\u304D\u308B\u3060\u3051\u7F6E\u304F"
+title: "\u884C\u30FB\u5217\u306E\u533A\u9593\u5236\u7D04\u4ED8\u304D\u8981\u7D20\u306E\
+  \u91CD\u8907\u306A\u3057\u6700\u5927\u5272\u5F53"
 ---
 
 駒ごとに置ける行列の長方形が指定される。各行・各列に高々一駒、各駒も一度だけという条件で最大個数を置き、割当を求める。

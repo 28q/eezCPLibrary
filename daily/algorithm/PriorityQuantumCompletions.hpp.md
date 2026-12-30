@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PriorityQuantumCompletions.hpp
 layout: document
-title: "\u6700\u5927\u6B8B\u91CF\u512A\u5148\u3067\u5B9A\u91CF\u51E6\u7406\u3059\u308B\
-  \u5B8C\u4E86\u9806\u3092\u6C42\u3081\u308B"
+title: "\u6700\u5927\u8981\u7D20\u304B\u3089\u56FA\u5B9A\u91CF\u3092\u6E1B\u7B97\u3057\
+  \u6B63\u3067\u306A\u304F\u306A\u308B\u307E\u3067\u306E\u524A\u9664\u9806"
 ---
 
 正の作業量を持つ品を処理する。毎手、残量最大（同じなら元添字が小さい）の品を選び、残量を $K$ だけ減らす。0以下の品は完了する。 全品の完了順を、手を一回ずつ再現せずに返す。

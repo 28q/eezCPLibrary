@@ -10,9 +10,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/InversionOnlyAdjacentSwaps.hpp
-    title: "\u9006\u8EE2\u3057\u305F\u96A3\u63A5\u5BFE\u3060\u3051\u3092\u4EA4\u63DB\
-      \u3059\u308B\u5217\u5909\u63DB\uFF08\u6700\u77ED\u624B\u9806\u30FB\u53CD\u8A3C\
-      \uFF09"
+    title: "\u9006\u8EE2\u96A3\u63A5\u5BFE\u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\
+      \u5909\u63DB\u306E\u53EF\u5426\u30FB\u6700\u5C0F\u56DE\u6570"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\

@@ -53,11 +53,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RepeatedBottleExchangePlan.hpp
 layout: document
-title: "\u6D88\u8CBB\u3068\u8FD4\u5374\u306E\u7570\u306A\u308B\u4EA4\u63DB\u3092\u884C\
-  \u3048\u308B\u6700\u5927\u56DE\u6570\u3092\u6C42\u3081\u308B"
+title: "x\u2265A[i] \u306E\u3068\u304D x\u2190x\u2212A[i]+B[i] \u3092\u884C\u3048\u308B\
+  \u6700\u5927\u56DE\u6570"
 ---
 
-保有個数と交換規則 $(A_i,B_i)$ が与えられる。高々保有数の $A_i$ 個を渡して $B_i<A_i$ 個取り戻す交換を繰り返す。最多交換回数を求める。
+初期整数 x と整数対 (A[i],B[i])（0≤B[i]<A[i]）が与えられる。x≥A[i] の場合に x←x−A[i]+B[i] と更新できる。最大更新回数を求める。
 
 ## API
 

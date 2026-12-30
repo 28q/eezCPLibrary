@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeCornerFruitTour.hpp
 layout: document
-title: "\u4E09\u9685\u304B\u3089\u53F3\u4E0B\u3078\u5404 N\u22121 \u624B\u3067\u96C6\
-  \u3081\u3089\u308C\u308B\u679C\u5B9F\u7DCF\u91CF\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E09\u9685\u304B\u3089 N\u22121 \u6B69\u3067\u53F3\u4E0B\u3078\u9054\u3059\
+  \u308B\u4E09\u5358\u8ABF\u8DEF\u306E\u548C\u96C6\u5408\u91CD\u307F\u6700\u5927\u5316"
 ---
 
 非負得点の正方形で左上・右上・左下の3人がそれぞれ N−1 手で右下へ向かう。左上は右・下・右下、右上は次の行の隣接3列、左下は次の列の隣接3行へ進む。重複セルは一度だけ数える。

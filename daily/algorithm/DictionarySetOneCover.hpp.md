@@ -86,8 +86,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DictionarySetOneCover.hpp
 layout: document
-title: "\u6307\u5B9A\u533A\u9593\u3092\u8CB7\u3063\u3066\u5FC5\u8981\u306A\u30D3\u30C3\
-  \u30C8\u3060\u3051\u3092\u7ACB\u3066\u308B"
+title: "\u8CBB\u7528\u4ED8\u304D\u6307\u5B9A\u533A\u9593\u306E\u4E00\u62EC\u4EE3\u5165\
+  1\u306B\u3088\u308B\u4E8C\u5024\u5217\u5909\u63DB"
 ---
 
 二値列 $P,Q$ と価格付き区間のリストから、区間内をすべて 1 にする操作を選び、目標へ合わせる最小費用を求める。

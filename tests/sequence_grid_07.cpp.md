@@ -7,8 +7,8 @@ data:
       \u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/CostumeConflictRecolor.hpp
-    title: "\u884C\u30FB\u5217\u5185\u306E\u91CD\u8907\u3092\u6700\u5C11\u306E\u5857\
-      \u308A\u66FF\u3048\u3067\u306A\u304F\u3059"
+    title: "\u5404\u884C\u30FB\u5404\u5217\u306B\u91CD\u8907\u5024\u3092\u542B\u307E\
+      \u306A\u3044\u884C\u5217\u3078\u306E\u6700\u5C11\u5909\u66F4"
   - icon: ':warning:'
     path: daily/algorithm/CrosswordWordPlacements.hpp
     title: "\u30AF\u30ED\u30B9\u30EF\u30FC\u30C9\u306E\u4E00\u67A0\u306B\u5358\u8A9E\
@@ -19,12 +19,12 @@ data:
       \u3092\u8EE2\u304C\u3059"
   - icon: ':warning:'
     path: daily/algorithm/LargestIslandPaintCross.hpp
-    title: "\u4E00\u884C\u3068\u4E00\u5217\u3092\u9678\u306B\u3057\u3066\u6700\u5927\
-      \u306E\u5CF6\u3092\u4F5C\u308B"
+    title: "\u4E00\u884C\u3068\u4E00\u5217\u30921\u306B\u3057\u3066\u6700\u5927\u56DB\
+      \u9023\u7D50\u6210\u5206\u30B5\u30A4\u30BA\u3092\u6700\u5927\u5316"
   - icon: ':warning:'
     path: daily/algorithm/LastDryCrossing.hpp
-    title: "\u6D78\u6C34\u5F8C\u3082\u4E0A\u4E0B\u3092\u6E21\u308C\u308B\u6700\u5F8C\
-      \u306E\u6642\u70B9\u3092\u6C42\u3081\u308B"
+    title: "\u70B9\u524A\u9664\u5F8C\u306B\u4E0A\u8FBA\u3068\u4E0B\u8FBA\u304C\u9023\
+      \u7D50\u306A\u6700\u5F8C\u306E\u6642\u523B"
   - icon: ':warning:'
     path: daily/algorithm/StrictPeakStabilization.hpp
     title: "\u53B3\u5BC6\u306A\u5C40\u6240\u6700\u5927\u306E\u5358\u4F4D\u6E1B\u7B97\
@@ -39,8 +39,8 @@ data:
       \u30C3\u30D7\u3092\u6700\u5927\u914D\u7F6E\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/WhiteSquareLineGain.hpp
-    title: "\u767D\u3044\u6B63\u65B9\u5F62\u3092\u4E00\u679A\u7F6E\u3044\u3066\u771F\
-      \u767D\u306A\u884C\u30FB\u5217\u3092\u6700\u5927\u5316\u3059\u308B"
+    title: "\u6B63\u65B9\u5F62\u4E00\u62EC0\u4E0A\u66F8\u304D\u5F8C\u306B\u51680\u3068\
+      \u306A\u308B\u884C\u30FB\u5217\u6570\u306E\u6700\u5927\u5316"
   - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\

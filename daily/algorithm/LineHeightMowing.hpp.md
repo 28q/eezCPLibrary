@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LineHeightMowing.hpp
 layout: document
-title: "\u884C\u3068\u5217\u3092\u4E00\u5B9A\u9AD8\u3055\u3067\u5208\u308A\u8FBC\u3093\
-  \u3067\u76EE\u6A19\u306E\u829D\u751F\u3092\u4F5C\u308B"
+title: "\u884C\u30FB\u5217\u306B\u5BFE\u3059\u308B chmin \u64CD\u4F5C\u3067\u76EE\u6A19\
+  \u884C\u5217\u3092\u69CB\u6210"
 ---
 
 全マス同じ初期高さの芝生に対し、行または列を選んで設定値より高い部分だけを刈る。目標高さを実現できるかと、可能な場合の刈高を求める。

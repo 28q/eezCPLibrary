@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/dp/IntervalBundleDAG.hpp
-    title: "\u533A\u9593\u675F\u8FBA\u306E DAG \u7D4C\u8DEF\u96C6\u7D04"
+    title: "\u9023\u7D9A\u533A\u9593\u9593\u306E\u5168\u70B9\u5BFE\u8FBA\u3092\u6301\
+      \u3064 DAG \u306E\u52D5\u7684\u7D4C\u8DEF\u96C6\u7D04"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiminishingAttractionHarvest.hpp
 layout: document
-title: "\u9078\u3093\u3060\u5728\u5EAB\u306E\u4FA1\u5024\u304C\u4E00\u3064\u6E1B\u308B\
-  \u624B\u3092\u4E88\u7B97\u56DE\u6570\u3060\u3051\u884C\u3044\u6700\u5927\u8A55\u4FA1\
-  \u3092\u5F97\u308B"
+title: "\u9078\u3093\u3060\u8981\u7D20\u306E\u5024\u3092\u52A0\u70B9\u3057\u3066\u304B\
+  \u3089 1 \u6E1B\u3089\u3059 K \u56DE\u4EE5\u4E0B\u306E\u6700\u5927\u7DCF\u548C"
 ---
 
 各種類の現在価値は非負整数。一手で任意の正価値の種類を選び、現在価値を得てその種類の価値を1減らす。手数は高々 $K$ とする。 最大獲得額と、元の各種類に使った手数を返す。

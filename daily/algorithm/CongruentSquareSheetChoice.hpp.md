@@ -53,8 +53,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CongruentSquareSheetChoice.hpp
 layout: document
-title: "\u540C\u3058\u5927\u304D\u3055\u306E\u6B63\u65B9\u5F62\u3092\u6307\u5B9A\u679A\
-  \u6570\u5207\u308A\u51FA\u305B\u308B\u6700\u826F\u306E\u539F\u7D19\u3092\u9078\u3076"
+title: "\u5019\u88DC\u9577\u65B9\u5F62\u304B\u3089 K \u500B\u306E\u540C\u30B5\u30A4\
+  \u30BA\u8EF8\u5E73\u884C\u6B63\u65B9\u5F62\u3092\u5207\u308A\u51FA\u3059\u6700\u5927\
+  \u8FBA\u9577"
 ---
 
 候補の長方形原紙から1枚を選び、同じ向きで辺が紙に平行な正方形をK個、重ならずに切り出す。達成可能な最大辺長が最大の原紙と行列配置を求める。

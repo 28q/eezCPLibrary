@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RollingBlockRoute.hpp
 layout: document
-title: "\u7E26\u9577\u306E\u76F4\u65B9\u4F53\u3092\u8EE2\u304C\u3057\u3066\u76EE\u6A19\
-  \u306B\u7ACB\u3066\u308B"
+title: "1\xD71\xD72 \u76F4\u65B9\u4F53\u306E\u8EE2\u304C\u308A\u306B\u3088\u308B\u59FF\
+  \u52E2\u4ED8\u304D\u683C\u5B50\u6700\u77ED\u8DEF"
 ---
 
 穴のある盤面で $1\times1\times2$ の直方体を一面ずつ上下左右に転がす。始点で立った状態から、終点で立つまでの最短手順を求める。

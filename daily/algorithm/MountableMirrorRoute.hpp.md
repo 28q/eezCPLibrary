@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MountableMirrorRoute.hpp
 layout: document
-title: "\u8A2D\u7F6E\u53EF\u80FD\u306A\u5834\u6240\u3060\u3051\u306B\u93E1\u3092\u7F6E\
-  \u3044\u3066\u4E8C\u70B9\u3092\u7D50\u3076"
+title: "\u9650\u5B9A\u30BB\u30EB\u3067\u306E\u307F 90 \u5EA6\u65B9\u5411\u8EE2\u63DB\
+  \u3067\u304D\u308B\u6700\u5C11\u8EE2\u63DB\u6570\u306E\u683C\u5B50\u7D4C\u8DEF"
 ---
 
 壁のある直交格子で光線を水平または垂直に発射する。指定されたセルのみで光を直角に曲げられるとき、始点から終点へ届くための最少の鏡と設置位置を求める。

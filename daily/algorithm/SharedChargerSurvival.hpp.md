@@ -68,9 +68,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SharedChargerSurvival.hpp
 layout: document
-title: "\u6BCE\u5206\u4E00\u53F0\u3060\u3051\u88DC\u5145\u3067\u304D\u308B\u96FB\u6E90\
-  \u3067\u3001\u5168\u7AEF\u672B\u304C\u89B3\u6E2C\u6642\u523B\u307E\u3067\u52D5\u304F\
-  \u6700\u5C0F\u51FA\u529B\u3092\u6C42\u3081\u308B"
+title: "\u5168\u6210\u5206\u304C\u4E00\u5B9A\u91CF\u6E1B\u7B97\u3055\u308C\u6BCE\u6642\
+  \u523B\u4E00\u6210\u5206\u3092\u52A0\u7B97\u3067\u304D\u308B\u975E\u8CA0\u6027\u306E\
+  \u6700\u5C0F\u52A0\u7B97\u91CF"
 ---
 
 各端末は初期充電と毎分消費量を持つ。毎分、全端末が電力を消費する前に、選んだ高々一台へ固定量だけ補充できる。指定回数の消費直後まで全端末の残量を非負にする。 実現可能な最小の一回補充量を返し、出力をいくら上げても不可能なら解なし。

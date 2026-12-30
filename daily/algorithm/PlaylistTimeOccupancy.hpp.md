@@ -53,11 +53,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PlaylistTimeOccupancy.hpp
 layout: document
-title: "\u9577\u3055\u306E\u7570\u306A\u308B\u9805\u76EE\u3092\u4E00\u69D8\u306B\u9078\
-  \u3093\u3067\u7E70\u308A\u8FD4\u3059\u6642\u523B\u5225\u518D\u751F\u78BA\u7387"
+title: "\u9577\u3055\u304C\u7570\u306A\u308B\u9805\u3092\u4E00\u69D8\u306B\u9078\u629E\
+  \u3057\u9023\u7D50\u3057\u305F\u5217\u306E\u6307\u5B9A\u6642\u523B\u3067\u306E\u5B58\
+  \u5728\u78BA\u7387"
 ---
 
-正の整数長を持つ項目を、再生のたび独立一様に一つ選んで最後まで流す。指定時刻 $X+0.5$ に各番号が再生されている確率を求める。
+正整数長 T[i] の要素を、各回独立一様に1つ選んで連結する。指定時刻 X+0.5 が各番号の要素のどれに含まれているか、その確率を求める。
 
 ## API
 

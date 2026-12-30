@@ -40,8 +40,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SplittingWorkerBlocks.hpp
 layout: document
-title: "\u4F5C\u696D\u8005\u3092\u4E8C\u5206\u3057\u3066\u5168\u5DE5\u533A\u3092\u4E26\
-  \u884C\u5EFA\u7BC9\u3059\u308B"
+title: "\u51E6\u7406\u5668\u3092\u4E8C\u5206\u3059\u308B\u64CD\u4F5C\u3092\u8A31\u3059\
+  \u6700\u77ED\u4E26\u5217\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0"
 ---
 
 最初の作業者は 1 人。人は $S$ 時間で 2 人になるか、未着手の工区 1 つに入って指定時間施工し終了する。 全工区が終了する最小時刻を求める。

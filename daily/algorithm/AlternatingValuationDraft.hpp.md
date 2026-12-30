@@ -48,8 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingValuationDraft.hpp
 layout: document
-title: "\u4E8C\u4EBA\u304C\u7570\u306A\u308B\u8A55\u4FA1\u984D\u3067\u4EA4\u4E92\u306B\
-  \u54C1\u3092\u53D6\u308B"
+title: "\u8981\u7D20\u9078\u629E\u30B2\u30FC\u30E0\uFF08\u4E8C\u4EBA\u306E\u8A55\u4FA1\
+  \u5024\u304C\u7570\u306A\u308B\u5834\u5408\u306E\u6700\u9069\u5F97\u70B9\u5DEE\uFF09"
 ---
 
 各品につける二人の評価額が与えられる。交互に残る一品を選び、自分の評価額を得る。どちらも最終得点差を自分に有利にする。 先手得点から後手得点を引いた最適差と最適な取り順を求める。

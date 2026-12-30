@@ -50,11 +50,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DyadicBulkCoverCost.hpp
 layout: document
-title: "\u4E8C\u51AA\u5BB9\u91CF\u306E\u5BB9\u5668\u3092\u5FC5\u8981\u91CF\u4EE5\u4E0A\
-  \u306B\u306A\u308B\u307E\u3067\u8CFC\u5165\u3059\u308B"
+title: "\u30B5\u30A4\u30BA\u304C 2 \u306E\u51AA\u306E\u7121\u5236\u9650\u30CA\u30C3\
+  \u30D7\u30B5\u30C3\u30AF\uFF08\u5FC5\u8981\u91CF\u4EE5\u4E0A\u306E\u6700\u5C0F\u8CBB\
+  \u7528\uFF09"
 ---
 
-種類 $i$ の容器には $2^i$ 単位入り、価格 $c_i$ で個数制限なく買える。余分に買ってもよい。 指定量以上を購入する最小費用を求める。
+種類 $i$ の要素はサイズ $2^i$、費用 $c_i$ で、任意個選べる。 サイズの合計を指定量以上にする最小費用を求める。
 
 ## API
 

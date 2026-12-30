@@ -74,7 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeHoleSlide.hpp
 layout: document
-title: "\u6728\u306E\u7A7A\u304D\u30DE\u30B9\u306B\u99D2\u3092\u6ED1\u3089\u305B\u308B"
+title: "\u6728\u4E0A\u306E\u4E00\u7A7A\u9802\u70B9\u3068\u306E\u96A3\u63A5\u4EA4\u63DB\
+  \u306B\u3088\u308B\u914D\u7F6E\u5909\u63DB"
 ---
 
 ## 問題

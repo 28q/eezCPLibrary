@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ChangingOutputLeaders.hpp
 layout: document
-title: "\u4E00\u4EBA\u306E\u5B9F\u7E3E\u304C\u5909\u308F\u3063\u305F\u3042\u3068\u9996\
-  \u4F4D\u306E\u9854\u3076\u308C\u304C\u5909\u308F\u3063\u305F\u304B\u8ABF\u3079\u308B"
+title: "\u70B9\u66F4\u65B0\u524D\u5F8C\u306E\u6700\u5927\u5024\u3092\u3068\u308B\u6DFB\
+  \u5B57\u96C6\u5408\u306E\u5909\u5316\u5224\u5B9A"
 ---
 
 全員が同じ初期得点で始め、一回に一人の得点だけが増減する。最高点の全員を順位表の首位として掲示する。 各更新で首位集合が変わったかと現在の最高得点を求める。

@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/CartesianTree.hpp
-    title: "\u76F4\u5217\u30C7\u30FC\u30BF\u306E Cartesian \u6728"
+    title: "Cartesian \u6728\uFF08\u6DFB\u5B57\u9806\u3068\u6700\u5C0F\u5024\u306E\
+      \u30D2\u30FC\u30D7\u9806\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

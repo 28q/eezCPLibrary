@@ -10,8 +10,8 @@ data:
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"
   - icon: ':warning:'
     path: daily/string/WordPrefixesAndCopyEdits.hpp
-    title: "\u4E00\u6642\u63A5\u982D\u8F9E\u7D22\u5F15\u30FB\u30B3\u30D4\u30FC\u5225\
-      \u306E\u7DE8\u96C6\u3068\u6700\u5C0F\u69CB\u6210"
+    title: "\u63A5\u982D\u8F9E\u95A2\u6570\u306E\u8FFD\u8A18\u30FB\u533A\u9593\u30BD\
+      \u30FC\u30C8\u30FB\u6587\u5B57\u5217\u306E\u69CB\u6210"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

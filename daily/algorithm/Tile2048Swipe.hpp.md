@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/Tile2048Swipe.hpp
 layout: document
-title: "2048 \u306E\u4E00\u65B9\u5411\u30B9\u30EF\u30A4\u30D7\u3092\u53B3\u5BC6\u306B\
-  \u518D\u73FE\u3059\u308B"
+title: "\u4E8C\u5024\u51AA\u5024\u306E\u5217\u5727\u7E2E\u30FB\u7B49\u5024\u4F75\u5408\
+  \u306B\u3088\u308B\u884C\u5217\u4E00\u65B9\u5411\u66F4\u65B0\uFF082048\uFF09"
 ---
 
 空マスまたは二の冪のタイルからなる盤面に対し、上下左右の一方向へのスワイプで得られる盤面と得点を求める。ランダムなタイルの出現は含めない。

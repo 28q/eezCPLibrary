@@ -66,11 +66,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ManhattanCakeSelection.hpp
 layout: document
-title: "\u4E09\u3064\u306E\u5C5E\u6027\u306E\u5408\u8A08\u30D9\u30AF\u30C8\u30EB\u306E\
-  \u7D76\u5BFE\u5024\u548C\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "K \u500B\u306E 3 \u6B21\u5143\u30D9\u30AF\u30C8\u30EB\u306E\u548C\u306E L1\
+  \ \u30CE\u30EB\u30E0\u3092\u6700\u5927\u5316"
 ---
 
-符号つきの属性を三つ持つ品から、ちょうど $K$ 個を選ぶ。属性ごとに選択品の値を足してから各合計の絶対値を取る。 三属性の絶対値和の最大値を求める。
+3 次元の符号付きベクトル列からちょうど $K$ 個を選ぶ。 選んだベクトルの和の L1 ノルムの最大値を求める。
 
 ## API
 

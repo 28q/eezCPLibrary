@@ -13,11 +13,12 @@ data:
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'
     path: daily/graph/MinimumFeedbackArcSet.hpp
-    title: "\u6700\u5C0F\u8CBB\u7528\u306E\u6709\u5411\u9589\u8DEF\u89E3\u6D88"
+    title: "\u6709\u5411\u30B0\u30E9\u30D5\u3092\u975E\u5DE1\u56DE\u306B\u3059\u308B\
+      \u6700\u5C0F\u91CD\u307F\u8FBA\u96C6\u5408"
   - icon: ':warning:'
     path: daily/graph/OfflineDynamicBipartite.hpp
-    title: "\u6642\u9593\u533A\u9593\u4ED8\u304D\u4E8C\u90E8\u30B0\u30E9\u30D5\u5224\
-      \u5B9A"
+    title: "\u8FBA\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u4ED8\u304D\u4E8C\u90E8\u30B0\
+      \u30E9\u30D5\u5224\u5B9A\uFF08\u30AA\u30D5\u30E9\u30A4\u30F3\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"

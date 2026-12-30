@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleCellEmblemRepair.hpp
 layout: document
-title: "\u4E00\u30DE\u30B9\u3060\u3051\u5857\u308A\u66FF\u3048\u3066 2\xD72 \u7D0B\
-  \u7AE0\u306E\u51FA\u73FE\u3092\u6700\u591A\u306B\u3059\u308B"
+title: "\u4E00\u70B9\u5909\u66F4\u5F8C\u306E 2\xD72 \u30D1\u30BF\u30FC\u30F3\u4E00\
+  \u81F4\u6570\u6700\u5927\u5316"
 ---
 
 文字盤と 2×2 の紋章に対し、一マスを一文字に変えるか何もせず、完全一致する窓の数を最大化する。重なる出現も別々に数える。

@@ -2,7 +2,7 @@
   {
     "id": "ice-stop-route",
     "family": "grid",
-    "title": "氷上で停止位置まで滑り、目標に止まる",
+    "title": "壁・盤端で停止する直進移動の最短格子路",
     "problem": "壁付きの格子で、一方向を選ぶと次の壁または盤端の直前まで滑る。始点から終点にちょうど停止する経路のうち、移動セル数が最小のものを求める。",
     "result": "最短距離・方向列",
     "path": "daily/algorithm/IceStopRoute.hpp",
@@ -17,7 +17,7 @@
   {
     "id": "rolling-block-route",
     "family": "grid",
-    "title": "縦長の直方体を転がして目標に立てる",
+    "title": "1×1×2 直方体の転がりによる姿勢付き格子最短路",
     "problem": "穴のある盤面で $1\\times1\\times2$ の直方体を一面ずつ上下左右に転がす。始点で立った状態から、終点で立つまでの最短手順を求める。",
     "result": "最小回転数・方向列",
     "path": "daily/algorithm/RollingBlockRoute.hpp",
@@ -59,7 +59,7 @@
   {
     "id": "matrix-ring-rotation-plan",
     "family": "grid",
-    "title": "同心の外周ごとに独立に回す",
+    "title": "同心長方形外周の独立循環移動による行列一致の最少総手数",
     "problem": "二つの整数盤面に対し、同心長方形の各外周を独立に一セルずつ両方向へ循環移動して一致させる最小総手数を求める。中央に残る一直線のセルは動かない。",
     "result": "最小回転数・層別ずれ",
     "path": "daily/algorithm/MatrixRingRotationPlan.hpp",
@@ -87,7 +87,7 @@
   {
     "id": "match-three-cascade",
     "family": "grid",
-    "title": "縦横三連の同時消去と重力を再現する",
+    "title": "縦横の長さ3以上の同値連続区間消去と列圧縮の反復",
     "problem": "空セル 0 と正の色番号からなる盤面について、縦または横に三個以上連続する同色をすべて同時に消し、各列を下詰めする操作を、消去がなくなるまで繰り返す。",
     "result": "安定盤面・各回の消去セル",
     "path": "daily/algorithm/MatchThreeCascade.hpp",
@@ -102,7 +102,7 @@
   {
     "id": "matching-paper-fold-plan",
     "family": "grid",
-    "title": "同じ絵柄だけを重ねる紙折りを復元する",
+    "title": "対応セルが一致する部分行列の反射折り重ねによる変換",
     "problem": "整数の絵柄が印刷された長方形を格子線で折る。短い方を長い方へ重ね（同長ならどちらも可）、重なる全セルの絵柄が一致する場合だけ折れる。指定した目標盤面が残る折り順を求める。",
     "result": "到達判定・合法な折り方／上限あり",
     "path": "daily/algorithm/MatchingPaperFoldPlan.hpp",
@@ -116,7 +116,7 @@
   {
     "id": "falling-bricks-after-hits",
     "family": "grid",
-    "title": "打撃ごとの落下レンガ数を求める",
+    "title": "セル削除クエリによる上辺からの非連結化セル数",
     "problem": "天井（最上段）と上下左右でつながったレンガだけが保持される。安定な初期盤面と打撃位置の列に対し、各打撃で直接取り除いたレンガ以外に何個落ちるか、最後に何が残るかを求める。",
     "result": "打撃別落下数・最終盤面",
     "path": "daily/algorithm/FallingBricksAfterHits.hpp",

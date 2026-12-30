@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PrefixEntryBallPushes.hpp
 layout: document
-title: "\u5DE6\u307E\u305F\u306F\u4E0A\u306E\u7AEF\u304B\u3089\u7403\u3092\u62BC\u3057\
-  \u8FBC\u3093\u3067\u6307\u5B9A\u76E4\u3092\u4F5C\u308B"
+title: "\u884C\u30FB\u5217\u306E\u63A5\u982D\u8F9E\u306E\u6700\u521D\u306E 0 \u3092\
+  \ 1 \u306B\u3059\u308B\u64CD\u4F5C\u306B\u3088\u308B\u884C\u5217\u69CB\u6210"
 ---
 
 空の長方形に、行の左端か列の上端から球を押し込む。既に球があるセルでは元の球を奥へ押し、最初の空きセルまで進んで停止する。指定の二値盤を作る押し込み列を求める。

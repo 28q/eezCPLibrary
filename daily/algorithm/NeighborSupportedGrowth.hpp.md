@@ -48,8 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NeighborSupportedGrowth.hpp
 layout: document
-title: "\u96A3\u306E\u9AD8\u3055\u3092\u8DB3\u5834\u306B\u4E00\u70B9\u3092\u4F38\u3070\
-  \u3059"
+title: "\u96A3\u63A5\u3059\u308B\u5024\u304C\u81EA\u8EAB\u4EE5\u4E0A\u306E\u4F4D\u7F6E\
+  \u3060\u3051\u306B1\u3092\u52A0\u7B97\u3059\u308B\u5217\u5909\u63DB"
 ---
 
 現在値以上の高さの隣がある位置だけを 1 増やし、指定した高さ列へ成長させる。 到達可能なら強制される最小手数。

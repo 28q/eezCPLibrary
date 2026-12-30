@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LongestRunRemovalTrace.hpp
 layout: document
-title: "\u5DE6\u7AEF\u512A\u5148\u3067\u6700\u9577\u306E\u540C\u5024\u9023\u3092\u7E70\
-  \u308A\u8FD4\u3057\u6D88\u3059"
+title: "\u6700\u5927\u9577\u306E\u6975\u5927\u540C\u5024\u533A\u9593\u3092\u6700\u5DE6\
+  \u512A\u5148\u3067\u53CD\u5FA9\u524A\u9664\u3059\u308B\u9806\u5E8F"
 ---
 
 毎回、連続した同値要素が最も多い連を一つ消す。長さが並ぶなら最左を選び、左右を詰める。空になるまでの消去順を求める。

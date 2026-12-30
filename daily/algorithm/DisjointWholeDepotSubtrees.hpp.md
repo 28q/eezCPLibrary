@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DisjointWholeDepotSubtrees.hpp
 layout: document
-title: "\u4E92\u3044\u306B\u7D20\u306A\u4E8C\u3064\u306E\u5B8C\u5168\u306A\u62C5\u5F53\
-  \u90E8\u5206\u6728\u306E\u6700\u5927\u91CD\u307F\u548C"
+title: "\u4E92\u3044\u306B\u7D20\u306A\u4E8C\u6839\u4ED8\u304D\u90E8\u5206\u6728\u306E\
+  \u6700\u5927\u91CD\u307F\u548C"
 ---
 
 ## 問題

@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctTwoResourceBundles.hpp
 layout: document
-title: "\u4E8C\u8272\u306E\u54C1\u3092\u4F7F\u3044\u5207\u3063\u3066\u3001\u8272\u3054\
-  \u3068\u306E\u500B\u6570\u306E\u7D44\u304C\u3059\u3079\u3066\u7570\u306A\u308B\u975E\
-  \u7A7A\u675F\u3092\u6700\u5927\u6570\u4F5C\u308B"
+title: "\u4E92\u3044\u306B\u7570\u306A\u308B\u4E8C\u6210\u5206\u306E\u975E\u96F6\u30D9\
+  \u30AF\u30C8\u30EB\u3078\u306E\u7DCF\u91CF\u6700\u5927\u500B\u6570\u5206\u5272"
 ---
 
 同じ色どうしは区別しない赤品 $R$ 個と青品 $B$ 個がある。各束に少なくとも一品入れ、どの二束も赤・青の個数の組が一致しないようにする。 作れる束数の最大値を返す。指定上限までの複数質問を一度の前計算で扱う。

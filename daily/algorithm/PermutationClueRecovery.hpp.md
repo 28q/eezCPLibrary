@@ -161,8 +161,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationClueRecovery.hpp
 layout: document
-title: "\u9806\u5217\u306E\u5C40\u6240\u89B3\u6E2C\u304B\u3089\u306E\u5FA9\u5143\u30FB\
-  \u914D\u7F6E\u5236\u7D04"
+title: "\u96A3\u63A5\u5DEE\u30FB\u63A5\u982D\u8F9E\u6975\u5024\u30FB\u7D2F\u7A4D\u548C\
+  \u306A\u3069\u304B\u3089\u306E\u9806\u5217\u5FA9\u5143"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -212,7 +212,7 @@ int main() {
 
 <a id="restore-permutation-prefix-extrema-pair"></a>
 
-## 接頭辞の最小と最大を同時に実現
+## 接頭辞の最小値・最大値を指定する順列の個数と構成
 
 各接頭辞の最小値 L[i] と最大値 R[i] が与えられる。両方を満たす置換を求め、その通り数を数える。
 
@@ -232,7 +232,7 @@ int main() {
 
 <a id="restore-permutation-absolute-adjacent-gaps"></a>
 
-## 絶対隣接差を実現する小順列
+## 隣接絶対差を指定した順列の構成
 
 N−1 個の非負整数 D に対し、隣接する値の差の絶対値が各 D[i] となる置換を求める。
 
@@ -242,7 +242,7 @@ N−1 個の非負整数 D に対し、隣接する値の差の絶対値が各 D
 
 <a id="construct-half-extrema-permutation"></a>
 
-## 前半最小値と後半最大値の指定を満たす
+## 前半の最小値と後半の最大値を指定した順列の構成
 
 偶数長 N の置換に対し、左半分の最小値 a、右半分の最大値 b を指定する。
 
@@ -252,7 +252,7 @@ $a$ は左、$b$ は右に置く。残り各値が左右どちらに所属でき
 
 <a id="permute-to-prescribed-mirror-pair-sums"></a>
 
-## 各鏡位置ペアの合計を実現
+## 対称位置の値の和を指定した順列の構成
 
 N=2M の置換で各 i<M に対し P[i]+P[N−1−i]=S[i] となる配置を求める。
 
@@ -262,7 +262,7 @@ N=2M の置換で各 i<M に対し P[i]+P[N−1−i]=S[i] となる配置を求�
 
 <a id="minimum-alphabet-comparison-pattern"></a>
 
-## 不等号列を最少種類の整数で実現
+## 隣接不等号を満たす整数列の最小異値数
 
 各隣接値間に < または > を指定する。重複を許した整数列で全条件を満たし、使用する異なる値の種類数を最小化する。
 

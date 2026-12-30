@@ -165,7 +165,7 @@ title: "\u9802\u70B9\u3054\u3068\u306E\u6709\u5411\u6700\u77ED\u9589\u8DEF (Dire
 
 ## 問題例
 
-各町から出発し、一方通行の辺を使って元の町に戻る最短の経路を求める。自己ループ一本でもよい。[ABC191 E](https://atcoder.jp/contests/abc191/tasks/abc191_e) の形式。
+各頂点を含む有向閉路の最小重み和を求める。自己ループも閉路として扱う。[ABC191 E](https://atcoder.jp/contests/abc191/tasks/abc191_e) の形式。
 
 ## API
 

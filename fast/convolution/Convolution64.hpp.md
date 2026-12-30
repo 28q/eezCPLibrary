@@ -255,7 +255,8 @@ data:
   - verify/verify-yosupo-convolution/convolution64_convolution_mod_2_64.test.cpp
 documentation_of: fast/convolution/Convolution64.hpp
 layout: document
-title: "64\u30D3\u30C3\u30C8\u6CD5\u306E\u591A\u9805\u5F0F\u7573\u307F\u8FBC\u307F"
+title: "\u4EFB\u610F\u306E64\u30D3\u30C3\u30C8\u6CD5\u30FBmod 2\u2076\u2074 \u306E\
+  \u591A\u9805\u5F0F\u7573\u307F\u8FBC\u307F"
 ---
 
 ## API

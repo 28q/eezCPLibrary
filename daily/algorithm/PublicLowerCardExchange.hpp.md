@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PublicLowerCardExchange.hpp
 layout: document
-title: "\u5C0F\u3055\u3044\u5834\u672D\u3092\u4EFB\u610F\u306B\u62FE\u3048\u308B\u6368\
-  \u3066\u672D\u30B2\u30FC\u30E0\u306E\u52DD\u8005\u3092\u5224\u5B9A\u3059\u308B"
+title: "\u624B\u5143\u96C6\u5408\u30FB\u5171\u6709\u96C6\u5408\u9593\u306E\u5024\u6E1B\
+  \u5C11\u4EA4\u63DB\u30B2\u30FC\u30E0\u306E\u52DD\u6557"
 ---
 
 二人の手札と共通の場札はすべて公開されている。手番では手札を一枚場に捨て、もともと場にあったそれより小さい札を任意で一枚取る。 空の手札で手番を迎えた方が負けるとき、先手が必勝かを返す。

@@ -80,8 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonochromeComponentRepaint.hpp
 layout: document
-title: "\u6307\u5B9A\u70B9\u306E\u5358\u8272\u9023\u3092\u5857\u308A\u66FF\u3048\u3066\
-  \u4EFB\u610F\u8272\u306E\u500B\u6570\u3092\u7B54\u3048\u308B"
+title: "\u6975\u5927\u540C\u5024\u533A\u9593\u3078\u306E\u4E00\u62EC\u4EE3\u5165\u3068\
+  \u5024\u306E\u51FA\u73FE\u6570\u30AF\u30A8\u30EA"
 ---
 
 整数色列に対し、「指定位置を含む極大な同色区間全体を指定色に塗る」と「指定色の点数を返す」を順次行う。

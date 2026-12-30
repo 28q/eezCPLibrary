@@ -170,8 +170,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DownstreamFillUpstreamDrain.hpp
 layout: document
-title: "\u679D\u4E0B\u5168\u8CAF\u6C34\u69FD\u306E\u5145\u586B\u3068\u6839\u65B9\u5411\
-  \u306E\u6392\u6C34"
+title: "\u90E8\u5206\u6728\u306E\u4E00\u62EC\u8A2D\u5B9A\u3068\u6839\u3078\u306E\u30D1\
+  \u30B9\u306E\u4E00\u62EC\u89E3\u9664"
 ---
 
 ## 問題

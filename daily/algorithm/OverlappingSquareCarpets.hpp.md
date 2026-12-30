@@ -77,9 +77,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OverlappingSquareCarpets.hpp
 layout: document
-title: "\u50B7\u30BB\u30EB\u3060\u3051\u3092\u91CD\u306A\u308A\u53EF\u306E\u6B63\u65B9\
-  \u5F62\u3067\u8986\u3046\u6700\u5C11\u679A\u6570\u3068\u914D\u7F6E\u3092\u6C42\u3081\
-  \u308B"
+title: "\u4E8C\u50241\u30BB\u30EB\u306E\u307F\u3092\u8986\u3046\u91CD\u8907\u53EF\u6B63\
+  \u65B9\u5F62\u306E\u6700\u5C11\u500B\u6570"
 ---
 
 二値床の1セル全てを覆い、0セルを一度も覆わないよう、軸平行な整数正方形のカーペットを置く。サイズ自由・重複被覆可の最小枚数と一例を求める。

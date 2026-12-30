@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedAppleCutCount.hpp
 layout: document
-title: "\u4E0A\u307E\u305F\u306F\u5DE6\u3092\u9806\u306B\u6E21\u3059\u30D4\u30B6\u5207\
-  \u65AD\u5217\u3092\u6570\u3048\u308B"
+title: "\u5404\u7247\u304C1\u30BB\u30EB\u4EE5\u4E0A\u3092\u542B\u3080\u4E8C\u5024\u76E4\
+  \u306E K \u7247\u3078\u306E\u4E0A\u30FB\u5DE6\u9010\u6B21\u5207\u65AD\u9806\u6570"
 ---
 
 りんごのあるセルを 1 で表す。毎回、手元の長方形から上側または左側を切って渡し、右下を含む側を残す。最終的な $K$ 片すべてにりんごが一個以上ある切断順の数を求める。

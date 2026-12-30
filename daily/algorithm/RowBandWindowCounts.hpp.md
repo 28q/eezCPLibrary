@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RowBandWindowCounts.hpp
 layout: document
-title: "\u5404\u884C\u306B\u4E00\u672C\u306E\u9ED2\u5E2F\u304C\u3042\u308B\u5DE8\u5927\
-  \u76E4\u306E\u7A93\u5185\u500B\u6570\u3092\u4E00\u62EC\u3067\u6C42\u3081\u308B"
+title: "\u5404\u884C\u3092\u534A\u958B\u533A\u9593\u3067\u8868\u3059\u5DE8\u5927\u4E8C\
+  \u5024\u76E4\u306E\u77E9\u5F62\u7BC4\u56F2\u548C"
 ---
 
 各行の黒マスは一つの半開区間で表される。指定された長方形窓ごとに中の黒マス数を求める。盤面の幅の大きさによらず処理する。

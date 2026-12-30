@@ -76,18 +76,17 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CustomerOffsetStoreRevenue.hpp
 layout: document
-title: "\u5BA2\u5074\u3068\u5546\u54C1\u5074\u306E\u8A55\u4FA1\u3092\u8DB3\u3057\u305F\
-  \u652F\u6255\u4E0A\u9650\u304B\u3089\u3001\u5546\u54C1\u5225\u306E\u6700\u9069\u58F2\
-  \u4FA1\u3068\u58F2\u4E0A\u3092\u6C42\u3081\u308B"
+title: "\u52A0\u7B97\u30D1\u30E9\u30E1\u30FC\u30BF\u4ED8\u304D\u306E\u95BE\u5024\xD7\
+  \u6761\u4EF6\u6210\u7ACB\u6570\u306E\u6700\u5927\u5316"
 ---
 
-客ごとの基礎評価 $B_i$ と商品ごとの評価 $C_j$ があり、売価が $B_i+C_j$ 以下なら客はその商品を一個買う。 各商品に独立な価格を付けるときの最大売上と、そのときの価格・購入人数を返す。
+非負整数列 $B,C$ に対し、各 $C_j$ について $p\cdot|\{i:B_i+C_j\ge p\}|$ が最大となる非負整数 $p$ と、最大値・該当添字数を求める。
 
-カタログでは同じ問題を重複計上せず、[商品価値を一律加えた購入上限から売上最大価格を選ぶ](AdditiveReservationPricing.hpp.html) に統合している。このヘッダ・APIとサンプルは引き続き利用できる。
+関連する一般版: [閾値×条件成立数の最大化](AdditiveReservationPricing.hpp.html)。
 
 ## API
 
-`customer_offset_store_revenue(customers,items)`。客20万人以下、評価は非負32ビット。客0人の結果は全て0。
+`customer_offset_store_revenue(customers,items)`。第1列の長さは20万以下、各値は非負32ビット。第1列が空なら結果は全て0。
 
 ~~~cpp
 #include "daily/algorithm/CustomerOffsetStoreRevenue.hpp"
@@ -101,6 +100,6 @@ int main() {
 
 ## 正当性と計算量
 
-価格を変えて人数が変わらない間は最大価格を取ればよい。客の評価を降順にし、買う人数 $s$ の候補売上は $sC_j+sB_s$。基礎評価が等しい組の最後だけを使うと人数も正確。傾きが増加する整数直線の上包絡を、初めて優越する整数位置とともに構築して二分探索する。
+条件成立数が一定の区間では最大の $p$ を取ればよい。$B$ を降順に並べ、成立数を $s$ とすると候補値は $sC_j+sB_{s-1}$（0-indexed）。等値のブロックの末尾だけを候補にする。傾きが増加する整数直線の上包絡を構築し、各 $C_j$ について二分探索する。
 
-客数 $N$、商品数 $M$ で時間 $O((N+M)\log(N+2))$、空間 $O(N+M)$。
+列長 $N=|B|, M=|C|$ で時間 $O((N+M)\log(N+2))$、空間 $O(N+M)$。

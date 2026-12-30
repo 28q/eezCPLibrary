@@ -62,11 +62,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedCooldownWaits.hpp
 layout: document
-title: "\u9806\u5E8F\u3092\u5909\u3048\u305A\u306B\u540C\u3058\u7A2E\u985E\u306E\u4ED5\
-  \u4E8B\u306E\u9593\u3078\u5F85\u6A5F\u3092\u633F\u5165\u3059\u308B"
+title: "\u540C\u7A2E\u8981\u7D20\u306E\u9078\u629E\u6642\u9593\u9593\u9694\u4E0B\u9650\
+  \u4ED8\u304D\u306E\u6700\u5C0F\u7D42\u4E86\u6642\u523B"
 ---
 
-単位時間の仕事列、開始可能時刻、その回の実行後に同じ種類を待たせる時間が与えられる。順序を保って全仕事を終了する。 最短終了時刻と各仕事の開始時刻。
+単位時間の操作の種類列と、種類ごとの実行間隔の下限が与えられる。操作順を保って必要な待機時刻を挿入し、全操作の最小終了時刻を求める。 最短終了時刻と各仕事の開始時刻。
 
 ## API
 

@@ -50,9 +50,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoChoicePrioritySuffix.hpp
 layout: document
-title: "\u7B2C\u4E00\u5019\u88DC\u304C\u306A\u3051\u308C\u3070\u7B2C\u4E8C\u5019\u88DC\
-  \u3092\u53D7\u3051\u53D6\u308B\u914D\u5E03\u3092\u5168\u63A5\u5C3E\u8F9E\u3067\u8A55\
-  \u4FA1\u3059\u308B"
+title: "\u4E8C\u5019\u88DC\u3078\u306E\u8CAA\u6B32\u5272\u5F53\u3067\u6210\u529F\u3059\
+  \u308B\u500B\u6570\u3092\u5168\u63A5\u5C3E\u8F9E\u306B\u3064\u3044\u3066\u6C42\u3081\
+  \u308B"
 ---
 
 各人は二つの品種を希望し、品は各一つ。先頭から順に、残っている第一候補を選び、なければ第二候補を選ぶ。どちらもなければ何も得ない。 先頭の何人かが欠席した全ての場合に、受け取れた人数を求める。

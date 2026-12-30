@@ -53,8 +53,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RemovableDividerSquareHole.hpp
 layout: document
-title: "\u53D6\u308A\u9664\u3051\u308B\u4ED5\u5207\u308A\u7DDA\u304B\u3089\u6700\u5927\
-  \u306E\u6B63\u65B9\u5F62\u306E\u7A74\u3092\u4F5C\u308B"
+title: "\u9023\u7D9A\u3057\u3066\u64A4\u53BB\u3067\u304D\u308B\u6C34\u5E73\u30FB\u5782\
+  \u76F4\u5883\u754C\u304B\u3089\u6700\u5927\u6B63\u65B9\u5F62\u9818\u57DF\u3092\u6C42\
+  \u3081\u308B"
 ---
 
 単位格子の長方形で、指定された内部の水平線・垂直線だけを全長にわたって除去できる。仕切りを含まない正方形の一区画の最大辺長を求める。

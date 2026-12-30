@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FixedWidthStampWordCount.hpp
 layout: document
-title: "\u56FA\u5B9A\u5E45\u306E\u5358\u8272\u30B9\u30BF\u30F3\u30D7\u3067\u5168\u9762\
-  \u3092\u5857\u308C\u308B\u914D\u8272\u6570\u3092\u6C42\u3081\u308B"
+title: "\u56FA\u5B9A\u9577\u533A\u9593\u3092\u540C\u5024\u3067\u4E0A\u66F8\u304D\u3059\
+  \u308B\u76F8\u7570\u306A\u308B\u5B8C\u6210\u5217\u6570"
 ---
 
 長さ $N$ の空の列に、$M$ 色から選んだ幅 $K$ の単色スタンプを上書きできる。空白を残さず作れる相異なる最終配色を数える。

@@ -82,8 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EditableRunStatistics.hpp
 layout: document
-title: "\u4E00\u70B9\u66F4\u65B0\u306E\u5F8C\u306B\u9023\u306E\u6700\u5927\u9577\u3068\
-  \u5168\u533A\u9593\u306E\u9023\u6570\u5408\u8A08\u3092\u6C42\u3081\u308B"
+title: "\u4E00\u70B9\u66F4\u65B0\u5F8C\u306E\u6700\u9577\u540C\u5024\u9023\u7D9A\u533A\
+  \u9593\u3068\u5168\u533A\u9593\u306E\u540C\u5024\u533A\u9593\u6570\u7DCF\u548C"
 ---
 
 整数列の一点を随時置き換える。現在の最長同値連の長さと、全ての非空区間について区間内の同値連数を足し合わせた値を答える。

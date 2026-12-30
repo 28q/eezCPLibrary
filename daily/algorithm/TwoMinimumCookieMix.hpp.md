@@ -62,8 +62,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoMinimumCookieMix.hpp
 layout: document
-title: "\u6700\u5C0F 2 \u500B\u3092\u91CD\u307F\u4ED8\u304D\u3067\u6DF7\u305C\u3001\
-  \u5168\u54C1\u3092\u57FA\u6E96\u4EE5\u4E0A\u306B\u3059\u308B"
+title: "\u6700\u5C0F\u4E8C\u5024\u3092\u91CD\u307F\u4ED8\u304D\u548C\u306B\u7F6E\u63DB\
+  \u3057\u3066\u5168\u5024\u3092\u95BE\u5024\u4EE5\u4E0A\u306B\u3059\u308B\u6700\u5C11\
+  \u56DE\u6570"
 ---
 
 毎手もっとも小さい 2 値 $x\le y$ を選び、1 個の値 $x+2y$ に混ぜる。 全値が基準以上になるまでの手数または不可能を返す。

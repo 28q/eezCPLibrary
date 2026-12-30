@@ -58,11 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeModeSwitchBudget.hpp
 layout: document
-title: "\u4E09\u3064\u306E\u8A2D\u5B9A\u3092\u4E88\u7B97\u5185\u3067\u5207\u308A\u66FF\
-  \u3048\u3066\u6642\u523B\u5225\u306E\u5F97\u70B9\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "3\u72B6\u614B\u306E\u5909\u66F4\u56DE\u6570\u5236\u7D04\u4ED8\u304D\u6642\u523B\
+  \u5225\u91CD\u307F\u548C\u306E\u6700\u5927\u5316"
 ---
 
-各時刻で三つのモードから一つを選び、そのモードの得点を受け取る。初回の選択は無料で、以降のモード変更は $K$ 回以内として総得点を最大化する。
+各時刻で3状態のいずれかを選び、その重みを得る。隣接時刻で異なる状態への変更は K 回以内（初期状態は自由）として重み和を最大化する。
 
 ## API
 

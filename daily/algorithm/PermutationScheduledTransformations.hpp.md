@@ -141,8 +141,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationScheduledTransformations.hpp
 layout: document
-title: "\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306E\u6642\u7CFB\u5217\u3068\u7F6E\u63DB\u306E\
-  \u30AA\u30F3\u30E9\u30A4\u30F3\u64CD\u4F5C"
+title: "\u4EA4\u63DB\u5217\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\u30FB\u9006\u7F6E\u63DB\
+  \u306E\u6642\u7CFB\u5217\u30AF\u30A8\u30EA"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -162,9 +162,9 @@ int main() {
 
 <a id="swap-schedule-omitted-interval-index"></a>
 
-## 交換列の指定連続区間を省いた各値の最終位置
+## 交換操作列の区間省略後の指定要素の位置
 
-任意位置交換の固定時系列 S に対し、任意の指定半開区間 [l,r) を省略した場合の初期トークン x の最終位置を求める。
+時系列順の任意位置交換列 S に対し、操作番号の半開区間 [l,r) を省略して適用した後の初期要素 x の最終位置を求める。
 
 `OmittedSwapIntervalIndex(n,swaps); position(token,l,r)`：OmittedSwapIntervalIndex(n,swaps) を構築。position(token,l,r) が最終位置。
 
@@ -172,7 +172,7 @@ prefixを進めると各交換は2トークンの現在位置だけを変える�
 
 <a id="rotation-inversions-all-fixed-strides"></a>
 
-## 固定歩幅の回転を繰返す全歩幅の最少転倒数
+## 固定長 K の巡回シフトで到達する最小転倒数（全 K）
 
 重複可の整数列に対し各 K=1,…,N を固定する。K 個だけ左回転する操作を繰り返して得られる最小転倒数を全 K について求める。
 
@@ -202,9 +202,9 @@ prefixを進めると各交換は2トークンの現在位置だけを変える�
 
 <a id="nondecreasing-prefix-bubble-inversion-profile"></a>
 
-## 非減少の接頭辞バブル掃引列による転倒数変化
+## 接頭辞長が非減少なバブルソート1パス後の転倒数
 
-置換 P と非減少のprefix長列を与える。各prefixを左から右へ隣接比較交換で一度掃引した後の転倒数を求める。
+置換 P と非減少の接頭辞長列を与える。各接頭辞の隣接対を左から右へ順に1回ずつ比較交換し、その直後の転倒数を求める。
 
 `nondecreasing_prefix_bubble_inversions(p,lengths)`：各操作後の転倒数。prefix長は0〜N、降順の指定は例外。
 

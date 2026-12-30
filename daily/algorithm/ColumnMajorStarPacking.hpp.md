@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ColumnMajorStarPacking.hpp
 layout: document
-title: "\u30BB\u30EB\u53CD\u8EE2\u3054\u3068\u306B\u661F\u3092\u5217\u512A\u5148\u306E\
-  \u5148\u982D\u3078\u8A70\u3081\u308B\u6700\u5C11\u4EA4\u63DB\u6570"
+title: "\u4E8C\u5024\u30BB\u30EB\u53CD\u8EE2\u30AF\u30A8\u30EA\u3068\u5217\u512A\u5148\
+  \u63A5\u982D\u8F9E\u3078\u306E\u6700\u5C11\u4EFB\u610F\u4EA4\u63DB\u56DE\u6570"
 ---
 
 星と空きからなる長方形と、1セルの星の有無を反転する指示列が与えられる。各反転直後の盤について、星を列優先で先頭から詰めるのに必要な任意2セル交換の最少回数を求める。交換は計算上だけ行い、次の指示には持ち越さない。

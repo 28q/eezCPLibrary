@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LeftwardTransferPeak.hpp
 layout: document
-title: "\u5728\u5EAB\u3092\u5DE6\u96A3\u3078\u9001\u3063\u3066\u6700\u7D42\u6700\u5927\
-  \u5024\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u5DE6\u96A3\u3078\u306E\u5358\u4F4D\u79FB\u9001\u306B\u3088\u308B\u5217\u306E\
+  \u6700\u5927\u5024\u306E\u6700\u5C0F\u5316"
 ---
 
 非負の整数列で、右の点から左隣へ1単位ずつ移せる。最終列の最大値の最小値と移送量を求める。

@@ -82,11 +82,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedKaryPileMerges.hpp
 layout: document
-title: "\u9023\u7D9A\u3059\u308B K \u5C71\u3092\u5408\u8A08\u306B\u307E\u3068\u3081\
-  \u308B\u6700\u5C0F\u8CBB\u7528"
+title: "\u9023\u7D9A K \u9805\u3092\u548C1\u9805\u306B\u7E2E\u7D04\u3059\u308B\u6700\
+  \u5C0F\u8CBB\u7528"
 ---
 
-正の山をちょうど K 個ずつ連続にまとめ、その都度の合計を支払い指定の山列にする。 最小総費用と元区間による合流順。
+正整数列のちょうど K 項の連続区間をその総和1項に置換できる。各操作の費用をその総和とし、指定列に変換する最小費用を求める。 最小総費用と元区間による合流順。
 
 ## API
 

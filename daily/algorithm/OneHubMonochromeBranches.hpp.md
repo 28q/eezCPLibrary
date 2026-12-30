@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneHubMonochromeBranches.hpp
 layout: document
-title: "\u4E00\u99C5\u3092\u9664\u304F\u3068\u5404\u679D\u304C\u5358\u8272\u306B\u306A\
-  \u308B\u5168\u5019\u88DC"
+title: "\u5404\u6B8B\u5B58\u9023\u7D50\u6210\u5206\u304C\u5358\u8272\u3068\u306A\u308B\
+  \u5358\u4E00\u9802\u70B9\u524A\u9664\u306E\u5168\u5019\u88DC"
 ---
 
 ## 問題

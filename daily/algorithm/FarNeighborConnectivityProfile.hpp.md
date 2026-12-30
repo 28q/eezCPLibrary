@@ -79,8 +79,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FarNeighborConnectivityProfile.hpp
 layout: document
-title: "\u9060\u65B9\u306B\u3060\u3051\u9023\u7D61\u7DDA\u3092\u5F35\u3063\u305F\u7DB2\
-  \u306E\u6210\u5206\u6570\u5217"
+title: "\u6728\u8DDD\u96E2\u304C k \u4EE5\u4E0A\u306E\u9802\u70B9\u5BFE\u3092\u8FBA\
+  \u3068\u3059\u308B\u30B0\u30E9\u30D5\u306E\u5168 k \u306E\u9023\u7D50\u6210\u5206\
+  \u6570"
 ---
 
 ## 問題

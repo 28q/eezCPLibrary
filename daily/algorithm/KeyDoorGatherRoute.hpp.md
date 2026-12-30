@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/KeyDoorGatherRoute.hpp
 layout: document
-title: "\u8FF7\u8DEF\u3067\u5BFE\u5FDC\u3059\u308B\u9375\u3092\u96C6\u3081\u306A\u304C\
-  \u3089\u6249\u3092\u901A\u308B"
+title: "\u30E9\u30D9\u30EB\u96C6\u5408\u306E\u53CE\u96C6\u72B6\u614B\u3068\u9032\u5165\
+  \u6761\u4EF6\u4ED8\u304D\u683C\u5B50\u6700\u77ED\u8DEF"
 ---
 
 壁付き迷路に英小文字 a～f の鍵と対応する A～F の扉がある。始点から、存在する種類の鍵をすべて回収する最短経路を求める。

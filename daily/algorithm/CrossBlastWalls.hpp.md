@@ -59,11 +59,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CrossBlastWalls.hpp
 layout: document
-title: "\u540C\u3058\u5834\u6240\u3092\u518D\u3073\u53E9\u304F\u3068\u56DB\u65B9\u5411\
-  \u306E\u6700\u5BC4\u308A\u306E\u58C1\u3092\u58CA\u3059"
+title: "\u6307\u5B9A\u30BB\u30EB\u307E\u305F\u306F\u56DB\u65B9\u5411\u306E\u6700\u5BC4\
+  \u308A\u6B8B\u5B58\u30BB\u30EB\u3092\u524A\u9664\u3059\u308B\u52D5\u7684\u500B\u6570\
+  \u7BA1\u7406"
 ---
 
-全マスに壁がある長方形と爆破座標の列に対し、壁ならその一枚を壊し、更地なら上下左右の各方向で最初の壁を同時に壊す。各時刻の残存数を求める。
+長方形格子の全セルが初め残存している。指定セルが残存していれば削除し、削除済みなら上下左右の各方向で最寄りの残存セルを同時に削除する。 各操作後の残存セル数を求める。
 
 ## API
 

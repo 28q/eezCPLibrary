@@ -56,11 +56,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicHolidayProductivity.hpp
 layout: document
-title: "\u6700\u5BC4\u308A\u306E\u4F11\u65E5\u307E\u3067\u306E\u8DDD\u96E2\u3067\u6C7A\
-  \u307E\u308B\u9031\u306E\u751F\u7523\u91CF\u3092\u6700\u5927\u5316"
+title: "\u5186\u74B0\u4E0A\u306E\u6700\u8FD1\u508D\u9078\u629E\u70B9\u307E\u3067\u306E\
+  \u8DDD\u96E2\u306B\u3088\u308B\u91CD\u307F\u548C\u6700\u5927\u5316"
 ---
 
-円環の曜日のうち一日以上を休日にする。平日の生産量は最も近い休日までの距離 $d$ に応じて $A_d$、休日は零のとき、一週間の総生産量を最大化する。
+円環上から非空の点集合を選ぶ。選択点の重みを0、それ以外の点の重みを最近傍選択点への距離 d に応じた A[d] とする。全点の重み和を最大化する。
 
 ## API
 

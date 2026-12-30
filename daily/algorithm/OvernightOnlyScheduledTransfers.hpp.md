@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OvernightOnlyScheduledTransfers.hpp
 layout: document
-title: "\u663C\u9593\u306E\u505C\u7559\u3092\u6570\u3048\u308B\u591C\u884C\u4FBF\u3060\
-  \u3051\u306E\u6700\u5C0F\u5BBF\u6CCA\u4E57\u7D99"
+title: "\u591C\u9593\u306E\u307F\u306E\u5468\u671F\u6642\u523B\u4ED8\u304D\u8FBA\u3092\
+  \u901A\u308B\u6700\u5C11\u5468\u671F\u8DE8\u304E\u6570"
 ---
 
 ## 問題

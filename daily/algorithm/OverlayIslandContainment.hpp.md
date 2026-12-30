@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OverlayIslandContainment.hpp
 layout: document
-title: "\u4E8C\u679A\u306E\u5730\u56F3\u3067\u9678\u5730\u6210\u5206\u304C\u4E38\u3054\
-  \u3068\u8F09\u3063\u3066\u3044\u308B\u304B\u3092\u8ABF\u3079\u308B"
+title: "\u4E8C\u3064\u306E\u4E8C\u5024\u76E4\u9593\u306E\u56DB\u9023\u7D50\u6210\u5206\
+  \u5305\u542B\u5224\u5B9A"
 ---
 
 同じ形の二値地図を重ねる。二枚目の各四連結な島について、一枚目の一つの島に完全に含まれるかと、対応する陸地の個数を求める。

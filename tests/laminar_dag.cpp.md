@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/dp/LaminarDAG.hpp
-    title: "\u30E9\u30DF\u30CA\u30FC\u533A\u9593\u306E\u52D5\u7684 DAG \u6700\u77ED\
-      \u30FB\u6700\u9577\u8DEF"
+    title: "\u30E9\u30DF\u30CA\u30FC\u533A\u9593\u5236\u7D04\u4ED8\u304D\u52D5\u7684\
+      \ DAG \u306E\u6700\u77ED\u8DEF\u30FB\u6700\u9577\u8DEF"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

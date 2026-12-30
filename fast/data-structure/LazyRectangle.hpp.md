@@ -214,7 +214,8 @@ data:
   - verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
 documentation_of: fast/data-structure/LazyRectangle.hpp
 layout: document
-title: "\u9577\u65B9\u5F62\u4E00\u62EC\u66F4\u65B0\u3064\u304D\u70B9\u96C6\u5408"
+title: "\u4E8C\u6B21\u5143\u70B9\u96C6\u5408\u306E\u9577\u65B9\u5F62\u4E00\u62EC\u66F4\
+  \u65B0\u30FB\u9577\u65B9\u5F62\u96C6\u7D04"
 ---
 
 点の追加・削除・値の変更に加え、指定長方形内の点への一括作用と

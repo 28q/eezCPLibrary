@@ -57,11 +57,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HorizontalRunFallScore.hpp
 layout: document
-title: "\u540C\u5024\u306E\u6C34\u5E73\u30E9\u30F3\u306E\u4E00\u6589\u6D88\u53BB\u3068\
-  \u843D\u4E0B\u3067\u751F\u3058\u308B\u9023\u9396\u5F97\u70B9\u3092\u6C42\u3081\u308B"
+title: "\u6C34\u5E73\u306E\u540C\u5024\u9023\u7D9A\u533A\u9593\u306E\u540C\u6642\u524A\
+  \u9664\u3068\u5217\u5727\u7E2E\u306E\u7D2F\u7A4D\u5F97\u70B9"
 ---
 
-値の盤で、長さK以上の水平同値ランだけを全て同時に消し、残ったセルを各列で下に詰める。消せなくなるまでの得点と最終盤を求める。
+値の盤で、長さK以上の水平同値ランだけを全て同時に消し、残ったセルを各列で下に詰める。消せなくなるまでの得点と最終盤を求める。 累積得点、反復ごとの得点、終了盤。
 
 ## API
 

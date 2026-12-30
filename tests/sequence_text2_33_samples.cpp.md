@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/OrderedWordChoiceAndRotationProfiles.hpp
-    title: "\u8A9E\u672D\u306E\u9078\u629E\u30FB\u56DE\u8EE2\u306E\u6BD4\u8F03\u30FB\
-      \u52D5\u7684\u306A\u6574\u5217\u90E8\u5206\u8A9E"
+    title: "\u6587\u5B57\u5217\u9078\u629E\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\u6BD4\
+      \u8F03\u30FB\u70B9\u7DE8\u96C6\u4ED8\u304D\u90E8\u5206\u6587\u5B57\u5217\u7167\
+      \u5408"
   - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\

@@ -245,15 +245,15 @@ data:
   verifiedWith: []
 documentation_of: daily/tree/DynamicTreeMedian.hpp
 layout: document
-title: "\u9700\u8981\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u4E0A\u306E\u91CD\u307F\
-  \u4ED8\u304D\u4E2D\u592E\u5024 (DynamicTreeMedian)"
+title: "\u6728\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u4E2D\u592E\u5024\uFF08\u9802\u70B9\
+  \u91CD\u307F\u66F4\u65B0\u30FB\u8DDD\u96E2\u548C\u6700\u5C0F\u5316\uFF09"
 ---
 
 正の辺長を持つ木と各頂点の非負需要が与えられる。頂点の需要を更新しながら、全頂点への距離を需要で重み付けした総和が最小となる頂点をすべて求める。
 
 ## 問題例
 
-木状の道路網で各地点の利用者数が変わる。利用者全員の移動距離の合計を最小にする施設の候補地点を求める。辺の長さがどれも正なら、最適な頂点の集合は辺長の具体値に依存しない。
+非負頂点重みを更新する木で、重み付き距離和を最小化する頂点集合を求める。辺長が正なら最適頂点集合は具体的な辺長に依存しない。
 
 ## API
 

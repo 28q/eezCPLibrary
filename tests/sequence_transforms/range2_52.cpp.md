@@ -3,16 +3,17 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/AlternatingCouponRepeatCosts.hpp
-    title: "\u4EA4\u4E92\u62BD\u9078\u3067\u5404\u4EBA\u306B\u751F\u3058\u308B\u91CD\
-      \u8907\u56DE\u6570\u306E\u671F\u5F85\u5024\u3092\u6C42\u3081\u308B"
+    title: "\u5168 N \u8A18\u53F7\u304C\u51FA\u308B\u307E\u3067\u306E\u5FA9\u5143\u62BD\
+      \u51FA\u306E\u91CD\u8907\u56DE\u6570\u306E\u671F\u5F85\u5024\uFF08\u624B\u756A\
+      \u5225\uFF09"
   - icon: ':warning:'
     path: daily/algorithm/CarryFreeWindowStarts.hpp
-    title: "\u30D3\u30C3\u30C8\u885D\u7A81\u306E\u306A\u3044\u9023\u7D9A\u533A\u9593\
-      \u306E\u6700\u5DE6\u7AEF\u3092\u6C42\u3081\u308B"
+    title: "\u5168\u76F8\u7570\u9805\u5BFE\u306E bitwise AND \u304C0\u3068\u306A\u308B\
+      \u533A\u9593\u306E\u6700\u5DE6\u7AEF"
   - icon: ':warning:'
     path: daily/algorithm/HistogramAnchorRectangles.hpp
-    title: "\u6307\u5B9A\u3057\u305F\u5404\u68D2\u3092\u5FC5\u305A\u542B\u3080\u6700\
-      \u5927\u9577\u65B9\u5F62\u3092\u6C42\u3081\u308B"
+    title: "\u6307\u5B9A\u6DFB\u5B57\u3092\u542B\u3080\u30D2\u30B9\u30C8\u30B0\u30E9\
+      \u30E0\u5185\u306E\u6700\u5927\u9577\u65B9\u5F62"
   - icon: ':warning:'
     path: daily/algorithm/LowerMedianWindowCounts.hpp
     title: "\u4E0B\u5074\u4E2D\u592E\u5024\u304C\u6307\u5B9A\u5024\u306E\u9023\u7D9A\
@@ -32,8 +33,8 @@ data:
       \u533A\u9593\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/SubarrayExtremaProfile.hpp
-    title: "\u5168\u533A\u9593\u9577\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\u5024\
-      \u96C6\u8A08"
+    title: "\u5168\u533A\u9593\u9577\u5225\u306E\u533A\u9593\u6700\u5C0F\u5024\u30FB\
+      \u6700\u5927\u5024\u306E\u7DCF\u548C\u3068\u6975\u5024"
   - icon: ':warning:'
     path: daily/algorithm/WeightedFixedSpanCoverage.hpp
     title: "\u56FA\u5B9A\u5E45\u533A\u9593\u3067\u8986\u3046\u70B9\u306E\u91CD\u307F\

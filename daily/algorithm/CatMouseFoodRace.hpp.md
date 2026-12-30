@@ -72,9 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CatMouseFoodRace.hpp
 layout: document
-title: "\u58C1\u8FF7\u8DEF\u306E\u30CD\u30B3\u3068\u30CD\u30BA\u30DF\u3067\u671F\u9650\
-  \u5185\u306E\u990C\u5230\u9054\u3092\u5F37\u5236\u3067\u304D\u308B\u304B\u5224\u5B9A\
-  \u3059\u308B"
+title: "\u76F4\u9032\u8DDD\u96E2\u4E0A\u9650\u4ED8\u304D\u683C\u5B50\u4E0A\u306E\u8FFD\
+  \u8DE1\u5230\u9054\u30B2\u30FC\u30E0"
 ---
 
 ネズミとネコが交互に、壁を越えずに縦横一直線へそれぞれの上限まで移動する。停止も可。ネコに捕まるかネコが先に餌へ着けば敗北。ネズミ先手で、相手のどの応手に対しても餌に着ける最少の総手数を求める。

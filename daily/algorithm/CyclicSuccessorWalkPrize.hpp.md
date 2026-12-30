@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicSuccessorWalkPrize.hpp
 layout: document
-title: "\u9806\u5217\u306E\u5F8C\u7D9A\u3078\u9032\u3080\u99D2\u306E\u6B69\u6570\u5236\
-  \u9650\u4ED8\u304D\u6700\u5927\u5F97\u70B9"
+title: "\u9806\u5217\u306E\u5F8C\u7D9A\u9077\u79FB\u306E\u6307\u5B9A\u6B69\u6570\u4EE5\
+  \u5185\u3067\u306E\u6700\u5927\u7D2F\u7A4D\u91CD\u307F"
 ---
 
 ## 問題

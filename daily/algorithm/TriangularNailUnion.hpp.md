@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TriangularNailUnion.hpp
 layout: document
-title: "\u4E09\u89D2\u683C\u5B50\u306B\u91CD\u306D\u305F\u540C\u5411\u304D\u306E\u6B63\
-  \u4E09\u89D2\u5F62\u304C\u8986\u3046\u91D8\u3092\u6570\u3048\u308B"
+title: "\u4E09\u89D2\u683C\u5B50\u4E0A\u306E\u540C\u5411\u304D\u6B63\u4E09\u89D2\u5F62\
+  \u306E\u548C\u96C6\u5408\u306E\u683C\u5B50\u70B9\u6570"
 ---
 
 上から r 行目に r+1 個の釘がある。頂点 (r,c)、高さ k の三角形は d 段下の列 c から c+d を覆う。複数の三角形が覆う釘の総数を求める。

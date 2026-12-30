@@ -130,8 +130,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumGapCarryRaises.hpp
 layout: document
-title: "\u4E00\u70B9\u52A0\u7B97\u3092\u53F3\u3078\u5FC5\u8981\u306A\u3060\u3051\u4F1D\
-  \u64AD\u3057\u533A\u9593\u548C\u3092\u7B54\u3048\u308B"
+title: "\u96A3\u63A5\u5DEE\u306E\u4E0B\u9650\u3092\u7DAD\u6301\u3059\u308B\u4E00\u70B9\
+  \u52A0\u7B97\u3068\u533A\u9593\u548C"
 ---
 
 整数列 $A$ と隣接差の下限 $K_i$ があり、初期列は制約を満たす。点を増やすたび、右側を必要最小限だけ増やして制約を維持し、指定区間の総和を答える。

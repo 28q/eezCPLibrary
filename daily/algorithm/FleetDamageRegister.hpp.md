@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FleetDamageRegister.hpp
 layout: document
-title: "\u65E2\u77E5\u306E\u8239\u4F53\u3078\u306E\u640D\u50B7\u66F4\u65B0\u5F8C\u306B\
-  \u751F\u5B58\u3059\u308B\u8239\u306E\u6570\u3092\u8FD4\u3059"
+title: "\u70B9\u66F4\u65B0\u3067\u5168\u6D88\u53BB\u3055\u308C\u3066\u3044\u306A\u3044\
+  \u56FA\u5B9A\u30BB\u30EB\u96C6\u5408\u306E\u500B\u6570"
 ---
 
 水・無傷船体・損傷船体の盤について船体の四連結成分を一隻とする。無傷セル一個以上の船の総数を求め、その後の点攻撃でも更新する。

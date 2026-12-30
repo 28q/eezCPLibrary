@@ -177,8 +177,8 @@ data:
   verifiedWith: []
 documentation_of: daily/string/PalindromeRangeCounts.hpp
 layout: document
-title: "\u533A\u9593\u5185\u306B\u53CE\u307E\u308B\u56DE\u6587\u90E8\u5206\u5217\u306E\
-  \u500B\u6570"
+title: "\u533A\u9593\u306B\u542B\u307E\u308C\u308B\u56DE\u6587\u9023\u7D9A\u90E8\u5206\
+  \u5217\u306E\u500B\u6570"
 ---
 
 ## 問題

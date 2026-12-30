@@ -221,8 +221,8 @@ data:
   verifiedWith: []
 documentation_of: fast/geometry/MinimumWeightedEnclosingRectangle.hpp
 layout: document
-title: "\u6307\u5B9A\u91CD\u307F\u3092\u542B\u3080\u6700\u5C0F\u306E\u8EF8\u5E73\u884C\
-  \u9577\u65B9\u5F62"
+title: "\u91CD\u307F\u548C\u304C K \u4EE5\u4E0A\u306E\u70B9\u3092\u542B\u3080\u8EF8\
+  \u5E73\u884C\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u9762\u7A4D\u30FB\u5468\u9577"
 ---
 
 ## 問題

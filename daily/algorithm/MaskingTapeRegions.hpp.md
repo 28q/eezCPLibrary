@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MaskingTapeRegions.hpp
 layout: document
-title: "\u9577\u65B9\u5F62\u30C6\u30FC\u30D7\u3092\u9664\u3044\u305F\u6210\u5206\u3054\
-  \u3068\u306E\u9762\u7A4D\u3092\u6C42\u3081\u308B"
+title: "\u9577\u65B9\u5F62\u96C6\u5408\u3067\u8986\u308F\u308C\u3066\u3044\u306A\u3044\
+  \u683C\u5B50\u306E\u56DB\u9023\u7D50\u6210\u5206\u9762\u7A4D"
 ---
 
 幅・高さが既知の盤に重なりを許す軸平行の長方形テープを載せる。覆われていない単位マスを辺で連結する成分の個数と面積を求める。

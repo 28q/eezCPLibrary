@@ -76,11 +76,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RepeatingThresholdPackages.hpp
 layout: document
-title: "\u5186\u74B0\u3092\u9806\u306B\u6D88\u8CBB\u3059\u308B\u5B9A\u91CF\u7BB1\u8A70\
-  \u3081\u306E\u7B2CK\u7BB1"
+title: "\u5186\u74B0\u3092\u9806\u306B\u533A\u5207\u308A\u533A\u9593\u548C\u304C\u521D\
+  \u3081\u3066\u95BE\u5024\u4EE5\u4E0A\u306B\u306A\u308B\u7B2C K \u533A\u9593"
 ---
 
-正の重さが円環上に並ぶ。位置 0 から順に取り、合計が指定量以上に初めて達したら一箱を終えて、次の位置から続ける。第 $K$ 箱を求める。
+正整数列を円環上に並べる。位置0から順に、総和が初めて指定値以上になるまで要素を数え、次の位置から同じ操作を行う。第 K 区間の始点と要素数を求める。
 
 ## API
 

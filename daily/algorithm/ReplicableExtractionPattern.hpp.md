@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReplicableExtractionPattern.hpp
 layout: document
-title: "\u888B\u304B\u3089\u540C\u3058\u54C1\u63C3\u3048\u3092\u4F55\u7D44\u3082\u53D6\
-  \u308A\u51FA\u305B\u308B\u3088\u3046\u306B\u3001\u6240\u5B9A\u9577\u306E\u54C1\u63C3\
-  \u3048\u3092\u9078\u3076"
+title: "\u540C\u3058\u9577\u3055\u306E\u591A\u91CD\u96C6\u5408\u3092\u6700\u5927\u56DE\
+  \u6570\u62BD\u51FA\u3059\u308B\u305F\u3081\u306E\u983B\u5EA6\u5272\u5F53"
 ---
 
 個々の品に種類が付く。長さ $K$ の品揃えを一度選び、元の袋からその品揃えのコピーを互いに重ならないよう取り出す。 コピー数の最大値と、その回数だけ取り出せる長さ $K$ の品揃えを返す。1組も作れなければ解なし。

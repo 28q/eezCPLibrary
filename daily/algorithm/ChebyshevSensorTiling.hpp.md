@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ChebyshevSensorTiling.hpp
 layout: document
-title: "\u30C1\u30A7\u30D3\u30B7\u30A7\u30D5\u8DDD\u96E2K\u306E\u30BB\u30F3\u30B5\u30FC\
-  \u3067\u683C\u5B50\u3092\u8986\u3046\u6700\u5C11\u914D\u7F6E\u3092\u6C42\u3081\u308B"
+title: "\u30C1\u30A7\u30D3\u30B7\u30A7\u30D5\u8DDD\u96E2 K \u306E\u7403\u306B\u3088\
+  \u308B\u6700\u5C11\u6574\u6570\u683C\u5B50\u70B9\u88AB\u8986"
 ---
 
 長方形格子の任意のセルにセンサーを置き、行差・列差がともにK以下のセルを全て覆う。盤全体を覆う最少台数と配置を、盤面を展開せずに求める。

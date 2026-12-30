@@ -2,7 +2,7 @@
   {
     "id": "exact-count-station-lamp-edge-flips",
     "family": "transport",
-    "title": "道路両端の反転で指定個数の駅灯を点ける",
+    "title": "辺の両端のビット反転で 1 の個数を K にする構成",
     "problem": "全消灯の無向道路網で、道路を一つ選んで両端の駅灯を反転する。ちょうど K 灯を点灯できるか判定し、重複のない道路操作列を求める。",
     "result": "道路 ID の反転列を返す。点灯数を達成できなければ `nullopt`。",
     "path": "daily/algorithm/ExactCountStationLampEdgeFlips.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "fair-front-requeue-survival",
     "family": "transport",
-    "title": "先頭の公平な離脱・並び直しで最後に残る位置分布",
+    "title": "先頭の一様確率削除・末尾移動で最後に残る初期位置の確率",
     "problem": "列の先頭だけが等確率で脱落または末尾へ戻る。最終的に一人になるまで繰り返すとき、初期位置ごとの生存確率を求める。",
     "result": "初期位置ごとに最後に残る確率を 998244353 を法として返す。",
     "path": "daily/algorithm/FairFrontRequeueSurvival.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "proportional-team-merge-win-counts",
     "family": "transport",
-    "title": "人数比例の勝率で合併を繰り返す各選手の期待勝数",
+    "title": "サイズ比例の勝率の成分併合における各要素の期待勝数",
     "problem": "選手を各一人のチームに分ける。指定した二選手のチームが人数比例の確率で勝ち、その後必ず合併する。全試合後の各選手の期待勝利数を求める。",
     "result": "各選手の所属チームの累積期待勝利数（mod 998244353）。",
     "path": "daily/algorithm/ProportionalTeamMergeWinCounts.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "noncollinear-three-stop-tree-trips",
     "family": "transport",
-    "title": "どの停車駅も二駅間の路上にない三駅組数",
+    "title": "木の三頂点のいずれも他二頂点間の経路の内部にない組数",
     "problem": "木の相異なる三駅を選ぶ。どの一駅も残る二駅間の単純路の途中にならない組の総数を求める。",
     "result": "条件を満たす順序なし三駅組の個数。",
     "path": "daily/algorithm/NoncollinearThreeStopTreeTrips.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "longest-link-between-disjoint-networks",
     "family": "transport",
-    "title": "二路線網を一本つないだときの最長となる端点間距離",
+    "title": "二連結成分を一辺で接続する指定頂点対距離の最大化",
     "problem": "互いに分かれた二つの連結無向道路網と各側の指定駅に対し、片側ずつ一駅を選んで道路を一本追加する。指定二駅の最短距離を最大にする接続を求める。",
     "result": "最大となる距離と、追加道路の両端。",
     "path": "daily/algorithm/LongestLinkBetweenDisjointNetworks.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "exact-step-tree-stop-witness",
     "family": "transport",
-    "title": "明示した木の乗車駅から指定歩数にある停車駅",
+    "title": "木の各クエリ始点から距離 K の頂点の取得",
     "problem": "木の各問い合わせ (u,k) に対し、u から単純路でちょうど k 辺離れた駅を一つ返す。存在しなければその旨を返す。",
     "result": "各問い合わせの停車駅の一例。存在しないなら -1。",
     "path": "daily/algorithm/ExactStepTreeStopWitness.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "ordered-train-coupling-yard",
     "family": "transport",
-    "title": "連結・切離し後の車両から編成順を取り出す",
+    "title": "連結列の末尾・先頭連結と隣接箇所分割・所属列照会",
     "problem": "初めは単独の車両を、指定された前編成の末尾と後編成の先頭で連結し、指定した隣接二両で切り離す。ある車両が属する全編成を先頭順に取得する。",
     "result": "連結・切離しの成否、任意の車両を含む編成の車両列。",
     "path": "daily/algorithm/OrderedTrainCouplingYard.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "minimum-frustration-delivery-order",
     "family": "transport",
-    "title": "各駅一件の先渡し希望で不満費を最小にする配給順",
+    "title": "機能グラフの前後制約違反の重み和を最小化する順位付け",
     "problem": "各駅には自分より後に配給してほしい駅が一つあり、希望先に先に配ると駅固有の費用が掛かる。駅に一回ずつ配る総費用最小の順序を求める。",
     "result": "最小不満費と、それを達成する全駅の配給順。",
     "path": "daily/algorithm/MinimumFrustrationDeliveryOrder.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "largest-other-town-trip-expense",
     "family": "transport",
-    "title": "自駅以外を目的地とした最大旅行費を全駅から求める",
+    "title": "根付き木の各頂点に対する距離＋他頂点値の最大値",
     "problem": "距離付き木と駅別の訪問料に対し、各駅から別の駅を一つ訪ねるとき、行程距離と目的駅の訪問料を足した最大値とその駅を求める。",
     "result": "各駅からの最大費用と実際の訪問先。一駅だけなら `nullopt`。",
     "path": "daily/algorithm/LargestOtherTownTripExpense.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "neighbor-broadcast-label-history",
     "family": "transport",
-    "title": "指定駅の現在の表示を隣駅へ同時に写す",
+    "title": "一点のラベルを隣接全頂点にコピーする反復更新",
     "problem": "無向道路網の各駅が表示値を持つ。指定駅の現在値を全ての隣駅に同時にコピーする命令を順に処理し、最終表示と各転送値を求める。",
     "result": "各命令で実際に転送された値と最後の各駅の値。",
     "path": "daily/algorithm/NeighborBroadcastLabelHistory.hpp",

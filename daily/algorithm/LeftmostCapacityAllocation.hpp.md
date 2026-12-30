@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LeftmostCapacityAllocation.hpp
 layout: document
-title: "\u8981\u6C42\u3054\u3068\u306B\u53CE\u5BB9\u53EF\u80FD\u306A\u6700\u3082\u5DE6\
-  \u306E\u5834\u6240\u3092\u9078\u3073\u6B8B\u91CF\u3092\u66F4\u65B0\u3059\u308B"
+title: "A[i]\u2265x \u3092\u6E80\u305F\u3059\u6700\u5DE6\u6DFB\u5B57\u3078\u306E\u6E1B\
+  \u7B97 x"
 ---
 
 残量のある場所が一列に並ぶ。要求が来るたびに、その量を一箇所で賄える最も左の位置を選び、そこから要求量を引く。

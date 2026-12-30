@@ -54,8 +54,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LongestThinIceTrail.hpp
 layout: document
-title: "\u5272\u3063\u305F\u6C37\u306B\u623B\u3089\u305A\u6B69\u3051\u308B\u6700\u5927\
-  \u30DE\u30B9\u6570\u3092\u6C42\u3081\u308B"
+title: "\u969C\u5BB3\u7269\u4ED8\u304D\u683C\u5B50\u306E\u6700\u9577\u5358\u7D14\u8DEF"
 ---
 
 四近傍でつながる薄氷のどこからでも出発できる。一度踏んだマスには二度と戻れない。何マスを続けて踏めるかの最大値を求める。

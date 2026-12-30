@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BlockedStationDepartureTimes.hpp
 layout: document
-title: "\u5404\u99C5\u3067\u767A\u8ECA\u3092\u7981\u3058\u308B\u96E2\u6563\u6642\u523B\
-  \u3092\u907F\u3051\u3066\u6700\u65E9\u5230\u7740\u3059\u308B"
+title: "\u9802\u70B9\u3054\u3068\u306E\u96E2\u6563\u51FA\u767A\u7981\u6B62\u6642\u523B\
+  \u4ED8\u304D\u6700\u65E9\u5230\u9054\u8DEF"
 ---
 
 ## 問題

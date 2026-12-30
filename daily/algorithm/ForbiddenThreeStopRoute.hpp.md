@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForbiddenThreeStopRoute.hpp
 layout: document
-title: "\u6307\u5B9A\u306E\u4E09\u90FD\u5E02\u9023\u7D9A\u8A2A\u554F\u3092\u907F\u3051\
-  \u308B\u6700\u77ED\u306E\u65C5\u7A0B"
+title: "\u7981\u6B62\u9023\u7D9A\u9802\u70B9\u4E09\u3064\u7D44\u3092\u907F\u3051\u308B\
+  \u6700\u77ED\u6B69\u9053"
 ---
 
 ## 問題

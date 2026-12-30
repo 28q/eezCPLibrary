@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistinctRowValueHarvest.hpp
 layout: document
-title: "\u540C\u884C\u3068\u540C\u5024\u306E\u91CD\u8907\u3092\u7981\u6B62\u3057\u3066\
-  \u76E4\u4E0A\u306E\u5024\u306E\u7DCF\u548C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u884C\u3068\u5024\u306E\u91CD\u8907\u3092\u7981\u6B62\u3059\u308B\u6700\u5927\
+  \u91CD\u307F\u9078\u629E"
 ---
 
 整数盤から一行につき高々1セルを選び、選択セルの値が互いに異なるようにする。得られる値の総和の最大を求める。

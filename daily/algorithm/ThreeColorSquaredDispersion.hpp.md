@@ -78,8 +78,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeColorSquaredDispersion.hpp
 layout: document
-title: "\u4E09\u8272\u304B\u3089\u4E00\u500B\u305A\u3064\u9078\u3073\u3001\u4E09\u5BFE\
-  \u306E\u5DEE\u306E\u4E8C\u4E57\u306E\u7DCF\u548C\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u4E09\u96C6\u5408\u304B\u3089\u4E00\u5024\u305A\u3064\u9078\u3073\u4E09\u5BFE\
+  \u306E\u5DEE\u306E\u4E8C\u4E57\u548C\u3092\u6700\u5C0F\u5316"
 ---
 
 値を持つ品が三色に分かれている。各色から一個ずつ選んだ値を $x,y,z$ とする。 $(x-y)^2+(y-z)^2+(z-x)^2$ の最小値と選んだ品の三添字を返す。空の色があれば解なし。

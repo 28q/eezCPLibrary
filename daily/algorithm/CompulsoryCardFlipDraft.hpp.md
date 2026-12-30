@@ -48,9 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CompulsoryCardFlipDraft.hpp
 layout: document
-title: "\u4E00\u679A\u53CD\u8EE2\u3057\u3066\u304B\u3089\u4ED6\u65B9\u304C\u4EFB\u610F\
-  \u306E\u4E00\u679A\u3092\u5F97\u308B\u516C\u958B\u30AB\u30FC\u30C9\u30B2\u30FC\u30E0\
-  \u306E\u6700\u9069\u5F97\u70B9\u3092\u6C42\u3081\u308B"
+title: "\u6574\u6570\u5BFE\u306E\u6210\u5206\u4EA4\u63DB\u3068\u4E00\u8981\u7D20\u9078\
+  \u629E\u3092\u4EA4\u4E92\u306B\u884C\u3046\u96F6\u548C\u30B2\u30FC\u30E0"
 ---
 
 各カードは両面に整数を持ち、すべて指定の面から始まる。最小化側が残る一枚を必ず裏返し、最大化側が任意の一枚を取り、現在の表の整数を得る。全カードで繰り返す。 双方最善での最大化側の合計得点を返す。

@@ -80,7 +80,7 @@
   {
     "id": "bag-absorb-all-start-indices",
     "family": "multiset",
-    "title": "他の山をすべて吸収できる初期山を列挙する",
+    "title": "他の全要素を吸収できる初期要素の添字列挙",
     "problem": "非負の質量を持つ山の一つを選ぶ。現在の質量以下の未使用の山を 1 個吸収し、その質量を得る。",
     "result": "すべて吸収可能な初期山の元添字を返す",
     "path": "daily/algorithm/AbsorbableStartingPiles.hpp",
@@ -108,7 +108,7 @@
   {
     "id": "bag-minimum-two-seat-containers",
     "family": "multiset",
-    "title": "容量制限のある 2 人乗りボートに詰める",
+    "title": "各組サイズ2以下・和の上限付きの最少組数",
     "problem": "各品物の重さと容量 $C$ が与えられる。各容器には 2 品まで入れられ、合計は $C$ 以下とする。",
     "result": "すべてを入れる最小容器数を求める",
     "path": "daily/algorithm/TwoSeatPacking.hpp",
@@ -121,7 +121,7 @@
   {
     "id": "bag-suit-melds-possible",
     "family": "multiset",
-    "title": "数牌を順子と刻子、指定なら雀頭に分ける",
+    "title": "整数多重集合の連続三値・同値三個・同値二個への分割判定",
     "problem": "数字ごとの枚数から、同数 3 枚または連続する数字 3 枚を何度でも取り除く。必要に応じて同数 2 枚をちょうど一度使う。",
     "result": "すべての牌を取り切れるか判定する",
     "path": "daily/algorithm/SuitMeldDecomposition.hpp",
@@ -147,7 +147,7 @@
   {
     "id": "bag-maximum-strong-teams",
     "family": "multiset",
-    "title": "人数と最低技能の積が基準を満たすチームを作る",
+    "title": "グループサイズと最小値の積が閾値以上となるグループ数最大化",
     "problem": "各人の技能と基準値 $T$ に対し、同じ人を二度使わず、人数と最低技能の積が $T$ 以上のチームを作る。",
     "result": "作れる非空チームの最大数を求める",
     "path": "daily/algorithm/MinimumSkillTeamPacking.hpp",

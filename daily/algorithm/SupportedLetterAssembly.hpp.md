@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SupportedLetterAssembly.hpp
 layout: document
-title: "\u3059\u3079\u3066\u306E\u4E0B\u9762\u3092\u652F\u3048\u3066\u8272\u30D6\u30ED\
-  \u30C3\u30AF\u3092\u7A4D\u3080\u9806\u5E8F"
+title: "\u76F4\u4E0B\u306E\u30E9\u30D9\u30EB\u304B\u3089\u306E\u534A\u9806\u5E8F\u5236\
+  \u7D04\u4ED8\u304D\u30E9\u30D9\u30EB\u914D\u7F6E\u9806"
 ---
 
 大文字で表された長方形の壁に対し、同じ文字の部分を同時に置き、各マスの直下を床か既設ブロックで支える組立順を求める。

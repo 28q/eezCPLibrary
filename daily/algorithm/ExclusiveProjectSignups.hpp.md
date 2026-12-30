@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExclusiveProjectSignups.hpp
 layout: document
-title: "\u8907\u6570\u56E3\u4F53\u3078\u306E\u91CD\u8907\u767B\u9332\u3092\u9664\u304D\
-  \u3001\u56E3\u4F53\u5225\u306E\u6709\u52B9\u4EBA\u6570\u3092\u9806\u4F4D\u3065\u3051\
-  \u308B"
+title: "\u8907\u6570\u96C6\u5408\u306B\u91CD\u8907\u3059\u308B\u8981\u7D20\u3092\u9664\
+  \u3044\u305F\u5404\u96C6\u5408\u306E\u8981\u7D20\u6570"
 ---
 
 団体名と登録者名のリストが与えられる。同じ団体内の重複は一人とし、複数の団体に登録した人はどこにも数えない。 登録がゼロの団体も含め、人数降順・同数なら団体名順の一覧を返す。

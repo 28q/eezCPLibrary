@@ -70,8 +70,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FreshBatchServiceOrders.hpp
 layout: document
-title: "\u30B0\u30EB\u30FC\u30D7\u306E\u6700\u521D\u306E\u5BA2\u306B\u65B0\u54C1\u306E\
-  \u7BB1\u3092\u6E21\u305B\u308B\u56DE\u6570\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u5404\u30D6\u30ED\u30C3\u30AF\u3092\u4E26\u3079\u66FF\u3048\u3066\u7D2F\u7A4D\
+  \u548C\u304C B \u306E\u500D\u6570\u3068\u306A\u308B\u5883\u754C\u6570\u3092\u6700\
+  \u5927\u5316"
 ---
 
 一箱には $B$ 個の菓子が入り、空になると次の箱を開ける。グループの客を連続して接客し、グループ順だけを自由に決める。 グループ開始時に箱の残りがない回数の最大値と、その順番を求める。

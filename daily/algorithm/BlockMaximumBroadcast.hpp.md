@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BlockMaximumBroadcast.hpp
 layout: document
-title: "\u9577\u3055\u5236\u9650\u5185\u306E\u5404\u30D6\u30ED\u30C3\u30AF\u3092\u6700\
-  \u5927\u5024\u3067\u5857\u308A\u7DCF\u548C\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "\u9577\u3055 K \u4EE5\u4E0B\u306E\u533A\u9593\u306E\u6700\u5927\u5024\u306B\
+  \u3088\u308B\u4E0A\u66F8\u304D\u5F8C\u306E\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 列を長さ $K$ 以下の非空区間に分け、区間内をその最大値で一括上書きする。最終総和を最大にする分割を求める。

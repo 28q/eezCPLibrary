@@ -22,13 +22,19 @@
         id="library-search"
         type="search"
         autocomplete="off"
-        placeholder="例題・操作・略称で検索…"
+        placeholder="ライブラリ名・問題の条件・略称で検索…"
         data-index-url="{{ '/assets/search-index.json' | relative_url }}"
-        aria-label="ライブラリと検証ファイルを検索"
+        aria-label="ライブラリ・問題・検証コードを検索"
       >
       <kbd aria-hidden="true">/</kbd>
     </label>
 
+    <div class="search-kind" role="group" aria-label="検索対象">
+      <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="all" aria-pressed="true">すべて <span data-kind-count="all"></span></button>
+      <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="library" aria-pressed="false">ライブラリ <span data-kind-count="library"></span></button>
+      <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="problem" aria-pressed="false">問題 <span data-kind-count="problem"></span></button>
+      <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="verification" aria-pressed="false">検証・計測 <span data-kind-count="verification"></span></button>
+    </div>
     <fieldset class="search-modes">
       <legend>検索範囲</legend>
       <label><input type="radio" name="search-mode" value="guide" checked> 問題・API</label>
@@ -44,7 +50,7 @@
         <div class="guide-presets" id="search-topic-children" role="group" aria-labelledby="search-subtopic-label"></div>
       </div>
     </div>
-    <p class="guide-hint">分野とキーワードを組み合わせて絞り込めます。複数の語は空白で区切って検索できます。</p>
+    <p class="guide-hint">検索対象・分野・キーワードを組み合わせられます。複数の語は空白で区切ってください。問題には列操作と関連する Library Checker の問題が含まれ、カテゴリ・検証状況は対応ライブラリに基づきます。</p>
     <div class="search-index-feedback" hidden>
       <span id="search-index-status" role="status"></span>
       <button type="button" id="search-index-retry" hidden>再試行</button>
@@ -52,8 +58,8 @@
 
     <p class="dashboard-result-summary" aria-live="polite">
       <strong id="result-count">0</strong>
-      <span id="result-label">items</span>
-      <span class="dashboard-result-hint">を表示中</span>
+      <span id="result-label">件</span>
+      <span class="dashboard-result-hint">が一致</span>
     </p>
   </div>
 </section>

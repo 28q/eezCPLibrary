@@ -180,7 +180,8 @@ data:
   - verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
 documentation_of: fast/fps/GeometricSum.hpp
 layout: document
-title: "\u6307\u6570\u591A\u9805\u5F0F\u306E\u548C\u3068\u5DEE\u5206\u9006\u6F14\u7B97"
+title: "\u6307\u6570\u91CD\u307F\u4ED8\u304D\u591A\u9805\u5F0F\u306E\u7D2F\u7A4D\u548C\
+  \u30FB\u5DEE\u5206\u65B9\u7A0B\u5F0F"
 ---
 
 多項式を等間隔の値から表し、巨大な添字までの指数重み付き累積和を求める。係数で与えた多項式からは任意刻みの多項式差分方程式を解ける。

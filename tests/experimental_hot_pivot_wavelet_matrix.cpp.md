@@ -6,11 +6,12 @@ data:
     title: data-structure/DynamicWaveletMatrix.hpp
   - icon: ':warning:'
     path: fast/data-structure/DynamicWaveletMatrix.hpp
-    title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
+    title: "\u52D5\u7684 Wavelet Matrix\uFF08\u633F\u5165\u30FB\u524A\u9664\u30FB\u533A\
+      \u9593\u9806\u4F4D\u30FB\u5024\u57DF\u983B\u5EA6\uFF09"
   - icon: ':warning:'
     path: fast/data-structure/HotPivotWaveletMatrix.hpp
-    title: "\u983B\u51FA\u3059\u308B\u5024\u304C\u4E00\u3064\u3042\u308B\u52D5\u7684\
-      \ Wavelet Matrix"
+    title: "\u983B\u51FA\u5024\u3092\u5206\u96E2\u3057\u305F\u52D5\u7684 Wavelet Matrix\uFF08\
+      \u533A\u9593\u9806\u4F4D\u30FB\u5024\u57DF\u983B\u5EA6\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

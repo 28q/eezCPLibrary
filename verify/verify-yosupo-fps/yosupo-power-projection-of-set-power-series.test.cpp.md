@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/convolution/SetPartitions.hpp
-    title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
+    title: "\u96C6\u5408\u51AA\u7D1A\u6570\u306E\u6307\u6570\u30FB\u5BFE\u6570\u30FB\
+      \u5408\u6210\u3068\u96C6\u5408\u5206\u5272"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

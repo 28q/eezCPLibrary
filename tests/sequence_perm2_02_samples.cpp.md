@@ -6,16 +6,16 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdvancedMoves.hpp
-    title: "\u9806\u5217\u306E\u5230\u9054\u9806\u5E8F\u30FB\u5236\u7D04\u4ED8\u304D\
-      \u79FB\u52D5\u30FB\u8CBB\u7528\u6700\u9069\u5316"
+    title: "\u9006\u8EE2\u5BFE\u4EA4\u63DB\u30FB\u95BE\u5024\u4ED8\u304D\u4EA4\u63DB\
+      \u30FB\u633F\u5165\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationScheduledTransformations.hpp
-    title: "\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306E\u6642\u7CFB\u5217\u3068\u7F6E\u63DB\
-      \u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u64CD\u4F5C"
+    title: "\u4EA4\u63DB\u5217\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\u30FB\u9006\u7F6E\
+      \u63DB\u306E\u6642\u7CFB\u5217\u30AF\u30A8\u30EA"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp

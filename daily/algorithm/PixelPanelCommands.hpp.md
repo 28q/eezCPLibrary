@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PixelPanelCommands.hpp
 layout: document
-title: "\u70B9\u706F\u77E9\u5F62\u3068\u884C\u30FB\u5217\u30B9\u30AF\u30ED\u30FC\u30EB\
-  \u3092\u53D7\u3051\u308B\u8868\u793A\u76E4\u3092\u66F4\u65B0\u3059\u308B"
+title: "\u77E9\u5F62\u4E00\u62EC\u8A2D\u5B9A\u3068\u884C\u30FB\u5217\u5FAA\u74B0\u30B7\
+  \u30D5\u30C8\u306B\u3088\u308B\u4E8C\u5024\u884C\u5217\u66F4\u65B0"
 ---
 
 初めは消灯した表示盤に対し、左上矩形の点灯、指定行の右回転、指定列の下回転を順番に適用し、表示と点灯数を得る。

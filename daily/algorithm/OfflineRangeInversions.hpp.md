@@ -160,7 +160,8 @@ data:
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
 documentation_of: daily/algorithm/OfflineRangeInversions.hpp
 layout: document
-title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
+title: "\u533A\u9593\u8EE2\u5012\u6570\u30FB\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\
+  \u62EC\u8A08\u7B97"
 ---
 
 列と半開区間列に対して、各区間内で $i<j$ かつ $a_i>a_j$ となる対の個数を求める。

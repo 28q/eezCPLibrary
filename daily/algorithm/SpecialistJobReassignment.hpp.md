@@ -42,8 +42,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SpecialistJobReassignment.hpp
 layout: document
-title: "\u62C5\u5F53\u8005\u306A\u3089\u4E00\u6642\u9593\u30FB\u4EE3\u5F79\u306A\u3089\
-  \u4E8C\u6642\u9593\u306E\u4ED5\u4E8B\u3092\u518D\u914D\u5206\u3059\u308B"
+title: "\u6307\u5B9A\u62C5\u5F53\u8005\u3067\u306F\u51E6\u7406\u6642\u9593 1\u3001\
+  \u4ED6\u3067\u306F 2 \u306E\u6700\u77ED\u4E26\u5217\u30B9\u30B1\u30B8\u30E5\u30FC\
+  \u30EA\u30F3\u30B0"
 ---
 
 仕事にはそれぞれ一人の専門担当者がいる。自分の仕事は 1 時間、それ以外の人の仕事は 2 時間かかり、各人は同時に一つだけ作業できる。 全仕事を終える最短時間を求める。

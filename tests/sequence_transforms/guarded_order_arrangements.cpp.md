@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/GuardedOrderArrangements.hpp
-    title: "\u4EA4\u63DB\u6761\u4EF6\u3068\u9806\u5E8F\u5236\u7D04\u3092\u3082\u3064\
-      \u5217\u306E\u6574\u5217"
+    title: "GCD\u30FB\u7D20\u6570\u9577\u30FB\u5076\u5947\u6761\u4EF6\u4ED8\u304D\u4EA4\
+      \u63DB\u306B\u3088\u308B\u6574\u5217"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp

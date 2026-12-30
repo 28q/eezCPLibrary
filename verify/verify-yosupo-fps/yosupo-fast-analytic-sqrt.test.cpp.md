@@ -10,7 +10,7 @@ data:
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   - icon: ':heavy_check_mark:'
     path: fast/convolution/ntt998.hpp
-    title: ntt998
+    title: "NTT \u3068\u591A\u9805\u5F0F\u7573\u307F\u8FBC\u307F\uFF08mod 998244353\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/fps/Analytic998.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u6307\u6570\u30FB\u5BFE\u6570\

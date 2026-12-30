@@ -11,8 +11,9 @@ data:
       \u5148\u307E\u3067\u306E\u8DDD\u96E2\uFF09"
   - icon: ':warning:'
     path: fast/tree/ActiveForestBestPair.hpp
-    title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u6700\
-      \u826F\u30DA\u30A2"
+    title: "\u52D5\u7684\u306A\u6709\u52B9\u9802\u70B9\u5BFE\u306E\u30D1\u30B9\u91CD\
+      \u307F\uFF0B\u4E21\u7AEF\u8CBB\u7528\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\
+      \u5024\uFF08\u68EE\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

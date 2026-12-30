@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SwapUnitValueAlignment.hpp
 layout: document
-title: "\u96A3\u63A5\u4EA4\u63DB\u3068\u4E00\u70B9\u306E \xB11 \u3092\u7D44\u307F\u5408\
-  \u308F\u305B\u308B"
+title: "\u96A3\u63A5\u4EA4\u63DB\u3068\u4E00\u70B9\u306E\u5358\u4F4D\u5897\u6E1B\u3092\
+  \u7528\u3044\u308B\u6700\u5C0F\u5909\u63DB\u8CBB\u7528"
 ---
 
 隣接交換と各要素の単位増減に別々の費用があるとき、元列を目標列にする。 最小費用と、目標の各位置に運ぶ元要素 ID。

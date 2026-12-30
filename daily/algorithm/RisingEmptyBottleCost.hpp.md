@@ -48,8 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RisingEmptyBottleCost.hpp
 layout: document
-title: "\u5024\u4E0A\u304C\u308A\u3059\u308B\u7A7A\u74F6\u4EA4\u63DB\u3067\u98F2\u3081\
-  \u308B\u672C\u6570\u3092\u307E\u3068\u3081\u3066\u8A08\u7B97\u3059\u308B"
+title: "\u4EA4\u63DB\u8CBB\u7528\u304C\u7B49\u5DEE\u5897\u52A0\u3059\u308B\u6B8B\u91CF\
+  \u6E1B\u5C11\u64CD\u4F5C\u306E\u6700\u5927\u53CD\u5FA9\u56DE\u6570"
 ---
 
 初めに満瓶があり、飲んでできた空瓶を所定本数渡せば新たな満瓶一本と交換できる。交換のたび次の要求本数が一定量増える。 飲める最大本数と交換回数を求める。永久に交換できる場合は区別する。

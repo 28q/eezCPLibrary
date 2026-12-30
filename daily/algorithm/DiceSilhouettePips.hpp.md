@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiceSilhouettePips.hpp
 layout: document
-title: "\u753B\u50CF\u306E\u30B5\u30A4\u30B3\u30ED\u3054\u3068\u306B\u72EC\u7ACB\u3057\
-  \u305F\u76EE\u306E\u6570\u3092\u6C42\u3081\u308B"
+title: "\u8272\u4ED8\u304D\u753B\u50CF\u306E\u9023\u7D50\u6210\u5206\u3068\u5185\u90E8\
+  \u30E9\u30D9\u30EB\u6210\u5206\u306E\u500B\u6570"
 ---
 
 背景・本体・目の3色の盤を与える。背景以外の四連結成分が一つのサイコロ、その中の目の連結成分が一つの点を表す。各サイコロの点の数と面積を求める。

@@ -57,11 +57,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingCouponRepeatCosts.hpp
 layout: document
-title: "\u4EA4\u4E92\u62BD\u9078\u3067\u5404\u4EBA\u306B\u751F\u3058\u308B\u91CD\u8907\
-  \u56DE\u6570\u306E\u671F\u5F85\u5024\u3092\u6C42\u3081\u308B"
+title: "\u5168 N \u8A18\u53F7\u304C\u51FA\u308B\u307E\u3067\u306E\u5FA9\u5143\u62BD\
+  \u51FA\u306E\u91CD\u8907\u56DE\u6570\u306E\u671F\u5F85\u5024\uFF08\u624B\u756A\u5225\
+  \uFF09"
 ---
 
-$N$ 種のラベルを交互に一様復元抽出し、全種が出た時点で終える。既出ラベルを引いた回数の期待値を手番別・既出種類数別に求める。
+N 種類の記号を二人が交互に一様復元抽出し、全種が出た時点で終了する。既出記号を抽出した回数の期待値を手番別・既出種類数別に求める。
 
 ## API
 

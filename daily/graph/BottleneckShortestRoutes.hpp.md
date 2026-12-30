@@ -142,15 +142,15 @@ data:
   verifiedWith: []
 documentation_of: daily/graph/BottleneckShortestRoutes.hpp
 layout: document
-title: "\u6700\u5927\u8FBA\u30EA\u30B9\u30AF\u3092\u6700\u5C0F\u5316\u3059\u308B\u6700\
-  \u77ED\u7D4C\u8DEF (BottleneckShortestRoutes)"
+title: "\u7D4C\u8DEF\u306E\u6700\u5927\u8FBA\u91CD\u307F\u3092\u6700\u5C0F\u5316\u3057\
+  \u305F\u4E0A\u3067\u306E\u6700\u77ED\u8DEF"
 ---
 
-各辺に非負のリスクと長さが付いた有向グラフと始点が与えられる。各終点に対し、経路上の最大リスクを最小化し、その条件を満たす経路のうち長さの和が最小のものを求める。
+二種類の非負辺重みを持つ有向グラフと始点に対し、一方の経路内最大値を最小化し、その制約下でもう一方の総和を最小化する経路を各終点について求める。
 
 ## 問題例
 
-通る道路の最大難易度を最小化し、同じ最大難易度なら総移動時間を最小化する。
+経路上の辺リスク最大値を最小化し、その制約を満たす経路で辺長総和を最小化する。
 
 ## API
 - `BottleneckShortestRoutes(n, arcs, source)`: 各 `Arc{from, to, risk, length}` を登録する。有向多重辺と自己ループを許す。

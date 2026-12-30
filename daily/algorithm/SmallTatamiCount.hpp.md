@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SmallTatamiCount.hpp
 layout: document
-title: "1\u7573\u3068\u534A\u7573\u306E\u679A\u6570\u3092\u6307\u5B9A\u3057\u3066\u6577\
-  \u304D\u8A70\u3081\u308B\u65B9\u6CD5\u3092\u6570\u3048\u308B"
+title: "\u30C9\u30DF\u30CE\u3068\u30E2\u30CE\u30DF\u30CE\u306E\u500B\u6570\u6307\u5B9A\
+  \u4ED8\u304D\u9577\u65B9\u5F62\u6577\u304D\u8A70\u3081\u6570"
 ---
 
 面積16以下の長方形に、2セルのドミノ A 枚と1セルのモノミノ B 枚を敷き詰める。ドミノの向きは自由で、同種の畳を区別しないときの配置数を求める。

@@ -289,15 +289,15 @@ data:
   verifiedWith: []
 documentation_of: daily/string/PlacedPatternsAndDyckChoices.hpp
 layout: document
-title: "\u56FA\u5B9A\u8A9E\u306E\u914D\u7F6E\u30FB\u533A\u9593\u7834\u58CA\u3068\u62EC\
-  \u5F27\u88DC\u5B8C\u306E\u5224\u5B9A"
+title: "\u6307\u5B9A\u30D1\u30BF\u30FC\u30F3\u306E\u914D\u7F6E\u30FB\u51FA\u73FE\u7834\
+  \u58CA\u30FB\u6B63\u5247\u62EC\u5F27\u5217\u88DC\u5B8C"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
 
 <a id="text-enforce-literal-placement-list"></a>
 
-## 指定位置に辞書語を置いて辞書順最小の語を作る
+## 指定位置に辞書文字列を出現させる辞書順最小文字列
 
 長さと英小文字辞書および配置指定に対し、全ての指定開始位置に指定語が現れる辞書順最小の語を求める。
 
@@ -327,7 +327,7 @@ title: "\u56FA\u5B9A\u8A9E\u306E\u914D\u7F6E\u30FB\u533A\u9593\u7834\u58CA\u3068
 
 <a id="text-extend-tail-for-largest-tandem"></a>
 
-## 任意の文字を末尾に足して最大の連続二乗語を作る
+## 末尾への文字挿入でタンデム反復を含む最大長部分文字列
 
 語と追加文字数に対し、その数の任意文字を末尾に加えた後で、同じ語を2回続けた部分文字列の長さを最大化する。
 
@@ -347,7 +347,7 @@ title: "\u56FA\u5B9A\u8A9E\u306E\u914D\u7F6E\u30FB\u533A\u9593\u7834\u58CA\u3068
 
 <a id="text-erase-pattern-occurrences-independently"></a>
 
-## 重ならない出現を印付けして全パターン出現を壊す
+## 非交差なパターン出現選択で全出現に交差する最小選択数
 
 語と非空パターンに対し、まだ壊れていない出現を一つ選んでその区間を全て印に変え、全出現を壊す最少選択数と最適な位置集合数を求める。
 
@@ -357,7 +357,7 @@ title: "\u56FA\u5B9A\u8A9E\u306E\u914D\u7F6E\u30FB\u533A\u9593\u7834\u58CA\u3068
 
 <a id="text-certify-bracket-completion-multiplicity"></a>
 
-## 括弧の補完が不可能・一意・複数かを証人付きで区別する
+## 正則括弧列補完の不可能・一意・複数判定と構成
 
 開括弧・閉括弧・穴からなる語に対し、正しい括弧列への補完を0・1・2通り以上に分類する。
 

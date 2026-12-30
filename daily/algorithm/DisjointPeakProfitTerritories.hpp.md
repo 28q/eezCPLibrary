@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DisjointPeakProfitTerritories.hpp
 layout: document
-title: "\u5E73\u5747\u5229\u76CA\u304C\u6700\u5927\u306E\u4E92\u3044\u306B\u7D20\u306A\
-  \u62C5\u5F53\u533A\u57DF"
+title: "\u4E92\u3044\u306B\u7D20\u306A\u975E\u7A7A\u9023\u7D50\u90E8\u5206\u96C6\u5408\
+  \u306E\u4E00\u533A\u753B\u5E73\u5747\u5229\u76CA\u6700\u5927\u5316"
 ---
 
 ## 問題

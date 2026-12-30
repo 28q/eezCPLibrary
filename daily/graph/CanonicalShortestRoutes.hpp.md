@@ -104,8 +104,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-shortest-path-canonical.test.cpp
 documentation_of: daily/graph/CanonicalShortestRoutes.hpp
 layout: document
-title: "\u540C\u5024\u898F\u5247\u3064\u304D\u306E\u56FA\u5B9A\u7D42\u70B9\u6700\u77ED\
-  \u8DEF"
+title: "\u56FA\u5B9A\u7D42\u70B9\u6700\u77ED\u8DEF\uFF08\u8DDD\u96E2\u30FB\u8FBA\u6570\
+  \u30FB\u9802\u70B9\u5217\u30FB\u8FBA ID \u5217\u306E\u8F9E\u66F8\u9806\uFF09"
 ---
 
 非負重み付き有向多重グラフと固定した終点に対し、指定した始点からの経路を求める。
@@ -115,7 +115,7 @@ title: "\u540C\u5024\u898F\u5247\u3064\u304D\u306E\u56FA\u5B9A\u7D42\u70B9\u6700
 
 ## 問題例
 
-各駅から一つの目的地へ、料金が最小で乗換回数も最小、同点なら停車駅番号順で最小の経路を求める。
+固定終点への最短経路のうち最少辺数、さらに頂点列・入力辺 ID 列の辞書順が最小の経路を求める。
 
 ## API
 

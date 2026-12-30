@@ -76,9 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BulkDeadlineSeedPlanting.hpp
 layout: document
-title: "\u7A2E\u985E\u3054\u3068\u306B\u5728\u5EAB\u3068\u751F\u80B2\u65E5\u6570\u304C\
-  \u3042\u308B\u7A2E\u3092\u690D\u3048\u3066\u53CE\u76CA\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u6570\u91CF\u4E0A\u9650\u30FB\u7DE0\u5207\u4ED8\u304D\u5358\u4F4D\u30BF\u30B9\
+  \u30AF\u306E\u6700\u5927\u5229\u76CA\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0"
 ---
 
 全 $D$ 日に一日あたり最大 $X$ 個を植えられる。各種は数量、生育日数、販売額が指定され、収穫が最終日に間に合う場合だけ収益になる。 最大収益と、種類ごとの植付個数を返す。

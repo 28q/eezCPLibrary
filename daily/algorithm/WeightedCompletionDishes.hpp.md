@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WeightedCompletionDishes.hpp
 layout: document
-title: "\u6599\u7406\u306E\u63A1\u7528\u3068\u8ABF\u7406\u9806\u3092\u9078\u3073\u65E5\
-  \u9806\u3067\u91CD\u307F\u4ED8\u3051\u3057\u305F\u6E80\u8DB3\u5EA6\u3092\u6700\u5927\
-  \u306B\u3059\u308B"
+title: "\u90E8\u5206\u96C6\u5408\u306E\u9806\u5217\u306B\u304A\u3051\u308B\u9078\u629E\
+  \u9806\u3068\u5024\u306E\u7A4D\u306E\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 各料理は一日かかり、採用しないこともできる。空き日なしで料理を順に作ると、$t$ 日目の寄与は $t$ とその料理の満足度の積になる。 最大の満足度総和と実現する料理の元添字順を求める。

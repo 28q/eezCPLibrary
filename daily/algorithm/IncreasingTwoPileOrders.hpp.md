@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IncreasingTwoPileOrders.hpp
 layout: document
-title: "\u5927\u304D\u3044\u5C71\u304B\u3089\u9806\u306B\u6CE8\u6587\u91CF\u30921\u305A\
-  \u3064\u5897\u3084\u3057\u3066\u53D6\u308A\u3001\u505C\u6B62\u6642\u306E\u4E21\u5C71\
-  \u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u5909\u6570\u306E\u5927\u304D\u3044\u65B9\u304B\u3089 i \u3092\u5F15\
+  \u304F\u53CD\u5FA9\uFF08i \u306F 1 \u305A\u3064\u5897\u52A0\uFF09"
 ---
 
 左右の山に非負整数個の品がある。第 $i$ 回には現在多い山（同数なら左）だけから $i$ 個を取り、足りなければ停止する。 成功した回数と残った左右の個数を返す。

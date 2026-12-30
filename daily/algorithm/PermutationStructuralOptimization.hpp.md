@@ -6,8 +6,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -219,7 +219,7 @@ int main() {
 
 <a id="minimum-direction-priced-unit-rotation-sort"></a>
 
-## 左右で料金が違う単位区間回転による整列
+## 左右の単位区間回転に異なる費用を設定した最小整列費用
 
 置換 P と非負費用 A,B が与えられる。任意の区間を1つ左に回すと A、右に回すと B が掛かるとき、昇順整列の最小費用を求める。
 
@@ -229,7 +229,7 @@ int main() {
 
 <a id="maximize-hamming-by-cycle-choices"></a>
 
-## 置換サイクルごとの恒等・置換選択で距離最大
+## 各位置で恒等写像か指定置換を選ぶ二置換の最大ハミング距離
 
 2置換 P,Q が与えられる。各位置 i で i または P[i] を選んで置換 A を、i または Q[i] で置換 B を作る。A,B の異なる位置数を最大化する。
 
@@ -249,7 +249,7 @@ int main() {
 
 <a id="minimum-arbitrary-swaps-to-cyclic-sorted-order"></a>
 
-## 任意交換で昇順循環列への最小距離
+## 任意交換で恒等置換の巡回シフトにする最小回数
 
 置換 P を任意2位置の交換で、昇順置換のいずれかの循環回転にする。回転位置を選んだ最小交換数と手順を求める。
 
@@ -259,7 +259,7 @@ int main() {
 
 <a id="equalize-via-permutation-additions"></a>
 
-## 全位置に別々の順位値を加えて列を等値化
+## 各回に 1,…,N の順列を加算して全項を等しくする可否
 
 整数列 A が与えられる。各手で 1,…,N の置換を選んで全項に加算する。この操作を繰り返して等値化できるか判定し、可能な場合は操作列を求める。
 
@@ -269,7 +269,7 @@ int main() {
 
 <a id="minimum-parity-changes-under-partial-permutation-fill"></a>
 
-## 未定置換で隣接偶奇変化数を最小
+## 隣接する値の偶奇の変化数を最小化する部分順列補完
 
 欠損値 −1 を含む長さ N の部分置換が与えられる。欠けた値を補完し、隣接2値の偶奇が異なる位置の個数を最小化する。
 

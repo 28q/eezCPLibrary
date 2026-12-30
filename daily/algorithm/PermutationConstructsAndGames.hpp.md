@@ -158,7 +158,7 @@ int main() {
 
 <a id="synchronous-pivot-block-swap-sort-two-permutations"></a>
 
-## 2順列同時ピボット外側ブロック交換
+## L x R→R x L を同時適用して二順列を恒等置換にする手順
 
 長さN,Mの置換 P,Q に対し、各列で独立にピボットxを選び L x R を R x L に変え、両列を必ず同時に操作する。両方を恒等置換にする手順を求める。
 

@@ -28,8 +28,9 @@ data:
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':heavy_check_mark:'
     path: daily/math/PartialBellPolynomials.hpp
-    title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C\
-      \u3042\u308B\u96C6\u5408\u5206\u5272"
+    title: "\u90E8\u5206 Bell \u591A\u9805\u5F0F\uFF08\u30D6\u30ED\u30C3\u30AF\u6570\
+      \u30FB\u30B5\u30A4\u30BA\u5225\u91CD\u307F\u4ED8\u304D\u96C6\u5408\u5206\u5272\
+      \uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

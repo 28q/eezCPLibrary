@@ -225,15 +225,15 @@ data:
   verifiedWith: []
 documentation_of: daily/string/FlatRepetitionAndWordTraceRepairs.hpp
 layout: document
-title: "\u5E73\u5766\u306A\u53CD\u5FA9\u7B26\u53F7\u30FB\u96A3\u63A5\u30DA\u30A2\u524A\
-  \u9664\u3068\u6841\u8868\u8A18"
+title: "\u53CD\u5FA9\u7B26\u53F7\u30FB\u96A3\u63A5\u30DA\u30A2\u524A\u9664\u30FB\u6570\
+  \u5024\u8868\u8A18"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
 
 <a id="text-shortest-flat-decimal-count-and-repeat-block-code"></a>
 
-## 回数と生の語片を並べる平坦な最短符号を求める
+## 反復回数と文字列の連結による平坦な最短符号
 
 各語片を十進の繰り返し回数と文字列で記録する。各記録を展開して元の語に一致する表現の最小長と分割を求める。
 
@@ -263,7 +263,7 @@ title: "\u5E73\u5766\u306A\u53CD\u5FA9\u7B26\u53F7\u30FB\u96A3\u63A5\u30DA\u30A2
 
 <a id="text-stable-sort-fixed-width-words-under-alternating-collation"></a>
 
-## 桁ごとに昇順・降順が交替する辞書順で等長語を並べる
+## 添字偶奇で昇順・降順を交替させた等長文字列の整列
 
 同じ長さの語を並べ替える。最初に異なる桁が0始まり偶数ならバイト昇順、奇数なら降順とし、完全に等しい語は入力順を保つ。
 
@@ -323,7 +323,7 @@ aから順に互いに異なる英字を一つずつ、左端か右端に追加�
 
 <a id="text-minimum-flips-for-each-exact-overlapping-pattern-count"></a>
 
-## 二進の指定語の出現回数ごとに最小反転数を求める
+## 指定二値パターンの出現数ごとの最小ビット反転回数
 
 二進列の各ビットを反転できる。指定した非空の二進語の連続出現がちょうどK個になる最少反転数を、可能な全てのKで求める。
 

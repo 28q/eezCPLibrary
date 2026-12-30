@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BottleneckNoOverflowFill.hpp
 layout: document
-title: "\u5168\u3066\u306E\u5BB9\u5668\u306B\u4E00\u500B\u305A\u3064\u4E2D\u8EAB\u3092\
-  \u5165\u308C\u3001\u3042\u3075\u308C\u306A\u3044\u5272\u5F53\u3067\u6700\u4F4E\u5145\
-  \u586B\u7387\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E0A\u9650\u3092\u8D85\u3048\u306A\u3044\u4E00\u5BFE\u4E00\u5272\u5F53\u3067\
+  \u6700\u5C0F\u6BD4\u7387\u3092\u6700\u5927\u5316"
 ---
 
 容量が正の容器と非負の内容量が同数ある。各内容物を分割せず一つの容器に割り当て、容量を超える割当は禁止する。 全容器の最低充填率が最大になる割当を、最適な既約分数とともに返す。解なしも区別する。

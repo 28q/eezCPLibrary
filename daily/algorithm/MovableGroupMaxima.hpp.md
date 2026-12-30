@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MovableGroupMaxima.hpp
 layout: document
-title: "\u6240\u5C5E\u304C\u5909\u308F\u308B\u305F\u3073\u306B\u5404\u7D44\u306E\u6700\
-  \u9AD8\u8A55\u4FA1\u306E\u3046\u3061\u6700\u3082\u4F4E\u3044\u5024\u3092\u6C42\u3081\
-  \u308B"
+title: "\u30B0\u30EB\u30FC\u30D7\u9593\u306E\u8981\u7D20\u79FB\u52D5\u3068\u5404\u30B0\
+  \u30EB\u30FC\u30D7\u6700\u5927\u5024\u306E\u6700\u5C0F\u5024"
 ---
 
 各人が評価値と所属する組を持つ。指定された人を別の組に移す。 空の組を除き、各組の最高評価の最小値を動的に求める。

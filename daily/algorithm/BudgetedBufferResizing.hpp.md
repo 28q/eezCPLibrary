@@ -82,11 +82,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BudgetedBufferResizing.hpp
 layout: document
-title: "\u5BB9\u91CF\u306E\u5909\u66F4\u56DE\u6570\u3092\u5236\u9650\u3057\u3066\u4F59\
-  \u308B\u30D0\u30C3\u30D5\u30A1\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u5BB9\u91CF\u5909\u66F4\u56DE\u6570\u3092\u5236\u9650\u3057\u305F\u533A\u9593\
+  \u6700\u5927\u5024\u3068\u5143\u5024\u306E\u5DEE\u306E\u6700\u5C0F\u7DCF\u548C"
 ---
 
-各時刻の必要容量 P が与えられる。容量が不足しないよう、初期設定後 K 回まで変更し、各時刻の余剰容量の総和を最小にする。 最小余剰と、設定容量ごとの半開区間。
+各時刻の下限値 P[i] が与えられる。各時刻の設定値を下限以上とし、初期設定後に変更可能な回数を K 以下にして、設定値−下限値の総和を最小化する。 最小余剰と、設定容量ごとの半開区間。
 
 ## API
 

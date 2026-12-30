@@ -46,8 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HappyParticipationSizes.hpp
 layout: document
-title: "\u53C2\u52A0\u30FB\u4E0D\u53C2\u52A0\u306E\u5168\u54E1\u304C\u898F\u6A21\u306B\
-  \u7D0D\u5F97\u3067\u304D\u308B\u4EBA\u6570\u3092\u5217\u6319\u3059\u308B"
+title: "\u95BE\u5024\u306B\u3088\u3063\u3066\u9078\u629E\u53EF\u5426\u304C\u6C7A\u307E\
+  \u308B\u90E8\u5206\u96C6\u5408\u30B5\u30A4\u30BA\u306E\u5217\u6319"
 ---
 
 各人にしきい値がある。参加者は参加人数が自分の値より大きいときだけ、不参加者は参加人数が自分の値より小さいときだけ満足する。 全員が満足できる参加人数を昇順に返す。

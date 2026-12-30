@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoSeatPacking.hpp
 layout: document
-title: "\u5BB9\u91CF\u5236\u9650\u306E\u3042\u308B 2 \u4EBA\u4E57\u308A\u30DC\u30FC\
-  \u30C8\u306B\u8A70\u3081\u308B"
+title: "\u5404\u7D44\u30B5\u30A4\u30BA2\u4EE5\u4E0B\u30FB\u548C\u306E\u4E0A\u9650\u4ED8\
+  \u304D\u306E\u6700\u5C11\u7D44\u6570"
 ---
 
 各品物の重さと容量 $C$ が与えられる。各容器には 2 品まで入れられ、合計は $C$ 以下とする。 すべてを入れる最小容器数を求める。

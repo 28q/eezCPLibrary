@@ -54,12 +54,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SwissGestureTournament.hpp
 layout: document
-title: "\u5404\u30E9\u30A6\u30F3\u30C9\u76F4\u524D\u306E\u9806\u4F4D\u9806\u306B\u4E8C\
-  \u4EBA\u305A\u3064\u5BFE\u6226\u3055\u305B\u3066\u6700\u7D42\u9806\u4F4D\u3092\u6C42\
-  \u3081\u308B"
+title: "3 \u5024\u306E\u52DD\u6557\u95A2\u4FC2\u3068\u9806\u4F4D\u96A3\u63A5\u30DA\
+  \u30A2\u306B\u3088\u308B\u53CD\u5FA9\u9806\u4F4D\u66F4\u65B0"
 ---
 
-偶数人の各ラウンドのじゃんけんの手が与えられる。隣接順位同士で対戦し、勝者に1点、引き分けは双方0点。次の順位は勝数降順、同点は元番号昇順。 最終の順位順に元番号と勝数を返す。
+偶数個の要素について、各反復時の 3 値ラベルが与えられる。順位で隣接する二要素を組にし、循環的勝敗関係で勝者へ 1 加算する。順位は得点降順、同点は元添字昇順。 反復終了後の順位と得点を返す。
 
 ## API
 

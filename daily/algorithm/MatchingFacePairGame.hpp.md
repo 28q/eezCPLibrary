@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MatchingFacePairGame.hpp
 layout: document
-title: "\u8868\u307E\u305F\u306F\u88CF\u306E\u5370\u304C\u7B49\u3057\u3044\u30AB\u30FC\
-  \u30C9\u4E8C\u679A\u3092\u4EA4\u4E92\u306B\u53D6\u308A\u9664\u304F"
+title: "\u4E8C\u6210\u5206\u306E\u3044\u305A\u308C\u304B\u304C\u7B49\u3057\u3044\u6574\
+  \u6570\u5BFE\u3092\u524A\u9664\u3059\u308B\u30B2\u30FC\u30E0"
 ---
 
 各札には二つの印がある。手番プレイヤーは第一の印同士または第二の印同士が等しい二枚を一緒に除く。動けない側が負ける。 先手勝敗と、勝てるときの初手を返す。

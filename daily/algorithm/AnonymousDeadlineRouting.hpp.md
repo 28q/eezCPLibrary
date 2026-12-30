@@ -185,13 +185,15 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AnonymousDeadlineRouting.hpp
 layout: document
-title: "\u533F\u540D\u306E\u99D2\u3092\u885D\u7A81\u3055\u305B\u305A\u6307\u5B9A\u30E9\
-  \u30A6\u30F3\u30C9\u3067\u79FB\u3059"
+title: "\u533F\u540D\u30C8\u30FC\u30AF\u30F3\u306E\u540C\u6642\u79FB\u52D5\u3068\u885D\
+  \u7A81\u30FB\u9006\u8D70\u7981\u6B62\u306B\u3088\u308B\u6307\u5B9A\u6642\u523B\u914D\
+  \u7F6E\u5909\u63DB"
 ---
 
 ## 問題
 
-無向グラフの0/1占有配置 $P,Q$ が与えられる。毎回各駒が待つか隣へ動き、同じ頂点での衝突と逆走によるすれ違いを禁止するとき、指定時刻に $Q$ を作れるか求める。
+
+無向グラフの0/1占有配置 $P,Q$ が与えられる。各時刻に各トークンが待機または一辺移動し、同一頂点への同時到達と同一辺の逆向き同時使用を禁止するとき、指定時刻に $Q$ を作れるか求める。 可否と時刻別の有向辺移動列。
 
 ## API
 

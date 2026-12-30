@@ -12,8 +12,8 @@ data:
       \u6D88\u53BB\u30FB\u4E8C\u8A9E\u56DE\u6587"
   - icon: ':warning:'
     path: daily/string/OneWayCopyAndRunGrammar.hpp
-    title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4\
-      \u30C9\u30FB\u8A9E\u306E\u7565\u8A18"
+    title: "\u5DE6\u96A3\u306E\u540C\u6642\u30B3\u30D4\u30FC\u30FB\u4E8C\u5024\u5217\
+      \u7F6E\u63DB\u30FB\u6587\u5B57\u5217\u5727\u7E2E"
   - icon: ':warning:'
     path: daily/string/PalindromeEditOperations.hpp
     title: "\u56DE\u6587\u3078\u5909\u63DB\u3059\u308B\u56FA\u5B9A\u64CD\u4F5C"
@@ -23,22 +23,22 @@ data:
       \u5143"
   - icon: ':warning:'
     path: daily/string/PalindromeRangeCounts.hpp
-    title: "\u533A\u9593\u5185\u306B\u53CE\u307E\u308B\u56DE\u6587\u90E8\u5206\u5217\
-      \u306E\u500B\u6570"
+    title: "\u533A\u9593\u306B\u542B\u307E\u308C\u308B\u56DE\u6587\u9023\u7D9A\u90E8\
+      \u5206\u5217\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/string/PalindromeRangeIndex.hpp
     title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
   - icon: ':warning:'
     path: daily/string/PrefixErasureAndScreenPlans.hpp
-    title: "\u5148\u982D\u6D88\u53BB\u30FB\u753B\u9762\u30B3\u30D4\u30FC\u3068\u6587\
-      \u5B57\u5883\u754C\u306E\u7DE8\u96C6"
+    title: "\u5148\u982D\u524A\u9664\u30FB\u5168\u6587\u30B3\u30D4\u30FC\u30FB\u672B\
+      \u5C3E\u8FFD\u52A0\u306B\u3088\u308B\u6587\u5B57\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/string/WordSelectionAndBrackets.hpp
     title: "\u62EC\u5F27\u30FB\u8A9E\u306E\u9078\u629E\u30FB\u8F9E\u66F8\u7167\u5408"
   - icon: ':warning:'
     path: daily/string/WordSupplyAndMatching.hpp
-    title: "\u8A9E\u306E\u5728\u5EAB\u30FB\u8F9E\u66F8\u63A5\u982D\u8F9E\u30FB\u7167\
-      \u5408\u306E\u7DE8\u96C6"
+    title: "\u6587\u5B57\u983B\u5EA6\u30FB\u8F9E\u66F8\u63A5\u982D\u8F9E\u30FB\u6587\
+      \u5B57\u5217\u7167\u5408"
   - icon: ':warning:'
     path: tests/daily_one_interval_rearrangement.cpp
     title: tests/daily_one_interval_rearrangement.cpp

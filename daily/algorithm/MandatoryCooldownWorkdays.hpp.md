@@ -60,11 +60,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MandatoryCooldownWorkdays.hpp
 layout: document
-title: "\u4F11\u307F\u65E5\u6570\u3092\u5B88\u308B\u5168\u52E4\u52D9\u4E88\u5B9A\u306B\
-  \u5171\u901A\u3059\u308B\u52E4\u52D9\u65E5"
+title: "\u9593\u9694\u4E0B\u9650\u4ED8\u304D K \u70B9\u9078\u629E\u3067\u5FC5\u305A\
+  \u9078\u3070\u308C\u308B\u4F4D\u7F6E"
 ---
 
-勤務可否が日別に与えられる。勤務後は少なくとも $C$ 日休み、合計ちょうど $K$ 日働く。どの有効な予定でも必ず働く日を全て求める。
+選択可能位置の二値列が与えられる。互いに隣接する選択位置の添字差を C+1 以上にしてちょうど K 点を選ぶ。全ての有効な選択集合に共通する点を求める。
 
 ## API
 

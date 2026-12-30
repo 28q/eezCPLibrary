@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneWayPipeTilts.hpp
 layout: document
-title: "\u6A2A\u30FB\u7E26\u30FB\u659C\u3081\u306E\u30D1\u30A4\u30D7\u5148\u7AEF\u3092\
-  \u53F3\u4E0B\u3078\u904B\u3076"
+title: "\u4E8C\u30BB\u30EB\u5E45\u306E\u5411\u304D\u4ED8\u304D\u5358\u8ABF\u79FB\u52D5\
+  \u306B\u3088\u308B\u683C\u5B50\u7D4C\u8DEF\u6570"
 ---
 
 横に並んだ左上2マスのパイプを、後戻りせず右・下・右下の許された向きに押す。四角の角をすり抜けずに右下へ先端を運ぶ手順の総数を求める。

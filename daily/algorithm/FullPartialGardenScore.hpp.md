@@ -62,8 +62,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FullPartialGardenScore.hpp
 layout: document
-title: "\u6E80\u676F\u306E\u5EAD\u6570\u3068\u6210\u9577\u9014\u4E2D\u306E\u6700\u4F4E\
-  \u91CF\u3092\u540C\u6642\u306B\u8A55\u4FA1\u3059\u308B"
+title: "\u5358\u4F4D\u52A0\u7B97\u4E88\u7B97\u5185\u306E\u95BE\u5024\u9054\u6210\u6570\
+  \u3068\u672A\u9054\u8981\u7D20\u6700\u5C0F\u5024\u306E\u91CD\u307F\u4ED8\u304D\u6700\
+  \u5927\u5316"
 ---
 
 各庭の花を予算の範囲で一つずつ増やせる。目標本数以上の庭ごとに固定点、未達の庭があればその最低本数に比例した点を得る。 両者の和を最大化する。

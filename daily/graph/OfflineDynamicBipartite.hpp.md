@@ -130,7 +130,8 @@ data:
   verifiedWith: []
 documentation_of: daily/graph/OfflineDynamicBipartite.hpp
 layout: document
-title: "\u6642\u9593\u533A\u9593\u4ED8\u304D\u4E8C\u90E8\u30B0\u30E9\u30D5\u5224\u5B9A"
+title: "\u8FBA\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u4ED8\u304D\u4E8C\u90E8\u30B0\u30E9\
+  \u30D5\u5224\u5B9A\uFF08\u30AA\u30D5\u30E9\u30A4\u30F3\uFF09"
 ---
 
 各無向辺が有効な時間区間と照会時刻の列に対し、各時刻の二部性、非二部連結成分数、指定頂点対の色の関係を求める。
@@ -139,7 +140,7 @@ title: "\u6642\u9593\u533A\u9593\u4ED8\u304D\u4E8C\u90E8\u30B0\u30E9\u30D5\u5224
 
 ## 問題例
 
-道路が開通・閉鎖する。各時刻に全都市を二色に分けられるか、四角形や三角形を含む成分で指定二都市の色が同じか調べる。
+有効期間付き無向辺に対し、各時刻の二部グラフ判定、指定二頂点の連結性・二部彩色での色の関係を求める。
 
 ## API
 

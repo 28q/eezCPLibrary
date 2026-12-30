@@ -48,8 +48,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BagSplitCap.hpp
 layout: document
-title: "\u5206\u5272\u56DE\u6570\u3092\u5236\u9650\u3057\u3066\u6700\u5927\u306E\u5C71\
-  \u3092\u5C0F\u3055\u304F\u3059\u308B"
+title: "\u5206\u5272\u56DE\u6570\u3092\u5236\u9650\u3057\u305F\u6700\u5927\u8981\u7D20\
+  \u306E\u6700\u5C0F\u5316"
 ---
 
 非負整数の各山は、1 手で任意の正整数 2 山に分けられる。操作回数に上限 $B$ がある。 達成可能な最大山サイズの最小値を求める。

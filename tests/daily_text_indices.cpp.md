@@ -10,8 +10,8 @@ data:
       \u51FA\u73FE\u4F4D\u7F6E"
   - icon: ':warning:'
     path: daily/string/OrderPreservingMatching.hpp
-    title: "\u5927\u5C0F\u95A2\u4FC2\u3092\u4FDD\u3064\u90E8\u5206\u5217\u306E\u7167\
-      \u5408"
+    title: "\u5927\u5C0F\u95A2\u4FC2\u30FB\u7B49\u53F7\u95A2\u4FC2\u3092\u4FDD\u3064\
+      \u9023\u7D9A\u90E8\u5206\u5217\u306E\u7167\u5408"
   - icon: ':warning:'
     path: daily/string/ShortestAbsentSubsequence.hpp
     title: "\u90E8\u5206\u5217\u3068\u3057\u3066\u73FE\u308C\u306A\u3044\u6700\u77ED\

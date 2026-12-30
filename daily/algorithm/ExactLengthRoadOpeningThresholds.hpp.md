@@ -76,13 +76,13 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactLengthRoadOpeningThresholds.hpp
 layout: document
-title: "\u6307\u5B9A\u6B69\u6570\u3067\u5230\u9054\u53EF\u80FD\u306B\u306A\u308B\u6700\
-  \u521D\u306E\u9053\u8DEF\u8FFD\u52A0\u6642\u523B"
+title: "\u6709\u5411\u8FBA\u8FFD\u52A0\u5217\u3067\u3061\u3087\u3046\u3069 K \u6B69\
+  \u3067\u5230\u9054\u53EF\u80FD\u3068\u306A\u308B\u6700\u65E9\u6642\u523B"
 ---
 
 ## 問題
 
-有向辺を順に追加する。ちょうど指定歩数で始点から各地点へ到達できる最初の追加時刻を求める。
+有向辺を順に追加する。ちょうど指定歩数で始点から各頂点へ到達できる最初の追加時刻を求める。
 
 ## API
 

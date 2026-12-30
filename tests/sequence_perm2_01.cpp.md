@@ -6,16 +6,16 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationClueRecovery.hpp
-    title: "\u9806\u5217\u306E\u5C40\u6240\u89B3\u6E2C\u304B\u3089\u306E\u5FA9\u5143\
-      \u30FB\u914D\u7F6E\u5236\u7D04"
+    title: "\u96A3\u63A5\u5DEE\u30FB\u63A5\u982D\u8F9E\u6975\u5024\u30FB\u7D2F\u7A4D\
+      \u548C\u306A\u3069\u304B\u3089\u306E\u9806\u5217\u5FA9\u5143"
   - icon: ':warning:'
     path: daily/algorithm/PermutationOrderOptimization.hpp
-    title: "\u5171\u901A\u306E\u4E26\u3079\u66FF\u3048\u30FB\u53CD\u8EE2\u7D50\u679C\
-      \u306E\u9806\u4F4D\u30FB\u90E8\u5206\u5217\u9078\u629E"
+    title: "\u540C\u6642\u4E26\u3079\u66FF\u3048\u30FB\u533A\u9593\u53CD\u8EE2\u306E\
+      \u8F9E\u66F8\u9806\u4F4D\u30FB\u90E8\u5206\u5217\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp

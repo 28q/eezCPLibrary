@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedDigitFieldRoute.hpp
 layout: document
-title: "\u540C\u3058\u756A\u53F7\u304C\u8907\u6570\u3042\u308B\u683C\u5B50\u3067\u6307\
-  \u5B9A\u9806\u306B\u5370\u3092\u8E0F\u3080\u6700\u77ED\u8DDD\u96E2\u3092\u6C42\u3081\
-  \u308B"
+title: "\u30E9\u30D9\u30EB\u5217\u306E\u9806\u3067\u6307\u5B9A\u30E9\u30D9\u30EB\u3092\
+  \u8A2A\u554F\u3059\u308B\u6700\u77ED\u683C\u5B50\u8DEF"
 ---
 
 障害物のない文字格子で印列の最初の印から開始し、次の各印を順に少なくとも一度踏む。どの同名セルを使うか選び、上下左右に進む最小歩数を求める。

@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/geometry/WeightedBoxMaximumDepth.hpp
-    title: "3\u6B21\u5143\u306E\u91CD\u307F\u4ED8\u304D\u7BB1\u306E\u6700\u5927\u91CD\
-      \u306A\u308A"
+    title: "3\u6B21\u5143\u8EF8\u5E73\u884C\u76F4\u65B9\u4F53\u306E\u88AB\u8986\u91CD\
+      \u307F\u548C\u306E\u6700\u5927\u5024"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

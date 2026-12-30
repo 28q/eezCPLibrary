@@ -74,9 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoundedSurveyShares.hpp
 layout: document
-title: "\u96C6\u8A08\u9014\u4E2D\u306E\u7968\u3092\u65E2\u5B58\u30FB\u65B0\u898F\u9805\
-  \u76EE\u3078\u914D\u5206\u3057\u3066\u56DB\u6368\u4E94\u5165\u3057\u305F\u5272\u5408\
-  \u5408\u8A08\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u6574\u6570\u914D\u5206\u306E\u56DB\u6368\u4E94\u5165\u767E\u5206\u7387\u306E\
+  \u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 総投票数 $N$ と既存の各選択肢の票数が与えられる。残りの票を任意に配り、新しい選択肢も作ってよい。各項目の百分率はちょうど半分なら切り上げる。 丸めた百分率の最大合計とそれを達成する最終票数を返す。

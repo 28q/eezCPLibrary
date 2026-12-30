@@ -11,16 +11,17 @@ data:
       \u3051\u7F6E\u304D\u63DB\u3048\u3066\u6574\u5217\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/BudgetRadiusPowerFloor.hpp
-    title: "\u5BB9\u91CF\u4ED8\u304D\u306E\u767A\u96FB\u6240\u5897\u8A2D\u3067\u5217\
-      \u306E\u6700\u5C0F\u5F37\u5EA6\u3092\u6700\u5927\u5316\u3059\u308B"
+    title: "\u5730\u70B9\u5225\u4F7F\u7528\u56DE\u6570\u4E0A\u9650\u4ED8\u304D\u534A\
+      \u5F84 R \u533A\u9593\u52A0\u7B97\u306B\u3088\u308B\u6700\u5C0F\u5024\u306E\u6700\
+      \u5927\u5316"
   - icon: ':warning:'
     path: daily/algorithm/IncreasingReplacementPalette.hpp
     title: "\u5171\u901A\u306E\u7F6E\u63DB\u5019\u88DC\u3067\u72ED\u7FA9\u5897\u52A0\
       \u5217\u3078\u76F4\u3059"
   - icon: ':warning:'
     path: daily/algorithm/LeftmostUphillIncrement.hpp
-    title: "\u5DE6\u7AEF\u306E\u4E0A\u308A\u5742\u3092\u6301\u3061\u4E0A\u3052\u308B\
-      \u7B2C K \u624B\u3092\u7279\u5B9A\u3059\u308B"
+    title: "A[i]<A[i+1] \u306E\u6700\u5DE6\u6DFB\u5B57\u3078\u306E\u5358\u4F4D\u52A0\
+      \u7B97\u306E K \u56DE\u76EE"
   - icon: ':warning:'
     path: daily/algorithm/MirroredDifferenceChanges.hpp
     title: "\u5BFE\u79F0\u306A\u8981\u7D20\u5BFE\u306E\u7D76\u5BFE\u5DEE\u3092\u3059\
@@ -35,12 +36,14 @@ data:
       \u975E\u6E1B\u5C11\u5217\u306B\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/OriginalStockHeapRetreat.hpp
-    title: "\u5143\u306E\u77F3\u3060\u3051\u3092\u5DE6\u4E8C\u5C71\u3078 1 \u5BFE\
-      \ 2 \u3067\u518D\u914D\u5206\u3059\u308B"
+    title: "\u5404 i \u306E\u521D\u671F\u91CF3\u3092 i\u22121 \u306B1\u3001i\u2212\
+      2 \u306B2\u79FB\u3059\u64CD\u4F5C\u306B\u3088\u308B\u6700\u5C0F\u5024\u6700\u5927\
+      \u5316"
   - icon: ':warning:'
     path: daily/algorithm/ParallelDescentErosion.hpp
-    title: "\u5DE6\u96A3\u3088\u308A\u4F4E\u3044\u70B9\u3092\u5404\u30E9\u30A6\u30F3\
-      \u30C9\u3067\u4E00\u6589\u306B\u6D88\u3059"
+    title: "\u6B8B\u5B58\u5DE6\u96A3\u3088\u308A\u5C0F\u3055\u3044\u8981\u7D20\u3092\
+      \u4E00\u6589\u524A\u9664\u3059\u308B\u5B89\u5B9A\u5316\u56DE\u6570\u3068\u5404\
+      \u524A\u9664\u6642\u523B"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

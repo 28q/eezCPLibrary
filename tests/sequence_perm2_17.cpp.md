@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/CircularCardRankProcesses.hpp
-    title: "\u5186\u74B0\u3067\u672D\u3092\u6570\u3048\u3066\u914D\u7F6E\u30FB\u9664\
-      \u53BB\u3059\u308B"
+    title: "\u5186\u74B0\u4E0A\u306E\u9806\u4F4D\u6307\u5B9A\u524A\u9664\u30FB\u518D\
+      \u914D\u7F6E\u30FB\u5206\u88C2\u904E\u7A0B"
   - icon: ':warning:'
     path: daily/algorithm/StructuredPermutationSortStatistics.hpp
     title: "\u6574\u5217\u624B\u9806\u30FB\u9806\u4F4D\u306E\u671F\u5F85\u5024\u3068\

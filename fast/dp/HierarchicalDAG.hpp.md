@@ -232,8 +232,8 @@ data:
   verifiedWith: []
 documentation_of: fast/dp/HierarchicalDAG.hpp
 layout: document
-title: "\u5206\u5272\u6728\u3067\u5B9A\u307E\u308B\u4F4E\u30E9\u30F3\u30AF\u52D5\u7684\
-  \ DAG"
+title: "\u5206\u5272\u6728\u3067\u4F4E\u30E9\u30F3\u30AF\u306A\u8FBA\u3092\u8868\u3059\
+  \u52D5\u7684 DAG \u306E\u7D4C\u8DEF\u96C6\u7D04"
 ---
 
 <!-- eez:problem-statement -->

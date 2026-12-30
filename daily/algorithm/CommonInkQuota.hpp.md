@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CommonInkQuota.hpp
 layout: document
-title: "\u3069\u306E\u5370\u5237\u6A5F\u3067\u3082\u5358\u72EC\u3067\u8CC4\u3048\u308B\
-  \u5171\u901A\u306E\u8272\u914D\u5408\u3092\u6307\u5B9A\u7DCF\u91CF\u3060\u3051\u4F5C\
-  \u308B"
+title: "\u8907\u6570\u306E\u4E0A\u9650\u5236\u7D04\u3092\u6E80\u305F\u3059\u6307\u5B9A\
+  \u6210\u5206\u548C\u306E\u975E\u8CA0\u6574\u6570\u30D9\u30AF\u30C8\u30EB"
 ---
 
 各印刷機に色別容量がある。どの印刷機一台だけに任せても同じ配合を出力でき、全色の使用量合計はちょうど $T$ とする。 条件を満たす色ごとの整数使用量を一例返し、無理なら解なし。

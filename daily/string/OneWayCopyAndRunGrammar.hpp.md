@@ -314,17 +314,17 @@ data:
   verifiedWith: []
 documentation_of: daily/string/OneWayCopyAndRunGrammar.hpp
 layout: document
-title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4\u30C9\
-  \u30FB\u8A9E\u306E\u7565\u8A18"
+title: "\u5DE6\u96A3\u306E\u540C\u6642\u30B3\u30D4\u30FC\u30FB\u4E8C\u5024\u5217\u7F6E\
+  \u63DB\u30FB\u6587\u5B57\u5217\u5727\u7E2E"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
 
 <a id="text-parallel-left-neighbor-copy-journey"></a>
 
-## 左隣の同時コピーで目標にする最少ラウンドと中間語を求める
+## 左隣の直前値の同時コピーによる二列一致の最小操作回数
 
-等長の二語に対し、毎ラウンド各位置が自分か左隣の変更前の文字を選ぶとき、一方を他方にする最少ラウンドを求める。
+等長の二文字列に対し、各操作で全位置が独立に自分か左隣の操作直前の文字を選ぶ。一方を他方に変換する最小操作回数と中間列を求める。
 
 - **API:** `shortest_parallel_left_copy(s,t); emit_parallel_left_copy_rounds(s,t,limit,callback)`。回数制限を超える場合または到達不能ならコールバックを呼ばない。
 - **根拠:** 文字の出所は非減少で、各文字が進めるのは1ラウンド1位置。右から近い一致字を選ぶと全ての起点が成分ごとに最も右になり、必要最大移動距離が最小になる。残り $d$ ラウンド時点の位置を、起点と $i-d$ の大きい方に定めると、異なる起点の経路はぶつからず下界を達成する。
@@ -332,7 +332,7 @@ title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4
 
 <a id="text-minimum-all-nonpalindrome-factor-partition"></a>
 
-## 全文を非回文の連続片だけに切る最少分割を求める
+## 全区間が非回文となる最小連続分割
 
 語に対し、全ての片が非回文となる非空連続片への分割のうち最少片数と切れ目を求める。
 
@@ -342,7 +342,7 @@ title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4
 
 <a id="text-double-one-slide-factor-equivalence"></a>
 
-## 011と110を相互に置き換える二進語の距離と区間到達を求める
+## 011↔110 の置換による最小変換回数と区間到達判定
 
 二進語に対し、011と110の相互置換による最少手数を求める。同じ本文の等長二区間については到達可否を繰り返し照会できる。
 
@@ -392,7 +392,7 @@ title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4
 
 <a id="text-rotate-to-maximize-linear-run-count"></a>
 
-## 循環の切れ目を選び等文字ランが最多になる開始位置を列挙する
+## 全巡回シフト後の極大同字連続区間数最大化
 
 語を自由に循環回転した後の、線形な同一文字ランの最大個数と、それを達成する全ての回転開始位置を求める。
 
@@ -402,7 +402,7 @@ title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4
 
 <a id="text-one-nested-erasure-to-remove-all-bracket-pairs"></a>
 
-## 入れ子型部分列の削除を尽くす最少手順を求める
+## 開き括弧 k 個の後に閉じ括弧 k 個を選ぶ部分列削除の最小操作回数
 
 括弧列に対し、開き括弧を $k$ 個選んだ後に閉じ括弧を $k$ 個選んで同時に消す操作を、もう何も消せなくなるまで行う最少手順を求める。
 
@@ -412,7 +412,7 @@ title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4
 
 <a id="text-optional-point-flip-before-run-contraction"></a>
 
-## 端以外の高々1反転とラン縮約で得る異なる二進語を列挙する
+## 内部ビット高々1回反転後の極大同値区間単位の縮約結果列挙
 
 二進語の内部位置を高々1つ反転し、各等文字ランを1文字に縮約して得る相異なる語を求める。
 

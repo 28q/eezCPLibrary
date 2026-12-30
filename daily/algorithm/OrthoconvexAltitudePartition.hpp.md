@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrthoconvexAltitudePartition.hpp
 layout: document
-title: "\u884C\u3068\u5217\u3067\u9023\u7D9A\u306A\u4E8C\u5730\u57DF\u306B\u5206\u3051\
-  \u3066\u6700\u5927\u6A19\u9AD8\u5DEE\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u884C\u5217\u51F8\u306A\u4E8C\u9818\u57DF\u3078\u306E\u5206\u5272\u3067\u9818\
+  \u57DF\u5185\u306E\u6700\u5927\u5024\u5E45\u3092\u6700\u5C0F\u5316"
 ---
 
 標高盤を空でない二つの四連結地域に分ける。各行・列でも各地域が連続する。各地域内の標高差のうち大きい方を最小化する。

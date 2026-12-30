@@ -98,8 +98,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SharedIdentifierTreeWitness.hpp
 layout: document
-title: "\u5171\u901A\u306E\u6240\u5C5E\u756A\u53F7\u3092\u8A3C\u62E0\u306B\u5168\u5730\
-  \u70B9\u3092\u9023\u7D50\u3059\u308B"
+title: "\u5171\u901A\u30E9\u30D9\u30EB\u96C6\u5408\u306B\u3088\u308B\u63A5\u7D9A\u30B0\
+  \u30E9\u30D5\u306E\u5168\u57DF\u6728"
 ---
 
 ## 問題

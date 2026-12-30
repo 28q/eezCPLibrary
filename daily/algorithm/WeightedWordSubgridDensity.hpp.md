@@ -82,8 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WeightedWordSubgridDensity.hpp
 layout: document
-title: "\u76E4\u4E0A\u306E\u8F9E\u66F8\u8A9E\u306E\u7DCF\u9577\u3092\u534A\u5468\u9577\
-  \u3067\u5272\u3063\u305F\u5BC6\u5EA6\u304C\u6700\u5927\u306E\u77E9\u5F62"
+title: "\u90E8\u5206\u77E9\u5F62\u5185\u306E\u6307\u5B9A\u6587\u5B57\u5217\u51FA\u73FE\
+  \u9577\u5408\u8A08\u3068\u534A\u5468\u9577\u306E\u6BD4\u306E\u6700\u5927\u5316"
 ---
 
 英大文字盤と重複のない辞書に対し、部分矩形内で東西南北に現れる語の長さの総和を、矩形の縦横長の和で割る。最大値とそれを達成する部分矩形数を求める。

@@ -3,10 +3,12 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/convolution/SetPartitions.hpp
-    title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
+    title: "\u96C6\u5408\u51AA\u7D1A\u6570\u306E\u6307\u6570\u30FB\u5BFE\u6570\u30FB\
+      \u5408\u6210\u3068\u96C6\u5408\u5206\u5272"
   - icon: ':heavy_check_mark:'
     path: fast/graph/HypergraphPotts.hpp
-    title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u6570"
+    title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\
+      \u5F69\u8272\u591A\u9805\u5F0F\uFF08Potts \u5206\u914D\u95A2\u6570\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -238,8 +238,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SameLineTerminalDistanceTotals.hpp
 layout: document
-title: "\u540C\u4E00\u8DEF\u7DDA\u30B0\u30EB\u30FC\u30D7\u306E\u99C5\u5BFE\u8DDD\u96E2\
-  \u3092\u8272\u3054\u3068\u306B\u5408\u8A08"
+title: "\u540C\u5024\u30E9\u30D9\u30EB\u306E\u6728\u9802\u70B9\u5BFE\u8DDD\u96E2\u548C\
+  \u306E\u5168\u30E9\u30D9\u30EB\u96C6\u8A08"
 ---
 
 ## 問題

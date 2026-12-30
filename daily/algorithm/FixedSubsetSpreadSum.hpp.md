@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FixedSubsetSpreadSum.hpp
 layout: document
-title: "\u5168\u3066\u306E\u5B9A\u6570\u500B\u9078\u629E\u306B\u3064\u3044\u3066\u6700\
-  \u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u3092\u8DB3\u3059"
+title: "K \u8981\u7D20\u90E8\u5206\u96C6\u5408\u3059\u3079\u3066\u306E\u6700\u5927\
+  \u5024\u2212\u6700\u5C0F\u5024\u306E\u7DCF\u548C"
 ---
 
 符号付き整数の袋からちょうど $K$ 個を選ぶ。等しい値でも元の添字が異なれば別の選択とする。 全選択の最大値と最小値の差の総和を法 $10^9+7$ で求める。

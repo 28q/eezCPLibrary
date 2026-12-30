@@ -17,13 +17,12 @@ data:
       \u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/RoundedBlockPenaltySubarray.hpp
-    title: "\u4E00\u5B9A\u9577\u3054\u3068\u306E\u5207\u4E0A\u3052\u8AB2\u91D1\u3092\
-      \u5F15\u3044\u305F\u6700\u9069\u9023\u7D9A\u533A\u9593\u3092\u6C42\u3081\u308B"
+    title: "\u533A\u9593\u548C\u2212K ceil(\u533A\u9593\u9577/M) \u306E\u6700\u5927\
+      \u5316"
   - icon: ':warning:'
     path: daily/algorithm/StrictPeakExcavationSpectrum.hpp
-    title: "\u5DE6\u53F3\u3088\u308A\u9AD8\u3044\u70B9\u3092\u6307\u5B9A\u500B\u6570\
-      \u4F5C\u308B\u6700\u5C11\u6398\u524A\u91CF\u3092\u500B\u6570\u5225\u306B\u51FA\
-      \u3059"
+    title: "\u5C40\u6240\u6700\u5927\u3092 k \u500B\u4EE5\u4E0A\u4F5C\u308B\u6700\u5C0F\
+      \u5358\u4F4D\u6E1B\u7B97\u56DE\u6570\uFF08\u5168 k\uFF09"
   - icon: ':warning:'
     path: daily/algorithm/ThresholdOverflowResetSubarrays.hpp
     title: "\u7D2F\u7A4D\u5024\u304C\u4E0A\u9650\u3092\u8D85\u3059\u3068\u96F6\u306B\

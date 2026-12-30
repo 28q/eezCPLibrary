@@ -55,8 +55,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AsteroidSightStations.hpp
 layout: document
-title: "\u540C\u4E00\u76F4\u7DDA\u4E0A\u306E\u624B\u524D\u306E\u70B9\u3060\u3051\u3092\
-  \u898B\u901A\u305B\u308B\u89B3\u6E2C\u5730\u70B9\u3092\u63A2\u3059"
+title: "\u6574\u6570\u70B9\u96C6\u5408\u304B\u3089\u65B9\u5411\u30D9\u30AF\u30C8\u30EB\
+  \u306E\u7A2E\u985E\u6570\u3092\u6700\u5927\u5316\u3059\u308B\u70B9\u3092\u6C42\u3081\
+  \u308B"
 ---
 
 格子上の複数の点を与える。各点を観測地点としたとき、同じ半直線上の近い点に隠されない他の点の個数を求め、最多を達成する全観測地点を返す。

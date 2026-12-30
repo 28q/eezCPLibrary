@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PersistentMagnifiedPatch.hpp
 layout: document
-title: "\u4F55\u6BB5\u968E\u62E1\u5927\u3057\u3066\u3082\u73FE\u308C\u308B\u5143\u76E4\
-  \u306E\u6700\u5927\u9023\u7D50\u6A21\u69D8\u3092\u6C42\u3081\u308B"
+title: "\u53CD\u5FA9\u62E1\u5927\u3055\u308C\u305F\u683C\u5B50\u90E8\u5206\u884C\u5217\
+  \u306B\u5E38\u306B\u73FE\u308C\u308B\u6700\u5927\u9023\u7D50\u30D1\u30BF\u30FC\u30F3"
 ---
 
 各セルを同じ色の2×2で置換する拡大を繰り返す。元の二色盤から選ぶ四連結セル集合のうち、任意に大きな拡大段階にも平行移動で現れるものの最大サイズと一例を返す。

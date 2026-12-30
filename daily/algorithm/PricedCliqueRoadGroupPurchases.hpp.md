@@ -109,8 +109,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PricedCliqueRoadGroupPurchases.hpp
 layout: document
-title: "\u30B0\u30EB\u30FC\u30D7\u5185\u306E\u9053\u8DEF\u3092\u540C\u3058\u5358\u4FA1\
-  \u3067\u6577\u8A2D\u3059\u308B\u6700\u5C0F\u8CBB\u7528"
+title: "\u4E00\u69D8\u91CD\u307F\u306E\u30AF\u30EA\u30FC\u30AF\u96C6\u5408\u306E\u548C\
+  \u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u5168\u57DF\u6728"
 ---
 
 ## 問題

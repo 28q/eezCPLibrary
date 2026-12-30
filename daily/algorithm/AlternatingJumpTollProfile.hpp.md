@@ -78,8 +78,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingJumpTollProfile.hpp
 layout: document
-title: "\u521D\u624B\u5225\u306E\u4EA4\u4E92\u5F80\u5FA9\u30B8\u30E3\u30F3\u30D7\u306E\
-  \u901A\u884C\u6599"
+title: "\u4EA4\u4E92\u306B\u524D\u9032\u30FB\u5F8C\u9000\u3059\u308B\u30AA\u30D5\u30BB\
+  \u30C3\u30C8\u9077\u79FB\u306E\u521D\u671F\u79FB\u52D5\u5E45\u5225\u7D2F\u7A4D\u8CBB\
+  \u7528"
 ---
 
 ## 問題

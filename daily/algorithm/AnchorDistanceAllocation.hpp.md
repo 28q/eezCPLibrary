@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AnchorDistanceAllocation.hpp
 layout: document
-title: "\u5168\u54C1\u3092\u8DDD\u96E2\u67A0\u306B\u5272\u308A\u632F\u308C\u308B\u6574\
-  \u6570\u62E0\u70B9\u3092\u5217\u6319\u3059\u308B"
+title: "\u8DDD\u96E2\u4E0A\u9650\u5217\u3068\u306E\u5168\u70B9\u30DE\u30C3\u30C1\u30F3\
+  \u30B0\u3092\u53EF\u80FD\u306B\u3059\u308B\u6574\u6570\u5EA7\u6A19\u306E\u96C6\u5408"
 ---
 
 数直線上の品の座標と、各品に一つずつ配る距離上限の袋がある。拠点を整数 $x$ とし、品と距離枠の対応は自由に決める。 全ての品が割当枠に収まる拠点の個数と、連続する拠点の閉区間を返す。

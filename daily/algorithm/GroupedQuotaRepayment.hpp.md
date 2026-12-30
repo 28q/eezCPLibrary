@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GroupedQuotaRepayment.hpp
 layout: document
-title: "\u6B8B\u91CF\u306B\u6BD4\u4F8B\u3059\u308B\u65E5\u6B21\u5F15\u304D\u843D\u3068\
-  \u3057\u306E\u6700\u5927\u9664\u6570\u3092\u6C42\u3081\u308B"
+title: "\u6B8B\u91CF D \u304B\u3089 max(floor(D/X),M) \u3092\u5F15\u304F K \u56DE\u4EE5\
+  \u5185\u306E\u6700\u5927 X"
 ---
 
 残量 $D$ から毎日、現在残量を除数 $X$ で割った商と最低日量 $M$ の大きい方だけを引く（0 を下回ると終了）。$K$ 日以内に終える正の除数のうち指定上限以下で最大のものを求める。

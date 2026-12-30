@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SlimeFrontierGrowth.hpp
 layout: document
-title: "\u4F53\u7A4D\u306E\u6BD4\u7387\u6761\u4EF6\u3092\u6E80\u305F\u3059\u96A3\u63A5\
-  \u9818\u57DF\u3092\u5438\u53CE\u3059\u308B"
+title: "\u7DCF\u91CD\u307F\u306B\u5BFE\u3059\u308B\u6BD4\u7387\u5236\u7D04\u4ED8\u304D\
+  \u96A3\u63A5\u30BB\u30EB\u8FFD\u52A0\u306E\u6700\u5927\u6210\u5206\u91CD\u307F"
 ---
 
 正の体積を持つ盤で始点を一つ支配する。辺で領域に接するセルの体積 v が現在の総体積 S に対して $Xv<S$ のときだけ吸収できる。達成できる最大総体積を求める。

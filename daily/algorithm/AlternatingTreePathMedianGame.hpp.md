@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingTreePathMedianGame.hpp
 layout: document
-title: "\u4EA4\u4E92\u306B\u9032\u8DEF\u3092\u6C7A\u3081\u308B\u6728\u9053\u306E\u4E2D\
-  \u592E\u5024\u30B2\u30FC\u30E0"
+title: "\u6839\u304B\u3089\u8449\u3078\u306E\u4EA4\u4E92\u9078\u629E\u30B2\u30FC\u30E0\
+  \u306E\u30D1\u30B9\u4E2D\u592E\u5024 minimax"
 ---
 
 ## 問題

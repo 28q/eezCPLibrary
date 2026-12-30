@@ -70,8 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformTwoLevelDepotTree.hpp
 layout: document
-title: "\u540C\u3058\u679D\u6570\u3068\u540C\u3058\u8449\u6570\u306E\u4E8C\u6BB5\u8DEF\
-  \u7DDA\u7DB2\u3092\u6728\u304B\u3089\u6B8B\u3059"
+title: "\u6728\u304B\u3089\u9AD8\u30552\u306E\u7B49\u5206\u5C90\u90E8\u5206\u6728\u3092\
+  \u62BD\u51FA\u3059\u308B\u6700\u5927\u9802\u70B9\u6570"
 ---
 
 ## 問題

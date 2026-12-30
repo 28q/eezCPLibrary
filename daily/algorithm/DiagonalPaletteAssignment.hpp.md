@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiagonalPaletteAssignment.hpp
 layout: document
-title: "\u659C\u3081\u306E\u5270\u4F59\u985E\u3054\u3068\u306B\u7570\u306A\u308B\u8272\
-  \u3092\u5272\u308A\u5F53\u3066\u308B"
+title: "(i+j) mod K \u3054\u3068\u306B\u7570\u306A\u308B\u30E9\u30D9\u30EB\u3092\u5272\
+  \u308A\u5F53\u3066\u308B\u6700\u5C0F\u5909\u66F4\u8CBB\u7528"
 ---
 
 整数色の盤面、色変換費用、正整数 $K$ に対し、$(i+j)\bmod K$ の等しいセルを同色にし、異なる剰余類には別色を割り当てる最小費用を求める。

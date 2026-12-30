@@ -52,11 +52,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformGrowthHarvest.hpp
 layout: document
-title: "\u690D\u3048\u305F\u682A\u3092\u4E00\u5F8B\u306B\u80B2\u3066\u3001\u6307\u5B9A\
-  \u306E\u9AD8\u3055\u4EE5\u4E0A\u3092\u4E00\u62EC\u53CE\u7A6B\u3059\u308B"
+title: "\u591A\u91CD\u96C6\u5408\u306E 0 \u633F\u5165\u30FB\u5168\u52A0\u7B97\u30FB\
+  \u95BE\u5024\u4EE5\u4E0A\u306E\u4E00\u62EC\u524A\u9664"
 ---
 
-高さ 0 の株をまとめて植える・全株を同じ非負量だけ育てる・指定高さ以上をすべて収穫する、という三操作を行う。 各収穫で取り除いた株数と残る株数を求める。
+多重集合に 0 を指定個数追加する、全要素に同じ非負値を加算する、指定値以上の要素をすべて削除する、という三操作を行う。 各削除操作で消えた個数と残る個数を求める。
 
 ## API
 

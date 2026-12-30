@@ -50,11 +50,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ActiveCohortRewards.hpp
 layout: document
-title: "\u51FA\u5E2D\u8005\u3092\u5207\u308A\u66FF\u3048\u3066\u5168\u54E1\u306B\u51FA\
-  \u5E2D\u4EBA\u6570\u5206\u3092\u914D\u308B"
+title: "\u90E8\u5206\u96C6\u5408\u306E\u6240\u5C5E\u53CD\u8EE2\u3068\u96C6\u5408\u30B5\
+  \u30A4\u30BA\u306E\u4E00\u62EC\u52A0\u7B97"
 ---
 
-各手で指定の一人の出席を反転し、その直後の出席者全員に現在の出席人数と同じ点を加える。 全手後の各人の累積点を求める。
+各操作で指定位置の所属を反転し、その直後に所属する全要素へ現在の集合の要素数を加える。 全操作後の各位置の累積加算値を求める。
 
 ## API
 

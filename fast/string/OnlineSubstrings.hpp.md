@@ -196,8 +196,8 @@ data:
   - verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
 documentation_of: fast/string/OnlineSubstrings.hpp
 layout: document
-title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\u7D22\
-  \u5F15"
+title: "\u672B\u5C3E\u8FFD\u52A0\u4ED8\u304D\u7570\u306A\u308B\u90E8\u5206\u6587\u5B57\
+  \u5217\u6570\u3068\u30D1\u30BF\u30FC\u30F3\u691C\u7D22\uFF08SAM\uFF09"
 ---
 
 バイト列を末尾から伸ばしながら、出現回数・異なる部分文字列数・同一内容の出現ペア数を取得する。固定文字列向けの接尾辞配列とは異なり、追加ごとに索引を再構築しない。削除・中間置換・復元はない。

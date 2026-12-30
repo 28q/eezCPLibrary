@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NearestSpareIntegerSeats.hpp
 layout: document
-title: "\u5404\u5E0C\u671B\u756A\u53F7\u306B\u6700\u3082\u8FD1\u3044\u672A\u5272\u5F53\
-  \u306E\u6574\u6570\u67A0\u3092\u53D6\u308A\u51FA\u3059"
+title: "\u6700\u8FD1\u508D\u306E\u672A\u4F7F\u7528\u6574\u6570\u3092\u9010\u6B21\u9078\
+  \u629E\u3057\u3066\u524A\u9664"
 ---
 
 初期の利用可能な番号が整数閉区間の列で与えられる。希望番号ごとに最も距離が小さい未使用番号を割り当て、同距離なら小さい方を選ぶ。 各希望への実割当または在庫切れを逐次返す。

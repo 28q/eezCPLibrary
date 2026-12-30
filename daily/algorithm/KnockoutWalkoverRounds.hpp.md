@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/KnockoutWalkoverRounds.hpp
 layout: document
-title: "\u958B\u59CB\u524D\u306E\u68C4\u6A29\u8005\u3092\u6307\u5B9A\u3057\u3001\u30C8\
-  \u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u5404\u56DE\u6226\u306B\u767A\u751F\u3059\u308B\
-  \u4E0D\u6226\u52DD\u6570\u3092\u6C42\u3081\u308B"
+title: "\u8449\u306E\u9664\u5916\u6307\u5B9A\u4ED8\u304D\u5B8C\u5168\u4E8C\u5206\u6728\
+  \u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u5C64\u5225\u4E0D\u6226\u52DD\u6570"
 ---
 
 完全二分の固定トーナメント表があり、開始前に一部の番号の選手が棄権する。両方不在なら勝者なし、一方だけなら不戦勝とする。 各回戦の不戦勝の件数と総数を返す。

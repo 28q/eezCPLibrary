@@ -142,8 +142,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationRestrictedRankStatistics.hpp
 layout: document
-title: "\u5236\u7D04\u4ED8\u304D\u7F6E\u63DB\u9806\u4F4D\u30FB\u5168\u7F6E\u63DB\u7D71\
-  \u8A08\u30FB\u30ED\u30FC\u30EA\u30F3\u30B0\u7A93\u30B7\u30E3\u30C3\u30D5\u30EB"
+title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u9806\u4F4D\u30FB\u5168\u9806\u5217\u7D71\
+  \u8A08\u30FB\u533A\u9593\u5185\u5270\u4F59\u9806\u306E\u5B89\u5B9A\u4E26\u3079\u66FF\
+  \u3048"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・通常の置換は $0$ 始まり。算術述語 API では明記された値開始番号に従う。区間は半開区間。操作規則を以下から選ぶ。
@@ -166,7 +167,7 @@ int main() {
 
 <a id="sum-run-counts-over-index-permutations"></a>
 
-## 全添字置換後の同値連続run数総和
+## 全添字置換における極大同値連続区間数の総和
 
 重複を許す整数列Aが与えられる。N!通りの添字置換を区別し、並べ替えた列の極大同値runの個数を全置換で合計する。
 
@@ -176,7 +177,7 @@ run数はNから等しい隣接辺数を引いた値。各値の頻度fにつき
 
 <a id="dynamic-gcd-restricted-permutation-inversion-sum"></a>
 
-## 最大公約数指定を追加した全置換の転倒数総和
+## gcd(P[i]+1,N) の指定を追加する全順列の転倒数総和
 
 初期未指定の各位置に、後から一度ずつ $\gcd(P_i+1,N)=g$ を指定する。条件を満たすすべての置換について転倒数の総和を各更新後に求める。
 

@@ -210,7 +210,8 @@ data:
   - verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
 documentation_of: fast/linear-algebra/CongruenceSystem.hpp
 layout: document
-title: "\u4EFB\u610F\u6CD5\u306E\u9023\u7ACB\u4E00\u6B21\u5408\u540C\u5F0F"
+title: "\u5408\u6210\u6570\u3092\u542B\u3080\u4EFB\u610F\u6CD5\u306E\u9023\u7ACB\u4E00\
+  \u6B21\u5408\u540C\u5F0F\u30FB\u89E3\u6570"
 ---
 
 整数行列 `A` を固定し、`A*x ≡ b (mod M)` を複数の右辺について解く。

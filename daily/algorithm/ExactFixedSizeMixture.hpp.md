@@ -82,9 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactFixedSizeMixture.hpp
 layout: document
-title: "\u6307\u5B9A\u500B\u6570\u306E\u98DF\u5869\u6C34\u3092\u6DF7\u305C\u3001\u6FC3\
-  \u5EA6\u304C\u6700\u5927\u306B\u306A\u308B\u9078\u629E\u3092\u53B3\u5BC6\u306B\u6C42\
-  \u3081\u308B"
+title: "K \u8981\u7D20\u306E\u9078\u629E\u306B\u3088\u308B\u91CD\u307F\u4ED8\u304D\
+  \u5E73\u5747\u306E\u6700\u5927\u5316"
 ---
 
 容器ごとに正の重量と 0～100 の整数パーセント濃度がある。ちょうど $K$ 個を選んで全量を混ぜる。 質量加重濃度を最大にする容器と、その百分率を既約分数で返す。

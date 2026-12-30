@@ -82,7 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/graph/MinimumFeedbackArcSet.hpp
 layout: document
-title: "\u6700\u5C0F\u8CBB\u7528\u306E\u6709\u5411\u9589\u8DEF\u89E3\u6D88"
+title: "\u6709\u5411\u30B0\u30E9\u30D5\u3092\u975E\u5DE1\u56DE\u306B\u3059\u308B\u6700\
+  \u5C0F\u91CD\u307F\u8FBA\u96C6\u5408"
 ---
 
 非負の削除費用が付いた有向グラフに対し、残りを有向非巡回にする削除辺集合の最小費用と、そのときのトポロジカル順序を求める。

@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/data-structure/DynamicSubarrayBudget.hpp
-    title: "\u70B9\u66F4\u65B0\u3064\u304D\u306E\u4E88\u7B97\u5185\u90E8\u5206\u533A\
-      \u9593"
+    title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u30FB\u533A\u9593\u548C\u304C\u4E0A\u9650\
+      \u4EE5\u4E0B\u306E\u9023\u7D9A\u533A\u9593\u306E\u500B\u6570\u3068\u6700\u9577\
+      \u9577"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

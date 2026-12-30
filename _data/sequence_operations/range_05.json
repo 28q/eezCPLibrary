@@ -2,7 +2,7 @@
   {
     "id": "priced-interval-toggles",
     "family": "range",
-    "title": "価格付きの指定区間だけを反転する",
+    "title": "費用付き指定区間のビット反転による最小変換費用",
     "problem": "指定された価格付き区間を選んで二値列を反転し、目標へ合わせる。",
     "result": "最小費用と、実際に反転する元の区間 ID。",
     "path": "daily/algorithm/PricedIntervalToggles.hpp",
@@ -16,8 +16,8 @@
   {
     "id": "stocked-priced-interval-steps",
     "family": "range",
-    "title": "在庫と価格のある区間 ±1 操作を購入する",
-    "problem": "各道具の区間、固定方向、在庫、単価が与えられる。区間への単位加減算で指定列にする。",
+    "title": "使用回数上限と費用付き指定区間 ±1 の最小変換費用",
+    "problem": "各操作について区間、+1 または −1 の方向、使用回数上限、費用が与えられる。区間の全値への単位加減算で目標列を作る最小費用を求める。",
     "result": "最小費用と道具別の使用回数。",
     "path": "daily/algorithm/StockedPricedIntervalSteps.hpp",
     "aliases": [
@@ -33,7 +33,7 @@
   {
     "id": "monotone-point-erasure",
     "family": "range",
-    "title": "両隣の間にある値だけを列から消す",
+    "title": "両隣の値の間にある要素の削除による列変換",
     "problem": "両隣の値で挟まれた内部の点だけを取り除き、元の順序を保ちながら目標列にする。",
     "result": "消す元添字の合法な順番。",
     "path": "daily/algorithm/MonotonePointErasure.hpp",
@@ -47,8 +47,8 @@
   {
     "id": "lower-neighbor-erasure",
     "family": "range",
-    "title": "値が一つ小さい隣の助けで一点を消す",
-    "problem": "値 x−1 の隣人が生き残っている時だけ x を消し、指定された列を残す。",
+    "title": "値 x−1 が隣接している要素 x の削除による列変換",
+    "problem": "現在隣接している値のどちらかが x−1 のときに限り x の位置を削除できる。目標列を残せるか判定する。",
     "result": "各削除位置と実行時に隣接している donor の元添字。",
     "path": "daily/algorithm/LowerNeighborErasure.hpp",
     "aliases": [
@@ -76,7 +76,7 @@
   {
     "id": "dyadic-literal-repaint",
     "family": "range",
-    "title": "二分区間を任意色で塗り直す最小費用",
+    "title": "完全二分木の節点区間への一括代入による最小変換費用",
     "problem": "完全二分木の節点に対応する区間を任意色で塗りつぶし、指定の配色へ変える。",
     "result": "最安の費用・節点・塗る色。",
     "path": "daily/algorithm/DyadicLiteralRepaint.hpp",
@@ -90,7 +90,7 @@
   {
     "id": "swap-unit-value-alignment",
     "family": "range",
-    "title": "隣接交換と一点の ±1 を組み合わせる",
+    "title": "隣接交換と一点の単位増減を用いる最小変換費用",
     "problem": "隣接交換と各要素の単位増減に別々の費用があるとき、元列を目標列にする。",
     "result": "最小費用と、目標の各位置に運ぶ元要素 ID。",
     "path": "daily/algorithm/SwapUnitValueAlignment.hpp",
@@ -104,7 +104,7 @@
   {
     "id": "threshold-window-activation",
     "family": "range",
-    "title": "点灯数が閾値以上の窓を全点灯する",
+    "title": "1の個数が閾値以上の固定長区間への一括代入1による列変換",
     "problem": "長さ K の窓に T 個以上の 1 があれば全て 1 にできる。指定された二値列へ到達する手順を求める。",
     "result": "合法な窓の始点列。最短手数の保証なし。",
     "path": "daily/algorithm/ThresholdWindowActivation.hpp",
@@ -132,8 +132,8 @@
   {
     "id": "balloon-erasure-survivors",
     "family": "range",
-    "title": "残す列を指定して風船削除の報酬を最大化する",
-    "problem": "一点を消した時点の左隣・自分・右隣の積が得点となる。指定の値列を残す範囲で最大得点を求める。",
+    "title": "削除要素とその両隣の積の報酬の最大化（残存列指定）",
+    "problem": "一点を削除する時点で残存する左右隣の値と自身の値の積を得る。指定した値列を残し、その総得点を最大化する。",
     "result": "最大報酬と削除する元添字の順序。",
     "path": "daily/algorithm/BalloonErasureSurvivors.hpp",
     "aliases": [

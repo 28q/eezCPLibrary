@@ -2,7 +2,7 @@
   {
     "id": "falling-horizontal-bars",
     "family": "grid",
-    "title": "同時に落下する横棒の停止行",
+    "title": "互いに重ならない水平区間の垂直移動後の停止座標",
     "problem": "長方形の盤に重ならない横棒を置き、他の棒や床に支えられるまで全てを下へ落とす。すべてが停止したときの各棒の行番号を求める。",
     "result": "入力順の停止行。",
     "path": "daily/algorithm/FallingHorizontalBars.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "dual-axis-label-placement",
     "family": "grid",
-    "title": "上下と左右の順序制約を満たすラベルの座標を作る",
+    "title": "行・列それぞれの半順序を満たす添字の配置",
     "problem": "相異なる N ラベルを N 行 N 列に、一行一列につき一つずつ配置する。上下関係・左右関係として指定された厳密な先行制約をすべて満たす座標を求める。",
     "result": "各ラベルの座標。矛盾時は nullopt。",
     "path": "daily/algorithm/DualAxisLabelPlacement.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "right-down-jump-visits",
     "family": "grid",
-    "title": "各床の跳躍上限で右下まで訪問する最少セル数",
+    "title": "セル値以下の右・下方向移動による最少訪問セル数",
     "problem": "非負整数の盤で各セルからその値以下の正の距離だけ右または下へ跳べる。左上から右下へ着くまでの最少訪問数を求める。",
     "result": "両端を含む最少訪問セル数。到達不能なら −1。",
     "path": "daily/algorithm/RightDownJumpVisits.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "lateral-cost-row-selection",
     "family": "grid",
-    "title": "行ごとに一つの値を取り横移動の費用を引く",
+    "title": "連続行の選択列間の絶対差費用付き行別選択DP",
     "problem": "整数の得点表から各行ちょうど一セルを選ぶ。次行に移るとき、列の違いの絶対値と指定された単価の積だけ費用を払う。合計得点から費用を引いた最大値を求める。",
     "result": "費用を差し引いた最適な得点。",
     "path": "daily/algorithm/LateralCostRowSelection.hpp",
@@ -93,9 +93,9 @@
   {
     "id": "dungeon-initial-health",
     "family": "grid",
-    "title": "単調な経路で体力を常に正に保つ最小初期値",
-    "problem": "各マスに体力増減がある盤で、左上と右下を含む右・下移動経路のすべての時点で体力を正に保つ。必要な最小初期体力を求める。",
-    "result": "入場前に必要な正の最小体力。",
+    "title": "単調路上の累積和を常に正にする最小初期値",
+    "problem": "各セルに符号付き整数がある。左上から右下へ右・下の単調路を選択し、初期値に経路上の値を順に加えた値を常に正にする。",
+    "result": "必要な最小正整数初期値を求める。",
     "path": "daily/algorithm/DungeonInitialHealth.hpp",
     "aliases": [
       "LeetCode 174",

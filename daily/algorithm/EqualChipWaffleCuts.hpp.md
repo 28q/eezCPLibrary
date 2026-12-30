@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualChipWaffleCuts.hpp
 layout: document
-title: "\u5168\u3066\u306E\u9577\u65B9\u5F62\u306B\u540C\u3058\u500B\u6570\u306E\u30C1\
-  \u30C3\u30D7\u304C\u5165\u308B\u683C\u5B50\u5207\u65AD"
+title: "\u5168\u5206\u5272\u77E9\u5F62\u306E\u4E8C\u50241\u30BB\u30EB\u6570\u3092\u7B49\
+  \u3057\u304F\u3059\u308B\u683C\u5B50\u5207\u65AD"
 ---
 
 二値盤を $R$ 個の水平帯と $C$ 個の垂直帯に切り、$RC$ 個全ての非空長方形に等しい黒マス数を含められるかを判定する。

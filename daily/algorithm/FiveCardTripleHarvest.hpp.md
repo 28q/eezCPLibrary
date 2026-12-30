@@ -61,11 +61,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FiveCardTripleHarvest.hpp
 layout: document
-title: "\u5148\u982D\u4E94\u679A\u304B\u3089\u4E09\u679A\u3092\u6368\u3066\u3066\u540C\
-  \u5024\u306E\u4E09\u679A\u7D44\u3092\u6700\u591A\u306B\u3059\u308B"
+title: "\u5148\u982D5\u9805\u304B\u30893\u9805\u3092\u524A\u9664\u3057\u3066\u540C\
+  \u50243\u9805\u7D44\u306E\u500B\u6570\u3092\u6700\u5927\u5316"
 ---
 
-長さ $3N$ の整数列の先頭5枚から任意の3枚を捨て、3値が同じなら1点を得る。最後の3枚の得点も含む最大値を求める。
+長さ3Nの整数列に対して、先頭5項から任意の3項を削除する。削除3項がすべて同じ値なら1点を得る。最後の3項の得点も含め、得点を最大化する。
 
 ## API
 

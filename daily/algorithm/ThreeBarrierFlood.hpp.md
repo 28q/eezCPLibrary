@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeBarrierFlood.hpp
 layout: document
-title: "3\u500B\u306E\u58C1\u3067\u683C\u5B50\u306E\u6C34\u306E\u5E83\u304C\u308A\u3092\
-  \u906E\u308A\u6B8B\u308B\u7A7A\u5730\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E09\u9802\u70B9\u524A\u9664\u3067\u591A\u59CB\u70B9\u304B\u3089\u672A\u5230\
+  \u9054\u3068\u306A\u308B\u683C\u5B50\u30BB\u30EB\u6570\u6700\u5927\u5316"
 ---
 
 8×8以下の盤に壁・空地・水源を与える。空地をちょうど3個壁に変えた後、水が辺を共有する全空地へ広がる。濡れずに残る空地数を最大化する。

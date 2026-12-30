@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualXorTreeCutBudget.hpp
 layout: document
-title: "\u6210\u5206\u306E XOR \u304C\u7B49\u3057\u304F\u306A\u308B\u9053\u8DEF\u5207\
-  \u65AD"
+title: "\u5207\u65AD\u672C\u6570\u4E0A\u9650\u4ED8\u304D\u6728\u5206\u5272\u3067\u6210\
+  \u5206 XOR \u3092\u3059\u3079\u3066\u4E00\u81F4\u3055\u305B\u308B\u5224\u5B9A"
 ---
 
 ## 問題

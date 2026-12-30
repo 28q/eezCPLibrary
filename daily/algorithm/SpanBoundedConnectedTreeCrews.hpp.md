@@ -77,8 +77,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SpanBoundedConnectedTreeCrews.hpp
 layout: document
-title: "\u6A19\u9AD8\u5DEE\u3092\u5236\u9650\u3057\u305F\u9023\u7D50\u62C5\u5F53\u533A\
-  \u57DF\u306E\u6570"
+title: "\u9802\u70B9\u91CD\u307F\u306E\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\
+  \u5DEE\u304C D \u4EE5\u4E0B\u306E\u6728\u306E\u9023\u7D50\u90E8\u5206\u96C6\u5408\
+  \u6570"
 ---
 
 ## 問題

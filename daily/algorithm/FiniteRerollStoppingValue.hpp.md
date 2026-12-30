@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FiniteRerollStoppingValue.hpp
 layout: document
-title: "\u6B8B\u308A\u306E\u632F\u308A\u76F4\u3057\u3092\u5931\u3046\u4EE3\u308F\u308A\
-  \u306B\u51FA\u76EE\u3092\u78BA\u5B9A\u3067\u304D\u308B\u30B2\u30FC\u30E0\u306E\u6700\
-  \u9069\u671F\u5F85\u5F97\u70B9\u3092\u6C42\u3081\u308B"
+title: "\u56DE\u6570\u5236\u9650\u4ED8\u304D\u4E00\u69D8\u5206\u5E03\u306E\u6700\u9069\
+  \u505C\u6B62\u671F\u5F85\u5024"
 ---
 
 同じ確率で選ばれる面得点の列と、ダイスを振れる最大回数がある。各回の出目を見て確定するか、捨ててもう一度振るか選ぶ。最後の出目は確定させる。 最適な停止方針の期待得点と、残り回数ごとの継続価値を返す。

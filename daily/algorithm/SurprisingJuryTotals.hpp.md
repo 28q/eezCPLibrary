@@ -58,9 +58,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SurprisingJuryTotals.hpp
 layout: document
-title: "\u4F8B\u5916\u7684\u306A\u70B9\u5DEE\u306E\u4EBA\u6570\u3092\u3061\u3087\u3046\
-  \u3069\u6307\u5B9A\u3057\u3001\u6700\u9AD8\u70B9\u306E\u57FA\u6E96\u3092\u6E80\u305F\
-  \u3059\u4EBA\u6570\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E09\u5024\u306E\u548C\u3068\u6700\u5927\u5024\u2212\u6700\u5C0F\u5024\u306E\
+  \u5236\u7D04\u4E0B\u3067\u6700\u5927\u5024\u95BE\u5024\u3092\u6E80\u305F\u3059\u7D44\
+  \u6570\u6700\u5927\u5316"
 ---
 
 各人に三つの整数点（0から10）が付き、合計だけが与えられる。点差は最大2で、最大と最小の差が2の人をちょうど $S$ 人とする。 三点中の最高点が基準 $P$ 以上になる人数の最大値を返す。

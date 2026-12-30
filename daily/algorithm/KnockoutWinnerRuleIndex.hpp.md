@@ -57,11 +57,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/KnockoutWinnerRuleIndex.hpp
 layout: document
-title: "\u52DD\u8005\u6761\u4EF6\u3092\u4E00\u70B9\u5909\u66F4\u3059\u308B\u30C8\u30FC\
-  \u30CA\u30E1\u30F3\u30C8\u306E\u512A\u52DD\u53EF\u80FD\u4EBA\u6570"
+title: "\u5B8C\u5168\u4E8C\u5206\u6728\u306E min/max/\u672A\u6307\u5B9A\u9078\u629E\
+  \u306E\u4E00\u70B9\u66F4\u65B0\u3068\u6839\u306E\u53EF\u80FD\u5024\u6570"
 ---
 
-番号順の選手による完全二分勝ち抜き表で、各試合の条件は小さい番号が勝つ・大きい番号が勝つ・未定のいずれかである。一点変更後の優勝可能人数を求める。
+完全二分木の葉に昇順の番号を割り当てる。各内部節点は左右の子の値の min・max・どちらでも可のいずれかとする。内部節点の条件を一点変更するたびに、根が取り得る値の個数を求める。
 
 ## API
 

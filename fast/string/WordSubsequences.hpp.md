@@ -222,8 +222,8 @@ data:
   - verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
 documentation_of: fast/string/WordSubsequences.hpp
 layout: document
-title: "\u30AA\u30FC\u30C8\u30DE\u30C8\u30F3\u4ED8\u304D\u90E8\u5206\u5217\u306E\u8F9E\
-  \u66F8\u9806\u7D22\u5F15"
+title: "DFA \u304C\u53D7\u7406\u3059\u308B\u7570\u306A\u308B\u90E8\u5206\u5217\u306E\
+  \u500B\u6570\u3068\u8F9E\u66F8\u9806\u9806\u4F4D"
 ---
 
 固定した整数列の各接尾区間で、決定性オートマトンが受理する**異なる非空の部分列の値列**を索引化する。位置の選び方の個数ではない。辞書順は整数の昇順で、狭義の接頭辞はそれを延ばした列より前。

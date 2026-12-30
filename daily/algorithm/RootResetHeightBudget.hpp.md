@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RootResetHeightBudget.hpp
 layout: document
-title: "\u6839\u3078\u306E\u4ED8\u3051\u66FF\u3048\u4E88\u7B97\u5185\u3067\u6728\u306E\
-  \u9AD8\u3055\u3092\u6700\u5C0F\u5316"
+title: "\u89AA\u3092\u6839\u306B\u5909\u66F4\u3059\u308B\u56DE\u6570\u5236\u9650\u4ED8\
+  \u304D\u6728\u306E\u9AD8\u3055\u6700\u5C0F\u5316"
 ---
 
 ## 問題

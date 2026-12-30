@@ -68,8 +68,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LinearPromotionSavings.hpp
 layout: document
-title: "\u8CC3\u91D1\u4E0A\u6607\u306E\u7814\u4FEE\u3092\u306F\u3055\u307F\u76EE\u6A19\
-  \u984D\u3078\u306E\u65E5\u6570\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u6642\u523B\u3054\u3068\u306E\u5897\u52A0\u91CF\u3092\u6709\u6599\u3067\u5909\
+  \u66F4\u3057\u3066\u76EE\u6A19\u5024\u306B\u5230\u9054\u3059\u308B\u6700\u5C0F\u56DE\
+  \u6570"
 ---
 
 初期資金零から各日、現在の等級の賃金を得るか、費用を払って次の等級へ昇る。賃金が非減少の列で、目標額を貯める最少日数を求める。

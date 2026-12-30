@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LiveLimitOrderBook.hpp
 layout: document
-title: "\u6700\u826F\u306E\u53CD\u5BFE\u6C17\u914D\u304B\u3089\u58F2\u8CB7\u6CE8\u6587\
-  \u3092\u7D04\u5B9A\u3055\u305B\u308B"
+title: "\u6307\u5024\u3068\u6570\u91CF\u306E\u5236\u7D04\u4ED8\u304D\u52D5\u7684\u6CE8\
+  \u6587\u30DE\u30C3\u30C1\u30F3\u30B0"
 ---
 
 売り・買い・指値・数量を持つ注文が一つずつ到着する。買いは指値以下の最安売り、売りは指値以上の最高買いと、双方の残量の小さい方だけ約定する。 各注文の成立数量、残りの注文総量と最良気配を求める。

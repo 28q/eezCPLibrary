@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LimitedVertexDisjointPrizePaths.hpp
 layout: document
-title: "\u91CD\u8907\u3057\u306A\u3044\u9AD8\u3005 K \u672C\u306E\u6728\u4E0A\u884C\
-  \u7A0B\u3067\u56DE\u53CE\u3059\u308B\u99C5\u4FA1\u5024"
+title: "\u4E92\u3044\u306B\u7D20\u306A\u9AD8\u3005 K \u6728\u30D1\u30B9\u306E\u6700\
+  \u5927\u91CD\u307F\u548C"
 ---
 
 ## 問題

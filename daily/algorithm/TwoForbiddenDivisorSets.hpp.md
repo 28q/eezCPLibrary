@@ -50,8 +50,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoForbiddenDivisorSets.hpp
 layout: document
-title: "\u500D\u6570\u3092\u907F\u3051\u308B 2 \u888B\u3092\u91CD\u8907\u306A\u3057\
-  \u3067\u4F5C\u308B"
+title: "\u6307\u5B9A\u500D\u6570\u3092\u9664\u3044\u305F\u4E92\u3044\u306B\u91CD\u306A\
+  \u3089\u306A\u3044\u4E8C\u96C6\u5408\u306E\u6700\u5927\u8981\u7D20\u306E\u6700\u5C0F\
+  \u5316"
 ---
 
 正整数を 2 袋に必要個数ずつ入れる。第 1 袋では $a$ の倍数、第 2 袋では $b$ の倍数を禁じ、同じ数は全体で 1 回まで。 使用する整数の最大値の最小を求める。

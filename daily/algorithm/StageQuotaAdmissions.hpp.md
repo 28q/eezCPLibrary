@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StageQuotaAdmissions.hpp
 layout: document
-title: "\u672A\u9078\u629C\u8005\u3092\u6BB5\u968E\u3054\u3068\u306E\u5F97\u70B9\u9806\
-  \u3068\u5B9A\u54E1\u3067\u63A1\u7528\u3059\u308B"
+title: "\u8907\u6570\u306E\u8A55\u4FA1\u5217\u3068\u500B\u6570\u4E0A\u9650\u306B\u3088\
+  \u308B\u6BB5\u968E\u7684\u306A\u8981\u7D20\u9078\u629E"
 ---
 
 同じ候補者集合に対して複数段階の得点と定員が与えられる。段階順に、まだ採用されていない人を得点降順・同点なら元番号順で採る。 各候補の採用段階と段階別の採用順を返す。

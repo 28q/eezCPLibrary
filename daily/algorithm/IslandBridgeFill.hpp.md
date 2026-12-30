@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IslandBridgeFill.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u5CF6\u3092\u6700\u77ED\u306E\u57CB\u7ACB\u3066\u6A4B\u3067\
-  \u3064\u306A\u3050"
+title: "\u4E8C\u3064\u306E\u56DB\u9023\u7D50\u6210\u5206\u9593\u3092\u9023\u7D50\u3059\
+  \u308B\u6700\u5C110\u21921\u5909\u66F4"
 ---
 
 陸地がちょうど二つの四連結成分を作る二値盤面に対し、海をできるだけ少なく陸に変えて二島を連結にする。

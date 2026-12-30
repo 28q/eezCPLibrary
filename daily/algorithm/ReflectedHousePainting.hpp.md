@@ -64,11 +64,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReflectedHousePainting.hpp
 layout: document
-title: "\u5DE6\u53F3\u5BFE\u79F0\u306E\u5BFE\u3082\u7570\u8272\u306B\u306A\u308B\u3088\
-  \u3046\u4E09\u8272\u3067\u5BB6\u3092\u5857\u308B"
+title: "\u96A3\u63A5\u4F4D\u7F6E\u3068\u5DE6\u53F3\u5BFE\u79F0\u4F4D\u7F6E\u304C\u7570\
+  \u8272\u306B\u306A\u308B3\u5F69\u8272\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
-偶数個の家に 3 色の塗装費用が与えられる。隣接する家同士と、左右対称の家同士が異色になる塗り方の最小費用を求める。
+偶数長の列の各位置に3色の費用が与えられる。隣接位置および左右対称位置の両端を異色にする最小彩色費用を求める。
 
 ## API
 

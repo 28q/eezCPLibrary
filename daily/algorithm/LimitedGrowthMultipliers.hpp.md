@@ -50,8 +50,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LimitedGrowthMultipliers.hpp
 layout: document
-title: "\u4E09\u3064\u306E\u5897\u5E45\u85AC\u3092\u4F7F\u3044\u5438\u53CE\u3067\u304D\
-  \u308B\u7C92\u6570\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u73FE\u5728\u5024\u672A\u6E80\u306E\u8981\u7D20\u306E\u5438\u53CE\u3068\u56DE\
+  \u6570\u5236\u9650\u4ED8\u304D\u500D\u5897\u306B\u3088\u308B\u6700\u5927\u9078\u629E\
+  \u6570"
 ---
 
 自分より厳密に小さい強さ $x$ の粒は吸収でき、強さが $\lfloor x/2\rfloor$ 増える。途中で強さを 2 倍にする薬を二つ、3 倍にする薬を一つ、それぞれ高々一度使える。 初期の強さから吸収可能な最大個数を求める。

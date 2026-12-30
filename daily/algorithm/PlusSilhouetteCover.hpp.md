@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PlusSilhouetteCover.hpp
 layout: document
-title: "\u8155\u306E\u3042\u308B\u5341\u5B57\u306E\u548C\u96C6\u5408\u3068\u3057\u3066\
-  \u5370\u306E\u96C6\u5408\u3092\u518D\u73FE\u3059\u308B"
+title: "\u4E8C\u5024\u30BB\u30EB\u96C6\u5408\u3092\u5341\u5B57\u5F62\u306E\u548C\u96C6\
+  \u5408\u3067\u8868\u3059\u69CB\u6210"
 ---
 
 二値盤に対して上下左右の腕が同じ正の長さの十字を何枚でも重ね、1のセル集合をちょうど再現できるかを求める。可能なら配置を返す。

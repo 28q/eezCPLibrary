@@ -48,8 +48,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ToroidalTurningAnt.hpp
 layout: document
-title: "\u30C8\u30FC\u30E9\u30B9\u76E4\u3067\u8272\u3092\u53CD\u8EE2\u3057\u306A\u304C\
-  \u3089\u66F2\u304C\u308B\u30A2\u30EA\u3092\u9032\u3081\u308B"
+title: "\u30C8\u30FC\u30E9\u30B9\u4E8C\u5024\u683C\u5B50\u306E\u53CD\u8EE2\u30FB\u5024\
+  \u306B\u5FDC\u3058\u305F\u65CB\u56DE\u30FB\u79FB\u52D5\u306E\u53CD\u5FA9\uFF08Langton\
+  \ \u306E\u30A2\u30EA\uFF09"
 ---
 
 二値盤の指定位置・向きから始め、白なら右折、黒なら左折し、そのセルを反転して一歩進む。端から反対側へ回るとき、指定手数後の盤・位置・向きを求める。

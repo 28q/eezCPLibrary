@@ -3,32 +3,34 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/AlternatingJumpTollProfile.hpp
-    title: "\u521D\u624B\u5225\u306E\u4EA4\u4E92\u5F80\u5FA9\u30B8\u30E3\u30F3\u30D7\
-      \u306E\u901A\u884C\u6599"
+    title: "\u4EA4\u4E92\u306B\u524D\u9032\u30FB\u5F8C\u9000\u3059\u308B\u30AA\u30D5\
+      \u30BB\u30C3\u30C8\u9077\u79FB\u306E\u521D\u671F\u79FB\u52D5\u5E45\u5225\u7D2F\
+      \u7A4D\u8CBB\u7528"
   - icon: ':warning:'
     path: daily/algorithm/EqualThirdsTreeCuts.hpp
-    title: "\u7B26\u53F7\u4ED8\u304D\u8377\u91CD\u6728\u3092\u7B49\u91CD\u307F\u306E\
-      \u4E09\u6210\u5206\u3078\u5206\u5272"
+    title: "\u7B26\u53F7\u4ED8\u304D\u9802\u70B9\u91CD\u307F\u306E\u6728\u3092\u7B49\
+      \u91CD\u307F\u4E09\u6210\u5206\u3078\u5207\u65AD\u3059\u308B\u4E8C\u8FBA"
   - icon: ':warning:'
     path: daily/algorithm/EvenDegreeTreeErasure.hpp
     title: "\u73FE\u5728\u6B21\u6570\u304C\u5076\u6570\u306E\u9802\u70B9\u3060\u3051\
       \u3092\u6D88\u3059\u5168\u524A\u9664\u9806"
   - icon: ':warning:'
     path: daily/algorithm/MeetingHubFlightWindow.hpp
-    title: "\u5168\u90FD\u5E02\u5F80\u5FA9\u4FBF\u306B\u5171\u901A\u3059\u308B\u4F1A\
-      \u671F\u306E\u6700\u5C0F\u904B\u8CC3"
+    title: "\u5168\u9802\u70B9\u304B\u3089\u540C\u4E00\u9802\u70B9\u3078\u306E\u5F80\
+      \u5FA9\u6642\u523B\u4ED8\u304D\u8FBA\u306E\u5171\u901A\u6EDE\u5728\u671F\u9593\
+      \u6700\u5C0F\u8CBB\u7528"
   - icon: ':warning:'
     path: daily/algorithm/PrescribedHeightDiameterTree.hpp
     title: "\u6307\u5B9A\u306E\u9AD8\u3055\u3068\u76F4\u5F84\u3092\u6301\u3064\u6728\
       \u306E\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/ProperIntervalCrossingTree.hpp
-    title: "\u533A\u9593\u306E\u4EA4\u5DEE\u3060\u3051\u3092\u8FBA\u3068\u3059\u308B\
-      \u30B0\u30E9\u30D5\u306E\u6728\u5224\u5B9A"
+    title: "\u533A\u9593\u306E\u975E\u5305\u542B\u4EA4\u5DEE\u3092\u8FBA\u3068\u3059\
+      \u308B\u30B0\u30E9\u30D5\u306E\u6728\u5224\u5B9A"
   - icon: ':warning:'
     path: daily/algorithm/RootPathOneOmissionGcd.hpp
-    title: "\u4E00\u99C5\u307E\u3067\u9664\u3044\u305F\u6839\u9053\u306E\u6700\u5927\
-      \u516C\u7D04\u6570"
+    title: "\u6839\u30D1\u30B9\u304B\u3089\u9AD8\u3005\u4E00\u9802\u70B9\u3092\u9664\
+      \u304F GCD \u306E\u6700\u5927\u5024"
   - icon: ':warning:'
     path: daily/algorithm/SubtreeMostFrequentLabelSums.hpp
     title: "\u5404\u90E8\u5206\u6728\u306E\u6700\u591A\u51FA\u73FE\u30E9\u30D9\u30EB\
@@ -39,8 +41,9 @@ data:
       \u5C0F\u5024\u306E\u5DEE\u306E\u7DCF\u548C"
   - icon: ':warning:'
     path: daily/algorithm/UniqueMstUnitFareRaises.hpp
-    title: "\u6700\u5C0F\u5168\u57DF\u6728\u306E\u91CD\u307F\u3092\u4FDD\u3064\u4E00\
-      \u610F\u5316\u5024\u4E0A\u3052"
+    title: "\u6700\u5C0F\u5168\u57DF\u6728\u306E\u7DCF\u91CD\u307F\u3092\u5909\u3048\
+      \u306A\u3044\u4E00\u610F\u5316\u306E\u305F\u3081\u306E\u6700\u5C11\u8FBA\u91CD\
+      \u307F\u5897\u52A0"
   - icon: ':warning:'
     path: daily/algorithm/detail/TransportTree.hpp
     title: daily/algorithm/detail/TransportTree.hpp

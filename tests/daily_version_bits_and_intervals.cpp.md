@@ -19,8 +19,8 @@ data:
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   - icon: ':warning:'
     path: daily/data-structure/MaxSubarrayTree.hpp
-    title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
-      \u90E8\u5206\u5217\u548C"
+    title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u30FB\u533A\u9593\u6700\u5927\uFF0F\
+      \u6700\u5C0F\u9023\u7D9A\u90E8\u5206\u914D\u5217\u548C"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/PersistentLiChao.hpp
     title: "\u904E\u53BB\u306E\u7248\u304B\u3089\u5206\u5C90\u3067\u304D\u308B\u76F4\

@@ -275,15 +275,15 @@ data:
   verifiedWith: []
 documentation_of: daily/tree/DynamicTreeTransport.hpp
 layout: document
-title: "\u4F9B\u7D66\u91CF\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\u6700\u5C0F\
-  \u8F38\u9001\u8CBB (DynamicTreeTransport)"
+title: "\u9802\u70B9\u4F9B\u7D66\u91CF\u306E\u66F4\u65B0\u4ED8\u304D\u6728\u306E\u6700\
+  \u5C0F\u8CBB\u7528\u30D5\u30ED\u30FC"
 ---
 
 非負の輸送単価を持つ木と、総和が 0 の符号付き頂点供給量が与えられる。二頂点の供給量を反対向きに同量更新しながら、需給を満たす最小輸送費を求める。
 
 ## 問題例
 
-複数の倉庫と配送先が木状の道路でつながる。需要や供給の移し替えのたびに、道路ごとの正味輸送量と全体の最小輸送費を求める。
+総和が 0 の符号付き頂点供給量を持つ木で、二頂点の供給量を反対方向に同量更新し、辺フローと全体の最小費用を求める。
 
 ## API
 

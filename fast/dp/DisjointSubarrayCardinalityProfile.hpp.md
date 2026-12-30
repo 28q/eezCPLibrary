@@ -138,8 +138,8 @@ data:
   verifiedWith: []
 documentation_of: fast/dp/DisjointSubarrayCardinalityProfile.hpp
 layout: document
-title: "\u4E92\u3044\u306B\u7D20\u306A\u90E8\u5206\u914D\u5217\u306E\u6700\u5927\u548C\
-  \uFF08\u500B\u6570\u3054\u3068\u306E\u5168\u89E3\uFF09"
+title: "\u4E92\u3044\u306B\u7D20\u306A\u90E8\u5206\u914D\u5217\u3092\u3061\u3087\u3046\
+  \u3069 k \u500B\u9078\u3076\u6700\u5927\u548C\uFF08\u5168 k\uFF09"
 ---
 
 ## 問題

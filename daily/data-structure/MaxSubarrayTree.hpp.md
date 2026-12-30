@@ -215,8 +215,8 @@ data:
   verifiedWith: []
 documentation_of: daily/data-structure/MaxSubarrayTree.hpp
 layout: document
-title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\u90E8\
-  \u5206\u5217\u548C"
+title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u30FB\u533A\u9593\u6700\u5927\uFF0F\u6700\
+  \u5C0F\u9023\u7D9A\u90E8\u5206\u914D\u5217\u548C"
 ---
 
 整数列への点代入・区間の符号反転が与えられる。各照会区間の非空な連続部分列で、和を最大・最小にする範囲を求める。

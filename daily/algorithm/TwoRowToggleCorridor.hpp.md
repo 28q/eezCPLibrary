@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoRowToggleCorridor.hpp
 layout: document
-title: "\u4E8C\u6BB5\u306E\u8FF7\u8DEF\u306E\u958B\u9589\u5F8C\u306B\u5BFE\u89D2\u306E\
-  \u7AEF\u70B9\u304C\u3064\u306A\u304C\u308B\u304B"
+title: "2\xD7W \u306E\u4E8C\u5024\u683C\u5B50\u306E\u30BB\u30EB\u53CD\u8EE2\u3068\u5BFE\
+  \u89D2\u7AEF\u70B9\u9593\u9023\u7D50\u6027"
 ---
 
 幅 W の二段通路の各マスを順に閉鎖・開放する。各変更後、左上から右下まで四近傍で通り抜けられるかを判定する。

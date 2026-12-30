@@ -299,15 +299,15 @@ data:
   verifiedWith: []
 documentation_of: daily/string/FixedWordBuildAndRewrite.hpp
 layout: document
-title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\u5FA9\
-  \u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
+title: "\u5168\u6587\u8907\u88FD\u30FB\u6587\u5B57\u4E00\u6589\u5897\u52A0\u30FB\u524A\
+  \u9664\u30ED\u30B0\u5FA9\u5143"
 ---
 
 各節は独立した固定操作。$N=\lvert P\rvert, M=\lvert Q\rvert$。関数は名前空間 `eez::daily` にある。
 
 <a id="alphabet-subset-raise"></a>
 
-## 同じ記号の一部をまとめて昇格する
+## 同字の任意個をより大きい共通文字にする最小変換回数
 
 バイト列 $P,Q$ に対して、値が $a$ の位置を任意個選び、一斉に $b>a$ にする操作の最少回数と手順を求める。
 
@@ -317,7 +317,7 @@ title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0
 
 <a id="scheduled-one-shot-letter-shift"></a>
 
-## 時刻に応じて未使用の 1 文字だけ進める
+## 時刻 t に未使用位置を t だけ巡回シフトする最短完了時刻
 
 英小文字列 $P,Q$ に対して、時刻 $t=1,2,\ldots$ に未使用の 1 位置を $t$ 文字だけ巡回昇格できる。操作を飛ばしてもよい。$Q$ への最早完了時刻を達成する割当を求める。
 

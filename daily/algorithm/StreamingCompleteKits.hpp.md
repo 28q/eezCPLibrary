@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StreamingCompleteKits.hpp
 layout: document
-title: "\u5FC5\u8981\u6570\u304C\u7A2E\u985E\u3054\u3068\u306B\u6C7A\u307E\u3063\u305F\
-  \u30AD\u30C3\u30C8\u3092\u3001\u5165\u8377\u306E\u305F\u3073\u306B\u5B8C\u6210\u3055\
-  \u305B\u308B"
+title: "\u52D5\u7684\u30E9\u30D9\u30EB\u983B\u5EA6\u304B\u3089\u5FC5\u8981\u983B\u5EA6\
+  \u30D9\u30AF\u30C8\u30EB\u306E\u30B3\u30D4\u30FC\u3092\u6700\u5927\u62BD\u51FA"
 ---
 
 各種類の必要個数と、一点ずつ入荷する種類列が与えられる。全部の種類がそろうと即座に一組を作り、使わなかった在庫を繰り越す。 各入荷直後までに完成したキットの累積個数を返す。

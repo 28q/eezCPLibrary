@@ -7,11 +7,12 @@ data:
       \u30B8"
   - icon: ':warning:'
     path: daily/algorithm/OfflineDominance3D.hpp
-    title: "3\u6B21\u5143\u306E\u7D2F\u7A4D\u91CD\u307F"
+    title: "3\u6B21\u5143\u7D2F\u7A4D\u91CD\u307F\uFF08\u76F4\u4EA4\u512A\u8D8A\u30AF\
+      \u30A8\u30EA\uFF09"
   - icon: ':warning:'
     path: daily/algorithm/ParallelBinarySearch.hpp
-    title: "\u8907\u6570\u306E\u5358\u8ABF\u6761\u4EF6\u304C\u521D\u3081\u3066\u771F\
-      \u306B\u306A\u308B\u6642\u523B"
+    title: "\u4E26\u5217\u4E8C\u5206\u63A2\u7D22\uFF08\u5404\u5358\u8ABF\u6761\u4EF6\
+      \u304C\u521D\u3081\u3066\u771F\u306B\u306A\u308B\u6642\u523B\uFF09"
   - icon: ':warning:'
     path: daily/optimization/MaskSetCover.hpp
     title: "\u5C0F\u3055\u306A\u5168\u4F53\u96C6\u5408\u306E\u6700\u5C0F\u8CBB\u7528\

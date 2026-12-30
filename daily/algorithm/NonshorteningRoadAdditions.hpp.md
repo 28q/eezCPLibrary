@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NonshorteningRoadAdditions.hpp
 layout: document
-title: "\u4E8C\u99C5\u9593\u306E\u6700\u77ED\u8DDD\u96E2\u3092\u7E2E\u3081\u306A\u3044\
-  \u8FFD\u52A0\u9053\u8DEF\u306E\u5019\u88DC\u6570"
+title: "\u6307\u5B9A\u9802\u70B9\u9593\u306E\u6700\u77ED\u8DDD\u96E2\u3092\u7E2E\u3081\
+  \u306A\u3044\u8FBA\u8FFD\u52A0\u6570"
 ---
 
 ## 問題

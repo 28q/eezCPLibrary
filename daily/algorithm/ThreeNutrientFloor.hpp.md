@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeNutrientFloor.hpp
 layout: document
-title: "\u4E88\u7B97\u5185\u306E\u98DF\u6750\u3067\u4E09\u7A2E\u985E\u306E\u6804\u990A\
-  \u306E\u6700\u4F4E\u91CF\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E88\u7B97\u5185\u306E\u9078\u629E\u3067\u4E09\u7A2E\u985E\u306E\u5C5E\u6027\
+  \u5225\u7DCF\u548C\u306E\u6700\u5C0F\u5024\u3092\u6700\u5927\u5316"
 ---
 
 各食材は価格と栄養の種類一つ、栄養量を持つ。一つの食材は高々一度だけ選べる。 予算を超えずに得られる三種類の合計摂取量の最小値を最大化する。

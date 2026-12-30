@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/tree/FactorForest.hpp
-    title: "\u52D5\u7684\u306A\u68EE\u306E\u56E0\u5B50 DP"
+    title: "\u52D5\u7684\u68EE\u4E0A\u306E\u5358\u9805\u30FB\u4E8C\u9805\u56E0\u5B50\
+      \ DP\uFF08\u72B6\u614B\u5272\u5F53\u3066\u306E\u96C6\u7D04\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

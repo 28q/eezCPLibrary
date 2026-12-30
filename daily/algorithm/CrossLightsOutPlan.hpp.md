@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CrossLightsOutPlan.hpp
 layout: document
-title: "\u4E0A\u4E0B\u5DE6\u53F3\u3068\u81EA\u8EAB\u306E\u540C\u6642\u53CD\u8EE2\u3092\
-  \u6700\u77ED\u3067\u89E3\u304F"
+title: "\u5341\u5B57\u8FD1\u508D\u306E\u540C\u6642 XOR \u306B\u3088\u308B\u4E8C\u5024\
+  \u884C\u5217\u5909\u63DB\u306E\u6700\u5C11\u56DE\u6570"
 ---
 
 二値盤面 $P,Q$ に対し、押したマスと上下左右の盤内の隣を反転して $P$ を $Q$ にする最小押下列を求める。壁・周回なし。

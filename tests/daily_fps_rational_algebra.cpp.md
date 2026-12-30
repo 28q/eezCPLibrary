@@ -6,8 +6,8 @@ data:
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':warning:'
     path: daily/fps/BivariateRational.hpp
-    title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\u884C\
-      \u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
+    title: "\u4E8C\u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u6B21\
+      \u6570\u56FA\u5B9A\u30FB\u4FC2\u6570\u62BD\u51FA"
   - icon: ':heavy_check_mark:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\

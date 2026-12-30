@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonotoneSingleCellCut.hpp
 layout: document
-title: "\u53F3\u4E0B\u8DEF\u3092\u3059\u3079\u3066\u906E\u308B\u5185\u90E8\u30BB\u30EB\
-  \u4E00\u3064\u3092\u898B\u3064\u3051\u308B"
+title: "\u5168\u53F3\u4E0B\u5358\u8ABF\u8DEF\u3092\u906E\u65AD\u3059\u308B\u4E00\u5185\
+  \u90E8\u9802\u70B9\u306E\u691C\u51FA"
 ---
 
 0/1盤で、1を通り左上から右または下へ移動して右下に到達する。端点以外の1を高々一つ0にして全経路を切れるかを求める。

@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IrredundantPositiveRoadMetric.hpp
 layout: document
-title: "\u5168\u99C5\u9593\u306E\u8DDD\u96E2\u8868\u3092\u5B9F\u73FE\u3059\u308B\u6700\
-  \u5C11\u7DCF\u5EF6\u9577\u306E\u9053\u8DEF\u7DB2"
+title: "\u5168\u9802\u70B9\u5BFE\u6B63\u8DDD\u96E2\u884C\u5217\u3092\u5B9F\u73FE\u3059\
+  \u308B\u6700\u5C0F\u91CD\u307F\u30B0\u30E9\u30D5"
 ---
 
 ## 問題

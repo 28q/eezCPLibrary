@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/data-structure/DynamicWaveletMatrix.hpp
-    title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
+    title: "\u52D5\u7684 Wavelet Matrix\uFF08\u633F\u5165\u30FB\u524A\u9664\u30FB\u533A\
+      \u9593\u9806\u4F4D\u30FB\u5024\u57DF\u983B\u5EA6\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

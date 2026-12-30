@@ -74,11 +74,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoRoadCheckpointCollection.hpp
 layout: document
-title: "\u5171\u901A\u306E\u5024\u3067\u4E57\u308A\u63DB\u3048\u306A\u304C\u3089\u4E8C\
-  \u5217\u306E\u5024\u3092\u56DE\u53CE\u3059\u308B"
+title: "\u72ED\u7FA9\u5897\u52A0\u4E8C\u5217\u306E\u5171\u901A\u5024\u3067\u306E\u9077\
+  \u79FB\u306B\u3088\u308B\u7D4C\u8DEF\u91CD\u307F\u6700\u5927\u5316"
 ---
 
-狭義増加する二列のどちらかの先頭から進み、共通値の地点でのみ乗り換えていずれかの末尾まで進む。通った値の総和を最大化する。 最大総和と各列を読んだ半開区間の列。
+狭義増加する二列のどちらかの先頭から右へ進み、同じ値の位置でのみ他方の列へ移動できる。いずれかの末尾までに通った値の総和を最大化する。 最大総和と各列を読んだ半開区間の列。
 
 ## API
 

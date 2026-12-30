@@ -2,7 +2,7 @@
   {
     "id": "threshold-run-duplication",
     "family": "text",
-    "title": "一定長に達したランの文字だけを複製する",
+    "title": "最小同字連続長制約付き文字複製による列変換",
     "problem": "同じ文字が連続する部分の長さが T 以上なら、その中の 1 文字を隣にもう 1 個複製できる。文字列 P を Q に変えられるかを判定する。",
     "result": "可能なら元の添字と複製数の組、不可能なら `nullopt`。",
     "path": "daily/string/RunStretchPlan.hpp",
@@ -18,7 +18,7 @@
   {
     "id": "optional-backspace-keys",
     "family": "text",
-    "title": "各キーを文字入力またはバックスペースにする",
+    "title": "各入力文字を末尾追加か末尾削除に使う列変換判定",
     "problem": "キー列 P が与えられる。各キーでその文字を入力するか、現在の末尾を 1 文字消す。空のときの削除は何もしない。最終結果を Q にできるかを判定する。",
     "result": "可能ならバックスペース数最少のキー割当、不可能なら `nullopt`。",
     "path": "daily/string/OptionalBackspaceKeys.hpp",

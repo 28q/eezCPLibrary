@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThawingSwanMeeting.hpp
 layout: document
-title: "\u6C37\u304C\u6BCE\u65E5\u5CB8\u304B\u3089\u878D\u3051\u308B\u6E56\u3067\u4E8C\
-  \u7FBD\u306E\u767D\u9CE5\u304C\u51FA\u4F1A\u3046\u6700\u521D\u306E\u65E5"
+title: "\u56DB\u8FD1\u508D\u306E\u7A7A\u9818\u57DF\u306E\u53CD\u5FA9\u62E1\u5F35\u3067\
+  \u6307\u5B9A\u4E8C\u30BB\u30EB\u304C\u9023\u7D50\u3059\u308B\u6700\u65E9\u6642\u523B"
 ---
 
 水または氷のセルからなる長方形がある。水に四近傍で接する氷は1日で一斉に水になる。2羽の白鳥が水だけを歩いて出会える最初の日を求める。

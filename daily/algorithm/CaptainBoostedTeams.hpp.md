@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CaptainBoostedTeams.hpp
 layout: document
-title: "\u73ED\u9577\u306E\u80FD\u529B\u3092\u5168\u54E1\u304C\u4F7F\u3048\u308B\u8A66\
-  \u5408\u3067\u3001\u3057\u304D\u3044\u5024\u3092\u53B3\u5BC6\u306B\u8D85\u3048\u308B\
-  \u73ED\u306E\u6700\u5927\u6570\u3092\u6C42\u3081\u308B"
+title: "\u30B5\u30A4\u30BA\u3068\u6700\u5927\u5024\u306E\u7A4D\u304C\u95BE\u5024\u3092\
+  \u53B3\u5BC6\u306B\u8D85\u3048\u308B\u30B0\u30EB\u30FC\u30D7\u6570\u6700\u5927\u5316"
 ---
 
 各人の能力があり、一班の得点は人数と班内の最大能力の積になる。互いに素な任意の班を作り、余った人は参加しなくてよい。 得点がしきい値を超える最多の班とそのメンバーを返す。

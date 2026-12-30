@@ -139,8 +139,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneExpressTicketRoute.hpp
 layout: document
-title: "\u666E\u901A\u8DEF\u7DDA\u3068\u4E00\u56DE\u9650\u308A\u306E\u7279\u6025\u5238\
-  \u3067\u6700\u77ED\u884C\u7A0B\u3092\u5FA9\u5143"
+title: "\u8FFD\u52A0\u8FBA\u7FA4\u304B\u3089\u9AD8\u3005\u4E00\u8FBA\u3092\u5229\u7528\
+  \u3059\u308B\u6700\u77ED\u8DEF"
 ---
 
 ## 問題

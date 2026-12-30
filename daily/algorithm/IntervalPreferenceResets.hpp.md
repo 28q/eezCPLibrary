@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IntervalPreferenceResets.hpp
 layout: document
-title: "\u5404\u70B9\u306E\u8A31\u5BB9\u7BC4\u56F2\u3092\u6E80\u305F\u3059\u8A2D\u5B9A\
-  \u5024\u306E\u5909\u66F4\u3092\u6700\u5C11\u5316\u3059\u308B"
+title: "\u5404\u8981\u7D20\u306E\u8A31\u5BB9\u533A\u9593\u3092\u6E80\u305F\u3059\u5217\
+  \u306E\u96A3\u63A5\u5909\u5316\u6570\u306E\u6700\u5C0F\u5316"
 ---
 
 時刻ごとに許容される整数区間が与えられる。各時刻の設定値を一つ選び、隣接時刻で値を変更する回数を最小化する。

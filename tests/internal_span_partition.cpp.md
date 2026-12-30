@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/dp/InternalSpanPartition.hpp
-    title: "\u533A\u9593\u5185\u306B\u6B8B\u308B\u91CD\u307F\u4ED8\u304D\u30DA\u30A2\
-      \u306E\u5206\u5272\u6700\u5C0F\u8CBB\u7528"
+    title: "\u533A\u9593\u5206\u5272 DP\uFF08\u958B\u59CB\u8CBB\u7528\uFF0B\u533A\u9593\
+      \u5185\u306E\u7AEF\u70B9\u5BFE\u306E\u91CD\u307F\u548C\u306E\u6700\u5C0F\u5316\
+      \uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -60,11 +60,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformPlateDepletion.hpp
 layout: document
-title: "\u7A7A\u76BF\u3082\u542B\u3081\u305F\u4E00\u69D8\u62BD\u9078\u3067\u5168\u76BF\
-  \u3092\u7A7A\u306B\u3059\u308B\u671F\u5F85\u56DE\u6570\u3092\u6C42\u3081\u308B"
+title: "\u5404\u8981\u7D20\u3092\u4E00\u69D8\u306B\u9078\u3093\u3067\u6B63\u306A\u3089\
+  \ 1 \u6E1B\u3089\u3059\u5168\u96F6\u5316\u306E\u671F\u5F85\u56DE\u6570"
 ---
 
-各皿に 0～3 個の寿司がある。毎回、空皿を含め全皿から一様に選び、中身があれば 1 個食べる。 全て空になるまでに選ぶ回数の期待値を求める。
+各値は 0〜3 の整数である。毎回、全位置から一様に一位置を選び、正なら 1 減らす。 全要素が 0 になるまでの期待操作回数を求める。
 
 ## API
 

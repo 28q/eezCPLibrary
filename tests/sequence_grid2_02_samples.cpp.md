@@ -7,8 +7,8 @@ data:
       \u521D\u671F\u5316\u5F8C\u306E\u70B9\u306E\u5024"
   - icon: ':warning:'
     path: daily/algorithm/FallingHorizontalBars.hpp
-    title: "\u540C\u6642\u306B\u843D\u4E0B\u3059\u308B\u6A2A\u68D2\u306E\u505C\u6B62\
-      \u884C"
+    title: "\u4E92\u3044\u306B\u91CD\u306A\u3089\u306A\u3044\u6C34\u5E73\u533A\u9593\
+      \u306E\u5782\u76F4\u79FB\u52D5\u5F8C\u306E\u505C\u6B62\u5EA7\u6A19"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\

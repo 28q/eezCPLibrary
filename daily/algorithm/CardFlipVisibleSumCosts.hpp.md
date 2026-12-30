@@ -57,11 +57,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CardFlipVisibleSumCosts.hpp
 layout: document
-title: "\u8868\u88CF\u306E\u30AB\u30FC\u30C9\u3092\u8FD4\u3057\u3066\u4F5C\u308C\u308B\
-  \u5404\u5408\u8A08\u306E\u6700\u5C11\u53CD\u8EE2\u6570"
+title: "\u5404\u6DFB\u5B57\u306E\u4E8C\u5019\u88DC\u304B\u3089\u9078\u3076\u5404\u7DCF\
+  \u548C\u306E\u6700\u5C0F\u7B2C2\u5019\u88DC\u9078\u629E\u6570"
 ---
 
-表裏に非負整数を書いたカードがすべて表向きに並ぶ。裏返すカードを選んで可視値の合計を作る。各合計に必要な最少反転数を求める。
+各位置に非負整数の候補が2つあり、初期状態では第1候補を選んでいる。各選択和について、第2候補を選ぶ最小位置数を求める。
 
 ## API
 

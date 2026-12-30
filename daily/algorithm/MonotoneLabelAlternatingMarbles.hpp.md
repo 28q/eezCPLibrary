@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonotoneLabelAlternatingMarbles.hpp
 layout: document
-title: "\u8FBA\u30E9\u30D9\u30EB\u3092\u4E0B\u3052\u306A\u3044\u4E8C\u99D2\u4EA4\u4E92\
-  \u79FB\u52D5\u306E\u52DD\u6557\u8868"
+title: "\u8FBA\u30E9\u30D9\u30EB\u975E\u6E1B\u5C11\u5236\u7D04\u4ED8\u304D\u4E8C\u99D2\
+  \u4EA4\u4E92\u79FB\u52D5\u30B2\u30FC\u30E0\u306E\u52DD\u6557\u8868"
 ---
 
 ## 問題

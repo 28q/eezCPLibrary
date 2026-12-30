@@ -51,8 +51,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinesweeperRevealPlan.hpp
 layout: document
-title: "\u65E2\u77E5\u306E\u5730\u96F7\u76E4\u9762\u3092\u6700\u5C0F\u30AF\u30EA\u30C3\
-  \u30AF\u3067\u958B\u304F"
+title: "\u969C\u5BB3\u7269\u306B\u96A3\u63A5\u3057\u306A\u3044\u30BB\u30EB\u306E\u518D\
+  \u5E30\u958B\u793A\u3067\u5168\u5B89\u5168\u30BB\u30EB\u3092\u8986\u3046\u6700\u5C11\
+  \u59CB\u70B9\u6570"
 ---
 
 地雷の位置が既知の盤面に対し、地雷を押さずにすべての安全セルを開く最小クリック列を求める。周囲八マスに地雷がないセルを開くと、その八近傍が再帰的に開く。

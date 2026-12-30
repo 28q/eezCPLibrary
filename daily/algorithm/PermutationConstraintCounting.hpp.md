@@ -6,8 +6,8 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -188,7 +188,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationConstraintCounting.hpp
 layout: document
-title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
+title: "\u63A5\u982D\u8F9E\u5236\u7D04\u4ED8\u304D\u9806\u5217\u306E\u500B\u6570\u30FB\
+  \u8EE2\u5012\u6570\u96C6\u8A08"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -214,7 +215,7 @@ N、各制約 (接頭辞長 L, 閾値 X, 下界 A, 上界 B) が与えられる�
 
 <a id="count-permutations-with-contiguous-smallest-flags"></a>
 
-## 小さいK個の値の連続性を全Kで指定
+## 小さい K 個の値の位置が連続かを全 K で指定した順列数
 
 長さ N の0/1フラグ F が与えられる。全 K=1,…,N について、小さい方から K 個の値の位置が連続することと F[K−1]=1 が同値になる置換数を求める。
 
@@ -224,7 +225,7 @@ N、各制約 (接頭辞長 L, 閾値 X, 下界 A, 上界 B) が与えられる�
 
 <a id="count-partial-permutations-with-bounded-displacement"></a>
 
-## 欠損付き位置変位上限置換の数
+## |P[i]−i| の上限を満たす部分順列の補完数
 
 未定値 −1 を含む長さ N の列 P と非負整数 D が与えられる。既知値を変えず、全位置 i の値と添字の距離を D 以下にする置換補完の個数を求める。
 
@@ -264,7 +265,7 @@ N と左右の記録最大個数 L,R が与えられる。左から見てそれ�
 
 <a id="random-window-shuffle-inversion-rational"></a>
 
-## 一様ランダム窓の一様シャッフル後の期待転倒数
+## 一様乱択区間の一様ランダム並べ替え後の期待転倒数
 
 置換 P と窓長 K が与えられる。長さ K の区間を一様ランダムに選び、その中を一様ランダムな置換で並べ替えた結果の期待転倒数を求める。
 
@@ -274,7 +275,7 @@ N と左右の記録最大個数 L,R が与えられる。左から見てそれ�
 
 <a id="split-reversal-inversion-sum-index"></a>
 
-## 分割左右反転を反復する転倒数総和
+## 1分割して両区間反転する操作を K 回行った転倒数の総和
 
 置換 P に対し、各手で非空な2区間に分け、左右それぞれを反転する。この操作を K 回行う全操作列の最終転倒数の総和を求める。隣接交換で元置換を更新しながら繰り返し質問できる。
 

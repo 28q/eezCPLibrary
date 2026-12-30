@@ -59,11 +59,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FatigueLimitedParallelWork.hpp
 layout: document
-title: "\u4ED5\u4E8B\u6642\u9593\u304C\u4E00\u5358\u4F4D\u3054\u3068\u5897\u3048\u308B\
-  \u4E26\u5217\u62C5\u5F53\u8005\u3078\u6574\u6570\u4ED5\u4E8B\u3092\u914D\u308B"
+title: "\u62C5\u5F53 i \u306B k \u9805\u3092\u5272\u308A\u632F\u308B\u8CBB\u7528 t[i]k(k+1)/2\
+  \ \u306E\u6700\u5927\u5024\u6700\u5C0F\u5316"
 ---
 
-担当者 i が第 j 単位を処理するのに $jt_i$ 時間かかる。全員が同時に開始するとき、$H$ 単位の仕事を完了する最短時間と分担を求める。
+整数 H と係数 t[i] が与えられる。非負整数 k[i] に対し Σk[i]=H、費用 t[i]k[i](k[i]+1)/2 の最大値を最小化する。
 
 ## API
 

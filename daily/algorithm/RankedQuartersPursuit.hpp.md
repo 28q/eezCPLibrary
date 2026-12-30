@@ -58,9 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RankedQuartersPursuit.hpp
 layout: document
-title: "\u4E0B\u4F4D\u56DB\u5206\u306E\u4E00\u3092\u9664\u304F\u63A1\u70B9\u3067\u76F8\
-  \u624B\u306B\u8FFD\u3044\u3064\u304F\u8FFD\u52A0\u8A66\u5408\u6570\u3092\u6C42\u3081\
-  \u308B"
+title: "\u4E0B\u4F4D\u56DB\u5206\u306E\u4E00\u3092\u9664\u304F\u4E8C\u5217\u306E\u548C\
+  \u3092\u9006\u8EE2\u3059\u308B\u305F\u3081\u306E\u8981\u7D20\u8FFD\u52A0\u6570"
 ---
 
 同数の得点を持つ二人について、それぞれ全試合の下位 $\lfloor N/4\rfloor$ 回を捨てて合計点を出す。追加試合では自分が満点 $M$、相手が0点を得る。 自分の合計点が相手以上になる最少の追加試合数を求める。

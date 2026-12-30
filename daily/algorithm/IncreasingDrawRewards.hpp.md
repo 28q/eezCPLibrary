@@ -46,11 +46,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IncreasingDrawRewards.hpp
 layout: document
-title: "\u76F4\u524D\u3088\u308A\u5927\u304D\u3044\u76EE\u306E\u9593\u3060\u3051\u5F97\
-  \u3089\u308C\u308B\u5831\u916C\u306E\u671F\u5F85\u5024\u3092\u6C42\u3081\u308B"
+title: "\u76F4\u524D\u5024\u3092\u8D85\u3048\u308B\u9650\u308A\u306E\u96E2\u6563\u4E00\
+  \u69D8\u62BD\u51FA\u306E\u7D2F\u7A4D\u91CD\u307F\u671F\u5F85\u5024"
 ---
 
-$1,\ldots,N$ が一様に出るサイコロを繰り返し、目が直前の目以下なら終了する。厳密に大きな目には対応報酬を一度得る。初期の目ごとに将来の総報酬の期待値を求める。
+1,…,N を独立一様に抽出する。直前値以下なら終了し、真に大きい場合は対応重みを得て繰り返す。初期値ごとに将来の重み和の期待値を求める。
 
 ## API
 

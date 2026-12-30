@@ -100,8 +100,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ProperIntervalCrossingTree.hpp
 layout: document
-title: "\u533A\u9593\u306E\u4EA4\u5DEE\u3060\u3051\u3092\u8FBA\u3068\u3059\u308B\u30B0\
-  \u30E9\u30D5\u306E\u6728\u5224\u5B9A"
+title: "\u533A\u9593\u306E\u975E\u5305\u542B\u4EA4\u5DEE\u3092\u8FBA\u3068\u3059\u308B\
+  \u30B0\u30E9\u30D5\u306E\u6728\u5224\u5B9A"
 ---
 
 ## 問題

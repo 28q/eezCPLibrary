@@ -2,7 +2,7 @@
   {
     "id": "homecoming-first-visit-prizes",
     "family": "transport",
-    "title": "帰着期限内の旅で初訪問地点の賞品を最大化",
+    "title": "帰着期限内の歩道で初訪問頂点だけの利得和最大化",
     "problem": "正の所要時間を持つ道路網で、期限内に出発地点へ戻る。初めて立ち寄った駅でだけ得られる賞品の合計最大値と旅程を求める。",
     "result": "最大賞品合計と、期限内に出発駅へ帰着する駅列。",
     "path": "daily/algorithm/HomecomingFirstVisitPrizes.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "depth-capped-subtree-grants",
     "family": "transport",
-    "title": "指定された下り段数までの子孫に一括支給",
+    "title": "頂点の深さ上限付き部分木加算",
     "problem": "根付き木と複数の支給命令がある。命令元から指定段数以内の子孫に同額ずつ加算して、各駅の最終受取額を求める。",
     "result": "命令処理後の各駅の受取総額。",
     "path": "daily/algorithm/DepthCappedSubtreeGrants.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "descendant-upward-budget-coverage",
     "family": "transport",
-    "title": "子孫それぞれの上り予算内にある祖先の担当件数",
+    "title": "各子孫の上昇距離上限内の祖先に対する個数集計",
     "problem": "距離付き根付き木の各駅から、予算の限り上り道をたどる。各駅を厳密な祖先として通れる出発駅の数を求める。",
     "result": "各駅に届く厳密な子孫の個数。",
     "path": "daily/algorithm/DescendantUpwardBudgetCoverage.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "minimax-route-missing-road-number",
     "family": "transport",
-    "title": "全経路上の未使用最小道路番号を小さくする番号付け",
+    "title": "木の辺への順列割当で全単純路 MEX の最大値を最小化",
     "problem": "木の辺に 0 から辺数未満の整数を重複なく割り当てる。全ての単純路に関する辺番号 MEX の最大値を最小にする番号付けを求める。",
     "result": "最適な最大 MEX と各親辺の番号（根の要素は -1）。",
     "path": "daily/algorithm/MinimaxRouteMissingRoadNumber.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "mutually-meeting-tree-path-cover",
     "family": "transport",
-    "title": "どの二路線も同じ駅に停まる木の辺分解",
+    "title": "木の全辺を互いに交差する単純路に分解する構成",
     "problem": "木の全辺を単純路に重複なく分解し、どの二つの路線も共通の駅を持つようにできるか判定し、一例を返す。",
     "result": "路線を表す両端の駅番号対の一覧。不可能なら `nullopt`。",
     "path": "daily/algorithm/MutuallyMeetingTreePathCover.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "white-component-expansion-score",
     "family": "transport",
-    "title": "未開通区域の大きさで得点する隣接開通順",
+    "title": "木の隣接頂点追加時の未選択連結成分サイズ和最大化",
     "problem": "木で最初の駅を選び、その後は開通済み駅に隣接する未開通駅を順に開く。直前の未開通区域の大きさを毎回得点として、合計最大値と開始駅を求める。",
     "result": "最大の合計得点と、その得点を取れる開始駅の一つ。",
     "path": "daily/algorithm/WhiteComponentExpansionScore.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "affine-descendant-jump-to-leaf",
     "family": "transport",
-    "title": "任意の子孫へ有料で乗り継ぎ葉へ到達する最小費用",
+    "title": "子孫への移動費用が二頂点係数の積となる葉への最小費用",
     "problem": "根付き木で厳密な子孫へ移動できる。出発駅の係数と到着駅の係数の積を運賃とするとき、各駅から葉までの最小総運賃を求める。",
     "result": "各駅から葉に達する最小費用と、最適な次の乗継駅（葉は -1）。",
     "path": "daily/algorithm/AffineDescendantJumpToLeaf.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "preorder-band-nearest-leaf",
     "family": "transport",
-    "title": "深さ優先番号の範囲を指定した最寄り終端駅",
+    "title": "DFS番号区間内の葉への木最短距離クエリ",
     "problem": "重み付き木と駅・範囲の問い合わせに対し、指定駅から深さ優先番号が範囲内の葉までの最短距離を求める。",
     "result": "各問い合わせの最短距離・最寄りの葉。範囲内に葉がなければ `nullopt`。",
     "path": "daily/algorithm/PreorderBandNearestLeaf.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "toggle-detour-dfs-root-counts",
     "family": "transport",
-    "title": "迂回道路の開閉後も元の木を深さ優先で得られる起点数",
+    "title": "非木辺の反転更新に対する指定DFS木の有効根の個数",
     "problem": "木の道路は常に残り、それ以外の無向道路が開閉する。毎回、隣接順を適切に選んだ深さ優先探索が元の木を探索木として得るような起点の個数を求める。",
     "result": "各開閉後に有効な探索開始駅の個数。",
     "path": "daily/algorithm/ToggleDetourDfsRootCounts.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "stacked-return-ticket-postcode-tour",
     "family": "transport",
-    "title": "復路券を逆順に使う郵便番号の辞書順最小巡回",
+    "title": "スタック逆順の帰還制約下での辞書順最小の初訪問番号列",
     "problem": "同じ桁数の異なる駅番号と無向道路に対し、往路で未訪問駅に進み、復路は最後の未消化往路から戻る。全駅の初訪問番号列が辞書順最小になる巡回を求める。",
     "result": "最小番号列を与える駅の初訪問順と各出発元（開始駅は -1）。全駅を巡れなければ `nullopt`。",
     "path": "daily/algorithm/StackedReturnTicketPostcodeTour.hpp",

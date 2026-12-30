@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EdgeWarningExplorers.hpp
 layout: document
-title: "\u8EE2\u843D\u4F4D\u7F6E\u306B\u5370\u3092\u6B8B\u3059\u63A2\u67FB\u99D2\u306E\
-  \u547D\u4EE4\u5217\u3092\u9806\u306B\u5B9F\u884C\u3059\u308B"
+title: "\u683C\u5B50\u5916\u9077\u79FB\u304C\u767A\u751F\u3057\u305F\u4F4D\u7F6E\u3092\
+  \u4FDD\u5B58\u3059\u308B\u8907\u6570\u79FB\u52D5\u547D\u4EE4\u306E\u5B9F\u884C"
 ---
 
 有限長方形格子上で各駒の開始位置・向き・左右回転/前進列を順に与える。境界から落ちた駒は消え、その地点からの以降の盤外前進は方向によらず無効になる。各駒の最終位置と落下を求める。

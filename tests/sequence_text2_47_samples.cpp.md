@@ -6,8 +6,8 @@ data:
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'
     path: daily/string/WordCorpusCountsAndLayouts.hpp
-    title: "\u6587\u96C6\u5408\u306E\u6700\u9069\u5316\u30FB\u6587\u5B57\u5236\u7D04\
-      \u3068\u30B3\u30FC\u30C9\u6574\u5F62"
+    title: "\u6587\u5B57\u5217\u96C6\u5408\u306E\u5206\u5272\u30FB\u6587\u5B57\u5236\
+      \u7D04\u306E\u6570\u3048\u4E0A\u3052\u30FB\u6574\u5F62"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

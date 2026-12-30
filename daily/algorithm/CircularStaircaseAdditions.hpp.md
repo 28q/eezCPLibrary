@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularStaircaseAdditions.hpp
 layout: document
-title: "\u5186\u74B0\u306B\u968E\u6BB5\u72B6\u306E\u52A0\u7B97\u3092\u91CD\u306D\u3066\
-  \u76EE\u6A19\u5217\u3092\u4F5C\u308B"
+title: "\u5186\u74B0\u4E0A\u306E 1,2,\u2026,N \u306E\u52A0\u7B97\u306B\u3088\u308B\
+  \u5217\u5909\u63DB\u306E\u53EF\u5426"
 ---
 
 整数列 $P,Q$ に対して、円環上の好きな位置から順に $1,2,\ldots,N$ を全周に加算して $Q$ を作れるか判定する。

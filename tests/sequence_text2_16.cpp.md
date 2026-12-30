@@ -7,8 +7,8 @@ data:
       Corasick\uFF09"
   - icon: ':warning:'
     path: daily/string/PlacedPatternsAndDyckChoices.hpp
-    title: "\u56FA\u5B9A\u8A9E\u306E\u914D\u7F6E\u30FB\u533A\u9593\u7834\u58CA\u3068\
-      \u62EC\u5F27\u88DC\u5B8C\u306E\u5224\u5B9A"
+    title: "\u6307\u5B9A\u30D1\u30BF\u30FC\u30F3\u306E\u914D\u7F6E\u30FB\u51FA\u73FE\
+      \u7834\u58CA\u30FB\u6B63\u5247\u62EC\u5F27\u5217\u88DC\u5B8C"
   - icon: ':warning:'
     path: daily/string/PrefixFunction.hpp
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"

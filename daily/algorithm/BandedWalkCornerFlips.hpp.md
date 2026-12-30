@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BandedWalkCornerFlips.hpp
 layout: document
-title: "\u4E0A\u4E0B\u9650\u306E\u3042\u308B \xB11 \u6B69\u9053\u3067\u5C71\u3068\u8C37\
-  \u3092\u5165\u308C\u66FF\u3048\u308B"
+title: "\u96A3\u63A5\u5DEE\xB11\u30FB\u5404\u70B9\u4E0A\u4E0B\u9650\u4ED8\u304D\u306E\
+  \u5C40\u6240\u6975\u5024\u53CD\u8EE2\u306B\u3088\u308B\u5217\u5909\u63DB"
 ---
 
 各歩幅が ±1 の高度列を、各点の許容高度帯から出ずに内側の山と谷を入れ替えて変形する。 最小反転数。端点は固定。

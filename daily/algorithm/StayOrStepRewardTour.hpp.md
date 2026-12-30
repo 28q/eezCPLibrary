@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StayOrStepRewardTour.hpp
 layout: document
-title: "\u81A8\u5927\u306A\u624B\u6570\u3067\u79FB\u52D5\u304B\u5F85\u6A5F\u3092\u9078\
-  \u3076\u7372\u5F97\u70B9\u306E\u6700\u5927\u5024"
+title: "K \u6B69\u306E\u79FB\u52D5\u307E\u305F\u306F\u5F85\u6A5F\u306B\u3088\u308B\
+  \u683C\u5B50\u4E0A\u306E\u6700\u5927\u91CD\u307F\u548C"
 ---
 
 整数報酬盤と開始セル、手数 K を与える。毎手、その場に残るか四近傍へ移り、手の終了時にいるセルの報酬を得る。ちょうど K 手後の最大総得点を求める。

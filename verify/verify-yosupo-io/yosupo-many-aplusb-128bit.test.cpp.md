@@ -3,7 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/io/fastio_unsafe.hpp
-    title: fastio_unsafe
+    title: "\u9AD8\u901F\u6574\u6570\u5165\u51FA\u529B\uFF08\u5165\u529B\u5F62\u5F0F\
+      \u30FB\u578B\u306E\u7BC4\u56F2\u304C\u4FDD\u8A3C\u3055\u308C\u308B\u5834\u5408\
+      \uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

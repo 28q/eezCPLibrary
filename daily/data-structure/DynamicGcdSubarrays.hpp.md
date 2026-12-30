@@ -120,8 +120,8 @@ data:
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicGcdSubarrays.hpp
 layout: document
-title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u90E8\u5206\u914D\u5217 GCD \u306E\u500B\
-  \u6570\u3068\u6700\u9577\u9577"
+title: "\u70B9\u4EE3\u5165\u4ED8\u304D\u30FBGCD \u304C\u6307\u5B9A\u5024\u306E\u9023\
+  \u7D9A\u533A\u9593\u306E\u500B\u6570\u3068\u6700\u9577\u9577"
 ---
 
 非負整数列、固定の目標値 $g$、および点代入と区間照会が与えられる。

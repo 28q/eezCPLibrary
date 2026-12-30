@@ -220,7 +220,8 @@ data:
   - verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
 documentation_of: fast/dp/BandTransfer.hpp
 layout: document
-title: "\u5358\u8ABF\u5E2F\u306E\u683C\u5B50 DP \u3068\u758E\u306A\u70B9\u4F5C\u7528"
+title: "\u5358\u8ABF\u5883\u754C\u306B\u631F\u307E\u308C\u305F\u683C\u5B50\u7D4C\u8DEF\
+  \u6570\u30FB\u70B9\u4F5C\u7528\u4ED8\u304D DP"
 ---
 
 格子で右・上へ移る経路を、二つの単調な境界の間で集約する。長方形の左辺・下辺へ任意の値を入れ、右辺・上辺の全出力を求める。少数のマスでは通過前に値を置換し、その場で観測できる。単なる一点の経路数や特定の障害物問題に限定しない。

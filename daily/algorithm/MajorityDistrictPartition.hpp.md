@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MajorityDistrictPartition.hpp
 layout: document
-title: "\u9577\u3055\u5236\u9650\u4E0B\u3067\u6307\u5B9A\u5074\u304C\u512A\u52E2\u3067\
-  \u306A\u3044\u533A\u9593\u3092\u6700\u5C11\u5316\u3059\u308B"
+title: "\u9577\u3055 K \u4EE5\u4E0B\u306E\u9023\u7D9A\u5206\u5272\u3067\u533A\u9593\
+  \u548C\u304C\u975E\u6B63\u306E\u533A\u9593\u6570\u3092\u6700\u5C0F\u5316"
 ---
 
 整数の支持差が並ぶ列を長さ $K$ 以下の非空区間に分ける。和が正でない区間の個数を最少化する。

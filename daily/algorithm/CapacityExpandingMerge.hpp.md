@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CapacityExpandingMerge.hpp
 layout: document
-title: "\u5BB9\u91CF\u3092\u5E83\u3052\u308B\u547D\u4EE4\u3064\u304D\u306E\u4E8C\u5217\
-  \u3092\u5408\u6CD5\u306B\u30DE\u30FC\u30B8\u3059\u308B"
+title: "0\u306E\u51FA\u73FE\u3067\u8A31\u5BB9\u4E0A\u9650\u304C\u5897\u3048\u308B\u4E8C\
+  \u5217\u306E\u9806\u5E8F\u4ED8\u304D\u30DE\u30FC\u30B8"
 ---
 
 二つの命令列を各列内の順序を保ってマージする。0は容量を1増やし、正の値は現在の容量以下の場合に限り実行できる。全命令を並べる順を求める。

@@ -65,9 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NonnegativeRatingProjectSelection.hpp
 layout: document
-title: "\u524D\u63D0\u70B9\u3068\u6B63\u8CA0\u306E\u5897\u6E1B\u3092\u6301\u3064\u4ED5\
-  \u4E8B\u304B\u3089\u3001\u7121\u7406\u306A\u304F\u5B8C\u4E86\u3067\u304D\u308B\u6700\
-  \u5927\u4EF6\u6570\u3092\u6C42\u3081\u308B"
+title: "\u958B\u59CB\u5024\u4E0B\u9650\u3068\u6B63\u8CA0\u5897\u5206\u3092\u6301\u3064\
+  \u975E\u8CA0\u5024\u7DAD\u6301\u4E0B\u3067\u306E\u6700\u5927\u64CD\u4F5C\u6570"
 ---
 
 初期点が与えられ、各仕事は一度まで実行できる。開始時の点はその仕事の下限以上、実行後の点は非負でなければならない。 自由な順で完了できる最大件数を返す。

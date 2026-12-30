@@ -2,7 +2,7 @@
   {
     "id": "minimum-reversals-cost-to-orient-ring",
     "family": "transport",
-    "title": "円環道路を強連結にそろえる最少向き変更費",
+    "title": "円グラフの強連結向き付けの最小反転費用",
     "problem": "向きと反転費用を持つ道路が無向として一つの環をなす。任意の駅から任意の駅に進めるための最小反転費と辺番号を求める。",
     "result": "最少費用と反転する道路番号",
     "path": "daily/algorithm/OneWayRingOrientationCost.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "all-pairs-journey-totals-after-retirements",
     "family": "transport",
-    "title": "駅を順に閉鎖した際の全駅対最短距離の総和",
+    "title": "逐次頂点削除後の全頂点対距離和",
     "problem": "完全有向路線の費用と全駅の閉鎖順が与えられる。各駅を閉じる直前、残る駅のみを経由した全順序付き駅対の最短距離総和を求める。",
     "result": "各閉鎖直前の全順序対の最短距離和",
     "path": "daily/algorithm/StationRetirementDistanceTotals.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "mutual-reach-depot-installations",
     "family": "transport",
-    "title": "相互到達できる駅を覆う最小費用の拠点配置と場合の数",
+    "title": "各強連結成分から一頂点選ぶ最少費用と最適選択数",
     "problem": "有向網と各駅の拠点設置費が与えられる。全駅が少なくとも一つの拠点と相互到達可能なように配置する。設置数を最小にした上で総費用を最小化し、最適配置数も求める。",
     "result": "最少設置数と総費用・最適配置数の剰余",
     "path": "daily/algorithm/MutuallyReachableDepotInstallations.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "single-company-connectivity-query-counts",
     "family": "transport",
-    "title": "二駅間を一社の道路だけで結べる会社数",
+    "title": "単一辺色のみで各頂点対が連結となる色の個数",
     "problem": "各道路に会社の番号が付いた無向網と駅対のクエリが与えられる。各駅対について、一社の道路だけを使って到達できる会社の数を求める。",
     "result": "各駅対が一色だけでつながる色数",
     "path": "daily/algorithm/SingleCompanyConnectivityCounts.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "subtree-depth-rearrangeable-station-labels",
     "family": "transport",
-    "title": "部分木の指定深度にある駅ラベルを回文に並べられるか",
+    "title": "部分木の指定深さにある頂点ラベルの回文順列判定",
     "problem": "根付き木の各駅に記号がある。問い合わせる部分木と絶対深度にちょうど一致する全駅の記号を取り出し、回文に並べられるか判定する。",
     "result": "指定深度のラベルを回文順に並べられるか",
     "path": "daily/algorithm/SubtreeDepthStationPalindrome.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "centers-of-all-rooted-depot-subtrees",
     "family": "transport",
-    "title": "各部分木を一点除去で半分以下に分ける重心",
+    "title": "全根付き部分木の重心",
     "problem": "根付き木が与えられる。各駅を根とする部分木について、一駅を除くと残る各連結成分が元の部分木の半分以下になる重心を一つ求める。",
     "result": "各駅を根とする部分木の重心一つずつ",
     "path": "daily/algorithm/AllRootedDepotSubtreeCentroids.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "fewest-successor-edits-for-one-root",
     "family": "transport",
-    "title": "各駅の後続を最少個変更して同じ自ループ根に集める",
+    "title": "機能グラフの後継を最少変更し共通自ループへ集約",
     "problem": "各駅に後続駅が一つある。後続を変更する駅数を最小にして、全駅が最終的に同じ自ループ根へ到達する後続列を一つ求める。",
     "result": "最少変更数を達成する後続列と変更駅",
     "path": "daily/algorithm/SingleRootSuccessorRepairs.hpp",
@@ -100,7 +100,7 @@
   {
     "id": "maximum-disjoint-whole-depot-subtrees",
     "family": "transport",
-    "title": "互いに素な二つの完全な担当部分木の最大重み和",
+    "title": "互いに素な二根付き部分木の最大重み和",
     "problem": "重み付き根付き木から二つの駅を選ぶ。それぞれの全子孫を含む担当区間が重ならないとき、担当駅重みの合計の最大値と二駅の例を求める。",
     "result": "最大重み和と達成する二つの根",
     "path": "daily/algorithm/DisjointWholeDepotSubtrees.hpp",
@@ -114,7 +114,7 @@
   {
     "id": "root-shortcut-coverage-within-two-hops",
     "family": "transport",
-    "title": "全駅を本部から二辺以内にする最少追加路線",
+    "title": "根からの全頂点距離を2以下にする最少辺追加",
     "problem": "木の本部から各駅への最短距離が全て二以下となるよう新しい無向路線を追加する。最少本数と新設する路線の例を求める。",
     "result": "最少の新設道路を示す本部からの接続先一覧",
     "path": "daily/algorithm/TwoHopRootShortcutCoverage.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "shortest-cycle-of-overlapping-route-masks",
     "family": "transport",
-    "title": "利用路線マスクが共有する駅網の最短閉路",
+    "title": "頂点ビットマスクの共通ビットを辺とするグラフの最短閉路",
     "problem": "駅ごとの64ビットマスクが与えられる。共通の立ったビットを一つ以上持つ異なる駅を結ぶ単純無向グラフで、最短の単純閉路長を求める。",
     "result": "共有マスク網の最短閉路長、なければ空",
     "path": "daily/algorithm/SharedRouteMaskShortestCycle.hpp",

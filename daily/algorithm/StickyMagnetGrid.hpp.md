@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StickyMagnetGrid.hpp
 layout: document
-title: "\u78C1\u77F3\u306B\u96A3\u63A5\u3059\u308B\u3068\u505C\u6B62\u3059\u308B\u76E4\
-  \u306E\u5230\u9054\u7BC4\u56F2"
+title: "\u969C\u5BB3\u7269\u96A3\u63A5\u30BB\u30EB\u3067\u79FB\u52D5\u505C\u6B62\u3059\
+  \u308B\u683C\u5B50\u306E\u51FA\u767A\u70B9\u5225\u5230\u9054\u30BB\u30EB\u6570"
 ---
 
 磁石 `#` と床 `.` の盤で、磁石に上下左右から隣接する床に入ると以後動けない。任意の出発点から何マスに到達できるかを求める。

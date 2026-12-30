@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FilledPolygonInkGroups.hpp
 layout: document
-title: "\u5857\u308A\u3064\u3076\u3057\u305F\u591A\u89D2\u5F62\u304C\u4F5C\u308B\u9023\
-  \u7D50\u306A\u30A4\u30F3\u30AF\u9818\u57DF\u3092\u5206\u985E\u3059\u308B"
+title: "\u63A5\u89E6\u30FB\u4EA4\u5DEE\u30FB\u5305\u542B\u3059\u308B\u9589\u591A\u89D2\
+  \u5F62\u306E\u9023\u7D50\u6210\u5206"
 ---
 
 閉じた単純多角形を全て塗りつぶす。頂点接触・辺共有・包含も接続とみなし、各図形が属する黒い連結領域の番号を求める。

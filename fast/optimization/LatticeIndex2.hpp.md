@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/optimization/BoundedILP2.hpp
-    title: "\u6709\u754C 2 \u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B (BoundedILP2)"
+    title: "\u6709\u754C2\u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B\uFF08ILP\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/lattice_index2.cpp
@@ -318,8 +318,9 @@ data:
   verifiedWith: []
 documentation_of: fast/optimization/LatticeIndex2.hpp
 layout: document
-title: "2 \u5909\u6570\u6574\u6570\u8A08\u753B\u306E\u9806\u4F4D\u3068\u7D2F\u7A4D\
-  \u76EE\u7684\u5024"
+title: "2\u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B\u306E\u76EE\u7684\u5024\u9806\
+  \u4F4D\u30FB\u5C0F\u3055\u3044\u65B9\u304B\u3089 k \u70B9\u306E\u76EE\u7684\u5024\
+  \u548C"
 ---
 
 閉じた整数座標の箱と一次不等式で定義される格子点を、

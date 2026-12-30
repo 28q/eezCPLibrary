@@ -2,9 +2,9 @@
   {
     "id": "bag-single-malted-flavor-preferences",
     "family": "multiset",
-    "title": "各客の好みに一つ以上応えながら麦芽入りにする味の数を最小化する",
-    "problem": "各味を通常か麦芽入りの片方だけで用意する。客は複数の通常味と高々一つの麦芽味を好み、そのいずれかがあると満足する。",
-    "result": "全員を満足させる最小の麦芽入り集合をビット列で返す。不可能なら解なし",
+    "title": "正リテラルが各節高々一個の CNF を満たす最少真変数数",
+    "problem": "各変数は 0 または 1 を取る。各節は複数の否定リテラルと高々一つの正リテラルを含み、いずれかが真になる必要がある。",
+    "result": "全節を満たす真変数数最小の割当を返す。不可能なら解なし。",
     "path": "daily/algorithm/SingleMaltedFlavorPreferences.hpp",
     "aliases": [
       "GCJ 2008 Milkshakes",
@@ -15,7 +15,7 @@
   {
     "id": "bag-ordered-lot-type-matching",
     "family": "multiset",
-    "title": "種類と個数でまとめた二本の出荷列を順に突き合わせ、同種の対を最多にする",
+    "title": "ランレングス圧縮された二列の最長共通部分列長",
     "problem": "二本の列の各ロットには種類と個数がある。一部を捨てられるが並び替えはできず、同じ種類の品どうしを一対にする。",
     "result": "作れる対の最大個数を、ロットを個品へ展開せず返す",
     "path": "daily/algorithm/OrderedLotTypeMatching.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-shyness-threshold-invitations",
     "family": "multiset",
-    "title": "既に立った人数が閾値に達すると立つ観客を全員立たせる最少の招待人数を求める",
+    "title": "現在の選択数以下の閾値を持つ要素の反復追加に必要な初期個数",
     "problem": "閾値 $i$ の観客は、既に立った人が $i$ 人以上になった時だけ立つ。各閾値の人数が与えられ、常に最初から立てる補助客を追加できる。",
     "result": "全観客が立つために必要な補助客の最少人数を返す",
     "path": "daily/algorithm/ShynessThresholdInvitations.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-parallel-target-mixture",
     "family": "multiset",
-    "title": "流量と温度が異なる複数の水源を並列に使い、指定温度・体積を最短時間で作る",
+    "title": "複数流入ベクトルの連続時間混合による目標成分量の最短到達時間",
     "problem": "各水源には単位時間あたり流量と一定温度がある。各水源を必要な時間だけ同時に使い、ちょうど指定量・指定温度に混ぜる。",
     "result": "最短所要時間を浮動小数点で返し、不可能なら解なし",
     "path": "daily/algorithm/ParallelTargetMixture.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-dual-shift-quorum-count",
     "family": "multiset",
-    "title": "各勤務に必ず一人以上を配置し、二人が別々の満足度基準を満たす割当数を求める",
+    "title": "各位置を A・B・両方に割り当てて二つの総和下限を満たす割当数",
     "problem": "各日はAのみ、Bのみ、両方のいずれかが勤務する。個人ごとの日別得点と必要合計点を与える。",
     "result": "両方の下限を満たす異なる配置の総数を正確に返す",
     "path": "daily/algorithm/DualShiftQuorumCount.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-house-stone-score",
     "family": "multiset",
-    "title": "円に触れる石のうち相手の最も近い石より遠くない自軍の個数を数える",
+    "title": "円に接する二群の点の原点距離比較による該当点数",
     "problem": "二チームの同半径の円盤が平面上に置かれる。中心が原点の円に少しでも触れる円盤だけを対象にする。",
     "result": "各チームで相手のどの有効な円盤よりも遠くない円盤の個数を返す",
     "path": "daily/algorithm/HouseStoneScore.hpp",

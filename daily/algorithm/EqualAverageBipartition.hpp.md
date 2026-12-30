@@ -84,8 +84,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualAverageBipartition.hpp
 layout: document
-title: "2 \u3064\u306E\u975E\u7A7A\u888B\u306B\u5206\u3051\u3066\u5E73\u5747\u3092\
-  \u7B49\u3057\u304F\u3059\u308B"
+title: "\u7B49\u5E73\u5747\u306E\u4E8C\u975E\u7A7A\u90E8\u5206\u96C6\u5408\u3078\u306E\
+  \u5206\u5272\u5224\u5B9A"
 ---
 
 すべての品を 2 つの非空袋に分配し、両袋の値の算術平均を一致させる。 一方に入れる元添字集合、または不可能を返す。

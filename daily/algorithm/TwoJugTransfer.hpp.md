@@ -96,8 +96,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoJugTransfer.hpp
 layout: document
-title: "2\u3064\u306E\u6C34\u5DEE\u3057\u3092\u6307\u5B9A\u306E\u6C34\u91CF\u306B\u3059\
-  \u308B"
+title: "\u4E8C\u5909\u6570\u306E\u5BB9\u91CF\u8A2D\u5B9A\u30FB\u96F6\u5316\u30FB\u6700\
+  \u5927\u79FB\u9001\u306B\u3088\u308B\u6700\u77ED\u72B6\u614B\u5909\u63DB"
 ---
 
 ## 問題

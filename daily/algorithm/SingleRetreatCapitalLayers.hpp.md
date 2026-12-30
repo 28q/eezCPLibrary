@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleRetreatCapitalLayers.hpp
 layout: document
-title: "\u9996\u90FD\u304B\u3089\u4E00\u5EA6\u3060\u3051\u5F8C\u9000\u3067\u304D\u308B\
-  \u9053\u8DEF\u65C5\u7A0B"
+title: "\u59CB\u70B9\u8DDD\u96E2\u975E\u5897\u52A0\u306E\u8FBA\u3092\u9AD8\u3005\u4E00\
+  \u5EA6\u901A\u308B\u6700\u5C0F\u5230\u9054\u8DDD\u96E2\u5C64"
 ---
 
 ## 問題

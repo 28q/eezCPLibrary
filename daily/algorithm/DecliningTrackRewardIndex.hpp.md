@@ -60,11 +60,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DecliningTrackRewardIndex.hpp
 layout: document
-title: "\u5F97\u70B9\u304C\u4E00\u6B69\u305A\u3064\u4E0B\u304C\u308B\u7DF4\u7FD2\u306E\
-  \u6700\u9069\u7D42\u4E86\u533A\u9593\u3092\u5F15\u304F"
+title: "\u63A5\u982D\u7D2F\u7A4D\u9577\u306B\u5BFE\u3059\u308B\u7B49\u5DEE\u6570\u5217\
+  \u5831\u916C\u3092\u6700\u5927\u5316\u3059\u308B\u533A\u9593\u53F3\u7AEF"
 ---
 
-各トラックは正の区画数を持つ。指定トラックから連続して一つ以上を最後まで走り、最初の区画で $U$ 点、以後は前区画より一点ずつ少なく得る。最適な終了位置を求める。
+正整数列 A と開始添字 l、整数 U が与えられる。l≤r を満たす右端 r を選び、区間 [l,r] の総和 S に対する等差数列 U+(U−1)+…+(U−S+1) を最大化する右端を求める。
 
 ## API
 

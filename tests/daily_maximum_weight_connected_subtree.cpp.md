@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/tree/MaximumWeightConnectedSubtree.hpp
-    title: "\u91CD\u307F\u4ED8\u304D\u68EE\u306E\u6700\u5927\u9023\u7D50\u90E8\u5206\
-      \u6728 (MaximumWeightConnectedSubtree)"
+    title: "\u68EE\u306E\u6700\u5927\u9023\u7D50\u90E8\u5206\u6728\uFF08\u91CD\u307F\
+      \u548C\u6700\u5927\u30FB\u5FC5\u9808\u9802\u70B9\uFF0F\u8FBA\u4ED8\u304D\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

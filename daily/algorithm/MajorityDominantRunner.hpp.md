@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MajorityDominantRunner.hpp
 layout: document
-title: "\u5168\u3066\u306E\u30E9\u30A4\u30D0\u30EB\u306B\u7A2E\u76EE\u306E\u904E\u534A\
-  \u6570\u3067\u52DD\u3064\u9078\u624B\u3092\u63A2\u3059"
+title: "\u5168\u30D9\u30AF\u30C8\u30EB\u306B\u6210\u5206\u306E\u904E\u534A\u6570\u3067\
+  \u53B3\u5BC6\u306B\u5C0F\u3055\u3044\u30D9\u30AF\u30C8\u30EB\u3092\u63A2\u3059"
 ---
 
 各選手の種目別記録が与えられ、小さい記録が勝ち、同記録は勝ちに含めない。相手ごとに全種目の厳密な過半数で勝つことを要求する。 全ての他選手に勝つ候補がいればその添字を返す。

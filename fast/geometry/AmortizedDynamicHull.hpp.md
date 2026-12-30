@@ -4,8 +4,9 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: fast/geometry/IndexedDynamicHull.hpp
-    title: "\u524A\u9664\u6642\u523B\u304C\u672A\u77E5\u306E\u52D5\u7684\u51F8\u5305\
-      \u3092\u511F\u5374 O(log^(3/2) N) \u3067\u66F4\u65B0\u3059\u308B (IndexedDynamicHull)"
+    title: "\u5B8C\u5168\u30AA\u30F3\u30E9\u30A4\u30F3\u52D5\u7684\u51F8\u5305\u306E\
+      \u652F\u6301\u70B9\u30FB\u63A5\u7DDA\uFF08\u66F4\u65B0\u511F\u5374 O(log^(3/2)\
+      \ N)\uFF09"
   - icon: ':warning:'
     path: tests/amortized_dynamic_hull.cpp
     title: tests/amortized_dynamic_hull.cpp
@@ -393,8 +394,8 @@ data:
   verifiedWith: []
 documentation_of: fast/geometry/AmortizedDynamicHull.hpp
 layout: document
-title: "\u66F4\u65B0\u304C\u591A\u3044\u52D5\u7684\u51F8\u5305\u3092\u511F\u5374 O(log\
-  \ N) \u3067\u66F4\u65B0\u3059\u308B (AmortizedDynamicHull)"
+title: "\u52D5\u7684\u51F8\u5305\u306E\u652F\u6301\u70B9\u30FB\u63A5\u7DDA\uFF08\u66F4\
+  \u65B0\u511F\u5374 O(log N)\uFF09"
 ---
 
 点が頻繁に増減し、ときどき指定方向の最大点や外部からの接点を調べる問題に使えます。

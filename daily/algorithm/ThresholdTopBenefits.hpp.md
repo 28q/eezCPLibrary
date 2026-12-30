@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThresholdTopBenefits.hpp
 layout: document
-title: "\u6761\u4EF6\u5024\u304C\u53B3\u5BC6\u306B\u5C0F\u3055\u3044\u54C1\u304B\u3089\
-  \u4E0A\u4F4D\u306E\u5229\u5F97\u3092\u9078\u3076"
+title: "\u5404\u8981\u7D20\u3088\u308A\u6761\u4EF6\u5024\u304C\u5C0F\u3055\u3044\u5019\
+  \u88DC\u304B\u3089\u9AD8\u3005 K \u500B\u306E\u6700\u5927\u5229\u5F97\u548C"
 ---
 
 各品には条件値 $a_i$ と利得 $b_i$ がある。品 $i$ の候補は $a_j<a_i$ となる品に限る。 各品ごとに候補から高々 $K$ 個を選んで得られる最大利得総和を元順で返す。

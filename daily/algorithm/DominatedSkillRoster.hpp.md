@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DominatedSkillRoster.hpp
 layout: document
-title: "\u5168\u54E1\u306B\u6280\u80FD\u96C6\u5408\u3092\u5305\u542B\u3059\u308B\u4EF2\
-  \u9593\u304C\u3044\u308B\u6700\u5927\u5F97\u70B9\u306E\u73ED\u3092\u9078\u3076"
+title: "\u5404\u96C6\u5408\u304C\u4ED6\u306E\u9078\u629E\u96C6\u5408\u306B\u542B\u307E\
+  \u308C\u308B\u975E\u8CA0\u91CD\u307F\u90E8\u5206\u96C6\u5408\u306E\u6700\u5927\u548C"
 ---
 
 各人に64種類以内の技能集合と非負得点がある。本人以外の班員がその技能をすべて持つことを全員に要求する。 条件を満たす全ての班に含まれ得る人の添字と、その全員を採用した最大得点を返す。

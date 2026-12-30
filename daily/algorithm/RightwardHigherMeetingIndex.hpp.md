@@ -55,8 +55,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RightwardHigherMeetingIndex.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u51FA\u767A\u4F4D\u7F6E\u304B\u3089\u53F3\u306E\u9AD8\u3044\
-  \u5834\u6240\u3078\u79FB\u3063\u3066\u4F1A\u3048\u308B\u6700\u5DE6\u70B9"
+title: "\u53F3\u65B9\u5411\u306E\u53B3\u5BC6\u5897\u52A0\u5024\u3078\u306E\u79FB\u52D5\
+  \u3067\u4E8C\u59CB\u70B9\u304B\u3089\u5171\u901A\u5230\u9054\u3059\u308B\u6700\u5DE6\
+  \u4F4D\u7F6E"
 ---
 
 列の各位置から、自分より右かつ値が厳密に大きい位置に何度でも移れる。二つの出発位置から共に到達できる最左位置を、値の一点変更も許して求める。

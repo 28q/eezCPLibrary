@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformRoadClassPathEdits.hpp
 layout: document
-title: "\u6728\u9053\u306E\u5168\u533A\u9593\u3092\u540C\u3058\u898F\u683C\u306B\u66FF\
-  \u3048\u308B\u6700\u5C11\u5DE5\u4E8B\u6570"
+title: "\u6728\u306E\u7D4C\u8DEF\u4E0A\u306E\u8FBA\u30E9\u30D9\u30EB\u3092\u540C\u5024\
+  \u5316\u3059\u308B\u6700\u5C11\u70B9\u5909\u66F4"
 ---
 
 ## 問題

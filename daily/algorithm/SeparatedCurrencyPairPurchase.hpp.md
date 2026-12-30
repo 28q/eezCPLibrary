@@ -81,9 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SeparatedCurrencyPairPurchase.hpp
 layout: document
-title: "\u4E21\u66FF\u3067\u304D\u306A\u3044\u8907\u6570\u8CA1\u5E03\u306E\u7BC4\u56F2\
-  \u3067\u8CB7\u3046\u4E8C\u54C1\u306E\u4FA1\u5024\u7DCF\u548C\u3092\u6700\u5927\u5316\
-  \u3059\u308B"
+title: "\u4E8C\u7A2E\u985E\u306E\u72EC\u7ACB\u4E88\u7B97\u3092\u6E80\u305F\u3059\u4E8C\
+  \u8981\u7D20\u306E\u6700\u5927\u4FA1\u5024\u548C"
 ---
 
 各品は一つの通貨でしか買えず、通貨ごとに独立した予算がある。相異なる二品をちょうど一つずつ購入する。 最大合計価値と対象の元添字を返す。二品購入不可能なら解なし。

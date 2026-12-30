@@ -7,12 +7,12 @@ data:
       \u8EE2\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/EqualLevelNeighborMerges.hpp
-    title: "\u540C\u3058\u5024\u306E\u96A3\u63A5\u4E8C\u8981\u7D20\u3092\u4E00\u6BB5\
-      \u4E0A\u3078\u4F75\u5408\u3059\u308B"
+    title: "\u96A3\u63A5\u3059\u308B (x,x)\u2192x+1 \u306E\u7E2E\u7D04\u306B\u3088\
+      \u308B\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/ExactKPositionFlips.hpp
-    title: "\u76F8\u7570\u306A\u308B\u3061\u3087\u3046\u3069 K \u70B9\u3092\u540C\u6642\
-      \u306B\u53CD\u8EE2\u3059\u308B"
+    title: "\u7570\u306A\u308B\u3061\u3087\u3046\u3069 K \u6DFB\u5B57\u306E\u540C\u6642\
+      \u30D3\u30C3\u30C8\u53CD\u8EE2\u306B\u3088\u308B\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/GlobalDoublePointIncrements.hpp
     title: "\u5168\u5217\u3092\u500D\u306B\u3059\u308B\u64CD\u4F5C\u3068\u4E00\u70B9\
@@ -31,16 +31,17 @@ data:
       \u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/ScheduledMinorityRewrites.hpp
-    title: "\u6307\u5B9A\u533A\u9593\u304C\u5358\u8272\u306E\u3068\u304D\u3060\u3051\
-      \u534A\u6570\u672A\u6E80\u3092\u5909\u3048\u308B"
+    title: "\u5168\u9805\u540C\u5024\u306E\u6307\u5B9A\u533A\u9593\u3067\u534A\u6570\
+      \u672A\u6E80\u306E\u30D3\u30C3\u30C8\u3092\u53CD\u8EE2\u3059\u308B\u5217\u5909\
+      \u63DB"
   - icon: ':warning:'
     path: daily/algorithm/SeparatedParallelIncrements.hpp
-    title: "\u9593\u9694\u3092\u7A7A\u3051\u3066\u540C\u6642\u52A0\u7B97\u3059\u308B\
-      \u6700\u5C11\u30E9\u30A6\u30F3\u30C9"
+    title: "\u9078\u629E\u6DFB\u5B57\u9593\u306E\u8DDD\u96E2\u304C K \u4EE5\u4E0A\u306E\
+      \u540C\u6642\u5358\u4F4D\u52A0\u7B97\u306E\u6700\u5C0F\u56DE\u6570"
   - icon: ':warning:'
     path: daily/algorithm/SignedLeftDonorPlan.hpp
-    title: "\u5DE6\u306E +1\u30FB\u22121 \u3092\u4F7F\u3063\u3066\u53F3\u306E\u8981\
-      \u7D20\u3092\u52D5\u304B\u3059"
+    title: "\u5024\xB11\u306E\u5DE6\u8981\u7D20\u3092\u53F3\u5074\u306E\u8981\u7D20\
+      \u306B\u52A0\u3048\u308B\u5217\u5909\u63DB"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

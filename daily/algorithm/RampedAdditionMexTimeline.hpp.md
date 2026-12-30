@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RampedAdditionMexTimeline.hpp
 layout: document
-title: "\u4F4D\u7F6E\u5225\u306E\u7B49\u5DEE\u52A0\u7B97\u3092\u4E00\u6589\u306B\u7E70\
-  \u308A\u8FD4\u3057\u305F\u5404\u56DE\u306EMEX"
+title: "\u7B2C i \u9805\u306B i \u3092\u52A0\u3048\u308B\u53CD\u5FA9\u66F4\u65B0\u5F8C\
+  \u306E MEX"
 ---
 
 第 $i$ 成分（1 始まり）に毎回 $i$ を足す全列一斉更新を $M$ 回行う。各更新直後に列に含まれない最小の非負整数を求める。

@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ColoredStackBoard.hpp
 layout: document
-title: "\u8272\u5E8A\u4E0A\u3067\u99D2\u306E\u4E0A\u306E\u5C71\u3092\u904B\u3073\u521D\
-  \u3081\u30664\u6BB5\u306B\u306A\u308B\u624B\u756A\u3092\u6C42\u3081\u308B"
+title: "\u30BB\u30EB\u5C5E\u6027\u306B\u5FDC\u3058\u305F\u30B9\u30BF\u30C3\u30AF\u79FB\
+  \u52D5\u30FB\u53CD\u8EE2\u306E\u9AD8\u3055\u95BE\u5024\u5230\u9054\u6642\u523B"
 ---
 
 異なる開始セルの駒を番号順に動かす。駒とその上の山を白ならそのまま、赤なら上下反転して移す。移動先が青または盤外なら、その駒の向きを反転して一度だけ再試行する。

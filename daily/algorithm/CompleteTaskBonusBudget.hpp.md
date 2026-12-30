@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CompleteTaskBonusBudget.hpp
 layout: document
-title: "\u540C\u578B\u306E\u8AB2\u984C\u3054\u3068\u306B\u5168\u5C0F\u554F\u306E\u5B8C\
-  \u4E86\u30DC\u30FC\u30CA\u30B9\u304C\u3042\u308B\u6642\u9593\u5185\u5F97\u70B9\u3092\
-  \u6700\u5927\u5316\u3059\u308B"
+title: "\u5168\u9078\u629E\u30DC\u30FC\u30CA\u30B9\u4ED8\u304D\u30B0\u30EB\u30FC\u30D7\
+  \u9078\u629E\u306E\u6642\u9593\u5236\u9650\u5185\u6700\u5927\u5F97\u70B9"
 ---
 
 同じ構成の課題が $N$ 個ある。各小問は一度だけ解けて1点、同じ課題を全て解くと追加で所定点を得る。全課題の同じ番号の小問は同じ時間を要する。 時間上限内の最大得点を返す。

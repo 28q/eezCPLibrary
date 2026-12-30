@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwinHarvestDescent.hpp
 layout: document
-title: "\u4E8C\u4EBA\u304C\u540C\u6642\u306B\u4E0B\u964D\u3059\u308B\u53CE\u7A6B\u8DEF\
-  \u306E\u6700\u5927\u5F97\u70B9"
+title: "\u4E8C\u672C\u306E\u5358\u8ABF\u4E0B\u964D\u8DEF\u306E\u548C\u96C6\u5408\u91CD\
+  \u307F\u6700\u5927\u5316"
 ---
 
 二人が指定列から始まり、各行でそれぞれの列を高々1変えて次の行へ降りる。訪れたマスの値を一度ずつ足すとき、最大得点と二人の経路を求める。

@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PursuitBoundaryEscape.hpp
 layout: document
-title: "\u8907\u6570\u306E\u8FFD\u624B\u3088\u308A\u5148\u306B\u5883\u754C\u3078\u7740\
-  \u304F\u5B89\u5168\u306A\u6700\u77ED\u7D4C\u8DEF"
+title: "\u8907\u6570\u59CB\u70B9\u306E\u6700\u65E9\u5230\u9054\u6642\u523B\u3092\u53B3\
+  \u5BC6\u306B\u4E0B\u56DE\u308B\u5883\u754C\u3078\u306E\u6700\u77ED\u8DEF"
 ---
 
 壁付きの盤で主人公と複数の追手が同時に毎手一歩ずつ動く。追手が待つ場合も含め、同じ時刻に同じマスを使わずに境界に達する最短経路を求める。

@@ -3,9 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: fast/geometry/ScheduledDynamicHull.hpp
-    title: "\u5931\u52B9\u6642\u523B\u3092\u6307\u5B9A\u3057\u3066\u52D5\u7684\u51F8\
-      \u5305\u306E\u66F4\u65B0\u3068\u554F\u3044\u5408\u308F\u305B\u3092 O(log N)\
-      \ \u3067\u884C\u3046 (ScheduledDynamicHull)"
+    title: "\u524A\u9664\u6642\u523B\u6307\u5B9A\u306E\u52D5\u7684\u51F8\u5305\u306E\
+      \u652F\u6301\u70B9\u30FB\u63A5\u7DDA\uFF08O(log N)\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

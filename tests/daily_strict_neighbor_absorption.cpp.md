@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/StrictNeighborAbsorption.hpp
-    title: "\u96A3\u308A\u5408\u3046\u5C0F\u3055\u3044\u5024\u3092\u5438\u53CE\u3057\
-      \u3066\u5217\u3092\u7E2E\u3081\u308B"
+    title: "\u5927\u5C0F\u306E\u7570\u306A\u308B\u96A3\u63A5\u5BFE\u306E\u548C\u3078\
+      \u306E\u7E2E\u7D04\u306B\u3088\u308B\u5217\u5909\u63DB"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

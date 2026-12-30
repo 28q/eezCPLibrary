@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PriorityScentWalkers.hpp
 layout: document
-title: "\u671F\u9650\u4ED8\u304D\u306E\u8DE1\u3068\u512A\u5148\u65B9\u5411\u306B\u5F93\
-  \u3046\u8907\u6570\u306E\u99D2\u3092\u9032\u3081\u308B"
+title: "\u6709\u52B9\u671F\u9650\u4ED8\u304D\u30BB\u30EB\u5370\u3068\u65B9\u5411\u512A\
+  \u5148\u9806\u3092\u7528\u3044\u305F\u8907\u6570\u70B9\u306E\u5408\u6D41\u6642\u523B"
 ---
 
 複数の駒が各位置に期限付きの自分の印を残す。各手で無印の隣マスを最優先、なければ自分の印を選び、向き別の優先順で同時移動する。同着は最小番号だけを残す。1駒になる最初の手を求める。

@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SparseQueenLampBoard.hpp
 layout: document
-title: "\u758E\u306A\u7167\u660E\u76E4\u3067\u7167\u4F1A\u3057\u305F\u30BB\u30EB\u306E\
-  \u5468\u56F2\u3092\u6D88\u706F\u3059\u308B"
+title: "\u884C\u30FB\u5217\u30FB\u5BFE\u89D2\u7DDA\u306E\u70B9\u5B58\u5728\u7167\u4F1A\
+  \u3068\u516B\u8FD1\u508D\u30FB\u81EA\u8EAB\u306E\u70B9\u524A\u9664"
 ---
 
 巨大な正方形盤面で点灯中のランプは同じ行・列・二方向の斜線を照らす。あるセルが照らされているかを調べた直後、その周囲八マスと自身を一斉に消灯する操作を扱う。

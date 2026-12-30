@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LossyLiquidLeveling.hpp
 layout: document
-title: "\u79FB\u9001\u640D\u5931\u306E\u3042\u308B\u6DB2\u91CF\u3092\u6B63\u78BA\u306A\
-  \u6709\u7406\u6570\u3067\u5747\u7B49\u5316\u3059\u308B"
+title: "\u640D\u5931\u4ED8\u304D\u8981\u7D20\u9593\u79FB\u9001\u306B\u3088\u308B\u6700\
+  \u5927\u5171\u901A\u5024\u306E\u53B3\u5BC6\u8A08\u7B97"
 ---
 
 各容器の液量と移送時に届く割合 $p/100$ が与えられる。量は実数単位で分けられる。 すべての容器を同じ液量にできる最大値を既約分数として求める。

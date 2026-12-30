@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DescendingTokenCollectors.hpp
 layout: document
-title: "\u843D\u4E0B\u3059\u308B\u30B3\u30DE\u3092\u540C\u6642\u306B\u56DE\u53CE\u3059\
-  \u308B\u4E09\u3064\u306E\u5217\u3092\u9078\u3076"
+title: "\u4E09\u5217\u306E\u6307\u5B9A\u6E90\u306B\u3088\u308B\u8DDD\u96E2\u5236\u7D04\
+  \u4ED8\u304D\u540C\u6642\u524A\u9664\u306E\u6700\u5927\u524A\u9664\u6570"
 ---
 
 盤面の最下行の一つ下に三つの回収点を異なる列に置く。各手で距離上限以内の最寄りのコマを同時回収し、残りが一行落ちる。回収できるコマの最大数を求める。

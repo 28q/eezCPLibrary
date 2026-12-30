@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BackwardTimeFlightArrivals.hpp
 layout: document
-title: "\u5230\u7740\u304C\u51FA\u767A\u3088\u308A\u904E\u53BB\u3067\u3082\u3088\u3044\
-  \u822A\u7A7A\u5238\u306E\u6700\u65E9\u5230\u7740"
+title: "\u904E\u53BB\u3078\u5411\u304B\u3046\u6642\u523B\u4ED8\u304D\u8FBA\u3082\u8A31\
+  \u3059\u6700\u65E9\u5230\u9054\u6642\u523B"
 ---
 
 ## 問題

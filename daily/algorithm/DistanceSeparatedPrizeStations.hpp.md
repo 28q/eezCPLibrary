@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DistanceSeparatedPrizeStations.hpp
 layout: document
-title: "\u8DDD\u96E2\u3092\u7A7A\u3051\u3066\u7372\u5F97\u3059\u308B\u99C5\u8CDE\u54C1\
-  \u306E\u6700\u5927\u5408\u8A08"
+title: "\u9802\u70B9\u5BFE\u8DDD\u96E2\u304C K \u3088\u308A\u5927\u304D\u3044\u6728\
+  \u306E\u6700\u5927\u91CD\u307F\u9802\u70B9\u96C6\u5408"
 ---
 
 ## 問題

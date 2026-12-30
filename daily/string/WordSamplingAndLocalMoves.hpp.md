@@ -277,15 +277,15 @@ data:
   verifiedWith: []
 documentation_of: daily/string/WordSamplingAndLocalMoves.hpp
 layout: document
-title: "\u6A19\u672C\u5316\u30FB\u5C40\u6240\u79FB\u52D5\u3068\u90E8\u5206\u8A9E\u306E\
-  \u96C6\u8A08"
+title: "\u7B49\u5DEE\u6DFB\u5B57\u5217\u30FB\u90E8\u5206\u5217\u30FB\u90E8\u5206\u6587\
+  \u5B57\u5217\u306E\u5C40\u6240\u64CD\u4F5C"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
 
 <a id="text-normalize-leftmost-wa-to-ac"></a>
 
-## 左端のWAをACにする規則で語を正規化する
+## 最左 WA→AC の反復適用後の文字列
 
 語と相異なる三文字に対し、先頭二文字の組を見つけるたび左端から後ろ二文字の組へ置き換えた最終語を求める。
 
@@ -365,7 +365,7 @@ title: "\u6A19\u672C\u5316\u30FB\u5C40\u6240\u79FB\u52D5\u3068\u90E8\u5206\u8A9E
 
 <a id="text-shortest-word-with-two-strided-readings"></a>
 
-## 二つの等間隔な読み方をもつ最短の語長を求める
+## 二つの等差添字列を部分列に持つ最小文字列長
 
 二つの非空語に対し、一つの語から同じ先頭を起点にそれぞれ異なる等間隔でサンプリングして両方を得られるとき、その最短の全長を求める。
 

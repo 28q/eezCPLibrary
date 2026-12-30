@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BestNearbyBagTrade.hpp
 layout: document
-title: "\u4FA1\u683C\u5DEE\u306B\u4E0A\u9650\u3092\u4ED8\u3051\u3066\u4E8C\u888B\u304B\
-  \u3089\u4E00\u54C1\u305A\u3064\u9078\u3076"
+title: "\u4E8C\u5217\u306E\u7D76\u5BFE\u5DEE D \u4EE5\u4E0B\u306E\u6DFB\u5B57\u5BFE\
+  \u306B\u304A\u3051\u308B\u548C\u306E\u6700\u5927\u5024"
 ---
 
 別々の二袋から一つずつ選ぶ。選んだ値の絶対差は $D$ 以下でなければならない。 二品の和が最大となる元の添字とその和を返す。

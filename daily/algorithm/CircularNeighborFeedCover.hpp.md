@@ -66,11 +66,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularNeighborFeedCover.hpp
 layout: document
-title: "\u5186\u74B0\u3067\u81EA\u5DF1\u3068\u6B21\u70B9\u306B\u914D\u308B\u8CFC\u5165\
-  \u3067\u5168\u70B9\u3092\u6700\u5B89\u88AB\u8986"
+title: "\u5186\u74B0\u4E0A\u306E\u96A3\u63A52\u70B9\u88AB\u8986\u306E\u6700\u5C0F\u8CBB\
+  \u7528"
 ---
 
-円環の位置 $i$ で購入すると自身と次の点を満たす。各購入費用が与えられたとき、全点を満たす最小費用と購入位置を求める。
+円環の位置 i ごとに区間 {i,i+1 mod N} の選択費用が与えられる。全点を覆う最小費用と選択区間を求める。
 
 ## API
 

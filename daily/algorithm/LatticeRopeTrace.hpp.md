@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LatticeRopeTrace.hpp
 layout: document
-title: "\u982D\u3092\u4E00\u6B69\u305A\u3064\u52D5\u304B\u3059\u7D50\u3073\u76EE\u5217\
-  \u306E\u672B\u5C3E\u8ECC\u8DE1\u3092\u6C42\u3081\u308B"
+title: "\u30C1\u30A7\u30D3\u30B7\u30A7\u30D5\u8DDD\u96E2\u5236\u7D04\u3092\u4FDD\u3064\
+  \u70B9\u5217\u306E\u79FB\u52D5\u8FFD\u5F93\u3068\u672B\u5C3E\u8ECC\u8DE1"
 ---
 
 すべて原点にあるK個の結び目の先頭を命令に従い上下左右に一歩ずつ進める。後続は前の結び目とチェビシェフ距離2以上なら、各座標で前の結び目へ一歩近づく。末尾が訪れた格子点を求める。

@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EditableEndpointQuorum.hpp
 layout: document
-title: "\u81EA\u7531\u306B\u52D5\u304B\u305B\u308B\u5DE6\u53F3\u7AEF\u306E\u9593\u306B\
-  \u6307\u5B9A\u4EBA\u6570\u3092\u53CE\u3081\u308B\u6700\u5C11\u5358\u4F4D\u5909\u66F4\
-  \u8CBB\u3092\u6C42\u3081\u308B"
+title: "\u533A\u9593\u7AEF\u70B9\u3068\u70B9\u306E\u5358\u4F4D\u79FB\u52D5\u306B\u3088\
+  \u308B M \u70B9\u4EE5\u4E0A\u306E\u5305\u542B\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 二つの初期端点 $L,R$ と、参加者ごとの整数位置がある。どの参加者・端点も一回で左右に1動かせる。少なくとも $M$ 人の位置を最終の閉区間内に収めたい。 最少変更費と、参加者を動かさずにそれを達成する実現端点を返す。

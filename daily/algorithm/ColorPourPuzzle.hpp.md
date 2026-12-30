@@ -114,8 +114,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ColorPourPuzzle.hpp
 layout: document
-title: "\u8272\u5C64\u306E\u6CE8\u304E\u66FF\u3048\u3067\u6307\u5B9A\u914D\u7F6E\u3092\
-  \u4F5C\u308B"
+title: "\u5BB9\u91CF\u4ED8\u304D\u30B9\u30BF\u30C3\u30AF\u306E\u540C\u5024\u63A5\u5C3E\
+  \u8F9E\u79FB\u9001\u306B\u3088\u308B\u6700\u77ED\u914D\u7F6E\u5909\u63DB"
 ---
 
 ## 問題

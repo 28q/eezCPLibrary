@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/BinaryAdjacentSwapFlip.hpp
-    title: "\u4E8C\u9032\u5217\u3092\u96A3\u63A5\u4EA4\u63DB\u3068 1 \u70B9\u53CD\u8EE2\
-      \u3067\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u8CBB\u7528"
+    title: "\u96A3\u63A5\u4EA4\u63DB\u3068\u4E00\u70B9\u30D3\u30C3\u30C8\u53CD\u8EE2\
+      \u306B\u3088\u308B\u6700\u5C0F\u5217\u5909\u63DB\u8CBB\u7528"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

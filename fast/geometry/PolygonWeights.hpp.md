@@ -196,8 +196,8 @@ data:
   - verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp
 documentation_of: fast/geometry/PolygonWeights.hpp
 layout: document
-title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\u5916\
-  \u5074\u306E\u91CD\u307F\u548C"
+title: "\u591A\u89D2\u5F62\u5185\u30FB\u5883\u754C\u30FB\u5916\u306E\u70B9\u306E\u91CD\
+  \u307F\u548C\uFF08\u767B\u9332\u9802\u70B9\uFF09"
 ---
 
 点と重みを固定し、事前登録した頂点で作る多角形に対し、厳密な内部・境界・外部の重み和を求める。外部も含めて三つの範疇は排他的。負の重みもそのまま加算する。

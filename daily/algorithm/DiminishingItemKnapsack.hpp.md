@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiminishingItemKnapsack.hpp
 layout: document
-title: "\u540C\u3058\u578B\u3092\u8CB7\u3046\u307B\u3069\u4FA1\u5024\u304C\u9013\u6E1B\
-  \u3059\u308B\u54C1\u3092\u91CD\u3055\u4E88\u7B97\u3067\u9078\u3076"
+title: "\u4FA1\u5024 k v_i\u2212k\xB2 \u306E\u7121\u5236\u9650\u30CA\u30C3\u30D7\u30B5\
+  \u30C3\u30AF"
 ---
 
 種類 $i$ を $k$ 個買うと重さは $kw_i$、価値は $kv_i-k^2$。何も買わなくてもよい。 重さの合計が上限以下の最大価値を求める。

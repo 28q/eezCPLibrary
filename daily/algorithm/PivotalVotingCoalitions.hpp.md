@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PivotalVotingCoalitions.hpp
 layout: document
-title: "\u3042\u308B\u7968\u56E3\u304C\u52A0\u308F\u308B\u3053\u3068\u3067\u521D\u3081\
-  \u3066\u53EF\u6C7A\u3055\u308C\u308B\u9023\u5408\u306E\u6570\u3092\u6C42\u3081\u308B"
+title: "\u6307\u5B9A\u8981\u7D20\u306E\u8FFD\u52A0\u3067\u90E8\u5206\u96C6\u5408\u548C\
+  \u304C\u95BE\u5024\u3092\u521D\u3081\u3066\u8D85\u3048\u308B\u7D44\u6570"
 ---
 
 各票団の票数と可決に必要な票数 $Q$ がある。票団 $i$ を含まない連合で、参加前は否決、$i$ 参加後は可決となるものを数える。 全票団について自身が決定票となる連合の個数を返す。

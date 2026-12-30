@@ -74,8 +74,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SpiralMarbleCascades.hpp
 layout: document
-title: "\u6E26\u5DFB\u304D\u72B6\u306E\u7389\u5217\u3092\u4E00\u65B9\u5411\u306B\u629C\
-  \u304D\u9023\u9396\u6D88\u53BB\u30FB\u7FA4\u5909\u63DB\u3059\u308B"
+title: "\u87BA\u65CB\u9806\u306E\u4E00\u6B21\u5143\u5217\u306E\u524A\u9664\u30FB\u540C\
+  \u5024\u9023\u7D9A\u533A\u9593\u6D88\u53BB\u30FB\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\
+  \u7F6E\u63DB"
 ---
 
 奇数辺の正方形の中心から左・下・右・上を巻く順でセルに玉が並ぶ。中心から指定方向の指定距離までを消し、寄せた後4個以上の同色群を同時消去し、安定した列を「群長、色」の対に変換する。

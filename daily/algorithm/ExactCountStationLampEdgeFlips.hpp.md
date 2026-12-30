@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactCountStationLampEdgeFlips.hpp
 layout: document
-title: "\u9053\u8DEF\u4E21\u7AEF\u306E\u53CD\u8EE2\u3067\u6307\u5B9A\u500B\u6570\u306E\
-  \u99C5\u706F\u3092\u70B9\u3051\u308B"
+title: "\u8FBA\u306E\u4E21\u7AEF\u306E\u30D3\u30C3\u30C8\u53CD\u8EE2\u3067 1 \u306E\
+  \u500B\u6570\u3092 K \u306B\u3059\u308B\u69CB\u6210"
 ---
 
 ## 問題

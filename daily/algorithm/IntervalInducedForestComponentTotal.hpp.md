@@ -97,8 +97,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IntervalInducedForestComponentTotal.hpp
 layout: document
-title: "\u9023\u756A\u99C5\u304C\u8A98\u5C0E\u3059\u308B\u533A\u753B\u306E\u9023\u7D50\
-  \u6210\u5206\u6570\u306E\u7DCF\u548C"
+title: "\u5168\u9802\u70B9\u756A\u53F7\u533A\u9593\u306E\u8A98\u5C0E\u68EE\u306E\u9023\
+  \u7D50\u6210\u5206\u6570\u7DCF\u548C"
 ---
 
 ## 問題

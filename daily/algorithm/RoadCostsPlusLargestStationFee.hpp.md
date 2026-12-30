@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RoadCostsPlusLargestStationFee.hpp
 layout: document
-title: "\u9053\u8DEF\u8CBB\u306E\u7DCF\u548C\u3068\u6700\u5927\u306E\u4E00\u99C5\u6599\
-  \u91D1\u3092\u5408\u308F\u305B\u305F\u6700\u5C0F\u8CBB\u7528"
+title: "\u8FBA\u91CD\u307F\u548C\uFF0B\u6700\u5927\u9802\u70B9\u91CD\u307F\u306E\u5168\
+  \u9802\u70B9\u5BFE\u6700\u5C0F\u8CBB\u7528"
 ---
 
 ## 問題

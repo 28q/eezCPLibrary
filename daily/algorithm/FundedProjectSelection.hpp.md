@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FundedProjectSelection.hpp
 layout: document
-title: "\u8CC7\u91D1\u6761\u4EF6\u3092\u6E80\u305F\u3059\u4E8B\u696D\u3092\u9078\u3073\
-  \u53CE\u76CA\u3092\u518D\u6295\u8CC7\u3059\u308B"
+title: "\u8CC7\u672C\u4E0B\u9650\u3068\u975E\u8CA0\u5897\u5206\u306E\u3042\u308B K\
+  \ \u64CD\u4F5C\u4EE5\u4E0B\u306E\u6700\u5927\u5230\u9054\u5024"
 ---
 
 各事業には必要資金と非負の純利益がある。着手時の資金は減らず、完了後に利益がそのまま加わる。 初期資金から高々 $K$ 件を選び最終資金を最大化する。

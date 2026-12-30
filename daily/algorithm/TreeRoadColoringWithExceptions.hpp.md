@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeRoadColoringWithExceptions.hpp
 layout: document
-title: "\u4F8B\u5916\u99C5\u3092\u9650\u5B9A\u3059\u308B\u6700\u5C11\u306E\u9053\u8DEF\
-  \u8272\u6570"
+title: "\u96A3\u63A5\u540C\u8272\u8FBA\u3092\u6301\u3064\u9802\u70B9\u6570\u4E0A\u9650\
+  \u4ED8\u304D\u6728\u306E\u6700\u5C11\u8FBA\u5F69\u8272\u6570"
 ---
 
 ## 問題

@@ -8,8 +8,8 @@ data:
       \u30BB\u30EB\u3092\u9078\u3073\u5F97\u70B9\u3092\u6700\u5927\u5316\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/StockedPricedIntervalSteps.hpp
-    title: "\u5728\u5EAB\u3068\u4FA1\u683C\u306E\u3042\u308B\u533A\u9593 \xB11 \u64CD\
-      \u4F5C\u3092\u8CFC\u5165\u3059\u308B"
+    title: "\u4F7F\u7528\u56DE\u6570\u4E0A\u9650\u3068\u8CBB\u7528\u4ED8\u304D\u6307\
+      \u5B9A\u533A\u9593 \xB11 \u306E\u6700\u5C0F\u5909\u63DB\u8CBB\u7528"
   - icon: ':warning:'
     path: daily/algorithm/UncoveredDominoObjectives.hpp
     title: "\u30C9\u30DF\u30CE\u304C\u8986\u308F\u306A\u3044\u30DE\u30B9\u306E\u7DCF\
@@ -21,9 +21,9 @@ data:
       \u8FBA\u88AB\u8986 (BipartiteMinimumWeightEdgeCover)"
   - icon: ':warning:'
     path: daily/graph/GraphAdapters.hpp
-    title: "\u5171\u901A\u30B0\u30E9\u30D5\u3092\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
-      \u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u30D5\u30ED\u30FC\u306B\u63A5\u7D9A\
-      \u3059\u308B"
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u306E\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
+      \u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u30D5\u30ED\u30FC\u7528\u30A2\u30C0\
+      \u30D7\u30BF"
   - icon: ':warning:'
     path: daily/graph/MinimumCostDisjointPaths.hpp
     title: "\u6307\u5B9A\u672C\u6570\u306E\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\

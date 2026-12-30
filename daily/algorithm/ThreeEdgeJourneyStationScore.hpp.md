@@ -75,7 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeEdgeJourneyStationScore.hpp
 layout: document
-title: "\u4E09\u8FBA\u3067\u8A2A\u306D\u308B\u56DB\u99C5\u306E\u6700\u5927\u5F97\u70B9"
+title: "\u9577\u30553\u306E\u5358\u7D14\u8DEF\u306E\u6700\u5927\u9802\u70B9\u91CD\u307F\
+  \u548C"
 ---
 
 ## 問題

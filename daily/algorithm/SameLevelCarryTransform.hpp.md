@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SameLevelCarryTransform.hpp
 layout: document
-title: "\u540C\u30EC\u30D9\u30EB K \u500B\u3092\u6B21\u306E\u30EC\u30D9\u30EB\u3078\
-  \u5408\u6210\u3059\u308B"
+title: "K \u500B\u306E\u540C\u5024\u8981\u7D20\u3092\u6B21\u306E\u5024\u3078\u7E70\
+  \u308A\u4E0A\u3052\u308B\u591A\u91CD\u96C6\u5408\u5909\u63DB"
 ---
 
 各レベルの個数 $P_i,Q_i$ と $K\ge2$ に対し、同レベルの品 $K$ 個を 1 段上の品 1 個にできる。 ちょうど目標になる合成回数または不可能を求める。

@@ -70,9 +70,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IndependentSetupPaybackDay.hpp
 layout: document
-title: "\u958B\u59CB\u8CBB\u7528\u3068\u65E5\u7523\u3092\u6301\u3064\u72EC\u7ACB\u306A\
-  \u751F\u7523\u30E9\u30A4\u30F3\u3067\u3001\u6B63\u5473\u306E\u76EE\u6A19\u91CF\u306B\
-  \u9054\u3059\u308B\u6700\u521D\u306E\u65E5\u3092\u6C42\u3081\u308B"
+title: "\u958B\u59CB\u8CBB\u7528\u3068\u7DDA\u5F62\u5897\u52A0\u91CF\u306E\u3042\u308B\
+  \u72EC\u7ACB\u8CC7\u6E90\u306E\u76EE\u6A19\u5230\u9054\u6642\u523B"
 ---
 
 各ラインは初日に一度だけ開始費用を払い、以後毎日決まった数量を生産する。任意の組合せを並行稼働でき、開始費用は最終産出から差し引く。 正味産出の目標に達する最短日数と、その日に正の寄与を持つライン番号を返す。達成不能なら解なし。

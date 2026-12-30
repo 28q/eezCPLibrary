@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PairSumResidueTotal.hpp
 layout: document
-title: "\u7570\u306A\u308B\u4E8C\u4F4D\u7F6E\u306E\u548C\u3092\u305D\u308C\u305E\u308C\
-  \u5270\u4F59\u306B\u76F4\u3057\u3066\u304B\u3089\u5168\u5BFE\u3076\u3093\u8DB3\u3059"
+title: "\u5168\u3066\u306E\u7570\u306A\u308B\u4E8C\u6DFB\u5B57\u306B\u3064\u3044\u3066\
+  \u548C\u306E\u5270\u4F59\u306E\u7DCF\u548C"
 ---
 
 非負整数列と正整数 $M$ を与える。相異なる二位置の順序なし対を全て一度ずつ選ぶ。 各対の和の $M$ による剰余を合計した正確な整数を返す。

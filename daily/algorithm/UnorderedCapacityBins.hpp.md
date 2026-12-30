@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UnorderedCapacityBins.hpp
 layout: document
-title: "1 \u888B\u306B\u4F55\u500B\u3067\u3082\u5165\u308B\u5BB9\u91CF\u5236\u9650\
-  \u3067\u6700\u5C11\u888B\u6570\u306B\u3059\u308B"
+title: "\u7DCF\u548C\u4E0A\u9650\u4ED8\u304D\u306E\u6700\u5C11\u30B0\u30EB\u30FC\u30D7\
+  \u5206\u5272\uFF08Bin Packing\uFF09"
 ---
 
 分割不能な品物を容量 $C$ の袋に詰める。袋の個数以外の制約はない。 すべて入れるのに必要な最少の非空袋数を求める。

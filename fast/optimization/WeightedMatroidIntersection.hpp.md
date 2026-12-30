@@ -195,8 +195,8 @@ data:
   verifiedWith: []
 documentation_of: fast/optimization/WeightedMatroidIntersection.hpp
 layout: document
-title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\u30C9\
-  \u4EA4\u5DEE"
+title: "\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\u30C9\u4EA4\u5DEE\u306E\u8981\
+  \u7D20\u6570\u5225\u6700\u5927\u91CD\u307F"
 ---
 
 同じ台集合に定義した 2 個のマトロイドに対し、両方で独立な集合の
@@ -289,10 +289,10 @@ int main() {
 n を台集合の大きさ、R を到達した個数、i を増加前の個数、
 `E_i` を実際に作る交換辺数とします。Bellman–Ford の 1 回の二方向走査で
 2 辺ぶん進み、各増加は最悪 i 回の走査で終わります。
-オラクル自身のコストを除き 1 ラウンドは `O(n + (i+1)E_i)`。
+オラクル自身のコストを除き 1 回の増加は `O(n + (i+1)E_i)`。
 `E_i = O(i(n-i))` のため、総時間の最悪は `O(n(R+1)^3)`、
 保持する証明用集合を含む領域は `O(n(R+1))` です。
-`from_independent` は 1 ラウンドに最大 `O(n(i+1))` 回の述語呼び出しがあり、
+`from_independent` は 1 回の増加で最大 `O(n(i+1))` 回の述語呼び出しがあり、
 大きい入力では一括交換オラクルを推奨します。
 
 ## ローカル計測

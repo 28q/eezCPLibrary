@@ -54,11 +54,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OriginalStockHeapRetreat.hpp
 layout: document
-title: "\u5143\u306E\u77F3\u3060\u3051\u3092\u5DE6\u4E8C\u5C71\u3078 1 \u5BFE 2 \u3067\
-  \u518D\u914D\u5206\u3059\u308B"
+title: "\u5404 i \u306E\u521D\u671F\u91CF3\u3092 i\u22121 \u306B1\u3001i\u22122 \u306B\
+  2\u79FB\u3059\u64CD\u4F5C\u306B\u3088\u308B\u6700\u5C0F\u5024\u6700\u5927\u5316"
 ---
 
-山 i の元の石を 3 個使い、i−1 に 1 個、i−2 に 2 個送る。全山の最終個数の最小を最大化する。 最大下限と各山の三個組送出数。
+非負整数列の位置 i の初期量のうち3を消費し、位置 i−1 に1、i−2 に2を加える。各点の初期量の使用上限を守り、最終列の最小値を最大化する。 最大下限と各山の三個組送出数。
 
 ## API
 

@@ -63,8 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ComplementaryPinProfiles.hpp
 layout: document
-title: "\u4E0A\u7AEF\u30FB\u4E0B\u7AEF\u304B\u3089\u4F38\u3073\u308B\u30D4\u30F3\u306E\
-  \u5F62\u72B6\u5BFE\u3067\u91CD\u306A\u3089\u306A\u3044\u7D44\u3092\u6570\u3048\u308B"
+title: "\u4E0A\u5074\u30FB\u4E0B\u5074\u306E\u5217\u5883\u754C\u5F62\u72B6\u306E\u4EA4\
+  \u5DEE\u3057\u306A\u3044\u5BFE\u306E\u500B\u6570"
 ---
 
 同じ寸法の0/1断面図で、上端が1・下端が0で連続ピンが下へ伸びる上型と、その上下逆の下型を与える。平行移動や回転をせず重ねて、どの列でもピンが重ならない上型・下型の組を数える。

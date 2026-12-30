@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicGroupCapacityRides.hpp
 layout: document
-title: "\u4E57\u8ECA\u5F8C\u306B\u5217\u306E\u672B\u5C3E\u3078\u623B\u308B\u56E3\u4F53\
-  \u306E\u5EF6\u3079\u8F38\u9001\u4EBA\u6570"
+title: "\u5BB9\u91CF\u4E0A\u9650\u4ED8\u304D\u5DE1\u56DE\u63A5\u982D\u8F9E\u79FB\u52D5\
+  \u306E\u7D2F\u8A08\u9078\u629E\u8981\u7D20\u91CD\u307F"
 ---
 
 ## 問題

@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RollingFrequencyCutoff.hpp
 layout: document
-title: "\u76F4\u8FD1\u306E\u65E5\u8A8C\u304B\u3089\u540C\u7387\u3092\u542B\u3081\u305F\
-  \u4E0A\u4F4D\u8A9E\u3092\u5217\u6319\u3059\u308B"
+title: "\u30B9\u30E9\u30A4\u30C9\u7A93\u5185\u306E\u983B\u5EA6\u4E0A\u4F4D K \u30E9\
+  \u30D9\u30EB\u5217\u6319\uFF08\u5883\u754C\u540C\u983B\u5EA6\u3092\u542B\u3080\uFF09"
 ---
 
 日ごとの語の多重集合と窓幅に対し、窓より古い日誌を除外する。 最短文字数を満たす語を出現数降順・同数なら辞書順で返し、境界と同数の語もすべて含める。

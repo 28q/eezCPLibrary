@@ -85,8 +85,8 @@ data:
   verifiedWith: []
 documentation_of: daily/geometry/GridRegionBoundary.hpp
 layout: document
-title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5883\u754C\u8F2A\u90ED\u30FB\u7A74\u30FB\u659C\
-  \u3081\u63A5\u89E6"
+title: "\u4E8C\u5024\u683C\u5B50\u306E\u9818\u57DF\u5883\u754C\u9589\u8DEF\u30FB\u7A74\
+  \u30FB\u659C\u3081\u63A5\u89E6"
 ---
 
 真偽値の長方形グリッドに対して、真のマスの和集合の境界を、格子の角を結ぶ単位辺の閉路として列挙する。

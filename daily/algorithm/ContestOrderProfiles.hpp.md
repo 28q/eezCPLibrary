@@ -190,8 +190,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ContestOrderProfiles.hpp
 layout: document
-title: "\u9806\u5E8F\u3092\u5909\u3048\u308B\u64CD\u4F5C\u3068\u89B3\u6E2C\u5217\u306E\
-  \u5FA9\u5143"
+title: "\u9806\u4F4D\u30FB\u63A5\u982D\u8F9E\u30BD\u30FC\u30C8\u30FB\u5024\u306E\u7981\
+  \u6B62\u6761\u4EF6\u4ED8\u304D\u7F6E\u63DB\u69CB\u6210"
 ---
 
 `eez::daily::arrangement`。位置・置換のラベルは0始まり。最短手数と構成手数を区別する。
@@ -218,7 +218,7 @@ int main() {
 
 <a id="swap-updates-on-collecting-passes"></a>
 
-## 交換のたびに昇順収集の走査回数を更新
+## 点交換ごとの値の昇順取得に必要な左からの走査回数
 
 置換を左から繰り返し走査し、未収集の最小ラベルだけ拾う。任意の2位置を交換するたびに必要走査回数を求める。
 
@@ -238,7 +238,7 @@ int main() {
 
 <a id="sort-deck-by-reversing-packet-order"></a>
 
-## 各束の内部順を保ったまま束順を逆転して整列
+## 連続区間内の順序を保つ区間列反転による順列整列
 
 置換を毎回複数の連続束に区切り、束の順序だけを逆転させて整列する。
 
@@ -248,7 +248,7 @@ int main() {
 
 <a id="maximize-colored-swaps-among-shortest-sorts"></a>
 
-## 最短の整列手順の中で同色位置の交換を最大化
+## 任意交換の最短整列手順における同色位置交換数の最大化
 
 置換と位置の色に対し、全交換回数を最小化し、その条件下で同色位置間の交換数を最大化する。
 
@@ -268,7 +268,7 @@ int main() {
 
 <a id="extreme-permutations-for-prefix-maxima"></a>
 
-## 接頭辞最大列を実現する最小・最大の置換
+## 接頭辞最大値列を指定した辞書順最小・最大置換
 
 指定の各接頭辞最大値をもつ置換の辞書順最小・最大を求める。
 
@@ -288,9 +288,9 @@ int main() {
 
 <a id="draft-remaining-neighbors-of-strongest"></a>
 
-## 残りの最大要素と左右 K 人を交互に獲得
+## 残存最大要素とその左右 K 個以内を削除する交互操作の所属
 
-優先度が相異なる列から、残り最大の人と左右の残存者を各 K 人まで取り除く。2チームが交互に操作した最終所属を求める。
+相異なる値の列から、残存最大要素とその左右の残存要素を各 K 個まで削除する。削除を交互のラベル0,1で記録し、各要素の削除ラベルを求める。
 
 `alternating_priority_neighborhood_draft(priority,k)`：元の各位置のチーム（0または1）。
 
@@ -298,7 +298,7 @@ int main() {
 
 <a id="restore-permutation-from-unordered-triples"></a>
 
-## 順不同の連続3項窓から全ての順列を復元
+## 連続3項の値集合の多重集合から順列を復元
 
 置換の全長3窓を、窓内・窓間ともに順序を捨てて受け取る。条件を満たすすべての置換を復元する。
 

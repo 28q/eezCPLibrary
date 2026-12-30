@@ -322,7 +322,9 @@ data:
   verifiedWith: []
 documentation_of: fast/dp/WidthDAG.hpp
 layout: document
-title: "\u6D88\u53BB\u5E45\u4ED8\u304D\u52D5\u7684 DAG \u306E\u7D4C\u8DEF\u96C6\u7D04"
+title: "\u6D88\u53BB\u5E45\u5236\u9650\u4ED8\u304D DAG \u306E\u52D5\u7684\u7D4C\u8DEF\
+  \u96C6\u7D04\uFF08\u8FBA\u91CD\u307F\u30FB\u9802\u70B9\u6709\u52B9\u6027\u66F4\u65B0\
+  \uFF09"
 ---
 
 小さい消去幅を持つ固定 DAG に対して、辺の重みと頂点の有効・無効を更新しながら、

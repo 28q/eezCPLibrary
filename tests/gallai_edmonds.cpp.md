@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/graph/GallaiEdmonds.hpp
-    title: "\u4E00\u822C\u30DE\u30C3\u30C1\u30F3\u30B0\u306E 1 \u9802\u70B9\u5909\u66F4\
-      \u3068 Gallai\u2013Edmonds \u5206\u89E3"
+    title: "\u4E00\u822C\u30B0\u30E9\u30D5\u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\
+      \u30B0\u30FB1\u9802\u70B9\u8FFD\u52A0/\u524A\u9664\u30FBGallai\u2013Edmonds\
+      \ \u5206\u89E3"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

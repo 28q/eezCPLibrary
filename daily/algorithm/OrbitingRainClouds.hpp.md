@@ -66,8 +66,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrbitingRainClouds.hpp
 layout: document
-title: "\u96F2\u3092\u74B0\u72B6\u79FB\u52D5\u3057\u5BFE\u89D2\u306E\u6C34\u3092\u8907\
-  \u88FD\u3057\u3066\u518D\u751F\u6210\u3059\u308B"
+title: "\u30C8\u30FC\u30E9\u30B9\u4E0A\u306E\u5E73\u884C\u79FB\u52D5\u3059\u308B\u70B9\
+  \u96C6\u5408\u306E\u52A0\u7B97\u30FB\u5BFE\u89D2\u8FD1\u508D\u52A0\u7B97\u30FB\u518D\
+  \u914D\u7F6E"
 ---
 
 水量盤と初期雲と移動指示に対し、雲をトーラス上で一斉平行移動し、雨を1加える。着地点は盤内の水を含む対角隣接セル数の分だけさらに増やす。その時着地していない水量2以上のセルは水2を使って次の雲になる。最終状態を求める。

@@ -89,8 +89,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoCappedRouteRoadRetention.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u65C5\u7A0B\u306E\u4E0A\u9650\u624B\u6570\u3092\u540C\u6642\
-  \u306B\u4FDD\u3063\u3066\u9053\u8DEF\u3092\u6700\u591A\u5EC3\u6B62\u3059\u308B"
+title: "\u4E8C\u7D44\u306E\u8DDD\u96E2\u4E0A\u9650\u3092\u4FDD\u3064\u6700\u5927\u8FBA\
+  \u524A\u9664\u6570"
 ---
 
 ## 問題

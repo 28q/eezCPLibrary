@@ -68,7 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MarkedRoadTupleItineraries.hpp
 layout: document
-title: "\u7279\u5225\u9053\u8DEF\u3092\u8E0F\u3080\u5730\u70B9\u5217\u306E\u500B\u6570"
+title: "\u6307\u5B9A\u8FBA\u3092\u5C11\u306A\u304F\u3068\u3082\u4E00\u5EA6\u901A\u308B\
+  \ K \u9802\u70B9\u306E\u5217\u306E\u500B\u6570"
 ---
 
 ## 問題

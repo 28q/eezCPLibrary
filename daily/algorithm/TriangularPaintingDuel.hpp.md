@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TriangularPaintingDuel.hpp
 layout: document
-title: "\u4E09\u89D2\u5F62\u306E\u90E8\u5C4B\u3067\u672A\u5857\u88C5\u306E\u96A3\u5BA4\
-  \u3092\u596A\u3044\u5408\u3046\u4E8C\u4EBA\u96F6\u548C\u30B2\u30FC\u30E0"
+title: "\u4E09\u89D2\u683C\u5B50\u4E0A\u306E\u672A\u8A2A\u554F\u96A3\u63A5\u30BB\u30EB\
+  \u3092\u9078\u629E\u3059\u308B\u96F6\u548C\u30B2\u30FC\u30E0\u306E\u5F97\u70B9\u5DEE"
 ---
 
 辺長 S の三角形を単位三角形の部屋に分けた盤、二人の開始部屋、閉鎖室に対し、交互に空いている隣室へ移動・着色する。動けなければパスし、両者が動けなくなるまでの最適な塗色数の差を求める。

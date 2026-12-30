@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FirstOpenStackBank.hpp
 layout: document
-title: "\u5DE6\u306E\u7A7A\u304D\u3078\u7A4D\u307F\u53F3\u306E\u975E\u7A7A\u304B\u3089\
-  \u4E0B\u308D\u3059\u30B9\u30BF\u30C3\u30AF\u5217\u3092\u7BA1\u7406"
+title: "\u5BB9\u91CF\u5236\u9650\u4ED8\u304D\u30B9\u30BF\u30C3\u30AF\u5217\u3078\u306E\
+  \u6700\u5DE6\u8FFD\u52A0\u30FB\u6700\u53F3\u524A\u9664"
 ---
 
 等しい容量のスタックが左から無限に並ぶ。空きのある一番左へ積む操作、右端の非空スタックから取り出す操作、指定スタックから取り出す操作を実行する。

@@ -52,11 +52,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OneHeroReserve.hpp
 layout: document
-title: "\u4EE3\u8868\u4E00\u4EBA\u3068\u6B8B\u308A\u5168\u54E1\u306E\u4E8C\u3064\u306E\
-  \u5F37\u3055\u4E0B\u9650\u3092\u6E80\u305F\u3059"
+title: "\u9078\u3093\u3060\u4E00\u8981\u7D20\u3068\u6B8B\u308A\u306E\u7DCF\u548C\u306B\
+  \u4E0B\u9650\u3092\u8AB2\u3059\u6700\u5C0F\u52A0\u7B97\u56DE\u6570"
 ---
 
-代表一人の強さを $X$ 以上にし、残る全員の強さの合計を $Y$ 以上にする。訓練 1 回で誰か一人の強さを 1 上げられる。 各下限に対して最少の訓練回数を求める。
+一要素を $X$ 以上にし、残りの総和を $Y$ 以上にする。一操作で任意の要素を 1 増やせる。 各組の下限値 $(X,Y)$ に対する最少加算回数を求める。
 
 ## API
 

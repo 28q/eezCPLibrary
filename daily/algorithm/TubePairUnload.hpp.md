@@ -82,7 +82,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TubePairUnload.hpp
 layout: document
-title: "\u7B52\u5148\u306E\u540C\u8272\u7403\u3092\u5BFE\u3067\u53D6\u308A\u51FA\u3059"
+title: "\u8907\u6570\u30B9\u30BF\u30C3\u30AF\u306E\u5148\u982D\u306E\u540C\u5024\u30DA\
+  \u30A2\u3092\u524A\u9664\u3059\u308B\u5168\u7A7A\u5316\u5224\u5B9A"
 ---
 
 ## 問題

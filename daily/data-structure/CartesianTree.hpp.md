@@ -60,7 +60,8 @@ data:
   - verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp
 documentation_of: daily/data-structure/CartesianTree.hpp
 layout: document
-title: "\u76F4\u5217\u30C7\u30FC\u30BF\u306E Cartesian \u6728"
+title: "Cartesian \u6728\uFF08\u6DFB\u5B57\u9806\u3068\u6700\u5C0F\u5024\u306E\u30D2\
+  \u30FC\u30D7\u9806\uFF09"
 ---
 
 数列 $A$ に対して、中順巡回が元の添字順で、各部分木の根がその区間の最小値になる二分木を求める。

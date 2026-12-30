@@ -57,8 +57,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LeftTurningFloorCleaner.hpp
 layout: document
-title: "\u5DE6\u65CB\u56DE\u30FB\u5F8C\u9000\u3059\u308B\u6383\u9664\u6A5F\u306E\u505C\
-  \u6B62\u72B6\u614B\u3092\u6C42\u3081\u308B"
+title: "\u672A\u8A2A\u554F\u96A3\u63A5\u30BB\u30EB\u3078\u306E\u512A\u5148\u65CB\u56DE\
+  \u30FB\u5F8C\u9000\u306B\u3088\u308B\u683C\u5B50\u79FB\u52D5\u306E\u505C\u6B62\u72B6\
+  \u614B"
 ---
 
 壁付き格子に掃除機がある。現在の床を掃除し、隣に未清掃床があれば左へ回りながら最初に向いた未清掃床へ進む。無ければ向きを変えず後退し、後ろが壁なら停止する。最終状態を求める。

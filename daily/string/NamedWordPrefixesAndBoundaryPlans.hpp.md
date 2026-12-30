@@ -363,15 +363,15 @@ data:
   verifiedWith: []
 documentation_of: daily/string/NamedWordPrefixesAndBoundaryPlans.hpp
 layout: document
-title: "\u8F9E\u66F8\u540D\u306E\u77ED\u7E2E\u30FB\u6307\u5B9A\u4E00\u81F4\u9806\u30FB\
-  \u7D42\u7AEF\u4F4D\u7F6E\u3064\u304D\u8A55\u4FA1"
+title: "\u63A5\u982D\u8F9E\u3078\u306E\u5358\u5C04\u5272\u5F53\u30FB\u4E00\u81F4\u9806\
+  \u5E8F\u30FB\u51FA\u73FE\u983B\u5EA6\u306E\u6700\u5927\u5316"
 ---
 
 独立した固定操作です。名前空間は `eez::daily`、添字は0始まり、区間は半開区間です。$N$ は入力長です。
 
 <a id="text-assign-distinct-nonempty-prefixes-minimum-total-length"></a>
 
-## 辞書語に重ならない非空の略称を割り当て総長を最小にする
+## 辞書文字列間で重ならない非空略称の最小総長割当
 
 相異なる非空語それぞれを、その語の非空接頭辞に短縮する。短縮後も全て相異なるように残す総文字数の最小を実現する長さを求める。
 
@@ -391,9 +391,9 @@ title: "\u8F9E\u66F8\u540D\u306E\u77ED\u7E2E\u30FB\u6307\u5B9A\u4E00\u81F4\u9806
 
 <a id="text-match-complement-alphabets-for-question-and-star"></a>
 
-## 疑問符と星が相補な文字集合を取るパターンを照合する
+## ? と * の対になる文字集合によるワイルドカード照合
 
-?は指定集合の一文字、星は同集合に属さない文字だけからなる任意長列、その他はリテラルとする。各入力語が一致するかを求める。
+? は指定集合に属する1文字、* は同集合に属さない文字からなる任意長列、その他はリテラルを表す。各入力文字列のパターン一致可否を求める。
 
 - **API:** `DisjointClassStarPattern(pattern,good); matches(s)`。バイト単位。星は高々一個、空列にも一致する。
 - **根拠:** 星以外の消費長は全て1なので、本文長が決まると星の対応部分も決まる。前後を固定して照合し、中間で許可集合の補集合への所属を確認する。
@@ -401,7 +401,7 @@ title: "\u8F9E\u66F8\u540D\u306E\u77ED\u7E2E\u30FB\u6307\u5B9A\u4E00\u81F4\u9806
 
 <a id="text-order-masked-dictionary-for-prescribed-first-matches"></a>
 
-## 各語の最初の一致先が指定辞書行になる優先順を作る
+## 各クエリに対する最初の一致候補の指定を満たす辞書順序
 
 同じ幅の辞書行には任意一字に合う穴を置ける。本文語とその最初の一致先としたい行の一覧に対し、全条件を満たす辞書順序を一つ求める。
 
@@ -411,7 +411,7 @@ title: "\u8F9E\u66F8\u540D\u306E\u77ED\u7E2E\u30FB\u6307\u5B9A\u4E00\u81F4\u9806
 
 <a id="text-maximize-factor-length-times-allowed-ending-frequency"></a>
 
-## 許可された位置に終わる出現数と部分語長の積を最大にする
+## 許可終端での部分文字列出現数とその長さの積の最大化
 
 本文と禁止終端マスクを与える。非空部分語の長さと、禁止されていない位置で終わるその語の出現数の積を最大化する。
 
@@ -431,7 +431,7 @@ title: "\u8F9E\u66F8\u540D\u306E\u77ED\u7E2E\u30FB\u6307\u5B9A\u4E00\u81F4\u9806
 
 <a id="text-group-preorder-arity-forest-labels-by-depth"></a>
 
-## 前順の名前と子数からなる森を深さ別の順序に直す
+## 前順走査の節点名・子数列から深さ別の森を復元
 
 英字名,子数の組を各木の前順で並べたカンマ区切り表記を与える。元の兄弟順を保って深さ別に名前を取り出す。
 

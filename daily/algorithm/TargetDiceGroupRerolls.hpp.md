@@ -80,9 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TargetDiceGroupRerolls.hpp
 layout: document
-title: "\u632F\u308A\u76F4\u3057\u3092\u9078\u3079\u308B\u516C\u5E73\u306A\u30B5\u30A4\
-  \u30B3\u30ED\u3067\u3001\u6700\u7D42\u306E\u51FA\u76EE\u983B\u5EA6\u306E\u6307\u5B9A\
-  \u5206\u5272\u3092\u6700\u5C0F\u671F\u5F85\u56DE\u6570\u3067\u4F5C\u308B"
+title: "\u4E00\u69D8\u62BD\u9078\u306E\u63A1\u5426\u9078\u629E\u3067\u6307\u5B9A\u983B\
+  \u5EA6\u5206\u5272\u3092\u4F5C\u308B\u6700\u5C11\u671F\u5F85\u8A66\u884C\u56DE\u6570"
 ---
 
 公平な $M$ 面のサイコロを順に振り、出目を確定すると次へ進む。一度の出目を見て捨て、同じサイコロを振り直してもよい。最後に正の出現回数を並べ替えた列を指定分割に一致させる。 最適な採否選択による総ロール数の期待値を返す。

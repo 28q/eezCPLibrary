@@ -147,8 +147,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiscountStoreRoundTrip.hpp
 layout: document
-title: "\u4EFB\u610F\u306E\u7279\u58F2\u5E97\u3092\u56DE\u53CE\u3059\u308B\u5F80\u5FA9\
-  \u306E\u6700\u5927\u7D14\u7BC0\u7D04\u984D"
+title: "\u521D\u56DE\u9802\u70B9\u5229\u5F97\u3068\u8FBA\u8CBB\u7528\u306E\u5DEE\u3092\
+  \u6700\u5927\u5316\u3059\u308B\u9589\u6B69\u9053"
 ---
 
 ## 問題

@@ -52,11 +52,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DelayedSharingCohorts.hpp
 layout: document
-title: "\u4E00\u5B9A\u671F\u9593\u3060\u3051\u6BCE\u65E5\u4E00\u4EBA\u306B\u77E5\u3089\
-  \u305B\u308B\u96C6\u56E3\u306E\u4EBA\u6570\u63A8\u79FB\u3092\u6C42\u3081\u308B"
+title: "\u9045\u5EF6 D \u304B\u3089 F\u22121 \u307E\u3067\u306E\u518D\u751F\u7523\u3092\
+  \u884C\u3046\u500B\u6570\u6F38\u5316\u5F0F"
 ---
 
-初日に一人が情報を得る。知った日から $D$ 日後に毎日一人に知らせ始め、$F$ 日後に忘れてその日から知らせない。各日の新規人数、伝える人数、まだ覚えている人数を求める。
+時刻1に要素1個を生成する。各要素は生成から D 時刻後に新要素を毎時刻1個生成し始め、F 時刻後には消滅して生成しない。各時刻の生成数・生成可能数・残存数を求める。
 
 ## API
 

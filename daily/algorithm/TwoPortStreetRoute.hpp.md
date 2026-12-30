@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoPortStreetRoute.hpp
 layout: document
-title: "\u5404\u30BF\u30A4\u30EB\u306E\u4E8C\u3064\u306E\u51FA\u53E3\u304C\u565B\u307F\
-  \u5408\u3046\u8857\u8DEF\u3067\u7D4C\u8DEF\u3092\u5FA9\u5143\u3059\u308B"
+title: "\u4E8C\u65B9\u5411\u306E\u63A5\u7D9A\u6761\u4EF6\u3092\u6301\u3064\u683C\u5B50\
+  \u30BB\u30EB\u9593\u306E\u9023\u7D50\u7D4C\u8DEF"
 ---
 
 各セルに直線または曲がり角の二出口タイルを固定する。隣接する双方の出口が向かい合う辺だけを通って、指定セル間を結ぶ最短経路を返す。

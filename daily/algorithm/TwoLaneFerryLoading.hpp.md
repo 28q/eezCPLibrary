@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoLaneFerryLoading.hpp
 layout: document
-title: "2\u8ECA\u7DDA\u306E\u7532\u677F\u3078\u5230\u7740\u9806\u306B\u7A4D\u3081\u308B\
-  \u6700\u5927\u53F0\u6570"
+title: "\u4E8C\u5BB9\u91CF\u306E\u9806\u5E8F\u56FA\u5B9A\u63A5\u982D\u8F9E\u5272\u5F53\
+  \u306E\u6700\u5927\u500B\u6570"
 ---
 
 ## 問題

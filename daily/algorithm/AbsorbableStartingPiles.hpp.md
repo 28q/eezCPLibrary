@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AbsorbableStartingPiles.hpp
 layout: document
-title: "\u4ED6\u306E\u5C71\u3092\u3059\u3079\u3066\u5438\u53CE\u3067\u304D\u308B\u521D\
-  \u671F\u5C71\u3092\u5217\u6319\u3059\u308B"
+title: "\u4ED6\u306E\u5168\u8981\u7D20\u3092\u5438\u53CE\u3067\u304D\u308B\u521D\u671F\
+  \u8981\u7D20\u306E\u6DFB\u5B57\u5217\u6319"
 ---
 
 非負の質量を持つ山の一つを選ぶ。現在の質量以下の未使用の山を 1 個吸収し、その質量を得る。 すべて吸収可能な初期山の元添字を返す。

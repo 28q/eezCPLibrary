@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/math/PermutationGroup.hpp
-    title: "\u7F6E\u63DB\u7FA4\u306E\u6240\u5C5E\u5224\u5B9A\u3068\u8F9E\u66F8\u9806\
-      \u7D22\u5F15"
+    title: "\u7F6E\u63DB\u7FA4\u306E\u6240\u5C5E\u5224\u5B9A\u30FB\u7FA4\u4F4D\u6570\
+      \u30FB\u8F9E\u66F8\u9806\u9806\u4F4D\u3068\u9006\u5F15\u304D"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

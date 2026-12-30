@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FiniteLifeGeneration.hpp
 layout: document
-title: "\u516B\u8FD1\u508D\u306E\u751F\u5B58\u30FB\u8A95\u751F\u898F\u5247\u3067\u4E16\
-  \u4EE3\u3092\u540C\u6642\u66F4\u65B0\u3059\u308B"
+title: "\u4E8C\u5024\u683C\u5B50\u306E\u516B\u8FD1\u508D\u500B\u6570\u306B\u4F9D\u5B58\
+  \u3059\u308B\u540C\u6642\u66F4\u65B0\uFF08\u30E9\u30A4\u30D5\u30B2\u30FC\u30E0\uFF09"
 ---
 
 二値長方形の生きたセルは生きた八近傍が2個または3個のときだけ残り、空きセルはちょうど3個のときに生まれる。外側を常に空として次世代の盤面を求める。

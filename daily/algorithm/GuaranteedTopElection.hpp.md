@@ -76,11 +76,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/GuaranteedTopElection.hpp
 layout: document
-title: "\u6B8B\u4F59\u7968\u3092\u3069\u3046\u914D\u3089\u308C\u3066\u3082\u5F53\u9078\
-  \u3067\u304D\u308B\u7968\u6570\u3092\u5019\u88DC\u5225\u306B\u6C42\u3081\u308B"
+title: "\u6B8B\u4F59\u52A0\u7B97\u306E\u4EFB\u610F\u914D\u5206\u306B\u5BFE\u3059\u308B\
+  \u4E0A\u4F4D M \u4F4D\u306E\u4FDD\u8A3C\u306B\u5FC5\u8981\u306A\u52A0\u7B97\u91CF"
 ---
 
-現在票と未配分の $R$ 票が与えられる。ある候補に $x$ 票を確保した後、他候補に残り全票を任意に配る。自分より票が多い候補が $M$ 人未満なら当選する。 全候補それぞれについて当選を保証する最少の $x$ を求める。
+現在値の列と未配分の非負整数 $R$ が与えられる。要素 $i$ に $x$ を加えた後、残り $R-x$ を他要素へ任意に配分する。 自分より大きい要素が常に $M$ 個未満となる最小の $x$ を各要素について求める。
 
 ## API
 

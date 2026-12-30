@@ -4,8 +4,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/geometry/BinaryGridRectangles.hpp
-    title: "\u3059\u3079\u3066\u771F\u306E\u9577\u65B9\u5F62\u306E\u500B\u6570\u3068\
-      \u6700\u5927\u9762\u7A4D"
+    title: "\u4E8C\u5024\u683C\u5B50\u306E\u5168\u8981\u7D20 1 \u306E\u9577\u65B9\u5F62\
+      \u306E\u500B\u6570\u30FB\u6700\u5927\u9762\u7A4D"
   - icon: ':warning:'
     path: tests/daily_grid_and_lattice.cpp
     title: tests/daily_grid_and_lattice.cpp

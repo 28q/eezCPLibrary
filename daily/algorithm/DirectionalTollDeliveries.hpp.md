@@ -75,8 +75,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DirectionalTollDeliveries.hpp
 layout: document
-title: "\u65B9\u5411\u5225\u306E\u6599\u91D1\u6F14\u7B97\u304C\u3042\u308B\u8857\u3067\
-  \u5168\u914D\u9054\u5F8C\u306E\u6700\u5927\u6240\u6301\u91D1\u3092\u6C42\u3081\u308B"
+title: "\u8FBA\u65B9\u5411\u3054\u3068\u306E\u7B97\u8853\u66F4\u65B0\u3068\u6307\u5B9A\
+  \u30BB\u30EB\u96C6\u5408\u8A2A\u554F\u306E\u6700\u5927\u5230\u9054\u5024"
 ---
 
 各方向の移動によって所持金に正定数の加減乗除が適用される。格子で待機もでき、顧客を訪問したとき一回限りの配達収入を任意で得る。制限手数で全配達する最大の最終所持金を求める。

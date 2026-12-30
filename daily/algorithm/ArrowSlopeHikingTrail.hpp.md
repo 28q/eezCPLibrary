@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ArrowSlopeHikingTrail.hpp
 layout: document
-title: "\u659C\u9762\u306E\u5411\u304D\u306B\u5F93\u3044\u540C\u3058\u30BB\u30EB\u3092\
-  \u4E8C\u5EA6\u8E0F\u307E\u306A\u3044\u6700\u9577\u5C71\u9053\u3092\u6C42\u3081\u308B"
+title: "\u65B9\u5411\u5236\u7D04\u4ED8\u304D\u969C\u5BB3\u7269\u683C\u5B50\u306E\u6700\
+  \u9577\u5358\u7D14\u8DEF"
 ---
 
 壁・平地・矢印からなる盤で、矢印セルを出るときはその方向にだけ進む。始点から終点までセルを再訪しない道の最長歩数を求める。

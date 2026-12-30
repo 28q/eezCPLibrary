@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CappedFairGiftContributions.hpp
 layout: document
-title: "\u5404\u4EBA\u306E\u652F\u6255\u4E0A\u9650\u3092\u5B88\u308A\u3001\u5171\u540C\
-  \u8CFC\u5165\u4EE3\u3092\u6700\u3082\u5747\u7B49\u306B\u5272\u308A\u632F\u308B"
+title: "\u500B\u5225\u4E0A\u9650\u4ED8\u304D\u6574\u6570\u914D\u5206\u3067\u5E73\u5747\
+  \u304B\u3089\u306E\u504F\u5DEE\u3092\u8F9E\u66F8\u9806\u6700\u5C0F\u5316"
 ---
 
 各人の支払上限と合計費用に対し、平均からの距離を大きい順に辞書順最小化する。 上限の大きい人、同額なら入力順を端数優先とした支払い内訳。足りなければ不可能を返す。

@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/graph/WeightedBlossom.hpp
-    title: "\u91CD\u307F\u4ED8\u304D\u4E00\u822C\u30B0\u30E9\u30D5\u30DE\u30C3\u30C1\
-      \u30F3\u30B0\u3068\u6700\u9069\u6027\u8A3C\u660E"
+    title: "\u4E00\u822C\u30B0\u30E9\u30D5\u306E\u6700\u5927\u91CD\u307F\u30DE\u30C3\
+      \u30C1\u30F3\u30B0\uFF08Blossom\u30FB\u6700\u9069\u6027\u8A3C\u660E\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

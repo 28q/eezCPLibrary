@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/data-structure/LazyRectangle.hpp
-    title: "\u9577\u65B9\u5F62\u4E00\u62EC\u66F4\u65B0\u3064\u304D\u70B9\u96C6\u5408"
+    title: "\u4E8C\u6B21\u5143\u70B9\u96C6\u5408\u306E\u9577\u65B9\u5F62\u4E00\u62EC\
+      \u66F4\u65B0\u30FB\u9577\u65B9\u5F62\u96C6\u7D04"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -48,11 +48,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExchangeableNestLabels.hpp
 layout: document
-title: "\u5DE3\u306E\u4E2D\u8EAB\u3092\u4E38\u3054\u3068\u4EA4\u63DB\u3057\u306A\u304C\
-  \u3089\u5404\u500B\u4F53\u306E\u5C45\u5834\u6240\u3092\u6C42\u3081\u308B"
+title: "\u8981\u7D20\u306E\u6240\u5C5E\u79FB\u52D5\u30FB\u4E8C\u96C6\u5408\u306E\u5168\
+  \u8981\u7D20\u4EA4\u63DB\u30FB\u6240\u5C5E\u7167\u4F1A"
 ---
 
-初め、鳩 $i$ は巣 $i$ にいる。鳩一羽の移動と、二つの巣に属する全ての鳩の同時交換を繰り返す。 任意の鳩が今いる巣の番号を定数時間で返す。
+初期状態で要素 $i$ は集合 $i$ に属する。一要素の所属移動と、二つの集合の全要素の交換を繰り返す。 指定要素の現在の所属番号を定数時間で返す。
 
 ## API
 

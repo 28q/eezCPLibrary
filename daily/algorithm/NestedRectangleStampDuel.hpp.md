@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NestedRectangleStampDuel.hpp
 layout: document
-title: "\u4E8C\u4EBA\u304C\u9806\u306B\u9577\u65B9\u5F62\u3092\u5857\u308B\u3068\u304D\
-  \u6B8B\u308B\u91CD\u307F\u306E\u6700\u9069\u5024"
+title: "\u4E8C\u9577\u65B9\u5F62\u306E\u5857\u308A\u3068\u6D88\u53BB\u306B\u3088\u308B\
+  \u6B8B\u5B58\u91CD\u307F\u548C\u306E minimax"
 ---
 
 非負の盤に先手が指定サイズの長方形を一つ塗り、後手が別の指定サイズの長方形を一つ消す。先手は残る総和を最大化し後手は最小化するときの値を求める。

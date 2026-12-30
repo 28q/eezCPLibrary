@@ -65,8 +65,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PopulationBorderAveraging.hpp
 layout: document
-title: "\u4EBA\u53E3\u5DEE\u304C\u6307\u5B9A\u7BC4\u56F2\u306E\u56FD\u5883\u3092\u958B\
-  \u304D\u9023\u7D50\u6210\u5206\u3054\u3068\u306B\u5747\u3059"
+title: "\u8FBA\u9078\u629E\u6761\u4EF6\u4ED8\u304D\u9023\u7D50\u6210\u5206\u306E\u5E8A\
+  \u5E73\u5747\u7F6E\u63DB\u306E\u53CD\u5FA9"
 ---
 
 非負の人口盤と整数 L,R に対し、隣接セルの人口差の絶対値が L 以上 R 以下の国境をすべて開く。できた各連結成分を平均の床に同時更新する。国境が一つも開かなくなるまでの日数と最終盤を求める。

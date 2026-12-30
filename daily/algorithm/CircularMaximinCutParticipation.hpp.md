@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CircularMaximinCutParticipation.hpp
 layout: document
-title: "\u5186\u74B0\u306E\u5206\u5272\u7247\u306E\u6700\u5C0F\u91CD\u307F\u3092\u6700\
-  \u5927\u306B\u3057\u3001\u4F7F\u3048\u308B\u5207\u308C\u76EE\u3092\u6C42\u3081\u308B"
+title: "\u5186\u74B0\u306E K \u533A\u9593\u5206\u5272\u306E\u6700\u5C0F\u533A\u9593\
+  \u548C\u6700\u5927\u5316\u3068\u53EF\u80FD\u306A\u5207\u65AD\u4F4D\u7F6E"
 ---
 
 非負重みの円環を $K$ 個の非空な連続片に分ける。各片の重みの最小を最大化し、最適な分け方のどれかで使える切れ目をすべて求める。

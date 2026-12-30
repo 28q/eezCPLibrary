@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ContiguousRobotBudget.hpp
 layout: document
-title: "\u6700\u5927\u8D77\u52D5\u8CBB\u3068\u7D2F\u7A4D\u904B\u8EE2\u8CBB\u3067\u7A3C\
-  \u50CD\u53EF\u80FD\u306A\u6700\u9577\u533A\u9593"
+title: "max C[i]+\u533A\u9593\u9577\xD7sum R[i] \u304C\u4E0A\u9650\u4EE5\u4E0B\u306E\
+  \u6700\u9577\u533A\u9593"
 ---
 
 起動費 $C_i$ と単位運転費 $R_i$ を持つロボット列がある。連続区間を稼働させる費用が $\max C_i+L\sum R_i$ のとき、予算内で最長の区間を求める。

@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FenceClearRectangle.hpp
 layout: document
-title: "\u5185\u90E8\u306B\u969C\u5BB3\u7269\u3092\u8A31\u3059\u9577\u65B9\u5F62\u306E\
-  \u67F5\u3092\u6700\u5927\u9762\u7A4D\u3067\u7F6E\u304F"
+title: "\u5916\u5468\u304C\u5168\u3066\u7A7A\u304D\u30BB\u30EB\u3068\u306A\u308B\u6700\
+  \u5927\u9762\u7A4D\u9577\u65B9\u5F62"
 ---
 
 障害物のある盤面に、外周の全セルが空いている軸平行長方形を置く。内部には障害物があってもよいとき、最大面積と一つの配置を求める。

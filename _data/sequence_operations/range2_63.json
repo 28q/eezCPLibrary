@@ -15,8 +15,8 @@
   {
     "id": "neighbor-sponsored-holiday-block",
     "family": "range",
-    "title": "両隣から無料化できる連続休日を最小費用で作る",
-    "problem": "各日を有料で選ぶか、既に両隣が選ばれた日を無料で追加できる。連続して少なくとも $K$ 日を選ぶための最小費用と購入日を求める。",
+    "title": "選択点の両隣が既選択なら費用0となる連続 K 点の最小選択費用",
+    "problem": "各位置の選択費用があり、既に両隣が選択されている位置は費用0で追加できる。少なくとも K 点連続して選択されるようにする最小費用と有料選択位置を求める。",
     "result": "cost、対象の半開区間 left,end、購入する添字 paid。費用非負、0≤K≤N。",
     "path": "daily/algorithm/NeighborSponsoredHolidayBlock.hpp",
     "aliases": [
@@ -29,7 +29,7 @@
   {
     "id": "three-slope-run-maximum-sum",
     "family": "range",
-    "title": "増加・減少・増加の三相を備えた連続区間和を最大化する",
+    "title": "狭義増加・減少・増加の3区間を持つ区間和の最大化",
     "problem": "連続区間を山と谷で三つに分け、狭義増加、狭義減少、狭義増加の順で各相に一辺以上含める。区間和の最大値と折返点を求める。",
     "result": "sum、半開区間 left,end、山 peak、谷 trough。該当区間がなければ nullopt。",
     "path": "daily/algorithm/ThreeSlopeRunMaximumSum.hpp",
@@ -84,7 +84,7 @@
   {
     "id": "maximum-interior-peaks-by-raises",
     "family": "range",
-    "title": "内点の山を最多作る最小加算量と位置を求める",
+    "title": "単位加算で局所最大数を最大化する最小総加算量",
     "problem": "整数列の任意の位置に1ずつ足せる。両隣より高い内点の個数を最大化し、その中で総加算量が最少となる山と追加量を求める。",
     "result": "cost、山の添字 peaks、対応する加算量 raises。両端は数えない。負値も許す。",
     "path": "daily/algorithm/MaximumInteriorPeaksByRaises.hpp",

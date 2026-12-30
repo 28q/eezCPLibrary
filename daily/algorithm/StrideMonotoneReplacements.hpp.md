@@ -66,8 +66,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StrideMonotoneReplacements.hpp
 layout: document
-title: "\u6B69\u5E45\u3054\u3068\u306E\u975E\u6E1B\u5C11\u5217\u306B\u3059\u308B\u6700\
-  \u5C11\u7F6E\u63DB\u3092\u5FA9\u5143\u3059\u308B"
+title: "i \u3068 i+K \u306E\u5024\u304C\u975E\u6E1B\u5C11\u306B\u306A\u308B\u6700\u5C0F\
+  \u4E00\u70B9\u7F6E\u63DB\u6570"
 ---
 
 整数列の任意の点を書き換え、すべての $i$ で $a_i\le a_{i+K}$ にする。変更点が最少の完成列を求める。

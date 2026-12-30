@@ -54,8 +54,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EnergyTokenTrading.hpp
 layout: document
-title: "\u4F7F\u3044\u5207\u308A\u30C8\u30FC\u30AF\u30F3\u3092\u8868\u304B\u88CF\u3067\
-  \u4F7F\u3044\u5F97\u70B9\u3092\u7A3C\u3050"
+title: "\u672A\u4F7F\u7528\u8981\u7D20\u306E\u8CBB\u7528\u6D88\u8CBB\u30FB\u4FA1\u5024\
+  \u56DE\u53CE\u3068\u3057\u3066\u306E\u9078\u629E\u3067\u5F97\u70B9\u3092\u6700\u5927\
+  \u5316"
 ---
 
 トークンを表で使うとその値だけ体力を払い 1 点、裏で使うと 1 点を払いその値の体力を得る。体力・得点は負にできない。 初期得点 0 から到達できる最大得点を求める。

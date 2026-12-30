@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactSlidingRouteCountNetwork.hpp
 layout: document
-title: "\u59CB\u70B9\u304B\u3089\u7D42\u70B9\u307E\u3067\u306E\u9053\u6570\u304C\u6307\
-  \u5B9A\u5024\u306B\u306A\u308B\u6ED1\u308A\u53F0\u7DB2"
+title: "\u59CB\u70B9\u7D42\u70B9\u9593\u306E\u7D4C\u8DEF\u6570\u3092 M \u306B\u3059\
+  \u308B N \u9802\u70B9DAG\u69CB\u6210"
 ---
 
 ## 問題

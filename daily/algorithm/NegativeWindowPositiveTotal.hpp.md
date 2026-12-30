@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NegativeWindowPositiveTotal.hpp
 layout: document
-title: "\u5168\u4F53\u306E\u548C\u306F\u6B63\u3001\u3059\u3079\u3066\u306E\u90E8\u5206\
-  \u9577\u65B9\u5F62\u306E\u548C\u306F\u8CA0"
+title: "\u5168\u4F53\u548C\u304C\u6B63\u304B\u3064\u5168 a\xD7b \u90E8\u5206\u77E9\
+  \u5F62\u548C\u304C\u8CA0\u306E\u6574\u6570\u884C\u5217\u69CB\u6210"
 ---
 
 $H\times W$ の整数盤で、全体和を正、すべての連続 $a\times b$ 領域の和を負にする値の配置を求める。

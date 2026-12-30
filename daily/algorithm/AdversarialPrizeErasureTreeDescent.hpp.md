@@ -70,8 +70,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AdversarialPrizeErasureTreeDescent.hpp
 layout: document
-title: "\u5831\u916C\u304C\u4E00\u3064\u305A\u3064\u6D88\u3055\u308C\u308B\u6728\u4E0B\
-  \u964D\u30B2\u30FC\u30E0"
+title: "\u5404\u624B\u306B\u6575\u5BFE\u7684\u306A\u9802\u70B9\u5831\u916C\u524A\u9664\
+  \u304C\u3042\u308B\u6839\u4ED8\u304D\u6728\u306E\u6700\u5927\u4FDD\u8A3C\u4E0B\u964D\
+  \u5F97\u70B9"
 ---
 
 ## 問題

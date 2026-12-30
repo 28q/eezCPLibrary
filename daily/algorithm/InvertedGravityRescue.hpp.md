@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/InvertedGravityRescue.hpp
 layout: document
-title: "\u8DB3\u5834\u3067\u91CD\u529B\u3092\u53CD\u8EE2\u3057\u76EE\u7684\u5730\u3092\
-  \u901A\u904E\u3059\u308B"
+title: "\u5782\u76F4\u79FB\u52D5\u3092\u5F37\u5236\u3059\u308B\u683C\u5B50\u3067\u6307\
+  \u5B9A\u30BB\u30EB\u3092\u901A\u308B\u6700\u5C11\u65B9\u5411\u53CD\u8EE2\u6570"
 ---
 
 壁付き格子を下向きの重力で開始する。落下中は落ち続け、支えがあるときだけ横移動または重力反転を行える。目的地を通る最少反転数を求める。

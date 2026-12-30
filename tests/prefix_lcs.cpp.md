@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/string/PrefixLCS.hpp
-    title: "\u63A5\u982D\u8F9E\xD7\u90E8\u5206\u533A\u9593LCS\u3068\u672B\u5C3E\u30ED\
-      \u30FC\u30EB\u30D0\u30C3\u30AF"
+    title: "\u63A5\u982D\u8F9E\u3068\u90E8\u5206\u6587\u5B57\u5217\u306E LCS\uFF08\
+      \u672B\u5C3E\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

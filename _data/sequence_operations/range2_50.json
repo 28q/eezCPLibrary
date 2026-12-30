@@ -15,8 +15,8 @@
   {
     "id": "card-flip-visible-sum-costs",
     "family": "range",
-    "title": "表裏のカードを返して作れる各合計の最少反転数",
-    "problem": "表裏に非負整数を書いたカードがすべて表向きに並ぶ。裏返すカードを選んで可視値の合計を作る。各合計に必要な最少反転数を求める。",
+    "title": "各添字の二候補から選ぶ各総和の最小第2候補選択数",
+    "problem": "各位置に非負整数の候補が2つあり、初期状態では第1候補を選んでいる。各選択和について、第2候補を選ぶ最小位置数を求める。",
     "result": "出力 [s] は合計 s の最少枚数。不可能なら -1。出力範囲より大きい合計も到達不能。",
     "path": "daily/algorithm/CardFlipVisibleSumCosts.hpp",
     "aliases": [
@@ -41,8 +41,8 @@
   {
     "id": "ranked-mixture-concentration",
     "family": "range",
-    "title": "二群から一本ずつ混ぜた濃度を順位で選ぶ",
-    "problem": "各容器に溶質量と溶媒量が入った二群がある。各群から一容器ずつ選び全量を混ぜた濃度のうち、大きい順で $K$ 番目を求める。",
+    "title": "二群から一組ずつ選ぶ比 (a+c)/(a+b+c+d) の K 番目",
+    "problem": "正の総量 a+b を持つ対 (a,b) の二集合が与えられる。各集合から1対を選び、(a+c)/(a+b+c+d) の大きい順で K 番目を求める。",
     "result": "最大値を 1 番とし、0 から 1 の比率を long double で返す。百分率表示には 100 倍する。",
     "path": "daily/algorithm/RankedMixtureConcentration.hpp",
     "aliases": [
@@ -69,8 +69,8 @@
   {
     "id": "alternating-dice-finish-race",
     "family": "range",
-    "title": "異なるサイコロで交互に進む二人の先着勝率",
-    "problem": "二人が別々の開始位置から、交互に各自の一様サイコロを振って前進する。先にゴールに到達または通過した方が勝つ場合の先手勝率を求める。",
+    "title": "異なる離散一様増分の交互前進による初到達勝率",
+    "problem": "異なる初期位置を持つ二つの確率過程が、交互にそれぞれの指定された正の整数の離散一様増分だけ前進する。終点以上に先に達する側が勝つ場合の先手の勝率を求める。",
     "result": "先手が同じ投数で先に動くことを含めた確率を $998244353$ で返す。",
     "path": "daily/algorithm/AlternatingDiceFinishRace.hpp",
     "aliases": [

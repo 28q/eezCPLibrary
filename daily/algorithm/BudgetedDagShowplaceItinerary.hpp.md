@@ -87,8 +87,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BudgetedDagShowplaceItinerary.hpp
 layout: document
-title: "\u5236\u9650\u6642\u9593\u5185\u306B\u8A2A\u554F\u3059\u308BDAG\u306E\u99C5\
-  \u6570\u3092\u6700\u5927\u5316"
+title: "\u8FBA\u91CD\u307F\u548C\u4E0A\u9650\u4ED8\u304DDAG\u306E\u59CB\u70B9\u7D42\
+  \u70B9\u9593\u6700\u5927\u9802\u70B9\u6570\u30D1\u30B9"
 ---
 
 ## 問題

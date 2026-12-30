@@ -57,8 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PriorityColorFlood.hpp
 layout: document
-title: "\u540C\u6642\u306B\u5E83\u304C\u308B\u8907\u6570\u306E\u8272\u3092\u5230\u7740\
-  \u6642\u523B\u3068\u540C\u7740\u512A\u5148\u9806\u3067\u5857\u308A\u5206\u3051\u308B"
+title: "\u5230\u9054\u6642\u523B\u30FB\u540C\u7740\u512A\u5148\u9806\u4F4D\u306B\u3088\
+  \u308B\u591A\u59CB\u70B9\u30E9\u30D9\u30EB\u4F1D\u64AD"
 ---
 
 各初期色セルから四方へ一歩ずつ同時に塗り広げる。最初に到達した色で確定し、同じ時刻なら大きい色番号が勝つ。全セルの確定色とその時刻を求める。

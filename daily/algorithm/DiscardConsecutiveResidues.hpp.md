@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiscardConsecutiveResidues.hpp
 layout: document
-title: "\u540C\u3058\u5270\u4F59\u304B\u6B21\u306E\u5270\u4F59\u306E\u672D\u3092\u7D9A\
-  \u3051\u3066\u6368\u3066\u308B"
+title: "\u96A3\u63A5\u5270\u4F59\u306E\u524A\u9664\u5217\u3067\u6B8B\u308B\u5024\u306E\
+  \u7DCF\u548C\u3092\u6700\u5C0F\u5316"
 ---
 
 最初は任意の札を捨てる。以後、直前が $x$ なら $x$ または $(x+1)\bmod M$ が描かれた札を一枚捨てられる。 残る札の値の和の最小値を求める。

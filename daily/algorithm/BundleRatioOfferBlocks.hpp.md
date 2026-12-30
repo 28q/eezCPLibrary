@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BundleRatioOfferBlocks.hpp
 layout: document
-title: "\u5404\u70B9\u306E\u500D\u6570\u30FB\u7D04\u6570\u6761\u4EF6\u306B\u5171\u901A\
-  \u89E3\u304C\u3042\u308B\u6700\u5C11\u533A\u9593\u3078\u5206\u3051\u308B"
+title: "b[i]|x \u304B\u3064 x|a[i]b[i] \u3092\u6E80\u305F\u3059\u5171\u901A x \u3054\
+  \u3068\u306E\u6700\u5C0F\u533A\u9593\u5206\u5272"
 ---
 
 正整数の組 $(a_i,b_i)$ の列を最少個数の連続区間に分ける。各区間では共通の正整数 $x$ を選び、その区間の全ての組に対して $b_i\mid x$ かつ $x\mid a_i b_i$ を満たすこと。

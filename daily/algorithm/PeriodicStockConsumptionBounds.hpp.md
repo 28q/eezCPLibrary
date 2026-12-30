@@ -53,9 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PeriodicStockConsumptionBounds.hpp
 layout: document
-title: "\u5B9A\u671F\u7684\u306A\u5728\u5EAB\u89B3\u6E2C\u304B\u3089\u81EA\u7531\u6D88\
-  \u8CBB\u3068\u4E00\u5B9A\u901F\u5EA6\u6D88\u8CBB\u306E\u6700\u4F4E\u91CF\u3092\u8A08\
-  \u7B97\u3059\u308B"
+title: "\u975E\u8CA0\u88DC\u5145\u4ED8\u304D\u96E2\u6563\u89B3\u6E2C\u304B\u3089\u6D88\
+  \u8CBB\u7DCF\u91CF\u306E\u4E0B\u9650\u3092\u6C42\u3081\u308B"
 ---
 
 等時間隔の在庫数が与えられ、補充量は非負で自由である。消費は自由な場合と、在庫が正なら一定速度で減る場合の二通りを考える。 観測と両立する最小消費量を各方式について返し、後者の一区間あたりの必要速度も示す。

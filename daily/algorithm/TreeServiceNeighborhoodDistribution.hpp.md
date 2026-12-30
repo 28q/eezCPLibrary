@@ -79,8 +79,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TreeServiceNeighborhoodDistribution.hpp
 layout: document
-title: "\u62E0\u70B9\u3068\u305D\u306E\u96A3\u306B\u3088\u3063\u3066\u30AB\u30D0\u30FC\
-  \u3055\u308C\u308B\u99C5\u6570\u306E\u5206\u5E03"
+title: "\u9078\u629E\u9802\u70B9\u3068\u96A3\u63A5\u9802\u70B9\u306B\u3088\u308B\u6728\
+  \u306E\u652F\u914D\u9818\u57DF\u30B5\u30A4\u30BA\u5206\u5E03"
 ---
 
 ## 問題

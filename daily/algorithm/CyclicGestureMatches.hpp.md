@@ -56,8 +56,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CyclicGestureMatches.hpp
 layout: document
-title: "3 \u3059\u304F\u307F\u306E 2 \u888B\u3092\u5BFE\u6226\u3055\u305B\u305F\u6700\
-  \u5C11\u52DD\u6570\u3068\u6700\u591A\u52DD\u6570"
+title: "\u4E09\u30E9\u30D9\u30EB\u306E\u5FAA\u74B0\u52DD\u6557\u95A2\u4FC2\u306B\u304A\
+  \u3051\u308B\u4E00\u5BFE\u4E00\u5BFE\u5FDC\u306E\u6700\u5C0F\u30FB\u6700\u5927\u52DD\
+  \u6570"
 ---
 
 両者の 3 種の手の枚数が与えられ、カードを 1 対 1 に組んで使い切る。手 $i$ は $(i+1)\bmod3$ にだけ勝つ。 左側の勝ち数の最小値と最大値を求める。

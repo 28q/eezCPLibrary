@@ -50,9 +50,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SelfFundedGroupPairing.hpp
 layout: document
-title: "\u5404\u73ED\u306E\u4E88\u7B97\u304C\u8CBB\u7528\u3092\u4E0A\u56DE\u308B\u3088\
-  \u3046\u3001\u4F5C\u308C\u308B\u4E8C\u4EBA\u4EE5\u4E0A\u306E\u73ED\u6570\u3092\u6700\
-  \u5927\u5316\u3059\u308B"
+title: "\u5404\u7D44\u306E\u5DEE\u5206\u7DCF\u548C\u304C\u975E\u8CA0\u3068\u306A\u308B\
+  \u30B5\u30A4\u30BA2\u4EE5\u4E0A\u306E\u4E92\u3044\u306B\u7D20\u306A\u7D44\u6570\u6700\
+  \u5927\u5316"
 ---
 
 各参加者は費用と予算を一つずつ持つ。参加しない人がいてよい。各班では全員の予算合計が費用合計以上でなければならない。 二人以上の班の最大数と、それを達成する二人組の元添字列を返す。

@@ -56,8 +56,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EarliestBingoDraw.hpp
 layout: document
-title: "\u547C\u3070\u308C\u305F\u30BB\u30EB\u5217\u3067\u521D\u3081\u3066\u4E00\u5217\
-  \u304C\u305D\u308D\u3046\u6642\u523B\u3092\u6C42\u3081\u308B"
+title: "\u30BB\u30EB\u306E\u9010\u6B21\u30DE\u30FC\u30AF\u3067\u884C\u30FB\u5217\u30FB\
+  \u5BFE\u89D2\u7DDA\u304C\u521D\u3081\u3066\u5168\u9078\u629E\u3068\u306A\u308B\u6642\
+  \u523B"
 ---
 
 空の正方形盤に指定されたセルを順にマークする。横一列、縦一列または盤を貫く2本の対角線のいずれかが初めて全マークとなる時刻と、その時点で完成した線を求める。

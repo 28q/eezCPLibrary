@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoDimensionalCoinRadius.hpp
 layout: document
-title: "\u4E8C\u6210\u5206\u306E\u786C\u8CA8\u3092\u91CD\u306D\u3066\u6307\u5B9A\u534A\
-  \u5F84\u306B\u5C4A\u304F\u6700\u5C11\u679A\u6570\u3092\u6C42\u3081\u308B"
+title: "\u975E\u8CA0\u6574\u6570\u30D9\u30AF\u30C8\u30EB\u306E\u548C\u306E\u30CE\u30EB\
+  \u30E0\u3092 R \u306B\u3059\u308B\u6700\u5C11\u500B\u6570"
 ---
 
 硬貨は二つの非負成分を持つ。各種類を何枚でも選び、成分別に合計した座標を $(x,y)$ とする。  $x^2+y^2=R^2$ に届く最少枚数と使った硬貨の種類列を返す。

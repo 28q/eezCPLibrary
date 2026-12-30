@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AdaptiveAttemptBudget.hpp
 layout: document
-title: "\u7D50\u679C\u3092\u898B\u3066\u6B21\u306E\u6311\u6226\u3092\u9078\u3076\u3068\
-  \u304D\u306E\u6700\u5927\u671F\u5F85\u5F97\u70B9\u3092\u6C42\u3081\u308B"
+title: "\u6210\u529F\u78BA\u7387\u30FB\u8CBB\u7528\u306E\u3042\u308B\u518D\u8A66\u884C\
+  \u3067\u4E88\u7B97\u5185\u306E\u6700\u5927\u671F\u5F85\u5F97\u70B9"
 ---
 
 得点・1回の費用・成功率が公開された課題列と予算が与えられる。挑戦結果を見て次の課題を選び、同じ課題の得点は一度だけ受け取るときの最大期待得点を求める。

@@ -2,8 +2,8 @@
   {
     "id": "text-terminator-suffix-reference",
     "family": "text",
-    "title": "共通接尾辞を共有する最短の参照テープ",
-    "problem": "語の列と終端文字に対し、各語を指定位置から次の終端文字まで読む形式で格納する最短テープと開始位置を求める。",
+    "title": "接尾辞共有による区切り文字付き辞書文字列の最小格納長",
+    "problem": "文字列群と終端文字が与えられる。連結列の指定位置から次の終端文字まで読むと各入力文字列を復元できるようにする。最短連結列と各開始位置を求める。",
     "result": "最短テープと各語の開始位置",
     "path": "daily/string/WordSupplyAndMatching.hpp",
     "anchor": "text-terminator-suffix-reference",
@@ -17,7 +17,7 @@
   {
     "id": "text-ordered-palindrome-word-pairs",
     "family": "text",
-    "title": "順に連結して回文になる相異なる二添字を列挙",
+    "title": "文字列を順に連結すると回文となる相異なる添字対の列挙",
     "problem": "語列に対し、指定順に連結すると回文になる相異なる添字の順序対を全て求める。",
     "result": "重複のない添字対（出力順は任意）",
     "path": "daily/string/WordSupplyAndMatching.hpp",
@@ -47,7 +47,7 @@
   {
     "id": "text-all-prefixes-in-dictionary",
     "family": "text",
-    "title": "一字ずつ完成語を経由できる最長辞書語",
+    "title": "すべての非空接頭辞が辞書にある最長文字列",
     "problem": "辞書に対し、空語から1文字ずつ末尾に付け、各段階で辞書に含まれる語だけを経由して作れる最長の非空語を求める。",
     "result": "最長同率なら辞書順最小、なければ nullopt",
     "path": "daily/string/WordSupplyAndMatching.hpp",
@@ -62,8 +62,8 @@
   {
     "id": "text-run-limited-greatest-subbag",
     "family": "text",
-    "title": "同字ランの上限を守り在庫から最大の語を作る",
-    "problem": "文字の在庫と同字の連続長上限に対し、一部を捨ててもよいとして構成可能な辞書順最大語を求める。",
+    "title": "各文字の個数上限と同字連続長上限付き辞書順最大文字列",
+    "problem": "各文字の使用可能個数と同じ文字の連続長上限が与えられる。上限を満たす文字列の辞書順最大値を求める（余る文字は使わなくてよい）。",
     "result": "符号なしバイト順の最大語",
     "path": "daily/string/WordSupplyAndMatching.hpp",
     "anchor": "text-run-limited-greatest-subbag",
@@ -95,8 +95,8 @@
   {
     "id": "text-flexible-source-match-intervals",
     "family": "text",
-    "title": "自由に合わせる文字種を選び一致区間数を最大化",
-    "problem": "等長2文字列と種類数上限に対し、元の語の高々指定種類の文字を出現ごとに自由に変更して、一致する連続区間の個数を最大化する。",
+    "title": "高々 K 文字種の自由置換による一致連続区間数の最大化",
+    "problem": "等長二文字列と整数 K に対し、元列の高々 K 種類の文字を選び、それらの各出現を独立に置換できる。置換後に対応するすべての位置が一致する連続区間数を最大化する。",
     "result": "最大の区間数と選んだ元の文字種",
     "path": "daily/string/WordSupplyAndMatching.hpp",
     "anchor": "text-flexible-source-match-intervals",
@@ -140,8 +140,8 @@
   {
     "id": "text-expiring-position-equality",
     "family": "text",
-    "title": "一時非表示と交換を挟んで二語の一致を照会",
-    "problem": "等長2語に対し、指定期限まで両語の同じ位置を比較から外す操作・任意2セルの交換・非表示位置を除く一致照会を時刻順に処理する。",
+    "title": "期限付き比較位置除外・文字交換・二文字列一致クエリ",
+    "problem": "等長の二文字列を保持する。指定位置を期限付きで両列の比較から除く操作、任意の二セルを交換する操作、除外位置を無視した二列一致照会を時刻順に処理する。",
     "result": "各照会時点の一致判定",
     "path": "daily/string/WordSupplyAndMatching.hpp",
     "anchor": "text-expiring-position-equality",

@@ -8,8 +8,9 @@ data:
       \u88DC\u5B8C\u6570"
   - icon: ':heavy_check_mark:'
     path: fast/graph/ForestPartition.hpp
-    title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\
-      \u304D\u7DCF\u548C"
+    title: "\u6839\u4ED8\u304D\u5168\u57DF\u68EE\u306E\u91CD\u307F\u7A4D\u548C\uFF08\
+      \u6307\u5B9A\u8FBA\u306E\u5FC5\u9808\u30FB\u7981\u6B62\u30FB\u91CD\u307F\u7F6E\
+      \u63DB\uFF09"
   - icon: ':warning:'
     path: tests/euler_completion.cpp
     title: tests/euler_completion.cpp
@@ -208,7 +209,8 @@ data:
   - verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
 documentation_of: fast/linear-algebra/MinorIndex.hpp
 layout: document
-title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
+title: "\u884C\u30FB\u5217\u524A\u9664\u307E\u305F\u306F\u6210\u5206\u52A0\u7B97\u5F8C\
+  \u306E\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50"
 ---
 
 一定の長方形行列を前処理し、少数の行・列を除いたり成分を加算したときの行列式を繰り返し求める。元の行列は特異でもよい。問い合わせは互いに独立で、[ランク 1 更新付き行列](https://28q.github.io/eezCPLibrary/fast/linear-algebra/RankOneMatrix.hpp.html) と異なり変更は蓄積しない。

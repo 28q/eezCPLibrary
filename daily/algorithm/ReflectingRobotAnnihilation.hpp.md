@@ -94,8 +94,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReflectingRobotAnnihilation.hpp
 layout: document
-title: "\u58C1\u3067\u53CD\u5C04\u3057\u885D\u7A81\u6D88\u6EC5\u3059\u308B\u30ED\u30DC\
-  \u30C3\u30C8\u306E\u6642\u523B"
+title: "\u7DDA\u5206\u4E0A\u306E\u7B49\u901F\u70B9\u306E\u7AEF\u70B9\u53CD\u5C04\u30FB\
+  \u6574\u6570\u6642\u523B\u885D\u7A81\u6D88\u6EC5\u306E\u6642\u523B"
 ---
 
 ## 問題

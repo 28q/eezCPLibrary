@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CommonPerformerChangeOrder.hpp
 layout: document
-title: "\u9023\u7D9A\u51FA\u6F14\u306B\u3088\u308B\u65E9\u7740\u66FF\u3048\u56DE\u6570\
-  \u3092\u6700\u5C0F\u306B\u3059\u308B\u6F14\u76EE\u9806\u3092\u6C42\u3081\u308B"
+title: "\u96C6\u5408\u5217\u306E\u9806\u5217\u3067\u96A3\u63A5\u4E8C\u96C6\u5408\u306E\
+  \u7A4D\u96C6\u5408\u30B5\u30A4\u30BA\u306E\u7DCF\u548C\u3092\u6700\u5C0F\u5316"
 ---
 
 各演目の出演者集合が与えられる。すべての演目をちょうど一度ずつ並べ、隣り合う両演目に出る人を一人一回ずつ数える。 早着替え総数の最小値と、達成する演目の順番を返す。

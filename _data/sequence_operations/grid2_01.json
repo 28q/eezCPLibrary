@@ -2,9 +2,9 @@
   {
     "id": "cross-blast-walls",
     "family": "grid",
-    "title": "同じ場所を再び叩くと四方向の最寄りの壁を壊す",
-    "problem": "全マスに壁がある長方形と爆破座標の列に対し、壁ならその一枚を壊し、更地なら上下左右の各方向で最初の壁を同時に壊す。各時刻の残存数を求める。",
-    "result": "各爆破の直後に残る壁数。",
+    "title": "指定セルまたは四方向の最寄り残存セルを削除する動的個数管理",
+    "problem": "長方形格子の全セルが初め残存している。指定セルが残存していれば削除し、削除済みなら上下左右の各方向で最寄りの残存セルを同時に削除する。",
+    "result": "各操作後の残存セル数を求める。",
     "path": "daily/algorithm/CrossBlastWalls.hpp",
     "aliases": [
       "ABC370 D",
@@ -15,7 +15,7 @@
   {
     "id": "watcher-shadow-route",
     "family": "grid",
-    "title": "監視者の視線を横切らずに歩く最短路",
+    "title": "障害物で遮られる方向付き直線を避ける格子最短路",
     "problem": "壁・四方向を向く監視者・出発点・目標がある格子に対し、遮られない視線上のセルには立ち入らずに歩く最少歩数を求める。",
     "result": "最少歩数。到達不能なら −1。",
     "path": "daily/algorithm/WatcherShadowRoute.hpp",
@@ -28,9 +28,9 @@
   {
     "id": "refill-medicine-route",
     "family": "grid",
-    "title": "一度きりの回復薬で移動エネルギーを補う",
-    "problem": "床と壁、任意地点の使い切り薬が与えられる。初期エネルギー0から隣接移動で1消費し、その場の薬で値を指定量に置換して終点に着けるか判定する。",
-    "result": "到達可能かを返す。",
+    "title": "地点ごとの残移動数の一度限りの置換による格子到達判定",
+    "problem": "障害物付き格子と、指定セルで高々一度ずつ残量を指定値に置換できる操作群が与えられる。初期残量は 0、隣接移動の費用は 1。同じセルに複数の操作があってよい。",
+    "result": "指定終点への到達可否を返す。",
     "path": "daily/algorithm/RefillMedicineRoute.hpp",
     "aliases": [
       "ABC348 D",
@@ -54,7 +54,7 @@
   {
     "id": "row-quota-harvest",
     "family": "grid",
-    "title": "右下へ進み各行の上限までの商品を回収する",
+    "title": "行ごとの選択数上限付き右下単調路の最大重み和",
     "problem": "各セルに一つの価値と行ごとの回収上限がある。左上から右・下だけで右下まで進み、通ったセルの品を任意に回収するときの最大合計価値を求める。",
     "result": "最大合計価値。",
     "path": "daily/algorithm/RowQuotaHarvest.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "window-paint-exterior-colors",
     "family": "grid",
-    "title": "一枚の窓を覆った後に外側に残る色数",
+    "title": "固定サイズ長方形の外部にある異なる値の個数",
     "problem": "色つきの盤と固定サイズの窓について、窓を任意の位置に置き、その内側をすべて隠す。各配置で見えている異なる色の数を求める。",
     "result": "窓の左上座標ごとの可視色数。",
     "path": "daily/algorithm/WindowPaintExteriorColors.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "straight-run-repair",
     "family": "grid",
-    "title": "一直線に指定個数の印を完成する最少の補修",
+    "title": "横・縦の長さ K の連続区間を全指定値にする最小点変更数",
     "problem": "良品 o、補修可能 .、補修不能 x からなる盤で、横または縦に連続した K マスをすべて良品にする最少補修数と位置を求める。",
     "result": "補修数・始点・向き。不能なら nullopt。",
     "path": "daily/algorithm/StraightRunRepair.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "free-walk-square-warp",
     "family": "grid",
-    "title": "無料の歩行と近傍へのワープの最少回数",
+    "title": "四近傍費用 0・周囲 5×5 への移動費用 1 の格子最短路",
     "problem": "壁付き格子の床で四近傍は無料、縦横の座標差がともに2以内の任意の床へは壁を飛び越えて1回でワープできる。終点までの最小ワープ回数を求める。",
     "result": "最小ワープ回数。到達不能なら −1。",
     "path": "daily/algorithm/FreeWalkSquareWarp.hpp",

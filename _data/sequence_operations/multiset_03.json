@@ -15,7 +15,7 @@
   {
     "id": "bag-clone-and-swap-equalization",
     "family": "multiset",
-    "title": "袋全体の複製と交換で一色の袋を作る",
+    "title": "全多重集合の複製と要素交換による全値一致",
     "problem": "袋の複製に 1 手、任意の 2 袋間で品を 1 個ずつ交換するのに 1 手かかる。初めに袋は 1 個。",
     "result": "いずれかの袋を一色にする最小手数を求める",
     "path": "daily/algorithm/ArrayCloneEqualization.hpp",
@@ -28,9 +28,9 @@
   {
     "id": "bag-minimum-splash-damage-rounds",
     "family": "multiset",
-    "title": "一斉ダメージと単体追加ダメージで全 HP を尽くす",
-    "problem": "各ラウンドは全員に $B$ ダメージ、選んだ 1 体には追加で $A$ ダメージを与える。負の HP は 0 と扱う。",
-    "result": "全 HP を 0 にする最少ラウンド数を求める",
+    "title": "全要素減算と一要素の追加減算で全値を非正にする最少操作数",
+    "problem": "全成分に $B$ を減算し、選んだ一成分に追加で $A$ を減算する操作を繰り返す。負の値は0とみなす。",
+    "result": "全成分を0にする最少操作回数を求める。",
     "path": "daily/algorithm/SplashDamageRounds.hpp",
     "aliases": [
       "Widespread",
@@ -84,7 +84,7 @@
   {
     "id": "bag-maximum-equal-portion",
     "family": "multiset",
-    "title": "同じ大きさの K 個の取り分を切る",
+    "title": "分割可能な非負量から同サイズ K 個を取り出す最大サイズ",
     "problem": "山を自由に整数サイズに切れるが、別の山どうしを合体できない。余りを捨てて、同じ正のサイズの取り分を $K$ 個以上作る。",
     "result": "取り分サイズの最大値を求める",
     "path": "daily/algorithm/PortionCutting.hpp",
@@ -123,7 +123,7 @@
   {
     "id": "bag-minimum-dice-sum-edits",
     "family": "multiset",
-    "title": "面の書き換えで 2 袋の合計をそろえる",
+    "title": "整数列の値置換で二多重集合の総和を一致させる最少変更数",
     "problem": "両袋のサイコロの目は $1,\\ldots,F$。各手で 1 個を任意の有効な目に変えられる。",
     "result": "両袋の目の和を等しくする最少変更数を求める",
     "path": "daily/algorithm/DiceSumEdits.hpp",
@@ -175,7 +175,7 @@
   {
     "id": "bag-minimum-last-stone",
     "family": "multiset",
-    "title": "2 個の石をぶつけて最後の石を軽くする",
+    "title": "二要素を差に置換して最終残量を最小化",
     "problem": "任意の 2 石 $a,b$ を選び、差の絶対値の石 1 個に置き換える。差 0 は消える。",
     "result": "石が高々 1 個になるまで操作したときの最小残量を求める",
     "path": "daily/algorithm/LastStoneDiscrepancy.hpp",

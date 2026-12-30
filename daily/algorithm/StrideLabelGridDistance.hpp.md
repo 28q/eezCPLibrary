@@ -55,8 +55,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StrideLabelGridDistance.hpp
 layout: document
-title: "\u756A\u53F7\u3092\u4E00\u5B9A\u9593\u9694\u3067\u305F\u3069\u308B\u79FB\u52D5\
-  \u8DDD\u96E2\u3092\u7E70\u308A\u8FD4\u3057\u8ABF\u3079\u308B"
+title: "\u6DFB\u5B57\u304C D \u305A\u3064\u5897\u3048\u308B\u5EA7\u6A19\u5217\u306E\
+  \u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u548C\u30AF\u30A8\u30EA"
 ---
 
 1 から HW を一度ずつ書いた格子と間隔 D に対し、L, L+D, …, R の順にラベル間をマンハッタン距離で移動する。各区間の総距離を求める。

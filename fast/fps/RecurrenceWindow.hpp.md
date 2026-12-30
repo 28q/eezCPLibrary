@@ -144,7 +144,8 @@ data:
   - verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp
 documentation_of: fast/fps/RecurrenceWindow.hpp
 layout: document
-title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u9023\u7D9A\u9805\u3068\u8EE2\u7F6E"
+title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u9023\u7D9A\u9805\uFF08\u4EFB\u610F\u958B\
+  \u59CB\u6DFB\u5B57\uFF09\u3068\u8EE2\u7F6E"
 ---
 
 線形漸化式と連続する添字区間を固定して前処理し、異なる初期条件から同じ区間を何度も求める。逆に、その区間の線形統計を初期条件の係数へ引き戻すこともできる。

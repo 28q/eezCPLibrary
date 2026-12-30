@@ -116,8 +116,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HalfPriceFlightTicket.hpp
 layout: document
-title: "\u7247\u9053\u4FBF\u306E\u4E00\u679A\u3060\u3051\u3092\u534A\u984D\u306B\u3057\
-  \u3066\u6700\u5C11\u8CBB\u7528\u3067\u5230\u7740\u3059\u308B"
+title: "\u4E00\u8FBA\u306E\u5E8A\u534A\u6E1B\u3092\u8A31\u3059\u6709\u5411\u30B0\u30E9\
+  \u30D5\u6700\u77ED\u8DEF"
 ---
 
 ## 問題

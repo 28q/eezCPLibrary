@@ -7,8 +7,8 @@ data:
       \u9593\u548C\uFF09"
   - icon: ':warning:'
     path: daily/string/EditableWordSchedules.hpp
-    title: "\u8A9E\u306E\u7BC4\u56F2\u7DE8\u96C6\u30FB\u6BB5\u968E\u7684\u56DE\u6587\
-      \u30FB\u8F9E\u66F8\u9806\u6574\u5217"
+    title: "\u6587\u5B57\u5217\u306E\u533A\u9593\u7DE8\u96C6\u30FB\u56DE\u6587\u30FB\
+      \u8F9E\u66F8\u9806\u6574\u5217"
   - icon: ':warning:'
     path: daily/string/PrefixFunction.hpp
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"

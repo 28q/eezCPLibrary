@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ImplicitBinaryStationNavigation.hpp
 layout: document
-title: "\u9014\u4E2D\u306E\u99C5\u756A\u53F7\u304C\u5DE8\u5927\u306B\u306A\u308B\u4E8C\
-  \u5206\u6728\u79FB\u52D5\u306E\u7D42\u70B9\u6574\u7406"
+title: "\u5DE8\u5927\u306A\u4E8C\u9032\u30D2\u30FC\u30D7\u6728\u306E\u79FB\u52D5\u5217\
+  \u306E\u7D42\u70B9\u756A\u53F7"
 ---
 
 ## 問題

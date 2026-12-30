@@ -60,12 +60,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OrderedBrushGapIndex.hpp
 layout: document
-title: "\u6307\u5B9A\u533A\u9593\u3092\u5857\u3089\u305A\u306B\u6B8B\u3057\u305F\u3068\
-  \u304D\u306B\u5FC5\u8981\u306A\u6FC3\u8272\u4E0A\u66F8\u304D\u306E\u7B46\u6570\u3092\
-  \u6C42\u3081\u308B"
+title: "\u6307\u5B9A\u9664\u5916\u533A\u9593\u3092\u6B8B\u3059\u8272\u756A\u53F7\u306E\
+  \u975E\u6E1B\u5C11\u4E0A\u66F8\u304D\u306E\u6700\u5C0F\u64CD\u4F5C\u56DE\u6570"
 ---
 
-区間を一色に塗る一筆を繰り返す。上書きは同じ色かより濃い色だけ。目標色列の指定区間を空白のまま、それ以外を一致させる最小筆数を答える。
+数値が大きいほど濃い色を表す目標列が与えられる。区間を同一値で上書きできるが、既に設定済みの値を下げる上書きは不可。指定区間を未更新として、それ以外を目標値にする最小操作回数を区間ごとに求める。
 
 ## API
 

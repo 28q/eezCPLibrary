@@ -74,9 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PassingCourseHourAllocation.hpp
 layout: document
-title: "\u5168\u79D1\u76EE\u3092\u5408\u683C\u3055\u305B\u305F\u4E0A\u3067\u3001\u7DCF\
-  \u52C9\u5F37\u6642\u9593\u306E\u7BC4\u56F2\u5185\u3067\u5F97\u70B9\u548C\u3092\u6700\
-  \u5927\u5316\u3059\u308B"
+title: "\u5404\u7FA4\u306E\u89E3\u306E\u4E0B\u9650\u4ED8\u304D\u6642\u9593\u5236\u9650\
+  \u914D\u5206\u306E\u5F97\u70B9\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 各科目について、1時間以上の各勉強時間に対応する得点と、全体で使える時間が与えられる。 各科目で最低点以上を取り、得点和が最大となる配分とその和を返す。無理なら解なし。

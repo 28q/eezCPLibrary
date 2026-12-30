@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/EqualServingPieceCuts.hpp
 layout: document
-title: "\u6CE8\u6587\u6570\u3060\u3051\u540C\u3058\u5927\u304D\u3055\u306E\u54C1\u7247\
-  \u3092\u53D6\u308A\u51FA\u3059\u6700\u5C0F\u5207\u65AD\u56DE\u6570\u3092\u6C42\u3081\
-  \u308B"
+title: "\u540C\u9577\u306E\u65AD\u7247\u3092\u6307\u5B9A\u500B\u6570\u53D6\u308A\u51FA\
+  \u3059\u6700\u5C11\u5207\u65AD\u56DE\u6570"
 ---
 
 品の大きさは正整数、一本の切断で一つの品片を任意の正の大きさ二つに分ける。作る共通の一人前の大きさは自由で、余りは捨ててよい。 指定人数への同量提供に必要な最少切断回数と共通量の既約分数を返す。

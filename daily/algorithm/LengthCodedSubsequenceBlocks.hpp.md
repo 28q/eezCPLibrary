@@ -72,8 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LengthCodedSubsequenceBlocks.hpp
 layout: document
-title: "\u5148\u982D\u306B\u9577\u3055\u3092\u66F8\u3044\u305F\u30D6\u30ED\u30C3\u30AF\
-  \u5217\u3078\u524A\u9664\u3057\u5168\u90E8\u5206\u5217\u3082\u6570\u3048\u308B"
+title: "\u9577\u3055 k \u3092\u5148\u982D\u306B\u6301\u3064\u30D6\u30ED\u30C3\u30AF\
+  \u3078\u306E\u6700\u5C0F\u524A\u9664\u6570\u3068\u90E8\u5206\u5217\u6570"
 ---
 
 整数列から要素を削り、正の値 $k$ の直後にデータがちょうど $k$ 個続くブロックを連結する。最少削除でできる列と、成立する非空部分列の個数を求める。

@@ -10,8 +10,9 @@ data:
       \u6027"
   - icon: ':heavy_check_mark:'
     path: daily/graph/CanonicalShortestRoutes.hpp
-    title: "\u540C\u5024\u898F\u5247\u3064\u304D\u306E\u56FA\u5B9A\u7D42\u70B9\u6700\
-      \u77ED\u8DEF"
+    title: "\u56FA\u5B9A\u7D42\u70B9\u6700\u77ED\u8DEF\uFF08\u8DDD\u96E2\u30FB\u8FBA\
+      \u6570\u30FB\u9802\u70B9\u5217\u30FB\u8FBA ID \u5217\u306E\u8F9E\u66F8\u9806\
+      \uFF09"
   - icon: ':warning:'
     path: daily/graph/CriticalPathSchedule.hpp
     title: "\u5148\u884C\u5236\u7D04\u306E\u5DE5\u7A0B\u8A08\u753B\u3068\u30AF\u30EA\

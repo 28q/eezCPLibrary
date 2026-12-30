@@ -2,7 +2,7 @@
   {
     "id": "bag-high-value-refractory-days",
     "family": "multiset",
-    "title": "大きい報酬の後に連休を入れ、期限内の収入を最大化する",
+    "title": "閾値超過タスクの直後に d 日の空白を置く報酬最大化",
     "problem": "各仕事は一度だけ選べ、任意の日に一件実行できる。報酬が $M$ を超す仕事の翌日から $d$ 日間は全ての仕事ができない。",
     "result": "与えられた日数内で得られる最大の報酬を求める",
     "path": "daily/algorithm/HighRewardRestDays.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-first-repeat-flower-value",
     "family": "multiset",
-    "title": "同じ種類の初回と再購入で評価の違う花を選ぶ",
+    "title": "各種類で初回と二回目以降の利得が異なる K 回選択",
     "problem": "各花は初回の価値 $a_i$ と二本目以降毎回の価値 $b_i$ を持ち、同じ種類を何本でも選べる。",
     "result": "ちょうど $K$ 本で最大の総価値とその購入内訳を求める",
     "path": "daily/algorithm/FirstRepeatFlowerValue.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-limited-display-or-cash",
     "family": "multiset",
-    "title": "各人に限定品か希望額の現金を贈り総支出を最小化する",
+    "title": "各要素の添字上限付き一対一割当と個別の代替費用の最小化",
     "problem": "商品価格は番号順に非減少で、各実物の在庫は 1 個。希望番号 $k_i$ の人には番号 $j\\le k_i$ の未使用品を買うか、$k_i$ 番商品の価格と同額の現金を渡せる。",
     "result": "全員に贈る最少支出と商品・現金の内訳を求める",
     "path": "daily/algorithm/DisplayGiftOrCash.hpp",
@@ -54,9 +54,9 @@
   {
     "id": "bag-decimal-growth-population",
     "family": "multiset",
-    "title": "十進数字を一斉に育て分裂後の個数を求める",
-    "problem": "各世代に全ての数字粒を同時に 1 増やす。0～8 は次の数字一粒へ、9 は 1 と 0 の二粒になる。粒の並びは考えない。",
-    "result": "与えられた世代数後の総粒数を剰余で求める",
+    "title": "数字 0〜8 を +1、9 を 1,0 に置換する反復後の総桁数",
+    "problem": "十進数字の多重集合に対し、全数字を同時に 0〜8 なら次の数字、9 なら 1 と 0 の二数字へ置き換える。",
+    "result": "指定反復回数後の数字の総数を指定法で求める。",
     "path": "daily/algorithm/DecimalGrowthPopulation.hpp",
     "aliases": [
       "CF1513C",
@@ -67,7 +67,7 @@
   {
     "id": "bag-majority-dominant-runner",
     "family": "multiset",
-    "title": "全てのライバルに種目の過半数で勝つ選手を探す",
+    "title": "全ベクトルに成分の過半数で厳密に小さいベクトルを探す",
     "problem": "各選手の種目別記録が与えられ、小さい記録が勝ち、同記録は勝ちに含めない。相手ごとに全種目の厳密な過半数で勝つことを要求する。",
     "result": "全ての他選手に勝つ候補がいればその添字を返す",
     "path": "daily/algorithm/MajorityDominantRunner.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-adversarial-countdown-removals",
     "family": "multiset",
-    "title": "敵対する加算を受けながら降順上限で品を取り除く",
+    "title": "降順の閾値以下の削除と敵対的な点加算の最大反復回数",
     "problem": "最初に $k$ を選ぶ。$t=k,k-1,\\ldots,1$ の順に、自分は値が $t$ 以下の品を一つ除き、敵は残りの好きな一品に $t$ を足す（空の場合は何もしない）。",
     "result": "相手の選択にかかわらず最後まで除去できる最大の $k$ を求める",
     "path": "daily/algorithm/AdversarialCountdownRemovals.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-limited-growth-multipliers",
     "family": "multiset",
-    "title": "三つの増幅薬を使い吸収できる粒数を最大化する",
+    "title": "現在値未満の要素の吸収と回数制限付き倍増による最大選択数",
     "problem": "自分より厳密に小さい強さ $x$ の粒は吸収でき、強さが $\\lfloor x/2\\rfloor$ 増える。途中で強さを 2 倍にする薬を二つ、3 倍にする薬を一つ、それぞれ高々一度使える。",
     "result": "初期の強さから吸収可能な最大個数を求める",
     "path": "daily/algorithm/LimitedGrowthMultipliers.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-first-special-price-purchases",
     "family": "multiset",
-    "title": "最初の一品だけ専用価格で買って購入数を最大にする",
+    "title": "各要素の初回選択費用と通常費用が異なる予算内最大選択数",
     "problem": "商品ごとに「最初に買う価格」と「二品目以降の通常価格」がある。各商品は 1 回までで、何か買うなら必ず一品を最初の価格で買う。",
     "result": "予算内の最大購入数と最初に選ぶ商品を含む購入順を求める",
     "path": "daily/algorithm/FirstSpecialPricePurchases.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-best-fixed-size-mixture",
     "family": "multiset",
-    "title": "指定個数の食塩水を混ぜ、濃度が最大になる選択を厳密に求める",
+    "title": "K 要素の選択による重み付き平均の最大化",
     "problem": "容器ごとに正の重量と 0～100 の整数パーセント濃度がある。ちょうど $K$ 個を選んで全量を混ぜる。",
     "result": "質量加重濃度を最大にする容器と、その百分率を既約分数で返す",
     "path": "daily/algorithm/ExactFixedSizeMixture.hpp",

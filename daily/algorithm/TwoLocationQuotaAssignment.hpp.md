@@ -42,8 +42,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoLocationQuotaAssignment.hpp
 layout: document
-title: "\u4E8C\u4F1A\u5834\u306E\u5B9A\u54E1\u3092\u6E80\u305F\u3059\u6700\u5C0F\u8CBB\
-  \u7528\u306E\u914D\u5C5E\u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u30B0\u30EB\u30FC\u30D7\u306E\u6307\u5B9A\u30B5\u30A4\u30BA\u3092\u6E80\
+  \u305F\u3059\u6700\u5C0F\u8CBB\u7528\u5272\u5F53"
 ---
 
 全員を二会場のいずれかへ派遣する。人ごとに両会場への非負費用があり、第一会場にはちょうど $K$ 人を送る。 合計費用が最小となる第一会場の人の添字を求める。

@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RemovableCoverageProviders.hpp
 layout: document
-title: "\u8CC7\u6E90\u5225\u306E\u5FC5\u8981\u62C5\u5F53\u4EBA\u6570\u3092\u4FDD\u3063\
-  \u305F\u307E\u307E\u5916\u305B\u308B\u62C5\u5F53\u8005\u3092\u5168\u3066\u6C42\u3081\
-  \u308B"
+title: "\u591A\u91CD\u96C6\u5408\u88AB\u8986\u306E\u5FC5\u8981\u983B\u5EA6\u3092\u4FDD\
+  \u3064\u5358\u4E00\u96C6\u5408\u306E\u524A\u9664\u53EF\u80FD\u6027"
 ---
 
 各担当者の受け持つ資源と各資源の必要人数を与える。同じ人の同じ資源への重複登録は一人と数える。 一人だけ外しても全資源が必要人数に届く担当者番号を返す。

@@ -58,9 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CappedCheckoutLanes.hpp
 layout: document
-title: "\u9078\u3079\u308B\u30EC\u30B8\u6570\u3092\u5236\u9650\u3057\u3066\u6307\u5B9A\
-  \u500B\u6570\u306E\u7CBE\u7B97\u304C\u7D42\u308F\u308B\u6700\u521D\u306E\u6642\u523B\
-  \u3092\u6C42\u3081\u308B"
+title: "\u51E6\u7406\u5668\u306E\u9078\u629E\u6570\u4E0A\u9650\u4ED8\u304D\u5468\u671F\
+  \u51E6\u7406\u306E\u6700\u77ED\u5B8C\u4E86\u6642\u9593"
 ---
 
 各レジは固定の準備時間後に一定時間ごとに一品を処理し、生涯の処理数にも上限がある。高々 $R$ 台を同時に選べる。 全レジ合計で目標個数が終わる最早時刻を求める。

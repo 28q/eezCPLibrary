@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PrebidAlternatingDraft.hpp
 layout: document
-title: "\u4EA4\u4E92\u6307\u540D\u306E\u524D\u306B\u5F8C\u624B\u304C\u5024\u3092\u5897\
-  \u3084\u305B\u308B\u3068\u304D\u3001\u5148\u624B\u306E\u53D6\u308A\u5206\u512A\u4F4D\
-  \u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u4E8B\u524D\u52A0\u7B97\u4E88\u7B97\u4ED8\u304D\u306E\u4EA4\u4E92\u8981\u7D20\
+  \u9078\u629E\u30B2\u30FC\u30E0\u306E\u6700\u5C0F\u5F97\u70B9\u5DEE"
 ---
 
 共通評価の非負整数品を二人が一個ずつ交互に取り、先手は取り分の差を最大化、後手は最小化する。ゲーム前に後手は評価値を合計 $K$ まで増やせる。 最終差の最小値と達成する元添字別の増加量を返す。

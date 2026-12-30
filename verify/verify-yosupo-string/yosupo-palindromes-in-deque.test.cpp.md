@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/string/PalindromeDeque.hpp
-    title: "\u4E21\u7AEF\u66F4\u65B0\u3067\u304D\u308B\u56DE\u6587\u6728"
+    title: "\u4E21\u7AEF\u8FFD\u52A0\u30FB\u524A\u9664\u4ED8\u304D\u6700\u9577\u56DE\
+      \u6587\u90E8\u5206\u6587\u5B57\u5217\uFF08\u56DE\u6587\u6728\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

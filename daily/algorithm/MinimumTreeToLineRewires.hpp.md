@@ -91,8 +91,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumTreeToLineRewires.hpp
 layout: document
-title: "\u9053\u8DEF\u7DB2\u3092\u4E00\u672C\u306E\u9053\u306B\u3059\u308B\u6700\u5C11\
-  \u5DEE\u3057\u66FF\u3048"
+title: "\u6728\u306E\u8FBA\u3092\u4ED8\u3051\u66FF\u3048\u3066\u30D1\u30B9\u30B0\u30E9\
+  \u30D5\u306B\u3059\u308B\u6700\u5C11\u64CD\u4F5C\u6570"
 ---
 
 ## 問題

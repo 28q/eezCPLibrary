@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RankedShareGroups.hpp
 layout: document
-title: "\u540C\u4EBA\u6570\u306E\u5404\u7D44\u3067\u6307\u5B9A\u9806\u4F4D\u306E\u54C1\
-  \u306E\u4FA1\u5024\u3092\u53D6\u308A\u51FA\u3059"
+title: "\u7B49\u30B5\u30A4\u30BA\u5206\u5272\u306B\u304A\u3051\u308B\u5404\u7D44\u306E\
+  \ r \u756A\u76EE\u5024\u306E\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 全品を大きさ $s$ の組に分け、各組の価値の降順で $r$ 番目の品を受け取る。 取り分総和の最大値と、実現する組の元添字を求める。

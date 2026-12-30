@@ -64,9 +64,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/HomogeneousUnitThresholds.hpp
 layout: document
-title: "\u4E00\u7A2E\u985E\u3060\u3051\u3092\u8907\u6570\u8CFC\u5165\u3059\u308B\u3068\
-  \u304D\u3001\u8907\u6570\u306E\u5FC5\u8981\u6027\u80FD\u3092\u53B3\u5BC6\u306B\u8D85\
-  \u3048\u308B\u6700\u5C11\u4E88\u7B97\u3092\u6C42\u3081\u308B"
+title: "\u4E00\u7A2E\u985E\u306E\u975E\u8CA0\u30D9\u30AF\u30C8\u30EB\u306E\u6574\u6570\
+  \u500D\u3067\u8907\u6570\u306E\u6210\u5206\u4E0B\u9650\u3092\u8D85\u3048\u308B\u6700\
+  \u5C11\u8CBB\u7528"
 ---
 
 各機種は正の単価と一台の性能を持つ。予算内で選べる機種は一種だけだが、その機種は何台でも買え、性能は加算される。 予算上限まで前処理し、指定性能を厳密に超える最小費用を返す。届かない場合は解なし。

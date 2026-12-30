@@ -75,13 +75,14 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingPhaseParticlePairs.hpp
 layout: document
-title: "\u53CD\u8EE2\u9593\u9694\u304C\u4E00\u305A\u3064\u5EF6\u3073\u308B\u76F4\u7DDA\
-  \u99D2\u306E\u5BFE\u6D88\u6EC5\u30E9\u30A6\u30F3\u30C9"
+title: "\u7B49\u5DEE\u7684\u306A\u5411\u304D\u53CD\u8EE2\u533A\u9593\u3092\u6301\u3064\
+  \u4E00\u6B21\u5143\u70B9\u5217\u306E\u885D\u7A81\u6D88\u6EC5\u306E\u89B3\u6E2C\u756A\
+  \u53F7"
 ---
 
 ## 問題
 
-偶数個の駒が昇順座標に並び、初期の移動向きは右・左の交互。全駒は一秒、二秒、三秒と長くなる各区間の終わりに反転し、出会う二駒は消える。各駒が消えた初めての観測番号を求める。
+偶数個の点が昇順座標に並び、初期の移動向きは右・左の交互。全点は長さ1,2,3,…の各時間区間の末尾で向きを反転し、衝突した二点は消える。各点が消滅した最初の観測番号を求める。 各点の消滅観測番号を返す。
 
 ## API
 

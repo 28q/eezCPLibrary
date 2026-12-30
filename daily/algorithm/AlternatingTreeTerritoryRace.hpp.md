@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingTreeTerritoryRace.hpp
 layout: document
-title: "\u4EA4\u4E92\u306B\u96A3\u63A5\u5730\u3092\u53D6\u308B\u6728\u306E\u9663\u53D6\
-  \u308A"
+title: "\u6728\u4E0A\u3067\u96A3\u63A5\u672A\u9078\u629E\u70B9\u3092\u4EA4\u4E92\u306B\
+  \u53D6\u308B\u4E8C\u8005\u306E\u5360\u6709\u6570\u3068\u52DD\u6557"
 ---
 
 ## 問題

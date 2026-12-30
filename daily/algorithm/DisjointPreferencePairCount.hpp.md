@@ -56,11 +56,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DisjointPreferencePairCount.hpp
 layout: document
-title: "\u5171\u901A\u306E\u597D\u7269\u304C\u4E00\u3064\u3082\u306A\u3044\u4E8C\u4EBA\
-  \u306E\u7D44\u3092\u6570\u3048\u308B"
+title: "\u5171\u901A\u90E8\u5206\u304C\u7A7A\u3067\u3042\u308B\u4E8C\u3064\u306E\u96C6\
+  \u5408\u306E\u7D44\u6570"
 ---
 
-各人が相異なる五つの好物ラベルを持つ。異なる二人の好物集合に共通要素がなければ、その二人を一組として選べる。 選べる順序なしペアの個数を求める。
+各集合は相異なる五要素からなる。共通要素がない二つの集合を選ぶ。 該当する無順序の添字対の数を求める。
 
 ## API
 

@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UncountedBallotMajority.hpp
 layout: document
-title: "\u4E8C\u5019\u88DC\u306E\u958B\u7968\u9014\u4E2D\u3067\u3001\u72EC\u7ACB\u306A\
-  \u6B8B\u7968\u306B\u3088\u308B\u904E\u534A\u6570\u78BA\u7387\u3092\u53B3\u5BC6\u306B\
-  \u6C42\u3081\u308B"
+title: "\u56FA\u5B9A\u6210\u529F\u6570\u306B\u72EC\u7ACB\u30D9\u30EB\u30CC\u30FC\u30A4\
+  \u8A66\u884C\u3092\u8FFD\u52A0\u3057\u305F\u904E\u534A\u6570\u78BA\u7387"
 ---
 
 総票数、開票済みの二候補の票数を与える。未開票の各票は公平な独立二択で、同数は勝利に含めない。 勝利票列数と全票列数、勝率が指定百分率を厳密に超えるかを返す。

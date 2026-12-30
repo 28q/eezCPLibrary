@@ -59,8 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MonopoleMagnetComponents.hpp
 layout: document
-title: "\u78C1\u77F3\u3092\u901A\u305B\u308B\u884C\u5217\u306E\u9ED2\u533A\u9593\u6761\
-  \u4EF6\u3092\u5224\u5B9A\u3057\u3066\u5FC5\u8981\u500B\u6570\u3092\u6C42\u3081\u308B"
+title: "\u5404\u884C\u5217\u306E\u9ED2\u30BB\u30EB\u9023\u7D9A\u533A\u9593\u5236\u7D04\
+  \u306E\u5224\u5B9A\u3068\u56DB\u9023\u7D50\u6210\u5206\u6570"
 ---
 
 黒白盤に対し、各行各列の黒セルが空または連続区間を成し、さらに空行が存在することと空列が存在することが同値かを判定する。条件を満たすとき黒の4連結成分数を求める。

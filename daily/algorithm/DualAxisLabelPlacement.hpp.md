@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DualAxisLabelPlacement.hpp
 layout: document
-title: "\u4E0A\u4E0B\u3068\u5DE6\u53F3\u306E\u9806\u5E8F\u5236\u7D04\u3092\u6E80\u305F\
-  \u3059\u30E9\u30D9\u30EB\u306E\u5EA7\u6A19\u3092\u4F5C\u308B"
+title: "\u884C\u30FB\u5217\u305D\u308C\u305E\u308C\u306E\u534A\u9806\u5E8F\u3092\u6E80\
+  \u305F\u3059\u6DFB\u5B57\u306E\u914D\u7F6E"
 ---
 
 相異なる N ラベルを N 行 N 列に、一行一列につき一つずつ配置する。上下関係・左右関係として指定された厳密な先行制約をすべて満たす座標を求める。

@@ -88,9 +88,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FixedFeeDeadlineRecruitment.hpp
 layout: document
-title: "\u80FD\u529B\u5225\u306E\u4F5C\u696D\u54E1\u3092\u56FA\u5B9A\u8CBB\u3067\u96C7\
-  \u3044\u3001\u5168\u4F5C\u696D\u3092\u7D42\u3048\u308B\u6700\u5C11\u65E5\u6570\u3092\
-  \u6C42\u3081\u308B"
+title: "\u521D\u671F\u8CBB\u7528\u4ED8\u304D\u4E26\u5217\u51E6\u7406\u5668\u9078\u629E\
+  \u306E\u6700\u77ED\u5B8C\u4E86\u6642\u9593"
 ---
 
 各仕事に必要能力がある。作業員は一度だけ費用を払って雇い、保有能力以下の仕事を一日一件担当できる。日ごとに全員が並行に働く。 予算内で全仕事を終える最少日数と、仕事ごとの担当者を返す。不可能なら解なし。

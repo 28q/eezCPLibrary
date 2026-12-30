@@ -84,9 +84,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PerPeriodPriceMenuInventory.hpp
 layout: document
-title: "\u5404\u9031\u306B\u4FA1\u683C\u3068\u9700\u8981\u306E\u9078\u629E\u80A2\u304C\
-  \u3042\u308B\u3068\u304D\u3001\u58F2\u4E0A\u3092\u6700\u5927\u306B\u3059\u308B\u4FA1\
-  \u683C\u5217\u3092\u6C42\u3081\u308B"
+title: "\u5728\u5EAB\u6E1B\u5C11\u4ED8\u304D\u306E\u5404\u6642\u523B\u306B\u304A\u3051\
+  \u308B\u96E2\u6563\u4FA1\u683C\u30FB\u9700\u8981\u9078\u629EDP"
 ---
 
 初期在庫と、各期に選べる(価格,需要)が与えられる。毎期一つ選び、在庫と需要の小さい方だけ即時に販売する。在庫追加はない。 最大総売上と各期の選択番号を返す。同額なら価格列を辞書順最小にする。同じ期の同価候補では、以降の同点を避けるため価格重複は認めない。

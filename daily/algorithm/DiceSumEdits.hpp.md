@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DiceSumEdits.hpp
 layout: document
-title: "\u9762\u306E\u66F8\u304D\u63DB\u3048\u3067 2 \u888B\u306E\u5408\u8A08\u3092\
-  \u305D\u308D\u3048\u308B"
+title: "\u6574\u6570\u5217\u306E\u5024\u7F6E\u63DB\u3067\u4E8C\u591A\u91CD\u96C6\u5408\
+  \u306E\u7DCF\u548C\u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C11\u5909\u66F4\u6570"
 ---
 
 両袋のサイコロの目は $1,\ldots,F$。各手で 1 個を任意の有効な目に変えられる。 両袋の目の和を等しくする最少変更数を求める。

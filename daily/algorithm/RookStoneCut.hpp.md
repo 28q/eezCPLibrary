@@ -64,9 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RookStoneCut.hpp
 layout: document
-title: "\u540C\u884C\u30FB\u540C\u5217\u3078\u8DF3\u3079\u308B\u8DB3\u5834\u304B\u3089\
-  \u6700\u5C11\u4F55\u500B\u3092\u5916\u305B\u3070\u4E8C\u5730\u70B9\u3092\u5206\u96E2\
-  \u3067\u304D\u308B\u304B"
+title: "\u540C\u884C\u30FB\u540C\u5217\u96A3\u63A5\u30B0\u30E9\u30D5\u306E\u6307\u5B9A\
+  \u4E8C\u9802\u70B9\u9593\u6700\u5C0F\u9802\u70B9\u30AB\u30C3\u30C8"
 ---
 
 S,T と普通の足場、空白からなる盤を与える。同行または同列にある足場へ距離を問わず跳べる。S,T 以外から取り除く足場の最少個数と具体的な取り除き方を求める。

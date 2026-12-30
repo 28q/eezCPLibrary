@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IceStopRoute.hpp
 layout: document
-title: "\u6C37\u4E0A\u3067\u505C\u6B62\u4F4D\u7F6E\u307E\u3067\u6ED1\u308A\u3001\u76EE\
-  \u6A19\u306B\u6B62\u307E\u308B"
+title: "\u58C1\u30FB\u76E4\u7AEF\u3067\u505C\u6B62\u3059\u308B\u76F4\u9032\u79FB\u52D5\
+  \u306E\u6700\u77ED\u683C\u5B50\u8DEF"
 ---
 
 壁付きの格子で、一方向を選ぶと次の壁または盤端の直前まで滑る。始点から終点にちょうど停止する経路のうち、移動セル数が最小のものを求める。

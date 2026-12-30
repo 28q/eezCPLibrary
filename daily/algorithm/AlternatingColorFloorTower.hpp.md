@@ -72,9 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AlternatingColorFloorTower.hpp
 layout: document
-title: "\u5927\u304D\u3055\u304C\u53B3\u5BC6\u306B\u6E1B\u308A\u3001\u96A3\u63A5\u3059\
-  \u308B\u8272\u304C\u7570\u306A\u308B\u5854\u3092\u3067\u304D\u308B\u3060\u3051\u9AD8\
-  \u304F\u3059\u308B"
+title: "\u5024\u304C\u72ED\u7FA9\u5358\u8ABF\u6E1B\u5C11\u304B\u3064\u96A3\u63A5\u30E9\
+  \u30D9\u30EB\u304C\u7570\u306A\u308B\u6700\u9577\u9078\u629E\u5217"
 ---
 
 部品には大きさと任意の色がある。下から上へ大きさが厳密に減り、連続する二段の色が異なるよう任意の部分集合を積む。 最大段数と、それを実現する下から上への部品番号を返す。大きさが同じ部品は併用できない。

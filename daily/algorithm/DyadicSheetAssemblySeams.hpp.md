@@ -58,9 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DyadicSheetAssemblySeams.hpp
 layout: document
-title: "\u534A\u30B5\u30A4\u30BA\u306E\u7D19\u3092\u4E8C\u679A\u305A\u3064\u8CBC\u3063\
-  \u3066\u4E00\u679A\u3092\u4F5C\u308B\u6700\u5C0F\u7D99\u304E\u76EE\u9577\u3092\u6C42\
-  \u3081\u308B"
+title: "\u4E8C\u8981\u7D20\u3092\u4E00\u4E0A\u4F4D\u30B5\u30A4\u30BA\u3078\u4F75\u5408\
+  \u3059\u308B\u76EE\u6A19\u30B5\u30A4\u30BA\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 各段で二枚貼ると一つ大きな紙となる。各サイズの在庫と一回貼る継ぎ目長が与えられる。 目標紙一枚の最小継ぎ目長と各段で使う既存紙の枚数を返す。達成不能なら解なし。

@@ -58,9 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExpeditedCyclicServiceQueue.hpp
 layout: document
-title: "\u9577\u5927\u306A\u5FAA\u74B0\u5F85\u3061\u884C\u5217\u3067\u3001\u6025\u304E\
-  \u5BA2\u3092\u5148\u982D\u3078\u79FB\u3057\u306A\u304C\u3089\u5FDC\u5BFE\u9806\u3092\
-  \u8FD4\u3059"
+title: "\u5DE8\u5927\u306A\u5FAA\u74B0\u30AD\u30E5\u30FC\u306E\u5148\u982D\u53D6\u308A\
+  \u51FA\u3057\u30FB\u4EFB\u610F\u8981\u7D20\u306E\u5148\u982D\u79FB\u52D5"
 ---
 
 番号 $1,\ldots,P$ の待ち行列で、「先頭を応対し末尾へ戻す」「指定番号を待ち順に無関係に先頭へ移す」を順次実行する。 応対した番号列を返す。

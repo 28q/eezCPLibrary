@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TimedMultipliersEndPicks.hpp
 layout: document
-title: "\u6642\u523B\u5225\u306E\u500D\u7387\u3067\u5DE6\u53F3\u7AEF\u304B\u3089\u9078\
-  \u3076\u6700\u5927\u5F97\u70B9\u3092\u6C42\u3081\u308B"
+title: "\u4E21\u7AEF\u524A\u9664\u9806\u306B\u3088\u308B\u6307\u5B9A\u91CD\u307F\u4ED8\
+  \u304D\u53D6\u5F97\u5024\u306E\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 整数列の左右いずれかの端を一つずつ取り除く。第 $i$ 手に取る値と指定倍率 $W_i$ の積を得点とし、全倍率を使う最大得点を求める。

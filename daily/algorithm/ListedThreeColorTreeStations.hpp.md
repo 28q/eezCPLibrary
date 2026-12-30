@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ListedThreeColorTreeStations.hpp
 layout: document
-title: "\u4E00\u90E8\u306E\u99C5\u8272\u3092\u56FA\u5B9A\u3057\u305F\u6728\u306E\u96A3\
-  \u63A5\u7570\u8272\u5F69\u8272\u6570"
+title: "\u4E00\u90E8\u306E\u9802\u70B9\u8272\u3092\u56FA\u5B9A\u3057\u305F\u6728\u306E\
+  \u9069\u6B63\u5F69\u8272\u6570"
 ---
 
 ## 問題

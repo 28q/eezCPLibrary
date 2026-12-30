@@ -22,17 +22,16 @@ data:
       \u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/CallerStepCircleElimination.hpp
-    title: "\u8AAD\u307F\u624B\u56FA\u6709\u306E\u6B69\u6570\u3067\u6570\u3048\u76F4\
-      \u3059\u5186\u74B0\u304B\u3089\u3001\u5168\u54E1\u306E\u8131\u843D\u9806\u3092\
-      \u6C42\u3081\u308B"
+    title: "\u73FE\u5728\u8981\u7D20\u306B\u4F9D\u5B58\u3059\u308B\u6B69\u6570\u306E\
+      \u30E8\u30BB\u30D5\u30B9\u9806\u5217"
   - icon: ':warning:'
     path: daily/algorithm/ChangingCrossPairMaximumSums.hpp
     title: "\u4E8C\u5217\u3092\u70B9\u66F4\u65B0\u3057\u3066\u5168\u4EA4\u5DEE\u30DA\
       \u30A2\u306E\u5927\u304D\u3044\u65B9\u306E\u7DCF\u548C\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/CircularCardRankProcesses.hpp
-    title: "\u5186\u74B0\u3067\u672D\u3092\u6570\u3048\u3066\u914D\u7F6E\u30FB\u9664\
-      \u53BB\u3059\u308B"
+    title: "\u5186\u74B0\u4E0A\u306E\u9806\u4F4D\u6307\u5B9A\u524A\u9664\u30FB\u518D\
+      \u914D\u7F6E\u30FB\u5206\u88C2\u904E\u7A0B"
   - icon: ':warning:'
     path: daily/algorithm/ColumnAddRowResetQueries.hpp
     title: "\u5217\u533A\u9593\u3078\u306E\u52A0\u7B97\u30FB\u884C\u5168\u4F53\u306E\
@@ -55,12 +54,12 @@ data:
       \u3051\u305F\u5206\u5272\u3092\u6570\u3048\u308B"
   - icon: ':warning:'
     path: daily/algorithm/InversionOnlyAdjacentSwaps.hpp
-    title: "\u9006\u8EE2\u3057\u305F\u96A3\u63A5\u5BFE\u3060\u3051\u3092\u4EA4\u63DB\
-      \u3059\u308B\u5217\u5909\u63DB\uFF08\u6700\u77ED\u624B\u9806\u30FB\u53CD\u8A3C\
-      \uFF09"
+    title: "\u9006\u8EE2\u96A3\u63A5\u5BFE\u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\
+      \u5909\u63DB\u306E\u53EF\u5426\u30FB\u6700\u5C0F\u56DE\u6570"
   - icon: ':heavy_check_mark:'
     path: daily/algorithm/OfflineRangeInversions.hpp
-    title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
+    title: "\u533A\u9593\u8EE2\u5012\u6570\u30FB\u533A\u9593\u53CD\u8EE2\u6570\u306E\
+      \u4E00\u62EC\u8A08\u7B97"
   - icon: ':warning:'
     path: daily/algorithm/OfflineSubarrayAggregateBands.hpp
     title: "\u533A\u9593\u9577\u3068\u96C6\u7D04\u5024\u3067\u9023\u7D9A\u533A\u9593\
@@ -75,16 +74,16 @@ data:
       \u6570\u3048\u4E0A\u3052\u7D71\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdvancedProcessQueries.hpp
-    title: "\u9806\u5217\u64CD\u4F5C\u306E\u9006\u50CF\u30FB\u6700\u9069\u533A\u9593\
-      \u5206\u5272\u30FB\u52D5\u7684\u6570\u3048\u4E0A\u3052"
+    title: "\u9806\u5217\u306E\u64CD\u4F5C\u9006\u50CF\u6570\u30FB\u533A\u9593\u4E26\
+      \u3079\u66FF\u3048\u30FB\u6BD4\u8F03\u4EA4\u63DB\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdversarialPaths.hpp
-    title: "\u6642\u7CFB\u5217\u76EE\u6A19\u7F6E\u63DB\u30FB\u6575\u5BFE\u7684\u4E26\
-      \u3079\u66FF\u3048\u30FB\u4E21\u7AEF\u8EE2\u9001"
+    title: "\u6642\u7CFB\u5217\u7F6E\u63DB\u306E\u5831\u916C\u6700\u5927\u5316\u30FB\
+      GCD\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FBLIS\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationClassicConstructs.hpp
     title: "\u57FA\u672C\u69CB\u6210\u30FB\u7F6E\u63DB\u9806\u4F4D\u30FB\u56FA\u5B9A\
@@ -99,19 +98,21 @@ data:
       \u30D7\u6700\u77ED\u30FB\u671F\u5F85\u7D71\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstrainedSortingCosts.hpp
-    title: "\u30DE\u30FC\u30AB\u30FC\u5236\u7D04\u30FB\u5024\u533A\u5206\u30FB\u63A5\
-      \u982D\u8F9E\u63A5\u5C3E\u8F9E\u30BD\u30FC\u30C8\u8CBB\u7528"
+    title: "\u96A3\u63A5\u30DE\u30FC\u30AB\u30FC\u4ED8\u304D\u518D\u633F\u5165\u30FB\
+      \u4E8C\u7FA4\u306E\u5024\u5206\u96E2\u30FB\u533A\u9593\u30BD\u30FC\u30C8\u8CBB\
+      \u7528"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstraintCompletion.hpp
     title: "\u7F6E\u63DB\u306E\u5408\u540C\u30FB\u53EF\u63DB\u5236\u7D04\u3068\u7279\
       \u6B8A\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstraintCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
+    title: "\u63A5\u982D\u8F9E\u5236\u7D04\u4ED8\u304D\u9806\u5217\u306E\u500B\u6570\
+      \u30FB\u8EE2\u5012\u6570\u96C6\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstructiveProfiles.hpp
-    title: "\u7F6E\u63DB\u306E\u5C40\u6240\u89B3\u6E2C\u30FB\u8F9E\u66F8\u9806\u30FB\
-      \u5897\u6E1B\u90E8\u5206\u5217\u306E\u69CB\u6210"
+    title: "\u5C40\u6240\u6761\u4EF6\u30FB\u8F9E\u66F8\u9806\u30FBLIS/LDS \u306B\u3088\
+      \u308B\u9806\u5217\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/PermutationDynamicSortability.hpp
     title: "\u52D5\u7684\u6DFB\u5B57\u5236\u7D04\u30FB\u5270\u4F59\u5236\u7D04\u306B\
@@ -150,23 +151,23 @@ data:
       \u671F\u5F85\u5024\u30FB\u5C55\u958B\u5217\u96C6\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationOrderOptimization.hpp
-    title: "\u5171\u901A\u306E\u4E26\u3079\u66FF\u3048\u30FB\u53CD\u8EE2\u7D50\u679C\
-      \u306E\u9806\u4F4D\u30FB\u90E8\u5206\u5217\u9078\u629E"
+    title: "\u540C\u6642\u4E26\u3079\u66FF\u3048\u30FB\u533A\u9593\u53CD\u8EE2\u306E\
+      \u8F9E\u66F8\u9806\u4F4D\u30FB\u90E8\u5206\u5217\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/algorithm/PermutationOrderQueries.hpp
     title: "\u7F6E\u63DB\u306E\u53CD\u5FA9\u30FB\u9806\u4F4D\u30FB\u533A\u9593\u6574\
       \u5217\u306E\u7167\u4F1A"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRankAndMergePlans.hpp
-    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u5408\u6D41\u30FB\u6570\u3048\u4E0A\u3052\
-      \u306B\u95A2\u3059\u308B\u9806\u5217\u8A08\u753B"
+    title: "\u9806\u4F4D\u6307\u5B9A\u30FB\u4E8C\u5217\u306E\u30DE\u30FC\u30B8\u30FB\
+      \u9806\u5217\u306E\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRoundAndWeightedTransforms.hpp
-    title: "\u4EA4\u63DB\u30E9\u30A6\u30F3\u30C9\u30FB\u4E21\u96A3\u30B3\u30D4\u30FC\
+    title: "\u540C\u6642\u96A3\u63A5\u4EA4\u63DB\u30FB\u96A3\u63A5\u30B3\u30D4\u30FC\
       \u30FB\u91CD\u307F\u4ED8\u304D\u6574\u5217"
   - icon: ':warning:'
     path: daily/algorithm/PermutationSearchAndRankCounts.hpp
@@ -190,8 +191,8 @@ data:
       \u30FB\u7F6E\u63DB\u30B2\u30FC\u30E0"
   - icon: ':warning:'
     path: daily/algorithm/PermutationWeightedCounting.hpp
-    title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
-      \u4E26\u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
+    title: "\u90E8\u5206\u7F6E\u63DB\u306E\u88DC\u5B8C\u30FB\u5B89\u5B9A\u30BD\u30FC\
+      \u30C8\u64CD\u4F5C\u5217\u30FB\u8EE2\u5012\u6570\u96C6\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PrefixTwoDrawMaximum.hpp
     title: "\u5404\u63A5\u982D\u8F9E\u304B\u3089\u5FA9\u5143\u62BD\u51FA\u3057\u305F\
@@ -199,8 +200,8 @@ data:
       \u308B"
   - icon: ':warning:'
     path: daily/algorithm/RatedIntervalIncrementBatch.hpp
-    title: "\u73FE\u5728\u5024\u304C\u6307\u5B9A\u5E2F\u57DF\u306B\u5165\u308B\u3068\
-      \u6607\u683C\u3059\u308B\u66F4\u65B0\u306E\u4E00\u62EC\u9069\u7528"
+    title: "\u5024\u304C\u6307\u5B9A\u533A\u9593\u5185\u306E\u8981\u7D20\u3059\u3079\
+      \u3066\u3078\u306E +1 \u306E\u4E00\u62EC\u66F4\u65B0"
   - icon: ':warning:'
     path: daily/algorithm/RepairOutageOrderIndex.hpp
     title: "\u4F11\u696D\u671F\u9593\u306E\u524D\u5F8C\u3067\u751F\u7523\u4E0A\u9650\
@@ -271,19 +272,19 @@ data:
       \u3059\u6700\u5C0F\u6574\u6570\u70B9\u96C6\u5408"
   - icon: ':warning:'
     path: daily/string/EditableWordSchedules.hpp
-    title: "\u8A9E\u306E\u7BC4\u56F2\u7DE8\u96C6\u30FB\u6BB5\u968E\u7684\u56DE\u6587\
-      \u30FB\u8F9E\u66F8\u9806\u6574\u5217"
+    title: "\u6587\u5B57\u5217\u306E\u533A\u9593\u7DE8\u96C6\u30FB\u56DE\u6587\u30FB\
+      \u8F9E\u66F8\u9806\u6574\u5217"
   - icon: ':warning:'
     path: daily/string/PalindromeRangeCounts.hpp
-    title: "\u533A\u9593\u5185\u306B\u53CE\u307E\u308B\u56DE\u6587\u90E8\u5206\u5217\
-      \u306E\u500B\u6570"
+    title: "\u533A\u9593\u306B\u542B\u307E\u308C\u308B\u56DE\u6587\u9023\u7D9A\u90E8\
+      \u5206\u5217\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/tree/AllRootTreeInversions.hpp
     title: "\u5168\u3066\u306E\u6839\u3067\u306E\u6728\u306E\u8EE2\u5012\u6570 (AllRootTreeInversions)"
   - icon: ':warning:'
     path: daily/tree/DynamicTreeMedian.hpp
-    title: "\u9700\u8981\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u4E0A\u306E\u91CD\
-      \u307F\u4ED8\u304D\u4E2D\u592E\u5024 (DynamicTreeMedian)"
+    title: "\u6728\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u4E2D\u592E\u5024\uFF08\u9802\
+      \u70B9\u91CD\u307F\u66F4\u65B0\u30FB\u8DDD\u96E2\u548C\u6700\u5C0F\u5316\uFF09"
   - icon: ':warning:'
     path: daily/tree/DynamicTreeRadiusCount.hpp
     title: "\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u8DDD\u96E2\u7BC4\u56F2\u30FB\
@@ -298,16 +299,17 @@ data:
       \u306E\u7B2C K \u8981\u7D20 (OfflineDynamicTreePathKth)"
   - icon: ':warning:'
     path: fast/data-structure/SparseInversionEditIndex.hpp
-    title: "\u5C11\u6570\u306E\u4EEE\u7F6E\u63DB\u306B\u3088\u308B\u91CD\u307F\u4ED8\
-      \u304D\u8EE2\u5012\u30B9\u30B3\u30A2\u306E\u5909\u5316"
+    title: "\u5C11\u6570\u4F4D\u7F6E\u306E\u4EEE\u7F6E\u63DB\u306B\u3088\u308B\u533A\
+      \u9593\u91CD\u307F\u4ED8\u304D\u8EE2\u5012\u6570\u306E\u5DEE\u5206"
   - icon: ':warning:'
     path: fast/string/OfflineDistinctSubstringRanges.hpp
     title: "\u5404\u4F4D\u7F6E\u533A\u9593\u306B\u73FE\u308C\u308B\u7570\u306A\u308B\
       \u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u3068\u9577\u3055\u306E\u548C"
   - icon: ':warning:'
     path: fast/tree/ActiveForestBestPair.hpp
-    title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u6700\
-      \u826F\u30DA\u30A2"
+    title: "\u52D5\u7684\u306A\u6709\u52B9\u9802\u70B9\u5BFE\u306E\u30D1\u30B9\u91CD\
+      \u307F\uFF0B\u4E21\u7AEF\u8CBB\u7528\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\
+      \u5024\uFF08\u68EE\uFF09"
   - icon: ':warning:'
     path: tests/active_forest_best_pair.cpp
     title: tests/active_forest_best_pair.cpp

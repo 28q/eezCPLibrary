@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RewardedRunResetSequence.hpp
 layout: document
-title: "\u70B9\u3054\u3068\u306E\u63A1\u7528\u5F97\u70B9\u3068\u9023\u7D9A\u9577\u306E\
-  \u30DC\u30FC\u30CA\u30B9\u3067\u7DCF\u5F97\u70B9\u3092\u6700\u5927\u5316"
+title: "\u70B9\u306E\u9078\u629E\u91CD\u307F\u3068\u9023\u7D9A\u9078\u629E\u9577\u5225\
+  \u306E\u52A0\u7B97\u91CD\u307F\u306E\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 各時刻に採用またはリセットを一つ選ぶ。採用するとその時刻の得点と現在の連続採用長へのボーナスを得る。リセットは無得点で連続長を 0 にする。最大得点を求める。

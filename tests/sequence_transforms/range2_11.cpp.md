@@ -3,24 +3,25 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/ContiguousRobotBudget.hpp
-    title: "\u6700\u5927\u8D77\u52D5\u8CBB\u3068\u7D2F\u7A4D\u904B\u8EE2\u8CBB\u3067\
-      \u7A3C\u50CD\u53EF\u80FD\u306A\u6700\u9577\u533A\u9593"
+    title: "max C[i]+\u533A\u9593\u9577\xD7sum R[i] \u304C\u4E0A\u9650\u4EE5\u4E0B\
+      \u306E\u6700\u9577\u533A\u9593"
   - icon: ':warning:'
     path: daily/algorithm/PeriodicPrefixHarvest.hpp
-    title: "\u5468\u671F\u7684\u306A\u63A5\u982D\u8F9E\u52A0\u7B97\u3068\u5168\u6D88\
-      \u53BB\u3067\u56FA\u5B9A\u70B9\u53CE\u7A6B\u3092\u6700\u5927\u5316"
+    title: "\u5468\u671F\u7684\u306A\u63A5\u982D\u8F9E\u52A0\u7B97\u304B\u56FA\u5B9A\
+      \u70B9\u6570\u306E\u52A0\u7B97\u3068\u5168\u4EE3\u51650\u3092\u9078\u3076\u6700\
+      \u5927\u5F97\u70B9"
   - icon: ':warning:'
     path: daily/algorithm/PrefixRecordTrainGroups.hpp
-    title: "\u70B9\u6E1B\u901F\u5F8C\u306E\u8FFD\u5F93\u5217\u8ECA\u30B0\u30EB\u30FC\
-      \u30D7\u3092\u6C42\u3081\u308B"
+    title: "\u63A5\u982D\u8F9E\u6700\u5C0F\u5024\u5217\u306E\u6975\u5927\u540C\u5024\
+      \u533A\u9593\u3092\u70B9\u6E1B\u7B97\u3067\u66F4\u65B0"
   - icon: ':warning:'
     path: daily/algorithm/SingleEditTurningPoints.hpp
     title: "\u4E00\u70B9\u7F6E\u63DB\u3067\u53B3\u5BC6\u306A\u5C71\u3068\u8C37\u3092\
       \u6700\u5C11\u306B\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/StrideMonotoneReplacements.hpp
-    title: "\u6B69\u5E45\u3054\u3068\u306E\u975E\u6E1B\u5C11\u5217\u306B\u3059\u308B\
-      \u6700\u5C11\u7F6E\u63DB\u3092\u5FA9\u5143\u3059\u308B"
+    title: "i \u3068 i+K \u306E\u5024\u304C\u975E\u6E1B\u5C11\u306B\u306A\u308B\u6700\
+      \u5C0F\u4E00\u70B9\u7F6E\u63DB\u6570"
   - icon: ':warning:'
     path: daily/algorithm/WaterTankFirstArrivals.hpp
     title: "\u5DE6\u7AEF\u304B\u3089\u6CE8\u6C34\u3057\u305F\u3068\u304D\u5404\u4ED5\

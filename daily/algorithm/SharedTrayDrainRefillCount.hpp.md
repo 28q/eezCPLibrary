@@ -54,11 +54,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SharedTrayDrainRefillCount.hpp
 layout: document
-title: "\u5168\u76BF\u306E\u4E00\u6589\u56DE\u53CE\u3068\u5747\u7B49\u88DC\u5145\u3067\
-  \u5230\u9054\u3059\u308B\u914D\u5217\u3092\u6570\u3048\u308B"
+title: "\u5168\u6B63\u8981\u7D20\u304B\u3089\u306E\u5358\u4F4D\u6E1B\u7B97\u3068\u5168\
+  \u8981\u7D20\u3078\u306E\u5747\u7B49\u52A0\u7B97\u306B\u3088\u308B\u5230\u9054\u5217\
+  \u6570"
 ---
 
-非負整数列の全正要素から1ずつ袋に回収するか、袋から全要素へ1ずつ配る操作を行う。空の袋から始めて到達できる配列の種類数を求める。
+非負整数列と補助変数 x=0 から始める。全正要素から1ずつ引いてその個数を x に加えるか、x から列長を引いて全要素に1ずつ加える（x が負になる操作は禁止）。到達する相異なる列の個数を求める。
 
 ## API
 

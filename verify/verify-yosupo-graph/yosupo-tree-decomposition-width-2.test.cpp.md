@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/graph/WidthOrder.hpp
-    title: "\u5E45\u5236\u9650\u4ED8\u304D\u6728\u5206\u89E3\u3068\u6D88\u53BB\u9806"
+    title: "\u6728\u5E45\u5236\u9650\u4ED8\u304D\u9802\u70B9\u6D88\u53BB\u9806\u306E\
+      \u63A2\u7D22"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

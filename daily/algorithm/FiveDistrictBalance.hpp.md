@@ -66,8 +66,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FiveDistrictBalance.hpp
 layout: document
-title: "\u659C\u3081\u5883\u754C\u3067\u5206\u3051\u305F5\u5730\u533A\u306E\u4EBA\u53E3\
-  \u5DEE\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u659C\u3081\u5E73\u884C\u56DB\u8FBA\u5F62\u3068\u5916\u50744\u533A\u753B\u3078\
+  \u306E\u91CD\u307F\u683C\u5B50\u5206\u5272\u306E\u6700\u5927\u6700\u5C0F\u5DEE\u6700\
+  \u5C0F\u5316"
 ---
 
 人口盤で中心地区を4本の傾き±1の辺を持つ平行四辺形とする。残るセルは4頂点の行・列を起点とした外側4区画に分ける。5区画の最大人口と最小人口の差を最小化する。

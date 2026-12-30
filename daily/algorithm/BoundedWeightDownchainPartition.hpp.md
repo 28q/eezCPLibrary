@@ -83,8 +83,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BoundedWeightDownchainPartition.hpp
 layout: document
-title: "\u6BB5\u6570\u3068\u7A4D\u8F09\u91CF\u306B\u4E0A\u9650\u304C\u3042\u308B\u4E0B\
-  \u964D\u9396\u5206\u5272"
+title: "\u9802\u70B9\u6570\u30FB\u91CD\u307F\u548C\u306B\u4E0A\u9650\u304C\u3042\u308B\
+  \u6839\u4ED8\u304D\u6728\u306E\u4E0B\u5411\u304D\u30D1\u30B9\u5206\u89E3"
 ---
 
 ## 問題

@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SandcastleWaveTimes.hpp
 layout: document
-title: "\u7802\u306E\u5F37\u5EA6\u3068\u5468\u56F2\u516B\u30DE\u30B9\u306B\u3088\u308B\
-  \u540C\u6642\u5D29\u58CA\u6642\u523B\u3092\u6C42\u3081\u308B"
+title: "\u5404\u30BB\u30EB\u306E\u516B\u8FD1\u508D\u96F6\u500B\u6570\u304C\u95BE\u5024\
+  \u4EE5\u4E0A\u3068\u306A\u308B\u53CD\u5FA9\u524A\u9664\u6642\u523B"
 ---
 
 各マスが更地または強度付きの砂である。波ごとに八近傍の更地数が強度以上の砂が同時に崩れる。各マスが崩れる波の番号と最終崩壊波を求める。

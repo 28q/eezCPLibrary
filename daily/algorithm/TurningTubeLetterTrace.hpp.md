@@ -61,8 +61,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TurningTubeLetterTrace.hpp
 layout: document
-title: "\u4EA4\u5DEE\u3067\u306F\u76F4\u9032\u3057\u66F2\u304C\u308A\u5370\u3067\u3060\
-  \u3051\u6298\u308C\u308B\u7DDA\u8DEF\u56F3\u306E\u6587\u5B57\u3092\u8AAD\u3080"
+title: "\u76F4\u9032\u30FB\u66F2\u304C\u308A\u89D2\u306E\u7D4C\u8DEF\u4E0A\u306E\u30E9\
+  \u30D9\u30EB\u5217\u306E\u53D6\u5F97"
 ---
 
 空白・線・英大文字・曲がり印+の盤を上辺の入口から下向きに辿る。通常は直進し、+で左右にあるただ一つの線へ曲がる。通過する文字とセル数を求める。

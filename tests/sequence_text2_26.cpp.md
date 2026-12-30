@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/LetterFrequencyEditProfiles.hpp
-    title: "\u983B\u5EA6\u5DEE\u30FB\u5165\u529B\u30E9\u30F3\u30FB\u30D6\u30ED\u30C3\
-      \u30AF\u7DE8\u96C6\u306E\u6700\u9069\u5316"
+    title: "\u6587\u5B57\u983B\u5EA6\u30FB\u540C\u5B57\u9023\u7D9A\u9577\u30FB\u5206\
+      \u5272\u3068\u7F6E\u63DB\u306E\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/string/PrefixFunction.hpp
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"

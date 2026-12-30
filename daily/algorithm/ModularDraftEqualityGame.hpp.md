@@ -48,9 +48,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ModularDraftEqualityGame.hpp
 layout: document
-title: "\u4EA4\u4E92\u306B\u6570\u3092\u53D6\u308B\u30C9\u30E9\u30D5\u30C8\u3067\u5F8C\
-  \u624B\u304C\u4E21\u8005\u306E\u5408\u8A08\u3092\u6CD5M\u3067\u4E00\u81F4\u3055\u305B\
-  \u3089\u308C\u308B\u304B\u5224\u5B9A\u3059\u308B"
+title: "\u6574\u6570\u306E\u4EA4\u4E92\u9078\u629E\u30B2\u30FC\u30E0\u3067\u4E8C\u8005\
+  \u306E\u90E8\u5206\u548C\u3092\u6CD5 M \u3067\u4E00\u81F4\u3055\u305B\u308B\u52DD\
+  \u6557\u5224\u5B9A"
 ---
 
 偶数枚の公開整数カードを先手と後手が一枚ずつ交互に選んで取り切る。両者の合計の剰余が等しいと後手の勝ち、それ以外は先手の勝ち。 最善手どうしで後手が勝てるかを返す。

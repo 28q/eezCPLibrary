@@ -56,8 +56,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PortionedPackageKits.hpp
 layout: document
-title: "\u5171\u901A\u306E\u4EBA\u6570\u5206\u306B\u4F7F\u3048\u308B\u6750\u6599\u30D1\
-  \u30C3\u30AF\u3067\u30AD\u30C3\u30C8\u3092\u7D44\u3080"
+title: "\u5404\u7A2E\u985E\u304B\u3089\u4E00\u3064\u305A\u3064\u9078\u3076\u5171\u901A\
+  \u6574\u6570\u533A\u9593\u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\uFF0890\u301C\
+  110%\uFF09"
 ---
 
 一人分に必要な各材料の重量と、材料別の不可分な袋の重さが与えられる。キットは各材料を未使用の 1 袋ずつ選び、同じ正整数 $s$ 人分の規定量の 90% 以上 110% 以下に収める。 互いに袋を共有しないキットの最大個数を求める。

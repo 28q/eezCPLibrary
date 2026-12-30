@@ -58,11 +58,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalancedThreeTeamTransfers.hpp
 layout: document
-title: "\u91CD\u307F\u5408\u8A08\u3092\u4E09\u30C1\u30FC\u30E0\u3067\u63C3\u3048\u308B\
-  \u6700\u5C11\u79FB\u7C4D\u6570"
+title: "3\u7FA4\u306E\u91CD\u307F\u548C\u3092\u7B49\u3057\u304F\u3059\u308B\u6700\u5C0F\
+  \u6240\u5C5E\u5909\u66F4\u6570"
 ---
 
-各人の元チームと非負整数の強さが与えられる。一人を他チームへ動かす費用を 1 として、三チームの強さの総和を等しくする最少移籍人数を求める。
+各要素に所属群（3種類）と非負重みが与えられる。所属群を変更する費用を1として、三群の重み和を等しくする最小変更数を求める。
 
 ## API
 

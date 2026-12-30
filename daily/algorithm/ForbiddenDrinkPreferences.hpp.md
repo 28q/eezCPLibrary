@@ -98,14 +98,13 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForbiddenDrinkPreferences.hpp
 layout: document
-title: "\u7981\u6B62\u30EC\u30B7\u30D4\u3092\u907F\u3051\u3066\u5168\u54E1\u306E\u4E8C\
-  \u629E\u5E0C\u671B\u3068\u306E\u4E0D\u4E00\u81F4\u7DCF\u6570\u304C\u6700\u5C0F\u306E\
-  \u98F2\u6599\u3092\u4F5C\u308B"
+title: "\u7981\u6B62\u30D3\u30C3\u30C8\u5217\u3092\u9664\u304F\u30CF\u30DF\u30F3\u30B0\
+  \u8DDD\u96E2\u7DCF\u548C\u306E\u6700\u5C0F\u5316"
 ---
 
-長さ $P$ の二択レシピについて、各客の希望ビット列と販売不可の完全なレシピを与える。客の希望と異なる座標ごとに不満が1増える。 禁止されていない最小不満のレシピと不満総数を返す。同値なら辞書順最小。全候補禁止なら解なし。
+長さ $P$ のビット列の多重集合 $W$ と禁止集合 $F$ に対し、$x\notin F$ かつ $\sum_{w\in W}d_H(x,w)$ が最小となる長さ $P$ のビット列 $x$ と最小値を求める。同値なら辞書順最小、全候補が禁止されていれば解なし。
 
-カタログでは同じ契約を二度数えず、[禁止候補を避けて不満総数が最小の二進語を作る](../string/WordRepetitionAndSelection.hpp.html#text-unlisted-binary-preference-optimum) に統合している。このページと既存APIは今まで通り利用できる。
+関連する一般版: [禁止ビット列を除くハミング距離総和最小化](../string/WordRepetitionAndSelection.hpp.html#text-unlisted-binary-preference-optimum)。
 
 ## API
 
@@ -123,6 +122,6 @@ int main() {
 
 ## 正当性と計算量
 
-各座標の不満は独立。禁止語のトライ木を作ると、存在しない枝を選んだ後は多数決で残りを最適化できる。存在する枝だけ逆順DPで比較し、禁止された葉の費用は無限大とする。0優先の同値処理で辞書順最小の証人が得られる。
+ハミング距離総和の各座標の寄与は独立。禁止列のトライ木で、存在しない枝に入った後は各座標の多数決で最適化できる。存在する枝だけ逆順 DP で比較し、禁止葉の費用は無限大とする。同値なら 0 の枝を優先すると辞書順最小解になる。
 
-客数 $N$、禁止語数 $F$、長さ $P$ で時間 $O((N+F)(P+1)+P)$、空間 $O(FP+P+1)$。
+入力列数 $N$、禁止列数 $F$、長さ $P$ で時間 $O((N+F)(P+1)+P)$、空間 $O(FP+P+1)$。

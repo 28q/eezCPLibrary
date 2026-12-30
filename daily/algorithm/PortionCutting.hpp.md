@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PortionCutting.hpp
 layout: document
-title: "\u540C\u3058\u5927\u304D\u3055\u306E K \u500B\u306E\u53D6\u308A\u5206\u3092\
-  \u5207\u308B"
+title: "\u5206\u5272\u53EF\u80FD\u306A\u975E\u8CA0\u91CF\u304B\u3089\u540C\u30B5\u30A4\
+  \u30BA K \u500B\u3092\u53D6\u308A\u51FA\u3059\u6700\u5927\u30B5\u30A4\u30BA"
 ---
 
 山を自由に整数サイズに切れるが、別の山どうしを合体できない。余りを捨てて、同じ正のサイズの取り分を $K$ 個以上作る。 取り分サイズの最大値を求める。

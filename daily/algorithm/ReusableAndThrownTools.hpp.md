@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ReusableAndThrownTools.hpp
 layout: document
-title: "\u7E70\u308A\u8FD4\u305B\u308B\u4E00\u6253\u3068\u3001\u9053\u5177\u3092\u5931\
-  \u3046\u4E00\u6295\u3092\u4F7F\u3044\u5206\u3051\u308B"
+title: "\u53CD\u5FA9\u53EF\u80FD\u306A\u6E1B\u7B97\u3068\u4E00\u56DE\u9650\u308A\u306E\
+  \u6E1B\u7B97\u306B\u3088\u308B\u6700\u5C11\u64CD\u4F5C\u6570"
 ---
 
 各道具は何回でも振れて、投げると一度だけ大きなダメージを与え失われる。HP を 0 以下にする。 必要な最少攻撃数を求める。

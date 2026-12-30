@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SharedLineStoneRemoval.hpp
 layout: document
-title: "\u540C\u884C\u304B\u540C\u5217\u306B\u4EF2\u9593\u304C\u6B8B\u308B\u77F3\u3092\
-  \u6700\u5927\u500B\u6570\u3060\u3051\u53D6\u308A\u9664\u304F"
+title: "\u540C\u884C\u30FB\u540C\u5217\u30B0\u30E9\u30D5\u306E\u9023\u7D50\u6210\u5206\
+  \u3054\u3068\u306E\u4E00\u70B9\u3092\u6B8B\u3059\u6700\u5927\u524A\u9664\u6570"
 ---
 
 整数格子の石から、同じ行または同じ列に別の残存石があるものを一個ずつ取り除く。取り除ける最大個数と実行可能な順序を求める。

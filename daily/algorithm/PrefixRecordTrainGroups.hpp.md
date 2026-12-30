@@ -68,11 +68,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PrefixRecordTrainGroups.hpp
 layout: document
-title: "\u70B9\u6E1B\u901F\u5F8C\u306E\u8FFD\u5F93\u5217\u8ECA\u30B0\u30EB\u30FC\u30D7\
-  \u3092\u6C42\u3081\u308B"
+title: "\u63A5\u982D\u8F9E\u6700\u5C0F\u5024\u5217\u306E\u6975\u5927\u540C\u5024\u533A\
+  \u9593\u3092\u70B9\u6E1B\u7B97\u3067\u66F4\u65B0"
 ---
 
-各列車は前方の全車より速く走れない。指定車の上限速度を順次下げたとき、実速度が等しい連続グループを求める。
+整数列の各位置の実値を、その接頭辞の最小値とする。一点の元の値を順次減らしたとき、実値が等しい極大連続区間を求める。
 
 ## API
 

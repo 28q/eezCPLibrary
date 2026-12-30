@@ -78,11 +78,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalloonErasureSurvivors.hpp
 layout: document
-title: "\u6B8B\u3059\u5217\u3092\u6307\u5B9A\u3057\u3066\u98A8\u8239\u524A\u9664\u306E\
-  \u5831\u916C\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u524A\u9664\u8981\u7D20\u3068\u305D\u306E\u4E21\u96A3\u306E\u7A4D\u306E\u5831\
+  \u916C\u306E\u6700\u5927\u5316\uFF08\u6B8B\u5B58\u5217\u6307\u5B9A\uFF09"
 ---
 
-一点を消した時点の左隣・自分・右隣の積が得点となる。指定の値列を残す範囲で最大得点を求める。 最大報酬と削除する元添字の順序。
+一点を削除する時点で残存する左右隣の値と自身の値の積を得る。指定した値列を残し、その総得点を最大化する。 最大報酬と削除する元添字の順序。
 
 ## API
 

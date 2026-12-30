@@ -49,9 +49,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AisleFamilySeatPacking.hpp
 layout: document
-title: "\u4E88\u7D04\u6E08\u307F\u306E\u6620\u753B\u9928\u30674\u4EBA\u5BB6\u65CF\u306E\
-  \u5EA7\u308C\u308B\u5217\u5185\u30B0\u30EB\u30FC\u30D7\u3092\u6700\u5927\u5316\u3059\
-  \u308B"
+title: "\u4E88\u7D04\u6E08\u307F\u30BB\u30EB\u3092\u907F\u3051\u308B\u56FA\u5B9A4\u30BB\
+  \u30EB\u30D1\u30BF\u30FC\u30F3\u306E\u975E\u91CD\u8907\u6700\u5927\u914D\u7F6E"
 ---
 
 各列が10席の映画館で、家族4人が使用できる席群を2～5、4～7、6～9番とする。既予約席を避け、互いに席を共用しない家族の最大数を求める。

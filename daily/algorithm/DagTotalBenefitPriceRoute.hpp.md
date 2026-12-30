@@ -73,8 +73,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DagTotalBenefitPriceRoute.hpp
 layout: document
-title: "\u524D\u5411\u304D\u8DEF\u7DDA\u306B\u304A\u3051\u308B\u7DCF\u4FBF\u76CA\u5BFE\
-  \u7DCF\u8CBB\u7528\u6BD4\u306E\u6700\u5927\u5316"
+title: "DAG\u306E\u7D4C\u8DEF\u5229\u5F97\u548C\u3068\u8CBB\u7528\u548C\u306E\u6BD4\
+  \u6700\u5927\u5316"
 ---
 
 ## 問題

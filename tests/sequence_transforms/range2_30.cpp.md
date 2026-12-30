@@ -8,9 +8,9 @@ data:
       \u308B"
   - icon: ':warning:'
     path: daily/algorithm/NarrowRoadPushSequence.hpp
-    title: "\u4E00\u5217\u306E\u6307\u5B9A\u8005\u3092\u79FB\u52D5\u3057\u3001\u62BC\
-      \u3055\u308C\u305F\u96A3\u4EBA\u3092\u542B\u3080\u7DCF\u6B69\u6570\u3092\u6570\
-      \u3048\u308B"
+    title: "\u6607\u9806\u306E\u76F8\u7570\u306A\u308B\u6574\u6570\u5EA7\u6A19\u306E\
+      \u4E00\u70B9\u79FB\u52D5\u3068\u885D\u7A81\u89E3\u6D88\u306E\u7DCF\u79FB\u52D5\
+      \u8DDD\u96E2"
   - icon: ':warning:'
     path: daily/algorithm/SeparatedNeighborValueWalks.hpp
     title: "\u96A3\u308A\u5408\u3046\u5024\u304C\u4E00\u5B9A\u8DDD\u96E2\u4EE5\u4E0A\
@@ -41,8 +41,8 @@ data:
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   - icon: ':warning:'
     path: daily/dp/DivideConquerDP.hpp
-    title: "\u5358\u8ABF\u306A\u6700\u5C0F\u4F4D\u7F6E\u3092\u6301\u3064\u5404\u884C\
-      \u306E\u6700\u5C0F\u5024"
+    title: "\u5206\u5272\u7D71\u6CBB DP \u6700\u9069\u5316\uFF08\u6700\u5DE6\u6700\
+      \u5C0F\u4F4D\u7F6E\u304C\u5358\u8ABF\u306A\u884C\u5217\uFF09"
   - icon: ':warning:'
     path: daily/math/RationalCompare.hpp
     title: "\u6709\u7406\u6570\u306E\u53B3\u5BC6\u6BD4\u8F03"

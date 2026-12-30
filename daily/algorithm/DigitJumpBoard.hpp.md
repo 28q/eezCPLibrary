@@ -63,9 +63,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DigitJumpBoard.hpp
 layout: document
-title: "\u8868\u793A\u3055\u308C\u305F\u6841\u3060\u3051\u8DF3\u3076\u76E4\u3067\u505C\
-  \u6B62\u307E\u3067\u306E\u6700\u5927\u624B\u6570\u30FB\u7121\u9650\u6027\u3092\u5224\
-  \u5B9A\u3059\u308B"
+title: "\u30BB\u30EB\u5024\u6307\u5B9A\u306E\u56DB\u65B9\u5411\u79FB\u52D5\u30B0\u30E9\
+  \u30D5\u306E\u6700\u9577\u6B69\u9053\u30FB\u9589\u8DEF\u5224\u5B9A"
 ---
 
 穴と1..9の数字からなる盤の指定セルから、現在の数字の距離だけ上下左右の一方向に跳ぶ。着地が穴または盤外なら終了する。終了手を含めた最大手数、または無限に跳べるかを判定する。

@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AdversarialCompassSurvival.hpp
 layout: document
-title: "\u5BFE\u6226\u578B\u306E\u76E4\u9762\u79FB\u52D5\u3067\u751F\u5B58\u3092\u4FDD\
-  \u8A3C\u3059\u308B\u958B\u59CB\u9818\u57DF"
+title: "\u65B9\u5411\u6307\u5B9A\u306E\u4EFB\u610F\u79FB\u52D5\u3092\u4EA4\u4E92\u306B\
+  \u884C\u3046\u30B2\u30FC\u30E0\u306E\u76E4\u5185\u6B8B\u5B58\u4FDD\u8A3C\u9818\u57DF"
 ---
 
 縦 $H$、横 $W$ の盤で、各手番に攻撃側が指定方向へ押すか見送り、防御側が別の指定方向へ戻すか見送る。途中で盤外に出ないことを防御側が保証できる開始位置を求める。

@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FastestSlalomEquipment.hpp
 layout: document
-title: "\u5168\u30B2\u30FC\u30C8\u3092\u6A2A\u79FB\u52D5\u5236\u7D04\u5185\u3067\u901A\
-  \u308C\u308B\u6700\u901F\u306E\u6ED1\u8D70\u901F\u5EA6"
+title: "\u6A2A\u79FB\u52D5\u901F\u5EA6\u5236\u7D04\u4ED8\u304D\u533A\u9593\u5217\u306E\
+  \u6700\u5927\u79FB\u52D5\u901F\u5EA6"
 ---
 
 ## 問題

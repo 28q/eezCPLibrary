@@ -56,9 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DailySweetPenaltyCurve.hpp
 layout: document
-title: "\u98DF\u3079\u308B\u65E5\u3054\u3068\u306B\u5358\u4FA1\u304C\u5897\u3059\u83D3\
-  \u5B50\u3067\u3001\u9078\u3076\u500B\u6570\u3059\u3079\u3066\u306E\u6700\u5C0F\u8CA0\
-  \u62C5\u3092\u6C42\u3081\u308B"
+title: "\u9078\u629E\u9806\u306E\u7DDA\u5F62\u4FA1\u683C\u5897\u5206\u306B\u5BFE\u3059\
+  \u308B\u5168\u9078\u629E\u500B\u6570\u5225\u306E\u6700\u5C0F\u7DCF\u8CBB\u7528"
 ---
 
 各菓子は一個だけあり、一日に高々 $M$ 個を選べる。日 $d$ は1始まり、価値 $x$ の菓子をその日に選ぶ負担は $dx$。 ちょうど $k$ 個を選ぶ最小負担を $k=0,\ldots,N$ について返す。

@@ -68,8 +68,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactTwoComponentPurchase.hpp
 layout: document
-title: "\u4E8C\u8272\u306E\u6210\u5206\u6BD4\u3092\u53B3\u5BC6\u306B\u5408\u308F\u305B\
-  \u3066\u8CFC\u5165\u8CBB\u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u4E8C\u6210\u5206\u548C\u306E\u6BD4\u3092\u6307\u5B9A\u3057\u305F\u90E8\u5206\
+  \u96C6\u5408\u306E\u6700\u5C0F\u8CBB\u7528"
 ---
 
 各セットは二色の顔料を非負量含み、購入価格がある。各セットは一度だけ使える。二成分量がともに正で指定した比率に一致するよう選ぶ。 実現できる最小購入額を返す。

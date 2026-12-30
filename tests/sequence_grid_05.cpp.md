@@ -3,12 +3,12 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/ArrowGridReroute.hpp
-    title: "\u77E2\u5370\u3092\u66F8\u304D\u63DB\u3048\u3066\u76EE\u6A19\u3078\u5C0E\
-      \u304F"
+    title: "\u683C\u5B50\u306E\u6A5F\u80FD\u30B0\u30E9\u30D5\u3067\u6307\u5B9A\u7D42\
+      \u70B9\u3078\u5230\u9054\u3055\u305B\u308B\u6700\u5C11\u65B9\u5411\u5909\u66F4"
   - icon: ':warning:'
     path: daily/algorithm/DiagonalPaletteAssignment.hpp
-    title: "\u659C\u3081\u306E\u5270\u4F59\u985E\u3054\u3068\u306B\u7570\u306A\u308B\
-      \u8272\u3092\u5272\u308A\u5F53\u3066\u308B"
+    title: "(i+j) mod K \u3054\u3068\u306B\u7570\u306A\u308B\u30E9\u30D9\u30EB\u3092\
+      \u5272\u308A\u5F53\u3066\u308B\u6700\u5C0F\u5909\u66F4\u8CBB\u7528"
   - icon: ':warning:'
     path: daily/algorithm/DominoUnitAdditionPlan.hpp
     title: "\u96A3\u63A5\u4E8C\u30DE\u30B9\u3078\u306E\u540C\u6642\u52A0\u7B97\u3067\
@@ -19,16 +19,17 @@ data:
       \u53CD\u8EE2\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/OrderedAppleCutCount.hpp
-    title: "\u4E0A\u307E\u305F\u306F\u5DE6\u3092\u9806\u306B\u6E21\u3059\u30D4\u30B6\
-      \u5207\u65AD\u5217\u3092\u6570\u3048\u308B"
+    title: "\u5404\u7247\u304C1\u30BB\u30EB\u4EE5\u4E0A\u3092\u542B\u3080\u4E8C\u5024\
+      \u76E4\u306E K \u7247\u3078\u306E\u4E0A\u30FB\u5DE6\u9010\u6B21\u5207\u65AD\u9806\
+      \u6570"
   - icon: ':warning:'
     path: daily/algorithm/PalindromicPathRecolor.hpp
     title: "\u3059\u3079\u3066\u306E\u5358\u8ABF\u7D4C\u8DEF\u304C\u56DE\u6587\u306B\
       \u306A\u308B\u3088\u3046\u306B\u5857\u308B"
   - icon: ':warning:'
     path: daily/algorithm/StockedStripePainting.hpp
-    title: "\u5728\u5EAB\u306E\u3042\u308B\u8272\u3067\u5E45\u4E8C\u4EE5\u4E0A\u306E\
-      \u5E2F\u3092\u6577\u304F"
+    title: "\u8272\u5225\u500B\u6570\u4E0A\u9650\u4ED8\u304D\u5E452\u4EE5\u4E0A\u306E\
+      \u5358\u8272\u5E2F\u306B\u3088\u308B\u5168\u76E4\u6577\u304D\u8A70\u3081"
   - icon: ':warning:'
     path: daily/algorithm/ThreePolyominoTiling.hpp
     title: "\u4E09\u679A\u306E\u30DD\u30EA\u30AA\u30DF\u30CE\u3092\u56DE\u3057\u3066\
@@ -39,8 +40,9 @@ data:
       \u96F6\u306B\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/VisibleABCBoard.hpp
-    title: "\u6700\u521D\u306B\u898B\u3048\u308B\u6587\u5B57\u304B\u3089 ABC \u76E4\
-      \u9762\u3092\u69CB\u6210\u3059\u308B"
+    title: "\u884C\u30FB\u5217\u306E\u30E9\u30D9\u30EB\u6570\u3068\u6700\u521D\u306E\
+      \u975E\u7A7A\u30E9\u30D9\u30EB\u6307\u5B9A\u306B\u3088\u308B\u914D\u7F6E\u69CB\
+      \u6210"
   - icon: ':heavy_check_mark:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"

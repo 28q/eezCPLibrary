@@ -64,8 +64,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TeachOneSharedLanguage.hpp
 layout: document
-title: "\u4EA4\u6D41\u3067\u304D\u306A\u3044\u53CB\u4EBA\u5BFE\u306B\u5171\u901A\u8A9E\
-  \u3092\u4E00\u3064\u6559\u3048\u3066\u5168\u5BFE\u3092\u3064\u306A\u3050"
+title: "\u6307\u5B9A\u30DA\u30A2\u3059\u3079\u3066\u306E\u96C6\u5408\u3092\u5171\u901A\
+  \u8981\u7D20\u4ED8\u304D\u306B\u3059\u308B\u5358\u4E00\u30E9\u30D9\u30EB\u306E\u6700\
+  \u5C11\u8FFD\u52A0"
 ---
 
 各人が習得済みの言語集合と、会話したい友人対がある。全計画で一つだけ言語を選び、任意の人に追加で教えられる。 全友人対が共通語を持つための最少人数、選ぶ言語、教える人の一覧を返す。

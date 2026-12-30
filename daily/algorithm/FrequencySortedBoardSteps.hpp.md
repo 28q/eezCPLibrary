@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FrequencySortedBoardSteps.hpp
 layout: document
-title: "\u77ED\u3044\u8EF8\u3092\u5897\u3084\u3059\u983B\u5EA6\u9806\u30DA\u30A2\u6574\
-  \u5217\u3067\u6307\u5B9A\u30BB\u30EB\u3092\u4F5C\u308B"
+title: "\u884C\u30FB\u5217\u306E\u983B\u5EA6\u9806\u30DA\u30A2\u7F6E\u63DB\u306E\u6307\
+  \u5B9A\u30BB\u30EB\u5230\u9054\u6642\u523B"
 ---
 
 正整数と0の初期行列に対し、行数が列数以上なら各行、それ以外なら各列を同時変換する。0以外の値を（値,頻度）ペアにして頻度・値の順に並べるとき、指定セルが目標値になる最初の時刻を求める。

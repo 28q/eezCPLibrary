@@ -70,8 +70,7 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AllRootedDepotSubtreeCentroids.hpp
 layout: document
-title: "\u5404\u90E8\u5206\u6728\u3092\u4E00\u70B9\u9664\u53BB\u3067\u534A\u5206\u4EE5\
-  \u4E0B\u306B\u5206\u3051\u308B\u91CD\u5FC3"
+title: "\u5168\u6839\u4ED8\u304D\u90E8\u5206\u6728\u306E\u91CD\u5FC3"
 ---
 
 ## 問題

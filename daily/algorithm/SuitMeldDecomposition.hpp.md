@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SuitMeldDecomposition.hpp
 layout: document
-title: "\u6570\u724C\u3092\u9806\u5B50\u3068\u523B\u5B50\u3001\u6307\u5B9A\u306A\u3089\
-  \u96C0\u982D\u306B\u5206\u3051\u308B"
+title: "\u6574\u6570\u591A\u91CD\u96C6\u5408\u306E\u9023\u7D9A\u4E09\u5024\u30FB\u540C\
+  \u5024\u4E09\u500B\u30FB\u540C\u5024\u4E8C\u500B\u3078\u306E\u5206\u5272\u5224\u5B9A"
 ---
 
 数字ごとの枚数から、同数 3 枚または連続する数字 3 枚を何度でも取り除く。必要に応じて同数 2 枚をちょうど一度使う。 すべての牌を取り切れるか判定する。

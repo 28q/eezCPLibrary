@@ -9,7 +9,8 @@ data:
     title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
   - icon: ':heavy_check_mark:'
     path: daily/tree/OfflineLCA.hpp
-    title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
+    title: "\u30AA\u30D5\u30E9\u30A4\u30F3 LCA\uFF08\u6700\u8FD1\u5171\u901A\u7956\
+      \u5148\uFF09\u306E\u4E00\u62EC\u8A08\u7B97"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/sequence_transport/batch2_27.cpp
@@ -188,8 +189,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SimultaneousDirectedTripDemands.hpp
 layout: document
-title: "\u5168\u3066\u306E\u6307\u5B9A\u65C5\u7A0B\u3092\u540C\u6642\u306B\u5B9F\u73FE\
-  \u3059\u308B\u9053\u8DEF\u306E\u4E00\u65B9\u901A\u884C\u5316"
+title: "\u6307\u5B9A\u5168\u6709\u5411\u5230\u9054\u8981\u6C42\u3092\u6E80\u305F\u3059\
+  \u7121\u5411\u30B0\u30E9\u30D5\u5411\u304D\u4ED8\u3051"
 ---
 
 ## 問題

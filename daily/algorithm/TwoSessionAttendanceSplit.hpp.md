@@ -78,9 +78,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoSessionAttendanceSplit.hpp
 layout: document
-title: "\u4E8C\u3064\u306E\u65E5\u7A0B\u3092\u9078\u3073\u3001\u53C2\u52A0\u53EF\u80FD\
-  \u65E5\u3068\u524D\u534A\u306E\u5B9A\u54E1\u3092\u5B88\u3063\u3066\u5168\u54E1\u3092\
-  \u632F\u308A\u5206\u3051\u308B"
+title: "\u4E8C\u5217\u9078\u629E\u306B\u3088\u308B\u6240\u5C5E\u53EF\u80FD\u6761\u4EF6\
+  \u3068\u5B9A\u54E1\u3092\u6E80\u305F\u3059\u4E8C\u7FA4\u5206\u5272"
 ---
 
 参加者ごとの日程別の出席可否が与えられる。異なる二日程を選び、第一の日にはちょうど $K$ 人、第二には残りの全員を割り当てる。 全員が出席できる二日程と各参加者の出席日を返す。無理なら解なし。

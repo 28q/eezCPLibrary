@@ -40,9 +40,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SynchronousCookieExchange.hpp
 layout: document
-title: "\u4E09\u4EBA\u5168\u54E1\u304C\u5076\u6570\u500B\u306E\u9593\u3001\u5404\u4EBA\
-  \u304C\u4ED6\u306E\u4E8C\u4EBA\u306B\u534A\u5206\u305A\u3064\u6E21\u3059\u4EA4\u63DB\
-  \u56DE\u6570\u3092\u6C42\u3081\u308B"
+title: "\u5168\u6210\u5206\u304C\u5076\u6570\u306E\u9593\u306B\u4E09\u6210\u5206\u306E\
+  \u534A\u5206\u305A\u3064\u3092\u76F8\u4E92\u79FB\u9001\u3059\u308B\u53CD\u5FA9\u56DE\
+  \u6570"
 ---
 
 三人のクッキー個数が与えられる。全員の個数が偶数なら、各人は手元を半分ずつにして他の二人へ同時に渡す。 初めて一人以上が奇数個になるまでの回数、または永久に起きないことを返す。

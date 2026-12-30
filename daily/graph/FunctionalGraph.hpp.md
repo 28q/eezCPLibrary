@@ -11,8 +11,8 @@ data:
       \u5E8F\u4ED8\u304D\u96C6\u7D04\u30FB\u5230\u9054\u5468\u671F"
   - icon: ':warning:'
     path: daily/graph/FunctionalRendezvous.hpp
-    title: "\u95A2\u6570\u30B0\u30E9\u30D5\u4E0A\u306E\u4E8C\u8005\u306E\u521D\u56DE\
-      \u5408\u6D41 (FunctionalRendezvous)"
+    title: "\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u56FA\u5B9A\u6B69\u5E45\u306B\u3088\
+      \u308B\u6700\u5C0F\u540C\u6642\u5230\u9054\u6642\u523B"
   - icon: ':warning:'
     path: tests/daily_directed_core.cpp
     title: tests/daily_directed_core.cpp

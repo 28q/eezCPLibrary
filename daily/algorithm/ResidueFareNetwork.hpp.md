@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ResidueFareNetwork.hpp
 layout: document
-title: "\u4E57\u8ECA\u5024\u3068\u964D\u8ECA\u5024\u306E\u548C\u3092\u5468\u671F\u3067\
-  \u6298\u308A\u8FD4\u3059\u5168\u7D50\u5408\u8DEF\u7DDA"
+title: "\u91CD\u307F (A_i+B_j) mod M \u306E\u5B8C\u5168\u6709\u5411\u30B0\u30E9\u30D5\
+  \u6700\u77ED\u8DEF"
 ---
 
 ## 問題

@@ -62,9 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/CappedUpgradeStaffing.hpp
 layout: document
-title: "\u5404\u65BD\u7B56\u3092\u4E00\u56DE\u307E\u3067\u9078\u3073\u3001\u8907\u6570\
-  \u306E\u80FD\u529B\u304C\u5168\u3066\u76EE\u6A19\u306B\u5C4A\u304F\u8CBB\u7528\u3092\
-  \u6700\u5C0F\u5316\u3059\u308B"
+title: "0/1 \u9078\u629E\u3067\u30D9\u30AF\u30C8\u30EB\u306E\u6210\u5206\u4E0B\u9650\
+  \u3092\u6E80\u305F\u3059\u6700\u5C0F\u8CBB\u7528"
 ---
 
 各施策には費用と非負の能力増分がある。各能力の初期値は0。全能力について指定された下限を同時に満たす。 必要な最小費用を求める（不可能なら解なし）。

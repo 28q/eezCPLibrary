@@ -6,12 +6,12 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementCounting.hpp
-    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
-      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u4F4D\u7F6E\
+      \u5909\u4F4D\u5236\u7D04\u306E\u9806\u5217\u6570"
   - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
-    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
-      \u63DB\u8A08\u753B"
+    title: "\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FB\u533A\u9593\u30BD\u30FC\u30C8\
+      \u30FB\u56DE\u8EE2\u306B\u3088\u308B\u9806\u5217\u5909\u63DB"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp
@@ -26,12 +26,12 @@ data:
       \u6570\u3048\u4E0A\u3052\u7D71\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdvancedProcessQueries.hpp
-    title: "\u9806\u5217\u64CD\u4F5C\u306E\u9006\u50CF\u30FB\u6700\u9069\u533A\u9593\
-      \u5206\u5272\u30FB\u52D5\u7684\u6570\u3048\u4E0A\u3052"
+    title: "\u9806\u5217\u306E\u64CD\u4F5C\u9006\u50CF\u6570\u30FB\u533A\u9593\u4E26\
+      \u3079\u66FF\u3048\u30FB\u6BD4\u8F03\u4EA4\u63DB\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/algorithm/PermutationAdversarialPaths.hpp
-    title: "\u6642\u7CFB\u5217\u76EE\u6A19\u7F6E\u63DB\u30FB\u6575\u5BFE\u7684\u4E26\
-      \u3079\u66FF\u3048\u30FB\u4E21\u7AEF\u8EE2\u9001"
+    title: "\u6642\u7CFB\u5217\u7F6E\u63DB\u306E\u5831\u916C\u6700\u5927\u5316\u30FB\
+      GCD\u5236\u7D04\u4ED8\u304D\u4EA4\u63DB\u30FBLIS\u6700\u9069\u5316"
   - icon: ':warning:'
     path: daily/algorithm/PermutationConstrainedConstructs.hpp
     title: "\u6307\u5B9A\u6761\u4EF6\u304B\u3089\u306E\u7F6E\u63DB\u69CB\u6210\u30FB\
@@ -287,8 +287,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PermutationWeightedCounting.hpp
 layout: document
-title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\u4E26\
-  \u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
+title: "\u90E8\u5206\u7F6E\u63DB\u306E\u88DC\u5B8C\u30FB\u5B89\u5B9A\u30BD\u30FC\u30C8\
+  \u64CD\u4F5C\u5217\u30FB\u8EE2\u5012\u6570\u96C6\u8A08"
 ---
 
 名前空間 `eez::daily::arrangement`。添字・置換の値は $0$ 始まり（$0,\ldots,N-1$）。公式問題が1始まりなら値・添字を変換する。区間は半開区間。固定の操作条件ごとに別のAPIを提供する。欲しい問題を以下から選ぶ。
@@ -306,7 +306,7 @@ int main() {
 
 <a id="count-partial-one-pass-bubble-preimages"></a>
 
-## 一回バブル掃引の欠損付き結果に対する元置換数
+## バブルソート1パス後の一部指定結果を生む元順列数
 
 欠損 −1 を含む長さ N の列 Q が与えられる。置換 P の左から右への隣接比較交換を1掃引した結果が Q の既知位置すべてに一致する P の個数を求める。
 
@@ -336,7 +336,7 @@ int main() {
 
 <a id="count-random-stable-digit-sort-schedules"></a>
 
-## 桁選択安定ソート反復の一致手順数
+## 指定桁の安定ソートを M 回行って二列を一致させる操作列数
 
 10進 K 桁以内の非負整数列 A,B に対して、M 回それぞれ任意の1桁を選び、その桁で A 全体を安定ソートする。一致する操作列の総数を求める。
 

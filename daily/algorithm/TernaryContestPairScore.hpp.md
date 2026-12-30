@@ -44,8 +44,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TernaryContestPairScore.hpp
 layout: document
-title: "\u4E09\u6BB5\u968E\u306E\u672D\u3092\u4E00\u5BFE\u4E00\u306B\u5BFE\u6226\u3055\
-  \u305B\u3001\u7B26\u53F7\u4ED8\u304D\u5F97\u70B9\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E09\u5024\u30E9\u30D9\u30EB\u306E\u7B26\u53F7\u4ED8\u304D\u7A4D\u8A55\u4FA1\
+  \u306B\u3088\u308B\u4E00\u5BFE\u4E00\u5272\u5F53\u6700\u5927\u5316"
 ---
 
 双方に0,1,2の札が与えられる。札 $x,y$ の対戦で $x>y$ なら $xy$ 点、同値なら0点、それ以外は $-xy$ 点を得る。 一対一の全組合せのうち最大の合計点を返す。

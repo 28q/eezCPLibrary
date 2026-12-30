@@ -67,8 +67,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UpwardActivationGridRoute.hpp
 layout: document
-title: "\u4EFB\u610F\u9577\u306E\u4E0A\u6607\u3060\u3051\u958B\u59CB\u6599\u304C\u639B\
-  \u304B\u308B\u683C\u5B50\u306E\u6700\u5B89\u7D4C\u8DEF\u3092\u6C42\u3081\u308B"
+title: "\u4E0A\u65B9\u5411\u306E\u9023\u7D9A\u79FB\u52D5\u306B\u958B\u59CB\u8CBB\u7528\
+  \u304C\u3042\u308B\u683C\u5B50\u6700\u77ED\u8DEF"
 ---
 
 各横辺の両向き費用と下辺の片向き費用を与える。上方向だけ、連続距離Dの移動を開始料Aと一歩料Bの合計A+BDで行えるとき、始点から終点までの最小費用を求める。

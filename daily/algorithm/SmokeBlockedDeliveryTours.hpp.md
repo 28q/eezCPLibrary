@@ -69,8 +69,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SmokeBlockedDeliveryTours.hpp
 layout: document
-title: "\u914D\u9054\u6E08\u307F\u306E\u5BB6\u304C\u901A\u884C\u3092\u585E\u3050\u76F4\
-  \u9032\u5DE1\u56DE\u306E\u9806\u5E8F\u6570\u3092\u6C42\u3081\u308B"
+title: "\u8A2A\u554F\u6E08\u307F\u70B9\u3067\u76F4\u9032\u304C\u906E\u3089\u308C\u308B\
+  \u6307\u5B9A\u70B9\u5DE1\u56DE\u9806\u5217\u306E\u500B\u6570"
 ---
 
 教会から同じ行か列へ直進して未配達の家に降りる。未配達の家や教会は飛び越せるが、配達済みの家は飛び越せない。全ての家を一度ずつ訪問して教会に戻る順序を数える。

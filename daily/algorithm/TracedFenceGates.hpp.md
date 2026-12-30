@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TracedFenceGates.hpp
 layout: document
-title: "\u6B69\u3044\u3066\u5F35\u3063\u305F\u683C\u5B50\u8FBA\u306E\u67F5\u304C\u56F2\
-  \u3046\u90E8\u5C4B\u306E\u6570\u3092\u6C42\u3081\u308B"
+title: "\u683C\u5B50\u8FBA\u96C6\u5408\u304C\u56F2\u3080\u6709\u754C\u9818\u57DF\u6570\
+  \uFF08\u9589\u8DEF\u968E\u6570\uFF09"
 ---
 
 格子点から上下左右に1辺ずつ進み、通ったすべての辺に柵を張る。同じ辺を歩き直しても柵を増やさない。最後に外部と分かれた有界領域の数を求める。

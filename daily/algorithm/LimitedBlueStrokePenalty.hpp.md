@@ -72,11 +72,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LimitedBlueStrokePenalty.hpp
 layout: document
-title: "\u9752\u3044\u7B46\u3092\u4F7F\u3048\u308B\u56DE\u6570\u306E\u4E0B\u3067\u8AA4\
-  \u8272\u306E\u6700\u5927\u7F70\u3092\u6700\u5C0F\u5316\u3059\u308B"
+title: "\u4E8C\u5024\u5217\u3078\u306E\u533A\u9593\u4EE3\u51651\u3092\u9AD8\u3005\
+  \ K \u56DE\u884C\u3046\u6700\u5927\u4E0D\u4E00\u81F4\u91CD\u307F\u306E\u6700\u5C0F\
+  \u5316"
 ---
 
-全赤の列を、選んだ区間を青にする高々 $K$ 回の操作で塗る。目標と違う色の点に罰があるとき、その最大値を最小化する。
+初期値0の列に対し、区間の全点を1にする操作を高々 K 回行う。目標二値列と異なる位置に指定の罰則重みがあるとき、その最大値を最小化する。
 
 ## API
 

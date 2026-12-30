@@ -71,8 +71,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LoadedDequeDispatch.hpp
 layout: document
-title: "\u7A4D\u307F\u8FBC\u307F\u6E08\u307F\u306E\u4E21\u7AEF\u304B\u3089\u6307\u5B9A\
-  \u9806\u306B\u53D6\u308A\u51FA\u3059"
+title: "Deque \u306E\u4E21\u7AEF\u524A\u9664\u306B\u3088\u308B\u6307\u5B9A\u9806\u5217\
+  \u306E\u53D6\u5F97"
 ---
 
 ## 問題

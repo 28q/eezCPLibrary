@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SeparatedCoprimeRollSequences.hpp
 layout: document
-title: "\u96A3\u63A5\u304C\u4E92\u3044\u306B\u7D20\u3067\u8FD1\u63A5\u518D\u4F7F\u7528\
-  \u3057\u306A\u3044\u51FA\u76EE\u5217\u3092\u6570\u3048\u308B"
+title: "\u96A3\u63A5 GCD=1 \u304B\u3064\u7B49\u5024\u306E\u6DFB\u5B57\u5DEE\u2265\
+  3 \u3092\u6E80\u305F\u3059 1,\u2026,6 \u306E\u5217\u6570"
 ---
 
 長さ $N$ の6面出目列で、隣接二項は互いに素、等しい出目の間隔は3以上となるものを数える。

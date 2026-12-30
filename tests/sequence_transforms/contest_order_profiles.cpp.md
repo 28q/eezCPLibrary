@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/ContestOrderProfiles.hpp
-    title: "\u9806\u5E8F\u3092\u5909\u3048\u308B\u64CD\u4F5C\u3068\u89B3\u6E2C\u5217\
-      \u306E\u5FA9\u5143"
+    title: "\u9806\u4F4D\u30FB\u63A5\u982D\u8F9E\u30BD\u30FC\u30C8\u30FB\u5024\u306E\
+      \u7981\u6B62\u6761\u4EF6\u4ED8\u304D\u7F6E\u63DB\u69CB\u6210"
   - icon: ':warning:'
     path: daily/algorithm/detail/PermutationInput.hpp
     title: daily/algorithm/detail/PermutationInput.hpp

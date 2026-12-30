@@ -60,8 +60,9 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TricolorMinSpanAllocations.hpp
 layout: document
-title: "\u4E09\u8272\u4E00\u500B\u305A\u3064\u914D\u308B\u5272\u5F53\u306E\u6700\u5C0F\
-  \u306E\u7DCF\u5E45\u3068\u3001\u305D\u306E\u9054\u6210\u6570\u3092\u6C42\u3081\u308B"
+title: "\u4E09\u8272\u306E\u4F4D\u7F6E\u5217\u306E\u4E00\u5BFE\u4E00\u5272\u5F53\u3067\
+  \u7D44\u5185\u4F4D\u7F6E\u5E45\u306E\u7DCF\u548C\u6700\u5C0F\u5316\u3068\u9054\u6210\
+  \u6570"
 ---
 
 三色が同数ずつ並んでいる。区別する各人に三色一個ずつ配り、各人の最大位置と最小位置の差を足す。 幅の合計の最小値と、達成する割当数を指定法で返す。

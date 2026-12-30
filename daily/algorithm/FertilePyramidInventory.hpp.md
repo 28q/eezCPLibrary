@@ -50,8 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FertilePyramidInventory.hpp
 layout: document
-title: "\u4E0A\u4E0B\u4E21\u5411\u304D\u306E\u4E2D\u8EAB\u304C\u57CB\u307E\u3063\u305F\
-  \u4E09\u89D2\u7551\u3092\u6570\u3048\u308B"
+title: "\u4E8C\u50241\u30BB\u30EB\u306E\u307F\u304B\u3089\u306A\u308B\u4E0A\u4E0B\u5411\
+  \u304D\u4E8C\u7B49\u8FBA\u4E09\u89D2\u5F62\u306E\u500B\u6570"
 ---
 
 二値盤の1だけでできる高さ2以上の二等辺三角形を数える。頂点から1段進むごとに、連続する底辺の幅は2マス増える。上向きと下向きを区別する。

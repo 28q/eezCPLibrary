@@ -102,11 +102,11 @@ data:
   verifiedWith: []
 documentation_of: daily/geometry/RookGridShortestPaths.hpp
 layout: document
-title: "\u969C\u5BB3\u7269\u3064\u304D\u30B0\u30EA\u30C3\u30C9\u306E\u98DB\u8ECA\u79FB\
-  \u52D5\u6700\u77ED\u8DEF"
+title: "\u969C\u5BB3\u7269\u4ED8\u304D\u683C\u5B50\u306E\u6C34\u5E73\u30FB\u5782\u76F4\
+  \u76F4\u7DDA\u79FB\u52D5\u306E\u6700\u5C0F\u56DE\u6570"
 ---
 
-通行可否を持つグリッドと始点に対して、障害物を越えない飛車移動の最小回数と、各移動の端点列を求める。
+障害物付き格子と始点に対し、障害物を越えず同じ行または列を任意の正距離進む操作の最小回数と各移動の端点列を求める。
 
 ## API
 

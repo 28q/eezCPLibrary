@@ -118,8 +118,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SingleCompanyConnectivityCounts.hpp
 layout: document
-title: "\u4E8C\u99C5\u9593\u3092\u4E00\u793E\u306E\u9053\u8DEF\u3060\u3051\u3067\u7D50\
-  \u3079\u308B\u4F1A\u793E\u6570"
+title: "\u5358\u4E00\u8FBA\u8272\u306E\u307F\u3067\u5404\u9802\u70B9\u5BFE\u304C\u9023\
+  \u7D50\u3068\u306A\u308B\u8272\u306E\u500B\u6570"
 ---
 
 ## 問題

@@ -50,9 +50,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/PancakeParallelEating.hpp
 layout: document
-title: "\u5168\u76BF\u306E\u4E00\u6589\u6D88\u8CBB\u3068\u4E00\u76BF\u3060\u3051\u306E\
-  \u5206\u5272\u3092\u4F7F\u3063\u3066\u5168\u3066\u3092\u6700\u77ED\u6642\u9593\u3067\
-  \u98DF\u3079\u308B"
+title: "\u5168\u6B63\u8981\u7D20\u306E\u540C\u6642\u6E1B\u7B97\u3068\u4E00\u8981\u7D20\
+  \u306E\u4E8C\u5206\u5272\u306B\u3088\u308B\u6700\u5C0F\u5168\u96F6\u5316\u56DE\u6570"
 ---
 
 一分ごとに、全員が自分の皿から一枚ずつ食べるか、誰も食べず一つの皿を二皿へ分けるかを選ぶ。新しい人の皿を使える。 空になる最短時間と、その一例で使う分割回数・消費回数を返す。

@@ -53,8 +53,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/QuadrantHalfTurnStream.hpp
 layout: document
-title: "\u7E26\u6A2A\u306E\u5207\u308C\u76EE\u3067\u56DB\u5206\u3057\u305F\u5404\u9818\
-  \u57DF\u306E\u534A\u56DE\u8EE2\u3092\u4E00\u62EC\u9069\u7528\u3059\u308B"
+title: "\u56DB\u5206\u5272\u3057\u305F\u5404\u90E8\u5206\u884C\u5217\u306E\u534A\u56DE\
+  \u8EE2\u5217\u306E\u4E00\u62EC\u9069\u7528"
 ---
 
 各命令で指定行境界・列境界により盤を四分し、四つの領域をそれぞれ180度回す。命令列をすべて実行した後の盤を求める。

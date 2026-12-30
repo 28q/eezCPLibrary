@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/optimization/ParametricOptimumEnvelope.hpp
-    title: "\u30D1\u30E9\u30E1\u30FC\u30BF\u306B\u3088\u3063\u3066\u5207\u308A\u66FF\
-      \u308F\u308B\u6700\u9069\u89E3"
+    title: "\u4E00\u6B21\u8CBB\u7528\u95A2\u6570\u306E\u6700\u9069\u5024\u306E\u533A\
+      \u5206\u7DDA\u5F62\u5305\u7D61\u3068\u5207\u66FF\u70B9"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/parametric_optimum_envelope.cpp

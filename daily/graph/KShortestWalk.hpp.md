@@ -196,8 +196,8 @@ data:
   - verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
 documentation_of: daily/graph/KShortestWalk.hpp
 layout: document
-title: "\u540C\u3058\u7D42\u70B9\u3078\u306E\u77ED\u3044\u6B69\u9053\u3092\u9806\u306B\
-  \u5217\u6319 (KShortestWalk)"
+title: "\u59CB\u70B9\u304B\u3089\u7D42\u70B9\u3078\u306E\u77ED\u3044\u30A6\u30A9\u30FC\
+  \u30AF K \u672C\u306E\u5217\u6319\uFF08\u518D\u8A2A\u53EF\uFF09"
 ---
 
 重みが非負の有向グラフと固定した終点に対し、指定した始点から終点への歩道を、短いものから必要な件数だけ求める。

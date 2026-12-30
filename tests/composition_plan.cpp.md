@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: fast/fps/CompositionPlan.hpp
-    title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u8EE2\u7F6E\
-      \u30FB\u9006\u7D1A\u6570"
+    title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u51AA\u5C04\
+      \u5F71\u30FB\u5408\u6210\u9006\u5143"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

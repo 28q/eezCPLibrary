@@ -2,7 +2,7 @@
   {
     "id": "common-east-building-visibility",
     "family": "range",
-    "title": "二つの観測点の両方から見える右側の建物数",
+    "title": "2位置より右側で両方の可視条件を満たす添字数",
     "problem": "高さ列に対し、建物は自分との間にそれより高い建物がなければ見える。二点 $l<r$ の指定ごとに、$r$ より右で両方から見える建物数を求める。",
     "result": "count(l,r) は 0 始まりの観測点を使う。",
     "path": "daily/algorithm/CommonEastBuildingVisibility.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "threshold-dealer-stopping-policy",
     "family": "range",
-    "title": "ディーラーの停止条件とバースト上限から最適停止方針を求める",
+    "title": "一様増分の停止閾値と超過上限を持つ確率ゲームの最適停止",
     "problem": "公平な $D$ 面サイコロの目を加えるゲームで、ディーラーは $L$ 点以上で停止する。自分は $N$ 点超過で負け、そうでなければ相手の超過または自分の厳密な高得点で勝つ。各点数での最大勝率と停止・続行を求める。",
     "result": "win[s] は自分が s 点での勝率、stop[s] は停止を選んでよいか。",
     "path": "daily/algorithm/ThresholdDealerStoppingPolicy.hpp",
@@ -28,8 +28,8 @@
   {
     "id": "independent-pack-waiting-times",
     "family": "range",
-    "title": "独立なカードを含むパックから必要枚数を引くまでの期待個数",
-    "problem": "各カードが当たりである確率が与えられる。同じ構成のパックを何度も開け、当たりの累計が $1,\\ldots,T$ 枚に達するまでの期待開封数を求める。",
+    "title": "独立ベルヌーイ試行の組を反復して累積成功数に達する期待回数",
+    "problem": "独立ベルヌーイ試行の確率列が与えられる。全試行の組を独立に繰り返し、累積成功数が1,…,Tに初めて達するまでの試行組数の期待値を求める。",
     "result": "e[t] は t 枚以上集めるまでの期待値。0 枚は 0、当たり得ない正の目標なら正の無限大。",
     "path": "daily/algorithm/IndependentPackWaitingTimes.hpp",
     "aliases": [
@@ -41,8 +41,8 @@
   {
     "id": "rotating-monochrome-box-intake",
     "family": "range",
-    "title": "円環の各始点から単色箱を埋めて受け入れる個数を求める",
-    "problem": "色列を任意の位置から一周読む。到着した色を同色の空き箱、なければ未使用箱、どちらもなければ廃棄とする。容量 $K$ の単色箱 $M$ 個で受け入れる個数を全始点について求める。",
+    "title": "円環上の各始点で容量 K の同値グループ M 個への最大割当数",
+    "problem": "色番号列を円環上の任意の始点から1周走査する。到着した値を、同じ値だけを持つ空き容量のある群、なければ未使用群に割り当て、いずれもなければ除外する。容量 K の群 M 個への割当数を全始点について求める。",
     "result": "出力 i は元の i 番目を先頭にしたときの個数。",
     "path": "daily/algorithm/RotatingMonochromeBoxIntake.hpp",
     "aliases": [
@@ -80,7 +80,7 @@
   {
     "id": "circular-maximin-cut-participation",
     "family": "range",
-    "title": "円環の分割片の最小重みを最大にし、使える切れ目を求める",
+    "title": "円環の K 区間分割の最小区間和最大化と可能な切断位置",
     "problem": "非負重みの円環を $K$ 個の非空な連続片に分ける。各片の重みの最小を最大化し、最適な分け方のどれかで使える切れ目をすべて求める。",
     "result": "minimum は最適値、can_start[i] は要素 i の直前を最適解の境界にできるか。",
     "path": "daily/algorithm/CircularMaximinCutParticipation.hpp",

@@ -4,9 +4,9 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/graph/GraphAdapters.hpp
-    title: "\u5171\u901A\u30B0\u30E9\u30D5\u3092\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
-      \u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u30D5\u30ED\u30FC\u306B\u63A5\u7D9A\
-      \u3059\u308B"
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u306E\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
+      \u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u30D5\u30ED\u30FC\u7528\u30A2\u30C0\
+      \u30D7\u30BF"
   - icon: ':warning:'
     path: tests/daily_graph_toolbox.cpp
     title: tests/daily_graph_toolbox.cpp

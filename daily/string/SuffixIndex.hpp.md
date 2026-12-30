@@ -10,15 +10,15 @@ data:
     title: benchmarks/offline_distinct_substring_ranges.cpp
   - icon: ':warning:'
     path: daily/algorithm/DistinctDivisibilityBudgetWindows.hpp
-    title: "\u500D\u6570\u306E\u500B\u6570\u304C\u5236\u9650\u5185\u306B\u3042\u308B\
-      \u7570\u306A\u308B\u9023\u7D9A\u5024\u5217\u3092\u6570\u3048\u308B"
+    title: "P \u306E\u500D\u6570\u3092\u9AD8\u3005 K \u9805\u542B\u3080\u76F8\u7570\
+      \u306A\u308B\u9023\u7D9A\u90E8\u5206\u5217\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/string/BurrowsWheelerTransform.hpp
     title: "Burrows\u2013Wheeler\u5909\u63DB\u3068\u9006\u5909\u63DB"
   - icon: ':warning:'
     path: daily/string/ConstrainedWordBagsAndPrefixes.hpp
-    title: "\u56DE\u6587\u63A5\u982D\u8F9E\u306E\u69CB\u6210\u30FB\u6587\u5B57\u306E\
-      \u914D\u5206\u30FB\u6D88\u53BB\u3068\u751F\u5B58"
+    title: "\u56DE\u6587\u69CB\u6210\u30FB\u6587\u5B57\u591A\u91CD\u96C6\u5408\u30FB\
+      \u524A\u9664\u5236\u7D04"
   - icon: ':warning:'
     path: daily/string/CyclicSubstringIndex.hpp
     title: "\u5DE1\u56DE\u30B7\u30D5\u30C8\u306E\u8F9E\u66F8\u9806\u3068\u5468\u671F\
@@ -37,8 +37,8 @@ data:
       \u51FA\u73FE\u4F4D\u7F6E"
   - icon: ':warning:'
     path: daily/string/FixedWordBuildAndRewrite.hpp
-    title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
-      \u5FA9\u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
+    title: "\u5168\u6587\u8907\u88FD\u30FB\u6587\u5B57\u4E00\u6589\u5897\u52A0\u30FB\
+      \u524A\u9664\u30ED\u30B0\u5FA9\u5143"
   - icon: ':warning:'
     path: daily/string/HammingMatching.hpp
     title: "\u4E0D\u4E00\u81F4\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u90E8\u5206\u6587\
@@ -52,32 +52,33 @@ data:
       \u6700\u9577\u90E8\u5206\u6587\u5B57\u5217"
   - icon: ':warning:'
     path: daily/string/NamedWordPrefixesAndBoundaryPlans.hpp
-    title: "\u8F9E\u66F8\u540D\u306E\u77ED\u7E2E\u30FB\u6307\u5B9A\u4E00\u81F4\u9806\
-      \u30FB\u7D42\u7AEF\u4F4D\u7F6E\u3064\u304D\u8A55\u4FA1"
+    title: "\u63A5\u982D\u8F9E\u3078\u306E\u5358\u5C04\u5272\u5F53\u30FB\u4E00\u81F4\
+      \u9806\u5E8F\u30FB\u51FA\u73FE\u983B\u5EA6\u306E\u6700\u5927\u5316"
   - icon: ':warning:'
     path: daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
     title: "\u5165\u308C\u5B50\u306E\u6587\u5B57\u4EA4\u63DB\u30FB\u90E8\u5206\u5217\
       \u306E\u4E00\u610F\u6027\u30FB\u518D\u5E30\u8A9E\u306E\u64CD\u4F5C"
   - icon: ':warning:'
     path: daily/string/NonOverlappingRepeat.hpp
-    title: "\u91CD\u306A\u3089\u306A\u3044\u6700\u9577\u306E\u7E70\u308A\u8FD4\u3057\
-      \u90E8\u5206\u5217"
+    title: "\u91CD\u306A\u3089\u306A\u3044\u6700\u9577\u7E70\u308A\u8FD4\u3057\u9023\
+      \u7D9A\u90E8\u5206\u5217"
   - icon: ':warning:'
     path: daily/string/OneWayCopyAndRunGrammar.hpp
-    title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4\
-      \u30C9\u30FB\u8A9E\u306E\u7565\u8A18"
+    title: "\u5DE6\u96A3\u306E\u540C\u6642\u30B3\u30D4\u30FC\u30FB\u4E8C\u5024\u5217\
+      \u7F6E\u63DB\u30FB\u6587\u5B57\u5217\u5727\u7E2E"
   - icon: ':warning:'
     path: daily/string/OrderedWordChoiceAndRotationProfiles.hpp
-    title: "\u8A9E\u672D\u306E\u9078\u629E\u30FB\u56DE\u8EE2\u306E\u6BD4\u8F03\u30FB\
-      \u52D5\u7684\u306A\u6574\u5217\u90E8\u5206\u8A9E"
+    title: "\u6587\u5B57\u5217\u9078\u629E\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\u6BD4\
+      \u8F03\u30FB\u70B9\u7DE8\u96C6\u4ED8\u304D\u90E8\u5206\u6587\u5B57\u5217\u7167\
+      \u5408"
   - icon: ':warning:'
     path: daily/string/PeriodicSubstringQueries.hpp
     title: "\u9023\u7D9A\u533A\u9593\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\
       \u4E00\u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
   - icon: ':warning:'
     path: daily/string/RankedWordFamiliesAndRhymePlans.hpp
-    title: "\u30E9\u30F3\u8A00\u8A9E\u306E\u62BD\u51FA\u30FB\u8A9E\u9806\u306E\u9078\
-      \u629E\u30FB\u62BC\u97FB\u306E\u7D44\u5408\u305B"
+    title: "\u540C\u5B57\u533A\u9593\u306E\u62BD\u51FA\u30FB\u8F9E\u66F8\u9806\u4F4D\
+      \u30FB\u7D42\u7AEF\u30AF\u30E9\u30B9\u4ED8\u304D\u5217\u6570"
   - icon: ':warning:'
     path: daily/string/ReferenceSubstringCover.hpp
     title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u9023\u7D9A\u533A\u9593\u306B\u3088\
@@ -96,8 +97,8 @@ data:
       \u306A\u3044\u6700\u77ED\u8A9E"
   - icon: ':warning:'
     path: daily/string/StructuredWordRepairsAndRepetitionQueries.hpp
-    title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u8A9E\u306E\u7167\u5408\
-      \u30FB\u898F\u5247\u3092\u6E80\u305F\u3059\u8A9E\u7247\u306E\u8A08\u6570"
+    title: "\u534A\u56DE\u6587\u5206\u5272\u30FB\u5468\u671F\u6587\u5B57\u5217\u306E\
+      \u7167\u5408\u30FB\u90E8\u5206\u6587\u5B57\u5217\u6570"
   - icon: ':warning:'
     path: daily/string/SubstringConcatenation.hpp
     title: "\u90E8\u5206\u5217\u533A\u9593\u3092\u3064\u306A\u3044\u3060\u4EEE\u60F3\
@@ -116,12 +117,12 @@ data:
       \u6587\u5B57\u5217"
   - icon: ':warning:'
     path: daily/string/WordSamplingAndLocalMoves.hpp
-    title: "\u6A19\u672C\u5316\u30FB\u5C40\u6240\u79FB\u52D5\u3068\u90E8\u5206\u8A9E\
-      \u306E\u96C6\u8A08"
+    title: "\u7B49\u5DEE\u6DFB\u5B57\u5217\u30FB\u90E8\u5206\u5217\u30FB\u90E8\u5206\
+      \u6587\u5B57\u5217\u306E\u5C40\u6240\u64CD\u4F5C"
   - icon: ':warning:'
     path: fast/string/MinCostBackcopyParse.hpp
-    title: "\u8DDD\u96E2\u30FB\u9577\u3055\u5236\u9650\u4ED8\u304D\u306E\u6700\u5C0F\
-      \u8CBB\u7528\u5F8C\u65B9\u30B3\u30D4\u30FC\u5206\u5272"
+    title: "\u8DDD\u96E2\u30FB\u9577\u3055\u5236\u7D04\u4ED8\u304D LZ \u578B\u5217\
+      \u5206\u5272\u306E\u6700\u5C0F\u8CBB\u7528"
   - icon: ':warning:'
     path: fast/string/OfflineDistinctSubstringRanges.hpp
     title: "\u5404\u4F4D\u7F6E\u533A\u9593\u306B\u73FE\u308C\u308B\u7570\u306A\u308B\

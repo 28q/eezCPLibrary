@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ForbiddenGapSubsetCounts.hpp
 layout: document
-title: "\u5024\u306E\u5DEE\u304C\u3061\u3087\u3046\u3069\u6307\u5B9A\u5024\u306B\u306A\
-  \u308B\u4E8C\u54C1\u3092\u542B\u307E\u306A\u3044\u90E8\u5206\u96C6\u5408\u306E\u6570\
-  \u3092\u6C42\u3081\u308B"
+title: "\u5DEE\u306E\u7D76\u5BFE\u5024\u304C K \u306E\u5BFE\u3092\u542B\u307E\u306A\
+  \u3044\u975E\u7A7A\u90E8\u5206\u96C6\u5408\u6570"
 ---
 
 符号付き整数の袋から一部の添字を選ぶ。選ばれた異なる添字の値の絶対差が $K$ と等しくなってはならない。 条件を満たす非空の選択数を正確に返す。

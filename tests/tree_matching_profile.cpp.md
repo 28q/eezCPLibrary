@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/tree/TreeMatchingProfile.hpp
-    title: "\u68EE\u306E\u500B\u6570\u5225\u6700\u5C0F\u30FB\u6700\u5927\u91CD\u307F\
-      \u30DE\u30C3\u30C1\u30F3\u30B0"
+    title: "\u68EE\u306E\u8FBA\u6570\u5225\uFF08\u500B\u6570\u5225\uFF09\u6700\u5C0F\
+      \u30FB\u6700\u5927\u91CD\u307F\u30DE\u30C3\u30C1\u30F3\u30B0"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

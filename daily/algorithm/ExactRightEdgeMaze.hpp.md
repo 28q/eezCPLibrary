@@ -60,8 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ExactRightEdgeMaze.hpp
 layout: document
-title: "\u53F3\u7AEF\u306E\u4E0A\u4E0B\u3092\u3061\u3087\u3046\u3069K\u30DE\u30B9\u306E\
-  \u679D\u306A\u3057\u7D4C\u8DEF\u3067\u7D50\u3076"
+title: "\u53F3\u4E0A\u3068\u53F3\u4E0B\u3092\u7D50\u3076 K \u9802\u70B9\u306E\u683C\
+  \u5B50\u5358\u7D14\u8DEF\u306E\u69CB\u6210"
 ---
 
 長方形の右上と右下を端点として、ちょうど K マスを一度ずつ通る四近傍路を構成する。経路上の連続マス間だけを開けば、枝のない迷路になる。

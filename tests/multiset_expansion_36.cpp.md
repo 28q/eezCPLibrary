@@ -3,9 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/DistinctApprovalBallotEligibility.hpp
-    title: "\u5404\u5BE9\u67FB\u54E1\u304C\u7570\u306A\u308B\u5B9A\u6570\u500B\u306B\
-      \u52A0\u70B9\u3059\u308B\u3068\u304D\u3001\u5165\u9078\u3067\u304D\u308B\u5019\
-      \u88DC\u3092\u5224\u5B9A\u3059\u308B"
+    title: "\u4E00\u56DE\u306B\u7570\u306A\u308B V \u8981\u7D20\u3078\u52A0\u7B97\u3059\
+      \u308B\u64CD\u4F5C\u5F8C\u306B\u4E0A\u4F4D P \u4F4D\u306B\u306A\u308C\u308B\u6DFB\
+      \u5B57"
   - icon: ':warning:'
     path: daily/algorithm/DoubleIntervalConsensusSplit.hpp
     title: "\u5168\u533A\u9593\u3092\u4E8C\u7FA4\u306B\u5206\u3051\u3001\u7FA4\u5185\
@@ -13,13 +13,12 @@ data:
       \u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/ExpeditedCyclicServiceQueue.hpp
-    title: "\u9577\u5927\u306A\u5FAA\u74B0\u5F85\u3061\u884C\u5217\u3067\u3001\u6025\
-      \u304E\u5BA2\u3092\u5148\u982D\u3078\u79FB\u3057\u306A\u304C\u3089\u5FDC\u5BFE\
-      \u9806\u3092\u8FD4\u3059"
+    title: "\u5DE8\u5927\u306A\u5FAA\u74B0\u30AD\u30E5\u30FC\u306E\u5148\u982D\u53D6\
+      \u308A\u51FA\u3057\u30FB\u4EFB\u610F\u8981\u7D20\u306E\u5148\u982D\u79FB\u52D5"
   - icon: ':warning:'
     path: daily/algorithm/LossyTwoAccountMaxFloor.hpp
-    title: "\u4E8C\u53E3\u9593\u3067\u7570\u306A\u308B\u5358\u4F4D\u3092\u79FB\u3057\
-      \u3001\u6700\u5C0F\u6B8B\u9AD8\u3092\u6700\u5927\u5316\u3059\u308B"
+    title: "\u4E00\u6210\u5206\u304B\u3089 B \u6E1B\u7B97\u30FB\u4ED6\u6210\u5206\u3078\
+      \ A \u52A0\u7B97\u3067\u6700\u5C0F\u5024\u3092\u6700\u5927\u5316"
   - icon: ':warning:'
     path: daily/algorithm/MinimumColorContactRing.hpp
     title: "\u5168\u8272\u5728\u5EAB\u3092\u5186\u306B\u4E26\u3079\u3001\u96A3\u308A\
@@ -27,9 +26,8 @@ data:
       \u5316\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/MissingMarkedUpPriceRank.hpp
-    title: "\u4E00\u5B9A\u5272\u5408\u3092\u4E0A\u4E57\u305B\u3057\u3066\u5207\u308A\
-      \u6368\u3066\u305F\u4FA1\u683C\u306B\u73FE\u308C\u306A\u3044\u7B2C $k$ \u306E\
-      \u6B63\u6574\u6570\u3092\u6C42\u3081\u308B"
+    title: "\u5E8A\u7DDA\u5F62\u5199\u50CF floor((D+T)i/D) \u306E\u50CF\u306B\u542B\
+      \u307E\u308C\u306A\u3044\u7B2C k \u6B63\u6574\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

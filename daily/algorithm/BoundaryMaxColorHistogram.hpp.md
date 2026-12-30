@@ -56,8 +56,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BoundaryMaxColorHistogram.hpp
 layout: document
-title: "\u4E0A\u30FB\u5DE6\u306E\u6700\u5927\u8272\u3092\u4F1D\u64AD\u3059\u308B\u5DE8\
-  \u5927\u76E4\u306E\u8272\u5225\u9762\u7A4D\u3092\u6C42\u3081\u308B"
+title: "\u5DE6\u3068\u4E0A\u306E\u6700\u5927\u5024\u3092\u4F1D\u64AD\u3055\u305B\u308B\
+  \u5DE8\u5927\u6574\u6570\u884C\u5217\u306E\u983B\u5EA6\u5206\u5E03"
 ---
 
 一列目と一行目の色番号を固定し、内部を上と左の色の大きい方で埋める。全マスを展開せず、各色の出現数を求める。

@@ -2,7 +2,7 @@
   {
     "id": "alternating-jump-toll-profile-by-first-step",
     "family": "transport",
-    "title": "初手別の交互往復ジャンプの通行料",
+    "title": "交互に前進・後退するオフセット遷移の初期移動幅別累積費用",
     "problem": "先頭の歩幅を変え、現在地の歩幅だけ右・左へ交互に進む。各初手で場外へ出るまでの総歩幅、または永久に巡回するかを求める。",
     "result": "初手順に総歩幅。無限巡回は nullopt。",
     "path": "daily/algorithm/AlternatingJumpTollProfile.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "two-tree-cuts-with-three-equal-signed-loads",
     "family": "transport",
-    "title": "符号付き荷重木を等重みの三成分へ分割",
+    "title": "符号付き頂点重みの木を等重み三成分へ切断する二辺",
     "problem": "頂点荷重付き木で二辺を取り除く。三成分の荷重和が等しくなる切断辺を求める。",
     "result": "切る辺の子頂点二つ。不能は nullopt。",
     "path": "daily/algorithm/EqualThirdsTreeCuts.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "root-path-gcd-with-one-omitted-station",
     "family": "transport",
-    "title": "一駅まで除いた根道の最大公約数",
+    "title": "根パスから高々一頂点を除く GCD の最大値",
     "problem": "各頂点に正整数がある。根から各頂点までの道上で高々一値を除いた最大の総 GCD を求める。",
     "result": "頂点別の最大GCD。",
     "path": "daily/algorithm/RootPathOneOmissionGcd.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "meeting-hub-roundtrip-flight-window",
     "family": "transport",
-    "title": "全都市往復便に共通する会期の最小運賃",
+    "title": "全頂点から同一頂点への往復時刻付き辺の共通滞在期間最小費用",
     "problem": "日付指定の発着便から各都市一人ずつを中央会場へ往復させる。全員が会場で指定の日数を丸ごと過ごせる最小運賃を求める。",
     "result": "全員の最安往復運賃。不能は nullopt。",
     "path": "daily/algorithm/MeetingHubFlightWindow.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "unit-fare-raises-for-unique-unchanged-mst",
     "family": "transport",
-    "title": "最小全域木の重みを保つ一意化値上げ",
+    "title": "最小全域木の総重みを変えない一意化のための最少辺重み増加",
     "problem": "連結な重み付き無向グラフの辺を一回につき一単位値上げする。最小全域木の総重みを変えずにそれを一意化する最少値上げと対象辺を求める。",
     "result": "値上げ対象辺と、変更後の唯一の最小木。",
     "path": "daily/algorithm/UniqueMstUnitFareRaises.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "proper-interval-crossing-network-is-a-tree",
     "family": "transport",
-    "title": "区間の交差だけを辺とするグラフの木判定",
+    "title": "区間の非包含交差を辺とするグラフの木判定",
     "problem": "端点の相異なる区間が与えられる。一方の端点だけが他方の内部にある二区間を結ぶと木になるかを求める。",
     "result": "交差グラフが木なら true。",
     "path": "daily/algorithm/ProperIntervalCrossingTree.hpp",

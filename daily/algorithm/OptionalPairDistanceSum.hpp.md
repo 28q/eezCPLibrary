@@ -58,9 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/OptionalPairDistanceSum.hpp
 layout: document
-title: "\u6240\u5B9A\u500B\u6570\u3092\u5916\u3057\u305F\u3042\u3068\u306E\u5168\u54E1\
-  \u3092\u7D44\u306B\u3057\u3001\u7D44\u5185\u306E\u5024\u306E\u5DEE\u306E\u7DCF\u548C\
-  \u3092\u6700\u5C0F\u306B\u3059\u308B"
+title: "\u6307\u5B9A\u500B\u6570\u306E\u672A\u9078\u629E\u3092\u8A31\u3059\u7D76\u5BFE\
+  \u5DEE\u30DA\u30A2\u548C\u6700\u5C0F\u5316"
 ---
 
 一次元の整数を持つ人から $K$ 人を自由に除外し、残った全員を二人ずつ組にする。 各組の絶対差の総和の最小値を返す。残人数が負または奇数なら解なし。

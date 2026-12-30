@@ -46,8 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RisingDailyStorePrices.hpp
 layout: document
-title: "\u6BCE\u65E5\u5024\u4E0A\u304C\u308A\u3059\u308B\u5E97\u3067\u5168\u671F\u9593\
-  \u306E\u8CFC\u5165\u500B\u6570\u3092\u6700\u5927\u306B\u3059\u308B"
+title: "\u5168\u4FA1\u683C\u304C\u65E5\u3054\u3068\u306B 1 \u5897\u3048\u308B\u3068\
+  \u304D\u56FA\u5B9A\u4E88\u7B97\u3067\u9078\u3079\u308B\u7D2F\u8A08\u500B\u6570"
 ---
 
 各店には毎日一品ずつ在庫が入る。初日の価格は店ごとに異なり、全店で一日ごとに1上がる。予算は日ごとに同じ額へ戻り、繰越不可。 購入できる全期間の最大個数を返す。

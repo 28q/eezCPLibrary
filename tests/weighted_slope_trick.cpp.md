@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/optimization/WeightedSlopeTrick.hpp
-    title: "\u91CD\u307F\u4ED8\u304D Slope Trick (WeightedSlopeTrick)"
+    title: "\u91CD\u307F\u4ED8\u304D Slope Trick\uFF08\u533A\u5206\u7DDA\u5F62\u51F8\
+      \u95A2\u6570\u306E\u66F4\u65B0\u30FB\u6700\u5C0F\u5024\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

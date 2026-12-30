@@ -54,9 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AnnualStrongestRetirement.hpp
 layout: document
-title: "\u6BCE\u5E74\u306E\u65B0\u898F\u53C2\u52A0\u5F8C\u306B\u6700\u5F37\u306E\u4E00\
-  \u4EBA\u304C\u512A\u52DD\u3057\u3066\u5F15\u9000\u3059\u308B\u5927\u4F1A\u306E\u6B74\
-  \u4EE3\u512A\u52DD\u8005\u3092\u6C42\u3081\u308B"
+title: "\u6642\u523B\u4ED8\u304D\u633F\u5165\u3068\u6BCE\u6642\u523B\u306E\u6700\u5927\
+  \u5024\u524A\u9664\u306E\u5C65\u6B74"
 ---
 
 各参加者の加入年と強さは既知。加入年以降に一度優勝するまで参加し、各年には最高の強さの一人が優勝して以後は参加しない。 指定した期間内の各年の優勝者番号を返す。

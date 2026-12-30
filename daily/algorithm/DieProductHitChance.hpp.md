@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DieProductHitChance.hpp
 layout: document
-title: "\u51FA\u76EE\u3092\u9806\u306B\u639B\u3051\u3066\u521D\u3081\u3066\u76EE\u6A19\
-  \u4EE5\u4E0A\u306B\u306A\u3063\u305F\u5024\u304C\u76EE\u6A19\u81EA\u8EAB\u3067\u3042\
-  \u308B\u78BA\u7387\u3092\u6C42\u3081\u308B"
+title: "\u72EC\u7ACB\u4E00\u69D8\u6574\u6570\u306E\u7D2F\u7A4D\u7A4D\u304C\u521D\u3081\
+  \u3066 N \u4EE5\u4E0A\u306B\u306A\u308A N \u3068\u4E00\u81F4\u3059\u308B\u78BA\u7387"
 ---
 
 積を1から始め、目標 $n$ 以上になるまで一様六面ダイスの出目を掛ける。 停止時の積がちょうど $n$ である確率を法998244353で返す。

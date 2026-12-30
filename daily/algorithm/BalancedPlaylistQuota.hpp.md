@@ -60,9 +60,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BalancedPlaylistQuota.hpp
 layout: document
-title: "\u5BFE\u8C61\u5168\u54E1\u306E\u767B\u5834\u56DE\u6570\u306E\u6700\u5C0F\u5024\
-  \u3092\u6700\u5927\u306B\u3057\u3001\u5909\u66F4\u66F2\u6570\u3092\u6700\u5C11\u306B\
-  \u3059\u308B"
+title: "\u5168\u30E9\u30D9\u30EB\u306E\u6700\u5C0F\u983B\u5EA6\u6700\u5927\u5316\u3068\
+  \u5909\u66F4\u56DE\u6570\u6700\u5C0F\u5316"
 ---
 
 放送表の各枠に一人の歌手番号がある。対象 $1,\ldots,M$ のどの人の登場回数もできるだけ多くするため、各枠の番号を別の任意の番号へ変更できる。 最小登場回数の最大値と、その回数を達成する最少の変更（位置と新番号）を返す。

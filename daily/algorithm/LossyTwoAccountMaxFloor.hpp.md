@@ -54,8 +54,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/LossyTwoAccountMaxFloor.hpp
 layout: document
-title: "\u4E8C\u53E3\u9593\u3067\u7570\u306A\u308B\u5358\u4F4D\u3092\u79FB\u3057\u3001\
-  \u6700\u5C0F\u6B8B\u9AD8\u3092\u6700\u5927\u5316\u3059\u308B"
+title: "\u4E00\u6210\u5206\u304B\u3089 B \u6E1B\u7B97\u30FB\u4ED6\u6210\u5206\u3078\
+  \ A \u52A0\u7B97\u3067\u6700\u5C0F\u5024\u3092\u6700\u5927\u5316"
 ---
 
 非負の各残高に対し、異なる一口から $B$ 減らし他口を $A$ 増やす。$0<A\le B$。 到達できる最小残高の最大値を返す。

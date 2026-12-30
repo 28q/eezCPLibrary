@@ -59,9 +59,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/BijectiveTorusBelts.hpp
 layout: document
-title: "\u5404\u30D9\u30EB\u30C8\u306E\u5411\u304D\u3092\u9078\u3073\u3001\u30C8\u30FC\
-  \u30E9\u30B9\u76E4\u306E\u4E00\u6589\u79FB\u52D5\u3092\u5168\u5358\u5C04\u306B\u3059\
-  \u308B"
+title: "\u30C8\u30FC\u30E9\u30B9\u683C\u5B50\u306E\u65B9\u5411\u4ED8\u304D\u4E00\u6589\
+  \u79FB\u52D5\u3092\u5168\u5358\u5C04\u306B\u3059\u308B\u5411\u304D\u5272\u5F53"
 ---
 
 各マスに縦・横・二種類の対角ベルトがあり、向きは両端のいずれかに選べる。トーラス上で全マスの駒を同時に1歩動かしても衝突しない向き付けの数を求める。

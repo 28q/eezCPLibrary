@@ -74,8 +74,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/FashionModelUpgrades.hpp
 layout: document
-title: "\u521D\u671F\u30E2\u30C7\u30EB\u3092\u4FDD\u3063\u305F\u307E\u307E\u884C\u30FB\
-  \u5217\u30FB\u5BFE\u89D2\u7DDA\u306E\u5F97\u70B9\u3092\u6700\u5927\u5316"
+title: "\u65E2\u5B58\u914D\u7F6E\u3092\u4FDD\u3064\u884C\u30FB\u5217\u304A\u3088\u3073\
+  \u5BFE\u89D2\u7DDA\u306E\u975E\u885D\u7A81\u91CD\u307F\u6700\u5927\u5316"
 ---
 
 正方形の各マスにルーク型 `x`、ビショップ型 `+`、両用型 `o` を置く。初期能力を消さず攻撃範囲が衝突しないように追加・昇格し、能力の総数を最大化する。

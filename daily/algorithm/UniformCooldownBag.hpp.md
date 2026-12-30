@@ -52,8 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/UniformCooldownBag.hpp
 layout: document
-title: "\u540C\u3058\u30E9\u30D9\u30EB\u306E\u9593\u306B\u4E00\u5B9A\u306E\u4F11\u6B62\
-  \u3092\u7F6E\u3044\u3066\u5168\u4EF6\u3092\u6D88\u5316\u3059\u308B"
+title: "\u540C\u30E9\u30D9\u30EB\u306E\u51E6\u7406\u9593\u9694\u5236\u7D04\u4ED8\u304D\
+  \u306E\u6700\u77ED\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB"
 ---
 
 ラベルの多重集合から 1 単位時間あたり 1 件を選ぶか休む。同ラベルの 2 回の実行間には少なくとも $c$ 個の時間枠を挟む。 全件を実行するための最少時間を求める。

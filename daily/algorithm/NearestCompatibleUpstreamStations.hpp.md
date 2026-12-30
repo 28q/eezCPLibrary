@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/NearestCompatibleUpstreamStations.hpp
 layout: document
-title: "\u4E92\u63DB\u8868\u3092\u6E80\u305F\u3059\u6700\u5BC4\u308A\u306E\u53B3\u5BC6\
-  \u7956\u5148\u99C5"
+title: "\u9802\u70B9\u578B\u306E\u4E92\u63DB\u8868\u306B\u3088\u308B\u5404\u9802\u70B9\
+  \u306E\u6700\u8FD1\u508D\u53B3\u5BC6\u7956\u5148"
 ---
 
 ## 問題

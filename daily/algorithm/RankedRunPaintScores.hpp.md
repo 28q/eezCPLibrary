@@ -57,8 +57,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/RankedRunPaintScores.hpp
 layout: document
-title: "\u9023\u7D9A\u3057\u3066\u5857\u3063\u305F\u5404\u6210\u5206\u306B\u5F97\u70B9\
-  \u304C\u4ED8\u304F\u5857\u308A\u65B9\u306E\u4E0A\u4F4D\u3092\u6C42\u3081\u308B"
+title: "\u9078\u629E\u70B9\u306E\u6975\u5927\u9023\u7D9A\u533A\u9593\u306E\u91CD\u307F\
+  \u548C\u304C\u6700\u5927\u306E\u70B9\u96C6\u5408\u4E0A\u4F4D\u5217\u6319"
 ---
 
 各非空区間の得点が指定される。好きな位置を塗り、塗った連結成分ごとに得点を得るとき、異なる塗り方の合計得点を大きい順に求める。

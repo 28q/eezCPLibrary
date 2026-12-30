@@ -81,8 +81,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ThreeTerminalLongestRoadUnion.hpp
 layout: document
-title: "\u4E09\u99C5\u9593\u3092\u7D50\u3076\u6728\u306E\u5171\u7528\u9053\u8DEF\u3092\
-  \u6700\u9577\u306B\u3059\u308B"
+title: "\u6728\u306E\u4E09\u9802\u70B9\u3092\u7D50\u3076\u6700\u5C0F\u90E8\u5206\u6728\
+  \u306E\u8FBA\u9577\u6700\u5927\u5316"
 ---
 
 ## 問題

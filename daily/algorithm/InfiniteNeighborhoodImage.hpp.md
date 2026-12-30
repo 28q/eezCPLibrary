@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/InfiniteNeighborhoodImage.hpp
 layout: document
-title: "\u7121\u9650\u80CC\u666F\u304C\u53CD\u8EE2\u3059\u308B\u5834\u5408\u3082\u542B\
-  \u3081\u3066\u8FD1\u508D\u753B\u50CF\u3092\u66F4\u65B0\u3059\u308B"
+title: "\u7121\u9650\u4E8C\u5024\u683C\u5B50\u306E\u8FD1\u508D\u30D3\u30C3\u30C8\u30D1\
+  \u30BF\u30FC\u30F3\u306B\u4F9D\u5B58\u3059\u308B\u540C\u6642\u66F4\u65B0"
 ---
 
 無限に同じ画素が続く背景と、その例外の有限点集合を与える。各点の3×3近傍を上から行順に9ビットとして読み、512要素表に従う次世代画素へ一斉更新する。

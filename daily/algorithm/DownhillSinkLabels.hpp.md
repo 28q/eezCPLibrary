@@ -51,8 +51,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/DownhillSinkLabels.hpp
 layout: document
-title: "\u964D\u6C34\u304C\u4E00\u3064\u306E\u7AAA\u5730\u306B\u96C6\u307E\u308B\u533A\
-  \u57DF\u3068\u5206\u6C34\u5DBA\u3092\u5206\u985E\u3059\u308B"
+title: "\u53B3\u5BC6\u306A\u6A19\u9AD8\u964D\u4E0B\u306E\u6709\u5411\u30B0\u30E9\u30D5\
+  \u3067\u5230\u9054\u3059\u308B\u7D42\u70B9\u306E\u4E00\u610F\u6027\u5206\u985E"
 ---
 
 標高の各マスから四近傍の厳密に低い全マスに流れる。各出発点について、水がたどり着く窪地が一つならその番号、複数なら分水嶺を返す。

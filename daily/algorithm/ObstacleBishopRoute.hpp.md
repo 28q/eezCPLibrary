@@ -76,8 +76,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ObstacleBishopRoute.hpp
 layout: document
-title: "\u969C\u5BB3\u7269\u4ED8\u304D\u76E4\u306E\u30D3\u30B7\u30E7\u30C3\u30D7\u6700\
-  \u77ED\u8DEF\u3068\u7740\u5730\u70B9\u5217\u306E\u6570"
+title: "\u969C\u5BB3\u7269\u4ED8\u304D\u683C\u5B50\u306E\u5BFE\u89D2\u76F4\u9032\u6700\
+  \u77ED\u56DE\u6570\u3068\u6700\u77ED\u7740\u5730\u70B9\u5217\u6570"
 ---
 
 斜め四方向に壁の直前までの任意の正の距離だけ滑れる。二点の間の最少移動回数と、最短の着地点列の個数を求める。

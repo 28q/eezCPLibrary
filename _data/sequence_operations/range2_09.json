@@ -2,7 +2,7 @@
   {
     "id": "lexicographic-prefix-purchase",
     "family": "range",
-    "title": "接頭辞を予算内で買って得る加算列を辞書順最大にする",
+    "title": "費用付き接頭辞加算の予算内での辞書順最大列",
     "problem": "長さごとに価格が定まる接頭辞への $+1$ を予算内で何度でも買える。ゼロ列から作れる辞書順最大の列を求める。",
     "result": "辞書順最大の各位置の値。隣との差（最後は値そのもの）が各接頭辞の購入回数になる。",
     "path": "daily/algorithm/LexicographicPrefixPurchase.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "sorted-multiples-unit-edit",
     "family": "range",
-    "title": "位置固有の一歩幅で増減して狭義増加列を最少手で構成",
+    "title": "各位置の指定幅の整数倍で狭義増加列を作る最小加減算回数",
     "problem": "位置 $i$ は 0 から始まり、一手でその値を $a_i$ だけ増減できる。狭義増加列を作る最小総手数と各位置の符号付き手数を求める。",
     "result": "最小総手数と倍数係数列。係数が負なら減算。",
     "path": "daily/algorithm/StrictlySortedMultiples.hpp",
@@ -28,8 +28,8 @@
   {
     "id": "one-meal-interval-feeding",
     "family": "range",
-    "title": "各来訪区間を一回まで給餌し合計報酬を最大化する",
-    "problem": "各対象は決まった期間に滞在し、一回だけ給餌されると報酬を得る。日を選ぶとその日に滞在中の全対象へ給餌する。同じ対象への二回給餌を禁止して報酬合計を最大にする。",
+    "title": "指定区間を高々1点で被覆する選択の重み和最大化",
+    "problem": "重み付きの区間が与えられる。任意の時点を選ぶと、その時点を含む区間の重みを得る。各区間が高々1つの選択時点を含むように選び、得られる重み和を最大化する。",
     "result": "最大報酬と選ぶ日の昇順リスト。",
     "path": "daily/algorithm/SingleMealIntervalSchedule.hpp",
     "aliases": [
@@ -54,7 +54,7 @@
   {
     "id": "xor-mask-group-flip",
     "family": "range",
-    "title": "区間反転する所属マスクごとに各組のXORを答える",
+    "title": "二値所属フラグの区間反転とグループ別 XOR",
     "problem": "値が固定の列で各点が二組の片方に属する。半開区間内の全点の所属を逆転し、各組の値の XOR を随時答える。",
     "result": "区間反転と各組の XOR の定数時間問い合わせ。",
     "path": "daily/algorithm/XorMembershipFlipIndex.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "front-three-two-erasure-cost",
     "family": "range",
-    "title": "先頭三点のうち二点ずつ消し支払う最大値の合計を最小化",
+    "title": "先頭3項から2項を削除する最大値費用の最小総和",
     "problem": "先頭三個のうち好きな二個を消し、その大きいほうの値を支払う。残りが二個以下なら残り全部を最大値一回分で消す。列を空にする最小総費用を求める。",
     "result": "最少費用。空列の費用は 0。",
     "path": "daily/algorithm/FrontThreePairErasure.hpp",
@@ -80,8 +80,8 @@
   {
     "id": "ordered-book-shelf-height",
     "family": "range",
-    "title": "順序を保って本棚に詰める総段高を最小にする",
-    "problem": "順序が決まった本を連続区間ごとの棚に並べる。各棚は幅制限があり、その段高は載せた本の最大高さ。全段の高さの和を最小化する。",
+    "title": "区間内の幅総和制約付きで区間最大値の和を最小化する分割",
+    "problem": "各要素に幅と高さがある。各区間の幅和が上限以下となる連続分割を選び、区間ごとの最大高さの総和を最小化する。",
     "result": "最小高さと各段の右端（0 始まり、右端を含まない）。一冊でも幅が合わなければ `nullopt`。",
     "path": "daily/algorithm/OrderedBookShelfHeight.hpp",
     "aliases": [
@@ -106,7 +106,7 @@
   {
     "id": "first-nonfull-stack-bank",
     "family": "range",
-    "title": "左の空きへ積み右の非空から下ろすスタック列を管理",
+    "title": "容量制限付きスタック列への最左追加・最右削除",
     "problem": "等しい容量のスタックが左から無限に並ぶ。空きのある一番左へ積む操作、右端の非空スタックから取り出す操作、指定スタックから取り出す操作を実行する。",
     "result": "取り出した値を返し、該当スタックが空または未使用なら `nullopt`。",
     "path": "daily/algorithm/FirstOpenStackBank.hpp",

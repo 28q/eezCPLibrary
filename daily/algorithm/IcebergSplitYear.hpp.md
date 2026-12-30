@@ -62,8 +62,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/IcebergSplitYear.hpp
 layout: document
-title: "\u9732\u51FA\u3057\u305F\u6D77\u306E\u8FBA\u6570\u3060\u3051\u6E1B\u308B\u6C37\
-  \u5C71\u304C\u521D\u3081\u3066\u5206\u88C2\u3059\u308B\u5E74"
+title: "\u6B63\u30BB\u30EB\u306E\u5024\u3092\u96F6\u8FD1\u508D\u6570\u3060\u3051\u6E1B\
+  \u3089\u3059\u53CD\u5FA9\u306E\u521D\u56DE\u6210\u5206\u5206\u88C2\u6642\u523B"
 ---
 
 各セルに氷山の高さがあり、0は海で盤外も海とする。毎年、年初に四近傍に接する海セル数だけ高さを減らし、0未満を0にする。正のセルが初めて二成分以上になる年、または分裂しないまま消えることを求める。

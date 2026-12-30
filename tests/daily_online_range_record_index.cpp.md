@@ -3,8 +3,9 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/data-structure/OnlineRangeRecordIndex.hpp
-    title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u533A\u9593\u30EC\u30B3\u30FC\u30C9\u5024\
-      \u306E\u500B\u6570\u30FB\u9806\u4F4D"
+    title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u30FB\u533A\u9593\u8D70\u67FB\u4E2D\u306E\
+      \u6700\u5927\u5024\uFF0F\u6700\u5C0F\u5024\u306E\u66F4\u65B0\u4F4D\u7F6E\u306E\
+      \u500B\u6570\u3068\u9806\u4F4D"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

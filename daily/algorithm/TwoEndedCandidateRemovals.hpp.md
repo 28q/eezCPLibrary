@@ -70,11 +70,11 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwoEndedCandidateRemovals.hpp
 layout: document
-title: "\u4E21\u7AEF\u304B\u3089\u898B\u3048\u308B\u5019\u88DC\u306E\u6700\u5B89\u70B9\
-  \u3092\u9806\u306B\u53D6\u308A\u9664\u304F"
+title: "\u73FE\u5728\u306E\u4E21\u7AEF C \u500B\u304B\u3089\u6700\u5C0F\u8981\u7D20\
+  \u3092 K \u56DE\u524A\u9664\u3057\u305F\u9806\u5E8F"
 ---
 
-毎回、残った列の先頭または末尾 $C$ 個に含まれる最安点を取り除く。価格が同じなら元の添字の小さい方を選び、$K$ 回の取り出し順を求める。
+毎回、残った列の先頭または末尾 C 個に含まれる最小値を削除する。同値なら元の添字の小さい方を選び、K 回の削除順を求める。
 
 ## API
 

@@ -52,9 +52,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/WeeklyOverlapShopProfits.hpp
 layout: document
-title: "\u4ED6\u5E97\u3068\u306E\u55B6\u696D\u67A0\u306E\u91CD\u306A\u308A\u500B\u6570\
-  \u3067\u5229\u76CA\u304C\u6C7A\u307E\u308B\u3068\u304D\u3001\u6700\u826F\u306E\u55B6\
-  \u696D\u65E5\u7A0B\u3092\u6C42\u3081\u308B"
+title: "\u30D3\u30C3\u30C8\u96C6\u5408\u306E\u7A4D\u96C6\u5408\u30B5\u30A4\u30BA\u306B\
+  \u4F9D\u5B58\u3059\u308B\u8A55\u4FA1\u5024\u306E\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
 共通の $W$ 枠から一つ以上の営業枠を選ぶ。各他店には営業枠の集合と、重なりがちょうど $c$ 枠のときの符号付き利益表がある。 総利益を最大化する枠集合と利益を返す。

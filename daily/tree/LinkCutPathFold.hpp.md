@@ -7,8 +7,8 @@ data:
     title: benchmarks/pancake_prefix_rearrangement.cpp
   - icon: ':warning:'
     path: daily/algorithm/OrderedTrainCouplingYard.hpp
-    title: "\u9023\u7D50\u30FB\u5207\u96E2\u3057\u5F8C\u306E\u8ECA\u4E21\u304B\u3089\
-      \u7DE8\u6210\u9806\u3092\u53D6\u308A\u51FA\u3059"
+    title: "\u9023\u7D50\u5217\u306E\u672B\u5C3E\u30FB\u5148\u982D\u9023\u7D50\u3068\
+      \u96A3\u63A5\u7B87\u6240\u5206\u5272\u30FB\u6240\u5C5E\u5217\u7167\u4F1A"
   - icon: ':warning:'
     path: daily/algorithm/PancakePrefixRearrangement.hpp
     title: "\u63A5\u982D\u8F9E\u306E\u53CD\u8EE2\u3060\u3051\u3067 2 \u5217\u3092\u4E00\

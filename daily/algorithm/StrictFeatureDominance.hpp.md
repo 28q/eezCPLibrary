@@ -58,8 +58,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/StrictFeatureDominance.hpp
 layout: document
-title: "\u4ED6\u88FD\u54C1\u304C\u5B89\u3055\u3068\u6A5F\u80FD\u5305\u542B\u306E\u4E21\
-  \u65B9\u3067\u52DD\u308B\u4F8B\u3092\u691C\u51FA\u3059\u308B"
+title: "\u8CBB\u7528\u3068\u5C5E\u6027\u96C6\u5408\u306E\u5305\u542B\u95A2\u4FC2\u306B\
+  \u3088\u308B\u53B3\u5BC6\u512A\u8D8A\u5BFE\u306E\u691C\u51FA"
 ---
 
 各製品は価格と機能集合を持つ。代替品が同額以下で元の全機能を持ち、さらに安いか機能が真に多いときに厳密優越とする。 厳密優越される製品と、それを優越する代替品の添字を一例返す。

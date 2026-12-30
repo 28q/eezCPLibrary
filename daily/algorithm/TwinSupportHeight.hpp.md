@@ -64,8 +64,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/TwinSupportHeight.hpp
 layout: document
-title: "\u68D2\u3092 2 \u672C\u306E\u540C\u3058\u9AD8\u3055\u306E\u652F\u67F1\u306B\
-  \u914D\u308B"
+title: "\u6574\u6570\u5217\u3092\u4E8C\u3064\u306E\u7B49\u548C\u90E8\u5206\u96C6\u5408\
+  \u306B\u5206\u3051\u308B\u6700\u5927\u5171\u901A\u548C"
 ---
 
 各棒を左支柱、右支柱、不使用のいずれかに割り当てる。 左右の高さが等しいときの共通高さの最大を求める。

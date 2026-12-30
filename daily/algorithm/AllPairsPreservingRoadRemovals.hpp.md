@@ -80,8 +80,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/AllPairsPreservingRoadRemovals.hpp
 layout: document
-title: "\u5168\u99C5\u5BFE\u306E\u6700\u77ED\u8DDD\u96E2\u3092\u4FDD\u3063\u305F\u6700\
-  \u5927\u9053\u8DEF\u64A4\u53BB"
+title: "\u5168\u9802\u70B9\u5BFE\u6700\u77ED\u8DDD\u96E2\u3092\u4FDD\u5B58\u3059\u308B\
+  \u6700\u5927\u8FBA\u524A\u9664"
 ---
 
 ## 問題

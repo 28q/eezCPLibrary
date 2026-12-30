@@ -46,9 +46,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/MissingMarkedUpPriceRank.hpp
 layout: document
-title: "\u4E00\u5B9A\u5272\u5408\u3092\u4E0A\u4E57\u305B\u3057\u3066\u5207\u308A\u6368\
-  \u3066\u305F\u4FA1\u683C\u306B\u73FE\u308C\u306A\u3044\u7B2C $k$ \u306E\u6B63\u6574\
-  \u6570\u3092\u6C42\u3081\u308B"
+title: "\u5E8A\u7DDA\u5F62\u5199\u50CF floor((D+T)i/D) \u306E\u50CF\u306B\u542B\u307E\
+  \u308C\u306A\u3044\u7B2C k \u6B63\u6574\u6570"
 ---
 
 正の元値 $i$ に対し表示価格は $\lfloor(D+T)i/D\rfloor$ となる。 どの元値からも現れない正整数を小さい順に並べた第 $k$ 項を返す。

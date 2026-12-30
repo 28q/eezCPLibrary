@@ -68,11 +68,12 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/SuffixHalvingKeyPlan.hpp
 layout: document
-title: "\u5B9D\u7BB1\u3092\u958B\u3051\u308B\u305F\u3073\u306B\u6599\u91D1\u3092\u6255\
-  \u3046\u304B\u6B8B\u308A\u5168\u4F53\u3092\u534A\u6E1B\u3059\u308B"
+title: "\u73FE\u5728\u5024\u304B\u3089\u5B9A\u6570\u6E1B\u7B97\u3057\u3066\u53D6\u5F97\
+  \u3059\u308B\u304B\u63A5\u5C3E\u8F9E\u3092\u534A\u6E1B\u3057\u3066\u53D6\u5F97\u3059\
+  \u308B\u7DCF\u548C\u6700\u5927\u5316"
 ---
 
-順番に箱を開け、今の額から固定料金を引いて得るか、未開封の全額を切捨て半減してから無料で得るかを選ぶ。 最大純利益と各箱の鍵の選択。
+整数列を先頭から順に処理する。各段階で先頭値から固定費用を引いた値を得るか、残りの全値を切り捨て半減してから先頭値を得る。得られる総和を最大化する。 最大純利益と各箱の鍵の選択。
 
 ## API
 

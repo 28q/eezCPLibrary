@@ -72,9 +72,8 @@ data:
   verifiedWith: []
 documentation_of: daily/algorithm/ProportionalCupAllocation.hpp
 layout: document
-title: "\u5927\u304D\u3055\u306E\u7570\u306A\u308B\u30AB\u30C3\u30D7\u3092\u4E00\u4EBA\
-  \u4E00\u3064\u305A\u3064\u914D\u308A\u3001\u6307\u5B9A\u6BD4\u7387\u3092\u4FDD\u3064\
-  \u6700\u5927\u5171\u901A\u91CF\u3092\u6C42\u3081\u308B"
+title: "\u4E8C\u7A2E\u985E\u306E\u6BD4\u7387\u3092\u4FDD\u3064\u5BB9\u91CF\u5236\u9650\
+  \u4ED8\u304D\u306E\u6700\u5927\u5171\u901A\u91CF"
 ---
 
 各人の希望比率、各カップの容量、飲料の総在庫が与えられる。受取量は個人比率に共通の実数倍率を掛けた量とし、カップを自由に割り当てる。 実現可能な最大倍率を正確な分数で、対応するカップの割当とともに返す。
