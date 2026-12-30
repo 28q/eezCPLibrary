@@ -1,0 +1,29 @@
+name: Linear vertex decomposition
+on:
+  pull_request:
+    paths:
+      - "fast/tree/LinearVertexDecomposition.hpp"
+      - "fast/tree/IncrementalNearestTreeVertex.hpp"
+      - "docs/tree/LinearVertexDecomposition.md"
+      - "docs/tree/IncrementalNearestTreeVertex.md"
+      - "tests/linear_vertex_decomposition.cpp"
+      - ".github/workflows/linear-vertex-decomposition.yml"
+permissions:
+  contents: read
+jobs:
+  tree:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/linear_vertex_decomposition.cpp -o /tmp/test-tree
+          /tmp/test-tree
+          for name in LinearVertexDecomposition IncrementalNearestTreeVertex; do
+            sed -n '/^```cpp$/,/^```$/p' "docs/tree/$name.md" | sed '1d;$d' > /tmp/example.cpp
+            "${{ matrix.cxx }}" "${flags[@]}" /tmp/example.cpp -o /tmp/example
+            /tmp/example
+          done
