@@ -128,6 +128,10 @@ data:
     title: "\u91CD\u307F\u4ED8\u304D\u30CD\u30C3\u30AF\u30EC\u30B9\u30FB\u30D6\u30EC\
       \u30B9\u30EC\u30C3\u30C8\u306E\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
+    path: fast/fps/MultivariateComposition.hpp
+    title: "\u591A\u5909\u6570 FPS \u3078\u306E\u591A\u9805\u5F0F\u5408\u6210\u3068\
+      \ Power Projection"
+  - icon: ':warning:'
     path: tests/daily_factored_partial_fractions.cpp
     title: tests/daily_factored_partial_fractions.cpp
   - icon: ':warning:'
@@ -181,6 +185,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_weighted_cycle_orbits.cpp
     title: tests/daily_weighted_cycle_orbits.cpp
+  - icon: ':warning:'
+    path: tests/multivariate_composition.cpp
+    title: tests/multivariate_composition.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
@@ -242,6 +249,7 @@ data:
   isVerificationFile: false
   path: daily/fps/TaylorShift.hpp
   requiredBy:
+  - fast/fps/MultivariateComposition.hpp
   - benchmarks/fps_analytic998.cpp
   - daily/fps/QPolynomial.hpp
   - daily/fps/SetSeries.hpp
@@ -287,6 +295,7 @@ data:
   - tests/daily_fps_toolkit.cpp
   - tests/daily_factored_partial_fractions.cpp
   - tests/daily_fps_points.cpp
+  - tests/multivariate_composition.cpp
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
   - tests/daily_online_functions.cpp

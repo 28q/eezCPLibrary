@@ -21,34 +21,47 @@ data:
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/dirichlet_inverse_and_prefix_sums\"\
     \n#define INVERSE\n#line 2 \"fast/math/QuotientAlgebra.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\n\n// Prefix tables indexed by the increasing distinct positive quotients\
-    \ of n.\n// Multiplication is Dirichlet convolution, not entrywise multiplication.\n\
-    // The coefficient ring may be noncommutative.\ntemplate<class T>\nclass QuotientAlgebra\
-    \ {\n    using U = std::uint64_t;\n    using Vec = std::vector<T>;\n    U n_;\n\
-    \    int low_, high_;\n    std::vector<U> reciprocal_;\n\n    void check(const\
-    \ Vec& a) const {\n        if (a.size() != std::size_t(size()))\n            throw\
-    \ std::invalid_argument(\"QuotientAlgebra: shape\");\n    }\n    template<bool\
-    \ Reverse>\n    static T mul(const T& a,const T& b) {\n        if constexpr (Reverse)\
-    \ return b*a;\n        else return a*b;\n    }\n    // g is either the other operand\
-    \ or the output currently being solved.\n    template<bool Solve, bool Reverse>\n\
-    \    Vec run(const Vec& f,const Vec& rhs,const T& unit) const {\n        check(f);\n\
-    \        check(rhs);\n        if constexpr (Solve) {\n            if (!(unit*f[0]\
-    \ == T(1)) || !(f[0]*unit == T(1)))\n                throw std::invalid_argument(\"\
-    QuotientAlgebra: inverse\");\n        }\n        Vec a(low_+1,T(0)), b(low_+1,T(0)),\
-    \ out(size(),T(0));\n        for (int i = 1; i <= low_; ++i) {\n            a[i]\
-    \ = i == 1 ? f[0] : f[i-1]-f[i-2];\n            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n\
-    \        }\n        // Sieve small coefficients. For division, b[i] first holds\n\
-    \        // the unaccounted part of the right hand side, then becomes g(i).\n\
-    \        for (int i = 1; i <= low_; ++i) {\n            int end = low_/i;\n  \
-    \          if constexpr (Solve) {\n                b[i] = mul<Reverse>(unit,b[i]);\n\
-    \                out[i-1] = b[i];\n                for (int j = 2; j <= end; ++j)\n\
-    \                    b[i*j] = b[i*j]-mul<Reverse>(a[j],b[i]);\n            } else\
-    \ {\n                for (int j = 1; j <= end; ++j)\n                    out[i*j-1]\
-    \ = out[i*j-1]+a[j]*b[i];\n            }\n        }\n        for (int i = 1; i\
-    \ < low_; ++i) out[i] = out[i]+out[i-1];\n\n        const Vec& g = Solve ? out\
-    \ : rhs;\n        int root = 1;\n        for (int d = high_; d > 0; --d) {\n \
-    \           U x = n_/d;\n            while (U(root+1)*(root+1) <= x) ++root;\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// Prefix tables indexed by the\
+    \ increasing distinct positive quotients of n.\n// Multiplication is Dirichlet\
+    \ convolution, not entrywise multiplication.\n// The coefficient ring may be noncommutative.\n\
+    template<class T>\nclass QuotientAlgebra {\n    using U = std::uint64_t;\n   \
+    \ using Vec = std::vector<T>;\n    U n_;\n    int low_, high_;\n    std::vector<U>\
+    \ reciprocal_;\n\n    void check(const Vec& a) const {\n        if (a.size() !=\
+    \ std::size_t(size()))\n            throw std::invalid_argument(\"QuotientAlgebra:\
+    \ shape\");\n    }\n    template<bool Reverse>\n    static T mul(const T& a,const\
+    \ T& b) {\n        if constexpr (Reverse) return b*a;\n        else return a*b;\n\
+    \    }\nprotected:\n    // g is either the other operand or the output currently\
+    \ being solved.\n    template<bool Solve, bool Reverse, class SmallProduct = std::nullptr_t>\n\
+    \    Vec run(const Vec& f,const Vec& rhs,const T& unit,SmallProduct small = nullptr)\
+    \ const {\n        check(f);\n        check(rhs);\n        if constexpr (Solve)\
+    \ {\n            if (!(unit*f[0] == T(1)) || !(f[0]*unit == T(1)))\n         \
+    \       throw std::invalid_argument(\"QuotientAlgebra: inverse\");\n        }\n\
+    \        Vec a(low_+1,T(0)), b(low_+1,T(0)), out(size(),T(0));\n        for (int\
+    \ i = 1; i <= low_; ++i) {\n            a[i] = i == 1 ? f[0] : f[i-1]-f[i-2];\n\
+    \            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n        }\n        //\
+    \ Sieve small coefficients. For division, b[i] first holds\n        // the unaccounted\
+    \ part of the right hand side, then becomes g(i).\n        for (int i = 1; i <=\
+    \ low_; ++i) {\n            int end = low_/i;\n            if constexpr (Solve)\
+    \ {\n                b[i] = mul<Reverse>(unit,b[i]);\n                out[i-1]\
+    \ = b[i];\n                for (int j = 2; j <= end; ++j)\n                  \
+    \  b[i*j] = b[i*j]-mul<Reverse>(a[j],b[i]);\n            } else {\n          \
+    \      for (int j = 1; j <= end; ++j)\n                    out[i*j-1] = out[i*j-1]+a[j]*b[i];\n\
+    \            }\n        }\n        for (int i = 1; i < low_; ++i) out[i] = out[i]+out[i-1];\n\
+    \n        const Vec& g = Solve ? out : rhs;\n        if constexpr (!std::is_same_v<SmallProduct,std::nullptr_t>)\
+    \ {\n            // small supplies the i,j <= low_ rectangle at all remaining\
+    \ points.\n            if constexpr (Reverse) small(b,a,out);\n            else\
+    \ small(a,b,out);\n            for (int d = high_; d > 0; --d) {\n           \
+    \     int row = size()-d;\n                // At most one index can exceed low_.\
+    \ Isolate a[1]*g[row].\n                T z = out[row]+mul<Reverse>(f[row]-f[low_-1],b[1])\n\
+    \                              -mul<Reverse>(a[1],g[low_-1]);\n              \
+    \  for (int i = 2; i <= high_/d; ++i) {\n                    int j = size()-i*d;\n\
+    \                    z = z+mul<Reverse>(a[i],g[j]-g[low_-1])\n               \
+    \          +mul<Reverse>(f[j]-f[low_-1],b[i]);\n                }\n          \
+    \      if constexpr (Solve) out[row] = mul<Reverse>(unit,rhs[row]-z);\n      \
+    \          else out[row] = z+a[1]*g[row];\n            }\n            return out;\n\
+    \        }\n        int root = 1;\n        for (int d = high_; d > 0; --d) {\n\
+    \            U x = n_/d;\n            while (U(root+1)*(root+1) <= x) ++root;\n\
     \            int row = size()-d;\n            // Hyperbola split at floor(sqrt(x));\
     \ keep the term\n            // f(1)*G(x) separate, since G(x) may still be unknown.\n\
     \            T z = mul<Reverse>(f[row],b[1])-mul<Reverse>(f[root-1],g[root-1]);\n\
@@ -80,15 +93,15 @@ data:
     \  }\n    Vec inverse(const Vec& f,const T& unit) const {\n        return solve_left(f,Vec(size(),T(1)),unit);\n\
     \    }\n};\n} // namespace eez::fast\n#line 2 \"daily/convolution/ntt998.hpp\"\
     \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#include\
-    \ <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#line\
-    \ 8 \"daily/convolution/ntt998.hpp\"\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
-    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
-    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
-    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
-    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
-    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
-    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
-    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \ <algorithm>\n#include <bit>\n#include <concepts>\n#line 8 \"daily/convolution/ntt998.hpp\"\
+    \n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
+    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
+    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
+    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
+    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
+    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
+    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
+    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -157,7 +170,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
   requiredBy: []
-  timestamp: '2026-12-21 16:47:17+09:00'
+  timestamp: '2026-12-30 19:08:13+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp

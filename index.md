@@ -14352,6 +14352,10 @@ data:
       path: fast/fps/MatrixSeries.hpp
       title: "\u591A\u9805\u5F0F\u884C\u5217\u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
         \u884C\u5217\u5F0F\uFF08fast\uFF09"
+    - icon: ':warning:'
+      path: fast/fps/MultivariateComposition.hpp
+      title: "\u591A\u5909\u6570 FPS \u3078\u306E\u591A\u9805\u5F0F\u5408\u6210\u3068\
+        \ Power Projection"
     - icon: ':heavy_check_mark:'
       path: fast/fps/PolyEuclid.hpp
       title: "\u591A\u9805\u5F0F\u306E\u9AD8\u901F\u9664\u7B97\u30FB\u62E1\u5F35 gcd\u30FB\
@@ -14642,6 +14646,14 @@ data:
       path: fast/math/QuotientAlgebra.hpp
       title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7573\u307F\u8FBC\u307F\u30FB\
         \u9664\u7B97\u3068\u7D2F\u7A4D\u548C"
+    - icon: ':warning:'
+      path: fast/math/QuotientSeries.hpp
+      title: "\u5546\u96C6\u5408\u4E0A\u306E\u30C7\u30A3\u30EA\u30AF\u30EC\u7573\u307F\
+        \u8FBC\u307F\u30FB\u9006\u5143\u30FB\u51AA\u30FB\u5BFE\u6570\u30FB\u6307\u6570\
+        \uFF08\u5BFE\u6570 NTT\uFF09"
+    - icon: ':warning:'
+      path: fast/math/QuotientSeriesAvx2.hpp
+      title: fast/math/QuotientSeriesAvx2.hpp
     - icon: ':heavy_check_mark:'
       path: fast/math/modint998.hpp
       title: "\u56FA\u5B9A modint\uFF08mod 998244353\u30FBMontgomery \u8868\u73FE\uFF09"
@@ -16842,6 +16854,9 @@ data:
       path: tests/multiset_expansion_selection_test.py
       title: tests/multiset_expansion_selection_test.py
     - icon: ':warning:'
+      path: tests/multivariate_composition.cpp
+      title: tests/multivariate_composition.cpp
+    - icon: ':warning:'
       path: tests/nearest_source_labels.cpp
       title: tests/nearest_source_labels.cpp
     - icon: ':warning:'
@@ -16979,6 +16994,9 @@ data:
     - icon: ':warning:'
       path: tests/quotient_algebra.cpp
       title: tests/quotient_algebra.cpp
+    - icon: ':warning:'
+      path: tests/quotient_series.cpp
+      title: tests/quotient_series.cpp
     - icon: ':warning:'
       path: tests/radical_classifier.cpp
       title: tests/radical_classifier.cpp

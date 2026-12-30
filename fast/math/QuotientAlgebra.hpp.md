@@ -3,8 +3,19 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: fast/math/QuotientSeries.hpp
+    title: "\u5546\u96C6\u5408\u4E0A\u306E\u30C7\u30A3\u30EA\u30AF\u30EC\u7573\u307F\
+      \u8FBC\u307F\u30FB\u9006\u5143\u30FB\u51AA\u30FB\u5BFE\u6570\u30FB\u6307\u6570\
+      \uFF08\u5BFE\u6570 NTT\uFF09"
+  - icon: ':warning:'
+    path: fast/math/QuotientSeriesAvx2.hpp
+    title: fast/math/QuotientSeriesAvx2.hpp
+  - icon: ':warning:'
     path: tests/quotient_algebra.cpp
     title: tests/quotient_algebra.cpp
+  - icon: ':warning:'
+    path: tests/quotient_series.cpp
+    title: tests/quotient_series.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
@@ -20,34 +31,47 @@ data:
     - https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html
     - https://github.com/28q/eezCPLibrary/blob/main/fast/math/QuotientAlgebra.hpp
   bundledCode: "#line 2 \"fast/math/QuotientAlgebra.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\n\n// Prefix tables indexed by the increasing distinct positive quotients\
-    \ of n.\n// Multiplication is Dirichlet convolution, not entrywise multiplication.\n\
-    // The coefficient ring may be noncommutative.\ntemplate<class T>\nclass QuotientAlgebra\
-    \ {\n    using U = std::uint64_t;\n    using Vec = std::vector<T>;\n    U n_;\n\
-    \    int low_, high_;\n    std::vector<U> reciprocal_;\n\n    void check(const\
-    \ Vec& a) const {\n        if (a.size() != std::size_t(size()))\n            throw\
-    \ std::invalid_argument(\"QuotientAlgebra: shape\");\n    }\n    template<bool\
-    \ Reverse>\n    static T mul(const T& a,const T& b) {\n        if constexpr (Reverse)\
-    \ return b*a;\n        else return a*b;\n    }\n    // g is either the other operand\
-    \ or the output currently being solved.\n    template<bool Solve, bool Reverse>\n\
-    \    Vec run(const Vec& f,const Vec& rhs,const T& unit) const {\n        check(f);\n\
-    \        check(rhs);\n        if constexpr (Solve) {\n            if (!(unit*f[0]\
-    \ == T(1)) || !(f[0]*unit == T(1)))\n                throw std::invalid_argument(\"\
-    QuotientAlgebra: inverse\");\n        }\n        Vec a(low_+1,T(0)), b(low_+1,T(0)),\
-    \ out(size(),T(0));\n        for (int i = 1; i <= low_; ++i) {\n            a[i]\
-    \ = i == 1 ? f[0] : f[i-1]-f[i-2];\n            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n\
-    \        }\n        // Sieve small coefficients. For division, b[i] first holds\n\
-    \        // the unaccounted part of the right hand side, then becomes g(i).\n\
-    \        for (int i = 1; i <= low_; ++i) {\n            int end = low_/i;\n  \
-    \          if constexpr (Solve) {\n                b[i] = mul<Reverse>(unit,b[i]);\n\
-    \                out[i-1] = b[i];\n                for (int j = 2; j <= end; ++j)\n\
-    \                    b[i*j] = b[i*j]-mul<Reverse>(a[j],b[i]);\n            } else\
-    \ {\n                for (int j = 1; j <= end; ++j)\n                    out[i*j-1]\
-    \ = out[i*j-1]+a[j]*b[i];\n            }\n        }\n        for (int i = 1; i\
-    \ < low_; ++i) out[i] = out[i]+out[i-1];\n\n        const Vec& g = Solve ? out\
-    \ : rhs;\n        int root = 1;\n        for (int d = high_; d > 0; --d) {\n \
-    \           U x = n_/d;\n            while (U(root+1)*(root+1) <= x) ++root;\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// Prefix tables indexed by the\
+    \ increasing distinct positive quotients of n.\n// Multiplication is Dirichlet\
+    \ convolution, not entrywise multiplication.\n// The coefficient ring may be noncommutative.\n\
+    template<class T>\nclass QuotientAlgebra {\n    using U = std::uint64_t;\n   \
+    \ using Vec = std::vector<T>;\n    U n_;\n    int low_, high_;\n    std::vector<U>\
+    \ reciprocal_;\n\n    void check(const Vec& a) const {\n        if (a.size() !=\
+    \ std::size_t(size()))\n            throw std::invalid_argument(\"QuotientAlgebra:\
+    \ shape\");\n    }\n    template<bool Reverse>\n    static T mul(const T& a,const\
+    \ T& b) {\n        if constexpr (Reverse) return b*a;\n        else return a*b;\n\
+    \    }\nprotected:\n    // g is either the other operand or the output currently\
+    \ being solved.\n    template<bool Solve, bool Reverse, class SmallProduct = std::nullptr_t>\n\
+    \    Vec run(const Vec& f,const Vec& rhs,const T& unit,SmallProduct small = nullptr)\
+    \ const {\n        check(f);\n        check(rhs);\n        if constexpr (Solve)\
+    \ {\n            if (!(unit*f[0] == T(1)) || !(f[0]*unit == T(1)))\n         \
+    \       throw std::invalid_argument(\"QuotientAlgebra: inverse\");\n        }\n\
+    \        Vec a(low_+1,T(0)), b(low_+1,T(0)), out(size(),T(0));\n        for (int\
+    \ i = 1; i <= low_; ++i) {\n            a[i] = i == 1 ? f[0] : f[i-1]-f[i-2];\n\
+    \            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n        }\n        //\
+    \ Sieve small coefficients. For division, b[i] first holds\n        // the unaccounted\
+    \ part of the right hand side, then becomes g(i).\n        for (int i = 1; i <=\
+    \ low_; ++i) {\n            int end = low_/i;\n            if constexpr (Solve)\
+    \ {\n                b[i] = mul<Reverse>(unit,b[i]);\n                out[i-1]\
+    \ = b[i];\n                for (int j = 2; j <= end; ++j)\n                  \
+    \  b[i*j] = b[i*j]-mul<Reverse>(a[j],b[i]);\n            } else {\n          \
+    \      for (int j = 1; j <= end; ++j)\n                    out[i*j-1] = out[i*j-1]+a[j]*b[i];\n\
+    \            }\n        }\n        for (int i = 1; i < low_; ++i) out[i] = out[i]+out[i-1];\n\
+    \n        const Vec& g = Solve ? out : rhs;\n        if constexpr (!std::is_same_v<SmallProduct,std::nullptr_t>)\
+    \ {\n            // small supplies the i,j <= low_ rectangle at all remaining\
+    \ points.\n            if constexpr (Reverse) small(b,a,out);\n            else\
+    \ small(a,b,out);\n            for (int d = high_; d > 0; --d) {\n           \
+    \     int row = size()-d;\n                // At most one index can exceed low_.\
+    \ Isolate a[1]*g[row].\n                T z = out[row]+mul<Reverse>(f[row]-f[low_-1],b[1])\n\
+    \                              -mul<Reverse>(a[1],g[low_-1]);\n              \
+    \  for (int i = 2; i <= high_/d; ++i) {\n                    int j = size()-i*d;\n\
+    \                    z = z+mul<Reverse>(a[i],g[j]-g[low_-1])\n               \
+    \          +mul<Reverse>(f[j]-f[low_-1],b[i]);\n                }\n          \
+    \      if constexpr (Solve) out[row] = mul<Reverse>(unit,rhs[row]-z);\n      \
+    \          else out[row] = z+a[1]*g[row];\n            }\n            return out;\n\
+    \        }\n        int root = 1;\n        for (int d = high_; d > 0; --d) {\n\
+    \            U x = n_/d;\n            while (U(root+1)*(root+1) <= x) ++root;\n\
     \            int row = size()-d;\n            // Hyperbola split at floor(sqrt(x));\
     \ keep the term\n            // f(1)*G(x) separate, since G(x) may still be unknown.\n\
     \            T z = mul<Reverse>(f[row],b[1])-mul<Reverse>(f[root-1],g[root-1]);\n\
@@ -80,34 +104,47 @@ data:
     \    }\n};\n} // namespace eez::fast\n"
   code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/math/QuotientAlgebra.hpp\n\
     // https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html\n#include\
-    \ <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n\
-    \n// Prefix tables indexed by the increasing distinct positive quotients of n.\n\
-    // Multiplication is Dirichlet convolution, not entrywise multiplication.\n//\
-    \ The coefficient ring may be noncommutative.\ntemplate<class T>\nclass QuotientAlgebra\
-    \ {\n    using U = std::uint64_t;\n    using Vec = std::vector<T>;\n    U n_;\n\
-    \    int low_, high_;\n    std::vector<U> reciprocal_;\n\n    void check(const\
-    \ Vec& a) const {\n        if (a.size() != std::size_t(size()))\n            throw\
-    \ std::invalid_argument(\"QuotientAlgebra: shape\");\n    }\n    template<bool\
-    \ Reverse>\n    static T mul(const T& a,const T& b) {\n        if constexpr (Reverse)\
-    \ return b*a;\n        else return a*b;\n    }\n    // g is either the other operand\
-    \ or the output currently being solved.\n    template<bool Solve, bool Reverse>\n\
-    \    Vec run(const Vec& f,const Vec& rhs,const T& unit) const {\n        check(f);\n\
-    \        check(rhs);\n        if constexpr (Solve) {\n            if (!(unit*f[0]\
-    \ == T(1)) || !(f[0]*unit == T(1)))\n                throw std::invalid_argument(\"\
-    QuotientAlgebra: inverse\");\n        }\n        Vec a(low_+1,T(0)), b(low_+1,T(0)),\
-    \ out(size(),T(0));\n        for (int i = 1; i <= low_; ++i) {\n            a[i]\
-    \ = i == 1 ? f[0] : f[i-1]-f[i-2];\n            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n\
-    \        }\n        // Sieve small coefficients. For division, b[i] first holds\n\
-    \        // the unaccounted part of the right hand side, then becomes g(i).\n\
-    \        for (int i = 1; i <= low_; ++i) {\n            int end = low_/i;\n  \
-    \          if constexpr (Solve) {\n                b[i] = mul<Reverse>(unit,b[i]);\n\
-    \                out[i-1] = b[i];\n                for (int j = 2; j <= end; ++j)\n\
-    \                    b[i*j] = b[i*j]-mul<Reverse>(a[j],b[i]);\n            } else\
-    \ {\n                for (int j = 1; j <= end; ++j)\n                    out[i*j-1]\
-    \ = out[i*j-1]+a[j]*b[i];\n            }\n        }\n        for (int i = 1; i\
-    \ < low_; ++i) out[i] = out[i]+out[i-1];\n\n        const Vec& g = Solve ? out\
-    \ : rhs;\n        int root = 1;\n        for (int d = high_; d > 0; --d) {\n \
-    \           U x = n_/d;\n            while (U(root+1)*(root+1) <= x) ++root;\n\
+    \ <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// Prefix tables indexed by the\
+    \ increasing distinct positive quotients of n.\n// Multiplication is Dirichlet\
+    \ convolution, not entrywise multiplication.\n// The coefficient ring may be noncommutative.\n\
+    template<class T>\nclass QuotientAlgebra {\n    using U = std::uint64_t;\n   \
+    \ using Vec = std::vector<T>;\n    U n_;\n    int low_, high_;\n    std::vector<U>\
+    \ reciprocal_;\n\n    void check(const Vec& a) const {\n        if (a.size() !=\
+    \ std::size_t(size()))\n            throw std::invalid_argument(\"QuotientAlgebra:\
+    \ shape\");\n    }\n    template<bool Reverse>\n    static T mul(const T& a,const\
+    \ T& b) {\n        if constexpr (Reverse) return b*a;\n        else return a*b;\n\
+    \    }\nprotected:\n    // g is either the other operand or the output currently\
+    \ being solved.\n    template<bool Solve, bool Reverse, class SmallProduct = std::nullptr_t>\n\
+    \    Vec run(const Vec& f,const Vec& rhs,const T& unit,SmallProduct small = nullptr)\
+    \ const {\n        check(f);\n        check(rhs);\n        if constexpr (Solve)\
+    \ {\n            if (!(unit*f[0] == T(1)) || !(f[0]*unit == T(1)))\n         \
+    \       throw std::invalid_argument(\"QuotientAlgebra: inverse\");\n        }\n\
+    \        Vec a(low_+1,T(0)), b(low_+1,T(0)), out(size(),T(0));\n        for (int\
+    \ i = 1; i <= low_; ++i) {\n            a[i] = i == 1 ? f[0] : f[i-1]-f[i-2];\n\
+    \            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n        }\n        //\
+    \ Sieve small coefficients. For division, b[i] first holds\n        // the unaccounted\
+    \ part of the right hand side, then becomes g(i).\n        for (int i = 1; i <=\
+    \ low_; ++i) {\n            int end = low_/i;\n            if constexpr (Solve)\
+    \ {\n                b[i] = mul<Reverse>(unit,b[i]);\n                out[i-1]\
+    \ = b[i];\n                for (int j = 2; j <= end; ++j)\n                  \
+    \  b[i*j] = b[i*j]-mul<Reverse>(a[j],b[i]);\n            } else {\n          \
+    \      for (int j = 1; j <= end; ++j)\n                    out[i*j-1] = out[i*j-1]+a[j]*b[i];\n\
+    \            }\n        }\n        for (int i = 1; i < low_; ++i) out[i] = out[i]+out[i-1];\n\
+    \n        const Vec& g = Solve ? out : rhs;\n        if constexpr (!std::is_same_v<SmallProduct,std::nullptr_t>)\
+    \ {\n            // small supplies the i,j <= low_ rectangle at all remaining\
+    \ points.\n            if constexpr (Reverse) small(b,a,out);\n            else\
+    \ small(a,b,out);\n            for (int d = high_; d > 0; --d) {\n           \
+    \     int row = size()-d;\n                // At most one index can exceed low_.\
+    \ Isolate a[1]*g[row].\n                T z = out[row]+mul<Reverse>(f[row]-f[low_-1],b[1])\n\
+    \                              -mul<Reverse>(a[1],g[low_-1]);\n              \
+    \  for (int i = 2; i <= high_/d; ++i) {\n                    int j = size()-i*d;\n\
+    \                    z = z+mul<Reverse>(a[i],g[j]-g[low_-1])\n               \
+    \          +mul<Reverse>(f[j]-f[low_-1],b[i]);\n                }\n          \
+    \      if constexpr (Solve) out[row] = mul<Reverse>(unit,rhs[row]-z);\n      \
+    \          else out[row] = z+a[1]*g[row];\n            }\n            return out;\n\
+    \        }\n        int root = 1;\n        for (int d = high_; d > 0; --d) {\n\
+    \            U x = n_/d;\n            while (U(root+1)*(root+1) <= x) ++root;\n\
     \            int row = size()-d;\n            // Hyperbola split at floor(sqrt(x));\
     \ keep the term\n            // f(1)*G(x) separate, since G(x) may still be unknown.\n\
     \            T z = mul<Reverse>(f[row],b[1])-mul<Reverse>(f[root-1],g[root-1]);\n\
@@ -142,8 +179,11 @@ data:
   isVerificationFile: false
   path: fast/math/QuotientAlgebra.hpp
   requiredBy:
+  - fast/math/QuotientSeriesAvx2.hpp
+  - fast/math/QuotientSeries.hpp
   - tests/quotient_algebra.cpp
-  timestamp: '2026-12-21 16:47:17+09:00'
+  - tests/quotient_series.cpp
+  timestamp: '2026-12-30 19:08:13+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
@@ -170,6 +210,8 @@ title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7573\u307F\u8FBC\u307F\u30FB\
 
 - 1 ≤ N < 2^42。入力の順序は商の昇順です。
 - 非可換でも積順を保ちます。除算・逆元には先頭係数の両側逆元が必要です。
+
+対数 NTT による積・左右の除算・逆元と、冪・対数・指数・合成は [商集合上のディリクレ級数](quotient_series.md) を参照。入力表の形式は共通です。
 
 ## API
 

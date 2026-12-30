@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: fast/fps/MultivariateComposition.hpp
+    title: "\u591A\u5909\u6570 FPS \u3078\u306E\u591A\u9805\u5F0F\u5408\u6210\u3068\
+      \ Power Projection"
+  - icon: ':warning:'
     path: tests/composition_plan.cpp
     title: tests/composition_plan.cpp
+  - icon: ':warning:'
+    path: tests/multivariate_composition.cpp
+    title: tests/multivariate_composition.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
@@ -178,7 +185,9 @@ data:
   isVerificationFile: false
   path: fast/fps/CompositionPlan.hpp
   requiredBy:
+  - fast/fps/MultivariateComposition.hpp
   - tests/composition_plan.cpp
+  - tests/multivariate_composition.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
