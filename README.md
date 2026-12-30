@@ -35,7 +35,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | 多次元巡回畳み込み | — | [直積巡回群の畳み込みと線形方程式](docs/convolution/torus.md) |
 | 凸カーネル min-plus | [非等間隔座標の最小化・畳み込み](docs/convolution/ConvexKernelMin.md) | — |
 | FPS・数え上げ | [級数と多項式の演算](docs/fps/FPS.md)・[部分和・Stirling 数・母関数](docs/fps/CountingSeries.md)・[逐次演算と畳み込み DP](docs/fps/OnlineSeries.md) | |
-| FPS の応用 | [合成・逆関数・転置](docs/fps/SeriesComposition.md)・[多項式と有理母関数](docs/fps/PolynomialTools.md)・[微分方程式と三角関数](docs/fps/DifferentialSeries.md)・[多変数 FPS](docs/fps/MultivariateSeries.md)・[行列 FPS](docs/fps/MatrixSeries.md) | |
+| FPS の応用 | [合成・逆関数・転置](docs/fps/SeriesComposition.md)・[多項式と有理母関数](docs/fps/PolynomialTools.md)・[微分方程式と三角関数](docs/fps/DifferentialSeries.md)・[多変数 FPS](docs/fps/MultivariateSeries.md)・[行列 FPS](docs/fps/MatrixSeries.md) | [多項式行列の積・逆行列・行列式](docs/fps/FastMatrixSeries.md) |
 | 有理母関数 | [多クエリ・等間隔抽出](docs/fps/RationalQueries.md)・[重根を含む部分分数分解](docs/fps/PartialFractions.md) | |
 | 母関数の方程式 | [自動微分・方向微分](docs/fps/SeriesJet.md)・[連立陰関数・連立 ODE](docs/fps/ImplicitSystem.md) | |
 | 集合とラベル付き構造 | [集合べき級数・集合分割](docs/fps/SetSeries.md)・[グラフ・写像・順列・木](docs/fps/LabeledStructures.md) | |
