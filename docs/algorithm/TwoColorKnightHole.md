@@ -1,5 +1,5 @@
 ---
-title: 二色のナイトと空き一マスの5×5盤を十手以内に移す
+title: 1 空きセルの 5×5 格子における二値ナイト移動の制限深さ到達性
 documentation_of: ../../daily/algorithm/TwoColorKnightHole.hpp
 ---
 

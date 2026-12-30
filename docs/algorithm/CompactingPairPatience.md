@@ -1,5 +1,5 @@
 ---
-title: 同値近接対を消して行優先に詰め直す盤の最少残数を求める
+title: 同値近接対の削除と行優先列圧縮による最小残存数
 documentation_of: ../../daily/algorithm/CompactingPairPatience.hpp
 ---
 

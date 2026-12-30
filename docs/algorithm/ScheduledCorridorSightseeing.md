@@ -1,5 +1,5 @@
 ---
-title: 定期便の列を乗り継ぎ締切内の観光駅数を最大化
+title: 周期辺の列における固定待機時間付き選択の締切内最大個数
 documentation_of: ../../daily/algorithm/ScheduledCorridorSightseeing.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 二つの始点から同一目的地へ通す最安の道路集合
+title: 二始点から同一終点に達する最小重み有向部分グラフ
 documentation_of: ../../daily/algorithm/SharedTwoOriginRoadSubgraph.hpp
 ---
 

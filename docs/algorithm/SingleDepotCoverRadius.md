@@ -1,5 +1,5 @@
 ---
-title: 配送所を高々一つ増やしたときの最悪配達距離
+title: 一つの点追加による最近傍マンハッタン距離最大値の最小化
 documentation_of: ../../daily/algorithm/SingleDepotCoverRadius.hpp
 ---
 

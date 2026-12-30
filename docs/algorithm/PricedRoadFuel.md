@@ -1,5 +1,5 @@
 ---
-title: 道沿いで安い給油所を選び容量内で全行程を走る
+title: 容量上限付き一次元移動の残量購入最小費用
 documentation_of: ../../daily/algorithm/PricedRoadFuel.hpp
 ---
 

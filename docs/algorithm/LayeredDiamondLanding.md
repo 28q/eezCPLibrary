@@ -1,5 +1,5 @@
 ---
-title: 左右に滑り落ちる菱形の積み上げで一点が埋まる確率
+title: 二方向の容量制限付き一様選択による菱形格子点の占有確率
 documentation_of: ../../daily/algorithm/LayeredDiamondLanding.hpp
 ---
 

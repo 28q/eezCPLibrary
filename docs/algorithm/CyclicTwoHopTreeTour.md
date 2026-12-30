@@ -1,5 +1,5 @@
 ---
-title: 木の駅を二歩以内のジャンプで一巡する
+title: 木の全頂点の距離2以下の巡回順列
 documentation_of: ../../daily/algorithm/CyclicTwoHopTreeTour.hpp
 ---
 

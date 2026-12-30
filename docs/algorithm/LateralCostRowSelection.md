@@ -1,5 +1,5 @@
 ---
-title: 行ごとに一つの値を取り横移動の費用を引く
+title: 連続行の選択列間の絶対差費用付き行別選択DP
 documentation_of: ../../daily/algorithm/LateralCostRowSelection.hpp
 ---
 

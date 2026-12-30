@@ -1,5 +1,5 @@
 ---
-title: 人を一人外すか個人に限度付きの単位訓練を使い、残った人の平均を最大化する
+title: 要素削除と個別上限付き単位加算で平均値を最大化
 documentation_of: ../../daily/algorithm/RemoveOrTrainAverage.hpp
 ---
 

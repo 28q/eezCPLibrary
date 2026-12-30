@@ -1,5 +1,5 @@
 ---
-title: 同色 H 個を別色 1 個と交換して注文を満たす
+title: H 個の同ラベルを他ラベル1個に交換する指定頻度達成の最少回数
 documentation_of: ../../daily/algorithm/SurplusColorBarter.hpp
 ---
 

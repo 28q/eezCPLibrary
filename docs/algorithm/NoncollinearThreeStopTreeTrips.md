@@ -1,5 +1,5 @@
 ---
-title: どの停車駅も二駅間の路上にない三駅組数
+title: 木の三頂点のいずれも他二頂点間の経路の内部にない組数
 documentation_of: ../../daily/algorithm/NoncollinearThreeStopTreeTrips.hpp
 ---
 

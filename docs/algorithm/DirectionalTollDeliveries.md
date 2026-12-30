@@ -1,5 +1,5 @@
 ---
-title: 方向別の料金演算がある街で全配達後の最大所持金を求める
+title: 辺方向ごとの算術更新と指定セル集合訪問の最大到達値
 documentation_of: ../../daily/algorithm/DirectionalTollDeliveries.hpp
 ---
 

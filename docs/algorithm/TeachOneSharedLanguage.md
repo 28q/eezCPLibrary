@@ -1,5 +1,5 @@
 ---
-title: 交流できない友人対に共通語を一つ教えて全対をつなぐ
+title: 指定ペアすべての集合を共通要素付きにする単一ラベルの最少追加
 documentation_of: ../../daily/algorithm/TeachOneSharedLanguage.hpp
 ---
 

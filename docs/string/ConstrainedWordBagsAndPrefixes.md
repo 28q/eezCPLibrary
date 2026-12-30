@@ -1,5 +1,5 @@
 ---
-title: 回文接頭辞の構成・文字の配分・消去と生存
+title: 回文構成・文字多重集合・削除制約
 documentation_of: ../../daily/string/ConstrainedWordBagsAndPrefixes.hpp
 ---
 
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/ConstrainedWordBagsAndPrefixes.hpp
 
 <a id="text-reorder-bag-to-pack-two-fixed-literal-words"></a>
 
-## 並べ替え後に二種類の指定語の非重複コピーを合計最多にする
+## 文字の多重集合から二パターンの非交差出現数を最大化
 
 文字在庫と固定の非空語 $X,Y$ に対し、全在庫を並べ替えて、互いに位置が重ならない $X,Y$ のコピーの個数を合計最大にする。
 
@@ -67,7 +67,7 @@ documentation_of: ../../daily/string/ConstrainedWordBagsAndPrefixes.hpp
 
 <a id="text-allocate-equal-width-words-minimizing-order-statistic"></a>
 
-## 文字在庫を等幅の複数語に分け、指定順位の語を最小にする
+## 等長 N 文字列への文字分配による辞書順第 K 位の最小化
 
 全ての文字を幅 $L$ の $N$ 語に分配し、完成語を整列した際の第 $K$ 語が辞書順最小になる割当を求める。
 
@@ -77,9 +77,9 @@ documentation_of: ../../daily/string/ConstrainedWordBagsAndPrefixes.hpp
 
 <a id="text-split-two-role-bit-columns-into-complementary-balanced-halves"></a>
 
-## 二つの役割ビット列から、互いに補集合の等人数組で件数をそろえる
+## 半数の添字を選び第1二値列の選択和と第2列の非選択和を一致
 
-2本の同長ビット列で、ちょうど半数の添字を選ぶ。選択側の第1列の1数が非選択側の第2列の1数に等しい選び方を求める。
+等長の二値列 A,B について、全添字のちょうど半数を選んだ集合 S を作り、選択した A の要素和と選択しなかった B の要素和が等しくなる選択を求める。
 
 - **API:** `equal_size_complementary_role_split(a,b)`。各添字を選ぶか否かは両ビット列で共通。元長が奇数なら不可能。
 - **根拠:** 条件を移項すると、選択側の2列の1数の和は第2列の全1数に等しい。各位置の重みは0・1・2。選ぶ重み2の個数を試せば重み1・0の個数も決まり、在庫内なら該当添字を取り出せる。

@@ -1,5 +1,5 @@
 ---
-title: 奇数日と偶数日で成長量が違う列を最速で揃える
+title: 奇数回は +1・偶数回は +2 の一点加算による等値化の最小回数
 documentation_of: ../../daily/algorithm/AlternatingWaterEqualization.hpp
 ---
 

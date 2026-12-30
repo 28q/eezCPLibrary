@@ -1,5 +1,5 @@
 ---
-title: 最大ジャンプ幅付き動的 DAG DP
+title: 有界辺長 DAG の動的経路集約（最短路・最長路・経路数）
 documentation_of: ../../fast/dp/BoundedJumpDAGDP.hpp
 ---
 

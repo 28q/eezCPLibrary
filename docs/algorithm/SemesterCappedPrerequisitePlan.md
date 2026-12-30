@@ -1,5 +1,5 @@
 ---
-title: 先修科目と履修上限から最小学期数を求める
+title: 先行関係DAGと時刻ごとの処理数上限による最少時刻数
 documentation_of: ../../daily/algorithm/SemesterCappedPrerequisitePlan.hpp
 ---
 

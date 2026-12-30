@@ -1,5 +1,5 @@
 ---
-title: 勝者居残りの試合で次の挑戦者を適応的に選び、指定選手の優勝確率を最大化する
+title: 確率行列付き逐次対戦の適応的な順序選択による指定要素の最終勝率最大化
 documentation_of: ../../daily/algorithm/AdaptiveWinnerStaysTournament.hpp
 ---
 

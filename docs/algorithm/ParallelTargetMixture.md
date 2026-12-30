@@ -1,5 +1,5 @@
 ---
-title: 流量と温度が異なる複数の水源を並列に使い、指定温度・体積を最短時間で作る
+title: 複数流入ベクトルの連続時間混合による目標成分量の最短到達時間
 documentation_of: ../../daily/algorithm/ParallelTargetMixture.hpp
 ---
 

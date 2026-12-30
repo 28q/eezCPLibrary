@@ -1,5 +1,5 @@
 ---
-title: 山札を頂上の順に置き、規定枚数で山ごと取り除く
+title: 上端最小選択で作る単調スタックのサイズ K 到達時刻
 documentation_of: ../../daily/algorithm/ThresholdPatienceRemoval.hpp
 ---
 

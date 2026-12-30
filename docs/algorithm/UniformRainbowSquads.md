@@ -1,5 +1,5 @@
 ---
-title: 同一色班と全色異なる班を同人数で編成する
+title: 同値のみの群と全値相異なる群の最大共通サイズ
 documentation_of: ../../daily/algorithm/UniformRainbowSquads.hpp
 ---
 

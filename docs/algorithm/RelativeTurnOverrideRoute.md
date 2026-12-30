@@ -1,5 +1,5 @@
 ---
-title: セル既定の相対旋回を上書きしてゴールへ進む最安経路を求める
+title: セルごとの相対旋回指定の最少上書き費用経路
 documentation_of: ../../daily/algorithm/RelativeTurnOverrideRoute.hpp
 ---
 

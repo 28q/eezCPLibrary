@@ -1,5 +1,5 @@
 ---
-title: 位置区間ごとの部分配列 fold の件数（値指定・値域指定）
+title: 区間内の部分配列の集約値が指定値・値域を満たす個数
 documentation_of: ../../fast/data-structure/OfflineSubarrayFoldCounts.hpp
 ---
 

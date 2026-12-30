@@ -1,5 +1,5 @@
 ---
-title: 2 変数有理母関数の巨大な行番号の係数抽出
+title: 二変数有理母関数の巨大次数固定・係数抽出
 documentation_of: ../../daily/fps/BivariateRational.hpp
 ---
 

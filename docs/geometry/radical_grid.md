@@ -1,5 +1,5 @@
 ---
-title: 多平方根の一次制約による格子点集約
+title: 根号係数の一次不等式系を満たす格子点の個数・座標和
 documentation_of: ../../fast/geometry/RadicalGrid.hpp
 ---
 

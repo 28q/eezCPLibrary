@@ -1,5 +1,5 @@
 ---
-title: 危険地点までの距離の最小値を最大化した経路
+title: 指定点集合からの最小距離を最大化する格子経路
 documentation_of: ../../daily/algorithm/MaxClearanceGridRoute.hpp
 ---
 

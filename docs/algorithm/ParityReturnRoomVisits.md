@@ -1,5 +1,5 @@
 ---
-title: 奇数回目は指定部屋へ戻る巡回で全室の初訪問日を得る
+title: 訪問回数の偶奇で遷移先が変わる機能グラフの初回到達時刻
 documentation_of: ../../daily/algorithm/ParityReturnRoomVisits.hpp
 ---
 

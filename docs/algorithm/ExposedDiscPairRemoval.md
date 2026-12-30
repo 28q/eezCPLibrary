@@ -1,5 +1,5 @@
 ---
-title: 重なる円板から露出した同色対を消す最大枚数を求める
+title: 交差する円板集合から露出している同色対を削除する最大個数
 documentation_of: ../../daily/algorithm/ExposedDiscPairRemoval.hpp
 ---
 

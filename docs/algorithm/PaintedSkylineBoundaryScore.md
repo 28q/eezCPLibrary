@@ -1,5 +1,5 @@
 ---
-title: 各列の上端から黒く塗り、黒の横隣にある白マスの得点を最大化する
+title: 列ごとの接頭辞黒塗りによる黒セル横隣の白セル重み和最大化
 documentation_of: ../../daily/algorithm/PaintedSkylineBoundaryScore.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 走行中は新命令を無視するロボットの達成列
+title: 停止時のみ新目的地を受理する時刻付き命令列の通過判定
 documentation_of: ../../daily/algorithm/BusyRobotCommands.hpp
 ---
 

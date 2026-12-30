@@ -1,5 +1,5 @@
 ---
-title: 段数と積載量に上限がある下降鎖分割
+title: 頂点数・重み和に上限がある根付き木の下向きパス分解
 documentation_of: ../../daily/algorithm/BoundedWeightDownchainPartition.hpp
 ---
 

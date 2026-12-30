@@ -1,5 +1,5 @@
 ---
-title: 累積和を3の倍数にした人が負ける石取りで先手が勝てるか判定する
+title: 累積和を 3 の倍数にすると敗北する要素選択ゲーム
 documentation_of: ../../daily/algorithm/ResidueThreeStoneDuel.hpp
 ---
 

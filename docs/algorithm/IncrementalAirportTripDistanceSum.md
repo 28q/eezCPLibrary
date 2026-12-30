@@ -1,5 +1,5 @@
 ---
-title: 道路と空港を新設するたびに全駅間の総移動時間を更新
+title: 辺および特殊頂点の逐次追加による全頂点対最短距離和更新
 documentation_of: ../../daily/algorithm/IncrementalAirportTripDistanceSum.hpp
 ---
 

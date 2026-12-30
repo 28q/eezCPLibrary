@@ -1,5 +1,5 @@
 ---
-title: 指定重みを含む最小の軸平行長方形
+title: 重み和が K 以上の点を含む軸平行長方形の最小面積・周長
 documentation_of: ../../fast/geometry/MinimumWeightedEnclosingRectangle.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 到着済みの先任者を優先する窓口の開始時刻を求める
+title: 到着時刻付き非割込優先順スケジューリングの開始時刻
 documentation_of: ../../daily/algorithm/NonpreemptiveSeniority.hpp
 ---
 

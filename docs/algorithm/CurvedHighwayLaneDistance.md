@@ -1,5 +1,5 @@
 ---
-title: カーブの内外差と直線の余裕を考えた最短走行距離
+title: 区間ごとの移動費用と状態遷移制約による最短路
 documentation_of: ../../daily/algorithm/CurvedHighwayLaneDistance.hpp
 ---
 

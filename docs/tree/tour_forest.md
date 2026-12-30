@@ -1,5 +1,5 @@
 ---
-title: 森の部分木一括作用と集約
+title: 動的森の辺で分離した片側への一括更新・集約
 documentation_of: ../../fast/tree/TourForest.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 南東の矢印を反転しながら歩く第 K 回の出口を求める
+title: 右・下の遷移を通過ごとに反転する第 K 回の出口座標
 documentation_of: ../../daily/algorithm/AlternatingWalkExit.hpp
 ---
 

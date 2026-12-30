@@ -1,5 +1,5 @@
 ---
-title: 追加路の所要時間ごとに起点からの最大距離を最小化
+title: 追加辺長ごとに根の離心度を最小化する木への一辺追加
 documentation_of: ../../daily/algorithm/RootShortcutEccentricityProfile.hpp
 ---
 

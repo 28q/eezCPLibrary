@@ -1,5 +1,5 @@
 ---
-title: 最良の反対気配から売買注文を約定させる
+title: 指値と数量の制約付き動的注文マッチング
 documentation_of: ../../daily/algorithm/LiveLimitOrderBook.hpp
 ---
 

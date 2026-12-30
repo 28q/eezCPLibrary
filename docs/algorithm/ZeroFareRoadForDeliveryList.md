@@ -1,5 +1,5 @@
 ---
-title: 一道路の無料化で全配達の合計距離を最小化
+title: 一辺重みを0にすることで全指定頂点対距離和を最小化
 documentation_of: ../../daily/algorithm/ZeroFareRoadForDeliveryList.hpp
 ---
 

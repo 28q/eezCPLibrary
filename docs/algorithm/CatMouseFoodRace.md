@@ -1,5 +1,5 @@
 ---
-title: 壁迷路のネコとネズミで期限内の餌到達を強制できるか判定する
+title: 直進距離上限付き格子上の追跡到達ゲーム
 documentation_of: ../../daily/algorithm/CatMouseFoodRace.hpp
 ---
 

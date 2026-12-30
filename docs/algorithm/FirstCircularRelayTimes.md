@@ -1,5 +1,5 @@
 ---
-title: 環状に渡す品物を各都市が初めて受け取る時刻
+title: 有向円環の多始点最短到達時刻
 documentation_of: ../../daily/algorithm/FirstCircularRelayTimes.hpp
 ---
 

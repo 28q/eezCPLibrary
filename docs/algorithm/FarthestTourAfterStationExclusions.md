@@ -1,5 +1,5 @@
 ---
-title: 複数駅を通行止めにした木での最遠行程
+title: 木で指定頂点集合を除外した最遠頂点距離クエリ
 documentation_of: ../../daily/algorithm/FarthestTourAfterStationExclusions.hpp
 ---
 

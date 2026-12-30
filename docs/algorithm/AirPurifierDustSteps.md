@@ -1,5 +1,5 @@
 ---
-title: 微塵を同時拡散し上下二つの循環路で取り除く
+title: 格子上の同時近傍拡散と二閉路のシフト操作
 documentation_of: ../../daily/algorithm/AirPurifierDustSteps.hpp
 ---
 

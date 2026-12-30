@@ -2,7 +2,7 @@
   {
     "id": "text-sum-word-frequency-products-over-dictionary-phrases",
     "family": "text",
-    "title": "辞書語の連結で文字頻度の積の総和を求める",
+    "title": "辞書文字列の連結における文字頻度の単項式評価の総和",
     "problem": "文字頻度を変数とする単項式のリストに対し、辞書から重複を許してd語選んだ全ての句での評価値の和をdごとに求める。",
     "result": "1語からK語までの法10009の集計",
     "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
@@ -18,8 +18,8 @@
   {
     "id": "text-minimize-shared-vocabulary-of-two-sentence-languages",
     "family": "text",
-    "title": "文を二言語に割り振り両方に現れる単語数を最小化する",
-    "problem": "文の単語リストと、異なる言語だと確定した先頭の二文を与える。他の各文を丸ごといずれかに分類したとき、両言語に現れる異語の最小数を求める。",
+    "title": "文字列集合を二群に割り振る共通要素数の最小化",
+    "problem": "集合の列と異なる群に属することが確定した最初の2集合が与えられる。他の集合をどちらか一方の群に割り当てたとき、両群の和集合の共通部分の要素数を最小化する。",
     "result": "最小の共通語彙数",
     "path": "daily/string/WordCorpusCountsAndLayouts.hpp",
     "anchor": "text-minimize-shared-vocabulary-of-two-sentence-languages",
@@ -66,7 +66,7 @@
   {
     "id": "text-expect-palindromes-along-random-single-erasures",
     "family": "text",
-    "title": "一字ずつランダムに削除する途中で回文に出会う期待回数を求める",
+    "title": "一様ランダムな反復一点削除後の回文状態数の期待値",
     "problem": "毎回残る位置から一様に一つ選び、空語まで削除する。各削除の直後にできる語が回文の回数の期待値を求める。",
     "result": "期待値の法1000000007での値",
     "path": "daily/string/WordCorpusCountsAndLayouts.hpp",

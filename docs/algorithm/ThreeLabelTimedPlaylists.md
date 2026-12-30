@@ -1,5 +1,5 @@
 ---
-title: 三種のラベルを連続させず、指定時間ちょうどの再生順を数える
+title: 隣接ラベルが異なる部分集合順列で重み和が指定値となる個数
 documentation_of: ../../daily/algorithm/ThreeLabelTimedPlaylists.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 駅対別に非空行程の個数と無限になる対を分類
+title: 全頂点対の非空有向歩道数と無限性
 documentation_of: ../../daily/algorithm/UnrestrictedRoadWalkCounts.hpp
 ---
 

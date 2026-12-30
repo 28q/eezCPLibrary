@@ -1,5 +1,5 @@
 ---
-title: 道路を一本だけ外して二部に分けられる全候補
+title: 辺一つの削除で二部グラフとなる全候補辺
 documentation_of: ../../daily/algorithm/SingleRoadRemovalsForTwoZones.hpp
 ---
 

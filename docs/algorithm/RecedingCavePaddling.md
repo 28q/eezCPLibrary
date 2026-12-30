@@ -1,5 +1,5 @@
 ---
-title: 水位が下がる洞窟で漕ぐ・引くを切り替える最短脱出時間
+title: 時間に依存する通過条件と移動費用を持つ格子の最短到着時刻
 documentation_of: ../../daily/algorithm/RecedingCavePaddling.hpp
 ---
 

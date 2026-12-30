@@ -1,5 +1,5 @@
 ---
-title: 等速で動く点を時刻自由な固定幅区間で最も重く囲う
+title: 等速運動する重み付き点の固定幅区間内の最大重み和
 documentation_of: ../../daily/algorithm/MovingIntervalWeightSweep.hpp
 ---
 

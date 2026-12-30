@@ -1,5 +1,5 @@
 ---
-title: 東進と北進の草原歩行者がいつ止まり誰を間接的に止めるか
+title: 直交する半直線の先着占有で停止する移動と停止DAG
 documentation_of: ../../daily/algorithm/IntersectingPastureTrails.hpp
 ---
 

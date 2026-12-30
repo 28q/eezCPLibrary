@@ -1,5 +1,5 @@
 ---
-title: 二枚の地図で陸地成分が丸ごと載っているかを調べる
+title: 二つの二値盤間の四連結成分包含判定
 documentation_of: ../../daily/algorithm/OverlayIslandContainment.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 各地点から指定幅ずつ左右に跳び異なる偶奇まで最短何手か
+title: 位置別跳躍幅付きグラフで異なる値の偶奇の頂点までの最短路
 documentation_of: ../../daily/algorithm/OppositeParityJumpDistance.hpp
 ---
 

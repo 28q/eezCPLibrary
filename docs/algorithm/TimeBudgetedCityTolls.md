@@ -1,5 +1,5 @@
 ---
-title: 制限時間内に通過都市料金が最小となる旅程を選ぶ
+title: 総辺時間上限付きの頂点費用最短路
 documentation_of: ../../daily/algorithm/TimeBudgetedCityTolls.hpp
 ---
 

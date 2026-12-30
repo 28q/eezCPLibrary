@@ -1,5 +1,5 @@
 ---
-title: 対戦型の盤面移動で生存を保証する開始領域
+title: 方向指定の任意移動を交互に行うゲームの盤内残存保証領域
 documentation_of: ../../daily/algorithm/AdversarialCompassSurvival.hpp
 ---
 

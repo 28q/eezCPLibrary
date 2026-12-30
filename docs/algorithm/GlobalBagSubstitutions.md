@@ -1,5 +1,5 @@
 ---
-title: 袋の同じ値を一括で置き換え総和を更新する
+title: 値の一括置換クエリと多重集合の総和
 documentation_of: ../../daily/algorithm/GlobalBagSubstitutions.hpp
 ---
 

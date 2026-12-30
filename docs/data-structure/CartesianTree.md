@@ -1,5 +1,5 @@
 ---
-title: 直列データの Cartesian 木
+title: Cartesian 木（添字順と最小値のヒープ順）
 documentation_of: ../../daily/data-structure/CartesianTree.hpp
 ---
 

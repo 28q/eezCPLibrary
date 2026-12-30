@@ -1,5 +1,5 @@
 ---
-title: 独立な出目を選んで目標和を作れる確率
+title: 独立な離散一様分布の部分集合和が指定値になる確率
 documentation_of: ../../daily/algorithm/DiceSubsetTargetProbability.hpp
 ---
 

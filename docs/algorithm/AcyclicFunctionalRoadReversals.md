@@ -1,5 +1,5 @@
 ---
-title: 各駅に後継道路が一本ある網の無閉路反転数
+title: 機能グラフの無閉路な辺向き付け数
 documentation_of: ../../daily/algorithm/AcyclicFunctionalRoadReversals.hpp
 ---
 

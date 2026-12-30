@@ -1,5 +1,5 @@
 ---
-title: 二地点に設備を置いて距離内の床の和集合を最大化
+title: 二つのマンハッタン距離球による有効セルの最大被覆数
 documentation_of: ../../daily/algorithm/TwoDiamondFacilities.hpp
 ---
 

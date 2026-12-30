@@ -18,7 +18,7 @@ int main() {
 
 <a id="sum-minimum-signed-permutation-inversions-by-fixed-value"></a>
 
-## 位置固定の符号付き置換最小転倒数総和
+## 絶対値 v の位置を固定した符号付き順列の最小転倒数総和
 
 N と位置 K に対し、絶対値が1,…,Nの置換 P の各符号を独立に選べる。各 P の最小転倒数を、P[K] の絶対値 v=1,…,N 別に全置換で合計する。
 

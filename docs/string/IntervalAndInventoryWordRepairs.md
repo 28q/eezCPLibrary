@@ -1,5 +1,5 @@
 ---
-title: 区間反転・在庫の偶奇・破棄予算ごとの語片数
+title: 区間反転・文字頻度の偶奇・削除数別出現数
 documentation_of: ../../daily/string/IntervalAndInventoryWordRepairs.hpp
 ---
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/IntervalAndInventoryWordRepairs.hpp
 
 <a id="text-shortest-single-erase-equalizing-two-letter-counts"></a>
 
-## 二文字の個数が等しくなる最短の連続消去を求める
+## 二文字の頻度を等しくする最短区間削除
 
 二文字からなる語から一つの区間を消し、残った二文字の出現数を等しくする。最短の消去区間を求める。
 
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/IntervalAndInventoryWordRepairs.hpp
 
 <a id="text-dynamic-minimum-swaps-for-ordered-interval-concatenation"></a>
 
-## 点反転後に区間連結語を最大にする最少交換数を求める
+## 点反転後に指定区間の連結を辞書順最大にする最小任意交換回数
 
 二進語に区間のリストを固定する。各点反転後、列挙順に区間を連結した語を、元語の任意交換で辞書順最大にする最少交換数を求める。
 
@@ -47,9 +47,9 @@ documentation_of: ../../daily/string/IntervalAndInventoryWordRepairs.hpp
 
 <a id="text-count-word-pairs-with-a-palindromic-combined-inventory"></a>
 
-## まとめた文字在庫から回文を作れる語の組数を数える
+## 連結して並べ替えると回文になる文字列の添字対数
 
-語リストから異なる二項目を選ぶ。両方の全文字を自由に並べ替えて回文にできる添字対の個数を求める。
+文字列リストから相異なる2添字を選び、両者の文字を任意に並べ替えて回文を作れる添字対の個数を求める。
 
 - **API:** `count_pairs_with_palindromic_concatenation_anagrams(words)`。英小文字26種。空語や重複入力も添字ごとに扱う。
 - **根拠:** 回文を作れる必要十分条件は、奇数個の種類が高々一つ。語ごとの偶奇マスクを作り、先行マスクのうち完全一致または1ビットだけ違う数を足す。
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/IntervalAndInventoryWordRepairs.hpp
 
 <a id="text-common-one-insertion-completions-of-two-distinct-words"></a>
 
-## 異なる二語を各一字挿入で同じにする全補完を求める
+## 二文字列に各1文字挿入して一致する完成文字列の全列挙
 
 相異なる等長二語にそれぞれ一字を追加する。両方から得られる共通の完成語を重複なく列挙する。
 
@@ -77,7 +77,7 @@ documentation_of: ../../daily/string/IntervalAndInventoryWordRepairs.hpp
 
 <a id="text-best-disjoint-literal-copies-by-exact-deletion-budget"></a>
 
-## 削除数ごとに非重複で作れる指定語の最大個数を求める
+## 削除数別の目標部分文字列の非交差出現数最大化
 
 元の語からちょうどd個の文字を消す。残る語で重ならずに出現する指定語の最大個数を、全てのdに対して求める。
 
@@ -87,7 +87,7 @@ documentation_of: ../../daily/string/IntervalAndInventoryWordRepairs.hpp
 
 <a id="text-minimum-digit-edit-cost-for-k-equal-places"></a>
 
-## 同一数字を指定個数以上にする最小費用の十進語を求める
+## 同一数字が K 桁以上となる最小桁値変更費用の辞書順最小列
 
 十進語の各桁を別の数字に変え、変化量の絶対値を払う。少なくともK桁を同じ数字にする最小費用と、同費用で辞書順最小の結果を求める。
 

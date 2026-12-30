@@ -1,5 +1,5 @@
 ---
-title: 算術述語付き置換・窓目的構成・円環公開遷移
+title: 素数・GCD・隣接値・固定長区間の条件付き順列構成
 documentation_of: ../../daily/algorithm/PermutationArithmeticConstructions.hpp
 ---
 
@@ -50,7 +50,7 @@ N≥5なら偶数を並べて4で終え、5から奇数群を続ける。同偶�
 
 <a id="balanced-directional-typewriter-resets-permutation"></a>
 
-## 昇順書込みの左右カーソルリセット数を等しくする置換
+## 各値を昇順に配置する左右の走査回数が等しい順列の構成
 
 空列の位置を左端（または右端）から移動するカーソルで指定し、小さい値から未記入位置へ書く。逆方向へ移動するには初期端へリセットが必要。左右方式の最少リセット数が同じとなる置換を求める。
 
@@ -110,9 +110,9 @@ K=1なら最大値2Nが強制。K≥2では値Nを含む窓から下界N+1を得
 
 <a id="construct-permutation-step-lengths-from-circular-leader-walk"></a>
 
-## 円環のリーダー遷移列に整合する各位置一意歩数
+## 円環上の遷移列から移動距離が順列となる割当を復元
 
-円環N位置について公開された連続リーダー位置列Lが与えられる。現在位置iから時計回りにS_i進む操作でLを再現するよう、歩数Sが1,…,Nの置換となる割当を求める。
+円環 N 位置の連続訪問位置列 L に対し、位置 i から時計回りに S[i] 進むと L を再現でき、S が 1,…,N の順列となる割当を求める。
 
 `circular_leader_walk_step_permutation(n,leaders)`：値1始まりの歩数置換または nullopt。位置列は0始まり。
 
@@ -120,7 +120,7 @@ K=1なら最大値2Nが強制。K≥2では値Nを含む窓から下界N+1を得
 
 <a id="maximum-distinct-differences-by-permutation-assignment"></a>
 
-## 値差が全て異なる置換ラベル割当
+## 差 A[i]−P[i] の異値数を最大化する順列
 
 任意整数列Aに対し、1,…,Nの置換Bを割り当てて差 $A_i-B_i$ の相異なる値の個数を最大化する。
 

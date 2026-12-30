@@ -1,5 +1,5 @@
 ---
-title: 全都市への最短距離を保存する木の建設費を最小にする
+title: 単一始点距離を保存する最小辺重み和の最短路木
 documentation_of: ../../daily/algorithm/MinimumWeightShortestPathTree.hpp
 ---
 

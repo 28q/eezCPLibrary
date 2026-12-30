@@ -1,5 +1,5 @@
 ---
-title: 向きが未定の道路を有向閉路なしに割り当てる
+title: 有向閉路を作らない未定辺の向き付け
 documentation_of: ../../daily/algorithm/AcyclicCompletionOfRoadDirections.hpp
 ---
 

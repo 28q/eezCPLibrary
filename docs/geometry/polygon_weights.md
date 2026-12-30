@@ -1,5 +1,5 @@
 ---
-title: 登録多角形の内側・境界・外側の重み和
+title: 多角形内・境界・外の点の重み和（登録頂点）
 documentation_of: ../../fast/geometry/PolygonWeights.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 特別道路を踏む地点列の個数
+title: 指定辺を少なくとも一度通る K 頂点の列の個数
 documentation_of: ../../daily/algorithm/MarkedRoadTupleItineraries.hpp
 ---
 

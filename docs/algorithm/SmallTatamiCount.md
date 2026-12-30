@@ -1,5 +1,5 @@
 ---
-title: 1畳と半畳の枚数を指定して敷き詰める方法を数える
+title: ドミノとモノミノの個数指定付き長方形敷き詰め数
 documentation_of: ../../daily/algorithm/SmallTatamiCount.hpp
 ---
 

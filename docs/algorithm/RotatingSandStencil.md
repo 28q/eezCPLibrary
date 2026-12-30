@@ -1,5 +1,5 @@
 ---
-title: 渦巻きに進む砂の分配パターンを回転し盤外流出を求める
+title: 螺旋移動に沿う回転付き局所整数分配の盤外総和
 documentation_of: ../../daily/algorithm/RotatingSandStencil.hpp
 ---
 

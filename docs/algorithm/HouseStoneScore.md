@@ -1,5 +1,5 @@
 ---
-title: 円に触れる石のうち相手の最も近い石より遠くない自軍の個数を数える
+title: 円に接する二群の点の原点距離比較による該当点数
 documentation_of: ../../daily/algorithm/HouseStoneScore.hpp
 ---
 

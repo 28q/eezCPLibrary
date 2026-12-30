@@ -1,5 +1,5 @@
 ---
-title: 頂点の接続道路の色を一斉反転し全辺同色にする最少操作
+title: 接続全辺の二値反転による辺色一致の最少頂点操作数
 documentation_of: ../../daily/algorithm/IncidentRoadColorToggles.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 障害物で遮られる四方向灯の照明域と追加灯の最適位置
+title: 障害物付き四方向可視領域と追加一始点の最大増分
 documentation_of: ../../daily/algorithm/BlockedRoomLampSight.hpp
 ---
 

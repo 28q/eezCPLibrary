@@ -1,5 +1,5 @@
 ---
-title: 0色の道のあとにだけ1色の道を使える頂点対を数える
+title: 二値辺ラベルが非減少となる木の有向頂点対数
 documentation_of: ../../daily/algorithm/MonotoneBinaryTreeRoutes.hpp
 ---
 

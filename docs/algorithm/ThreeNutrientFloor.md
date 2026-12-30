@@ -1,5 +1,5 @@
 ---
-title: 予算内の食材で三種類の栄養の最低量を最大化する
+title: 予算内の選択で三種類の属性別総和の最小値を最大化
 documentation_of: ../../daily/algorithm/ThreeNutrientFloor.hpp
 ---
 

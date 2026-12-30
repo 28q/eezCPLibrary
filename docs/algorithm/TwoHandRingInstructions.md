@@ -1,5 +1,5 @@
 ---
-title: 二つの手を衝突させず円周の指定位置へ順に到達させる
+title: 円環上の二点の衝突を避ける指定点列訪問最短移動
 documentation_of: ../../daily/algorithm/TwoHandRingInstructions.hpp
 ---
 

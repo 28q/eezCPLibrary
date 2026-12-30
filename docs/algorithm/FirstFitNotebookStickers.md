@@ -1,5 +1,5 @@
 ---
-title: 回転順・位置順を守って抜き型シールを順に貼る
+title: 図形の 90 度回転付き辞書順最初の非交差配置の逐次構成
 documentation_of: ../../daily/algorithm/FirstFitNotebookStickers.hpp
 ---
 

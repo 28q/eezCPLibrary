@@ -1,5 +1,5 @@
 ---
-title: 完全オンライン二次元矩形集約
+title: オンライン二次元点代入・点削除・長方形集約
 documentation_of: ../../fast/data-structure/OnlineRectangle.hpp
 ---
 

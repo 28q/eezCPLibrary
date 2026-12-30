@@ -45,7 +45,7 @@
     "id": "dyadic-balanced-allocation",
     "family": "range",
     "title": "どの二分木レベルでも和が最も均等な整数列を作る",
-    "problem": "総和 $K$、長さ $2^d$ の非負整数列を作る。隣同士を一斉に足して縮約する各段で、最大値と最小値の差の最大を最小にする。",
+    "problem": "総和 K、長さ 2^d の非負整数列を構成する。隣接する互いに重ならない2項を一斉に和へ縮約した各段階について、最大値と最小値の差の最大を最小化する。",
     "result": "optimum_spread、各葉 at(i)、深さ t のノード和 subtree_sum(t,i) を列を展開せず取得できる。",
     "path": "daily/algorithm/DyadicBalancedAllocation.hpp",
     "aliases": [
@@ -57,8 +57,8 @@
   {
     "id": "ordered-phase-segment-assignment",
     "family": "range",
-    "title": "固定順の局面に非空区間を一つずつ割当てる最適切れ目を求める",
-    "problem": "局面別の得点列が与えられる。全位置を各局面に順番に、非空の連続区間として割り当てて得点和を最大化する。",
+    "title": "順序固定の状態別得点列を非空区間に分割する最大和",
+    "problem": "状態ごとの時刻別重み列が与えられる。全位置を状態の順に非空連続区間へ割り当て、各位置の割当先状態の重み和を最大化する。",
     "result": "score と各局面の半開終端 ends。位置より局面が多ければ nullopt。",
     "path": "daily/algorithm/OrderedPhaseSegmentAssignment.hpp",
     "aliases": [

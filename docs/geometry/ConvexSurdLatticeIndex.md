@@ -1,5 +1,5 @@
 ---
-title: 二次無理数の凸多角形を格子点で数え上げ・順位付け
+title: 二次体（有理数・二次無理数）座標の凸多角形内格子点数・座標和・順位
 documentation_of: ../../daily/geometry/ConvexSurdLatticeIndex.hpp
 ---
 

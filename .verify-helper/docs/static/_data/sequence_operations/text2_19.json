@@ -17,7 +17,7 @@
   {
     "id": "text-greatest-fragment-of-any-k-cut",
     "family": "text",
-    "title": "指定個数への全分割で現れうる最大の1片を選ぶ",
+    "title": "指定個数の連続分割で現れうる辞書順最大部分文字列",
     "problem": "語と正の個数に対し、非空の連続片へその個数ちょうどに切り分けたとき、いずれかの分割で得られる辞書順最大の片を求める。",
     "result": "選ばれた片の半開区間、不可能なら空のoptional",
     "path": "daily/string/BoundariesAndLetterWindows.hpp",
@@ -32,7 +32,7 @@
   {
     "id": "text-minimum-span-three-ordered-literals",
     "family": "text",
-    "title": "3個のリテラルが順に非重複で現れる最短区間を求める",
+    "title": "3パターンが指定順に重ならず現れる最短区間",
     "problem": "語と順序付きの3リテラルに対し、それぞれの出現がこの順で重ならず、両方の間隙を任意長としてよいときの最短区間を求める。",
     "result": "最短の半開区間、同点は最も左、なければ不可能",
     "path": "daily/string/BoundariesAndLetterWindows.hpp",
@@ -62,8 +62,8 @@
   {
     "id": "text-swap-word-initials-to-new-names",
     "family": "text",
-    "title": "二語の頭文字を交換して両方とも未登録になる順序対を数える",
-    "problem": "相異なる名前の集合に対し、二つの名前の頭文字を交換するとどちらも元集合にない名前になる順序付きの選び方を求める。",
+    "title": "先頭文字の交換で両方が辞書外となる文字列の順序対数",
+    "problem": "相異なる文字列群から二つの異なる添字を選び、それらの先頭文字を交換する。得られる両方の文字列が元の辞書に含まれない順序対の個数を求める。",
     "result": "成立する異添字の順序対数",
     "path": "daily/string/BoundariesAndLetterWindows.hpp",
     "anchor": "text-swap-word-initials-to-new-names",
@@ -92,7 +92,7 @@
   {
     "id": "text-longest-window-avoiding-any-dictionary-entry",
     "family": "text",
-    "title": "禁止辞書のいずれも部分語に含まない最長の連続区間を返す",
+    "title": "禁止パターンを部分文字列に含まない最長区間",
     "problem": "英小文字列と英小文字の禁止語一覧に対し、禁止語を含まない最長の連続部分文字列を求める。",
     "result": "最長の半開区間、同点は最も左",
     "path": "daily/string/BoundariesAndLetterWindows.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "text-complete-windows-with-local-letter-limit",
     "family": "text",
-    "title": "各出現文字が同じ指定回数で近接字の飛び幅も小さい区間を数える",
+    "title": "全出現文字の頻度が指定値で隣接文字差に上限のある区間数",
     "problem": "英小文字列と正整数に対し、区間内の各文字種がちょうど指定回数現れ、隣接文字の順位差も上限以下である区間数を求める。",
     "result": "条件を同時に満たす空でない区間数",
     "path": "daily/string/BoundariesAndLetterWindows.hpp",
@@ -143,8 +143,8 @@
   {
     "id": "text-minimum-width-of-anagram-tiles",
     "family": "text",
-    "title": "等幅に切った全ブロックの文字袋が一致する最小幅を求める",
-    "problem": "語に対し、同じ長さの連続ブロックに切り分けると全て互いにアナグラムになる最小のブロック幅を求める。",
+    "title": "各固定長区間の文字多重集合が一致する最小分割幅",
+    "problem": "文字列を同じ長さの非空連続区間に分割する。全区間の文字の多重集合が一致する最小区間長を求める。",
     "result": "最小の幅、空語なら0",
     "path": "daily/string/BoundariesAndLetterWindows.hpp",
     "anchor": "text-minimum-width-of-anagram-tiles",

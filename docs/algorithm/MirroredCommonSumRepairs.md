@@ -1,5 +1,5 @@
 ---
-title: 鏡位置の全ペアを共通和に揃える最少書換えを復元する
+title: 対称位置の値の和をすべて等しくする最小一点置換数
 documentation_of: ../../daily/algorithm/MirroredCommonSumRepairs.hpp
 ---
 

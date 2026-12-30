@@ -1,5 +1,5 @@
 ---
-title: 一辺の付け替えで重心にできる駅
+title: 木の辺一端付け替えで重心になれる全頂点
 documentation_of: ../../daily/algorithm/SingleRewireCentroidCandidates.hpp
 ---
 

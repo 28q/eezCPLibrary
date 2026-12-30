@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/ShortestPathCriticality.hpp
 
 ## 問題例
 
-始点から目的地へのすべての最短経路が使う道路を列挙する。
+始点から終点までのすべての最短路に共通する頂点・辺を求める。
 
 最短距離を保つ辺を分割して辺 ID ごとの頂点に変え、支配木を作る。
 

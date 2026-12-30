@@ -82,7 +82,7 @@
   {
     "id": "shared-line-stone-removal",
     "family": "grid",
-    "title": "同行か同列に仲間が残る石を最大個数だけ取り除く",
+    "title": "同行・同列グラフの連結成分ごとの一点を残す最大削除数",
     "problem": "整数格子の石から、同じ行または同じ列に別の残存石があるものを一個ずつ取り除く。取り除ける最大個数と実行可能な順序を求める。",
     "result": "最大個数を達成する削除番号列と、残す代表番号。",
     "path": "daily/algorithm/SharedLineStoneRemoval.hpp",
@@ -95,7 +95,7 @@
   {
     "id": "aisle-family-seat-packing",
     "family": "grid",
-    "title": "予約済みの映画館で4人家族の座れる列内グループを最大化する",
+    "title": "予約済みセルを避ける固定4セルパターンの非重複最大配置",
     "problem": "各列が10席の映画館で、家族4人が使用できる席群を2～5、4～7、6～9番とする。既予約席を避け、互いに席を共用しない家族の最大数を求める。",
     "result": "座れる家族の最大数。巨大な行数でも予約のある行だけを保持する。",
     "path": "daily/algorithm/AisleFamilySeatPacking.hpp",

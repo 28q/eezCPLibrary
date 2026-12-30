@@ -30,7 +30,7 @@
   {
     "id": "distinct-divisibility-budget-windows",
     "family": "range",
-    "title": "倍数の個数が制限内にある異なる連続値列を数える",
+    "title": "P の倍数を高々 K 項含む相異なる連続部分列の個数",
     "problem": "整数列、正の除数 $P$ と個数上限 $K$ に対し、$P$ の倍数を高々 $K$ 個含む非空連続部分列を値列の重複を除いて数える。",
     "result": "位置列ではなく、等しい整数の並びを1種類とした個数。",
     "path": "daily/algorithm/DistinctDivisibilityBudgetWindows.hpp",
@@ -43,7 +43,7 @@
   {
     "id": "separated-coprime-roll-sequences",
     "family": "range",
-    "title": "隣接が互いに素で近接再使用しない出目列を数える",
+    "title": "隣接 GCD=1 かつ等値の添字差≥3 を満たす 1,…,6 の列数",
     "problem": "長さ $N$ の6面出目列で、隣接二項は互いに素、等しい出目の間隔は3以上となるものを数える。",
     "result": "結果は 1000000007 で割った余り。",
     "path": "daily/algorithm/SeparatedCoprimeRollSequences.hpp",
@@ -83,7 +83,7 @@
   {
     "id": "forward-jump-endpoint-scores",
     "family": "range",
-    "title": "距離に出発点または到着点の値を掛けた前進得点を最大化する",
+    "title": "増加する添字列の距離×出発値または到着値の総和最大化",
     "problem": "列の先頭から末尾まで添字を狭義増加に選び、各ジャンプの距離に出発点の値を掛ける。最大合計と、そのジャンプ列を求める。到着点基準も選べる。",
     "result": "score と0始まりの positions を返す。空列は得点0・空経路。",
     "path": "daily/algorithm/ForwardJumpEndpointScores.hpp",

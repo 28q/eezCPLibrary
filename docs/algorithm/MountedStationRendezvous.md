@@ -1,5 +1,5 @@
 ---
-title: 乗り換えで以降半額となる二旅客の最早合流
+title: 指定頂点通過後に辺時間半減できる二始点の最早合流
 documentation_of: ../../daily/algorithm/MountedStationRendezvous.hpp
 ---
 

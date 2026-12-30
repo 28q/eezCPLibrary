@@ -1,5 +1,5 @@
 ---
-title: 重要な乗換駅間の平均移動駅数を最小にする駅
+title: 指定頂点部分集合内の距離和最小の頂点（グラフメディアン）
 documentation_of: ../../daily/algorithm/TransitTransferStationMedian.hpp
 ---
 

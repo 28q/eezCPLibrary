@@ -1,5 +1,5 @@
 ---
-title: 各地域に専用窓口を割り当て、最も混む窓口の担当人数を最小化する
+title: 各群を専用枠に分割し、最大の枠サイズを最小化
 documentation_of: ../../daily/algorithm/HomogeneousDistrictBooths.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 対象全員の登場回数の最小値を最大にし、変更曲数を最少にする
+title: 全ラベルの最小頻度最大化と変更回数最小化
 documentation_of: ../../daily/algorithm/BalancedPlaylistQuota.hpp
 ---
 

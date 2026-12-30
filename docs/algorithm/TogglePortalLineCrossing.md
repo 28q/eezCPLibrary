@@ -1,5 +1,5 @@
 ---
-title: 踏むたびに開閉する後戻りポータル列を通過する時刻
+title: 反復訪問時の状態反転で左方遷移を行う一次元経路の到達時刻
 documentation_of: ../../daily/algorithm/TogglePortalLineCrossing.hpp
 ---
 

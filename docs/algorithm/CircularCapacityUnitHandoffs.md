@@ -1,5 +1,5 @@
 ---
-title: 円環上で指定方向に一単位ずつ送った後の残量
+title: 容量付き円環の方向指定単位移送の反復後の総量
 documentation_of: ../../daily/algorithm/CircularCapacityUnitHandoffs.hpp
 ---
 

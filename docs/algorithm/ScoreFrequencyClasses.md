@@ -1,5 +1,5 @@
 ---
-title: 個別加点のたびに存在する得点の種類数を求める
+title: 点加算後の異なる値の個数と指定値の頻度
 documentation_of: ../../daily/algorithm/ScoreFrequencyClasses.hpp
 ---
 

@@ -15,7 +15,7 @@
   {
     "id": "distinct-row-value-harvest",
     "family": "grid",
-    "title": "同行と同値の重複を禁止して盤上の値の総和を最大化する",
+    "title": "行と値の重複を禁止する最大重み選択",
     "problem": "整数盤から一行につき高々1セルを選び、選択セルの値が互いに異なるようにする。得られる値の総和の最大を求める。",
     "result": "最大和と選択セル。全て非正なら空選択可。",
     "path": "daily/algorithm/DistinctRowValueHarvest.hpp",
@@ -43,7 +43,7 @@
   {
     "id": "painted-skyline-boundary-score",
     "family": "grid",
-    "title": "各列の上端から黒く塗り、黒の横隣にある白マスの得点を最大化する",
+    "title": "列ごとの接頭辞黒塗りによる黒セル横隣の白セル重み和最大化",
     "problem": "列ごとに上から連続する任意の個数のセルを黒にする。左右の少なくとも一方に黒がある白セルの重みを一度ずつ合計するときの最大得点を求める。",
     "result": "最大の境界得点。",
     "path": "daily/algorithm/PaintedSkylineBoundaryScore.hpp",
@@ -57,7 +57,7 @@
   {
     "id": "monotone-single-cell-cut",
     "family": "grid",
-    "title": "右下路をすべて遮る内部セル一つを見つける",
+    "title": "全右下単調路を遮断する一内部頂点の検出",
     "problem": "0/1盤で、1を通り左上から右または下へ移動して右下に到達する。端点以外の1を高々一つ0にして全経路を切れるかを求める。",
     "result": "既に非連結・1セルで切断可能（座標付き）・1セルでは不可を区別。",
     "path": "daily/algorithm/MonotoneSingleCellCut.hpp",
@@ -96,7 +96,7 @@
   {
     "id": "two-type-neighbor-happiness",
     "family": "grid",
-    "title": "隣人による得点変化を含む二種の住人の最適配置を求める",
+    "title": "二種類の頂点ラベルと隣接ラベル対評価の格子最大化",
     "problem": "空の長方形盤に内向型を高々I人、外向型を高々E人配置する。基礎点は120・40、隣接辺の合計加点は内内−60、内外−10、外外+40とする。総得点の最大を求める。",
     "result": "空きセルを許した最大幸福度。",
     "path": "daily/algorithm/TwoTypeNeighborHappiness.hpp",
@@ -109,7 +109,7 @@
   {
     "id": "color-pyramid-stack",
     "family": "grid",
-    "title": "隣り合う2色の上に許された色を積み三角形を完成させる",
+    "title": "隣接二値から上段の値を指定する規則で三角行列を構成",
     "problem": "下段の色列と許可された3色の三角タイルに対し、隣接する左右2個を土台として上に一個ずつ置き、頂点まで埋められるかを求める。",
     "result": "可能なら下段から頂点までの具体的な全段。不可能なら nullopt。",
     "path": "daily/algorithm/ColorPyramidStack.hpp",
@@ -122,7 +122,7 @@
   {
     "id": "row-hold-climbing-routes",
     "family": "grid",
-    "title": "各段で横移動を高々一度使う登攀経路を数える",
+    "title": "各行で高々一回の水平移動を許す上昇経路数",
     "problem": "足場 . と空所 # の長方形盤を最下段から最上段へ登る。一歩は距離D以内で一段上または同段の別の足場に移り、各段で同段移動を高々一度行う。足場を通る順序の総数を求める。",
     "result": "指定した正整数を法とする経路数。",
     "path": "daily/algorithm/RowHoldClimbingRoutes.hpp",

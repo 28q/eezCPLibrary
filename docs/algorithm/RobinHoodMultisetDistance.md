@@ -1,5 +1,5 @@
 ---
-title: 大きい山から小さい山へ 1 個移して目標にする
+title: 大きい要素から小さい要素への単位移送による多重集合変換
 documentation_of: ../../daily/algorithm/RobinHoodMultisetDistance.hpp
 ---
 

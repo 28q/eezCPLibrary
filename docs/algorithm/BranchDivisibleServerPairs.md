@@ -1,5 +1,5 @@
 ---
-title: 別の枝から周期が合うサーバー対を接続する
+title: 木の各頂点に対する距離が周期の倍数となる異枝の終点対数
 documentation_of: ../../daily/algorithm/BranchDivisibleServerPairs.hpp
 ---
 

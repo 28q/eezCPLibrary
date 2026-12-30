@@ -1,5 +1,5 @@
 ---
-title: 順列の局所観測からの復元・配置制約
+title: 隣接差・接頭辞極値・累積和などからの順列復元
 documentation_of: ../../daily/algorithm/PermutationClueRecovery.hpp
 ---
 
@@ -50,7 +50,7 @@ int main() {
 
 <a id="restore-permutation-prefix-extrema-pair"></a>
 
-## 接頭辞の最小と最大を同時に実現
+## 接頭辞の最小値・最大値を指定する順列の個数と構成
 
 各接頭辞の最小値 L[i] と最大値 R[i] が与えられる。両方を満たす置換を求め、その通り数を数える。
 
@@ -70,7 +70,7 @@ int main() {
 
 <a id="restore-permutation-absolute-adjacent-gaps"></a>
 
-## 絶対隣接差を実現する小順列
+## 隣接絶対差を指定した順列の構成
 
 N−1 個の非負整数 D に対し、隣接する値の差の絶対値が各 D[i] となる置換を求める。
 
@@ -80,7 +80,7 @@ N−1 個の非負整数 D に対し、隣接する値の差の絶対値が各 D
 
 <a id="construct-half-extrema-permutation"></a>
 
-## 前半最小値と後半最大値の指定を満たす
+## 前半の最小値と後半の最大値を指定した順列の構成
 
 偶数長 N の置換に対し、左半分の最小値 a、右半分の最大値 b を指定する。
 
@@ -90,7 +90,7 @@ $a$ は左、$b$ は右に置く。残り各値が左右どちらに所属でき
 
 <a id="permute-to-prescribed-mirror-pair-sums"></a>
 
-## 各鏡位置ペアの合計を実現
+## 対称位置の値の和を指定した順列の構成
 
 N=2M の置換で各 i<M に対し P[i]+P[N−1−i]=S[i] となる配置を求める。
 
@@ -100,7 +100,7 @@ N=2M の置換で各 i<M に対し P[i]+P[N−1−i]=S[i] となる配置を求�
 
 <a id="minimum-alphabet-comparison-pattern"></a>
 
-## 不等号列を最少種類の整数で実現
+## 隣接不等号を満たす整数列の最小異値数
 
 各隣接値間に < または > を指定する。重複を許した整数列で全条件を満たし、使用する異なる値の種類数を最小化する。
 

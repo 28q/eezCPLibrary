@@ -49,7 +49,7 @@ int main() {
 
 <a id="shortest-path-by-subarray-endpoint-extrema"></a>
 
-## 区間両端が最大最小なら跳べる両端間最短
+## 区間両端が区間最小値・最大値のとき移動できる最短経路
 
 置換P上の異なる位置i,jについて、その両端が区間全体の最小値と最大値であるときだけ1手で相互移動できる。先頭から末尾への最短経路を求める。
 
@@ -69,7 +69,7 @@ int main() {
 
 <a id="minimum-weight-cyclic-permutation-order-relative-to-permutation"></a>
 
-## 置換値を参照した巡回順のL1重み最小
+## Σ|Q[i]−P[Q[i+1]]| を最小化する巡回順列
 
 置換Pを参照し、巡回順Qの重み $\sum_i \lvert Q_i-P_{Q_{i+1}}\rvert$（末尾の次は先頭）を最小にするQを求める。
 

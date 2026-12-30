@@ -1,5 +1,5 @@
 ---
-title: 隣接が互いに素で近接再使用しない出目列を数える
+title: 隣接 GCD=1 かつ等値の添字差≥3 を満たす 1,…,6 の列数
 documentation_of: ../../daily/algorithm/SeparatedCoprimeRollSequences.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 人口差が指定範囲の国境を開き連結成分ごとに均す
+title: 辺選択条件付き連結成分の床平均置換の反復
 documentation_of: ../../daily/algorithm/PopulationBorderAveraging.hpp
 ---
 

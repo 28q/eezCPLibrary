@@ -28,7 +28,7 @@
   {
     "id": "moving-interval-weight-sweep",
     "family": "range",
-    "title": "等速で動く点を時刻自由な固定幅区間で最も重く囲う",
+    "title": "等速運動する重み付き点の固定幅区間内の最大重み和",
     "problem": "重み・初期座標・速度を持つ点が一直線上を進む。時刻 $t\\ge0$ と幅 $A$ の閉区間を一度選ぶとき、区間内の点の最大総重量を求める。",
     "result": "最大重量、左端となる点の番号、その時刻の厳密な有理数を返す。",
     "path": "daily/algorithm/MovingIntervalWeightSweep.hpp",

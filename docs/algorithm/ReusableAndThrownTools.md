@@ -1,5 +1,5 @@
 ---
-title: 繰り返せる一打と、道具を失う一投を使い分ける
+title: 反復可能な減算と一回限りの減算による最少操作数
 documentation_of: ../../daily/algorithm/ReusableAndThrownTools.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 壁抜け移動を一回許すと短縮される始終セル対を時間差別に数える
+title: 一回の障害無視移動による最短距離短縮量ごとの頂点対数
 documentation_of: ../../daily/algorithm/OneTunnelSavingHistogram.hpp
 ---
 

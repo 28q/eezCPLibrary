@@ -1,5 +1,5 @@
 ---
-title: 文集合の最適化・文字制約とコード整形
+title: 文字列集合の分割・文字制約の数え上げ・整形
 documentation_of: ../../daily/string/WordCorpusCountsAndLayouts.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/WordCorpusCountsAndLayouts.hpp
 
 <a id="text-sum-word-frequency-products-over-dictionary-phrases"></a>
 
-## 辞書語の連結で文字頻度の積の総和を求める
+## 辞書文字列の連結における文字頻度の単項式評価の総和
 
 文字頻度を変数とする単項式のリストに対し、辞書から重複を許してd語選んだ全ての句での評価値の和をdごとに求める。
 
@@ -17,9 +17,9 @@ documentation_of: ../../daily/string/WordCorpusCountsAndLayouts.hpp
 
 <a id="text-minimize-shared-vocabulary-of-two-sentence-languages"></a>
 
-## 文を二言語に割り振り両方に現れる単語数を最小化する
+## 文字列集合を二群に割り振る共通要素数の最小化
 
-文の単語リストと、異なる言語だと確定した先頭の二文を与える。他の各文を丸ごといずれかに分類したとき、両言語に現れる異語の最小数を求める。
+集合の列と異なる群に属することが確定した最初の2集合が与えられる。他の集合をどちらか一方の群に割り当てたとき、両群の和集合の共通部分の要素数を最小化する。
 
 - **API:** `minimum_shared_bilingual_vocabulary(sentences)`。少なくとも二文。文中の同じ単語を何度使っても1種類。
 - **根拠:** 各語を容量1の入口と出口に割り、文から語入口・語出口から文に十分大きな容量の辺を置く。両側の文に属する語だけが費用1で分断され、それ以外の語に費用は不要。固定二文間の最小カットに等しい。
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/WordCorpusCountsAndLayouts.hpp
 
 <a id="text-expect-palindromes-along-random-single-erasures"></a>
 
-## 一字ずつランダムに削除する途中で回文に出会う期待回数を求める
+## 一様ランダムな反復一点削除後の回文状態数の期待値
 
 毎回残る位置から一様に一つ選び、空語まで削除する。各削除の直後にできる語が回文の回数の期待値を求める。
 

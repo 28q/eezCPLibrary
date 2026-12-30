@@ -2,7 +2,7 @@
   {
     "id": "first-circular-relay-times",
     "family": "transport",
-    "title": "環状に渡す品物を各都市が初めて受け取る時刻",
+    "title": "有向円環の多始点最短到達時刻",
     "problem": "都市ごとの外部配達時刻と時計回りの転送時間から、各都市が最初の品を受け取る時刻を求める。",
     "result": "各都市の初受領時刻",
     "path": "daily/algorithm/FirstCircularRelayTimes.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "free-endpoint-required-city-tour",
     "family": "transport",
-    "title": "始終点を自由に選び指定都市をすべて通る最短の訪問列",
+    "title": "始終点を自由に選ぶ指定頂点集合訪問最短路",
     "problem": "無向網で必須都市をすべて一度以上通過する最短歩道の長さと必須都市の訪問順を返す。",
     "result": "最少移動辺数と必須都市の巡回順",
     "path": "daily/algorithm/FreeEndpointRequiredCityTour.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "two-new-barn-links",
     "family": "transport",
-    "title": "番号差二乗の道路を二本まで新設して二つの農場を結ぶ",
+    "title": "頂点番号の差の二乗費用で高々2辺追加する最小連結費用",
     "problem": "無向道路で結ばれた都市を、番号差二乗の費用で二本まで追加接続し、指定二地点を連結する最小費用。",
     "result": "指定二都市をつなぐ最少工事費",
     "path": "daily/algorithm/TwoNewBarnLinks.hpp",
@@ -43,7 +43,7 @@
   {
     "id": "contested-pasture-placement",
     "family": "transport",
-    "title": "競合する固定拠点より近くなるよう新拠点を置いて獲得量を最大化する",
+    "title": "数直線上で既存点より近い K 点追加による最大重み被覆",
     "problem": "数直線上の重み付き地点と既設の競合拠点から、任意実座標に置ける新拠点K個でより近くにできる総重み。距離同点は相手側。",
     "result": "最も近い競合より厳密に近い新拠点で獲得する最大総量",
     "path": "daily/algorithm/ContestedPasturePlacement.hpp",
@@ -56,7 +56,7 @@
   {
     "id": "weighted-barn-exit-meetings",
     "family": "transport",
-    "title": "半分の重量が出口に着くまでに起きる行き違いを数える",
+    "title": "等速直線移動の衝突回数と端点到達重み閾値時刻",
     "problem": "線上の等速移動で出会った二人は向きを交換する。両端に到着した人の重みが全体の半分以上になる時刻とその時点までの出会い数。",
     "result": "重量閾値への初到達時刻と、その時刻を含めた衝突回数",
     "path": "daily/algorithm/WeightedBarnExitMeetings.hpp",
@@ -69,7 +69,7 @@
   {
     "id": "breed-compatible-line-relay",
     "family": "transport",
-    "title": "種類ごとの伝達制限の下で一列の受取人へ最少時間で伝言する",
+    "title": "頂点ラベル間の許可行列付き一次元距離グラフの最短路",
     "problem": "位置iからjへ伝えるには種類間の許可行列が真で時間は距離。多段中継で端から端へ伝える最少時間。",
     "result": "線上の種類制約を満たす最短中継時間。到達不能は空",
     "path": "daily/algorithm/BreedCompatibleLineRelay.hpp",
@@ -82,7 +82,7 @@
   {
     "id": "directory-base-typing-cost",
     "family": "transport",
-    "title": "全ファイルへの相対パス入力が最も短い開始ディレクトリを選ぶ",
+    "title": "根付き木のファイル頂点への相対経路文字数総和最小化",
     "problem": "親へ戻る入力長と各名前長が与えられたディレクトリ木で、全ファイルへの相対参照を一度ずつ書く最少総文字数。",
     "result": "全ファイルへの相対パス長合計の最小値と開始ディレクトリ",
     "path": "daily/algorithm/DirectoryBaseTypingCost.hpp",
@@ -95,7 +95,7 @@
   {
     "id": "opposite-parity-jump-distance",
     "family": "transport",
-    "title": "各地点から指定幅ずつ左右に跳び異なる偶奇まで最短何手か",
+    "title": "位置別跳躍幅付きグラフで異なる値の偶奇の頂点までの最短路",
     "problem": "各地点iではi±a[i]へ進める。各始点について値の偶奇が逆の地点に初めて達する最少回数。",
     "result": "値の偶奇が異なる地点までの最少手数列。到達不能は −1",
     "path": "daily/algorithm/OppositeParityJumpDistance.hpp",
@@ -108,7 +108,7 @@
   {
     "id": "minimum-traversal-potion-route",
     "family": "transport",
-    "title": "最少回数で木全体を踏破し各回限定の薬を最多回収する",
+    "title": "木の最少辺通過回数の全域巡回で回収可能な最大報酬",
     "problem": "各回は根から任意の末端まで進み、指定都市にその回だけ現れる薬を拾える。木を最少回数で覆い、その中で回収量を最大化。",
     "result": "最少踏破回数と、その回数で回収できる薬の最大個数",
     "path": "daily/algorithm/MinimumTraversalPotionRoute.hpp",
@@ -121,7 +121,7 @@
   {
     "id": "arrow-line-population",
     "family": "transport",
-    "title": "矢印に従って動く全員の有限時刻の人口分布",
+    "title": "二択方向の機能グラフ上の全始点分布の有限時刻遷移",
     "problem": "各地点の矢印に従い毎歩左右へ移動する。初期人数と手数から最終人数列と左右の範囲外へ出た人数を求める。",
     "result": "K 歩後の人数列と、左端・右端から流出した人数",
     "path": "daily/algorithm/ArrowLinePopulation.hpp",

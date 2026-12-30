@@ -15,7 +15,7 @@
   {
     "id": "arrow-belt-fates",
     "family": "grid",
-    "title": "全開始セルからベルトの出口または巡回入口を求める",
+    "title": "格子の方向付き機能グラフの到達出口・閉路情報",
     "problem": "各セルの矢印に従って毎回1セルだけ上下左右に運ばれる。全ての開始位置について、盤外に出る直前のセルか最初に入る閉路セル、そのセルまでの歩数と周期を求める。",
     "result": "各セルの終点/巡回入口、そこへの歩数、巡回長（盤外なら0）。",
     "path": "daily/algorithm/ArrowBeltFates.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "garden-boundary-sections",
     "family": "grid",
-    "title": "同じ作物の各連結区画を囲む柵の長さと直線本数",
+    "title": "同値四連結成分ごとの面積・周長・境界直線区間数",
     "problem": "文字盤の同じ文字で四連結な各区画について、面積、露出辺の長さ、外周と穴を取り囲む最大直線区間の本数を求める。同じ直線上でも離れた柵は別々に数える。",
     "result": "各区画の先頭座標・文字・面積・周長・直線柵数。",
     "path": "daily/algorithm/GardenBoundarySections.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "stay-or-step-reward-tour",
     "family": "grid",
-    "title": "膨大な手数で移動か待機を選ぶ獲得点の最大値",
+    "title": "K 歩の移動または待機による格子上の最大重み和",
     "problem": "整数報酬盤と開始セル、手数 K を与える。毎手、その場に残るか四近傍へ移り、手の終了時にいるセルの報酬を得る。ちょうど K 手後の最大総得点を求める。",
     "result": "獲得点の最大値。",
     "path": "daily/algorithm/StayOrStepRewardTour.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "mountable-mirror-route",
     "family": "grid",
-    "title": "設置可能な場所だけに鏡を置いて二点を結ぶ",
+    "title": "限定セルでのみ 90 度方向転換できる最少転換数の格子経路",
     "problem": "壁のある直交格子で光線を水平または垂直に発射する。指定されたセルのみで光を直角に曲げられるとき、始点から終点へ届くための最少の鏡と設置位置を求める。",
     "result": "光の進む順の鏡設置セル。届かない場合は空のoptional。",
     "path": "daily/algorithm/MountableMirrorRoute.hpp",
@@ -94,7 +94,7 @@
   {
     "id": "iceberg-split-year",
     "family": "grid",
-    "title": "露出した海の辺数だけ減る氷山が初めて分裂する年",
+    "title": "正セルの値を零近傍数だけ減らす反復の初回成分分裂時刻",
     "problem": "各セルに氷山の高さがあり、0は海で盤外も海とする。毎年、年初に四近傍に接する海セル数だけ高さを減らし、0未満を0にする。正のセルが初めて二成分以上になる年、または分裂しないまま消えることを求める。",
     "result": "初めて分裂した年。分裂せず全融解なら空。",
     "path": "daily/algorithm/IcebergSplitYear.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "broken-mineral-cave",
     "family": "grid",
-    "title": "水平に鉱石を一つ砕き浮いた塊を下へ落とす",
+    "title": "行方向の先頭セル削除と非支持四連結成分の落下",
     "problem": "床に支えられた鉱石の洞窟に、指定された行へ左・右交互に棒を投げる。最初の鉱石を砕き、床と四連結でなくなった一つの塊を形のまま垂直に落とす。全投擲後の盤面を求める。",
     "result": "落下が終わった鉱石盤。",
     "path": "daily/algorithm/BrokenMineralCave.hpp",
@@ -120,7 +120,7 @@
   {
     "id": "ice-block-firestorm",
     "family": "grid",
-    "title": "部分正方形を回転して周囲の薄い氷を同時に減らす",
+    "title": "二冪サイズ部分正方形の回転と正近傍数による減算反復",
     "problem": "辺長が2の冪の氷盤と指数列を与える。各手で盤を辺長 $2^L$ の正方形に分け、個別に90度時計回りに回す。その後、正の氷がある四近傍が3個未満の正セルは氷を1失う。最後の盤・氷の総量・最大連結氷面積を求める。",
     "result": "最終盤、氷の総和、最大氷成分のセル数。",
     "path": "daily/algorithm/IceBlockFirestorm.hpp",

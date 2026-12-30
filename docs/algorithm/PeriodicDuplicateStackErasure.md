@@ -1,5 +1,5 @@
 ---
-title: 周期列を読み、重複した値まで巻き戻した後の列
+title: 既出値からの接尾辞削除を周期列に適用した最終列
 documentation_of: ../../daily/algorithm/PeriodicDuplicateStackErasure.hpp
 ---
 

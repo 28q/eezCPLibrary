@@ -1,5 +1,5 @@
 ---
-title: 余分な購入を許して各必要個数以上を入手する最安価格表を作る
+title: 無制限サイズ・費用の選択で指定総量以上の最小費用表
 documentation_of: ../../daily/algorithm/AtLeastPackagePriceTable.hpp
 ---
 

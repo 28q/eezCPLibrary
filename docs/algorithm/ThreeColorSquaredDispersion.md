@@ -1,5 +1,5 @@
 ---
-title: 三色から一個ずつ選び、三対の差の二乗の総和を最小化する
+title: 三集合から一値ずつ選び三対の差の二乗和を最小化
 documentation_of: ../../daily/algorithm/ThreeColorSquaredDispersion.hpp
 ---
 

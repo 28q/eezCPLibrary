@@ -1,5 +1,5 @@
 ---
-title: 同重量を同じ棚の隣同士にするため、持ち上げる最大重量を最小化する
+title: 複数列で同値要素を隣接させる移動可能値の最大値最小化
 documentation_of: ../../daily/algorithm/PairedRackLiftingThreshold.hpp
 ---
 

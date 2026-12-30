@@ -2,7 +2,7 @@
   {
     "id": "text-best-distinct-letter-extractions-by-global-frequency",
     "family": "text",
-    "title": "相異なるK文字を抜き出すとき頻度和が最大の取り方を数える",
+    "title": "相異なる K 文字の選択で最大頻度和を達成する添字集合数",
     "problem": "文字列から異なるK文字を部分列として選ぶ。選んだ各文字の元の出現数の和を最大にし、その値と最適な添字集合の個数を求める。",
     "result": "最大頻度和と最適解数（法1000000007）、不可ならなし",
     "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
@@ -17,7 +17,7 @@
   {
     "id": "text-count-words-capable-of-covering-letter-quotas-after-reordering",
     "family": "text",
-    "title": "並べ替えて必要な多重度を覆える長さNの語を数える",
+    "title": "文字ごとの必要個数を満たす長さ N の文字列数",
     "problem": "A種類の文字を使い、指定文字別の必要個数を全て満たす長さNの語を数える。これは並べ替え後に対象語を連続して含められる条件に等しい。",
     "result": "該当する語の数（法1000000007）",
     "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
@@ -32,7 +32,7 @@
   {
     "id": "text-longest-uniform-factor-with-at-least-k-overlapping-starts",
     "family": "text",
-    "title": "K箇所以上で重なってよい同字連続語の最長を求める",
+    "title": "K 開始位置以上で出現する同一文字反復の最大長",
     "problem": "本文中のK個以上の異なる開始位置で現れる、単一文字の繰り返しだけからなる部分語の最大長を求める。",
     "result": "達成文字と長さ、なければなし",
     "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "text-group-words-by-independent-even-and-odd-rotations",
     "family": "text",
-    "title": "偶奇位置ごとの独立回転で同値な語を分類する",
+    "title": "偶数添字・奇数添字の独立巡回シフトによる同値分類",
     "problem": "各語の偶数位置と奇数位置の部分列をそれぞれ独立に巡回移動できる。互いに移れる語に同じグループ番号を付ける。",
     "result": "各語の初出順グループ番号",
     "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
@@ -122,7 +122,7 @@
   {
     "id": "text-decompose-positionwise-word-patch-into-disagreements",
     "family": "text",
-    "title": "文字が異なる箇所だけを覆う極大な修正区間へ分ける",
+    "title": "二文字列の不一致位置の極大連続区間を列挙する",
     "problem": "等長の二語に対し、全位置が不一致で隣の一致位置を含まない極大な半開区間を、左から全て求める。",
     "result": "元・目標の共通座標での修正区間列",
     "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
@@ -137,8 +137,8 @@
   {
     "id": "text-retain-common-columns-sorting-each-word",
     "family": "text",
-    "title": "共通の列削除で各語を行内非減少にする",
-    "problem": "同じ長さの語が複数ある。全語で同じ位置を削除し、各語がそれぞれバイト昇順（同値可）となるようにする。残せる列数が最大となる列番号を求める。",
+    "title": "全行共通の列削除で各行を非減少列にする最小削除数",
+    "problem": "等長の複数文字列について、同じ添字集合を全列で削除する。各残存列が非減少になる最少削除数と保持添字列を求める。",
     "result": "保持列番号の狭義昇順列。最少削除数は元の幅と保持数の差",
     "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
     "anchor": "text-retain-common-columns-sorting-each-word",

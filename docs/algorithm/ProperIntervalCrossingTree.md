@@ -1,5 +1,5 @@
 ---
-title: 区間の交差だけを辺とするグラフの木判定
+title: 区間の非包含交差を辺とするグラフの木判定
 documentation_of: ../../daily/algorithm/ProperIntervalCrossingTree.hpp
 ---
 

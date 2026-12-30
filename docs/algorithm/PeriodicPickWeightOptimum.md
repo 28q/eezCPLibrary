@@ -1,5 +1,5 @@
 ---
-title: 周期的な取得倍率で部分列スコアを最大化する
+title: 周期重み付き部分列和の最大化
 documentation_of: ../../daily/algorithm/PeriodicPickWeightOptimum.hpp
 ---
 

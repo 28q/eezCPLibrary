@@ -1,5 +1,5 @@
 ---
-title: 最終負担を一セント以内にそろえる旅行精算で、お金を動かす総量を最小化する
+title: 整数配分差が 1 以下となる最少移送量
 documentation_of: ../../daily/algorithm/RoundedTripReimbursements.hpp
 ---
 

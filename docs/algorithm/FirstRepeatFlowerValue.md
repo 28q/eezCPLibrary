@@ -1,5 +1,5 @@
 ---
-title: 同じ種類の初回と再購入で評価の違う花を選ぶ
+title: 各種類で初回と二回目以降の利得が異なる K 回選択
 documentation_of: ../../daily/algorithm/FirstRepeatFlowerValue.hpp
 ---
 

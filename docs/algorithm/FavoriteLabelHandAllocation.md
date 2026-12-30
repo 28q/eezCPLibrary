@@ -1,5 +1,5 @@
 ---
-title: 同じ枚数の手札に分け、各人の好きな札の枚数に応じた総満足度を最大化する
+title: 等サイズ分割で各群の指定ラベル数に依存する評価和最大化
 documentation_of: ../../daily/algorithm/FavoriteLabelHandAllocation.hpp
 ---
 

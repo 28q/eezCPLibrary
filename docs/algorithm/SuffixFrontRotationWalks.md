@@ -1,5 +1,5 @@
 ---
-title: 接尾辞を先頭に移す操作でちょうど K 手後に目標列を得る通り数
+title: 接尾辞の先頭移動をちょうど K 回行う変換の数
 documentation_of: ../../daily/algorithm/SuffixFrontRotationWalks.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 二人が所定ルート上で待ち合わせながら通信費を最小にする
+title: 二座標列の同時・片方移動による距離二乗総和最小化
 documentation_of: ../../daily/algorithm/JointWalkRadioCost.hpp
 ---
 

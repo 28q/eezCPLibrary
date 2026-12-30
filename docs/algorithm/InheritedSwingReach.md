@@ -1,5 +1,5 @@
 ---
-title: 手前から受け継いだ幅で進む振り子支点の到達判定
+title: 前回の位置差で次遷移幅が制約される一次元到達性
 documentation_of: ../../daily/algorithm/InheritedSwingReach.hpp
 ---
 

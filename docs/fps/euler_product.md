@@ -1,5 +1,5 @@
 ---
-title: 有限 Euler 積と選択数の感度
+title: 有限 Euler 積の係数・指数感度・選択個数の総和
 documentation_of: ../../fast/fps/EulerProduct.hpp
 ---
 

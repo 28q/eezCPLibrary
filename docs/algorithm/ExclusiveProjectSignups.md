@@ -1,5 +1,5 @@
 ---
-title: 複数団体への重複登録を除き、団体別の有効人数を順位づける
+title: 複数集合に重複する要素を除いた各集合の要素数
 documentation_of: ../../daily/algorithm/ExclusiveProjectSignups.hpp
 ---
 

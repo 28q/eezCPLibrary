@@ -1,5 +1,5 @@
 ---
-title: 巨大な番号付き二分木の指定距離にある駅数
+title: 暗黙完全二分木における指定距離の頂点数
 documentation_of: ../../daily/algorithm/ImplicitHeapTreeDistanceShell.hpp
 ---
 

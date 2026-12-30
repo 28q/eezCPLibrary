@@ -1,5 +1,5 @@
 ---
-title: 数直線の箱を押してできるだけ多くの印に合わせる
+title: 一次元格子の連続点列の押し操作で目標点との共通数最大化
 documentation_of: ../../daily/algorithm/LineSokobanTargets.hpp
 ---
 

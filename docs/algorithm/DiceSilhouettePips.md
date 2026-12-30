@@ -1,5 +1,5 @@
 ---
-title: 画像のサイコロごとに独立した目の数を求める
+title: 色付き画像の連結成分と内部ラベル成分の個数
 documentation_of: ../../daily/algorithm/DiceSilhouettePips.hpp
 ---
 

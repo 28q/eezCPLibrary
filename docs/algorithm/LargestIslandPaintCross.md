@@ -1,5 +1,5 @@
 ---
-title: 一行と一列を陸にして最大の島を作る
+title: 一行と一列を1にして最大四連結成分サイズを最大化
 documentation_of: ../../daily/algorithm/LargestIslandPaintCross.hpp
 ---
 

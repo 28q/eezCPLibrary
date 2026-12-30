@@ -1,5 +1,5 @@
 ---
-title: 高分岐・符号なし点加算と区間和
+title: 符号なし整数列の点加算・区間和（高分岐木）
 documentation_of: ../../fast/data-structure/WidePrefixSum.hpp
 ---
 

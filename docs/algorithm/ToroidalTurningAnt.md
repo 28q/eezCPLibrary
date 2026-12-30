@@ -1,5 +1,5 @@
 ---
-title: トーラス盤で色を反転しながら曲がるアリを進める
+title: トーラス二値格子の反転・値に応じた旋回・移動の反復（Langton のアリ）
 documentation_of: ../../daily/algorithm/ToroidalTurningAnt.hpp
 ---
 

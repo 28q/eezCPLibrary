@@ -1,5 +1,5 @@
 ---
-title: 指定した形と背景を異なる単色にする最少変更を求める
+title: 指定セル集合と補集合を異なる単色にする最少変更数
 documentation_of: ../../daily/algorithm/TwoRegionPaletteRepaint.hpp
 ---
 

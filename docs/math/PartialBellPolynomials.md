@@ -1,5 +1,5 @@
 ---
-title: ブロックの大きさに重みがある集合分割
+title: 部分 Bell 多項式（ブロック数・サイズ別重み付き集合分割）
 documentation_of: ../../daily/math/PartialBellPolynomials.hpp
 ---
 

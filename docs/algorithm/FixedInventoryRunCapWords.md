@@ -1,5 +1,5 @@
 ---
-title: 二値の個数と各値の連長上限を固定して列を数える
+title: 0と1の個数と最大連続長を指定した二値列数
 documentation_of: ../../daily/algorithm/FixedInventoryRunCapWords.hpp
 ---
 

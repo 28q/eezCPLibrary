@@ -1,5 +1,5 @@
 ---
-title: ダイスの底面と着地点を比較して向きを決め同値領域の得点を積む
+title: 立方体回転と格子の同値連結成分サイズによる累積得点
 documentation_of: ../../daily/algorithm/ComponentScoreDie.hpp
 ---
 

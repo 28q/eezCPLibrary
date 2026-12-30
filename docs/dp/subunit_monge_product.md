@@ -1,5 +1,5 @@
 ---
-title: 部分置換で表す Monge 行列の min-plus 積
+title: Subunit Monge 行列の min-plus 積（部分置換表現）
 documentation_of: ../../fast/dp/SubunitMongeProduct.hpp
 ---
 

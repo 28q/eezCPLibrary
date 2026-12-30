@@ -1,5 +1,5 @@
 ---
-title: 区間反転数の一括計算
+title: 区間転倒数・区間反転数の一括計算
 documentation_of: ../../daily/algorithm/OfflineRangeInversions.hpp
 ---
 

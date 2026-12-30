@@ -1,5 +1,5 @@
 ---
-title: 合計が指定の正整数の倍数でないように得点を選んで最大化する
+title: 和が指定値の倍数でない部分集合の最大和
 documentation_of: ../../daily/algorithm/NonmultipleScoreSelection.hpp
 ---
 

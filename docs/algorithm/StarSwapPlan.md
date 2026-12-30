@@ -1,5 +1,5 @@
 ---
-title: 指定した 1 位置を経由する最短交換列（重複可）
+title: 固定添字との交換だけで列を変換する最小回数（重複可）
 documentation_of: ../../daily/algorithm/StarSwapPlan.hpp
 ---
 

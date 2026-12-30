@@ -1,5 +1,5 @@
 ---
-title: 距離に出発点または到着点の値を掛けた前進得点を最大化する
+title: 増加する添字列の距離×出発値または到着値の総和最大化
 documentation_of: ../../daily/algorithm/ForwardJumpEndpointScores.hpp
 ---
 

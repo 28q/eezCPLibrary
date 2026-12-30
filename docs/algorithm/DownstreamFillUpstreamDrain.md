@@ -1,5 +1,5 @@
 ---
-title: 枝下全貯水槽の充填と根方向の排水
+title: 部分木の一括設定と根へのパスの一括解除
 documentation_of: ../../daily/algorithm/DownstreamFillUpstreamDrain.hpp
 ---
 

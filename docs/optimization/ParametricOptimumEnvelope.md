@@ -1,5 +1,5 @@
 ---
-title: パラメータによって切り替わる最適解
+title: 一次費用関数の最適値の区分線形包絡と切替点
 documentation_of: ../../daily/optimization/ParametricOptimumEnvelope.hpp
 ---
 

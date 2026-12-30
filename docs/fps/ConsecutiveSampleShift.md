@@ -1,5 +1,5 @@
 ---
-title: 多項式の連続サンプルの移動
+title: 多項式の連続サンプル（評価値）の平行移動
 documentation_of: ../../daily/fps/ConsecutiveSampleShift.hpp
 ---
 

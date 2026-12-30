@@ -1,5 +1,5 @@
 ---
-title: 一文字一個の種から文字別の長方形領域を敷き詰める
+title: 異なる既存ラベルを含む軸平行長方形の敷き詰め
 documentation_of: ../../daily/algorithm/SeededAlphabetRectangles.hpp
 ---
 

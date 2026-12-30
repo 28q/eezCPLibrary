@@ -1,5 +1,5 @@
 ---
-title: 旧値札を転用する一斉割引で、再印刷費を引いた収入を最大化する
+title: 全値の共通除数による切り上げと多重集合の差の費用を含む最大総和
 documentation_of: ../../daily/algorithm/SharedDiscountRetagProfit.hpp
 ---
 

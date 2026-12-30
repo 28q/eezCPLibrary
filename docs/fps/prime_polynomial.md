@@ -1,5 +1,5 @@
 ---
-title: 素体上の多項式分解と既約性
+title: 素体上の多項式の既約判定・因数分解
 documentation_of: ../../fast/fps/PrimePolynomial.hpp
 ---
 

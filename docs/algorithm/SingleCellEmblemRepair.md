@@ -1,5 +1,5 @@
 ---
-title: 一マスだけ塗り替えて 2×2 紋章の出現を最多にする
+title: 一点変更後の 2×2 パターン一致数最大化
 documentation_of: ../../daily/algorithm/SingleCellEmblemRepair.hpp
 ---
 

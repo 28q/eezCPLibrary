@@ -1,5 +1,5 @@
 ---
-title: 利用路線マスクが共有する駅網の最短閉路
+title: 頂点ビットマスクの共通ビットを辺とするグラフの最短閉路
 documentation_of: ../../daily/algorithm/SharedRouteMaskShortestCycle.hpp
 ---
 

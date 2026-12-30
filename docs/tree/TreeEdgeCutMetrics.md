@@ -7,7 +7,7 @@ documentation_of: ../../daily/tree/TreeEdgeCutMetrics.hpp
 
 ## 問題例
 
-木状の道路網で各道路が通れない場合について、両側の地区数と、各地区側で最も遠い二地点を列挙する。
+森の各辺を単独で削除したときの両側の連結成分の頂点数、直径・端点および元の辺端点からの最遠点を求める。
 
 切断辺を通るパスの最大長は、両側の端点からの最遠距離と、その辺の長さの和です。これと両側の直径を比較することで、[Library Checker: Tree Diameter](https://judge.yosupo.jp/problem/tree_diameter) の木全体の直径も求められます。
 

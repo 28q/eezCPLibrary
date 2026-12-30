@@ -1,5 +1,5 @@
 ---
-title: 周期的な接頭辞加算と全消去で固定点収穫を最大化
+title: 周期的な接頭辞加算か固定点数の加算と全代入0を選ぶ最大得点
 documentation_of: ../../daily/algorithm/PeriodicPrefixHarvest.hpp
 ---
 

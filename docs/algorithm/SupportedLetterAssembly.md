@@ -1,5 +1,5 @@
 ---
-title: すべての下面を支えて色ブロックを積む順序
+title: 直下のラベルからの半順序制約付きラベル配置順
 documentation_of: ../../daily/algorithm/SupportedLetterAssembly.hpp
 ---
 

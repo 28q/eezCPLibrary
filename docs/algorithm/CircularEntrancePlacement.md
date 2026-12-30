@@ -1,5 +1,5 @@
 ---
-title: 円形に並ぶ厩舎で入口を選び歩行距離を最小化する
+title: 円周上の K 始点から一方向への重み付き距離和最小化
 documentation_of: ../../daily/algorithm/CircularEntrancePlacement.hpp
 ---
 

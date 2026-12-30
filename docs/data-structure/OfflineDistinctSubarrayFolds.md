@@ -1,5 +1,5 @@
 ---
-title: 区間内の部分配列 fold の種類数と k 番目
+title: 区間内の部分配列の結合演算による集約値の種類数・k番目
 documentation_of: ../../fast/data-structure/OfflineDistinctSubarrayFolds.hpp
 ---
 

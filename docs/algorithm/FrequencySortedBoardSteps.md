@@ -1,5 +1,5 @@
 ---
-title: 短い軸を増やす頻度順ペア整列で指定セルを作る
+title: 行・列の頻度順ペア置換の指定セル到達時刻
 documentation_of: ../../daily/algorithm/FrequencySortedBoardSteps.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 既任を含め、全科目を必要人数以上が担当できる最安の採用を求める
+title: 集合の多重被覆で各要素の被覆数下限を満たす最小費用
 documentation_of: ../../daily/algorithm/RedundantSubjectStaffing.hpp
 ---
 

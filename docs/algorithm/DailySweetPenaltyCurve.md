@@ -1,5 +1,5 @@
 ---
-title: 食べる日ごとに単価が増す菓子で、選ぶ個数すべての最小負担を求める
+title: 選択順の線形価格増分に対する全選択個数別の最小総費用
 documentation_of: ../../daily/algorithm/DailySweetPenaltyCurve.hpp
 ---
 

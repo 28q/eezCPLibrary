@@ -1,5 +1,5 @@
 ---
-title: 要素の一対一置換で一致する部分列
+title: 記号の一対一置換で一致する連続部分列の照合
 documentation_of: ../../daily/string/ParameterizedMatching.hpp
 ---
 

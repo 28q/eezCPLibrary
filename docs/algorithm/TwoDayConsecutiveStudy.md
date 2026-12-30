@@ -1,5 +1,5 @@
 ---
-title: 1時間・2時間・3時間…の異なる教材を二日の予算で最多数選ぶ
+title: 正整数 1,2,… の二容量への重複なし最大個数割当
 documentation_of: ../../daily/algorithm/TwoDayConsecutiveStudy.hpp
 ---
 

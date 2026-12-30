@@ -1,5 +1,5 @@
 ---
-title: 下位四分の一を除く採点で相手に追いつく追加試合数を求める
+title: 下位四分の一を除く二列の和を逆転するための要素追加数
 documentation_of: ../../daily/algorithm/RankedQuartersPursuit.hpp
 ---
 

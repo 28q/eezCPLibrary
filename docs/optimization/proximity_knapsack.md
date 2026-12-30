@@ -1,5 +1,5 @@
 ---
-title: 重さ上限付き有界ナップサック
+title: 小さい最大重さの有界ナップサック（近接性定理）
 documentation_of: ../../fast/optimization/ProximityKnapsack.hpp
 ---
 

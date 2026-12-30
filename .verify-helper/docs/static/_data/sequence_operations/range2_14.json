@@ -80,8 +80,8 @@
   {
     "id": "ordered-job-peak-partition",
     "family": "range",
-    "title": "仕事順を保ち日ごとの最大難度の合計を最小化する",
-    "problem": "仕事列を順序を保ってちょうど $D$ 個の非空な日に分割する。一日の費用がその日の仕事の最大難度であるとき、総費用を最小化する。",
+    "title": "D 区間への分割で区間最大値の総和を最小化",
+    "problem": "整数列をちょうど D 個の非空連続区間に分割する。各区間の費用をその最大値として、区間費用の総和を最小化する。",
     "result": "最小費用と任意で各日の終了位置（半開端）。分割不能なら `nullopt`。",
     "path": "daily/algorithm/OrderedJobPeakPartition.hpp",
     "aliases": [
@@ -93,7 +93,7 @@
   {
     "id": "duplicate-penalty-block-partition",
     "family": "range",
-    "title": "重複した値を全出現分数える料金で列を最小費用分割する",
+    "title": "基本費用と区間内で重複する値の全出現数の和による最小分割費用",
     "problem": "列を非空ブロックに分割する。一ブロックの費用を基本料金と、そのブロックで二回以上出現する各値の出現総数との和とし、総費用最小の分割を求める。",
     "result": "最小費用と各ブロックの半開右端。",
     "path": "daily/algorithm/DuplicatePenaltyPartition.hpp",

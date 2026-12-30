@@ -1,5 +1,5 @@
 ---
-title: 飛ばすたび後続が割増になる列の最小支払額
+title: 高々 K 項を飛ばすと以降の加算費用が増える最小取得費用
 documentation_of: ../../daily/algorithm/DeferredTrapSkippedCosts.hpp
 ---
 

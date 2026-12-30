@@ -1,5 +1,5 @@
 ---
-title: 形式的冪級数の合成・転置・逆級数
+title: 形式的冪級数の合成・冪射影・合成逆元
 documentation_of: ../../fast/fps/CompositionPlan.hpp
 ---
 

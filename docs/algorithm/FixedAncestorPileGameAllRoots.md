@@ -1,5 +1,5 @@
 ---
-title: 荷物を指定段数上の祖先へ移すゲームの根別勝敗
+title: 山の任意正個数を K 祖先へ移すゲームの全根勝敗
 documentation_of: ../../daily/algorithm/FixedAncestorPileGameAllRoots.hpp
 ---
 

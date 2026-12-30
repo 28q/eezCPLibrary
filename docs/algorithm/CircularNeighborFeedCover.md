@@ -1,9 +1,9 @@
 ---
-title: 円環で自己と次点に配る購入で全点を最安被覆
+title: 円環上の隣接2点被覆の最小費用
 documentation_of: ../../daily/algorithm/CircularNeighborFeedCover.hpp
 ---
 
-円環の位置 $i$ で購入すると自身と次の点を満たす。各購入費用が与えられたとき、全点を満たす最小費用と購入位置を求める。
+円環の位置 i ごとに区間 {i,i+1 mod N} の選択費用が与えられる。全点を覆う最小費用と選択区間を求める。
 
 ## API
 

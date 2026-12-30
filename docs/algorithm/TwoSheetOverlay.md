@@ -1,5 +1,5 @@
 ---
-title: 二枚のシートを平行移動して目標を作る
+title: 二つの二値行列の平行移動・論理和による目標行列の構成
 documentation_of: ../../daily/algorithm/TwoSheetOverlay.hpp
 ---
 

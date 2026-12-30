@@ -1,5 +1,5 @@
 ---
-title: 全ての訪問偶奇パターンへの最短駅列
+title: 全訪問回数偶奇マスクの最短歩道長
 documentation_of: ../../daily/algorithm/ShortestParityVisitProfile.hpp
 ---
 

@@ -39,7 +39,7 @@ int main() {
 
 <a id="add-lexicographic-permutation-ranks-mod-factorial"></a>
 
-## 置換の辞書順位和を法N!で返す置換
+## 順列の辞書順位の和 mod N! に対応する順列
 
 同じ長さの置換P,Qの0始まり辞書順順位を足し、法N!で剰余を取った順位の置換を求める。
 

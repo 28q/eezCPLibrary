@@ -1,5 +1,5 @@
 ---
-title: 拠点とその隣によってカバーされる駅数の分布
+title: 選択頂点と隣接頂点による木の支配領域サイズ分布
 documentation_of: ../../daily/algorithm/TreeServiceNeighborhoodDistribution.hpp
 ---
 

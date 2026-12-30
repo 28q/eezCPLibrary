@@ -15,7 +15,7 @@
   {
     "id": "bag-third-color-ball-conversions",
     "family": "multiset",
-    "title": "異色二球を第三色二球に変え、色ごとの単色化最短回数を求める",
+    "title": "三成分の異なる二成分を 1 減らし第三成分を 2 増やす単一成分化",
     "problem": "三色の球の個数が与えられる。一手で異なる二色から一球ずつ取り、残り一色の球二個に変える。",
     "result": "各色を最終色にする最短手数を返し、不可能な色は解なしとする",
     "path": "daily/algorithm/ThirdColorBallConversions.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-modular-draft-equality-game",
     "family": "multiset",
-    "title": "交互に数を取るドラフトで後手が両者の合計を法Mで一致させられるか判定する",
+    "title": "整数の交互選択ゲームで二者の部分和を法 M で一致させる勝敗判定",
     "problem": "偶数枚の公開整数カードを先手と後手が一枚ずつ交互に選んで取り切る。両者の合計の剰余が等しいと後手の勝ち、それ以外は先手の勝ち。",
     "result": "最善手どうしで後手が勝てるかを返す",
     "path": "daily/algorithm/ModularDraftEqualityGame.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-editable-endpoint-quorum",
     "family": "multiset",
-    "title": "自由に動かせる左右端の間に指定人数を収める最少単位変更費を求める",
+    "title": "区間端点と点の単位移動による M 点以上の包含の最小費用",
     "problem": "二つの初期端点 $L,R$ と、参加者ごとの整数位置がある。どの参加者・端点も一回で左右に1動かせる。少なくとも $M$ 人の位置を最終の閉区間内に収めたい。",
     "result": "最少変更費と、参加者を動かさずにそれを達成する実現端点を返す",
     "path": "daily/algorithm/EditableEndpointQuorum.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-compulsory-card-flip-draft",
     "family": "multiset",
-    "title": "一枚反転してから他方が任意の一枚を得る公開カードゲームの最適得点を求める",
+    "title": "整数対の成分交換と一要素選択を交互に行う零和ゲーム",
     "problem": "各カードは両面に整数を持ち、すべて指定の面から始まる。最小化側が残る一枚を必ず裏返し、最大化側が任意の一枚を取り、現在の表の整数を得る。全カードで繰り返す。",
     "result": "双方最善での最大化側の合計得点を返す",
     "path": "daily/algorithm/CompulsoryCardFlipDraft.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-movable-ballot-lead-traces",
     "family": "multiset",
-    "title": "一票だけを好きな位置に挿せる開票で、途中優勢の発表列の種類数を求める",
+    "title": "一要素挿入で生じる接頭辞和の符号列の種類数",
     "problem": "A票・B票が固定順に並び、もう一枚だけ自由な位置に挿入できる。開票ごとにA優勢、B優勢、同点のどれかを発表する。",
     "result": "挿入位置をすべて変えたときの相異なる発表列の数を返す",
     "path": "daily/algorithm/MovableBallotLeadTraces.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-four-balanced-named-teams",
     "family": "multiset",
-    "title": "四つの名前付き非空チームに分け、二組それぞれの戦力を一致させる割当数を求める",
+    "title": "四つの区別する非空グループへのペア組和一致の分割数",
     "problem": "各人は正の整数戦力を持つ。全員を四つの区別する非空チームに配り、AとBの戦力合計、CとDの戦力合計をそれぞれ等しくする。",
     "result": "条件を満たす割当数を指定法で返す",
     "path": "daily/algorithm/FourBalancedNamedTeams.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-diminishing-attraction-harvest",
     "family": "multiset",
-    "title": "選んだ在庫の価値が一つ減る手を予算回数だけ行い最大評価を得る",
+    "title": "選んだ要素の値を加点してから 1 減らす K 回以下の最大総和",
     "problem": "各種類の現在価値は非負整数。一手で任意の正価値の種類を選び、現在価値を得てその種類の価値を1減らす。手数は高々 $K$ とする。",
     "result": "最大獲得額と、元の各種類に使った手数を返す",
     "path": "daily/algorithm/DiminishingAttractionHarvest.hpp",

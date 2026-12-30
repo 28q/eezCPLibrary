@@ -1,5 +1,5 @@
 ---
-title: run・文字の隣接制約と辞書順編集
+title: 同字連続長・隣接文字制約と辞書順編集
 documentation_of: ../../daily/string/LocalAlphabetRepairs.hpp
 ---
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/LocalAlphabetRepairs.hpp
 
 <a id="text-shortest-two-end-quota"></a>
 
-## 必要な各文字を両端から回収
+## 各文字の必要個数を満たす最小接頭辞・接尾辞取得数
 
 列と必要な文字の多重集合に対し、左右の端から最少何文字を取れば必要個数を満たすか求める。
 
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/LocalAlphabetRepairs.hpp
 
 <a id="text-directional-transition-fill"></a>
 
-## 隣接遷移の料金で穴を埋める
+## 隣接文字の遷移費用の総和を最小化するワイルドカード補完
 
 C・J・? からなる列と向き別の料金に対し、全ての穴を埋める最小遷移費用を求める。
 
@@ -47,7 +47,7 @@ C・J・? からなる列と向き別の料金に対し、全ての穴を埋め�
 
 <a id="text-neighbor-letter-caption"></a>
 
-## 各runが3文字以上になる最小コスト置換
+## 各極大同字連続区間を長さ3以上にする最小文字シフト費用
 
 英小文字列に対し、アルファベットで隣の文字へ置換し、同じ文字の連続部分を全て長さ3以上にする。
 

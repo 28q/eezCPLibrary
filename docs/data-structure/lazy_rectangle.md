@@ -1,5 +1,5 @@
 ---
-title: 長方形一括更新つき点集合
+title: 二次元点集合の長方形一括更新・長方形集約
 documentation_of: ../../fast/data-structure/LazyRectangle.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 全ての容器に一個ずつ中身を入れ、あふれない割当で最低充填率を最大化する
+title: 上限を超えない一対一割当で最小比率を最大化
 documentation_of: ../../daily/algorithm/BottleneckNoOverflowFill.hpp
 ---
 

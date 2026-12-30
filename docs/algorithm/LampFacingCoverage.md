@@ -1,5 +1,5 @@
 ---
-title: 最大8灯の直線照明の向きを選び暗いセルを最小にする
+title: 方向選択付き最大8始点の障害物付き可視領域最大化
 documentation_of: ../../daily/algorithm/LampFacingCoverage.hpp
 ---
 

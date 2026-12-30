@@ -1,5 +1,5 @@
 ---
-title: 中継石を2度使わず往復するときの最大跳躍を最小化する
+title: 一次元点の重複訪問禁止往復における最大跳躍距離最小化
 documentation_of: ../../daily/algorithm/RoundTripFrogStones.hpp
 ---
 

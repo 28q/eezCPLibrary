@@ -1,5 +1,5 @@
 ---
-title: 横切る複数車線の移動区間で観測線の最前列に出る車両
+title: 一次元運動する単位区間の観測線上の最優先出現集合
 documentation_of: ../../daily/algorithm/MovingLaneFrontlineObservation.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 二駅間で避けようのない道路の最大本数
+title: 二頂点間の全経路の必須辺数の最大値
 documentation_of: ../../daily/algorithm/MostUnavoidableRoadsBetweenStations.hpp
 ---
 

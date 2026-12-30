@@ -1,5 +1,5 @@
 ---
-title: 選べるレジ数を制限して指定個数の精算が終わる最初の時刻を求める
+title: 処理器の選択数上限付き周期処理の最短完了時間
 documentation_of: ../../daily/algorithm/CappedCheckoutLanes.hpp
 ---
 

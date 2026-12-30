@@ -1,5 +1,5 @@
 ---
-title: 障害のない全セルを一度ずつ通って終点に着く歩行数
+title: 障害物付き格子の端点指定ハミルトン路の個数
 documentation_of: ../../daily/algorithm/VisitEveryFloorPath.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 静的区間の重み付き転倒和
+title: 静的区間の重み付き転倒数
 documentation_of: ../../fast/data-structure/InversionTable.hpp
 ---
 

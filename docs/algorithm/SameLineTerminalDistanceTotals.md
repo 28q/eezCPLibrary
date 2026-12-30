@@ -1,5 +1,5 @@
 ---
-title: 同一路線グループの駅対距離を色ごとに合計
+title: 同値ラベルの木頂点対距離和の全ラベル集計
 documentation_of: ../../daily/algorithm/SameLineTerminalDistanceTotals.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 全ての指定旅程を同時に実現する道路の一方通行化
+title: 指定全有向到達要求を満たす無向グラフ向き付け
 documentation_of: ../../daily/algorithm/SimultaneousDirectedTripDemands.hpp
 ---
 

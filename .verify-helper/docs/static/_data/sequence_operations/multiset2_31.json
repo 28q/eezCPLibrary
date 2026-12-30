@@ -2,7 +2,7 @@
   {
     "id": "bag-review-limited-store-price",
     "family": "multiset",
-    "title": "悪い評価が上限を超えない共通価格で売上を最大化する",
+    "title": "閾値別の購入数と負評価数の制約下での価格×個数最大化",
     "problem": "各客には好意的に買う上限 $a$ と購入自体の上限 $b$ がある。価格が $a$ より大きく $b$ 以下なら、買うが悪い評価を一件残す。",
     "result": "悪い評価の上限を守る最大売上と価格、購入人数、悪い評価数を返す",
     "path": "daily/algorithm/ReviewLimitedStorePrice.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-adversarial-free-item-resale",
     "family": "multiset",
-    "title": "買い手が指定個数を無料で取れる再販売で、仕入れ側の保証利益を最大化する",
+    "title": "指定個数の無料取得による最悪値を考慮した最大保証利益",
     "problem": "品ごとに仕入れ値と再販売値がある。仕入れる部分集合を選ぶと、買い手はそこから最大 $K$ 個を無料にし、残りを再販売値で引き取る。",
     "result": "最悪の無料選択に対する最大利益と、仕入品・その一つの最悪無料集合を返す",
     "path": "daily/algorithm/AdversarialFreeItemResale.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-greedy-jewel-stall-prices",
     "family": "multiset",
-    "title": "各店で買えるだけ買う人の総購入数を、二店以内の価格設定で指定する",
+    "title": "二つ以下の固定単価を選び貪欲購入の総数を指定値にする構成",
     "problem": "予算 $N$ の客は、各店でその価格の品を買えるだけ買い、残金を持って次に進む。各店は正の整数価格で在庫無制限。",
     "result": "最終購入数を $K$ にする価格列を二店以内で返す。どんな店数でも不可能なら解なし",
     "path": "daily/algorithm/GreedyJewelStallPrices.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-budget-round-robin-placement",
     "family": "multiset",
-    "title": "相手間の勝敗は番号順で決まる総当たり戦で、練習予算内の最高順位を求める",
+    "title": "比較勝敗を予算内で変更した総当たり順位の最小化",
     "problem": "番号が大きい相手は小さい相手に必ず勝つ。自分は相手ごとの費用を払えばその試合に勝ち、払わなければ負ける。順位は勝数が自分より多い人数+1。",
     "result": "予算で達成できる最良順位と、勝つ相手の添字を返す",
     "path": "daily/algorithm/BudgetRoundRobinPlacement.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-captain-boosted-teams",
     "family": "multiset",
-    "title": "班長の能力を全員が使える試合で、しきい値を厳密に超える班の最大数を求める",
+    "title": "サイズと最大値の積が閾値を厳密に超えるグループ数最大化",
     "problem": "各人の能力があり、一班の得点は人数と班内の最大能力の積になる。互いに素な任意の班を作り、余った人は参加しなくてよい。",
     "result": "得点がしきい値を超える最多の班とそのメンバーを返す",
     "path": "daily/algorithm/CaptainBoostedTeams.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-three-power-weight-divisions",
     "family": "multiset",
-    "title": "同じ重さを分けずに三階級へ分け、全階級の人数を二冪にする追加人数を最小化する",
+    "title": "同一値を分割しない三群分割で各サイズを二冪にする追加数最小化",
     "problem": "重さで整列した参加者を二つの境界で三階級に分ける。同じ重さの人は同じ階級に入り、空の階級も許す。各階級に新しい人を補充し、最終人数を正の二冪にする。",
     "result": "最少追加人数と各階級の元人数・追加人数を返す",
     "path": "daily/algorithm/ThreePowerWeightDivisions.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-sparse-forbidden-course-menu",
     "family": "multiset",
-    "title": "隣の品と相容れない組が疎なコースから、全段一品ずつの最安メニューを選ぶ",
+    "title": "隣接する段の禁止添字対付き最小総和選択",
     "problem": "各段に料理候補と料金があり、隣接する二段の間だけに禁止組が列挙される。各段から一つずつ選ぶ。",
     "result": "禁止組を避ける最小総額と段ごとの選択添字を返す。無理なら解なし",
     "path": "daily/algorithm/SparseForbiddenCourseMenu.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-three-color-squared-dispersion",
     "family": "multiset",
-    "title": "三色から一個ずつ選び、三対の差の二乗の総和を最小化する",
+    "title": "三集合から一値ずつ選び三対の差の二乗和を最小化",
     "problem": "値を持つ品が三色に分かれている。各色から一個ずつ選んだ値を $x,y,z$ とする。",
     "result": "$(x-y)^2+(y-z)^2+(z-x)^2$ の最小値と選んだ品の三添字を返す。空の色があれば解なし",
     "path": "daily/algorithm/ThreeColorSquaredDispersion.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-streaming-complete-kits",
     "family": "multiset",
-    "title": "必要数が種類ごとに決まったキットを、入荷のたびに完成させる",
+    "title": "動的ラベル頻度から必要頻度ベクトルのコピーを最大抽出",
     "problem": "各種類の必要個数と、一点ずつ入荷する種類列が与えられる。全部の種類がそろうと即座に一組を作り、使わなかった在庫を繰り越す。",
     "result": "各入荷直後までに完成したキットの累積個数を返す",
     "path": "daily/algorithm/StreamingCompleteKits.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-geometric-thematic-contests",
     "family": "multiset",
-    "title": "別々の分野を使い、一定倍率で増える日別出題数の総和を最大化する",
+    "title": "異なるラベルの容量に収まる等比数列の総和最大化",
     "problem": "各分野の問題在庫が与えられる。各開催日は一つの異なる分野だけを使い、翌日の出題数は前日の正確に $g$ 倍。初日の問題数と日数を選べる。",
     "result": "使える最多問題数と、日順の分野・使用個数を返す",
     "path": "daily/algorithm/GeometricThematicContests.hpp",

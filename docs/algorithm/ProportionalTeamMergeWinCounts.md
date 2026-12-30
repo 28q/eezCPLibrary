@@ -1,5 +1,5 @@
 ---
-title: 人数比例の勝率で合併を繰り返す各選手の期待勝数
+title: サイズ比例の勝率の成分併合における各要素の期待勝数
 documentation_of: ../../daily/algorithm/ProportionalTeamMergeWinCounts.hpp
 ---
 

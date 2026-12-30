@@ -1,5 +1,5 @@
 ---
-title: 値を切り詰める全上限について目標部分集合和を判定する
+title: 全上限 x に対する min(A[i],x) の部分集合和判定
 documentation_of: ../../daily/algorithm/CappedSubsetTargetProfile.hpp
 ---
 

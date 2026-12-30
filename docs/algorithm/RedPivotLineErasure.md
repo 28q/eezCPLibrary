@@ -1,5 +1,5 @@
 ---
-title: 赤い支点だけを選ぶ行・列の白塗りで最大面積を作る
+title: 残存指定ラベルのセルを使った行・列全体削除による最大削除面積
 documentation_of: ../../daily/algorithm/RedPivotLineErasure.hpp
 ---
 

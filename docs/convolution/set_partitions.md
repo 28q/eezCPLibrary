@@ -1,5 +1,5 @@
 ---
-title: 集合べき級数と集合分割
+title: 集合冪級数の指数・対数・合成と集合分割
 documentation_of: ../../fast/convolution/SetPartitions.hpp
 ---
 

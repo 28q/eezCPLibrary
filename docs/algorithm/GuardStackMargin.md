@@ -1,5 +1,5 @@
 ---
-title: 高さと耐荷重を持つ荷を安全余裕最大で積む
+title: 高さ下限・累積重み制約付きスタック順序の余裕最大化
 documentation_of: ../../daily/algorithm/GuardStackMargin.hpp
 ---
 

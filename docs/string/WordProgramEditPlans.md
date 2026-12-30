@@ -1,5 +1,5 @@
 ---
-title: 連結で生じる部分語・スタック編集・辞書順の構成
+title: 連結による部分文字列・スタック編集・辞書順構成
 documentation_of: ../../daily/string/WordProgramEditPlans.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/WordProgramEditPlans.hpp
 
 <a id="text-factor-universality-after-word-concatenations"></a>
 
-## 既存の二進語を連結するたび全パターンが出る最大長を求める
+## 文字列連結更新ごとの全長 k 二値部分文字列が現れる最大 k
 
 初期二進語と、以前の二語を連結して追加する操作列に対し、各新語に長さ $k$ の全二進語が連続部分文字列として現れる最大 $k$ を求める。
 
@@ -17,9 +17,9 @@ documentation_of: ../../daily/string/WordProgramEditPlans.hpp
 
 <a id="text-skip-minimum-keys-for-stack-output"></a>
 
-## バックスペース付き入力の一部を飛ばして表示を一致させる
+## 文字追加・末尾削除の操作列を一部省略する最小文字列変換費用
 
-英小文字キーと末尾消去キーからなる列に対し、空表示で消去することなく、目標語を表示するため無視すべきキーの最少個数を求める。
+文字追加と末尾削除の操作列が与えられる。空列での削除は禁止とし、操作の一部を省略して目標文字列を得るときの最少省略数を求める。
 
 - **API:** `minimum_skipped_keys_for_stack_output(keys,target)`。ピリオドが末尾1字の消去を表す。
 - **根拠:** 最後まで残る字の間を独立に考えると、その中で保持できる最多の相殺文字対は通常のスタック対応で作れる。未対応字は対応対の内側には残らず、保持位置は元から連続する正しい相殺ブロックに分かれる。従ってDPで1キーを捨てる、目標字を保持する、入力字と対応消去までの区間を丸ごと使う、の3遷移で足りる。
@@ -57,9 +57,9 @@ documentation_of: ../../daily/string/WordProgramEditPlans.hpp
 
 <a id="text-arrange-ones-to-maximize-covered-factors"></a>
 
-## 1の在庫を配置して1を含む部分区間を最多にする
+## 1の個数を指定した二値列で1を含む区間数の最大化
 
-長さ $N$ と1の個数 $m$ に対し二進語を自由に作るとき、少なくとも一つ1を含む非空連続部分区間の最大個数を求める。
+長さ N と1の個数 m を指定した二値列において、1を少なくとも一つ含む非空連続区間数を最大化する。
 
 - **API:** `count_maximum_windows_containing_one(n,m); maximize_windows_containing_one(n,m)`。在庫が長さを超えれば不可能、最大個数がuint64を超えれば例外。
 - **根拠:** 除外するのは全0区間だけ。0の隙間長 $g$ の寄与 $g(g+1)/2$ は凸なので、長い隙間から短い隙間へ1個移して差を高々1にすると損失が最少。切れ目を長さ $g+1$ の群に分けると、異なる群から切れ目を1つずつ選ぶ組数を非負項だけで計算できる。

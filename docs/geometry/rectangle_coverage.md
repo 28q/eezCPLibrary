@@ -1,5 +1,5 @@
 ---
-title: 長方形の被覆深さ別面積と周長
+title: 軸平行長方形の被覆個数別の面積・周長
 documentation_of: ../../fast/geometry/RectangleCoverage.hpp
 ---
 

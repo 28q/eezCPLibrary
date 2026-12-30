@@ -2,7 +2,7 @@
   {
     "id": "fertile-pyramid-inventory",
     "family": "grid",
-    "title": "上下両向きの中身が埋まった三角畑を数える",
+    "title": "二値1セルのみからなる上下向き二等辺三角形の個数",
     "problem": "二値盤の1だけでできる高さ2以上の二等辺三角形を数える。頂点から1段進むごとに、連続する底辺の幅は2マス増える。上向きと下向きを区別する。",
     "result": "頂点が上の個数と、頂点が下の個数。",
     "path": "daily/algorithm/FertilePyramidInventory.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "overlay-island-containment",
     "family": "grid",
-    "title": "二枚の地図で陸地成分が丸ごと載っているかを調べる",
+    "title": "二つの二値盤間の四連結成分包含判定",
     "problem": "同じ形の二値地図を重ねる。二枚目の各四連結な島について、一枚目の一つの島に完全に含まれるかと、対応する陸地の個数を求める。",
     "result": "二枚目の成分ごとの代表セル・面積・重なる面積。面積と重なりが等しければ包含。",
     "path": "daily/algorithm/OverlayIslandContainment.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "cat-mouse-food-race",
     "family": "grid",
-    "title": "壁迷路のネコとネズミで期限内の餌到達を強制できるか判定する",
+    "title": "直進距離上限付き格子上の追跡到達ゲーム",
     "problem": "ネズミとネコが交互に、壁を越えずに縦横一直線へそれぞれの上限まで移動する。停止も可。ネコに捕まるかネコが先に餌へ着けば敗北。ネズミ先手で、相手のどの応手に対しても餌に着ける最少の総手数を求める。",
     "result": "強制できる最少総手数。永久に逃げるだけの場合も −1。",
     "path": "daily/algorithm/CatMouseFoodRace.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "tethered-balloon-ceiling",
     "family": "grid",
-    "title": "地面の複数の綱でつながれた気球の最大高度と水平位置を求める",
+    "title": "複数の三次元球の共通部分における高さの最大値",
     "problem": "平面上の固定点と綱の長さに対し、どの固定点からの三次元距離も綱の長さ以下となる気球の最大高度とその水平位置を求める。",
     "result": "最適な位置と高度。地面でさえ実現できなければnullopt。",
     "path": "daily/algorithm/TetheredBalloonCeiling.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "straight-archipelago-spanning",
     "family": "grid",
-    "title": "全ての島を長さ二以上の直線橋で最小総距離に結ぶ",
+    "title": "四連結成分間の長さ2以上の直線辺による最小全域木",
     "problem": "陸の四連結成分を島とする。橋は同じ行か列の二島間の海だけをまっすぐ通り、少なくとも2マスの海を渡る。交差地点で乗り換えない条件で全島を結ぶ橋の最少総長と実際の橋を求める。",
     "result": "最少総長と陸側両端の列。連結不能なら nullopt。",
     "path": "daily/algorithm/StraightArchipelagoSpanning.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "city-store-subset-median",
     "family": "grid",
-    "title": "残す店舗を選び全住宅から最寄り店までの距離和を最小化する",
+    "title": "K 点選択による最近傍マンハッタン距離総和最小化",
     "problem": "住宅と店舗候補の格子座標、残す店舗数 K に対し、各住宅から最寄りの選択店舗までのマンハッタン距離の総和を最小化する。",
     "result": "最小距離和と、選んだ店舗の入力番号。",
     "path": "daily/algorithm/CityStoreSubsetMedian.hpp",

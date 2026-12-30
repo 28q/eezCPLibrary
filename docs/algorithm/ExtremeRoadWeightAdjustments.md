@@ -1,5 +1,5 @@
 ---
-title: 旅程の最重辺を無料・最軽辺を倍額にして最安値を求める
+title: 全辺重み和−最大辺重み＋最小辺重みの最小歩道費用
 documentation_of: ../../daily/algorithm/ExtremeRoadWeightAdjustments.hpp
 ---
 

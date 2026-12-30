@@ -2,8 +2,8 @@
   {
     "id": "rightward-trigger-survivor-counts",
     "family": "range",
-    "title": "右向き起動連鎖が残せる配置の個数",
-    "problem": "異なる座標に置かれた装置について、起動した装置は自身の右の半開区間にある装置も再帰的に起動して消える。任意個の起動後に残る装置集合の種類数を求める。",
+    "title": "右向き半開区間への再帰削除後の相異なる残存点集合数",
+    "problem": "相異なる座標を持つ各点に右向きの半開区間を対応させる。一点を削除すると、その区間内の点も再帰的に削除される。任意個の起点を削除した後の相異なる残存点集合数を求める。",
     "result": "法 $M$ での種類数と、座標順に各単独起動が消す区間の右端（半開）を返す。",
     "path": "daily/algorithm/RightwardTriggerSurvivorCounts.hpp",
     "aliases": [
@@ -67,8 +67,8 @@
   {
     "id": "two-quota-sensor-cover",
     "family": "range",
-    "title": "二種の有限センサーで独立な区間を覆う最少費用",
-    "problem": "覆うべき区間長の列と、長さ・単価・総在庫の決まった二種のセンサーが与えられる。区間をまたぐ流用を許さず、すべてを覆う最少費用を求める。",
+    "title": "各区間長を二種の長さの有限個数で覆う最小費用",
+    "problem": "区間長の列と、2種類それぞれの長さ・単価・使用個数上限が与えられる。各個体を1区間だけに割り当て、全ての区間を覆う最小費用を求める。",
     "result": "最少費用と各種の使用数を返す。不可能なら nullopt。区間内の超過被覆は許す。",
     "path": "daily/algorithm/TwoQuotaSensorCover.hpp",
     "aliases": [
@@ -93,8 +93,8 @@
   {
     "id": "rated-interval-increment-batch",
     "family": "range",
-    "title": "現在値が指定帯域に入ると昇格する更新の一括適用",
-    "problem": "複数人の初期値と閉区間列が与えられる。各区間を順に処理し、現在値が区間内にある全員を 1 増やした後の最終値を元の人順で求める。",
+    "title": "値が指定区間内の要素すべてへの +1 の一括更新",
+    "problem": "整数列と指定閉区間の列が与えられる。各閉区間を順に処理し、その時点の値が区間内にある要素をすべて1増やす。最終列を元の添字順で求める。",
     "result": "最終値の列を int64_t で返す。等しい初期値の人も元の順番に戻る。",
     "path": "daily/algorithm/RatedIntervalIncrementBatch.hpp",
     "aliases": [

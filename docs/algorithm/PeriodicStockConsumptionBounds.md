@@ -1,5 +1,5 @@
 ---
-title: 定期的な在庫観測から自由消費と一定速度消費の最低量を計算する
+title: 非負補充付き離散観測から消費総量の下限を求める
 documentation_of: ../../daily/algorithm/PeriodicStockConsumptionBounds.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一つの起点の連だけを塗って全体を同色にする
+title: 指定点を含む極大同値区間の一括代入による等値化
 documentation_of: ../../daily/algorithm/GrowingComponentFloodPaint.hpp
 ---
 

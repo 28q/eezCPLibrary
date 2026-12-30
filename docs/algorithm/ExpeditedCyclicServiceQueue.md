@@ -1,5 +1,5 @@
 ---
-title: 長大な循環待ち行列で、急ぎ客を先頭へ移しながら応対順を返す
+title: 巨大な循環キューの先頭取り出し・任意要素の先頭移動
 documentation_of: ../../daily/algorithm/ExpeditedCyclicServiceQueue.hpp
 ---
 

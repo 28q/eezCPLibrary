@@ -1,9 +1,9 @@
 ---
-title: 面ごとの連続上限を満たす出目列を数える
+title: 各記号の最大連続出現回数制約を満たす列数
 documentation_of: ../../daily/algorithm/FaceRunCappedRollCounts.hpp
 ---
 
-各面 $j$ に連続して現れてよい最大回数 $R_j$ が与えられる。長さ $N$ の出目列の数と、最後の面別の内訳を求める。
+各記号 j に最大連続出現長 R[j] が与えられる。長さ N の列で全制約を満たす総数と末尾記号別内訳を求める。
 
 ## API
 

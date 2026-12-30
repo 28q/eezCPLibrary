@@ -1,5 +1,5 @@
 ---
-title: 二チームの総得点を試合に配り、同点試合を最少にする
+title: 二つの指定総和を整数対に分割して成分一致数を最小化
 documentation_of: ../../daily/algorithm/AggregateScorelineAllocation.hpp
 ---
 

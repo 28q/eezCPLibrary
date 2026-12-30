@@ -1,5 +1,5 @@
 ---
-title: 接頭辞を予算内で買って得る加算列を辞書順最大にする
+title: 費用付き接頭辞加算の予算内での辞書順最大列
 documentation_of: ../../daily/algorithm/LexicographicPrefixPurchase.hpp
 ---
 

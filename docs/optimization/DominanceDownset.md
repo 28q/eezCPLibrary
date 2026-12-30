@@ -1,5 +1,5 @@
 ---
-title: 重み付き点の南西閉包を最大化する
+title: 二次元座標の半順序における最大重み下方閉集合
 documentation_of: ../../fast/optimization/DominanceDownset.hpp
 ---
 

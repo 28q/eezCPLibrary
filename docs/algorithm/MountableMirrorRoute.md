@@ -1,5 +1,5 @@
 ---
-title: 設置可能な場所だけに鏡を置いて二点を結ぶ
+title: 限定セルでのみ 90 度方向転換できる最少転換数の格子経路
 documentation_of: ../../daily/algorithm/MountableMirrorRoute.hpp
 ---
 

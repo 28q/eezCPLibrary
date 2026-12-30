@@ -1,5 +1,5 @@
 ---
-title: 無色の品をどちらにしてもよい 2 色の定数個選択
+title: 任意ラベルとして扱える要素付きの二種類指定個数選択
 documentation_of: ../../daily/algorithm/WildcardTwoQuotas.hpp
 ---
 

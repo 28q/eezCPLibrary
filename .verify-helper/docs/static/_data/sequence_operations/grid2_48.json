@@ -28,7 +28,7 @@
   {
     "id": "nested-circular-orbits",
     "family": "grid",
-    "title": "入れ子の円軌道を持つ全ての天体の位置を時刻ごとに求める",
+    "title": "入れ子の円運動における各点の位置の時刻クエリ",
     "problem": "親の中心を回る子、その子を回る孫、という円軌道の列を与える。時刻0に各半径が正のx方向を向くとき、指定時刻で各天体の絶対座標を求める。",
     "result": "中心から各天体までの座標列。距離は絶対値。",
     "path": "daily/algorithm/NestedCircularOrbits.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "colored-shape-overprint",
     "family": "grid",
-    "title": "円と正方形の混色印刷から指定点のRGBを求める",
+    "title": "円・正方形の重複被覆における点の色成分平均",
     "problem": "整数座標の着色円・軸平行正方形を重ねる。いずれかの輪郭上は黒、被覆されなければ白、他は内部図形のRGB成分の平均を四捨五入した色を返す。",
     "result": "照会点のRGB。面積零の図形にも輪郭がある。",
     "path": "daily/algorithm/ColoredShapeOverprint.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "congruent-square-sheet-choice",
     "family": "grid",
-    "title": "同じ大きさの正方形を指定枚数切り出せる最良の原紙を選ぶ",
+    "title": "候補長方形から K 個の同サイズ軸平行正方形を切り出す最大辺長",
     "problem": "候補の長方形原紙から1枚を選び、同じ向きで辺が紙に平行な正方形をK個、重ならずに切り出す。達成可能な最大辺長が最大の原紙と行列配置を求める。",
     "result": "原紙の0始まり番号、行・列数、辺長の分数。",
     "path": "daily/algorithm/CongruentSquareSheetChoice.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "filled-polygon-ink-groups",
     "family": "grid",
-    "title": "塗りつぶした多角形が作る連結なインク領域を分類する",
+    "title": "接触・交差・包含する閉多角形の連結成分",
     "problem": "閉じた単純多角形を全て塗りつぶす。頂点接触・辺共有・包含も接続とみなし、各図形が属する黒い連結領域の番号を求める。",
     "result": "多角形ごとの連結ラベルと領域数。",
     "path": "daily/algorithm/FilledPolygonInkGroups.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "overlapping-square-carpets",
     "family": "grid",
-    "title": "傷セルだけを重なり可の正方形で覆う最少枚数と配置を求める",
+    "title": "二値1セルのみを覆う重複可正方形の最少個数",
     "problem": "二値床の1セル全てを覆い、0セルを一度も覆わないよう、軸平行な整数正方形のカーペットを置く。サイズ自由・重複被覆可の最小枚数と一例を求める。",
     "result": "正方形の左上と辺長からなる最小被覆。",
     "path": "daily/algorithm/OverlappingSquareCarpets.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "offset-memory-pair-layouts",
     "family": "grid",
-    "title": "指定相対位置を満たす神経衰弱のペア配置数を求める",
+    "title": "許可変位を持つ格子点対の完全マッチング数",
     "problem": "長方形盤に同じ札の組を並べる。各組の2マスの差が許可された変位またはその逆であるとき、札名の付け替えを同一視した全マスのペア分割数を求める。",
     "result": "無名ペア配置の正確な個数。",
     "path": "daily/algorithm/OffsetMemoryPairLayouts.hpp",

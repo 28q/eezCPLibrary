@@ -1,5 +1,5 @@
 ---
-title: 単独と二人同時の加算を使い最小費用で全値をそろえる
+title: 一要素・二要素同時加算で全値を一致させる最小費用
 documentation_of: ../../daily/algorithm/PairedOrSingleIncrements.hpp
 ---
 

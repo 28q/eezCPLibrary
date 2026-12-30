@@ -1,5 +1,5 @@
 ---
-title: 2048 の一方向スワイプを厳密に再現する
+title: 二値冪値の列圧縮・等値併合による行列一方向更新（2048）
 documentation_of: ../../daily/algorithm/Tile2048Swipe.hpp
 ---
 

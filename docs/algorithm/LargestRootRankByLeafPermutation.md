@@ -1,5 +1,5 @@
 ---
-title: 各分岐で最大または最小を取る木の根値を最大にする葉順位
+title: 各内部頂点の min/max 演算付き木の葉への順列割当による根値最大化
 documentation_of: ../../daily/algorithm/LargestRootRankByLeafPermutation.hpp
 ---
 

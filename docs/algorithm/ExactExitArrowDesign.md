@@ -1,5 +1,5 @@
 ---
-title: ちょうどK個の出発マスが盤外に抜ける矢印盤を作る
+title: 盤外への有向遷移を持つ頂点数を指定した機能グラフ構成
 documentation_of: ../../daily/algorithm/ExactExitArrowDesign.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 語の範囲編集・段階的回文・辞書順整列
+title: 文字列の区間編集・回文・辞書順整列
 documentation_of: ../../daily/string/EditableWordSchedules.hpp
 ---
 
@@ -17,9 +17,9 @@ documentation_of: ../../daily/string/EditableWordSchedules.hpp
 
 <a id="text-permute-inventory-pattern-occurrences"></a>
 
-## 文字袋を並べ替えて固定パターンの連続出現数を最大化する
+## 文字の多重集合から固定パターンの非交差出現数を最大化
 
-文字の多重集合と非空パターンに対し、全文字を並べ替えてパターンの部分文字列としての出現数を最大化する。
+文字の多重集合と固定パターンが与えられる。全文字を並べ替え、互いに重ならない固定パターンの出現数を最大化する。
 
 - **API:** `arrange_for_most_substring_occurrences(bag,pattern)`。重なっている出現も全て数える。
 - **根拠:** 最初の1個を置き、次からは最長の真の境界を重ねた末尾だけを足す。他の重ね方や離れた配置では少なくともこの末尾と同じ文字在庫が必要なので、最短の継ぎ足しの反復が最適。
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/EditableWordSchedules.hpp
 
 <a id="text-erase-one-interval-to-monochrome"></a>
 
-## 一区間を消して残りが単色になる切り方を数える
+## 残りが同一文字だけとなる区間削除方法数
 
 語に対し、空でない連続区間を一度削除して、残りを空または単一種類の文字だけにできる区間数を求める。
 
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/EditableWordSchedules.hpp
 
 <a id="text-erase-live-interval-literal"></a>
 
-## 削除後の現在位置で区間指定し特定文字だけ消す
+## 現在位置での区間内指定文字削除クエリ
 
 語と順序付き編集列に対し、各回の現存語の指定区間にある指定文字を全て消し、最後の語を求める。
 
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/EditableWordSchedules.hpp
 
 <a id="text-palindromic-recursive-degree-histogram"></a>
 
-## 半分も再帰的に回文となる次数ごとに部分語数を集計する
+## 再帰的な半分の回文性の次数別部分文字列数
 
 語に対し、各次数について、その次数以上の回文部分文字列の出現数を求める。非回文は0次、非空回文は左半分の次数に1を足す。
 

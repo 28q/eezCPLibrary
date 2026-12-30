@@ -62,7 +62,7 @@
   {
     "id": "text-balanced-trim-zero-inside-one-outside",
     "family": "text",
-    "title": "内側の0と外側の1の多い方を最少にする切り出し",
+    "title": "残す区間の0の個数と外側の1の個数の最大値の最小化",
     "problem": "二進列に対し、前後を捨てて1区間を残し、残す0の数と捨てる1の数の最大を最小にする。",
     "result": "最少費用と最適区間の一例",
     "path": "daily/string/WordRepairsAndWeights.hpp",
@@ -77,7 +77,7 @@
   {
     "id": "text-lex-smallest-equal-hamming",
     "family": "text",
-    "title": "二語から等距離の最小二進語を求める",
+    "title": "二つの二値列へのハミング距離が等しい辞書順最小列",
     "problem": "同じ長さの二進列2本に対し、双方へのハミング距離が等しくなる二進列の辞書順最小値を求める。",
     "result": "最小列、または不可能",
     "path": "daily/string/WordRepairsAndWeights.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "text-costed-kept-literal-copies",
     "family": "text",
-    "title": "指定語を最多回出しつつ途中で消す文字の費用を最小化",
+    "title": "削除による目標部分文字列の非交差出現数最大化と最小削除費用",
     "problem": "列、非空の目標語、各位置の削除料金に対し、削除後に互いに重ならない目標語の連続出現を最多化し、そのための料金を最小化する。",
     "result": "最多出現数と必要な最小費用",
     "path": "daily/string/WordRepairsAndWeights.hpp",
@@ -122,7 +122,7 @@
   {
     "id": "text-distinct-cyclic-alphabet-cuts",
     "family": "text",
-    "title": "循環アルファベット順に並ぶ相異なる切り出し語数",
+    "title": "循環アルファベット上で隣接文字が一段ずつ進む相異なる部分文字列数",
     "problem": "列と、各文字が一度だけ現れる循環順に対し、元の列の非空連続片で循環順に1文字ずつ進むものを綴りの重複なしに数える。",
     "result": "相異なる切り出し語の総数",
     "path": "daily/string/WordRepairsAndWeights.hpp",
@@ -137,8 +137,8 @@
   {
     "id": "text-ordered-key-direction-repair",
     "family": "text",
-    "title": "大小・等号をできるだけ保存して少数キーに写す",
-    "problem": "整数列とキー数に対し、隣り合う元の値の大小・等号とキーの大小・等号が異なる辺の個数を最小化し、キー列を構成する。",
+    "title": "隣接値の大小・等号関係の不一致数を最小化した有限値域列",
+    "problem": "整数列と正の値域幅が与えられる。同じ長さの割当列を値域から選び、隣接2項について元列と割当列の大小・等号関係が不一致となる箇所の数を最小化する。",
     "result": "最少違反数とキー割当",
     "path": "daily/string/WordRepairsAndWeights.hpp",
     "anchor": "text-ordered-key-direction-repair",

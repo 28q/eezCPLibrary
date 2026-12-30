@@ -2,7 +2,7 @@
   {
     "id": "periodic-ink-rectangle",
     "family": "grid",
-    "title": "無限に反復する二値タイルの指定矩形にあるインク総量",
+    "title": "二次元周期列の矩形範囲和",
     "problem": "H×W の二値タイルを第1象限に縦横に繰り返す。与えた半開矩形に含まれる黒セル数を各クエリで求める。",
     "result": "繰り返し領域を展開せずに得た黒セル数。",
     "path": "daily/algorithm/PeriodicInkRectangle.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "candy-cross-totals",
     "family": "grid",
-    "title": "行と列の和集合にちょうどK個の飴がある交点数",
+    "title": "行と列の和集合上の指定点数が K となる行列添字対数",
     "problem": "疎な飴の座標を与える。行と列を1本ずつ選び、両者の和集合に含まれる飴がちょうど K 個となる交点の数を求める。",
     "result": "飴のある交点を二重に数えない正確な交点数。",
     "path": "daily/algorithm/CandyCrossTotals.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "main-street-grid-fare",
     "family": "grid",
-    "title": "一定間隔の大通りだけ安い無限格子の最少運賃",
+    "title": "周期的な低費用行・列を持つ無限格子最短路",
     "problem": "B の倍数の行に沿う水平移動、または B の倍数の列に沿う垂直移動は1、その他の1辺は K の格子を考える。二つの整数座標間の最少料金を求める。",
     "result": "無限格子を展開しない最少料金。",
     "path": "daily/algorithm/MainStreetGridFare.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "small-tatami-count",
     "family": "grid",
-    "title": "1畳と半畳の枚数を指定して敷き詰める方法を数える",
+    "title": "ドミノとモノミノの個数指定付き長方形敷き詰め数",
     "problem": "面積16以下の長方形に、2セルのドミノ A 枚と1セルのモノミノ B 枚を敷き詰める。ドミノの向きは自由で、同種の畳を区別しないときの配置数を求める。",
     "result": "個数制約を満たす完全な敷き方の数。",
     "path": "daily/algorithm/SmallTatamiCount.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "rook-stone-cut",
     "family": "grid",
-    "title": "同行・同列へ跳べる足場から最少何個を外せば二地点を分離できるか",
+    "title": "同行・同列隣接グラフの指定二頂点間最小頂点カット",
     "problem": "S,T と普通の足場、空白からなる盤を与える。同行または同列にある足場へ距離を問わず跳べる。S,T 以外から取り除く足場の最少個数と具体的な取り除き方を求める。",
     "result": "最小カットの足場リスト、またはSとTが直接行き来できて分離不可能。",
     "path": "daily/algorithm/RookStoneCut.hpp",

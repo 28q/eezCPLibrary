@@ -1,5 +1,5 @@
 ---
-title: 2本の並列スタックで列車を並べ替える
+title: 二本の並列スタックによる順列変換
 documentation_of: ../../daily/algorithm/DoubleStackRailYard.hpp
 ---
 

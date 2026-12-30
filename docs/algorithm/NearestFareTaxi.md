@@ -1,5 +1,5 @@
 ---
-title: 近い乗客を座標順に選ぶタクシーの燃料と配達順を求める
+title: 最寄り始点を選ぶ指定点対訪問の残量制約付きシミュレーション
 documentation_of: ../../daily/algorithm/NearestFareTaxi.hpp
 ---
 

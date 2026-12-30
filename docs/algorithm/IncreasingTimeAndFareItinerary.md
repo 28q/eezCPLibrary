@@ -1,5 +1,5 @@
 ---
-title: 登場順と運賃の両方が増える最長行程
+title: 辺の入力順と重みがともに狭義増加する最長経路
 documentation_of: ../../daily/algorithm/IncreasingTimeAndFareItinerary.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 片道便の一枚だけを半額にして最少費用で到着する
+title: 一辺の床半減を許す有向グラフ最短路
 documentation_of: ../../daily/algorithm/HalfPriceFlightTicket.hpp
 ---
 

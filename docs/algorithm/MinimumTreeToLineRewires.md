@@ -1,5 +1,5 @@
 ---
-title: 道路網を一本の道にする最少差し替え
+title: 木の辺を付け替えてパスグラフにする最少操作数
 documentation_of: ../../daily/algorithm/MinimumTreeToLineRewires.hpp
 ---
 

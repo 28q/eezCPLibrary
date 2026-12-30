@@ -1,5 +1,5 @@
 ---
-title: 全品を距離枠に割り振れる整数拠点を列挙する
+title: 距離上限列との全点マッチングを可能にする整数座標の集合
 documentation_of: ../../daily/algorithm/AnchorDistanceAllocation.hpp
 ---
 

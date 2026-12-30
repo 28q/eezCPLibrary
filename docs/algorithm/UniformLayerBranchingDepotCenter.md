@@ -1,5 +1,5 @@
 ---
-title: 全葉の深さと最小分岐数を満たす中心駅
+title: 全葉の深さ一定・内部頂点の子数下限を満たす木の根
 documentation_of: ../../daily/algorithm/UniformLayerBranchingDepotCenter.hpp
 ---
 

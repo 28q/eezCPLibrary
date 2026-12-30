@@ -1,5 +1,5 @@
 ---
-title: 同一の箱で 2 種の品を一緒に減らして全箱をそろえる
+title: 各対の二成分の共通減算と全対の一致
 documentation_of: ../../daily/algorithm/PairedGiftEqualization.hpp
 ---
 

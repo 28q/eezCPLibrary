@@ -1,5 +1,5 @@
 ---
-title: 最寄りの標識までの距離指定を満たす配置
+title: 指定頂点集合への最近傍距離が指定値となる黒頂点集合の構成
 documentation_of: ../../daily/algorithm/ExactNearestBeaconPaint.hpp
 ---
 

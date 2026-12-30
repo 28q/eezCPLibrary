@@ -1,5 +1,5 @@
 ---
-title: 単純路上の駅番号 MEX 別の旅程数
+title: 木の単純路の頂点ラベル MEX 分布
 documentation_of: ../../daily/algorithm/TreePathStationMexProfile.hpp
 ---
 

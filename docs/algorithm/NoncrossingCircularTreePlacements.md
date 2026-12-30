@@ -1,5 +1,5 @@
 ---
-title: 固定円周席に無交差で木を配置する通り数
+title: 円周上に辺交差なく木を配置する順列数
 documentation_of: ../../daily/algorithm/NoncrossingCircularTreePlacements.hpp
 ---
 

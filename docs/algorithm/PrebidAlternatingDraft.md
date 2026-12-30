@@ -1,5 +1,5 @@
 ---
-title: 交互指名の前に後手が値を増やせるとき、先手の取り分優位を最小化する
+title: 事前加算予算付きの交互要素選択ゲームの最小得点差
 documentation_of: ../../daily/algorithm/PrebidAlternatingDraft.hpp
 ---
 

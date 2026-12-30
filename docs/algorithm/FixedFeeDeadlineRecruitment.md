@@ -1,5 +1,5 @@
 ---
-title: 能力別の作業員を固定費で雇い、全作業を終える最少日数を求める
+title: 初期費用付き並列処理器選択の最短完了時間
 documentation_of: ../../daily/algorithm/FixedFeeDeadlineRecruitment.hpp
 ---
 

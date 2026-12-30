@@ -1,5 +1,5 @@
 ---
-title: 各人に限定品か希望額の現金を贈り総支出を最小化する
+title: 各要素の添字上限付き一対一割当と個別の代替費用の最小化
 documentation_of: ../../daily/algorithm/DisplayGiftOrCash.hpp
 ---
 

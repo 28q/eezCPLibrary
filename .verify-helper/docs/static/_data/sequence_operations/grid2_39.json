@@ -15,7 +15,7 @@
   {
     "id": "ordered-digit-field-route",
     "family": "grid",
-    "title": "同じ番号が複数ある格子で指定順に印を踏む最短距離を求める",
+    "title": "ラベル列の順で指定ラベルを訪問する最短格子路",
     "problem": "障害物のない文字格子で印列の最初の印から開始し、次の各印を順に少なくとも一度踏む。どの同名セルを使うか選び、上下左右に進む最小歩数を求める。",
     "result": "最小歩数。必要な印がなければ nullopt。",
     "path": "daily/algorithm/OrderedDigitFieldRoute.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "upward-activation-grid-route",
     "family": "grid",
-    "title": "任意長の上昇だけ開始料が掛かる格子の最安経路を求める",
+    "title": "上方向の連続移動に開始費用がある格子最短路",
     "problem": "各横辺の両向き費用と下辺の片向き費用を与える。上方向だけ、連続距離Dの移動を開始料Aと一歩料Bの合計A+BDで行えるとき、始点から終点までの最小費用を求める。",
     "result": "最小費用。全辺非負。",
     "path": "daily/algorithm/UpwardActivationGridRoute.hpp",

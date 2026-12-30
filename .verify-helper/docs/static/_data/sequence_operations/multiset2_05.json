@@ -15,7 +15,7 @@
   {
     "id": "bag-bounded-wallet-with-change",
     "family": "multiset",
-    "title": "有限の財布から支払い、釣銭も含めた受渡枚数を最小化する",
+    "title": "有限個数の硬貨で過払い・釣銭を許す最少使用枚数",
     "problem": "客の額面別在庫と店が無制限に使える釣銭の額面が与えられる。買物額より多く渡しても、差額をすべて釣銭で受け取ればよい。",
     "result": "受け渡す総枚数の最小値と最適な支払額を求める",
     "path": "daily/algorithm/WalletAndTillExchange.hpp",
@@ -41,9 +41,9 @@
   {
     "id": "bag-top-trading-house-cycles",
     "family": "multiset",
-    "title": "各人が現在の第一希望を指して住宅をサイクル交換する",
-    "problem": "各人 $i$ が物件 $i$ を初めに所有し、全物件の厳密な希望順位を指定する。未決定の各人は残っている第一希望を指す。所有者への矢印が作る全サイクルで希望をかなえ、決定者とその所有物件を除く。",
-    "result": "全ラウンド完了後の物件配分を返す",
+    "title": "選好順序付き割当での有向サイクル交換（Top Trading Cycles）",
+    "problem": "各要素 $i$ に初期割当 $i$ と全ての割当先の厳密な選好順がある。未確定の要素から未使用の最上位割当先の初期所有者へ辺を張る。生じる有向閉路の各頂点にその最上位先を割り当て、確定した頂点を除く操作を繰り返す。",
+    "result": "全要素の最終割当を返す。",
     "path": "daily/algorithm/TopTradingHouseCycles.hpp",
     "aliases": [
       "Shapley Scarf top trading cycles",
@@ -54,7 +54,7 @@
   {
     "id": "bag-largest-remainder-seats",
     "family": "multiset",
-    "title": "人数比に従い余り順で整数の枠数を配る",
+    "title": "比例配分を床と余りの降順で整数化する方法",
     "problem": "非負の人数 $w_i$ と配る枠数 $H$ が与えられる。各群の理想枠数は $Hw_i/\\sum w_i$。まず床を配り、残りは小数部分が大きい群から 1 枠ずつ配る。",
     "result": "同じ余りは小さい添字を優先した配分を厳密な整数計算で返す",
     "path": "daily/algorithm/LargestRemainderSeats.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-transferable-runoff-ballots",
     "family": "multiset",
-    "title": "順位票を移譲し最下位を同時除外する選挙を集計する",
+    "title": "順位列の先頭頻度を用いた反復最小頻度除去",
     "problem": "全候補の厳密な順位を書いた複数の票がある。各票を残存候補のうち最上位に数え、過半数なら当選、全員同数なら全員同着、そうでなければ最下位を全員同時に除外して繰り返す。",
     "result": "最終当選候補の添字と各回で除外した候補を求める",
     "path": "daily/algorithm/TransferableRunoffBallots.hpp",
@@ -80,9 +80,9 @@
   {
     "id": "bag-one-drink-fruit-feast",
     "family": "multiset",
-    "title": "一度だけ満腹度を半分にし二種類の果物を食べる",
-    "problem": "初め満腹度は 0。上限 $T$ を超えない範囲で、食べるたびに $A$ または $B$ を加えられる。途中で一度だけ水を飲むと切り捨て半分になる。",
-    "result": "到達できる最大の満腹度を求める",
+    "title": "A・B の加算と一度の床半減で上限以下の最大値を求める",
+    "problem": "初期値は 0。上限 $T$ を超えない範囲で $A$ または $B$ を任意回加えられる。途中で一度だけ現在値を切り捨て半分にできる。",
+    "result": "到達できる最大値を求める。",
     "path": "daily/algorithm/OneDrinkFruitFeast.hpp",
     "aliases": [
       "USACO Fruit Feast",
@@ -93,9 +93,9 @@
   {
     "id": "bag-disjoint-preference-pair-count",
     "family": "multiset",
-    "title": "共通の好物が一つもない二人の組を数える",
-    "problem": "各人が相異なる五つの好物ラベルを持つ。異なる二人の好物集合に共通要素がなければ、その二人を一組として選べる。",
-    "result": "選べる順序なしペアの個数を求める",
+    "title": "共通部分が空である二つの集合の組数",
+    "problem": "各集合は相異なる五要素からなる。共通要素がない二つの集合を選ぶ。",
+    "result": "該当する無順序の添字対の数を求める。",
     "path": "daily/algorithm/DisjointPreferencePairCount.hpp",
     "aliases": [
       "USACO Cowpatibility",
@@ -119,9 +119,9 @@
   {
     "id": "bag-top-pair-sum-receipts",
     "family": "multiset",
-    "title": "異なる左右の組から上位 K 件の和の総額を求める",
-    "problem": "二つの非負整数袋から添字対を選ぶ。組 $(i,j)$ の金額は $a_i+b_j$。同じ値の組でも添字が異なれば別に使える。",
-    "result": "ちょうど $K$ 種類の添字対の金額合計を最大化する",
+    "title": "二数列の直積から和が大きい上位 K 個の総和",
+    "problem": "非負整数列 $A,B$ の添字対 $(i,j)$ に値 $a_i+b_j$ を割り当てる。同値でも異なる添字対は区別する。",
+    "result": "ちょうど $K$ 個の異なる添字対の値の総和の最大値を求める。",
     "path": "daily/algorithm/TopPairSumReceipts.hpp",
     "aliases": [
       "ABC149E",
@@ -132,9 +132,9 @@
   {
     "id": "bag-high-low-card-rounds",
     "family": "multiset",
-    "title": "大小二種類の勝利条件に手札を振り分ける",
-    "problem": "大きい札を出すと勝つラウンド群と、小さい札を出すと勝つラウンド群がある。相手の札と、自分の同数の手札はすべて既知で各札は 1 回だけ使える。等しい場合は勝ちでない。",
-    "result": "最大勝数と全ラウンドで実際に出す手札の添字を求める",
+    "title": "大小条件が混在する二列間の最大マッチング",
+    "problem": "各位置 $i$ の値 $b_i$ と不等号の向きが与えられる。同数の値からなる列 $A$ の要素を重複なく各位置に割り当てる。厳密な大小条件が満たされた位置を数える。",
+    "result": "条件を満たす位置数の最大値と割当を求める。",
     "path": "daily/algorithm/TwoRuleCardDuel.hpp",
     "aliases": [
       "USACO High Card Low Card",

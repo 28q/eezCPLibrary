@@ -1,5 +1,5 @@
 ---
-title: 連結後に資材を共有できる道路の復旧順
+title: 併合時の資源共有制約を満たす辺追加順序
 documentation_of: ../../daily/algorithm/UniformChargeRoadRepairOrder.hpp
 ---
 

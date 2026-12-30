@@ -1,5 +1,5 @@
 ---
-title: 隣人による得点変化を含む二種の住人の最適配置を求める
+title: 二種類の頂点ラベルと隣接ラベル対評価の格子最大化
 documentation_of: ../../daily/algorithm/TwoTypeNeighborHappiness.hpp
 ---
 

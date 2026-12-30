@@ -1,5 +1,5 @@
 ---
-title: 出発地と希望先が互いに逆の交換相手を全員に一人ずつ割り当てる
+title: 順序対 (a,b) と逆順序対 (b,a) の全要素マッチング
 documentation_of: ../../daily/algorithm/ReciprocalExchangePartners.hpp
 ---
 

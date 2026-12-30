@@ -1,5 +1,5 @@
 ---
-title: 環状バス路線を乗り継いで目的停留所へ行く最少乗車回数
+title: 周期路線集合を経由する最小路線遷移数
 documentation_of: ../../daily/algorithm/FewestCyclicBusBoardings.hpp
 ---
 

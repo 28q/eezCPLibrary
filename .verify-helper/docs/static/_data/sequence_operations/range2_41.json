@@ -2,8 +2,8 @@
   {
     "id": "deque-take-and-return-budget",
     "family": "range",
-    "title": "両端からの取り出しと返却を予算内で選ぶ",
-    "problem": "整数価値が並ぶ両端キューがある。左右端から一個取るか、持ち物一個を任意の端に戻す操作を高々 $K$ 回行い、最後の持ち物の価値総和を最大化する。",
+    "title": "両端削除・再挿入を高々 K 回行って取り出した要素の和を最大化",
+    "problem": "整数列の左右端から1項を取り出すか、取り出した項を任意の端に戻す。高々 K 回の操作後に取り出したままの値の総和を最大化する。",
     "result": "最大価値、左右からの取得数、最後に返す元添字を返す。",
     "path": "daily/algorithm/DequeTakeAndReturnBudget.hpp",
     "aliases": [
@@ -28,7 +28,7 @@
   {
     "id": "recursive-burger-layers",
     "family": "range",
-    "title": "再帰的に重ねた層の接頭辞個数と指定層の位置を求める",
+    "title": "再帰文字列 B S P S B の接頭辞内 P の個数と選択位置",
     "problem": "レベル 0 は P、次のレベルは B・前レベル・P・前レベル・B の連結とする。先頭 $x$ 層の P の枚数と、第 $k$ 個の P の位置を求める。",
     "result": "列を展開せず rank と select に答える。",
     "path": "daily/algorithm/RecursiveBurgerLayers.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "scored-take-away-game",
     "family": "range",
-    "title": "取得数を得点とする交互の石取りの最適得点を求める",
+    "title": "許可数ずつ交互に減算する得点ゲームの先手最大取得数",
     "problem": "一山から指定集合のいずれかの個数を取り、取った石を得点にする。二人が互いに自分の得点を最大化するとき、各山サイズの先手得点と最適な初手を求める。",
     "result": "0 から指定山サイズまでの得点と初手をまとめて返す。",
     "path": "daily/algorithm/ScoredTakeAwayGame.hpp",
@@ -67,8 +67,8 @@
   {
     "id": "self-loop-die-board-expectations",
     "family": "range",
-    "title": "位置別に面数が異なる停滞ありのサイコロの残り手数を求める",
-    "problem": "位置 $i$ から $0,1,\\ldots,A_i$ マスが等確率で進める。終点を超えない前進盤で、各初期位置から終点へ到達するまでの期待手数を求める。",
+    "title": "位置 i から一様に 0,…,A[i] 進む確率過程の期待到達回数",
+    "problem": "位置 i から 0,…,A[i] の整数だけ等確率で右へ進む。終点を超えない前進過程で、各開始位置から終点に到達するまでの期待操作回数を求める。",
     "result": "各開始位置の期待値を法 998244353 で返す。空のルール列は終点一つだけ。",
     "path": "daily/algorithm/SelfLoopDieBoardExpectations.hpp",
     "aliases": [
@@ -80,8 +80,8 @@
   {
     "id": "knockout-prize-allocation",
     "family": "range",
-    "title": "勝利数別の賞金がある勝ち抜き表の最大賞金を求める",
-    "problem": "選手順を固定した完全二分トーナメントで、全試合の勝者を自由に決められる。選手別・最終勝利数別の賞金が与えられたとき、総賞金の最大値を求める。",
+    "title": "完全二分トーナメントの選手・勝利数別重みの最大総和",
+    "problem": "葉の順序が固定された完全二分トーナメントで、各節点は左右の子の選択の一方を選ぶ。葉ごとの勝利回数別の重みが与えられるとき、全葉の重み和を最大化する。",
     "result": "各選手を優勝させた場合の最適総額と、全体最適を返す。",
     "path": "daily/algorithm/KnockoutPrizeAllocation.hpp",
     "aliases": [

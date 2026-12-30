@@ -1,5 +1,5 @@
 ---
-title: 一つの固定移動量を変えて終了する行程の数
+title: 機能グラフの一オフセット変更で範囲外へ到達する選択数
 documentation_of: ../../daily/algorithm/TerminatingItineraryOffsetEdits.hpp
 ---
 

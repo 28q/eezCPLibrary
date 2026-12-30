@@ -1,5 +1,5 @@
 ---
-title: 全矢印から盤外へ出ないための最少回転
+title: 方向付き可視グラフを盤外へ遷移しないようにする最少点変更
 documentation_of: ../../daily/algorithm/CompassArrowRetention.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 全開始セルからベルトの出口または巡回入口を求める
+title: 格子の方向付き機能グラフの到達出口・閉路情報
 documentation_of: ../../daily/algorithm/ArrowBeltFates.hpp
 ---
 

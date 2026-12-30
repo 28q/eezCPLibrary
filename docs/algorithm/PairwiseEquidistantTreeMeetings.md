@@ -1,5 +1,5 @@
 ---
-title: 参加駅が互いに等距離となる会合の数
+title: 木で任意二頂点が同距離となる K 頂点集合の個数
 documentation_of: ../../daily/algorithm/PairwiseEquidistantTreeMeetings.hpp
 ---
 

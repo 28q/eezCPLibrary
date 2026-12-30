@@ -1,5 +1,5 @@
 ---
-title: 同色を同じ班に入れないラベル付き個人の班分けを、全班数について数える
+title: 同一ラベルが重複しない区別付き要素分割数（全グループ数）
 documentation_of: ../../daily/algorithm/DistinctColorGroupSpectrum.hpp
 ---
 

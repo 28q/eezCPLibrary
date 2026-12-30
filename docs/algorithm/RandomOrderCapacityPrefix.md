@@ -1,5 +1,5 @@
 ---
-title: 無作為な到着順で、初めて容量を超えるまでに受け入れる個数分布を求める
+title: 無作為順列の接頭辞和が容量を初めて超える位置の分布
 documentation_of: ../../daily/algorithm/RandomOrderCapacityPrefix.hpp
 ---
 

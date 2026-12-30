@@ -1,5 +1,5 @@
 ---
-title: 一日一回の付け替えで所定の葉間距離を保つ
+title: 辺一端の付け替え列で指定葉間距離を実現する木の構成
 documentation_of: ../../daily/algorithm/DailyLeafDistanceReattachments.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 両端標高を越えない同標高間の木道の数
+title: 両端値が等しく経路上の最大値が端点値となる木パス数
 documentation_of: ../../daily/algorithm/SummitLevelGoodTreePaths.hpp
 ---
 

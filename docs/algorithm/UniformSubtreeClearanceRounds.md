@@ -1,5 +1,5 @@
 ---
-title: 残存駅から一様に選んで部分木を閉鎖する期待回数
+title: 残存頂点を一様に選んで部分木を削除する全削除の期待操作数
 documentation_of: ../../daily/algorithm/UniformSubtreeClearanceRounds.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一枚反転してから他方が任意の一枚を得る公開カードゲームの最適得点を求める
+title: 整数対の成分交換と一要素選択を交互に行う零和ゲーム
 documentation_of: ../../daily/algorithm/CompulsoryCardFlipDraft.hpp
 ---
 

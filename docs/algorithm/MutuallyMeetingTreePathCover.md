@@ -1,5 +1,5 @@
 ---
-title: どの二路線も同じ駅に停まる木の辺分解
+title: 木の全辺を互いに交差する単純路に分解する構成
 documentation_of: ../../daily/algorithm/MutuallyMeetingTreePathCover.hpp
 ---
 

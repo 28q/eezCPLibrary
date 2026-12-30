@@ -1,5 +1,5 @@
 ---
-title: 各週に価格と需要の選択肢があるとき、売上を最大にする価格列を求める
+title: 在庫減少付きの各時刻における離散価格・需要選択DP
 documentation_of: ../../daily/algorithm/PerPeriodPriceMenuInventory.hpp
 ---
 

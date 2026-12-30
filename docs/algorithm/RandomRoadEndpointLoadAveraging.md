@@ -1,5 +1,5 @@
 ---
-title: 無作為な道路の両端を平均化する反復後の期待量
+title: 一様に辺を選んで端点を平均化する反復後の期待値列
 documentation_of: ../../daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
 ---
 

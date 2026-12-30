@@ -1,5 +1,5 @@
 ---
-title: 露出した海の辺数だけ減る氷山が初めて分裂する年
+title: 正セルの値を零近傍数だけ減らす反復の初回成分分裂時刻
 documentation_of: ../../daily/algorithm/IcebergSplitYear.hpp
 ---
 

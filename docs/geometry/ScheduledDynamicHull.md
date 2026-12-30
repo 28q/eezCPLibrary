@@ -1,5 +1,5 @@
 ---
-title: 失効時刻を指定して動的凸包の更新と問い合わせを O(log N) で行う (ScheduledDynamicHull)
+title: 削除時刻指定の動的凸包の支持点・接線（O(log N)）
 documentation_of: ../../fast/geometry/ScheduledDynamicHull.hpp
 ---
 

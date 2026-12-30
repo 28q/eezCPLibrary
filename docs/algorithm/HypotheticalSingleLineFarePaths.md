@@ -1,5 +1,5 @@
 ---
-title: 一つの路線色だけ単価を変えたときの木上運賃
+title: 辺色一種類だけの重みを変更した木距離クエリ
 documentation_of: ../../daily/algorithm/HypotheticalSingleLineFarePaths.hpp
 ---
 

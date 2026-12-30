@@ -1,5 +1,5 @@
 ---
-title: 値の差がちょうど指定値になる二品を含まない部分集合の数を求める
+title: 差の絶対値が K の対を含まない非空部分集合数
 documentation_of: ../../daily/algorithm/ForbiddenGapSubsetCounts.hpp
 ---
 

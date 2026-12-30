@@ -1,5 +1,5 @@
 ---
-title: 先頭が最小なら消し、そうでなければ末尾へ回す
+title: 先頭最小値の削除とその他の末尾移動による空列化の操作数
 documentation_of: ../../daily/algorithm/MinimumFrontQueueRemoval.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 中間駅を通る重複のない二駅間行程の可否
+title: 三指定頂点に対する中間頂点を経由する単純路の存在判定
 documentation_of: ../../daily/algorithm/SimpleTripViaOneRequiredStation.hpp
 ---
 

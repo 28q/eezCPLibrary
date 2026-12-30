@@ -1,5 +1,5 @@
 ---
-title: 直近の日誌から同率を含めた上位語を列挙する
+title: スライド窓内の頻度上位 K ラベル列挙（境界同頻度を含む）
 documentation_of: ../../daily/algorithm/RollingFrequencyCutoff.hpp
 ---
 

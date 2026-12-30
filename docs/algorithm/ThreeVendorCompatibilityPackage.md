@@ -1,5 +1,5 @@
 ---
-title: 三部門から一社ずつ、三つの相互提携条件を満たす最安の組を選ぶ
+title: 三集合から相互許可条件を満たす三つ組の最小費用
 documentation_of: ../../daily/algorithm/ThreeVendorCompatibilityPackage.hpp
 ---
 

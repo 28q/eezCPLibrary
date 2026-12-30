@@ -1,5 +1,5 @@
 ---
-title: 入出道路数が等しくなる駅を最大化する一方通行化
+title: 入次数と出次数が一致する頂点を最大化する辺向き付け
 documentation_of: ../../daily/algorithm/MostBalancedOneWayStations.hpp
 ---
 

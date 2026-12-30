@@ -1,5 +1,5 @@
 ---
-title: 一次式の区間加算と傾き付き最小値
+title: 区間一次式加算・傾き付き区間最小値と argmin
 documentation_of: ../../fast/data-structure/RangeLinearMin.hpp
 ---
 

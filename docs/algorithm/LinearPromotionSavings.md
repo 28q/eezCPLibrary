@@ -1,5 +1,5 @@
 ---
-title: 賃金上昇の研修をはさみ目標額への日数を最小化する
+title: 時刻ごとの増加量を有料で変更して目標値に到達する最小回数
 documentation_of: ../../daily/algorithm/LinearPromotionSavings.hpp
 ---
 

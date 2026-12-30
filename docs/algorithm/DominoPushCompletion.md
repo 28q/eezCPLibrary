@@ -1,5 +1,5 @@
 ---
-title: 指定の倒れ方を作る最少の追加初動を求める
+title: 方向付き一次元伝播で指定最終状態を作る最少初期追加点数
 documentation_of: ../../daily/algorithm/DominoPushCompletion.hpp
 ---
 

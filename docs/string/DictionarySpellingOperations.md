@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/DictionarySpellingOperations.hpp
 
 <a id="overlapping-dictionary-occurrence-cover"></a>
 
-## 出現区間を重ねて全文字を覆う
+## 辞書文字列の出現区間による最小全点被覆数
 
 目標 Q にそのまま出現する辞書語の区間を選び、全位置を最少個数で覆う。区間同士が重なってよい。
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/DictionarySpellingOperations.hpp
 
 <a id="append-dictionary-prefix-pieces"></a>
 
-## 辞書語の接頭辞片を連結する
+## 辞書文字列の非空接頭辞の連結による最小構成回数
 
 各手で辞書語の空でない接頭辞を1つ追記する。目標 Q を作る最少手数を求める。
 
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/DictionarySpellingOperations.hpp
 
 <a id="select-increasing-columns-to-spell"></a>
 
-## 異なる列を左から選んで単語を綴る
+## 狭義増加な列添字と任意行の選択による目標文字列の構成数
 
 同じ幅の複数語から、列番号を単調に増やして1列ずつ選ぶ。各列で好きな行の文字を1つ読み、Q になる選択数を求める。
 

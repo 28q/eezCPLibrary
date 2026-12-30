@@ -1,5 +1,5 @@
 ---
-title: 点代入と非可換区間積のビットセグメント木
+title: 点代入・非可換区間積・境界探索（ビットセグメント木）
 documentation_of: ../../fast/data-structure/BitSegmentTree.hpp
 ---
 

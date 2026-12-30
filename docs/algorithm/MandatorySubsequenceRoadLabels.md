@@ -1,5 +1,5 @@
 ---
-title: すべての経路で都市標識の指定部分列を通過するか
+title: 全到達経路で指定ラベル列の接頭辞が部分列となる最大長
 documentation_of: ../../daily/algorithm/MandatorySubsequenceRoadLabels.hpp
 ---
 

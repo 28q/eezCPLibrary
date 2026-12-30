@@ -1,5 +1,5 @@
 ---
-title: 満杯の庭数と成長途中の最低量を同時に評価する
+title: 単位加算予算内の閾値達成数と未達要素最小値の重み付き最大化
 documentation_of: ../../daily/algorithm/FullPartialGardenScore.hpp
 ---
 

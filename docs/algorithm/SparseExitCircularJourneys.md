@@ -1,5 +1,5 @@
 ---
-title: 少数の追加出口を持つ順方向環状線の指定手数の旅程数
+title: 有向円環と疎な追加辺の K 歩の歩道数
 documentation_of: ../../daily/algorithm/SparseExitCircularJourneys.hpp
 ---
 

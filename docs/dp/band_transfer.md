@@ -1,5 +1,5 @@
 ---
-title: 単調帯の格子 DP と疎な点作用
+title: 単調境界に挟まれた格子経路数・点作用付き DP
 documentation_of: ../../fast/dp/BandTransfer.hpp
 ---
 

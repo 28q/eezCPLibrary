@@ -1,5 +1,5 @@
 ---
-title: 並列のFIFO引込線で出庫順を組む
+title: 複数FIFOキューによる順列変換
 documentation_of: ../../daily/algorithm/ParallelFifoYard.hpp
 ---
 

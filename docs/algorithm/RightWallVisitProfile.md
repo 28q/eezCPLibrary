@@ -1,5 +1,5 @@
 ---
-title: 右手で壁をたどって出発セルに戻るまでの訪問回数を求める
+title: 右手法による格子閉路のセル別訪問回数
 documentation_of: ../../daily/algorithm/RightWallVisitProfile.hpp
 ---
 

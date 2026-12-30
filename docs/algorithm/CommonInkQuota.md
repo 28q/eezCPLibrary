@@ -1,5 +1,5 @@
 ---
-title: どの印刷機でも単独で賄える共通の色配合を指定総量だけ作る
+title: 複数の上限制約を満たす指定成分和の非負整数ベクトル
 documentation_of: ../../daily/algorithm/CommonInkQuota.hpp
 ---
 

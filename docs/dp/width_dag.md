@@ -1,5 +1,5 @@
 ---
-title: 消去幅付き動的 DAG の経路集約
+title: 消去幅制限付き DAG の動的経路集約（辺重み・頂点有効性更新）
 documentation_of: ../../fast/dp/WidthDAG.hpp
 ---
 

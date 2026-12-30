@@ -1,5 +1,5 @@
 ---
-title: fastio_unsafe
+title: 高速整数入出力（入力形式・型の範囲が保証される場合）
 documentation_of: ../../fast/io/fastio_unsafe.hpp
 ---
 

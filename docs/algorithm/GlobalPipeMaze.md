@@ -1,5 +1,5 @@
 ---
-title: 盤全体を回転する配管迷路の最短操作列
+title: 全頂点の方向属性の一斉回転付き格子最短路
 documentation_of: ../../daily/algorithm/GlobalPipeMaze.hpp
 ---
 

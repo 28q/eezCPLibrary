@@ -1,5 +1,5 @@
 ---
-title: 二群から一品ずつの全セットについて上限付き価格の総和を求める
+title: 二列の全添字対について min(a_i+b_j,P) の総和
 documentation_of: ../../daily/algorithm/CappedMenuPairTotal.hpp
 ---
 

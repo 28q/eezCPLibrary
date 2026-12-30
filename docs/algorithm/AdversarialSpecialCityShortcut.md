@@ -1,5 +1,5 @@
 ---
-title: 指定都市同士に一本新設したあとの最短距離をできるだけ長く保つ
+title: 指定頂点集合内の一辺追加後に始点終点距離を最大化
 documentation_of: ../../daily/algorithm/AdversarialSpecialCityShortcut.hpp
 ---
 

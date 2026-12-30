@@ -1,5 +1,5 @@
 ---
-title: 箱型打ち切り多変数級数
+title: 多変数 FPS の変数別打ち切り付き積・逆元・転置
 documentation_of: ../../fast/fps/BoxSeries.hpp
 ---
 

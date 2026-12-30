@@ -1,5 +1,5 @@
 ---
-title: 全サイズの長方形スタンプを空きマスに置く方法数
+title: 障害物を含まない全高さ・幅の軸平行長方形の個数
 documentation_of: ../../daily/algorithm/VacantRectangleSizeInventory.hpp
 ---
 

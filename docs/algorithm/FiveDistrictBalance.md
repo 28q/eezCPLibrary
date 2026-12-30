@@ -1,5 +1,5 @@
 ---
-title: 斜め境界で分けた5地区の人口差を最小にする
+title: 斜め平行四辺形と外側4区画への重み格子分割の最大最小差最小化
 documentation_of: ../../daily/algorithm/FiveDistrictBalance.hpp
 ---
 

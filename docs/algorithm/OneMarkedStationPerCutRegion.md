@@ -1,5 +1,5 @@
 ---
-title: 全区域に指定駅をちょうど一つ残す切断の数
+title: 各木連結成分が指定頂点をちょうど一つ含む辺削除集合数
 documentation_of: ../../daily/algorithm/OneMarkedStationPerCutRegion.hpp
 ---
 

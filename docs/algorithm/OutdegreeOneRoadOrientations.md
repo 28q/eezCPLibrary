@@ -1,5 +1,5 @@
 ---
-title: 全駅の出発路を一本にする道路方向の数
+title: 無向グラフを全頂点出次数1に向き付ける方法数
 documentation_of: ../../daily/algorithm/OutdegreeOneRoadOrientations.hpp
 ---
 

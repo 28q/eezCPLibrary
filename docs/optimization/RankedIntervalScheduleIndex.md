@@ -1,5 +1,5 @@
 ---
-title: 区間スケジュールの遅延順位列挙
+title: 重み付き区間スケジューリングの選択集合を総重み順に列挙
 documentation_of: ../../fast/optimization/RankedIntervalScheduleIndex.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 既設ケーブルの片端を最少回つなぎ替えて全体を連結する
+title: 辺一端の付け替えによるグラフ連結化の最少操作数
 documentation_of: ../../daily/algorithm/MinimumCableEndRewires.hpp
 ---
 

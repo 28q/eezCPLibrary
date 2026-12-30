@@ -1,5 +1,5 @@
 ---
-title: 二色の部分列で同値の連の合計を最小・最大にする
+title: 二部分列への分割における同値連続区間数の和の最小・最大
 documentation_of: ../../daily/algorithm/TwoSubsequenceRunExtremes.hpp
 ---
 

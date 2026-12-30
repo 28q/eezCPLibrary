@@ -1,5 +1,5 @@
 ---
-title: 個別半径の一斉通知が届く駅と残り到達力
+title: 各頂点の半径以内の到達可能性と最大残余距離
 documentation_of: ../../daily/algorithm/StationBeaconRemainingReach.hpp
 ---
 

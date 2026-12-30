@@ -1,5 +1,5 @@
 ---
-title: 一つのレビューが同じ論文を二度引用しない条件で H 指数を上げる
+title: 指定個数の異なる位置への加算を繰り返す H 指数最大化
 documentation_of: ../../daily/algorithm/ReviewCitationIndex.hpp
 ---
 

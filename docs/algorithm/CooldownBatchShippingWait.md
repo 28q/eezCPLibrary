@@ -1,5 +1,5 @@
 ---
-title: 発送間隔と積載上限を守って注文の待ち時間総和を最小化する
+title: 発生時刻付き要素を処理間隔・個数上限付きで処理する総待ち時間最小化
 documentation_of: ../../daily/algorithm/CooldownBatchShippingWait.hpp
 ---
 

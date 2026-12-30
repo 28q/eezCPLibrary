@@ -1,5 +1,5 @@
 ---
-title: 対向する最短旅程が途中で出会わない組数
+title: 逆向きに進む二つの最短路が同時刻に交差しない組数
 documentation_of: ../../daily/algorithm/OpposingShortestRoutesNoCollision.hpp
 ---
 

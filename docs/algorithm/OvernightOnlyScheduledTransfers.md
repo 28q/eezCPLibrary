@@ -1,5 +1,5 @@
 ---
-title: 昼間の停留を数える夜行便だけの最小宿泊乗継
+title: 夜間のみの周期時刻付き辺を通る最少周期跨ぎ数
 documentation_of: ../../daily/algorithm/OvernightOnlyScheduledTransfers.hpp
 ---
 

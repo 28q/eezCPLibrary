@@ -1,5 +1,5 @@
 ---
-title: 同人数の各組で指定順位の品の価値を取り出す
+title: 等サイズ分割における各組の r 番目値の総和最大化
 documentation_of: ../../daily/algorithm/RankedShareGroups.hpp
 ---
 

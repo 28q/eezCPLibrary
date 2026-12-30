@@ -1,5 +1,5 @@
 ---
-title: 共通グラフを負辺最短路・全点対最短路・フローに接続する
+title: 共通グラフの負辺最短路・全点対最短路・フロー用アダプタ
 documentation_of: ../../daily/graph/GraphAdapters.hpp
 ---
 

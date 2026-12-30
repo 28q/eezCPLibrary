@@ -1,5 +1,5 @@
 ---
-title: 前進ごとに接地色が変わる一輪車を指定色でゴールさせる
+title: 移動回数の剰余に制約がある向き付き格子最短路
 documentation_of: ../../daily/algorithm/ColorWheelMonocycle.hpp
 ---
 

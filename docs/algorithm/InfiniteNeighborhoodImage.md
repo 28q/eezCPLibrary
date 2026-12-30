@@ -1,5 +1,5 @@
 ---
-title: 無限背景が反転する場合も含めて近傍画像を更新する
+title: 無限二値格子の近傍ビットパターンに依存する同時更新
 documentation_of: ../../daily/algorithm/InfiniteNeighborhoodImage.hpp
 ---
 

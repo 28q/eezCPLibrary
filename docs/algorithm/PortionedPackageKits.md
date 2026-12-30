@@ -1,5 +1,5 @@
 ---
-title: 共通の人数分に使える材料パックでキットを組む
+title: 各種類から一つずつ選ぶ共通整数区間の最大マッチング（90〜110%）
 documentation_of: ../../daily/algorithm/PortionedPackageKits.hpp
 ---
 

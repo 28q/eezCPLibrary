@@ -1,5 +1,5 @@
 ---
-title: 第一候補がなければ第二候補を受け取る配布を全接尾辞で評価する
+title: 二候補への貪欲割当で成功する個数を全接尾辞について求める
 documentation_of: ../../daily/algorithm/TwoChoicePrioritySuffix.hpp
 ---
 

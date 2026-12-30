@@ -1,5 +1,5 @@
 ---
-title: 上・左の最大色を伝播する巨大盤の色別面積を求める
+title: 左と上の最大値を伝播させる巨大整数行列の頻度分布
 documentation_of: ../../daily/algorithm/BoundaryMaxColorHistogram.hpp
 ---
 

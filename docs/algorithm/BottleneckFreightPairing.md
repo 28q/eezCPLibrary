@@ -1,5 +1,5 @@
 ---
-title: 道路最大負担の最小値を費用とする全配送対の割り当て
+title: ボトルネック距離を費用とする頂点札の最小費用完全マッチング
 documentation_of: ../../daily/algorithm/BottleneckFreightPairing.hpp
 ---
 

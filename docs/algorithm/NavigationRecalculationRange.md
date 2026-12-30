@@ -1,5 +1,5 @@
 ---
-title: 記録した旅程で案内が再計算された回数の最小・最大を求める
+title: 指定歩道が最短路選択と不一致となる最少・最多回数
 documentation_of: ../../daily/algorithm/NavigationRecalculationRange.hpp
 ---
 

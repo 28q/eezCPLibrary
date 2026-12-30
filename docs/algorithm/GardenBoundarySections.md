@@ -1,5 +1,5 @@
 ---
-title: 同じ作物の各連結区画を囲む柵の長さと直線本数
+title: 同値四連結成分ごとの面積・周長・境界直線区間数
 documentation_of: ../../daily/algorithm/GardenBoundarySections.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 始終点を自由に選び指定都市をすべて通る最短の訪問列
+title: 始終点を自由に選ぶ指定頂点集合訪問最短路
 documentation_of: ../../daily/algorithm/FreeEndpointRequiredCityTour.hpp
 ---
 

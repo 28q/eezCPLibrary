@@ -1,5 +1,5 @@
 ---
-title: 雲を環状移動し対角の水を複製して再生成する
+title: トーラス上の平行移動する点集合の加算・対角近傍加算・再配置
 documentation_of: ../../daily/algorithm/OrbitingRainClouds.hpp
 ---
 

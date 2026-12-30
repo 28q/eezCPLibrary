@@ -1,5 +1,5 @@
 ---
-title: 前提点と正負の増減を持つ仕事から、無理なく完了できる最大件数を求める
+title: 開始値下限と正負増分を持つ非負値維持下での最大操作数
 documentation_of: ../../daily/algorithm/NonnegativeRatingProjectSelection.hpp
 ---
 

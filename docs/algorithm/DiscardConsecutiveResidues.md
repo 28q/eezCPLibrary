@@ -1,5 +1,5 @@
 ---
-title: 同じ剰余か次の剰余の札を続けて捨てる
+title: 隣接剰余の削除列で残る値の総和を最小化
 documentation_of: ../../daily/algorithm/DiscardConsecutiveResidues.hpp
 ---
 

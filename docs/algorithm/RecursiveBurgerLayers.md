@@ -1,5 +1,5 @@
 ---
-title: 再帰的に重ねた層の接頭辞個数と指定層の位置を求める
+title: 再帰文字列 B S P S B の接頭辞内 P の個数と選択位置
 documentation_of: ../../daily/algorithm/RecursiveBurgerLayers.hpp
 ---
 

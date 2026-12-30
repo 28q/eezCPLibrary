@@ -1,5 +1,5 @@
 ---
-title: 歩いて張った格子辺の柵が囲う部屋の数を求める
+title: 格子辺集合が囲む有界領域数（閉路階数）
 documentation_of: ../../daily/algorithm/TracedFenceGates.hpp
 ---
 

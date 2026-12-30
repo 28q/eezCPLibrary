@@ -1,5 +1,5 @@
 ---
-title: 取得数を得点とする交互の石取りの最適得点を求める
+title: 許可数ずつ交互に減算する得点ゲームの先手最大取得数
 documentation_of: ../../daily/algorithm/ScoredTakeAwayGame.hpp
 ---
 

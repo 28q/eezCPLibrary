@@ -1,5 +1,5 @@
 ---
-title: 人数比に従い余り順で整数の枠数を配る
+title: 比例配分を床と余りの降順で整数化する方法
 documentation_of: ../../daily/algorithm/LargestRemainderSeats.hpp
 ---
 

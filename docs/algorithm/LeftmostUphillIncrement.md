@@ -1,9 +1,9 @@
 ---
-title: 左端の上り坂を持ち上げる第 K 手を特定する
+title: A[i]<A[i+1] の最左添字への単位加算の K 回目
 documentation_of: ../../daily/algorithm/LeftmostUphillIncrement.hpp
 ---
 
-右隣より低い最左の添字を選んで高さを一段増やす。指定された第 K 手がどの添字に当たるかを求める。 0 始まりの添字。
+A[i]<A[i+1] を満たす最左位置 i の値を1増やす。反復した第 K 回の更新位置を求める。 0 始まりの添字。
 
 ## API
 

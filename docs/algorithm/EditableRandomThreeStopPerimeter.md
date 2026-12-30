@@ -1,5 +1,5 @@
 ---
-title: 道路長の更新に追従する無作為三駅周回の平均距離
+title: 辺重み更新付きの一様三頂点の周回距離の期待値
 documentation_of: ../../daily/algorithm/EditableRandomThreeStopPerimeter.hpp
 ---
 

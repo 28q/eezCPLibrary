@@ -1,5 +1,5 @@
 ---
-title: 一つの発射台から全点に渡れる最小訓練量
+title: 座標と頂点別移動力に共通倍率を掛ける全点到達の最小倍率
 documentation_of: ../../daily/algorithm/UniformJumpPowerToReachAll.hpp
 ---
 

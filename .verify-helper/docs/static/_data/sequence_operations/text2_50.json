@@ -32,7 +32,7 @@
   {
     "id": "text-decode-and-requote-literal-hexadecimal-byte-escapes",
     "family": "text",
-    "title": "引用符付きバイト列を復元し元のソース自体を再引用する",
+    "title": "バイト列の引用符付きエスケープ表記の復号・再符号化",
     "problem": "二重引用符の内部で、引用符・逆斜線のエスケープと2桁16進エスケープだけを許す。実際のバイト列と、元ソース全体を値として表す新たなソースを求める。",
     "result": "復元したバイト列と再引用した表記",
     "path": "daily/string/FixedTextParsersAndReplay.hpp",
@@ -47,7 +47,7 @@
   {
     "id": "text-measure-expansion-of-length-delimited-source-markers",
     "family": "text",
-    "title": "元の文字数を指定する繰り返し印の展開長を展開せず求める",
+    "title": "(AxB) 反復表記の展開後の長さ（平坦・再帰）",
     "problem": "入力中の(AxB)は次のA個の元文字をB回繰り返す。対象区間をそのまま使う形式と、その中も解釈する再帰形式の展開長を求める。",
     "result": "64ビットの長さ、超過ならなし",
     "path": "daily/string/FixedTextParsersAndReplay.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-aggregate-directory-sizes-from-repeated-textual-listings",
     "family": "text",
-    "title": "同じファイルを重複計上せず一覧記録からディレクトリ容量を集計する",
+    "title": "木の頂点移動・子要素一覧を記録した部分木重み和",
     "problem": "現在位置の移動と、ファイル・ディレクトリの一覧記録を与える。同じ内容の再掲を一度だけ数え、各部分木のファイル容量合計を求める。",
     "result": "各ディレクトリの親・名前・部分木バイト数",
     "path": "daily/string/FixedTextParsersAndReplay.hpp",
@@ -92,7 +92,7 @@
   {
     "id": "text-make-palindrome-by-mirroring-interior-end-segments",
     "family": "text",
-    "title": "端の一字を除いた鏡写し追記で任意の語を三手以内で回文にする",
+    "title": "端の一字を除く逆順追加による高々3操作の回文構成",
     "problem": "長さ3以上の語に対し、内部位置を一つ選び、左端または右端そのものを含めず選択位置までの部分を逆順でその側に足せる。三手以内で回文にする位置と側を求める。",
     "result": "構成手順と一手の再生API",
     "path": "daily/string/FixedTextParsersAndReplay.hpp",
@@ -137,8 +137,8 @@
   {
     "id": "text-replay-ordered-batch-moves-of-labeled-text-stacks",
     "family": "text",
-    "title": "文字ラベルの山を個別または一括で動かす記録を再生する",
-    "problem": "底から上の順の文字列で表した複数の山と、指定元から指定先へ上のK個を移す記録を与える。1個ずつ動かす場合と順序を保って一括移動する場合の最終状態を求める。",
+    "title": "複数スタック間の接尾辞移動後の列（個別・一括）",
+    "problem": "下から上の順の文字列で表した複数のスタックと、指定元から指定先へ末尾 K 要素を移す操作列が与えられる。1要素ずつ移す場合と内部順序を保って一括移動する場合の最終列を求める。",
     "result": "全山の底からのラベル列",
     "path": "daily/string/FixedTextParsersAndReplay.hpp",
     "anchor": "text-replay-ordered-batch-moves-of-labeled-text-stacks",

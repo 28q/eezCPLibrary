@@ -1,5 +1,5 @@
 ---
-title: 卓全体の茶代・サービス料・皿数制限を満たして点心の評価を最大化する
+title: 選択数上限と固定費・比例手数料付きの有界ナップサック
 documentation_of: ../../daily/algorithm/YumChaTableOrder.hpp
 ---
 

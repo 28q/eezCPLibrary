@@ -1,5 +1,5 @@
 ---
-title: 上端・左端から最初の白石まで黒石を白に変える
+title: 上端・左端から最初の白セルまでの二値セル一括変更と残存個数
 documentation_of: ../../daily/algorithm/BorderRayReversi.hpp
 ---
 

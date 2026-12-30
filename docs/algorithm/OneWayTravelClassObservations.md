@@ -1,5 +1,5 @@
 ---
-title: 片方向の等級変更を許す帰宅経路の駅別人数照合
+title: 根付き木の経路ごとの二種人数差と片方向種別変更の整合性
 documentation_of: ../../daily/algorithm/OneWayTravelClassObservations.hpp
 ---
 

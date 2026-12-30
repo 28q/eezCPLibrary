@@ -1,5 +1,5 @@
 ---
-title: 点更新つきの予算内部分区間
+title: 点更新付き・区間和が上限以下の連続区間の個数と最長長
 documentation_of: ../../daily/data-structure/DynamicSubarrayBudget.hpp
 ---
 

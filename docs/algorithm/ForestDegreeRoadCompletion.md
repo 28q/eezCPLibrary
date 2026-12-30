@@ -1,5 +1,5 @@
 ---
-title: 既設道路を維持して指定次数の道路木を完成する
+title: 既存森林を指定次数列の木に補完する辺追加
 documentation_of: ../../daily/algorithm/ForestDegreeRoadCompletion.hpp
 ---
 

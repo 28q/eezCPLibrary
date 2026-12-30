@@ -1,5 +1,5 @@
 ---
-title: 同じ世代で指定代数の祖先を共有する駅の数
+title: 指定 k 祖先を共有する同深さの頂点数
 documentation_of: ../../daily/algorithm/SameGenerationAncestorCohorts.hpp
 ---
 

@@ -42,7 +42,7 @@
   {
     "id": "omit-two-paints-max-covered",
     "family": "range",
-    "title": "二つの塗装指示を取り消して被覆点を最大化する",
+    "title": "指定区間をちょうど2個削除したときの最大被覆点数",
     "problem": "点列に塗る区間が複数与えられる。ちょうど二つの指示を取り消し、残る指示が一回以上塗る点の総数を最大化する。",
     "result": "被覆点数と取り消す二つの0始まり指示番号。",
     "path": "daily/algorithm/TwoPaintOrderOmissions.hpp",

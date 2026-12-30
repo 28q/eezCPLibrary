@@ -1,5 +1,5 @@
 ---
-title: 追加・除去・列間移動に費用がある柱を最小費用で等高化する
+title: 単位加減算・要素間移送の費用付き全要素同値化
 documentation_of: ../../daily/algorithm/TerrainLevelRelocationCost.hpp
 ---
 

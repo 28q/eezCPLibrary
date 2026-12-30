@@ -1,5 +1,5 @@
 ---
-title: 指示リストの部分列だけを使い目的地へ到達する最安の辺列
+title: 辺番号の指定列の部分列から選ぶ最短路
 documentation_of: ../../daily/algorithm/ScheduledRoadSubsequence.hpp
 ---
 

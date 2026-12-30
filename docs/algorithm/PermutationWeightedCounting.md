@@ -1,5 +1,5 @@
 ---
-title: 観測逆像・桁安定ソート・並べ替えの全結果統計
+title: 部分置換の補完・安定ソート操作列・転倒数集計
 documentation_of: ../../daily/algorithm/PermutationWeightedCounting.hpp
 ---
 
@@ -18,7 +18,7 @@ int main() {
 
 <a id="count-partial-one-pass-bubble-preimages"></a>
 
-## 一回バブル掃引の欠損付き結果に対する元置換数
+## バブルソート1パス後の一部指定結果を生む元順列数
 
 欠損 −1 を含む長さ N の列 Q が与えられる。置換 P の左から右への隣接比較交換を1掃引した結果が Q の既知位置すべてに一致する P の個数を求める。
 
@@ -48,7 +48,7 @@ int main() {
 
 <a id="count-random-stable-digit-sort-schedules"></a>
 
-## 桁選択安定ソート反復の一致手順数
+## 指定桁の安定ソートを M 回行って二列を一致させる操作列数
 
 10進 K 桁以内の非負整数列 A,B に対して、M 回それぞれ任意の1桁を選び、その桁で A 全体を安定ソートする。一致する操作列の総数を求める。
 

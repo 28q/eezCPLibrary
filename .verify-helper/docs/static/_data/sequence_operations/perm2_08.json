@@ -2,7 +2,7 @@
   {
     "id": "fixation-times-under-unfixed-index-rotation",
     "family": "perm",
-    "title": "未正位置のみを循環させた各位置の固定時刻",
+    "title": "非固定点の値だけを巡回シフトする各添字の固定時刻",
     "problem": "置換 P で P[i]=i でない全位置を並べ、各時刻でその位置列の値を同時に右へ単位循環させる。一度正位置になれば以後は固定し、各位置が初めて確定する時刻を求める。",
     "result": "各位置の固定時刻（最初から固定なら0）。",
     "path": "daily/algorithm/PermutationExtendedProcesses.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "restore-permutation-from-disjoint-pair-extrema",
     "family": "perm",
-    "title": "離散隣接2項の最小または最大から辞書最小置換復元",
+    "title": "(2i,2i+1) の最小値・最大値を指定した辞書順最小順列",
     "problem": "N 個の指定値 B が与えられる。長さ2Nの置換で各離散ペア (P[2i],P[2i+1]) の最小値（または最大値）が B[i] となる辞書順最小置換を求める。",
     "result": "具体例または nullopt。minimum=true なら最小値指定、falseなら最大値指定。",
     "path": "daily/algorithm/PermutationAdditionalReconstructions.hpp",
@@ -115,7 +115,7 @@
   {
     "id": "recover-permutation-from-last-opposite-threshold-pointers",
     "family": "perm",
-    "title": "値境界の反対側の直前出現から置換と境界を復元",
+    "title": "未知閾値で値を二群に分けた直前出現の記録から順列と閾値を復元",
     "problem": "1,…,N の置換と未知閾値Kに対し各値xより前に出現した値のうちx≤Kと反対側の最後の値を記録する。無ければ低側不足は0、高側不足はN+1。この記録から置換とKを求める。",
     "result": "1始まり置換と閾値、または nullopt。",
     "path": "daily/algorithm/PermutationAdditionalReconstructions.hpp",
@@ -171,7 +171,7 @@
   {
     "id": "minimum-relocations-with-inserted-marker-budgets",
     "family": "perm",
-    "title": "挿入マーカーに隣接する項だけ移動して整列",
+    "title": "指定マーカーの隣接要素のみを再挿入する最小整列回数",
     "problem": "置換 P に対し、K個までの固定マーカーを任意位置に挿入できる。マーカーに隣接した値のみを任意位置へ再挿入し、最後はマーカーを捨てて整列する。全K=1,…,Nについて最小移動数を求める。",
     "result": "各Kの最小移動数。既定N≤2000、上限4000。",
     "path": "daily/algorithm/PermutationConstrainedSortingCosts.hpp",
@@ -185,7 +185,7 @@
   {
     "id": "weighted-two-group-permutation-separation",
     "family": "perm",
-    "title": "切断後の振り分け変更費用を最小にする値区分",
+    "title": "接頭辞・接尾辞の二群を値で分離する最小移動費用",
     "problem": "置換 P を非空の接頭辞・接尾辞の2群に分けた後、各項を指定費用で他方へ移せる。最終的に左群の全値が右群の全値より小さい状態へする最小費用を求める（最終一方空も可）。",
     "result": "最小費用、初期切断境界、最終左群の値個数。",
     "path": "daily/algorithm/PermutationConstrainedSortingCosts.hpp",
@@ -313,7 +313,7 @@
   {
     "id": "sum-disjoint-permutation-window-packing-over-all-words",
     "family": "perm",
-    "title": "全K値列で取れる互いに素の置換区間数の最大総和",
+    "title": "全 K 値列における重ならない長さ K の順列区間最大数の総和",
     "problem": "長さN、値1,…,Kの全整数列について、1,…,Kの置換である長さK区間を互いに重ならないように最大個数選ぶ。その最大個数の全列総和を求める。",
     "result": "総和 mod 998244353。既定N≤4000。",
     "path": "daily/algorithm/PermutationAdditionalStatistics.hpp",

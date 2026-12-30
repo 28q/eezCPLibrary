@@ -1,5 +1,5 @@
 ---
-title: 各人が許す人数区間を守って二チームに分かれる方法を数える
+title: 個別サイズ許容区間付きの二群分割数
 documentation_of: ../../daily/algorithm/TeamSizeConsentSplits.hpp
 ---
 

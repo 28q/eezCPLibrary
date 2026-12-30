@@ -1,5 +1,5 @@
 ---
-title: オートマトン付き部分列の辞書順索引
+title: DFA が受理する異なる部分列の個数と辞書順順位
 documentation_of: ../../fast/string/WordSubsequences.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 区間制限・加算と累積移動量
+title: 区間加算・chmin・chmax と更新時の累積絶対差
 documentation_of: ../../fast/data-structure/TravelBeats.hpp
 ---
 

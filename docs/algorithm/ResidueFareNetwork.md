@@ -1,5 +1,5 @@
 ---
-title: 乗車値と降車値の和を周期で折り返す全結合路線
+title: 重み (A_i+B_j) mod M の完全有向グラフ最短路
 documentation_of: ../../daily/algorithm/ResidueFareNetwork.hpp
 ---
 

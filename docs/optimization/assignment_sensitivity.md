@@ -1,5 +1,5 @@
 ---
-title: 割当問題の単一辺変更に対する感度分析
+title: 割当問題の辺の必須・禁止・費用変更後の最適値
 documentation_of: ../../fast/optimization/AssignmentSensitivity.hpp
 ---
 

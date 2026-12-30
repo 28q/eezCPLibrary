@@ -1,5 +1,5 @@
 ---
-title: 前後の歯車から得られる隣接ギア比の最大倍率を有理数で求める
+title: 二列の直積の比を昇順に並べた隣接比の最大値
 documentation_of: ../../daily/algorithm/AdjacentGearRatioSpread.hpp
 ---
 

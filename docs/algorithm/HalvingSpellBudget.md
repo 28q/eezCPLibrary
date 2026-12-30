@@ -1,5 +1,5 @@
 ---
-title: 半減補正と一定ダメージを回数内で組み合わせる
+title: 回数制限付き半減変換と定量減算による最少操作数
 documentation_of: ../../daily/algorithm/HalvingSpellBudget.hpp
 ---
 

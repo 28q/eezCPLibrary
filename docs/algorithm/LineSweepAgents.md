@@ -1,5 +1,5 @@
 ---
-title: 複数の走者で数直線上の地点をすべて巡る
+title: 複数始点の数直線上指定点被覆の最短時間
 documentation_of: ../../daily/algorithm/LineSweepAgents.hpp
 ---
 

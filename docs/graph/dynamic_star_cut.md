@@ -1,5 +1,5 @@
 ---
-title: 星状追加辺を動的に変更する全域最小カット
+title: 1頂点に接続する辺の容量更新と大域最小カット
 documentation_of: ../../fast/graph/DynamicStarCut.hpp
 ---
 

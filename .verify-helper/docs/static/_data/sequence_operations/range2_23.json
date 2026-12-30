@@ -28,7 +28,7 @@
   {
     "id": "bounded-replacements-common-mirror-sum",
     "family": "range",
-    "title": "鏡位置の全ペアを共通和に揃える最少書換えを復元する",
+    "title": "対称位置の値の和をすべて等しくする最小一点置換数",
     "problem": "偶数長列の各値は $1\\ldots K$。値を同範囲の別の整数へ書き換えて、全ての鏡位置ペアの和を一致させる最少手数を求める。",
     "result": "共通の和、最少変更数、完成列。",
     "path": "daily/algorithm/MirroredCommonSumRepairs.hpp",
@@ -42,8 +42,8 @@
   {
     "id": "prefix-fruit-paid-coverage",
     "family": "range",
-    "title": "品番と同数の後続商品が無料になる購入計画を復元する",
-    "problem": "一始まりの品番 $i$ の商品を買うと、次に並ぶ $i$ 品まで無料にできる。無料対象もあえて購入できる。全品取得に必要な最小支払いと購入位置を求める。",
+    "title": "位置 i の選択で後続 i 個まで取得できる最小選択費用",
+    "problem": "各位置 i（1始まり）に選択費用がある。i を選ぶと i 自身と次の i 個までを取得でき、既に取得した点も選択できる。全点を取得する最小選択費用と選択位置を求める。",
     "result": "最小費用と、実際に代金を支払う0始まり添字。",
     "path": "daily/algorithm/FruitPurchaseCoveragePlan.hpp",
     "aliases": [
@@ -69,7 +69,7 @@
   {
     "id": "forward-visits-with-parity-change-toll",
     "family": "range",
-    "title": "前方だけを訪れ偶奇を切り替えるたび課金される最高得点",
+    "title": "偶奇が異なる連続選択に費用がかかる部分列和の最大化",
     "problem": "整数列の先頭から始め、その後は大きな添字へ好きに飛べる。訪問点の値を得るが、直前と偶奇が異なる移動には固定の費用がかかる。最高得点の道順を求める。",
     "result": "到達できる最大得点と、飛び先を含む訪問添字列。",
     "path": "daily/algorithm/ParityChangeVisitPlan.hpp",

@@ -1,5 +1,5 @@
 ---
-title: ごみを踏む回数とその隣を歩く回数を辞書順最小化する
+title: 指定セルの通過数とその隣接セルの通過数の辞書順最短路
 documentation_of: ../../daily/algorithm/LexicographicLitterRoute.hpp
 ---
 

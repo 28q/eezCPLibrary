@@ -1,5 +1,5 @@
 ---
-title: 3 すくみの 2 袋を対戦させた最少勝数と最多勝数
+title: 三ラベルの循環勝敗関係における一対一対応の最小・最大勝数
 documentation_of: ../../daily/algorithm/CyclicGestureMatches.hpp
 ---
 

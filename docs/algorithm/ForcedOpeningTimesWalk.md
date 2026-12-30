@@ -1,5 +1,5 @@
 ---
-title: 足踏みできない格子で解禁時刻を満たす最短到着
+title: セルの通過可否開始時刻付き格子の待機不可最短路
 documentation_of: ../../daily/algorithm/ForcedOpeningTimesWalk.hpp
 ---
 

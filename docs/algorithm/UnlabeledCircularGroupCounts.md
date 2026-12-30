@@ -1,5 +1,5 @@
 ---
-title: 指定した人数ごとに輪へ分け、回転と同サイズの輪の交換を除いた配置数を求める
+title: 区別する要素の指定サイズ巡回置換への分割数
 documentation_of: ../../daily/algorithm/UnlabeledCircularGroupCounts.hpp
 ---
 

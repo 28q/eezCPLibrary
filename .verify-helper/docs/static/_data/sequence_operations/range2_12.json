@@ -2,7 +2,7 @@
   {
     "id": "minimum-gap-carry-raises",
     "family": "range",
-    "title": "一点加算を右へ必要なだけ伝播し区間和を答える",
+    "title": "隣接差の下限を維持する一点加算と区間和",
     "problem": "整数列 $A$ と隣接差の下限 $K_i$ があり、初期列は制約を満たす。点を増やすたび、右側を必要最小限だけ増やして制約を維持し、指定区間の総和を答える。",
     "result": "オンライン加算、半開区間和、各点の現在値。",
     "path": "daily/algorithm/MinimumGapCarryRaises.hpp",
@@ -15,8 +15,8 @@
   {
     "id": "shared-interval-quota-activation",
     "family": "range",
-    "title": "区間ごとの必要稼働日数を満たす最少の起動日集合",
-    "problem": "$N$ 個の時刻と要求 $(l,r,k)$ が与えられる。すべての要求に対して $[l,r)$ に選ぶ時刻が $k$ 個以上になるよう、全体の選択数を最小化する。",
+    "title": "各区間の選択数下限を満たす最小点集合",
+    "problem": "N 個の整数位置と要求 (l,r,k) が与えられる。各要求について区間 [l,r) 内の選択点が k 個以上となるように、全体の選択点数を最小化する。",
     "result": "最少の起動時刻の昇順列。長さより大きな需要があれば `nullopt`。",
     "path": "daily/algorithm/SharedIntervalActivation.hpp",
     "aliases": [
@@ -28,8 +28,8 @@
   {
     "id": "dynamic-farthest-aisle-seat",
     "family": "range",
-    "title": "最近傍から最も遠い座席へ順に着席する",
-    "problem": "一列の席で到着者は他の人との最短距離が最大の空席に座る。同距離なら左を優先し、途中で指定席から退出できる。各着席位置を求める。",
+    "title": "最近傍選択点からの距離を最大にする空点の挿入・削除",
+    "problem": "1列の N 点から、選択済みのどの点にも属さない位置を追加する。最近傍選択点との距離が最大の点を選び、同距離なら最左を選ぶ。指定点の削除操作も処理する。",
     "result": "`seat()` が着席位置を返し、満席なら `nullopt`。`leave(i)` で席を空ける。",
     "path": "daily/algorithm/FarthestSeatRoom.hpp",
     "aliases": [
@@ -41,8 +41,8 @@
   {
     "id": "neighbor-ranking-minimum-rewards",
     "family": "range",
-    "title": "両隣との評点差を守る最少の正整数報酬を求める",
-    "problem": "整数の評点列に対し各人へ正整数の報酬を配る。隣り合い一方の評点が高ければその報酬も厳密に大きくする。総数が最小の配分を求める。",
+    "title": "隣接する元の値の大小関係を保つ正整数列の最小総和",
+    "problem": "整数列 A に対し、隣接2項の A の値が異なるとき B も同じ厳密な大小関係を満たす正整数列 B を選び、総和を最小化する。",
     "result": "各点で同時に最小となる配分と、その総和。",
     "path": "daily/algorithm/NeighborRatingRewards.hpp",
     "aliases": [
@@ -54,8 +54,8 @@
   {
     "id": "earliest-exact-unbloomed-gap",
     "family": "range",
-    "title": "両端だけ咲いた指定幅の隙間が初めて現れる日",
-    "problem": "毎日、それまで空いていた位置に花が一つ咲く。左右の端が開花済みで、その間にちょうど $K$ 個の未開花位置が連続する組が初めて生じる日を求める。",
+    "title": "両端が有効で内部 K 点が無効な区間の初出時刻",
+    "problem": "毎時刻、それまで無効だった位置を1点有効にする。両端が有効でその間のちょうど K 個の位置がすべて無効である区間の初出時刻を求める。",
     "result": "1始まりの最初の日と、条件を満たす両端の位置。存在しなければ `nullopt`。",
     "path": "daily/algorithm/FirstExactBloomGap.hpp",
     "aliases": [

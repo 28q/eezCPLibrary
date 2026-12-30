@@ -1,5 +1,5 @@
 ---
-title: 区間別制限速度と加速度から最大走行距離を求める
+title: 区間別速度上限・加速度上限の速度関数の最大積分値
 documentation_of: ../../daily/algorithm/TrainSpeedEnvelope.hpp
 ---
 

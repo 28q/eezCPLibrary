@@ -1,5 +1,5 @@
 ---
-title: 一人選ぶたび未選択全員の得点が下がるとき、選択得点の合計を最大化する
+title: 選択ごとに未選択値が減少する固定個数選択の最大和
 documentation_of: ../../daily/algorithm/FadingHappinessSelections.hpp
 ---
 

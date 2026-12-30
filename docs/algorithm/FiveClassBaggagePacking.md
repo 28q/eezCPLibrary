@@ -1,5 +1,5 @@
 ---
-title: 1〜5の重さ別個数を、容量1〜5の持ち主へ全て配れるか判定する
+title: 値 1〜5 の有限多重集合を容量 1〜5 の枠へ割り当てる可否判定
 documentation_of: ../../daily/algorithm/FiveClassBaggagePacking.hpp
 ---
 

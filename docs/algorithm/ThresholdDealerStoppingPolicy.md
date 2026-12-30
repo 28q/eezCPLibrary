@@ -1,5 +1,5 @@
 ---
-title: ディーラーの停止条件とバースト上限から最適停止方針を求める
+title: 一様増分の停止閾値と超過上限を持つ確率ゲームの最適停止
 documentation_of: ../../daily/algorithm/ThresholdDealerStoppingPolicy.hpp
 ---
 

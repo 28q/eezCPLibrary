@@ -1,5 +1,5 @@
 ---
-title: 隣のマスへの石移動で分布を一致させる
+title: 隣接セル間の単位移送による二非負整数行列一致の最小費用
 documentation_of: ../../daily/algorithm/GridStoneRedistribution.hpp
 ---
 

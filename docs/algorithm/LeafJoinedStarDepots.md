@@ -1,5 +1,5 @@
 ---
-title: 葉同士を結んだ木の星型路線区への分解
+title: 木の頂点素な星グラフ分割と異なる星の葉間接続制約
 documentation_of: ../../daily/algorithm/LeafJoinedStarDepots.hpp
 ---
 

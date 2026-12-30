@@ -1,5 +1,5 @@
 ---
-title: 降下する行程で向き替え費用を引いた回収点最大化
+title: 下向き単調移動と水平移動方向反転費用付き最大重み経路
 documentation_of: ../../daily/algorithm/DescendingStopsWithTurnEnergy.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 最安の未処理点と元の隣を印付けして選択順を求める
+title: 未処理最小要素と元の隣接位置を削除する順序
 documentation_of: ../../daily/algorithm/CheapestNeighborMarks.hpp
 ---
 

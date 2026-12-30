@@ -1,5 +1,5 @@
 ---
-title: 東行群・南行群が順に一斉移動するトーラス盤の停止時刻を調べる
+title: 東向き・南向きの二段階同時移動トーラス格子の停止時刻
 documentation_of: ../../daily/algorithm/TwoPhaseTorusTraffic.hpp
 ---
 

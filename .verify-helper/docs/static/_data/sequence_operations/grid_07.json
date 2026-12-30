@@ -16,7 +16,7 @@
   {
     "id": "last-dry-crossing",
     "family": "grid",
-    "title": "浸水後も上下を渡れる最後の時点を求める",
+    "title": "点削除後に上辺と下辺が連結な最後の時刻",
     "problem": "最初はすべて陸の長方形と、順番に浸水するセルが与えられる。上から下へ四近傍で渡れる最後の操作接頭辞と、その時点での渡り方を求める。",
     "result": "最後の時点・横断経路",
     "path": "daily/algorithm/LastDryCrossing.hpp",
@@ -100,7 +100,7 @@
   {
     "id": "costume-conflict-recolor",
     "family": "grid",
-    "title": "行・列内の重複を最少の塗り替えでなくす",
+    "title": "各行・各列に重複値を含まない行列への最少変更",
     "problem": "整数色の行列に対し、セルを任意の新色へ変更し、各行・各列が同色を二度含まないようにする最少変更数を求める。",
     "result": "最少変更数・新しいラベル",
     "path": "daily/algorithm/CostumeConflictRecolor.hpp",
@@ -114,7 +114,7 @@
   {
     "id": "largest-island-paint-cross",
     "family": "grid",
-    "title": "一行と一列を陸にして最大の島を作る",
+    "title": "一行と一列を1にして最大四連結成分サイズを最大化",
     "problem": "二値盤面に対し、一行と一列を選び、その全セルを陸にする。四近傍で連結な最大の島の面積と選択する行列を求める。",
     "result": "最大面積・中心位置",
     "path": "daily/algorithm/LargestIslandPaintCross.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "white-square-line-gain",
     "family": "grid",
-    "title": "白い正方形を一枚置いて真白な行・列を最大化する",
+    "title": "正方形一括0上書き後に全0となる行・列数の最大化",
     "problem": "二値盤面の盤内に $K\\times K$ の白い正方形を一枚置き、覆ったセルをすべて 0 にする。全セルが 0 の行数と列数の和の最大値を求める。",
     "result": "最大の行列数・配置左上",
     "path": "daily/algorithm/WhiteSquareLineGain.hpp",

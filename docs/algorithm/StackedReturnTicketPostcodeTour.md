@@ -1,5 +1,5 @@
 ---
-title: 復路券を逆順に使う郵便番号の辞書順最小巡回
+title: スタック逆順の帰還制約下での辞書順最小の初訪問番号列
 documentation_of: ../../daily/algorithm/StackedReturnTicketPostcodeTour.hpp
 ---
 

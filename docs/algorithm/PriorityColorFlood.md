@@ -1,5 +1,5 @@
 ---
-title: 同時に広がる複数の色を到着時刻と同着優先順で塗り分ける
+title: 到達時刻・同着優先順位による多始点ラベル伝播
 documentation_of: ../../daily/algorithm/PriorityColorFlood.hpp
 ---
 

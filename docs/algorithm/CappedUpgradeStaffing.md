@@ -1,5 +1,5 @@
 ---
-title: 各施策を一回まで選び、複数の能力が全て目標に届く費用を最小化する
+title: 0/1 選択でベクトルの成分下限を満たす最小費用
 documentation_of: ../../daily/algorithm/CappedUpgradeStaffing.hpp
 ---
 

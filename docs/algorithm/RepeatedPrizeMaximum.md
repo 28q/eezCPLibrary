@@ -1,5 +1,5 @@
 ---
-title: 重み付き抽選を繰り返して得る最高景品値の期待値を求める
+title: 同一離散分布の独立試行で得られる最大値の期待値
 documentation_of: ../../daily/algorithm/RepeatedPrizeMaximum.hpp
 ---
 

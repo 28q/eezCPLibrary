@@ -1,5 +1,5 @@
 ---
-title: 単品と二つの固定サイズのセットで目標個数をちょうど作る購入費を最小化する
+title: 単位サイズと二種類の固定サイズの無制限選択による指定総和の最小費用
 documentation_of: ../../daily/algorithm/ExactTwoBundleFactory.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 長方形の縁を反時計回りに進むロボットの位置と到着方向を得る
+title: 格子長方形の周上の巡回移動と接線方向の計算
 documentation_of: ../../daily/algorithm/PerimeterCommandRobot.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 次の荷物をふさぐコンテナだけを移して順に搬出する
+title: 容量制限付き複数スタックの指定順削除を実現する最少移し替え
 documentation_of: ../../daily/algorithm/RestrictedContainerYard.hpp
 ---
 

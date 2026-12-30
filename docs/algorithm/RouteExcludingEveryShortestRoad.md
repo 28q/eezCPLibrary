@@ -1,5 +1,5 @@
 ---
-title: どの最短行程の道路も使わない最短迂回路
+title: 全最短路に含まれる辺を除いた最短迂回路
 documentation_of: ../../daily/algorithm/RouteExcludingEveryShortestRoad.hpp
 ---
 

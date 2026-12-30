@@ -1,5 +1,5 @@
 ---
-title: 動的区間スケジューリングの最大件数をオンラインで維持する (OnlineIntervalScheduling)
+title: オンライン動的区間スケジューリング（最大非重複区間数）
 documentation_of: ../../fast/data-structure/OnlineIntervalScheduling.hpp
 ---
 

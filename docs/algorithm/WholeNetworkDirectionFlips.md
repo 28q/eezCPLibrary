@@ -1,5 +1,5 @@
 ---
-title: 道路全体の向きを一括反転しながら最少費用で移動する
+title: 全辺の向きの一括反転を許す有向グラフ最短路
 documentation_of: ../../daily/algorithm/WholeNetworkDirectionFlips.hpp
 ---
 

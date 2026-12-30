@@ -17,7 +17,7 @@
   {
     "id": "text-next-variable-distinct-letter-word",
     "family": "text",
-    "title": "相異なる文字だけからなる可変長語の辞書順次項",
+    "title": "全ての文字が相異なる可変長文字列の辞書順次項",
     "problem": "順序付きアルファベットと重複文字のない語に対し、同じ条件を満たす非空語のうち入力の直後にある語を求める。",
     "result": "次の語、最終なら nullopt",
     "path": "daily/string/AtCoderWordTransformations.hpp",
@@ -32,8 +32,8 @@
   {
     "id": "text-reverse-color-reading-splits",
     "family": "text",
-    "title": "赤を順読み・青を逆読みして同じ語になる彩色数",
-    "problem": "列の各位置を赤または青に塗ったとき、赤の順読みと青の逆読みが一致する彩色数を求める。",
+    "title": "順方向と逆方向で等しい二部分列への分割数",
+    "problem": "文字列の添字集合を二つの部分集合に分け、それぞれ順方向と逆方向に読む。二つの読み出し列が等しい分割数を求める。",
     "result": "位置を区別する正確な彩色数",
     "path": "daily/string/AtCoderWordTransformations.hpp",
     "anchor": "text-reverse-color-reading-splits",
@@ -47,7 +47,7 @@
   {
     "id": "text-minimum-alphabet-for-word-lengths",
     "family": "text",
-    "title": "指定長の語を辞書順で増やす最小文字種数",
+    "title": "指定長列の狭義辞書順増加を満たす最小アルファベット数",
     "problem": "正の長さの列に対し、指定長を持つ語を順に狭義辞書順増加で選ぶための最小アルファベット数を求める。",
     "result": "必要な文字種数",
     "path": "daily/string/AtCoderWordTransformations.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-neighbor-unequal-factor-partition",
     "family": "text",
-    "title": "隣同士だけ違う片へ最多分割する",
+    "title": "隣接部分文字列が相異なる最大連続分割数",
     "problem": "文字列を非空連続片に分け、隣り合う片だけが等しくない条件で片数を最大化する。",
     "result": "最多分割の各終端",
     "path": "daily/string/AtCoderWordTransformations.hpp",
@@ -92,8 +92,8 @@
   {
     "id": "text-equal-pair-rightward-overwrite-count",
     "family": "text",
-    "title": "同字二連の直後を染める最大操作数",
-    "problem": "列に対し、同じ文字が2個並びその直後が異なるとき、3文字目を前2文字と同じに変える操作を最多何回行えるか求める。",
+    "title": "aab→aaa（a≠b）の反復置換による最大操作回数",
+    "problem": "文字列中の aab（a≠b）を aaa に書き換える。可能な最大操作回数を求める。",
     "result": "最大回数",
     "path": "daily/string/AtCoderWordTransformations.hpp",
     "anchor": "text-equal-pair-rightward-overwrite-count",
@@ -122,7 +122,7 @@
   {
     "id": "text-palindrome-in-both-orders",
     "family": "text",
-    "title": "同じ長さ指定の補助語を前後につなぎ共に回文にする",
+    "title": "ST と TS が共に回文となる長さ K の補助文字列 T の存在判定",
     "problem": "語Sと非負の長さKに対し、長さKの同じ語Tを使ってSTとTSの両方を回文にできるか求める。",
     "result": "存在判定",
     "path": "daily/string/AtCoderWordTransformations.hpp",

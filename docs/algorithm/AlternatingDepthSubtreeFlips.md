@@ -1,5 +1,5 @@
 ---
-title: 偶数距離の子孫反転で目標の木へ
+title: 偶数距離の子孫の一括反転による二値頂点列変換
 documentation_of: ../../daily/algorithm/AlternatingDepthSubtreeFlips.hpp
 ---
 

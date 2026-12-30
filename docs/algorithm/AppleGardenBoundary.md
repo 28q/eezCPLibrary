@@ -1,5 +1,5 @@
 ---
-title: 距離に応じた実の格子を指定個数以上含む中心正方形を求める
+title: 原点からの距離で与えられる格子点値の中心正方形範囲和閾値
 documentation_of: ../../daily/algorithm/AppleGardenBoundary.hpp
 ---
 

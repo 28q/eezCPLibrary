@@ -1,5 +1,5 @@
 ---
-title: 専用端子と共用端子を持つ設備に、最多数の機器を最少費用で取り付ける
+title: 二種類の専用枠と共通枠への最大個数・最小費用割当
 documentation_of: ../../daily/algorithm/CompatiblePortPurchases.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 疎な色指定を満たす左上閉包の盤面を作る
+title: 指定 0/1 セルを満たす左上閉包行列の構成
 documentation_of: ../../daily/algorithm/FerrersMarkedCanvas.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 円周上の一度限りの報酬と歩行費の最大差
+title: 円周上の一度限りの頂点報酬−移動距離の最大化
 documentation_of: ../../daily/algorithm/CircularOneTimePrizeWalk.hpp
 ---
 

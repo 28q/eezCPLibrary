@@ -1,5 +1,5 @@
 ---
-title: 日々の為替と通貨別の値札から、予算内に指定点数を買える最初の日を求める
+title: 時刻別の二種類の換算率で個数・総費用制約を満たす最初の時刻
 documentation_of: ../../daily/algorithm/EarliestExchangePurchases.hpp
 ---
 

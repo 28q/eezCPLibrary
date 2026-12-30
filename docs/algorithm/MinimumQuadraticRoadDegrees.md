@@ -1,5 +1,5 @@
 ---
-title: 次数二乗に都市別重みを掛けた維持費が最小の道路木を設計する
+title: 頂点次数の二乗の重み付き和を最小化する木の構成
 documentation_of: ../../daily/algorithm/MinimumQuadraticRoadDegrees.hpp
 ---
 

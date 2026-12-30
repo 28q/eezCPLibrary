@@ -1,5 +1,5 @@
 ---
-title: 反射鏡と分岐器の盤で光が一度でも届くセルを求める
+title: 方向付き反射・分岐規則による到達可能格子セル
 documentation_of: ../../daily/algorithm/SplitterMirrorIllumination.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 周期ごとに四方へ広がるロボット群の到達領域
+title: 周期的な十字近傍増殖と共通方向移動で占有可能な全セル
 documentation_of: ../../daily/algorithm/ExpandingRobotFootprint.hpp
 ---
 

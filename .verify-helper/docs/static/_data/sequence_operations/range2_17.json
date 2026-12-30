@@ -2,7 +2,7 @@
   {
     "id": "length-coded-subsequence-blocks",
     "family": "range",
-    "title": "先頭に長さを書いたブロック列へ削除し全部分列も数える",
+    "title": "長さ k を先頭に持つブロックへの最小削除数と部分列数",
     "problem": "整数列から要素を削り、正の値 $k$ の直後にデータがちょうど $k$ 個続くブロックを連結する。最少削除でできる列と、成立する非空部分列の個数を求める。",
     "result": "最少削除の保持添字と、別APIによる有効な添字部分列の総数。",
     "path": "daily/algorithm/LengthCodedSubsequenceBlocks.hpp",
@@ -30,8 +30,8 @@
   {
     "id": "limited-blue-stroke-maximum-penalty",
     "family": "range",
-    "title": "青い筆を使える回数の下で誤色の最大罰を最小化する",
-    "problem": "全赤の列を、選んだ区間を青にする高々 $K$ 回の操作で塗る。目標と違う色の点に罰があるとき、その最大値を最小化する。",
+    "title": "二値列への区間代入1を高々 K 回行う最大不一致重みの最小化",
+    "problem": "初期値0の列に対し、区間の全点を1にする操作を高々 K 回行う。目標二値列と異なる位置に指定の罰則重みがあるとき、その最大値を最小化する。",
     "result": "最小の最大罰と、塗る半開区間の列。",
     "path": "daily/algorithm/LimitedBlueStrokePenalty.hpp",
     "aliases": [
@@ -82,8 +82,8 @@
   {
     "id": "deadline-decaying-event-rewards",
     "family": "range",
-    "title": "経過日数で価値が下がる催しを高々 K 回選ぶ",
-    "problem": "日に一つの催しがあり、参加価値は基礎点から前回参加後の経過日数と係数 $D$ の積を引いた値。初日は時刻一、初期の参加時刻は零として最高得点を求める。",
+    "title": "前回選択時刻との差を減点とする高々 K 点選択の最大重み和",
+    "problem": "時刻 t の基礎重み A[t] から、直前の選択時刻との差に D を掛けた値を減算する。初期の選択時刻は0とし、高々 K 個の時刻を選ぶ総重みの最大値を求める。",
     "result": "最大得点と参加した日の添字列（0始まり）。",
     "path": "daily/algorithm/LastVisitDiscountedRewards.hpp",
     "aliases": [

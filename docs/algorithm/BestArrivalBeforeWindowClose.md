@@ -1,5 +1,5 @@
 ---
-title: 閉店までに窓口を利用できる最少待ちの到着時刻
+title: 時間窓内の利用時間制約付き最小待ち時間
 documentation_of: ../../daily/algorithm/BestArrivalBeforeWindowClose.hpp
 ---
 

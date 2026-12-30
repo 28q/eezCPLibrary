@@ -1,5 +1,5 @@
 ---
-title: 重み付き Slope Trick (WeightedSlopeTrick)
+title: 重み付き Slope Trick（区分線形凸関数の更新・最小値）
 documentation_of: ../../daily/optimization/WeightedSlopeTrick.hpp
 ---
 

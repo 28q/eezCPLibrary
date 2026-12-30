@@ -1,5 +1,5 @@
 ---
-title: 位置別の等差加算を一斉に繰り返した各回のMEX
+title: 第 i 項に i を加える反復更新後の MEX
 documentation_of: ../../daily/algorithm/RampedAdditionMexTimeline.hpp
 ---
 

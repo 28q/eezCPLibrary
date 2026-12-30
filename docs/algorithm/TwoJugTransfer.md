@@ -1,5 +1,5 @@
 ---
-title: 2つの水差しを指定の水量にする
+title: 二変数の容量設定・零化・最大移送による最短状態変換
 documentation_of: ../../daily/algorithm/TwoJugTransfer.hpp
 ---
 

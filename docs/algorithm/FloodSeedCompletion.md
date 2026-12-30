@@ -1,5 +1,5 @@
 ---
-title: 有向伝播を目標集合で止める最少着火点
+title: 有向グラフの到達閉包を目標集合にする最少始点追加
 documentation_of: ../../daily/algorithm/FloodSeedCompletion.hpp
 ---
 

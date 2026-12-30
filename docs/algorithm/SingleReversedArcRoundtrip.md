@@ -1,5 +1,5 @@
 ---
-title: 一度だけ有向道路を逆走する往復で訪問頂点数を最大化
+title: 一度の辺逆走を許す有向グラフの最大異なる頂点数の閉歩道
 documentation_of: ../../daily/algorithm/SingleReversedArcRoundtrip.hpp
 ---
 

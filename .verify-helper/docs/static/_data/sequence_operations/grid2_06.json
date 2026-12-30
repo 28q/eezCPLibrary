@@ -2,7 +2,7 @@
   {
     "id": "selective-exit-barriers",
     "family": "grid",
-    "title": "良い駒だけが出口へ届くよう空き床を塞ぐ",
+    "title": "一方の頂点集合だけを出口へ連結できる障害セル配置",
     "problem": "壁、空き床、良い駒 G と悪い駒 B の配置がある。空き床の一部を壁にしてすべての G を右下の出口に通し、どの B も出口に届かなくする配置を求める。",
     "result": "条件を満たす盤面、または不可能。",
     "path": "daily/algorithm/SelectiveExitBarriers.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "retain-k-inland-lakes",
     "family": "grid",
-    "title": "囲まれた湖をちょうど K 個だけ残す最少埋め立て",
+    "title": "外周と非連結な四連結成分を K 個残す最少セル削除",
     "problem": "長方形の水・陸盤のうち、外周に接しない水の四連結成分を湖とする。湖を選んで成分全体を陸に変え、ちょうど K 湖を残すときの最少埋め立てセル数と完成盤を求める。",
     "result": "埋めたセル数と完成盤。湖が少なすぎれば不可能。",
     "path": "daily/algorithm/RetainKInlandLakes.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "prefix-entry-ball-pushes",
     "family": "grid",
-    "title": "左または上の端から球を押し込んで指定盤を作る",
+    "title": "行・列の接頭辞の最初の 0 を 1 にする操作による行列構成",
     "problem": "空の長方形に、行の左端か列の上端から球を押し込む。既に球があるセルでは元の球を奥へ押し、最初の空きセルまで進んで停止する。指定の二値盤を作る押し込み列を求める。",
     "result": "各操作の軸と行・列番号。作れなければ不可能。",
     "path": "daily/algorithm/PrefixEntryBallPushes.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "exterior-cheese-melting",
     "family": "grid",
-    "title": "外気に二辺以上触れたチーズを同時に融かす",
+    "title": "外部の空領域に二辺以上接するセルを反復削除する時刻行列",
     "problem": "空洞を含むチーズ盤の外側に無限の空気がある。外気に上下左右の二辺以上が接するチーズセルを毎時同時に融かすとき、全セルの消失時刻を求める。",
     "result": "消失時刻の行列。最初から空気のセルは0。",
     "path": "daily/algorithm/ExteriorCheeseMelting.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "orbiting-rain-clouds",
     "family": "grid",
-    "title": "雲を環状移動し対角の水を複製して再生成する",
+    "title": "トーラス上の平行移動する点集合の加算・対角近傍加算・再配置",
     "problem": "水量盤と初期雲と移動指示に対し、雲をトーラス上で一斉平行移動し、雨を1加える。着地点は盤内の水を含む対角隣接セル数の分だけさらに増やす。その時着地していない水量2以上のセルは水2を使って次の雲になる。最終状態を求める。",
     "result": "最終の各セルの水量と雲の配置。",
     "path": "daily/algorithm/OrbitingRainClouds.hpp",

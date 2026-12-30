@@ -1,5 +1,5 @@
 ---
-title: 寄り道で報酬を回収できる木の二駅間の最大利益
+title: 各辺高々二回の木歩道で初回頂点報酬−辺費用の最大値
 documentation_of: ../../daily/algorithm/TwiceTraversableTreeRewards.hpp
 ---
 

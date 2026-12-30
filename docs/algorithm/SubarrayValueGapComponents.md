@@ -1,5 +1,5 @@
 ---
-title: 全区間の異なる値を整列したときの飛び越しを合計する
+title: 区間内の相異なる値の連続整数区間数から1引いた値の総和
 documentation_of: ../../daily/algorithm/SubarrayValueGapComponents.hpp
 ---
 

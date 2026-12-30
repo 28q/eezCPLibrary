@@ -1,5 +1,5 @@
 ---
-title: 選んだ三品のうち、少なくとも片方の属性が全品で異なる選び方を数える
+title: 二属性の少なくとも一方が全要素で相異なる三つ組数
 documentation_of: ../../daily/algorithm/DistinctAxisItemTriples.hpp
 ---
 

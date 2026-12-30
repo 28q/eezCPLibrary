@@ -44,8 +44,8 @@
   {
     "id": "slide-two-stones-into-hole",
     "family": "perm",
-    "title": "2連空きマスへ隣接した2石を移す",
-    "problem": "二色の石が並ぶ列に長さ2の空白が1つある。別の隣接2石を順序を保って空白へ移し、指定配置にする。",
+    "title": "2連空欄へ隣接2要素を移動する列変換",
+    "problem": "二種類の値と長さ2の空欄1つからなる列に対し、隣接する2要素を順序を保って空欄へ移す操作で指定列にする。",
     "result": "最小手数と各出発位置。上限切れと到達不能は別。",
     "path": "daily/algorithm/ContestPermutationMoves.hpp",
     "anchor": "slide-two-stones-into-hole",
@@ -72,7 +72,7 @@
   {
     "id": "complete-bipartite-swap-distance",
     "family": "perm",
-    "title": "異なる側の2位置だけを交換する最短距離",
+    "title": "二部集合の異なる側の添字間交換による最小整列回数",
     "problem": "各添字に二部の所属があり、反対側の位置どうししか交換できない。固定置換を整列する最少回数を求める。",
     "result": "最少回数。二部の片側が空なら初期状態のみ。",
     "path": "daily/algorithm/ContestPermutationMoves.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "gather-sorted-all-label-prefixes",
     "family": "perm",
-    "title": "小さい方から K 個を順序通りの連続位置に集める",
+    "title": "0,…,K−1 を昇順の連続区間にする最小隣接交換数（全 K）",
     "problem": "置換について、各 K ごとに 0,…,K−1 をこの順の連続区間にする最小隣接交換数をすべて求める。",
     "result": "各 K の最小回数と最適な左端。K ごと別々の初期状態から解く。",
     "path": "daily/algorithm/ContestPermutationMoves.hpp",

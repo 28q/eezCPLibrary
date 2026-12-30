@@ -1,5 +1,5 @@
 ---
-title: 等面積分割の色ごとの面積と連結成分数を検算する
+title: ラベルごとの等面積かつ連結な格子分割の検証
 documentation_of: ../../daily/algorithm/EqualConnectedDistricts.hpp
 ---
 

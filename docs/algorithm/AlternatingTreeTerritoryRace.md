@@ -1,5 +1,5 @@
 ---
-title: 交互に隣接地を取る木の陣取り
+title: 木上で隣接未選択点を交互に取る二者の占有数と勝敗
 documentation_of: ../../daily/algorithm/AlternatingTreeTerritoryRace.hpp
 ---
 

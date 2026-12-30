@@ -1,5 +1,5 @@
 ---
-title: 順番に農場を閉鎖したとき開いている道路網の連結を追跡する
+title: 頂点の逐次削除後の残存誘導グラフの連結性
 documentation_of: ../../daily/algorithm/SuccessiveBarnClosures.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 2列の混ぜ方の個数と切り替え回数
+title: 2列の順序保存マージと目標列一致の個数・最小切替回数
 documentation_of: ../../daily/string/SequenceInterleaving.hpp
 ---
 

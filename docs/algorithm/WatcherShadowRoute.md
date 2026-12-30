@@ -1,5 +1,5 @@
 ---
-title: 監視者の視線を横切らずに歩く最短路
+title: 障害物で遮られる方向付き直線を避ける格子最短路
 documentation_of: ../../daily/algorithm/WatcherShadowRoute.hpp
 ---
 

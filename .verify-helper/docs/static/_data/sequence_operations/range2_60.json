@@ -2,7 +2,7 @@
   {
     "id": "batched-quarter-reduction-rounds",
     "family": "range",
-    "title": "整数区間を同時二項の四分の一切り捨てでゼロにする",
+    "title": "異なる2項を floor(x/4) に置換して全項0にする最小回数",
     "problem": "整数区間 $[L,R]$ の各値を1個ずつ並べる。一手で異なる二位置を選び、それぞれを4で割って切り捨てる。すべてを0にする最少回数を各区間について求める。",
     "result": "戻り値は区間ごとの最少回数。区間を展開しない。",
     "path": "daily/algorithm/BatchedQuarterReductionRounds.hpp",
@@ -29,8 +29,8 @@
   {
     "id": "nearby-pickup-or-fabrication",
     "family": "range",
-    "title": "隣接移動と新規配置で中心に指定個数を回収する",
-    "problem": "二値列から一つの回収位置を選ぶ。その位置の1を回収し、隣接交換で既存の1を運ぶか、中心以外の0を1に変える。新規配置の上限の下で計 $K$ 個回収する最少手数を求める。",
+    "title": "隣接交換と0→1の回数制約付きの K 個の1の取得最小費用",
+    "problem": "二値列の中心位置を一つ選ぶ。隣接交換または中心以外の0→1置換を許し、中心の1を取得する。置換回数の上限付きで計 K 個の1を取得する最少回数を求める。",
     "result": "moves、中心 center、既存から取る個数 originals。達成不可は nullopt。",
     "path": "daily/algorithm/NearbyPickupOrFabrication.hpp",
     "aliases": [
@@ -85,8 +85,8 @@
   {
     "id": "fatigue-limited-parallel-work",
     "family": "range",
-    "title": "仕事時間が一単位ごと増える並列担当者へ整数仕事を配る",
-    "problem": "担当者 i が第 j 単位を処理するのに $jt_i$ 時間かかる。全員が同時に開始するとき、$H$ 単位の仕事を完了する最短時間と分担を求める。",
+    "title": "担当 i に k 項を割り振る費用 t[i]k(k+1)/2 の最大値最小化",
+    "problem": "整数 H と係数 t[i] が与えられる。非負整数 k[i] に対し Σk[i]=H、費用 `t[i]k[i](k[i]+1)/2` の最大値を最小化する。",
     "result": "time と総和が H の非負整数列 units を返す。",
     "path": "daily/algorithm/FatigueLimitedParallelWork.hpp",
     "aliases": [

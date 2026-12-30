@@ -1,5 +1,5 @@
 ---
-title: 往復を通して一度だけ使える給油券で最小費用の往復を作る
+title: 一次元往復移動と各点一回限りの残量加算の最小費用
 documentation_of: ../../daily/algorithm/SingleUseRoundtripFuel.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 需要を更新できる木上の重み付き中央値 (DynamicTreeMedian)
+title: 木上の重み付き中央値（頂点重み更新・距離和最小化）
 documentation_of: ../../daily/tree/DynamicTreeMedian.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/tree/DynamicTreeMedian.hpp
 
 ## 問題例
 
-木状の道路網で各地点の利用者数が変わる。利用者全員の移動距離の合計を最小にする施設の候補地点を求める。辺の長さがどれも正なら、最適な頂点の集合は辺長の具体値に依存しない。
+非負頂点重みを更新する木で、重み付き距離和を最小化する頂点集合を求める。辺長が正なら最適頂点集合は具体的な辺長に依存しない。
 
 ## API
 

@@ -1,5 +1,5 @@
 ---
-title: 通った道路番号を連結した数を最小にする旅程
+title: 辺ラベルを連結した整数の最小値を達成する経路
 documentation_of: ../../daily/algorithm/SmallestJoinedRoadNumber.hpp
 ---
 

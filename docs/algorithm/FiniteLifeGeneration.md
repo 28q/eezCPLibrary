@@ -1,5 +1,5 @@
 ---
-title: 八近傍の生存・誕生規則で世代を同時更新する
+title: 二値格子の八近傍個数に依存する同時更新（ライフゲーム）
 documentation_of: ../../daily/algorithm/FiniteLifeGeneration.hpp
 ---
 

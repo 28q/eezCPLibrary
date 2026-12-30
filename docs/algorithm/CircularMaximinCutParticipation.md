@@ -1,5 +1,5 @@
 ---
-title: 円環の分割片の最小重みを最大にし、使える切れ目を求める
+title: 円環の K 区間分割の最小区間和最大化と可能な切断位置
 documentation_of: ../../daily/algorithm/CircularMaximinCutParticipation.hpp
 ---
 

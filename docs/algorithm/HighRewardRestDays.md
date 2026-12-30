@@ -1,5 +1,5 @@
 ---
-title: 大きい報酬の後に連休を入れ、期限内の収入を最大化する
+title: 閾値超過タスクの直後に d 日の空白を置く報酬最大化
 documentation_of: ../../daily/algorithm/HighRewardRestDays.hpp
 ---
 

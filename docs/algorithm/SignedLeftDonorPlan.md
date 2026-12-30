@@ -1,5 +1,5 @@
 ---
-title: 左の +1・−1 を使って右の要素を動かす
+title: 値±1の左要素を右側の要素に加える列変換
 documentation_of: ../../daily/algorithm/SignedLeftDonorPlan.hpp
 ---
 

@@ -2,7 +2,7 @@
   {
     "id": "bag-longest-leg-majority-removal",
     "family": "multiset",
-    "title": "最長の脚が全体の過半数になるよう、脚を取り除く費用を最小にする",
+    "title": "最大値の頻度が残存数の過半数となる最小削除費用",
     "problem": "各脚に長さと取り外し費用がある。少なくとも一本を残し、残した最長の長さを持つ脚が残存本数の半分を厳密に超えるようにする。",
     "result": "最小費用と達成する最長の長さを返し、空なら解なし",
     "path": "daily/algorithm/LongestLegMajorityRemoval.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-synchronized-half-period",
     "family": "multiset",
-    "title": "開始時刻が異なる同周期の点灯器すべてがオンになる最初の区間を求める",
+    "title": "開始時刻の異なる周期 2K の半周期区間の共通最早時刻",
     "problem": "各装置は指定された整数時刻に点灯し、その後は $K$ 時刻オン、$K$ 時刻オフを繰り返す。全装置設置後の整数時刻を考える。",
     "result": "全装置が点灯する最初の閉区間を返す、存在しなければ解なし",
     "path": "daily/algorithm/SynchronizedHalfPeriod.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-prebid-alternating-draft",
     "family": "multiset",
-    "title": "交互指名の前に後手が値を増やせるとき、先手の取り分優位を最小化する",
+    "title": "事前加算予算付きの交互要素選択ゲームの最小得点差",
     "problem": "共通評価の非負整数品を二人が一個ずつ交互に取り、先手は取り分の差を最大化、後手は最小化する。ゲーム前に後手は評価値を合計 $K$ まで増やせる。",
     "result": "最終差の最小値と達成する元添字別の増加量を返す",
     "path": "daily/algorithm/PrebidAlternatingDraft.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-two-and-three-point-line",
     "family": "multiset",
-    "title": "シュート距離を二点・三点に分け、得点差が最大になるラインを選ぶ",
+    "title": "閾値による 2・3 の得点割当における二列の得点差最大化",
     "problem": "二チームの成功したシュート距離を与える。非負の整数距離 $D$ までを2点、これより遠ければ3点とする。",
     "result": "第一チームの得点差を最大化し、同差なら第一得点を最大化する。閾値と両得点を返す",
     "path": "daily/algorithm/TwoAndThreePointLine.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-bug-budget-line-allocation",
     "family": "multiset",
-    "title": "ちょうど指定行数を担当者に配り、誤り総数が上限内となる配分数を求める",
+    "title": "重み付き非負整数配分で個数総和と重み和上限を満たす解数",
     "problem": "担当者 $i$ が書く一行には必ず $a_i$ 個の誤りがある。担当者ごとの非負の行数を選び、総行数を指定値に合わせる。",
     "result": "誤りが上限以下となる異なる担当行数ベクトルの個数を指定法で返す。行の並び順は区別しない",
     "path": "daily/algorithm/BugBudgetLineAllocation.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-balanced-playlist-quota",
     "family": "multiset",
-    "title": "対象全員の登場回数の最小値を最大にし、変更曲数を最少にする",
+    "title": "全ラベルの最小頻度最大化と変更回数最小化",
     "problem": "放送表の各枠に一人の歌手番号がある。対象 $1,\\ldots,M$ のどの人の登場回数もできるだけ多くするため、各枠の番号を別の任意の番号へ変更できる。",
     "result": "最小登場回数の最大値と、その回数を達成する最少の変更（位置と新番号）を返す",
     "path": "daily/algorithm/BalancedPlaylistQuota.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-compatible-port-purchases",
     "family": "multiset",
-    "title": "専用端子と共用端子を持つ設備に、最多数の機器を最少費用で取り付ける",
+    "title": "二種類の専用枠と共通枠への最大個数・最小費用割当",
     "problem": "各機器は一つの規格の端子を一つ使い、一度だけ買える。規格ごとの専用端子数と、どの規格でも使える共用端子数を与える。",
     "result": "設置台数を最大にし、同じ台数の中で合計代金を最小にする。購入添字と使用する端子種別を返す",
     "path": "daily/algorithm/CompatiblePortPurchases.hpp",

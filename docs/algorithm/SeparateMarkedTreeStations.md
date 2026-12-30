@@ -1,5 +1,5 @@
 ---
-title: 指定駅を残して互いに行き来できなくする最少の中継駅休止数
+title: 木で指定頂点同士を分離する最小非指定頂点カット
 documentation_of: ../../daily/algorithm/SeparateMarkedTreeStations.hpp
 ---
 

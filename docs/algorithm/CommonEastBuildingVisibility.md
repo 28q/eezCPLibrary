@@ -1,5 +1,5 @@
 ---
-title: 二つの観測点の両方から見える右側の建物数
+title: 2位置より右側で両方の可視条件を満たす添字数
 documentation_of: ../../daily/algorithm/CommonEastBuildingVisibility.hpp
 ---
 

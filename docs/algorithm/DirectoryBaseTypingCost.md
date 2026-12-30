@@ -1,5 +1,5 @@
 ---
-title: 全ファイルへの相対パス入力が最も短い開始ディレクトリを選ぶ
+title: 根付き木のファイル頂点への相対経路文字数総和最小化
 documentation_of: ../../daily/algorithm/DirectoryBaseTypingCost.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 木に1本だけ臨時道路を加えてちょうど指定歩数で移る
+title: 木にクエリごとに一辺を追加した K 歩の到達判定
 documentation_of: ../../daily/algorithm/TemporaryTreeShortcutWalk.hpp
 ---
 

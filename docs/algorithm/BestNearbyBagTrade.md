@@ -1,5 +1,5 @@
 ---
-title: 価格差に上限を付けて二袋から一品ずつ選ぶ
+title: 二列の絶対差 D 以下の添字対における和の最大値
 documentation_of: ../../daily/algorithm/BestNearbyBagTrade.hpp
 ---
 

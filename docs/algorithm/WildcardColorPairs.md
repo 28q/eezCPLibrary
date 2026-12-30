@@ -1,5 +1,5 @@
 ---
-title: 無色の品を含む左右二袋から最大数の同色ペアを作る
+title: 任意ラベルに一致する要素を含む二集合の最大マッチング
 documentation_of: ../../daily/algorithm/WildcardColorPairs.hpp
 ---
 

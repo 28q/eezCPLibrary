@@ -1,5 +1,5 @@
 ---
-title: 在庫を左隣へ送って最終最大値を最小化する
+title: 左隣への単位移送による列の最大値の最小化
 documentation_of: ../../daily/algorithm/LeftwardTransferPeak.hpp
 ---
 

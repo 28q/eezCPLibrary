@@ -2,7 +2,7 @@
   {
     "id": "bag-roaming-occupancy-count",
     "family": "multiset",
-    "title": "一部屋一人からちょうど指定回数移動した後の占有数ベクトルを数える",
+    "title": "各成分 1 の初期ベクトルから指定回数の単位移送後のベクトル数",
     "problem": "番号付きの $N$ 部屋に一人ずついる。一手で一人を別の任意の部屋に移す。人の名前は最後に区別しない。",
     "result": "ちょうど $K$ 手後の相異なる占有数ベクトルの個数を法1000000007で返す",
     "path": "daily/algorithm/RoamingOccupancyCount.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-without-replacement-color-profile",
     "family": "multiset",
-    "title": "非復元抽出の個数ごとに、得られる色の種類数の期待値を求める",
+    "title": "非復元抽出した要素の異なるラベル数の期待値（全抽出数）",
     "problem": "各色の品の個数が与えられる。個体を区別し、全体から一様にちょうど $K$ 個を非復元抽出する。",
     "result": "抽出サイズ $K=0,\\ldots,N$ ごとの異色数の期待値を法998244353で返す",
     "path": "daily/algorithm/WithoutReplacementColorProfile.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-distinct-color-group-spectrum",
     "family": "multiset",
-    "title": "同色を同じ班に入れないラベル付き個人の班分けを、全班数について数える",
+    "title": "同一ラベルが重複しない区別付き要素分割数（全グループ数）",
     "problem": "色ごとの人数が与えられる。人は区別し、同一色から各班に入る人数は高々一人とする。班には名前がなく空班は作らない。",
     "result": "班数ごとの相異なる分割数を指定した法で返す",
     "path": "daily/algorithm/DistinctColorGroupSpectrum.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-five-class-baggage-packing",
     "family": "multiset",
-    "title": "1〜5の重さ別個数を、容量1〜5の持ち主へ全て配れるか判定する",
+    "title": "値 1〜5 の有限多重集合を容量 1〜5 の枠へ割り当てる可否判定",
     "problem": "重量1から5の荷物が各何個あり、容量1から5の運搬者が各何人いるかが与えられる。一人には容量以下の荷物を何個でも渡せる。",
     "result": "個数を展開せず、全荷物を割り振れるかを判定する",
     "path": "daily/algorithm/FiveClassBaggagePacking.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-random-box-product-growth",
     "family": "multiset",
-    "title": "重み付き抽選で球を一個ずつ追加した後の、箱内個数の積の期待値を求める",
+    "title": "重みに比例した独立ランダム成分加算後の成分積の期待値",
     "problem": "各箱の初期個数と抽選重みがあり、各回独立に重み比例で一箱を選んで一個足す。",
     "result": "指定回数後の全箱の個数の積の期待値を法998244353で返す",
     "path": "daily/algorithm/RandomBoxProductGrowth.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-repeated-cookie-top-totals",
     "family": "multiset",
-    "title": "ちょうどK個を重複可で選ぶ全多重集合の上位X個の評価合計を求める",
+    "title": "重複可の K 要素選択で上位 X 個の評価値を合計",
     "problem": "各品種には評価値があり、同一品種を何個でも選べる。個数がちょうど $K$ の選び方は品種ごとの個数だけで区別する。",
     "result": "評価合計の降順上位 $X$ 個を返す。同点でも異なる品種個数なら重複して返し、全通りより多い要求は全て返す",
     "path": "daily/algorithm/RepeatedCookieTopTotals.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-team-size-consent-splits",
     "family": "multiset",
-    "title": "各人が許す人数区間を守って二チームに分かれる方法を数える",
+    "title": "個別サイズ許容区間付きの二群分割数",
     "problem": "各人には自分の所属チームに許容する人数の閉区間がある。人を区別し、全員を空でない名前付き二チームに分ける。",
     "result": "許容条件を全て満たす分け方を、第一チームの人数ごとに法998244353で返す",
     "path": "daily/algorithm/TeamSizeConsentSplits.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-largest-pile-or-layer-game",
     "family": "multiset",
-    "title": "最大の山丸ごとと全山から一個ずつの二択で、最後に取った側が負けるゲームを判定する",
+    "title": "最大要素の削除または全正要素の単位減算を選ぶミゼールゲーム",
     "problem": "菓子の山の大きさが与えられる。一手で最大の山一つを除くか、全ての非空の山から一個ずつ取る。最後に取った側が負ける。",
     "result": "双方最善のとき先手が勝つかを返す",
     "path": "daily/algorithm/LargestPileOrLayerGame.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 矢印を書き換えて目標へ導く
+title: 格子の機能グラフで指定終点へ到達させる最少方向変更
 documentation_of: ../../daily/algorithm/ArrowGridReroute.hpp
 ---
 

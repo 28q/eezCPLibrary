@@ -1,5 +1,5 @@
 ---
-title: オンラインの地点追加と最短距離の全成分同時結合
+title: 点の追加と最近接距離を持つ全連結成分の同時併合
 documentation_of: ../../daily/algorithm/IncrementalClosestCityGroupMerges.hpp
 ---
 

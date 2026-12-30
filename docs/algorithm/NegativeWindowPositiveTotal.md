@@ -1,5 +1,5 @@
 ---
-title: 全体の和は正、すべての部分長方形の和は負
+title: 全体和が正かつ全 a×b 部分矩形和が負の整数行列構成
 documentation_of: ../../daily/algorithm/NegativeWindowPositiveTotal.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 二色の材料比を入れ替えられる二種類の贈答セットを最多数作る
+title: 二成分の係数を入れ替えた消費ベクトルの最大個数
 documentation_of: ../../daily/algorithm/ReversibleTwoIngredientKits.hpp
 ---
 

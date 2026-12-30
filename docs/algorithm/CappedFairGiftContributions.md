@@ -1,5 +1,5 @@
 ---
-title: 各人の支払上限を守り、共同購入代を最も均等に割り振る
+title: 個別上限付き整数配分で平均からの偏差を辞書順最小化
 documentation_of: ../../daily/algorithm/CappedFairGiftContributions.hpp
 ---
 

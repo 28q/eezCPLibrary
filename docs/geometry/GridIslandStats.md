@@ -1,5 +1,5 @@
 ---
-title: グリッドの島ラベル・面積・周長・外接枠
+title: 二値格子の4近傍連結成分・面積・周長・外接矩形
 documentation_of: ../../daily/geometry/GridIslandStats.hpp
 ---
 

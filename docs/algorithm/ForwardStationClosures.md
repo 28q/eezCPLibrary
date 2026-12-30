@@ -1,5 +1,5 @@
 ---
-title: 前向き交通網で各駅を閉鎖したときの最少移動回数
+title: DAGの各頂点を独立に削除した始点終点間距離
 documentation_of: ../../daily/algorithm/ForwardStationClosures.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 輪上の独立な整数抽選で、隣のどちらかに指定倍数が出る辺数の期待値を求める
+title: 円環の隣接二変数の少なくとも一方が指定倍数となる辺数の期待値
 documentation_of: ../../daily/algorithm/NeighborPrizeExpectation.hpp
 ---
 

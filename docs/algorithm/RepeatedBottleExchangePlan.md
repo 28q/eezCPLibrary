@@ -1,9 +1,9 @@
 ---
-title: 消費と返却の異なる交換を行える最大回数を求める
+title: x≥A[i] のとき x←x−A[i]+B[i] を行える最大回数
 documentation_of: ../../daily/algorithm/RepeatedBottleExchangePlan.hpp
 ---
 
-保有個数と交換規則 $(A_i,B_i)$ が与えられる。高々保有数の $A_i$ 個を渡して $B_i<A_i$ 個取り戻す交換を繰り返す。最多交換回数を求める。
+初期整数 x と整数対 (A[i],B[i])（0≤B[i]<A[i]）が与えられる。x≥A[i] の場合に x←x−A[i]+B[i] と更新できる。最大更新回数を求める。
 
 ## API
 

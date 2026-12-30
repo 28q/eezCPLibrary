@@ -1,5 +1,5 @@
 ---
-title: 周期的に流れる吹雪の谷を待機も使って最速で横断する
+title: 周期的に移動する障害物付き格子の最短到着時刻
 documentation_of: ../../daily/algorithm/PeriodicBlizzardCrossing.hpp
 ---
 

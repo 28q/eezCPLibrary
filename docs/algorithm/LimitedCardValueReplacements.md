@@ -1,5 +1,5 @@
 ---
-title: 上書きできる枚数に上限がある値札で手札の総和を最大化する
+title: 上書き個数制限付きの値置換で総和を最大化
 documentation_of: ../../daily/algorithm/LimitedCardValueReplacements.hpp
 ---
 

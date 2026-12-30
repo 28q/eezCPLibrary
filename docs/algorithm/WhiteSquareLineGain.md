@@ -1,5 +1,5 @@
 ---
-title: 白い正方形を一枚置いて真白な行・列を最大化する
+title: 正方形一括0上書き後に全0となる行・列数の最大化
 documentation_of: ../../daily/algorithm/WhiteSquareLineGain.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 単純路で最も重い道路に選ばれる全道路別頻度
+title: 単純路の最大辺重みに選ばれる各辺の頻度
 documentation_of: ../../daily/algorithm/HeaviestRoadPathFrequencies.hpp
 ---
 

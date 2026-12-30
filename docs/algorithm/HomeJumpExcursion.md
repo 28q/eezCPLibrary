@@ -1,5 +1,5 @@
 ---
-title: 連続後退を禁止した跳躍で家へ帰る
+title: 連続後方ジャンプ禁止・禁止座標付き一次元最短路
 documentation_of: ../../daily/algorithm/HomeJumpExcursion.hpp
 ---
 

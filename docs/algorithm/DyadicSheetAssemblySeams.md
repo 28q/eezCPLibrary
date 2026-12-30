@@ -1,5 +1,5 @@
 ---
-title: 半サイズの紙を二枚ずつ貼って一枚を作る最小継ぎ目長を求める
+title: 二要素を一上位サイズへ併合する目標サイズの最小費用
 documentation_of: ../../daily/algorithm/DyadicSheetAssemblySeams.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 壁で反射し衝突消滅するロボットの時刻
+title: 線分上の等速点の端点反射・整数時刻衝突消滅の時刻
 documentation_of: ../../daily/algorithm/ReflectingRobotAnnihilation.hpp
 ---
 

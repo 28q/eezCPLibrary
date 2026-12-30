@@ -1,5 +1,5 @@
 ---
-title: 障害物のある多車線道路で横移動を最小化する
+title: 障害位置付き多状態の前進費用0・状態変更費用1の最短路
 documentation_of: ../../daily/algorithm/RoadLaneChanges.hpp
 ---
 

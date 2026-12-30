@@ -1,5 +1,5 @@
 ---
-title: 障害区間をまたぐ二段高パイプラインの最小費用
+title: 禁止位置と二値高さ遷移の費用付き最小費用列
 documentation_of: ../../daily/algorithm/ObstaclePipelineLevelPlan.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 住宅長方形の実在する家から総移動距離最小の集合場所を選ぶ
+title: 長方形内の格子点からマンハッタン距離総和最小の点を選択
 documentation_of: ../../daily/algorithm/OccupiedRectangleMeetingHome.hpp
 ---
 

@@ -41,8 +41,8 @@
   {
     "id": "face-run-capped-roll-counts",
     "family": "range",
-    "title": "面ごとの連続上限を満たす出目列を数える",
-    "problem": "各面 $j$ に連続して現れてよい最大回数 $R_j$ が与えられる。長さ $N$ の出目列の数と、最後の面別の内訳を求める。",
+    "title": "各記号の最大連続出現回数制約を満たす列数",
+    "problem": "各記号 j に最大連続出現長 R[j] が与えられる。長さ N の列で全制約を満たす総数と末尾記号別内訳を求める。",
     "result": "total と ending[j] を $10^9+7$ で割った非負剰余として返す。",
     "path": "daily/algorithm/FaceRunCappedRollCounts.hpp",
     "aliases": [
@@ -67,7 +67,7 @@
   {
     "id": "balanced-two-row-interval-selections",
     "family": "range",
-    "title": "区間ごとに上下から一つずつ選んで上下の合計を等しくする",
+    "title": "二列の各位置から一方を選んで選択元ごとの和が等しい区間数",
     "problem": "長さの等しい整数列 $A,B$ に対して非空の連続区間を選び、各位置で上列または下列の一方を採用する。上列の採用値の和と下列の採用値の和が等しい選び方を、右端別に数える。",
     "result": "出力 [i] は右端 i を含む区間と列選択の組数を $10^9+7$ で割った値。",
     "path": "daily/algorithm/BalancedTwoRowIntervalSelections.hpp",

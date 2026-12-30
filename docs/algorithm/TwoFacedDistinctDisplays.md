@@ -1,5 +1,5 @@
 ---
-title: 二色の面がある全ての札について一面を選び、見える色数を最大化する
+title: 各整数対から一値を選び異なる値の個数を最大化
 documentation_of: ../../daily/algorithm/TwoFacedDistinctDisplays.hpp
 ---
 

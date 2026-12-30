@@ -1,5 +1,5 @@
 ---
-title: 左上の連結成分を五回塗り替え指定色になる最大面積を求める
+title: 左上を含む同値成分の5回色変更で指定色成分面積最大化
 documentation_of: ../../daily/algorithm/TargetColorFloodFive.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 動的区間スケジューリングをオフラインで解く (OfflineIntervalScheduling)
+title: オフライン動的区間スケジューリング（最大非重複区間数）
 documentation_of: ../../fast/data-structure/OfflineIntervalScheduling.hpp
 ---
 

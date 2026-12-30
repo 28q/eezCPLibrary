@@ -31,7 +31,7 @@
   {
     "id": "nullable-star-bracket-expansion",
     "family": "text",
-    "title": "星印を空・開き・閉じ括弧にする",
+    "title": "* を空・(・) に置換する正則括弧列補完",
     "problem": "丸括弧と星印の列を、星印を空文字または括弧 1 文字にして正しい括弧列にする。",
     "result": "使用する星印数が最少の割当。",
     "path": "daily/string/BracketEditOperations.hpp",
@@ -59,7 +59,7 @@
   {
     "id": "consecutive-closing-group-insertions",
     "family": "text",
-    "title": "閉じ括弧が K 個連続する入れ子へ補完する",
+    "title": "各開き括弧に連続 K 個の閉じ括弧が対応する最小挿入数",
     "problem": "各開き括弧に対し、閉じ側が連続した K 個の `)` である正しい入れ子にする。入力に足す括弧数を最小化する。",
     "result": "最少の挿入を元の隙間・文字・個数で圧縮。",
     "path": "daily/string/BracketEditOperations.hpp",
@@ -130,7 +130,7 @@
   {
     "id": "merge-alphabet-symbols-to-palindrome",
     "family": "text",
-    "title": "全出現の併合で回文を作る",
+    "title": "文字の全出現一括置換による最小回文化回数",
     "problem": "1 手である文字の全出現を別の 1 文字に置き換える。固定の目標列ではなく任意の回文へ到達する最少手順を求める。",
     "result": "最少の全体置換手順。",
     "path": "daily/string/PalindromeEditOperations.hpp",

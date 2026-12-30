@@ -1,5 +1,5 @@
 ---
-title: 連番の全駅間を行き来できる最初の道路開通時点
+title: 辺の順次追加で番号区間の全頂点が連結する最早時刻
 documentation_of: ../../daily/algorithm/FirstRoadPrefixForStationBand.hpp
 ---
 

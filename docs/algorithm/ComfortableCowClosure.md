@@ -1,5 +1,5 @@
 ---
-title: 四近傍の三方向が埋まった牛へ足りない仲間を追加する
+title: 四近傍にちょうど3点を持つ点の欠損近傍を反復追加する閉包
 documentation_of: ../../daily/algorithm/ComfortableCowClosure.hpp
 ---
 

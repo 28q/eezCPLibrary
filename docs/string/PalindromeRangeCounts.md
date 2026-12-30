@@ -1,5 +1,5 @@
 ---
-title: 区間内に収まる回文部分列の個数
+title: 区間に含まれる回文連続部分列の個数
 documentation_of: ../../daily/string/PalindromeRangeCounts.hpp
 ---
 

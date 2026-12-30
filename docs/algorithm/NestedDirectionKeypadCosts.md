@@ -1,5 +1,5 @@
 ---
-title: 固定の方向キー盤を多段につないだときの最少押下数を求める
+title: 多段の固定方向グラフによるラベル列の最小遷移数
 documentation_of: ../../daily/algorithm/NestedDirectionKeypadCosts.hpp
 ---
 

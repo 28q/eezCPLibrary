@@ -1,5 +1,5 @@
 ---
-title: 制約付き順列操作・最小交換計画
+title: 制約付き交換・区間ソート・回転による順列変換
 documentation_of: ../../daily/algorithm/PermutationRestrictedMovePlans.hpp
 ---
 
@@ -21,7 +21,7 @@ int main() {
 
 <a id="sort-by-proper-subarray-sorts"></a>
 
-## 全体以外の区間ソートで最少操作
+## 真部分区間の昇順ソートで順列を整列する最小回数
 
 置換 P に対して、列全体ではない1区間を1手で昇順に整列できる。全体を昇順にする最小手数を求める。
 
@@ -41,7 +41,7 @@ int main() {
 
 <a id="three-index-simultaneous-array-swaps"></a>
 
-## 同じ中心の異なる辺交換を二列で同時実行
+## 共通添字を持つ2種類の同時交換による二列の一致判定・構成
 
 整数列 A,B が与えられる。相異なる i,j,k を選び、A の (i,j) と B の (i,k) を同時に交換する操作で一致させる。
 
@@ -61,7 +61,7 @@ int main() {
 
 <a id="position-drift-adjacent-swaps"></a>
 
-## 値増減を伴う隣接交換で列を変換
+## 隣接対 (x,y)→(y+h,x−h) による列変換の最小回数
 
 整数列 A,B と整数 h に対し、隣接対 (x,y) を (y+h,x−h) に置換する操作の最小回数を求める。
 
@@ -91,9 +91,9 @@ int main() {
 
 <a id="sort-by-unlocking-adjacent-indices"></a>
 
-## ロック解除回数に制約のある隣接整列
+## 交換可能にする添字数を K 以下に制限した隣接交換整列
 
-置換と各位置のロックフラグが与えられる。高々 K 回の永久解除と、両端が解除済みの隣接交換で昇順にする。
+置換と交換を禁止する位置の集合が与えられる。この集合から高々 K 個の位置を永久に除き、禁止されていない2隣接位置間の交換だけで昇順にする最小交換回数を求める。
 
 `minimum_unlock_adjacent_sort(p,locked,k)`：最少隣接交換回数と必要な解除位置、または nullopt。総手数は交換数＋解除位置数。
 
@@ -131,7 +131,7 @@ int main() {
 
 <a id="least-order-under-arbitrary-swap-budget"></a>
 
-## 任意交換回数予算内の辞書順最小置換
+## 任意交換高々 K 回で得られる辞書順最小置換
 
 置換 P を任意の2位置の交換で高々 K 回変更し、辞書順最小の置換を得る。
 

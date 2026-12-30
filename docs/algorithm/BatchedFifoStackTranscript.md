@@ -1,5 +1,5 @@
 ---
-title: 二つの山で、先着順の入荷と出荷を実現する一括命令列を作る
+title: 二つのスタックで FIFO の一括挿入・削除を実現する操作列
 documentation_of: ../../daily/algorithm/BatchedFifoStackTranscript.hpp
 ---
 

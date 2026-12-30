@@ -1,5 +1,5 @@
 ---
-title: 重み付き語選択と編集後の区間判定
+title: 重み付き文字列選択と編集・区間判定
 documentation_of: ../../daily/string/WordCatalogAndIntervals.hpp
 ---
 
@@ -7,9 +7,9 @@ documentation_of: ../../daily/string/WordCatalogAndIntervals.hpp
 
 <a id="text-least-cost-palindrome-from-dictionary"></a>
 
-## 繰返し使える語をつないで最安の非空回文を作る
+## 費用付き辞書文字列の任意回連結による最小非空回文費用
 
-非空の辞書語と各使用料金に対し、語を何度使ってもよいとして、1語以上の連結が回文になる最小料金を求める。
+非空文字列辞書と各要素の使用費用が与えられる。各要素を任意回使用できるとき、1要素以上の連結が回文になる最小費用を求める。
 
 - **API:** `cheapest_palindrome_block_concatenation(blocks,price,total_cap=5000)`。料金は非負。辞書総長は上限以内、最大単価と状態数から有限単純路の料金をuint64に収める。空の辞書に解はない。
 - **根拠:** 左右外側から文字を相殺し、どちら側にどんな不一致未検査の残りがあるかを状態とする。短い側へ次の語を足し、比較可能な部分が全一致したときだけ遷移する。残りが回文なら中央が閉じる。残りは語またはその逆語の接尾辞なので有限状態、非負料金の最短路でよい。
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/WordCatalogAndIntervals.hpp
 
 <a id="text-optimize-local-word-scores"></a>
 
-## 1〜3文字の出現点数を持つ任意長の語を最大化
+## 長さ1〜3の部分文字列の出現重み和の最大値と非有界判定
 
 アルファベットと長さ1〜3の各語片の整数点数に対し、作る非空語の全ての語片出現点数の和が有限最大か上限なしかを求める。
 
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/WordCatalogAndIntervals.hpp
 
 <a id="text-increasing-two-factor-cuts"></a>
 
-## 前半より後半が辞書順で大きい切れ目を全て求める
+## 左が右より辞書順で小さい全切断位置
 
 語を二つの非空連続片に切ったとき、左片が右片より辞書順で小さい全ての切れ目を求める。
 
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/WordCatalogAndIntervals.hpp
 
 <a id="text-ordered-divisible-decimal-concatenations"></a>
 
-## 順に連結して指定整数の倍数になる異添字対を数える
+## 連結した十進整数が法で割り切れる相異なる添字対数
 
 十進表記の列と法に対し、二つの相異なる添字を順に連結した数が法で割り切れる順序対の数を求める。
 
@@ -87,7 +87,7 @@ documentation_of: ../../daily/string/WordCatalogAndIntervals.hpp
 
 <a id="text-forward-or-reverse-bracket-coloring"></a>
 
-## 順読みか逆読みで均衡する最少色数の括弧分け
+## 正方向または逆方向で正則となる括弧部分列への最小彩色数
 
 括弧列に対し、各色の部分列が順方向か逆方向の少なくとも一方で均衡するように最少色数で彩色する。
 
@@ -97,9 +97,9 @@ documentation_of: ../../daily/string/WordCatalogAndIntervals.hpp
 
 <a id="text-equal-half-sum-ticket-concatenations"></a>
 
-## 左右の桁和が等しくなる切符の順序対を数える
+## 連結すると偶数長かつ前半・後半の桁和が等しい順序付き添字対数
 
-十進切符の列に対し、2枚を順に連結すると偶数長かつ前半と後半の桁和が等しくなる順序対の数を求める。
+十進表記の列に対し、2つの表記を順に連結すると偶数長となり、前半と後半の桁和が等しくなる順序対の個数を求める。
 
 - **API:** `balanced_half_digit_joins(tickets)`。同じ添字を2回選べる。先頭0・空の切符可。uint64を超える答えは overflow_error。
 - **根拠:** 長い方を固定し、短い方の長さを同じ偶奇に限る。長い切符の前半または後半の必要部分の桁和から、相手の全桁和が一意に決まる。両向きを長さ別頻度で数え、等長時は片方向だけで重複を避ける。

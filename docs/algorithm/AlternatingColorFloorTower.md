@@ -1,5 +1,5 @@
 ---
-title: 大きさが厳密に減り、隣接する色が異なる塔をできるだけ高くする
+title: 値が狭義単調減少かつ隣接ラベルが異なる最長選択列
 documentation_of: ../../daily/algorithm/AlternatingColorFloorTower.hpp
 ---
 

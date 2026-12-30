@@ -1,5 +1,5 @@
 ---
-title: 磁石を通せる行列の黒区間条件を判定して必要個数を求める
+title: 各行列の黒セル連続区間制約の判定と四連結成分数
 documentation_of: ../../daily/algorithm/MonopoleMagnetComponents.hpp
 ---
 

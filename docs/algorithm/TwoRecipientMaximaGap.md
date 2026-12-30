@@ -1,5 +1,5 @@
 ---
-title: 各売場をどちらかの受取人に割り当て、二人の最高額の差を最小化する
+title: 二群に分割したときの各群最大値の絶対差最小化
 documentation_of: ../../daily/algorithm/TwoRecipientMaximaGap.hpp
 ---
 

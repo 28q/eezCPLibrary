@@ -1,5 +1,5 @@
 ---
-title: 独立な整数一様入札の次点落札額の期待値を求める
+title: 独立な一様整数の第二最大値の期待値
 documentation_of: ../../daily/algorithm/IndependentSecondBidMean.hpp
 ---
 

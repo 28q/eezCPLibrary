@@ -2,7 +2,7 @@
   {
     "id": "fashion-model-upgrades",
     "family": "grid",
-    "title": "初期モデルを保ったまま行・列・対角線の得点を最大化",
+    "title": "既存配置を保つ行・列および対角線の非衝突重み最大化",
     "problem": "正方形の各マスにルーク型 `x`、ビショップ型 `+`、両用型 `o` を置く。初期能力を消さず攻撃範囲が衝突しないように追加・昇格し、能力の総数を最大化する。",
     "result": "最大得点と初期の能力を保つ配置変更。",
     "path": "daily/algorithm/FashionModelUpgrades.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "falling-ball-chutes",
     "family": "grid",
-    "title": "指定した列別着地数を満たす最も低い落球盤",
+    "title": "列ごとの到達個数指定を満たす有向格子遷移行列の最小高さ",
     "problem": "各列の上端から一個ずつ落ちる玉を `/` と逆スラッシュで一行一列ずつ横へ送る。指定された着地数を実現する最少行数の板を求める。",
     "result": "最少行の構成例、または実現不能。",
     "path": "daily/algorithm/FallingBallChutes.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "seeded-alphabet-rectangles",
     "family": "grid",
-    "title": "一文字一個の種から文字別の長方形領域を敷き詰める",
+    "title": "異なる既存ラベルを含む軸平行長方形の敷き詰め",
     "problem": "互いに異なる英大文字と未記入セルからなる盤で、各文字が元の種を含む一つの軸平行長方形を占めるように全セルを埋める。",
     "result": "各文字が長方形になる埋め方。",
     "path": "daily/algorithm/SeededAlphabetRectangles.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "pursuit-boundary-escape",
     "family": "grid",
-    "title": "複数の追手より先に境界へ着く安全な最短経路",
+    "title": "複数始点の最早到達時刻を厳密に下回る境界への最短路",
     "problem": "壁付きの盤で主人公と複数の追手が同時に毎手一歩ずつ動く。追手が待つ場合も含め、同じ時刻に同じマスを使わずに境界に達する最短経路を求める。",
     "result": "全ての追手に対して安全な最短移動列。",
     "path": "daily/algorithm/PursuitBoundaryEscape.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "twin-harvest-descent",
     "family": "grid",
-    "title": "二人が同時に下降する収穫路の最大得点",
+    "title": "二本の単調下降路の和集合重み最大化",
     "problem": "二人が指定列から始まり、各行でそれぞれの列を高々1変えて次の行へ降りる。訪れたマスの値を一度ずつ足すとき、最大得点と二人の経路を求める。",
     "result": "最大収穫と二本の列軌跡。",
     "path": "daily/algorithm/TwinHarvestDescent.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "palindromic-crossword-fill",
     "family": "grid",
-    "title": "縦横の全単語が回文になるクロスワードの強制文字",
+    "title": "全水平・垂直極大連続区間の回文制約による強制ラベル",
     "problem": "壁と一部の大文字が書かれた盤で、縦横の各極大な連続非壁区間を回文にする。矛盾の有無と、全ての完成盤で共通に定まる文字を求める。",
     "result": "矛盾判定と全完成盤で確定する文字。",
     "path": "daily/algorithm/PalindromicCrosswordFill.hpp",
@@ -119,9 +119,9 @@
   {
     "id": "rectangular-dig-milestones",
     "family": "grid",
-    "title": "各長方形遺物が全マス発掘済みになる最初の時刻",
-    "problem": "格子上のセルを順に掘る。多数の長方形それぞれについて、中の全セルが掘られる最初の操作回数を求める。",
-    "result": "各矩形の最初の完成時刻または未完了。",
+    "title": "矩形内の全セルが挿入済みになる最早時刻",
+    "problem": "整数格子のセルを順に選択済みにする。各指定長方形について、内部の全セルが選択済みになる最初の操作回数を求める。",
+    "result": "各矩形の最初の完了時刻または未完了を返す。",
     "path": "daily/algorithm/RectangularDigMilestones.hpp",
     "aliases": [
       "LeetCode 2201",

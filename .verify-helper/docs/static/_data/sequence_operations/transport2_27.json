@@ -2,7 +2,7 @@
   {
     "id": "fibonacci-station-territory-cuts",
     "family": "transport",
-    "title": "フィボナッチ頂点数を保つ区域の再帰分割",
+    "title": "フィボナッチ頂点数の二部分木への再帰分割",
     "problem": "木を一本ずつ切り、切るたびにできる各区域の駅数をフィボナッチ数に保ちながら、一駅ずつに分割できるかと切断順を求める。",
     "result": "再帰分割順の切断辺。一駅ずつにできなければ到達不可。",
     "path": "daily/algorithm/FibonacciTerritoryCuts.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "simultaneous-directed-trip-demands",
     "family": "transport",
-    "title": "全ての指定旅程を同時に実現する道路の一方通行化",
+    "title": "指定全有向到達要求を満たす無向グラフ向き付け",
     "problem": "無向道路網の全道路に一つずつ向きを付ける。指定された出発駅から到着駅への経路が全て同時に存在する向き付けを求める。",
     "result": "全要求を満たす入力順の道路の向き。両立しなければ到達不可。",
     "path": "daily/algorithm/SimultaneousDirectedTripDemands.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "two-hub-degree-budget-road-tree",
     "family": "transport",
-    "title": "二駅の次数予算を守る全域道路木",
+    "title": "二指定頂点の次数上限付き全域木の構成",
     "problem": "無向道路網と異なる二駅に次数上限が与えられる。全駅をつなぎ二駅の制限を満たす全域木を一つ求める。",
     "result": "二駅の次数予算を守る全域木の入力道路 ID 列。",
     "path": "daily/algorithm/TwoHubDegreeBudgetRoadTree.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "maximum-length-terminal-pairing",
     "family": "transport",
-    "title": "全旅客の対を結ぶ木上経路長の総和最大化",
+    "title": "木の端点集合のペア分割で木距離和を最大化",
     "problem": "木上の相異なる偶数個の指定駅を二駅ずつ組み、各対の距離の総和を最大にする組と値を求める。",
     "result": "距離和が最大の駅対リストと総距離。",
     "path": "daily/algorithm/MaximumDistanceTerminalPairing.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "root-return-budget-full-tree-tour",
     "family": "transport",
-    "title": "根へ無料で戻れる回数に上限のある全駅訪問",
+    "title": "根への無料帰還回数に上限のある木の全頂点訪問最少移動",
     "problem": "木の根から全駅を訪問する。隣の駅への移動は一手、任意の駅から根への帰還が高々 K 回だけ無料のとき、任意の駅で終了する最短の総歩数を求める。",
     "result": "帰還回数の上限ごとに全駅を訪れる最少歩数。",
     "path": "daily/algorithm/RootReturnBudgetFullTreeTour.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "road-closures-with-prize-collection",
     "family": "transport",
-    "title": "道路の閉鎖中に到達可能な最大景品を一度ずつ取り出す",
+    "title": "辺削除と連結成分最大重み頂点の取得・重み削除",
     "problem": "廃止される道路の列と景品回収を時系列で受け取る。各回収では指定駅から届く未回収の最大価値の景品を得る。",
     "result": "各回収で得た景品価値とその駅。全て回収済みなら空。",
     "path": "daily/algorithm/RoadClosuresAndPrizeCollection.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "tree-path-station-mex-profile",
     "family": "transport",
-    "title": "単純路上の駅番号 MEX 別の旅程数",
+    "title": "木の単純路の頂点ラベル MEX 分布",
     "problem": "0 から連続した番号を持つ木の駅間で、旅程中に現れない最小の駅番号ごとに、相異なる二駅の順序なし対の個数を求める。",
     "result": "MEX ごとの相異なる端点の組数。",
     "path": "daily/algorithm/TreePathStationMexProfile.hpp",
@@ -100,7 +100,7 @@
   {
     "id": "uniform-cost-road-region-merges",
     "family": "transport",
-    "title": "連結後に資材を共有できる道路の復旧順",
+    "title": "併合時の資源共有制約を満たす辺追加順序",
     "problem": "各駅の在庫と単価一定の復旧候補道路がある。つながった区域の在庫を合算し、足りる区域間だけを結び、全駅を結ぶ順序を求める。",
     "result": "全駅をつなぐ実行可能な道路 ID 順。ない場合は判定不可ではなく不可能。",
     "path": "daily/algorithm/UniformChargeRoadRepairOrder.hpp",
@@ -114,7 +114,7 @@
   {
     "id": "shortest-commute-passenger-coverage",
     "family": "transport",
-    "title": "最短距離で帰る運転者で送迎できる同乗者数",
+    "title": "終点への最短経路集合の選択で指定頂点被覆数を最大化",
     "problem": "全員が一つの駅から出発する。各運転者が自宅への最短路を一本ずつ選び、その途中の駅に住む同乗者を最も多く送り届けるとき、残る人数を求める。",
     "result": "帰宅先まで送れず残る同乗者の最少人数。",
     "path": "daily/algorithm/ShortestCommutePassengerCoverage.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "first-connecting-road-prefix-for-station-band",
     "family": "transport",
-    "title": "連番の全駅間を行き来できる最初の道路開通時点",
+    "title": "辺の順次追加で番号区間の全頂点が連結する最早時刻",
     "problem": "無向道路が入力順に開通する。各連続駅番号区間について、区間内の全駅が初めて同じ成分に入るまでの開通本数を答える。",
     "result": "駅番号区間の全駅が同じ成分になる最初の開通本数（不可能も区別）。",
     "path": "daily/algorithm/FirstRoadPrefixForStationBand.hpp",

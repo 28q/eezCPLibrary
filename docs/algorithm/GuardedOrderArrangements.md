@@ -1,5 +1,5 @@
 ---
-title: 交換条件と順序制約をもつ列の整列
+title: GCD・素数長・偶奇条件付き交換による整列
 documentation_of: ../../daily/algorithm/GuardedOrderArrangements.hpp
 ---
 
@@ -37,7 +37,7 @@ int main() {
 
 <a id="swap-pair-with-gcd-equal-global-min"></a>
 
-## 最大公約数が列の最小値である2項を交換
+## gcd(A[i],A[j])=min(A) のときに限る交換の到達判定
 
 正整数列の2項の最大公約数が列全体の最小値なら交換できる。目標列への到達可否を求める。
 
@@ -47,7 +47,7 @@ int main() {
 
 <a id="sort-with-prime-interval-lengths"></a>
 
-## 端点を含む長さが素数のときだけ交換
+## j−i+1 が素数の添字対の交換による置換整列
 
 置換に対し、j−i+1 が素数の位置 i,j の交換だけで整列する。
 
@@ -77,7 +77,7 @@ int main() {
 
 <a id="avoid-all-equalities-with-index-price"></a>
 
-## 添字の和を払う交換で全位置を不一致にする
+## i+j を費用とする交換で全位置を不一致にする最小費用
 
 列 A の位置 i,j を費用 i+j で交換し、すべての位置で A と禁止列 B が異なる最小費用を求める。
 
@@ -107,9 +107,9 @@ int main() {
 
 <a id="reconstruct-queue-by-taller-predecessors"></a>
 
-## 身長以上の先行人数から並び順を復元
+## 各要素以上の先行要素数から順序を復元
 
-各人の身長と、自分以上の身長で前にいる人数から、全条件を満たす行列を復元する。
+各要素の値と、自身の値以上の先行要素数が与えられる。全条件を満たす並べ替えを求める。
 
 `queue_from_taller_counts(height,before)`：IDを並べた適合順序。矛盾すれば nullopt。
 

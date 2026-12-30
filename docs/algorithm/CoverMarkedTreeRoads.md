@@ -1,5 +1,5 @@
 ---
-title: 根へ向かう路線で全要点検辺を覆う最少の終点を選ぶ
+title: 全指定辺を覆う最小本数の根からの単純路
 documentation_of: ../../daily/algorithm/CoverMarkedTreeRoads.hpp
 ---
 

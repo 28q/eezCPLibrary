@@ -1,5 +1,5 @@
 ---
-title: 両替できない複数財布の範囲で買う二品の価値総和を最大化する
+title: 二種類の独立予算を満たす二要素の最大価値和
 documentation_of: ../../daily/algorithm/SeparatedCurrencyPairPurchase.hpp
 ---
 

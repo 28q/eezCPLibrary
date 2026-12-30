@@ -2,7 +2,7 @@
   {
     "id": "two-explorer-stamp-threshold",
     "family": "transport",
-    "title": "二地点から合わせて指定数を訪問できる最初の道路開通",
+    "title": "辺の順次追加で二頂点の所属連結成分の和集合サイズが閾値に達する時刻",
     "problem": "道路が固定順に一つずつ開く。二人の始点と必要な相異なる訪問数から必要な最初の辺番号を求める。",
     "result": "各探索の最初の開通本数",
     "path": "daily/algorithm/TwoExplorerStampThreshold.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "one-use-inspection-bridges",
     "family": "transport",
-    "title": "指定辺だけを各一度使う街路巡回の可否",
+    "title": "指定辺を各一度、他辺を任意回通る歩道の構成",
     "problem": "指定された無向道路はちょうど一度、その他は自由に反復して使ってよい。両端を任意に選ぶ歩道が可能か。",
     "result": "指定道路の通過順・方向、または不可能",
     "path": "daily/algorithm/OneUseInspectionBridges.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "mandatory-subsequence-road-labels",
     "family": "transport",
-    "title": "すべての経路で都市標識の指定部分列を通過するか",
+    "title": "全到達経路で指定ラベル列の接頭辞が部分列となる最大長",
     "problem": "頂点列の標識と指定部分列に対して、各終点へのどの経路でも先頭何個の標識が順に現れるか。",
     "result": "各到達可能先について全経路に保証される接頭辞の長さ",
     "path": "daily/algorithm/MandatorySubsequenceRoadLabels.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "maximum-tree-metric-itinerary",
     "family": "transport",
-    "title": "樹上距離を移動費とする全都市巡回順で総距離を最大化",
+    "title": "全頂点順列の隣接木距離和最大化",
     "problem": "非負重み木の全頂点を任意順に一度ずつ並べ、連続する頂点間の木距離の最大総和を求める。",
     "result": "距離を最大化する全都市の並べ方の値",
     "path": "daily/algorithm/MaximumTreeMetricItinerary.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "optional-airport-port-network",
     "family": "transport",
-    "title": "空港・港を任意に併用して全都市をつなぐ最少建設費",
+    "title": "追加二頂点を任意に含める最小全域木",
     "problem": "個別の橋に加え、各都市に空港・港を各々設置できる。同種設備を置いた都市同士はすべて直結する。全都市の最少建設費を求める。",
     "result": "全都市を連結する最少設置費",
     "path": "daily/algorithm/OptionalAirportPortNetwork.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "alternating-lotus-leaps",
     "family": "transport",
-    "title": "二つの一定の前後跳躍を交互に繰り返して葉の得点を最大化",
+    "title": "固定の前進・後退幅の交互移動による一次元到達路の最大得点",
     "problem": "沈む足場が並ぶ直線上で、初めに前後の跳躍幅を選び、交互に跳んで終点に到達するときの最大得点。",
     "result": "最大得点と前・後の跳躍幅",
     "path": "daily/algorithm/AlternatingLotusLeaps.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "single-bonus-meal-return",
     "family": "transport",
-    "title": "帰路で一箇所の休憩食を受け取って許容損失を満たせるか",
+    "title": "一頂点の重みを一度だけ差し引く最短路の改善量",
     "problem": "帰宅ルートのどこかで一度だけ休憩価値を差し引いてよい。全出発都市について、通常の最短路との差を求める。",
     "result": "各出発点で得られる最大の正味改善量",
     "path": "daily/algorithm/SingleBonusMealReturn.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "ancestor-return-passes",
     "family": "transport",
-    "title": "木の下り一方通行に祖先への帰還路を追加して最小到達番号を得る",
+    "title": "祖先への逆辺追加を伴う根付き有向木の最小到達頂点番号",
     "problem": "番号増加方向の根付き木に部分木内から祖先へ帰る辺を追加する。各時点で指定点から到達できる最小頂点番号。",
     "result": "祖先帰還辺を動的に追加した後の最小到達番号",
     "path": "daily/algorithm/AncestorReturnPasses.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "capacity-fee-route-ratio",
     "family": "transport",
-    "title": "経路最小輸送量を総費用で割った効率を最大にする",
+    "title": "辺容量の最小値と総辺費用の比を最大化する経路",
     "problem": "各辺に正の費用と一回の輸送上限がある。経路を一つ選び最小辺容量対総費用の最大比を正確に返す。",
     "result": "最適なボトルネック容量と料金合計",
     "path": "daily/algorithm/CapacityFeeRouteRatio.hpp",

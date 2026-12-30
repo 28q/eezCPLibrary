@@ -1,5 +1,5 @@
 ---
-title: Euler 作用素の疎な係数方程式
+title: Euler作用素による疎な FPS 線形微分方程式と係数固定
 documentation_of: ../../fast/fps/EulerEquation.hpp
 ---
 

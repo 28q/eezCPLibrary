@@ -1,5 +1,5 @@
 ---
-title: 必ず最初の便に乗る旅客を指定時刻に観測する
+title: 最早出発辺を逐次選択する時刻付き有向グラフ上の位置照会
 documentation_of: ../../daily/algorithm/FirstDeparturePassenger.hpp
 ---
 

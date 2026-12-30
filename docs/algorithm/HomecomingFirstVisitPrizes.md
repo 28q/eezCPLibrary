@@ -1,5 +1,5 @@
 ---
-title: 帰着期限内の旅で初訪問地点の賞品を最大化
+title: 帰着期限内の歩道で初訪問頂点だけの利得和最大化
 documentation_of: ../../daily/algorithm/HomecomingFirstVisitPrizes.hpp
 ---
 

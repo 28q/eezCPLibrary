@@ -1,5 +1,5 @@
 ---
-title: 部分木全体への徴収で根の残高を最大化
+title: 厳密子孫全体の単位減算と親側一点加算による根値最大化
 documentation_of: ../../daily/algorithm/RootCreditByDescendantLevies.hpp
 ---
 

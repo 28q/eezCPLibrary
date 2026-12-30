@@ -1,5 +1,5 @@
 ---
-title: 制限時刻に指定匹数を到着させる最少追い越し補助
+title: 一定速度の点列で期限内に K 点を到達させる最少隣接追越数
 documentation_of: ../../daily/algorithm/DeadlineChickOvertakeAssists.hpp
 ---
 

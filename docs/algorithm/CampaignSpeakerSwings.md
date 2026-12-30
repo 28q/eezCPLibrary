@@ -1,5 +1,5 @@
 ---
-title: 訪問地の支持票を移して新規票も加え、過半差を逆転する最少訪問数を求める
+title: 要素選択で二群の総和差を厳密に反転する最少個数
 documentation_of: ../../daily/algorithm/CampaignSpeakerSwings.hpp
 ---
 

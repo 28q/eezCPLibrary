@@ -1,5 +1,5 @@
 ---
-title: 不足材料を買って一つのレシピを最大何回作れるか
+title: 材料ベクトルの定量消費と追加購入による最大操作回数
 documentation_of: ../../daily/algorithm/SingleRecipeProduction.hpp
 ---
 

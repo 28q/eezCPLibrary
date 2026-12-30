@@ -1,5 +1,5 @@
 ---
-title: 最初の一品だけ専用価格で買って購入数を最大にする
+title: 各要素の初回選択費用と通常費用が異なる予算内最大選択数
 documentation_of: ../../daily/algorithm/FirstSpecialPricePurchases.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 得点くじを選び、目標点までの期待費用を最小にする
+title: 複数の一様分布から選択する閾値到達の最小期待費用
 documentation_of: ../../daily/algorithm/TargetCreditRoulette.hpp
 ---
 

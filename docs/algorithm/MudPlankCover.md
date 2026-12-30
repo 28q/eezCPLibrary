@@ -1,5 +1,5 @@
 ---
-title: 泥だけを覆う板の最小枚数を求める
+title: 二値1セルを覆う最少水平・垂直区間数
 documentation_of: ../../daily/algorithm/MudPlankCover.hpp
 ---
 

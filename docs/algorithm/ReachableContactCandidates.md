@@ -1,5 +1,5 @@
 ---
-title: 既接続と禁止相手を除いた到達圏内の新規接続候補
+title: 連結成分内の直接辺・禁止辺を除く頂点別候補数
 documentation_of: ../../daily/algorithm/ReachableContactCandidates.hpp
 ---
 

@@ -2,7 +2,7 @@
   {
     "id": "plateau-unit-growth",
     "family": "range",
-    "title": "同じ高さの極大区間を一段ずつ持ち上げる",
+    "title": "極大同値区間への単位加算による列変換",
     "problem": "整数列 P の極大な等値区間を一つ選んで全要素に 1 を加え、Q に一致させる。",
     "result": "最小手数。",
     "path": "daily/algorithm/PlateauUnitGrowth.hpp",
@@ -28,8 +28,8 @@
   {
     "id": "seeded-energy-expansion",
     "family": "range",
-    "title": "残量を負にせず左右へ一マスずつ領域を広げる",
-    "problem": "種点と左右の符号付きエネルギーが与えられる。現在領域に隣接した一要素を吸収し、指定区間全体を得る。",
+    "title": "選択区間を隣接要素で拡張して途中の累積量を非負にする可否",
+    "problem": "開始点と符号付き整数列が与えられる。現在の選択区間に隣接する要素を1つずつ加え、累積量を非負に保って指定区間全体を選択する。",
     "result": "吸収する元添字の列。",
     "path": "daily/algorithm/SeededEnergyExpansion.hpp",
     "aliases": [
@@ -55,7 +55,7 @@
   {
     "id": "menorah-except-one-flips",
     "family": "range",
-    "title": "点灯した一箇所を残して他の全ビットを反転する",
+    "title": "値1の一点を除く全ビットの反転による列変換",
     "problem": "値が 1 の添字を選び、その添字以外の全ビットを反転して P を Q にする。",
     "result": "最小手数の添字列。",
     "path": "daily/algorithm/MenorahExceptOneFlips.hpp",
@@ -123,8 +123,8 @@
   {
     "id": "neighbor-splash-reduction",
     "family": "range",
-    "title": "中心と両隣に範囲ダメージを与えて指定値まで下げる",
-    "problem": "許可された中心に一手を使い、中心を A、両隣を B だけ減らす。ただし各点はそれぞれの指定目標値で止まる。",
+    "title": "中心を A・両隣を B だけ減算する目標値付き列変換",
+    "problem": "許可された中心添字を選び、中心を A、存在する両隣を B だけ減らす。ただし各点の減算結果は指定目標値を下限として切り詰める。",
     "result": "最小手数と、各中心を選ぶ回数。",
     "path": "daily/algorithm/NeighborSplashReduction.hpp",
     "aliases": [

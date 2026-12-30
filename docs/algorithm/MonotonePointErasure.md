@@ -1,5 +1,5 @@
 ---
-title: 両隣の間にある値だけを列から消す
+title: 両隣の値の間にある要素の削除による列変換
 documentation_of: ../../daily/algorithm/MonotonePointErasure.hpp
 ---
 

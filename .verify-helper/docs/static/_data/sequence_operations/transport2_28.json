@@ -2,7 +2,7 @@
   {
     "id": "same-generation-ancestor-cohorts",
     "family": "transport",
-    "title": "同じ世代で指定代数の祖先を共有する駅の数",
+    "title": "指定 k 祖先を共有する同深さの頂点数",
     "problem": "親を高々一つ持つ森で、駅 v と k 代前の祖先が等しい同世代の別の駅を数える。該当する祖先がなければ 0 とする。",
     "result": "同じ祖先から同じ世代に属する、自分以外の駅数。",
     "path": "daily/algorithm/SameGenerationAncestorCohorts.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "downstream-fill-upstream-drain",
     "family": "transport",
-    "title": "枝下全貯水槽の充填と根方向の排水",
+    "title": "部分木の一括設定と根へのパスの一括解除",
     "problem": "木の各貯水槽が空の状態から、指定槽の下流全体を満たす、指定槽から根までを空にする、指定槽が満水か調べるという操作を処理する。",
     "result": "各操作時点での貯水槽の満空判定。",
     "path": "daily/algorithm/DownstreamFillUpstreamDrain.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "single-road-removals-for-two-zones",
     "family": "transport",
-    "title": "道路を一本だけ外して二部に分けられる全候補",
+    "title": "辺一つの削除で二部グラフとなる全候補辺",
     "problem": "無向道路を一本だけ除去し、残る各道路の両端が別の組になるよう全駅を二組に分類できるか。除去可能な道路 ID を全て列挙する。",
     "result": "残りが二部グラフになる全ての削除辺の入力 ID。",
     "path": "daily/algorithm/SingleRoadRemovalsForTwoZones.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "farthest-tour-after-station-exclusions",
     "family": "transport",
-    "title": "複数駅を通行止めにした木での最遠行程",
+    "title": "木で指定頂点集合を除外した最遠頂点距離クエリ",
     "problem": "木の各照会で指定した駅群を一時閉鎖する。閉鎖されない出発駅から到達可能な駅までの最長距離とその終点を返す。",
     "result": "閉鎖を避けて出発駅から行ける最遠駅と距離。",
     "path": "daily/algorithm/FarthestTourAfterStationExclusions.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "acyclic-functional-road-reversals",
     "family": "transport",
-    "title": "各駅に後継道路が一本ある網の無閉路反転数",
+    "title": "機能グラフの無閉路な辺向き付け数",
     "problem": "各駅から別の駅へ一本の有向道路が出ている。入力道路を任意に反転し、結果に有向閉路がなくなる反転集合の個数を求める。",
     "result": "閉路を残さない道路反転集合の数の剰余。",
     "path": "daily/algorithm/AcyclicFunctionalRoadReversals.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "binary-cargo-subtree-reshuffle-cost",
     "family": "transport",
-    "title": "部分木ごとの単価で二色積荷を目標配置へ並べ替える",
+    "title": "部分木別費用付き二値ラベル交換の木上最小費用",
     "problem": "各駅の二値の積荷と目標値、根付き木の駅単価がある。ある駅の部分木内から任意個の荷を選び、個数にその駅の単価を掛けた費用で並べ替えるときの最小費用を求める。",
     "result": "目標配置へ到達する最小費用。全体個数が合わなければ不可能。",
     "path": "daily/algorithm/BinaryCargoSubtreeReshuffleCost.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "historical-upward-document-itineraries",
     "family": "transport",
-    "title": "親が順次決まる森の発送時点の文書経路",
+    "title": "親辺の逐次追加と過去時点の祖先関係クエリ",
     "problem": "親リンクが後から追加される組織で、文書は発送時の全祖先を上る。指定した文書がある駅を実際に経由したかを、発送後の照会に答える。",
     "result": "指定された文書をその駅が通過したか、各照会順の真偽。",
     "path": "daily/algorithm/HistoricalUpwardDocumentItineraries.hpp",
@@ -100,7 +100,7 @@
   {
     "id": "editable-random-three-stop-perimeter",
     "family": "transport",
-    "title": "道路長の更新に追従する無作為三駅周回の平均距離",
+    "title": "辺重み更新付きの一様三頂点の周回距離の期待値",
     "problem": "木の道路長を一本ずつ更新する。一様に選ばれた相異なる三駅を一周する距離の期待値を各更新後に求める。",
     "result": "道路長更新後の三駅一周の期待値と正確な全駅対距離和。",
     "path": "daily/algorithm/EditableRandomThreeStopPerimeter.hpp",
@@ -114,7 +114,7 @@
   {
     "id": "rewind-clock-station-cover-tour",
     "family": "transport",
-    "title": "時計だけ巻き戻せる全駅閉路の最小時刻上限",
+    "title": "時刻巻き戻し操作を許す全頂点訪問閉歩道の最小時刻上限",
     "problem": "木の根から時刻 0 で出発する。移動は時計を一つ進め、同じ駅でだけ時計を非負の過去に戻せる。同じ駅と時刻の組を再訪せず、全駅訪問後に根へ戻るときの最小最大時刻と行程を求める。",
     "result": "最大時刻が最小の、全駅を訪問して戻る駅・時刻列。",
     "path": "daily/algorithm/RewindClockStationCoverTour.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "alternating-depth-subtree-credits",
     "family": "transport",
-    "title": "配送木の下流で世代ごとに増減が反転する加算",
+    "title": "深さの偶奇で符号が反転する部分木加算",
     "problem": "木のある駅に与えた増分を下流へ伝え、親子を一段下るたびに増減の符号を逆にする。更新の合間に各駅の現在量を答える。",
     "result": "符号を交互に変える部分木加算後の各駅の現在値。",
     "path": "daily/algorithm/AlternatingDepthSubtreeCredits.hpp",

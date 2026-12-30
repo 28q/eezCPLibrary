@@ -1,5 +1,5 @@
 ---
-title: 短い二本の長さ差の二乗を費用とし、予備を含む三本組の総費用を最小化する
+title: 順序付き三要素組の小二値の差の二乗総和最小化（予備要素あり）
 documentation_of: ../../daily/algorithm/SpareChopstickTripleCost.hpp
 ---
 

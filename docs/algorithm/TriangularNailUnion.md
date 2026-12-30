@@ -1,5 +1,5 @@
 ---
-title: 三角格子に重ねた同向きの正三角形が覆う釘を数える
+title: 三角格子上の同向き正三角形の和集合の格子点数
 documentation_of: ../../daily/algorithm/TriangularNailUnion.hpp
 ---
 

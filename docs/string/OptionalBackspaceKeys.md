@@ -1,5 +1,5 @@
 ---
-title: 各キーを文字入力またはバックスペースにする
+title: 各入力文字を末尾追加か末尾削除に使う列変換判定
 documentation_of: ../../daily/string/OptionalBackspaceKeys.hpp
 ---
 

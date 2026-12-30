@@ -1,5 +1,5 @@
 ---
-title: 回転・鏡映を同一視する2×2・3×3タイル置換で絵を拡大する
+title: 二面体群で同一視する部分行列置換による反復拡大
 documentation_of: ../../daily/algorithm/DihedralPatchEnlargement.hpp
 ---
 

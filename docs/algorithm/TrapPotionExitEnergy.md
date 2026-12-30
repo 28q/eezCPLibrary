@@ -1,5 +1,5 @@
 ---
-title: 一度限りの罠と薬がある洞窟で脱出時エネルギーを最大化する
+title: 初回だけ頂点重みを加算する非負残量制約付き経路の最大終端値
 documentation_of: ../../daily/algorithm/TrapPotionExitEnergy.hpp
 ---
 

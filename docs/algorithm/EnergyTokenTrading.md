@@ -1,5 +1,5 @@
 ---
-title: 使い切りトークンを表か裏で使い得点を稼ぐ
+title: 未使用要素の費用消費・価値回収としての選択で得点を最大化
 documentation_of: ../../daily/algorithm/EnergyTokenTrading.hpp
 ---
 

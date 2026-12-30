@@ -1,5 +1,5 @@
 ---
-title: 2 個の石をぶつけて最後の石を軽くする
+title: 二要素を差に置換して最終残量を最小化
 documentation_of: ../../daily/algorithm/LastStoneDiscrepancy.hpp
 ---
 

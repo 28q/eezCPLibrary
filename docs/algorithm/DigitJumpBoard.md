@@ -1,5 +1,5 @@
 ---
-title: 表示された桁だけ跳ぶ盤で停止までの最大手数・無限性を判定する
+title: セル値指定の四方向移動グラフの最長歩道・閉路判定
 documentation_of: ../../daily/algorithm/DigitJumpBoard.hpp
 ---
 

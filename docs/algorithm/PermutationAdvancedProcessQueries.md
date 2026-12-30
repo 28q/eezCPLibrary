@@ -1,5 +1,5 @@
 ---
-title: 順列操作の逆像・最適区間分割・動的数え上げ
+title: 順列の操作逆像数・区間並べ替え・比較交換数え上げ
 documentation_of: ../../daily/algorithm/PermutationAdvancedProcessQueries.hpp
 ---
 
@@ -20,7 +20,7 @@ int main() {
 
 <a id="count-cyclic-sliding-window-sort-preimages"></a>
 
-## 巡回窓ソート後の順列の逆像数
+## 円環上の固定長区間ソートを K 回行った結果の逆像数
 
 長さ N の置換に対して、開始位置 0,1,… を円環上で進めながら幅 M の連続窓を昇順ソートする操作を K 回行う。到達先 Q を指定し、元の置換の個数を求める。
 
@@ -40,7 +40,7 @@ int main() {
 
 <a id="minimum-swaps-across-only-correct-positions"></a>
 
-## 内側がすべて正位置の2項交換で整列
+## 内側がすべて固定点である添字対の交換による最小整列費用
 
 置換 P に対し、i<j の厳密な内側の全位置 k で P[k]=k が成立する場合だけ i,j を交換できる。昇順整列に要する最小手数、最小距離費用（各交換 j−i）、および両方を達成する交換列を求める。
 
@@ -50,7 +50,7 @@ int main() {
 
 <a id="least-worst-permutation-block-division"></a>
 
-## 相手が最大化する区間再配置の辞書順最小化
+## K 区間に分割した後のブロック順の辞書順最大値を最小化
 
 置換 P を K 個の非空連続区間に分割する。相手は区間の順序を自由に変更して連結列を辞書順最大化する。その最悪結果を辞書順最小にする分割を求める。
 
@@ -60,7 +60,7 @@ int main() {
 
 <a id="maximum-rearranged-adjacent-xor-pyramid"></a>
 
-## 毎段自由に並べ替える隣接 XOR 三角形の最大値
+## 任意並べ替えと隣接 XOR 縮約を交互に行う最終値最大化
 
 非負64ビット列 A（N≥2）に対して、任意に並べ替えた後で隣接2項の XOR からなる長さ1短い列へ同時に置き換える。残り1項まで繰り返したときの最大値を求める。
 

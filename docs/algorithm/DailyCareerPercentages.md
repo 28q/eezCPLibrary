@@ -1,5 +1,5 @@
 ---
-title: 今日の試合数の上限を守って今日と通算の二つの勝率を同時に実現する
+title: 二つの分数を整数パーセントに一致させる分母上限制約
 documentation_of: ../../daily/algorithm/DailyCareerPercentages.hpp
 ---
 

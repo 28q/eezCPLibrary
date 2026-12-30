@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/BipartiteWeightedVertexCover.hpp
 
 ## 問題例
 
-装置の監視費用が異なるとき、各接続のどちらかの装置を監視する最小費用を求める。
+頂点重み付き二部グラフで、各辺の少なくとも一方の端点を含む頂点集合の最小重み和を求める。
 
 ## API
 

@@ -1,5 +1,5 @@
 ---
-title: 2人の配達員で順番どおりに地点を訪れる
+title: 二点による固定順の指定座標訪問の最短総移動距離
 documentation_of: ../../daily/algorithm/TwoCourierRequests.hpp
 ---
 

@@ -7,7 +7,7 @@ documentation_of: ../../daily/tree/DynamicWeightedTreeDiameter.hpp
 
 ## 問題例
 
-道路網が木で、道路の長さだけが変わる。各更新の後、最も離れた二地点とその距離を答える。
+辺長付き木への辺長の点更新に対し、各更新後の木の直径とその端点を求める。
 
 ## API
 

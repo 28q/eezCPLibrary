@@ -1,5 +1,5 @@
 ---
-title: 外から見える木と四方の視距離の積を求める
+title: 行・列方向の可視性と初回遮蔽距離の積
 documentation_of: ../../daily/algorithm/ForestEdgeSightProfile.hpp
 ---
 

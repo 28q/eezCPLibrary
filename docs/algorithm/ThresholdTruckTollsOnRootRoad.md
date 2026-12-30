@@ -1,5 +1,5 @@
 ---
-title: 積載量を閾値として帰路にかかる通行料の最大公約数
+title: 根パスの閾値条件付き辺重みGCDクエリ
 documentation_of: ../../daily/algorithm/ThresholdTruckTollsOnRootRoad.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 境界まで排水できる最小の埋立て地形を求める
+title: 全セルから境界への値非増加経路を保証する最小点加算
 documentation_of: ../../daily/algorithm/TerrainEscapeFill.hpp
 ---
 

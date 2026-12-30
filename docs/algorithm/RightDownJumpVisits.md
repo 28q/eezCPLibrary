@@ -1,5 +1,5 @@
 ---
-title: 各床の跳躍上限で右下まで訪問する最少セル数
+title: セル値以下の右・下方向移動による最少訪問セル数
 documentation_of: ../../daily/algorithm/RightDownJumpVisits.hpp
 ---
 

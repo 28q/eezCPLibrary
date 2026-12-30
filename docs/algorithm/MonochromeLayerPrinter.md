@@ -1,5 +1,5 @@
 ---
-title: 各色一度の長方形印刷を復元する
+title: 色別一度の長方形上書きによる目標行列の構成
 documentation_of: ../../daily/algorithm/MonochromeLayerPrinter.hpp
 ---
 

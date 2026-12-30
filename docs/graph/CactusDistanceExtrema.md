@@ -1,5 +1,5 @@
 ---
-title: カクタス森の各頂点から最良・最悪の行き先
+title: カクタス森の全頂点からの距離＋頂点重みの最小値・最大値
 documentation_of: ../../fast/graph/CactusDistanceExtrema.hpp
 ---
 

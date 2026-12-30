@@ -1,5 +1,5 @@
 ---
-title: 連続出演による早着替え回数を最小にする演目順を求める
+title: 集合列の順列で隣接二集合の積集合サイズの総和を最小化
 documentation_of: ../../daily/algorithm/CommonPerformerChangeOrder.hpp
 ---
 

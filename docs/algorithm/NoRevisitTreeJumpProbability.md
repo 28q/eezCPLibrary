@@ -1,5 +1,5 @@
 ---
-title: 戻らない等確率跳躍の指定時刻到達確率
+title: 未訪問隣接頂点への一様移動の指定時刻確率（木）
 documentation_of: ../../daily/algorithm/NoRevisitTreeJumpProbability.hpp
 ---
 

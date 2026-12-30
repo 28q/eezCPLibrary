@@ -1,5 +1,5 @@
 ---
-title: 道路両端の反転で指定個数の駅灯を点ける
+title: 辺の両端のビット反転で 1 の個数を K にする構成
 documentation_of: ../../daily/algorithm/ExactCountStationLampEdgeFlips.hpp
 ---
 

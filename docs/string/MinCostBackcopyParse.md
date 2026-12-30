@@ -1,5 +1,5 @@
 ---
-title: 距離・長さ制限付きの最小費用後方コピー分割
+title: 距離・長さ制約付き LZ 型列分割の最小費用
 documentation_of: ../../fast/string/MinCostBackcopyParse.hpp
 ---
 

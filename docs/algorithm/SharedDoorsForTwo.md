@@ -1,5 +1,5 @@
 ---
-title: 二人が外へ出るために一度だけ開けるドアの最少数
+title: 二始点から盤外への経路の共有有料セル数最小化
 documentation_of: ../../daily/algorithm/SharedDoorsForTwo.hpp
 ---
 

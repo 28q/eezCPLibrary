@@ -1,5 +1,5 @@
 ---
-title: 内点の山を最多作る最小加算量と位置を求める
+title: 単位加算で局所最大数を最大化する最小総加算量
 documentation_of: ../../daily/algorithm/MaximumInteriorPeaksByRaises.hpp
 ---
 

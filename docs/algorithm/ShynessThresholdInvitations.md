@@ -1,5 +1,5 @@
 ---
-title: 既に立った人数が閾値に達すると立つ観客を全員立たせる最少の招待人数を求める
+title: 現在の選択数以下の閾値を持つ要素の反復追加に必要な初期個数
 documentation_of: ../../daily/algorithm/ShynessThresholdInvitations.hpp
 ---
 

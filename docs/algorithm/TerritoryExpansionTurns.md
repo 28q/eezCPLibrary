@@ -1,5 +1,5 @@
 ---
-title: 各陣営の速度と手番に従って空きマスを占有する
+title: 速度制約のある巡回多始点BFSによる最終領域割当
 documentation_of: ../../daily/algorithm/TerritoryExpansionTurns.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 複数の菱形消去を同時に盤へ適用する
+title: 複数マンハッタン距離球によるセルの一括削除
 documentation_of: ../../daily/algorithm/DiamondWallErasure.hpp
 ---
 

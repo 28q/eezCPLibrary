@@ -1,5 +1,5 @@
 ---
-title: 交互の贈答で価値差条件を保ち終端の品につなげる
+title: 二種類の頂点集合を交互に進む評価値差制約付き最短到達数
 documentation_of: ../../daily/algorithm/AlternatingBarterChain.hpp
 ---
 

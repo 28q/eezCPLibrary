@@ -1,5 +1,5 @@
 ---
-title: 大きさが厳密に増える入れ子にして外袋数を最少にし、次に最大深さを最少にする
+title: 狭義単調増加列への分割数と最大列長の辞書順最小化
 documentation_of: ../../daily/algorithm/BalancedBagNesting.hpp
 ---
 

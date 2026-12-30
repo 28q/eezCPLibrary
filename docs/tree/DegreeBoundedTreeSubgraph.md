@@ -7,7 +7,7 @@ documentation_of: ../../daily/tree/DegreeBoundedTreeSubgraph.hpp
 
 ## 問題例
 
-各拠点に最低・最高何本の回線を残すかが決まっている木状の回線候補から、費用の最も小さい構成を求める。
+各頂点の次数上下限を持つ重み付き森から、制約を満たす最適重み和の辺集合を選ぶ。
 
 ## API
 

@@ -1,5 +1,5 @@
 ---
-title: 無限に反復する二値タイルの指定矩形にあるインク総量
+title: 二次元周期列の矩形範囲和
 documentation_of: ../../daily/algorithm/PeriodicInkRectangle.hpp
 ---
 

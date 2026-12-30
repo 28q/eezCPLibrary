@@ -1,5 +1,5 @@
 ---
-title: チェビシェフ距離Kのセンサーで格子を覆う最少配置を求める
+title: チェビシェフ距離 K の球による最少整数格子点被覆
 documentation_of: ../../daily/algorithm/ChebyshevSensorTiling.hpp
 ---
 

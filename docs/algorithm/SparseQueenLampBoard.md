@@ -1,5 +1,5 @@
 ---
-title: 疎な照明盤で照会したセルの周囲を消灯する
+title: 行・列・対角線の点存在照会と八近傍・自身の点削除
 documentation_of: ../../daily/algorithm/SparseQueenLampBoard.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 各希望番号に最も近い未割当の整数枠を取り出す
+title: 最近傍の未使用整数を逐次選択して削除
 documentation_of: ../../daily/algorithm/NearestSpareIntegerSeats.hpp
 ---
 

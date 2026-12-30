@@ -1,5 +1,5 @@
 ---
-title: 異色を結ぶ道路が偶数になる駅の色分け数
+title: 境界辺数が偶数となる K 頂点部分集合数
 documentation_of: ../../daily/algorithm/EvenBoundaryStationMarkings.hpp
 ---
 

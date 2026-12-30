@@ -1,5 +1,5 @@
 ---
-title: 色を変えて右下へ跳ぶ経路の総数
+title: 行・列がともに増加し隣接値が異なる格子経路数
 documentation_of: ../../daily/algorithm/ColoredHopscotchPaths.hpp
 ---
 

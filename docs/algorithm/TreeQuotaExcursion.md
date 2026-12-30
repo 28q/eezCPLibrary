@@ -1,5 +1,5 @@
 ---
-title: 木上の印を必要個数だけ回収して戻る
+title: 木で K 指定頂点以上を含む根発着の最短閉歩道
 documentation_of: ../../daily/algorithm/TreeQuotaExcursion.hpp
 ---
 

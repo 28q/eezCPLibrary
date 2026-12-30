@@ -1,5 +1,5 @@
 ---
-title: 3個の壁で格子の水の広がりを遮り残る空地を最大化する
+title: 三頂点削除で多始点から未到達となる格子セル数最大化
 documentation_of: ../../daily/algorithm/ThreeBarrierFlood.hpp
 ---
 

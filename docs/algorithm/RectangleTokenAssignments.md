@@ -1,5 +1,5 @@
 ---
-title: 長方形制約つきの駒を別々の行・列にできるだけ置く
+title: 行・列の区間制約付き要素の重複なし最大割当
 documentation_of: ../../daily/algorithm/RectangleTokenAssignments.hpp
 ---
 

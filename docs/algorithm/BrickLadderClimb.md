@@ -1,5 +1,5 @@
 ---
-title: レンガとはしごで到達できる最遠の建物
+title: 上昇差分和の予算と免除個数上限付き最遠到達位置
 documentation_of: ../../daily/algorithm/BrickLadderClimb.hpp
 ---
 

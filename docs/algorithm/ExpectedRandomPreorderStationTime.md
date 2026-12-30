@@ -1,5 +1,5 @@
 ---
-title: 子の訪問順を等確率にした深さ優先巡回の期待到着順
+title: 子の順列を一様に選んだDFS訪問番号の期待値
 documentation_of: ../../daily/algorithm/ExpectedRandomPreorderStationTime.hpp
 ---
 

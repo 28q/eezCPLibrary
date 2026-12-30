@@ -1,5 +1,5 @@
 ---
-title: 担当者なら一時間・代役なら二時間の仕事を再配分する
+title: 指定担当者では処理時間 1、他では 2 の最短並列スケジューリング
 documentation_of: ../../daily/algorithm/SpecialistJobReassignment.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 各人の給与帯と総予算に従い、給与の中央値を最大化する
+title: 個別上下限と総和制約付き整数列の中央値最大化
 documentation_of: ../../daily/algorithm/SalaryBandMedianBudget.hpp
 ---
 

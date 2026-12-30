@@ -1,5 +1,5 @@
 ---
-title: 好きな隣人・空き隣席・座標の順に教室の席を決める
+title: 隣接指定要素数・空き近傍数・座標順で決める逐次格子配置
 documentation_of: ../../daily/algorithm/PreferenceClassSeating.hpp
 ---
 

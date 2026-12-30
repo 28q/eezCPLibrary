@@ -1,5 +1,5 @@
 ---
-title: 二会場の定員を満たす最小費用の配属を求める
+title: 二グループの指定サイズを満たす最小費用割当
 documentation_of: ../../daily/algorithm/TwoLocationQuotaAssignment.hpp
 ---
 

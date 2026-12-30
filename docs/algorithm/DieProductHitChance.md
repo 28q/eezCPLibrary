@@ -1,5 +1,5 @@
 ---
-title: 出目を順に掛けて初めて目標以上になった値が目標自身である確率を求める
+title: 独立一様整数の累積積が初めて N 以上になり N と一致する確率
 documentation_of: ../../daily/algorithm/DieProductHitChance.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 各選手の対戦順を守る総当たりの最短開催日程
+title: 頂点ごとの全隣接辺処理順序制約付き最短日数
 documentation_of: ../../daily/algorithm/OrderedLeagueMatchDays.hpp
 ---
 

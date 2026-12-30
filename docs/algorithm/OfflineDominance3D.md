@@ -1,5 +1,5 @@
 ---
-title: 3次元の累積重み
+title: 3次元累積重み（直交優越クエリ）
 documentation_of: ../../daily/algorithm/OfflineDominance3D.hpp
 ---
 

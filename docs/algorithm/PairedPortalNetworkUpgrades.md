@@ -1,5 +1,5 @@
 ---
-title: 通路のペアリング変更で全ポータルを往来可能にする最小費用
+title: 四端子の二対接続の変更費用付きネットワーク連結化
 documentation_of: ../../daily/algorithm/PairedPortalNetworkUpgrades.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 同色が両端だけに現れる木道の本数
+title: 同値端点ラベルが内部で現れない木の単純路数
 documentation_of: ../../daily/algorithm/FirstReturnColorTreePaths.hpp
 ---
 

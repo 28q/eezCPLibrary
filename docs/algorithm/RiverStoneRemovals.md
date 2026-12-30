@@ -1,5 +1,5 @@
 ---
-title: 飛び石を撤去して最短の一跳びを最大にする
+title: K 点以下を削除した隣接最小距離の最大化
 documentation_of: ../../daily/algorithm/RiverStoneRemovals.hpp
 ---
 

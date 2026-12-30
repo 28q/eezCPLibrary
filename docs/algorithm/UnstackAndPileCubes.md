@@ -1,5 +1,5 @@
 ---
-title: 上の積木を個別に床へ戻してから指定の山頂に載せる
+title: 複数スタックの指定要素上の接尾辞移動と元スタックへの返却
 documentation_of: ../../daily/algorithm/UnstackAndPileCubes.hpp
 ---
 

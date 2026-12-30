@@ -1,5 +1,5 @@
 ---
-title: リンゴで伸びる蛇が壁か胴体に当たる時刻
+title: 成長付き自己回避格子経路の最初の衝突時刻
 documentation_of: ../../daily/algorithm/GrowingAppleSnake.hpp
 ---
 

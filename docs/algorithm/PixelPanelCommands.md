@@ -1,5 +1,5 @@
 ---
-title: 点灯矩形と行・列スクロールを受ける表示盤を更新する
+title: 矩形一括設定と行・列循環シフトによる二値行列更新
 documentation_of: ../../daily/algorithm/PixelPanelCommands.hpp
 ---
 

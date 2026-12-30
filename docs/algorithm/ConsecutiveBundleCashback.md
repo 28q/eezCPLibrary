@@ -1,9 +1,9 @@
 ---
-title: 並び順固定の買物を分けて最安品の還元を最大化する
+title: 各区間で安い floor(長さ/C) 項を無料とする最小分割費用
 documentation_of: ../../daily/algorithm/ConsecutiveBundleCashback.hpp
 ---
 
-順番を変えず連続する購入会計に分ける。一会計の $s$ 品のうち安い方から $\lfloor s/C\rfloor$ 品が無料になる。全品の最少支払額を求める。
+費用列を順序を保って非空区間に分割する。長さ s の区間では小さい方から floor(s/C) 個の費用を除外できる。残る費用の総和を最小にする分割を求める。
 
 ## API
 

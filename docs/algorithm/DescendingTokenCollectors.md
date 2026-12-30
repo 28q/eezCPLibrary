@@ -1,5 +1,5 @@
 ---
-title: 落下するコマを同時に回収する三つの列を選ぶ
+title: 三列の指定源による距離制約付き同時削除の最大削除数
 documentation_of: ../../daily/algorithm/DescendingTokenCollectors.hpp
 ---
 

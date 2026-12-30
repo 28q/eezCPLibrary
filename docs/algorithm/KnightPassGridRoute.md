@@ -1,5 +1,5 @@
 ---
-title: 有限枚のナイト移動券と四近傍歩行で最短距離を求める
+title: ナイト移動回数に上限のある格子最短路
 documentation_of: ../../daily/algorithm/KnightPassGridRoute.hpp
 ---
 

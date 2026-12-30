@@ -1,5 +1,5 @@
 ---
-title: 必要面積以上の部屋のうち、希望する番号に最も近い部屋番号を返す
+title: 属性下限を満たす添字の最近傍クエリ
 documentation_of: ../../daily/algorithm/NearestEligibleRoomId.hpp
 ---
 

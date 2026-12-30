@@ -1,5 +1,5 @@
 ---
-title: 毎朝固定個数を取り夕方に残りの一定割合が減る在庫で、目標量を得る最小の朝量を求める
+title: 固定減算と残量の比例減算の反復で目標総減算量を満たす最小固定値
 documentation_of: ../../daily/algorithm/FixedWithdrawalShareThreshold.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 空欄を正整数で埋めて二つの袋の合計を一致させる
+title: 二列の 0 を正整数に置換して総和を一致させる最小値
 documentation_of: ../../daily/algorithm/PositiveBlankSum.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一方の辺がもう一方の2倍となるL字畑の数
+title: 二値格子で直交する長さ比 1:2 の連続区間の組数
 documentation_of: ../../daily/algorithm/DoubleArmElbowPlots.hpp
 ---
 

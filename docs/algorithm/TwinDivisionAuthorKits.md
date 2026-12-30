@@ -1,5 +1,5 @@
 ---
-title: 作者ごとの三難度在庫から、二部門セットを最大で何組作れるか求める
+title: ラベル別の三成分頻度から二種類の消費規則を同数実行する最大回数
 documentation_of: ../../daily/algorithm/TwinDivisionAuthorKits.hpp
 ---
 

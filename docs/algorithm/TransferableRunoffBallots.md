@@ -1,5 +1,5 @@
 ---
-title: 順位票を移譲し最下位を同時除外する選挙を集計する
+title: 順位列の先頭頻度を用いた反復最小頻度除去
 documentation_of: ../../daily/algorithm/TransferableRunoffBallots.hpp
 ---
 

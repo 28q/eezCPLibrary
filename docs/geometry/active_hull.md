@@ -1,5 +1,5 @@
 ---
-title: 登録点の動的凸包と凸層分解
+title: 静的座標の点有効化・無効化付き動的凸包と凸層分解
 documentation_of: ../../fast/geometry/ActiveHull.hpp
 ---
 

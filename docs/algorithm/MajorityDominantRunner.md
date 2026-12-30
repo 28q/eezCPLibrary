@@ -1,5 +1,5 @@
 ---
-title: 全てのライバルに種目の過半数で勝つ選手を探す
+title: 全ベクトルに成分の過半数で厳密に小さいベクトルを探す
 documentation_of: ../../daily/algorithm/MajorityDominantRunner.hpp
 ---
 

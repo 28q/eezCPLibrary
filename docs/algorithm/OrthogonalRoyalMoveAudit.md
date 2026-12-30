@@ -1,5 +1,5 @@
 ---
-title: 直交二駒の指示手を違反・継続・手詰まりに分類する
+title: 直交移動二点の操作合法性と停止条件の判定
 documentation_of: ../../daily/algorithm/OrthogonalRoyalMoveAudit.hpp
 ---
 

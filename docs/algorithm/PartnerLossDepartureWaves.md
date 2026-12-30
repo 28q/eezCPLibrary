@@ -1,5 +1,5 @@
 ---
-title: 初期の取引先の半数を失うと離脱する連鎖
+title: 削除済み隣接頂点数が初期次数の半分以上となる同時削除時刻
 documentation_of: ../../daily/algorithm/PartnerLossDepartureWaves.hpp
 ---
 

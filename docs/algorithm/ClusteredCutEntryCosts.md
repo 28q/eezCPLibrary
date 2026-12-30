@@ -1,5 +1,5 @@
 ---
-title: 切れ目の広がりを制限して区間先頭値の総和を最小化する
+title: 先頭以外の切断位置の幅制限付き K 分割の区間先頭値和最小化
 documentation_of: ../../daily/algorithm/ClusteredCutEntryCosts.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 二部性を保って一本だけ新設できる道路の本数
+title: 二部性を保つ未存在辺の追加数
 documentation_of: ../../daily/algorithm/BipartiteSingleRoadAdditions.hpp
 ---
 

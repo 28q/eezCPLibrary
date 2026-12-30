@@ -1,5 +1,5 @@
 ---
-title: 三文字のL字模様を含む旗の補完数を数える
+title: 三文字の指定 L 字パターンを少なくとも一つ含む補完数
 documentation_of: ../../daily/algorithm/CornerMotifFlagCompletions.hpp
 ---
 

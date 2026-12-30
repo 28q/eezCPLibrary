@@ -28,8 +28,8 @@
   {
     "id": "count-one-round-adjacent-matchings",
     "family": "perm",
-    "title": "隣接対の同時交換を数える",
-    "problem": "2列に対し、互いに位置を共有しない隣接対を1ラウンドで交換し、目標列にする選び方を数える。",
+    "title": "添字の重ならない隣接対の一斉交換で二列を一致させる選択数",
+    "problem": "2列 P,Q に対し、互いに添字を共有しない隣接対を同時に交換して P を Q にする選択数を求める。",
     "result": "正の32ビット法での個数。等しい値を交換しても別の選び方。",
     "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
     "anchor": "count-one-round-adjacent-matchings",
@@ -122,7 +122,7 @@
   {
     "id": "reorder-and-orient-blocks",
     "family": "perm",
-    "title": "ブロックを並べ替え最少の向き直しで照合",
+    "title": "ブロックの順序変更と反転による列一致の最小反転数",
     "problem": "2つのブロック列に対し、元のブロック順は無料で自由、各ブロックを逆順にする費用1で目標と一致させる。",
     "result": "可否、最小反転数、元ブロックの順序と向き。",
     "path": "daily/algorithm/RestrictedPermutationOperations.hpp",

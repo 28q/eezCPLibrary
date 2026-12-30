@@ -1,5 +1,5 @@
 ---
-title: 一本道に近道を一本加えた全駅対の距離分布
+title: パスグラフに一辺追加後の全頂点対距離分布
 documentation_of: ../../daily/algorithm/LineShortcutDistanceHistogram.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 上下と左右の順序制約を満たすラベルの座標を作る
+title: 行・列それぞれの半順序を満たす添字の配置
 documentation_of: ../../daily/algorithm/DualAxisLabelPlacement.hpp
 ---
 

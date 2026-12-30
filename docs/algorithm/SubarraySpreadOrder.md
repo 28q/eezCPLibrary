@@ -1,5 +1,5 @@
 ---
-title: 最大値と最小値の差で区間を数える・順位付けする
+title: 全連続区間の最大値と最小値の差（順序統計）
 documentation_of: ../../daily/algorithm/SubarraySpreadOrder.hpp
 ---
 

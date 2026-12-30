@@ -1,5 +1,5 @@
 ---
-title: 同色駅の全行先が同色となる最大色数の駅分類
+title: 同色頂点の全後継が同色となる頂点彩色の最大色数
 documentation_of: ../../daily/algorithm/UniformSuccessorStationColors.hpp
 ---
 

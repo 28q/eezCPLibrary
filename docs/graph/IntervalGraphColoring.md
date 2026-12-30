@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/IntervalGraphColoring.hpp
 
 ## 問題例
 
-会議の開始・終了時刻から、同時に使う会議が一室に重ならないように最小数の部屋を割り当てる。
+区間集合を互いに重ならない部分集合に最小個数で分割し、各区間の色を構成する。
 
 ## API
 

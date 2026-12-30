@@ -1,5 +1,5 @@
 ---
-title: 大小の向きが交互の次候補へ跳んで終点に着く始点
+title: 右側の最小以上値・最大以下値へ交互に遷移する終点到達判定
 documentation_of: ../../daily/algorithm/AlternatingSuccessorJumps.hpp
 ---
 

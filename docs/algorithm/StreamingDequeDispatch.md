@@ -1,5 +1,5 @@
 ---
-title: 片側から入庫し両側から出庫する
+title: Deque の片端挿入・両端削除による指定列変換
 documentation_of: ../../daily/algorithm/StreamingDequeDispatch.hpp
 ---
 

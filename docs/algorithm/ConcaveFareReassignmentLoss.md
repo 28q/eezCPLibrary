@@ -1,5 +1,5 @@
 ---
-title: 距離逓減運賃で乗降記録を割り当て直した総額の差
+title: 凹費用の始終点対応付けによる総費用最小化の改善量
 documentation_of: ../../daily/algorithm/ConcaveFareReassignmentLoss.hpp
 ---
 

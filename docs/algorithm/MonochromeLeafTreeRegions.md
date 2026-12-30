@@ -1,5 +1,5 @@
 ---
-title: 末端駅がすべて同じ色の連結な樹状路線区
+title: 全葉のラベルが一致する木の連結誘導部分木数
 documentation_of: ../../daily/algorithm/MonochromeLeafTreeRegions.hpp
 ---
 

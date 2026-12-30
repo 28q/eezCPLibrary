@@ -1,5 +1,5 @@
 ---
-title: 必須の最短路辺と費用を下げれば必須にできる辺を分類する
+title: 全最短路の必須辺分類と必須化する最小辺重み減少量
 documentation_of: ../../daily/algorithm/MandatoryShortestRoadDiscounts.hpp
 ---
 

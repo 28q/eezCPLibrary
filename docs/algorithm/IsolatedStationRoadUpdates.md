@@ -1,5 +1,5 @@
 ---
-title: 道路増設と一駅の全線撤去後の孤立駅数
+title: 辺追加・指定頂点の全接続辺削除後の孤立頂点数
 documentation_of: ../../daily/algorithm/IsolatedStationRoadUpdates.hpp
 ---
 

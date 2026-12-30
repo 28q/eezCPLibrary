@@ -1,5 +1,5 @@
 ---
-title: 各部分木を一点除去で半分以下に分ける重心
+title: 全根付き部分木の重心
 documentation_of: ../../daily/algorithm/AllRootedDepotSubtreeCentroids.hpp
 ---
 

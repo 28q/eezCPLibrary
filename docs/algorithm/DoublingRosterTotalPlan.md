@@ -1,5 +1,5 @@
 ---
-title: 人数を前日以上二倍以下に増やし、延べ人数を目標にする最短計画を求める
+title: 隣接比が 1〜2 の整数列で指定総和を達成する最短長
 documentation_of: ../../daily/algorithm/DoublingRosterTotalPlan.hpp
 ---
 

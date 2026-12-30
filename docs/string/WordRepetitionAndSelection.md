@@ -1,5 +1,5 @@
 ---
-title: 複製・部分列と語の縮約
+title: 文字列の反復・部分列選択・縮約
 documentation_of: ../../daily/string/WordRepetitionAndSelection.hpp
 ---
 
@@ -27,9 +27,9 @@ documentation_of: ../../daily/string/WordRepetitionAndSelection.hpp
 
 <a id="text-unlisted-binary-preference-optimum"></a>
 
-## 禁止候補を避けて不満総数が最小の二進語を作る
+## 禁止文字列を除く二値列のハミング距離和最小化
 
-同じ長さの希望語列と禁止語集合に対し、希望語からのハミング距離の和を最小にする禁止外の二進語を求める。
+等長の二値文字列群と禁止文字列集合に対し、各入力文字列とのハミング距離の和を最小化する禁止集合外の二値列を求める。
 
 - **API:** `least_complaint_unlisted_word(length,preferences,forbidden)`。全語が0/1のみで指定長。全不満数の上界を uint64 内に制限。
 - **根拠:** 各桁の不一致数は独立な費用。禁止数 $F$ なら各段で安い接頭辞を $F+1$ 個だけ残す。落とす接頭辞には同じ接尾辞を付けても常に先行する $F+1$ 候補があるので、最後に最適な禁止外の語を失わない。
@@ -77,9 +77,9 @@ documentation_of: ../../daily/string/WordRepetitionAndSelection.hpp
 
 <a id="text-substring-spelling-yield"></a>
 
-## 全部分文字列から順に綴れる語の総収穫数
+## 各部分文字列内の非交差な目標部分列最大個数の全区間総和
 
-文字列と非空パターンに対し、各連続部分文字列から順序を保ち非交差に取り出せるパターンの最大個数を、全ての非空区間について合計する。
+文字列と非空パターンに対し、各非空連続区間に含まれる、互いに添字を共有せず順に抽出できるパターンの部分列の最大個数を求め、全区間で合計する。
 
 - **API:** `sum_substring_pattern_harvest(s,pattern)`。各コピーの文字は飛び飛びでよいが、次のコピーは前のコピーの後から取る。uint64 超過は overflow_error。
 - **根拠:** 1区間なら各文字を最も早く取る貪欲が、以後を最大に残す。右端を1文字進めるたび、同じ待機位置の開始点をまとめて遷移させ、完走した個数を現右端の得点に加える。
@@ -97,7 +97,7 @@ documentation_of: ../../daily/string/WordRepetitionAndSelection.hpp
 
 <a id="text-remove-one-outer-layer-per-primitive"></a>
 
-## 各原始括弧ブロックの外側一対だけを剥がす
+## 原始正則括弧列ごとの外側1対除去
 
 正しい括弧列に対し、深さが0に戻るたびに得られる各原始ブロックから外側の1対だけを除いた列を求める。
 

@@ -1,5 +1,5 @@
 ---
-title: 色が異なる点の最近対と、指定集合をまたぐ最近対
+title: 動的点色に対する異色ユークリッド最近点対
 documentation_of: ../../fast/geometry/EuclideanColorSeparation.hpp
 ---
 

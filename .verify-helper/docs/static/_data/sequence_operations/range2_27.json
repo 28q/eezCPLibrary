@@ -15,7 +15,7 @@
   {
     "id": "monthly-income-constrained-offer-selection",
     "family": "range",
-    "title": "収入は翌期から使える場合の時系列購入報酬を最大化する",
+    "title": "時刻ごとの資源補充後の累積消費制約付き最大選択重み和",
     "problem": "資金零で始まり、各期に一度だけ提示される品を買うか見送る。毎期末に同じ収入を得る。借入なしで実現できる総報酬の最大値を求める。",
     "result": "最大報酬と、同じ報酬なら最少の支払額。",
     "path": "daily/algorithm/IncomeConstrainedOffers.hpp",
@@ -42,8 +42,8 @@
   {
     "id": "one-appointment-relocation-max-pre-rest",
     "family": "range",
-    "title": "予定日を一つ動かして各予定直前の最短休みを延ばす",
-    "problem": "異なる日に一件ずつ予定がある。高々一件を空き日のどこかに移した後、各予定の直前にある連続した空き日数の最小を最大化する。",
+    "title": "一点移動後の左隣選択点との最小間隔の最大化",
+    "problem": "相異なる選択時刻が与えられる。高々1つを未選択時刻に移動した後、各選択時刻の直前にある連続未選択位置数の最小値を最大化する。",
     "result": "最大化した休み日数、動かす元の添字と新しい日。変更なしは添字 −1。",
     "path": "daily/algorithm/SingleAppointmentRestRelocation.hpp",
     "aliases": [
@@ -56,7 +56,7 @@
     "id": "capacity-switch-outage-order-index",
     "family": "range",
     "title": "休業期間の前後で生産上限が切り替わる受注数を求める",
-    "problem": "日別受注数を更新し、指定区間を休業したときの出荷総数を求める。休業前と後では一日あたり生産上限が異なり、注文はその日だけ有効。",
+    "problem": "非負整数列を点更新する。各問い合わせで指定区間は0、それ以前は上限 A、それ以後は上限 B として各値を切り詰め、その総和を求める。",
     "result": "現在の受注を反映した最大出荷件数。",
     "path": "daily/algorithm/RepairOutageOrderIndex.hpp",
     "aliases": [
@@ -82,7 +82,7 @@
     "id": "choose-start-against-adversarial-interval-expansion",
     "family": "range",
     "title": "どの隣から順に広がっても必要値に届く最小初期量を求める",
-    "problem": "列の始点を一つ選び、処理済み区間の左右どちらかの隣へ一箇所ずつ進める。配れる値は一箇所ごとに一ずつ減る。どんな順序でも各点の必要値を満たす最小初期量を求める。",
+    "problem": "各位置の必要値が与えられる。開始位置から処理済み区間を左右へ1点ずつ拡張し、各処理で利用可能な値を1減らす。任意の拡張順で必要値を満たす初期値を最小化する。",
     "result": "最少初期量と達成する開始位置。空列は (0,−1)。",
     "path": "daily/algorithm/AdversarialIntervalExpansionStart.hpp",
     "aliases": [
@@ -94,7 +94,7 @@
   {
     "id": "budget-limited-horizontal-tower-slices",
     "family": "range",
-    "title": "高さ一括切下げの一回の量を制限して最少回で揃える",
+    "title": "1回の総減算量制限付きの全列 chmin による最小等値化回数",
     "problem": "各操作で高さ $h$ を選び、これを超える全ての塔を $h$ に切り下げる。一操作で削除できる総量に上限があるとき、全てを同じ高さにする最少回数を求める。",
     "result": "最少操作数。許される切り下げが足りなければ nullopt。",
     "path": "daily/algorithm/BudgetHorizontalTowerSlices.hpp",

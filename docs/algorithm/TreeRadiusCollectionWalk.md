@@ -1,5 +1,5 @@
 ---
-title: 木の印を半径内から回収して出発点に戻る
+title: 木の指定点を距離制約内から回収する閉歩道最短距離
 documentation_of: ../../daily/algorithm/TreeRadiusCollectionWalk.hpp
 ---
 

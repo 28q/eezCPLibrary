@@ -1,5 +1,5 @@
 ---
-title: 三角形・四角形の重み和と感度
+title: 三角形・四角形の辺重み積和と辺ごとの寄与
 documentation_of: ../../fast/graph/ShortCycles.hpp
 ---
 

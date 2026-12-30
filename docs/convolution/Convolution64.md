@@ -1,5 +1,5 @@
 ---
-title: 64ビット法の多項式畳み込み
+title: 任意の64ビット法・mod 2⁶⁴ の多項式畳み込み
 documentation_of: ../../fast/convolution/Convolution64.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 重さの異なる品を個数上限付きの買手へ割り当て、従量価格の総収入を最大化する
+title: 個数上限付き割当による重みと単価の積の総和最大化
 documentation_of: ../../daily/algorithm/WeightPricedBuyerLots.hpp
 ---
 

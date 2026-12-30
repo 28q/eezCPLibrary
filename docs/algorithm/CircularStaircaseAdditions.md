@@ -1,5 +1,5 @@
 ---
-title: 円環に階段状の加算を重ねて目標列を作る
+title: 円環上の 1,2,…,N の加算による列変換の可否
 documentation_of: ../../daily/algorithm/CircularStaircaseAdditions.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 重み付き根付き森の制約付き総和
+title: 根付き全域森の重み積和（指定辺の必須・禁止・重み置換）
 documentation_of: ../../fast/graph/ForestPartition.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 四分割の大小順で一意に決まる盤の順位と逆座標を直接求める
+title: 再帰四分割順序での格子座標と順位の相互変換
 documentation_of: ../../daily/algorithm/RecursiveQuadrantRanks.hpp
 ---
 

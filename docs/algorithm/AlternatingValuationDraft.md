@@ -1,5 +1,5 @@
 ---
-title: 二人が異なる評価額で交互に品を取る
+title: 要素選択ゲーム（二人の評価値が異なる場合の最適得点差）
 documentation_of: ../../daily/algorithm/AlternatingValuationDraft.hpp
 ---
 

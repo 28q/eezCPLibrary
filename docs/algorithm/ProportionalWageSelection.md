@@ -1,5 +1,5 @@
 ---
-title: 最低要求を満たす比例配分で K 人を選ぶ
+title: 個別下限を満たす比例配分の K 要素選択最小費用
 documentation_of: ../../daily/algorithm/ProportionalWageSelection.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 各人に実費と共通上限の小さい方を支給し、予算内の最大上限を求める
+title: 総和 Σ min(a_i,x) が上限以下となる最大の x
 documentation_of: ../../daily/algorithm/UniversalExpenseCeiling.hpp
 ---
 

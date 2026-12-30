@@ -1,5 +1,5 @@
 ---
-title: 両側に囲まれた同色の連を丸ごと反転する
+title: 両端に触れない極大同値区間のビット反転による列変換
 documentation_of: ../../daily/algorithm/EnclosedRunInversion.hpp
 ---
 

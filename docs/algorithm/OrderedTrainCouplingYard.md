@@ -1,5 +1,5 @@
 ---
-title: 連結・切離し後の車両から編成順を取り出す
+title: 連結列の末尾・先頭連結と隣接箇所分割・所属列照会
 documentation_of: ../../daily/algorithm/OrderedTrainCouplingYard.hpp
 ---
 

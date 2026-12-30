@@ -1,5 +1,5 @@
 ---
-title: 木の駅新設より後の部分木加算だけを受け取る
+title: 木の葉追加と現時点の部分木加算の全操作後の頂点値
 documentation_of: ../../daily/algorithm/GrowingTreeSubtreeCredits.hpp
 ---
 

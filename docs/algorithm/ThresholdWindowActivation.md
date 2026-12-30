@@ -1,5 +1,5 @@
 ---
-title: 点灯数が閾値以上の窓を全点灯する
+title: 1の個数が閾値以上の固定長区間への一括代入1による列変換
 documentation_of: ../../daily/algorithm/ThresholdWindowActivation.hpp
 ---
 

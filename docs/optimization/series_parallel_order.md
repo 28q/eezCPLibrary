@@ -1,5 +1,5 @@
 ---
-title: 直並列の先行制約付き順序最適化
+title: 直並列・根付き森の先行制約付き順序最適化
 documentation_of: ../../fast/optimization/SeriesParallelOrder.hpp
 ---
 

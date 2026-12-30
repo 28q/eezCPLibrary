@@ -1,5 +1,5 @@
 ---
-title: 三辺で訪ねる四駅の最大得点
+title: 長さ3の単純路の最大頂点重み和
 documentation_of: ../../daily/algorithm/ThreeEdgeJourneyStationScore.hpp
 ---
 

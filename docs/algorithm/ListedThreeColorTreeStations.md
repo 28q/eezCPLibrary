@@ -1,5 +1,5 @@
 ---
-title: 一部の駅色を固定した木の隣接異色彩色数
+title: 一部の頂点色を固定した木の適正彩色数
 documentation_of: ../../daily/algorithm/ListedThreeColorTreeStations.hpp
 ---
 

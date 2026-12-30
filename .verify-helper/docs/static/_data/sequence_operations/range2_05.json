@@ -2,7 +2,7 @@
   {
     "id": "maximum-block-broadcast-sum",
     "family": "range",
-    "title": "長さ制限内の各ブロックを最大値で塗り総和を最大にする",
+    "title": "長さ K 以下の区間の最大値による上書き後の総和最大化",
     "problem": "列を長さ $K$ 以下の非空区間に分け、区間内をその最大値で一括上書きする。最終総和を最大にする分割を求める。",
     "result": "最大総和と各区間の右端（0 始まり、右端を含まない）。",
     "path": "daily/algorithm/BlockMaximumBroadcast.hpp",
@@ -67,8 +67,8 @@
   {
     "id": "coupled-suffix-dial-alignment",
     "family": "range",
-    "title": "増加が後続へ連動する十進ダイヤル列を目標に合わせる",
-    "problem": "十進数字列の位置 $i$ で、接尾辞全体を 1 増やすか、その一点だけを 1 減らす。数字は 10 で循環する。目標列までの最小回転数を求める。",
+    "title": "接尾辞 +1 と一点 −1 の mod 10 操作による列変換の最小回数",
+    "problem": "各要素が0,…,9 の列に対し、接尾辞全体に1加えるか一点だけ1減らす（法10）操作で目標列へ一致させる最小回数を求める。",
     "result": "最小回転数と位置順の符号付き回転。正なら接尾辞加算、負なら一点減算。",
     "path": "daily/algorithm/CoupledSuffixDialAlignment.hpp",
     "aliases": [
@@ -80,7 +80,7 @@
   {
     "id": "count-covered-fixed-width-stamp-words",
     "family": "range",
-    "title": "固定幅の単色スタンプで全面を塗れる配色数を求める",
+    "title": "固定長区間を同値で上書きする相異なる完成列数",
     "problem": "長さ $N$ の空の列に、$M$ 色から選んだ幅 $K$ の単色スタンプを上書きできる。空白を残さず作れる相異なる最終配色を数える。",
     "result": "配色数を指定した正整数で割った余り。塗り順違いは数えない。",
     "path": "daily/algorithm/FixedWidthStampWordCount.hpp",
@@ -93,8 +93,8 @@
   {
     "id": "ordered-brush-unpainted-gap",
     "family": "range",
-    "title": "指定区間を塗らずに残したときに必要な濃色上書きの筆数を求める",
-    "problem": "区間を一色に塗る一筆を繰り返す。上書きは同じ色かより濃い色だけ。目標色列の指定区間を空白のまま、それ以外を一致させる最小筆数を答える。",
+    "title": "指定除外区間を残す色番号の非減少上書きの最小操作回数",
+    "problem": "数値が大きいほど濃い色を表す目標列が与えられる。区間を同一値で上書きできるが、既に設定済みの値を下げる上書きは不可。指定区間を未更新として、それ以外を目標値にする最小操作回数を区間ごとに求める。",
     "result": "複数の空白区間候補を独立に問い合わせる索引。",
     "path": "daily/algorithm/OrderedBrushGapIndex.hpp",
     "aliases": [
@@ -119,8 +119,8 @@
   {
     "id": "three-mode-limited-switch-rewards",
     "family": "range",
-    "title": "三つの設定を予算内で切り替えて時刻別の得点を最大化する",
-    "problem": "各時刻で三つのモードから一つを選び、そのモードの得点を受け取る。初回の選択は無料で、以降のモード変更は $K$ 回以内として総得点を最大化する。",
+    "title": "3状態の変更回数制約付き時刻別重み和の最大化",
+    "problem": "各時刻で3状態のいずれかを選び、その重みを得る。隣接時刻で異なる状態への変更は K 回以内（初期状態は自由）として重み和を最大化する。",
     "result": "最大総得点。負の得点でも毎時刻一つを選ぶ。",
     "path": "daily/algorithm/ThreeModeSwitchBudget.hpp",
     "aliases": [

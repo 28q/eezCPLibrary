@@ -1,5 +1,5 @@
 ---
-title: 番号を一定間隔でたどる移動距離を繰り返し調べる
+title: 添字が D ずつ増える座標列のマンハッタン距離和クエリ
 documentation_of: ../../daily/algorithm/StrideLabelGridDistance.hpp
 ---
 

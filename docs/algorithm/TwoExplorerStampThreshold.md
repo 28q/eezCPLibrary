@@ -1,5 +1,5 @@
 ---
-title: 二地点から合わせて指定数を訪問できる最初の道路開通
+title: 辺の順次追加で二頂点の所属連結成分の和集合サイズが閾値に達する時刻
 documentation_of: ../../daily/algorithm/TwoExplorerStampThreshold.hpp
 ---
 

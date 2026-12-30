@@ -1,5 +1,5 @@
 ---
-title: 長い道路を実体化せず途中の駅まで到達数を数える
+title: 辺ごとの分割点数が大きいグラフの歩数制限内到達頂点数
 documentation_of: ../../daily/algorithm/SubdividedRoadBudget.hpp
 ---
 

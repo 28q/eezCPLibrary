@@ -1,5 +1,5 @@
 ---
-title: 建物間の連絡橋と部分階エレベーターの最短経路照会
+title: 部分高さ区間の垂直移動を許す多層完全グラフ最短距離照会
 documentation_of: ../../daily/algorithm/SkybridgeElevatorRoutes.hpp
 ---
 

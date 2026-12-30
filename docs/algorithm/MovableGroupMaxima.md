@@ -1,5 +1,5 @@
 ---
-title: 所属が変わるたびに各組の最高評価のうち最も低い値を求める
+title: グループ間の要素移動と各グループ最大値の最小値
 documentation_of: ../../daily/algorithm/MovableGroupMaxima.hpp
 ---
 

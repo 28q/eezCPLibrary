@@ -1,5 +1,5 @@
 ---
-title: 指名相手の隣に座れる円卓の最大招待人数
+title: 機能グラフの後継頂点が円周隣接する最大頂点集合
 documentation_of: ../../daily/algorithm/FavoriteNeighborCircleInvites.hpp
 ---
 

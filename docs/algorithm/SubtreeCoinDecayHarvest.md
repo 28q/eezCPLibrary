@@ -1,5 +1,5 @@
 ---
-title: 子孫一斉の半価化と徴収費用を選ぶ木の収益
+title: 部分木への半減と固定費用の選択を伴う木DP
 documentation_of: ../../daily/algorithm/SubtreeCoinDecayHarvest.hpp
 ---
 

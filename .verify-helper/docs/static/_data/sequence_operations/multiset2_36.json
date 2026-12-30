@@ -15,7 +15,7 @@
   {
     "id": "bag-distinct-approval-ballot-eligibility",
     "family": "multiset",
-    "title": "各審査員が異なる定数個に加点するとき、入選できる候補を判定する",
+    "title": "一回に異なる V 要素へ加算する操作後に上位 P 位になれる添字",
     "problem": "初期点が与えられ、各審査員がちょうど $V$ 個の相異なる候補へ一点ずつ加える。同点順位は対象の候補に有利に決めてよい。",
     "result": "各候補について、ある投票で上位 $P$ に入れるかを元の順に返す",
     "path": "daily/algorithm/DistinctApprovalBallotEligibility.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-missing-marked-up-price-rank",
     "family": "multiset",
-    "title": "一定割合を上乗せして切り捨てた価格に現れない第 $k$ の正整数を求める",
+    "title": "床線形写像 floor((D+T)i/D) の像に含まれない第 k 正整数",
     "problem": "正の元値 $i$ に対し表示価格は $\\lfloor(D+T)i/D\\rfloor$ となる。",
     "result": "どの元値からも現れない正整数を小さい順に並べた第 $k$ 項を返す",
     "path": "daily/algorithm/MissingMarkedUpPriceRank.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-lossy-two-account-max-floor",
     "family": "multiset",
-    "title": "二口間で異なる単位を移し、最小残高を最大化する",
+    "title": "一成分から B 減算・他成分へ A 加算で最小値を最大化",
     "problem": "非負の各残高に対し、異なる一口から $B$ 減らし他口を $A$ 増やす。$0<A\\le B$。",
     "result": "到達できる最小残高の最大値を返す",
     "path": "daily/algorithm/LossyTwoAccountMaxFloor.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-expedited-cyclic-service-queue",
     "family": "multiset",
-    "title": "長大な循環待ち行列で、急ぎ客を先頭へ移しながら応対順を返す",
+    "title": "巨大な循環キューの先頭取り出し・任意要素の先頭移動",
     "problem": "番号 $1,\\ldots,P$ の待ち行列で、「先頭を応対し末尾へ戻す」「指定番号を待ち順に無関係に先頭へ移す」を順次実行する。",
     "result": "応対した番号列を返す",
     "path": "daily/algorithm/ExpeditedCyclicServiceQueue.hpp",

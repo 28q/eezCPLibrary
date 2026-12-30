@@ -2,7 +2,7 @@
   {
     "id": "bag-live-limit-order-book",
     "family": "multiset",
-    "title": "最良の反対気配から売買注文を約定させる",
+    "title": "指値と数量の制約付き動的注文マッチング",
     "problem": "売り・買い・指値・数量を持つ注文が一つずつ到着する。買いは指値以下の最安売り、売りは指値以上の最高買いと、双方の残量の小さい方だけ約定する。",
     "result": "各注文の成立数量、残りの注文総量と最良気配を求める",
     "path": "daily/algorithm/LiveLimitOrderBook.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-exact-half-sum-cuts",
     "family": "multiset",
-    "title": "一要素を半分にして袋の総和を半減させる",
+    "title": "要素の半減操作で総和を初期値の半分以下にする最小回数",
     "problem": "非負整数列の要素を選んで正確に半分にする操作を繰り返す（小数も残る）。",
     "result": "総和を初期値の半分以下にする最少回数と各要素の切断回数を求める",
     "path": "daily/algorithm/ExactHalfSumCuts.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-three-nutrient-floor",
     "family": "multiset",
-    "title": "予算内の食材で三種類の栄養の最低量を最大化する",
+    "title": "予算内の選択で三種類の属性別総和の最小値を最大化",
     "problem": "各食材は価格と栄養の種類一つ、栄養量を持つ。一つの食材は高々一度だけ選べる。",
     "result": "予算を超えずに得られる三種類の合計摂取量の最小値を最大化する",
     "path": "daily/algorithm/ThreeNutrientFloor.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-matching-face-pair-game",
     "family": "multiset",
-    "title": "表または裏の印が等しいカード二枚を交互に取り除く",
+    "title": "二成分のいずれかが等しい整数対を削除するゲーム",
     "problem": "各札には二つの印がある。手番プレイヤーは第一の印同士または第二の印同士が等しい二枚を一緒に除く。動けない側が負ける。",
     "result": "先手勝敗と、勝てるときの初手を返す",
     "path": "daily/algorithm/MatchingFacePairGame.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-threshold-top-benefits",
     "family": "multiset",
-    "title": "条件値が厳密に小さい品から上位の利得を選ぶ",
+    "title": "各要素より条件値が小さい候補から高々 K 個の最大利得和",
     "problem": "各品には条件値 $a_i$ と利得 $b_i$ がある。品 $i$ の候補は $a_j<a_i$ となる品に限る。",
     "result": "各品ごとに候補から高々 $K$ 個を選んで得られる最大利得総和を元順で返す",
     "path": "daily/algorithm/ThresholdTopBenefits.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-product-triples",
     "family": "multiset",
-    "title": "二つの品の値の積が第三の品の値に等しい三つ組を数える",
+    "title": "積 a_i a_j = a_k を満たす順序付き添字三つ組の個数",
     "problem": "小さな正整数の袋があり、三つの添字を順序付きで選ぶ。同じ添字を何度使ってもよい。",
     "result": "積 $a_i a_j=a_k$ を満たす三つ組数を求める",
     "path": "daily/algorithm/OrderedBagProductTriples.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-uniform-anchor-distance-allocation",
     "family": "multiset",
-    "title": "全品を距離枠に割り振れる整数拠点を列挙する",
+    "title": "距離上限列との全点マッチングを可能にする整数座標の集合",
     "problem": "数直線上の品の座標と、各品に一つずつ配る距離上限の袋がある。拠点を整数 $x$ とし、品と距離枠の対応は自由に決める。",
     "result": "全ての品が割当枠に収まる拠点の個数と、連続する拠点の閉区間を返す",
     "path": "daily/algorithm/AnchorDistanceAllocation.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-full-and-partial-garden-score",
     "family": "multiset",
-    "title": "満杯の庭数と成長途中の最低量を同時に評価する",
+    "title": "単位加算予算内の閾値達成数と未達要素最小値の重み付き最大化",
     "problem": "各庭の花を予算の範囲で一つずつ増やせる。目標本数以上の庭ごとに固定点、未達の庭があればその最低本数に比例した点を得る。",
     "result": "両者の和を最大化する",
     "path": "daily/algorithm/FullPartialGardenScore.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-diminishing-item-knapsack",
     "family": "multiset",
-    "title": "同じ型を買うほど価値が逓減する品を重さ予算で選ぶ",
+    "title": "価値 k v_i−k² の無制限ナップサック",
     "problem": "種類 $i$ を $k$ 個買うと重さは $kw_i$、価値は $kv_i-k^2$。何も買わなくてもよい。",
     "result": "重さの合計が上限以下の最大価値を求める",
     "path": "daily/algorithm/DiminishingItemKnapsack.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-pivotal-voting-coalitions",
     "family": "multiset",
-    "title": "ある票団が加わることで初めて可決される連合の数を求める",
+    "title": "指定要素の追加で部分集合和が閾値を初めて超える組数",
     "problem": "各票団の票数と可決に必要な票数 $Q$ がある。票団 $i$ を含まない連合で、参加前は否決、$i$ 参加後は可決となるものを数える。",
     "result": "全票団について自身が決定票となる連合の個数を返す",
     "path": "daily/algorithm/PivotalVotingCoalitions.hpp",

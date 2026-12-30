@@ -1,5 +1,5 @@
 ---
-title: 一人を確保したチームに同じ所属の仲間が入る確率を求める
+title: 一要素を固定した非復元抽出で同ラベルの別要素を含む確率
 documentation_of: ../../daily/algorithm/ReservedTeamPeerProbability.hpp
 ---
 

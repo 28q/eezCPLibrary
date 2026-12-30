@@ -1,5 +1,5 @@
 ---
-title: 全員に技能集合を包含する仲間がいる最大得点の班を選ぶ
+title: 各集合が他の選択集合に含まれる非負重み部分集合の最大和
 documentation_of: ../../daily/algorithm/DominatedSkillRoster.hpp
 ---
 

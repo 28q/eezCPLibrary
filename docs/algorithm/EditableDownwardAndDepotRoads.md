@@ -1,5 +1,5 @@
 ---
-title: 下り道路と各駅からの直行帰還路の運賃更新
+title: 木の下降辺と各頂点から根への辺の重み更新・最短路
 documentation_of: ../../daily/algorithm/EditableDownwardAndDepotRoads.hpp
 ---
 

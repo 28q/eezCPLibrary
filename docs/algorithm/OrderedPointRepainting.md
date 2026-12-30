@@ -1,5 +1,5 @@
 ---
-title: 決まった順の色で点を塗り直す
+title: 指定値列を順に一点代入する目標列への変換
 documentation_of: ../../daily/algorithm/OrderedPointRepainting.hpp
 ---
 

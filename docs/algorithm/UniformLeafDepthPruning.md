@@ -1,5 +1,5 @@
 ---
-title: 葉の深さが揃うまでの最少剪定
+title: 全葉の深さが一致するように木の葉を削除する最少回数
 documentation_of: ../../daily/algorithm/UniformLeafDepthPruning.hpp
 ---
 

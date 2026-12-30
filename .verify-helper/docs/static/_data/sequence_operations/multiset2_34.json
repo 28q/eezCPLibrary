@@ -2,9 +2,9 @@
   {
     "id": "bag-partner-mic-line-replay",
     "family": "multiset",
-    "title": "相方の後ろや列末へ移るダンス列で、発言履歴と最終順序を求める",
-    "problem": "各組の二人を隣接させ、先頭がマイクを持つ。マイクを前後に渡す、相方を読む、後続へ渡して本人を列末か相方直後へ移す指示を実行する。",
-    "result": "発言した相方番号列と最終の列を返す",
+    "title": "整数対の相方照会・現在位置移動・要素の列末または相方直後への移動",
+    "problem": "各対の二要素を最初は隣接させ、先頭を現在位置とする。現在位置を前後へ動かす、相方の番号を出力する、現在の要素を列末か相方の直後へ移して元の後続を現在位置とする操作を実行する。",
+    "result": "出力した相方番号列と最終順序を返す。",
     "path": "daily/algorithm/PartnerMicLineReplay.hpp",
     "aliases": [
       "Kattis congaline",
@@ -15,7 +15,7 @@
   {
     "id": "bag-generated-duration-contest-score",
     "family": "multiset",
-    "title": "漸化式で生成する大量の問題から、制限時間内の最多正解数と最小ペナルティを求める",
+    "title": "漸化式で生成した処理時間列の最大処理件数と最小完了時刻総和",
     "problem": "各所要時間は $t_{i+1}=1+(At_i+B)\\bmod C$。解く順は自由で、ペナルティは完了時刻の総和である。",
     "result": "最多正解数と、そのときの最小ペナルティを指定法で返す",
     "path": "daily/algorithm/GeneratedDurationContestScore.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-batched-fifo-stack-transcript",
     "family": "multiset",
-    "title": "二つの山で、先着順の入荷と出荷を実現する一括命令列を作る",
+    "title": "二つのスタックで FIFO の一括挿入・削除を実現する操作列",
     "problem": "品の入荷個数と先着順の出荷個数が順に与えられる。二つの山は上から一つずつ取り出せ、山間移動も一個ずつである。",
     "result": "各要求に対する一括の入荷・山間移動・出荷を返す。在庫不足なら解なし",
     "path": "daily/algorithm/BatchedFifoStackTranscript.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-homogeneous-district-booths",
     "family": "multiset",
-    "title": "各地域に専用窓口を割り当て、最も混む窓口の担当人数を最小化する",
+    "title": "各群を専用枠に分割し、最大の枠サイズを最小化",
     "problem": "各地域に最低一窓口を配る。窓口は一地域専用だが、同じ地域の人は複数の窓口に分けられる。",
     "result": "最大一窓口当たり人数の最小値を返す。窓口不足は解なし",
     "path": "daily/algorithm/HomogeneousDistrictBooths.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-uncounted-ballot-majority",
     "family": "multiset",
-    "title": "二候補の開票途中で、独立な残票による過半数確率を厳密に求める",
+    "title": "固定成功数に独立ベルヌーイ試行を追加した過半数確率",
     "problem": "総票数、開票済みの二候補の票数を与える。未開票の各票は公平な独立二択で、同数は勝利に含めない。",
     "result": "勝利票列数と全票列数、勝率が指定百分率を厳密に超えるかを返す",
     "path": "daily/algorithm/UncountedBallotMajority.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-dyadic-sheet-assembly-seams",
     "family": "multiset",
-    "title": "半サイズの紙を二枚ずつ貼って一枚を作る最小継ぎ目長を求める",
+    "title": "二要素を一上位サイズへ併合する目標サイズの最小費用",
     "problem": "各段で二枚貼ると一つ大きな紙となる。各サイズの在庫と一回貼る継ぎ目長が与えられる。",
     "result": "目標紙一枚の最小継ぎ目長と各段で使う既存紙の枚数を返す。達成不能なら解なし",
     "path": "daily/algorithm/DyadicSheetAssemblySeams.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-weight-priced-buyer-lots",
     "family": "multiset",
-    "title": "重さの異なる品を個数上限付きの買手へ割り当て、従量価格の総収入を最大化する",
+    "title": "個数上限付き割当による重みと単価の積の総和最大化",
     "problem": "品は不可分で重さを持つ。買手は個数上限を持ち、品の重さに自分の単価を掛けた額を払う。",
     "result": "最大収入と各品の売却先番号を返す。未販売の品は空",
     "path": "daily/algorithm/WeightPricedBuyerLots.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-paired-rack-lifting-threshold",
     "family": "multiset",
-    "title": "同重量を同じ棚の隣同士にするため、持ち上げる最大重量を最小化する",
+    "title": "複数列で同値要素を隣接させる移動可能値の最大値最小化",
     "problem": "各重量の物が二個ずつ複数の棚にある。棚での前後順を保つ横移動は無料、持ち上げた物は任意の棚・位置へ移せる。",
     "result": "全ての同重量ペアを隣接させる最小の持ち上げ上限を返す",
     "path": "daily/algorithm/PairedRackLiftingThreshold.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-caller-step-circle-elimination",
     "family": "multiset",
-    "title": "読み手固有の歩数で数え直す円環から、全員の脱落順を求める",
+    "title": "現在要素に依存する歩数のヨセフス順列",
     "problem": "読み手を1と数え、指定された歩数の位置にいる人を除く。その直後の人が次の読み手となる。初期の読み手も指定する。",
     "result": "生存者を末尾に含む除去順を返す",
     "path": "daily/algorithm/CallerStepCircleElimination.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-station-capacity-report-check",
     "family": "multiset",
-    "title": "乗降人数と乗り残しの駅別記録から、最初に矛盾する駅を求める",
+    "title": "容量上限付き増減・待機記録の初回矛盾検出",
     "problem": "定員一定、初終点は空車とする。駅ごとの降車・乗車・待機の順に記録が与えられる。満員以外の待機と終点の待機は禁止する。",
     "result": "全駅の記録が有効なら空、それ以外は最初の矛盾駅を返す",
     "path": "daily/algorithm/StationCapacityReportCheck.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-grace-period-machine-reuse",
     "family": "multiset",
-    "title": "使用後の準備状態が猶予時間だけ続く設備に予約を割り当て、再準備を減らす",
+    "title": "終了と次の開始の間隔制約付き区間マッチングの最大組数",
     "problem": "各予約は決まった時刻に始まり一定時間だけ設備を独占する。直前の利用が終了し、猶予を過ぎていない設備を使えば再準備がいらない。",
     "result": "再準備を省ける最大の予約件数を返す",
     "path": "daily/algorithm/GracePeriodMachineReuse.hpp",

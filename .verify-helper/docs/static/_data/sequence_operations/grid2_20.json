@@ -2,7 +2,7 @@
   {
     "id": "border-ray-reversi",
     "family": "grid",
-    "title": "上端・左端から最初の白石まで黒石を白に変える",
+    "title": "上端・左端から最初の白セルまでの二値セル一括変更と残存個数",
     "problem": "正方盤の内側を黒、右辺・下辺を白にして開始する。上辺から下へ、または左辺から右へ最初の白石まで黒石を白くする操作を繰り返し、残る黒石数を求める。",
     "result": "初期値と各操作の残存黒石数。",
     "path": "daily/algorithm/BorderRayReversi.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "nested-rectangle-stamp-duel",
     "family": "grid",
-    "title": "二人が順に長方形を塗るとき残る重みの最適値",
+    "title": "二長方形の塗りと消去による残存重み和の minimax",
     "problem": "非負の盤に先手が指定サイズの長方形を一つ塗り、後手が別の指定サイズの長方形を一つ消す。先手は残る総和を最大化し後手は最小化するときの値を求める。",
     "result": "最適な得点。",
     "path": "daily/algorithm/NestedRectangleStampDuel.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "down-diagonal-ink-closures",
     "family": "grid",
-    "title": "下と右下に閉じる塗り足しを数える",
+    "title": "選択セルを下・右下方向に閉包する二値行列の個数",
     "problem": "既に黒いマスを保って任意の床を塗り足す。全ての黒マスの直下・右下も（存在すれば）黒となる完成盤の個数を求める。",
     "result": "正の指定法での塗り方総数。",
     "path": "daily/algorithm/DownDiagonalInkClosures.hpp",

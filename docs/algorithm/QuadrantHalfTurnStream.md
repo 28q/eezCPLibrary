@@ -1,5 +1,5 @@
 ---
-title: 縦横の切れ目で四分した各領域の半回転を一括適用する
+title: 四分割した各部分行列の半回転列の一括適用
 documentation_of: ../../daily/algorithm/QuadrantHalfTurnStream.hpp
 ---
 

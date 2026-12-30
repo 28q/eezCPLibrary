@@ -2,7 +2,7 @@
   {
     "id": "text-opposite-pair-reward",
     "family": "text",
-    "title": "逆向き2種の隣接対を消して報酬を最大化",
+    "title": "隣接部分 ab・ba の削除による最大重み和",
     "problem": "バイト列と相異なる2文字、向き別の非負報酬に対し、隣接する指定対を消して得る最大報酬を求める。",
     "result": "最大報酬",
     "path": "daily/string/WordEditsAndPagination.hpp",
@@ -32,8 +32,8 @@
   {
     "id": "text-numbered-message-split",
     "family": "text",
-    "title": "部番号を含む文字数制限でメッセージを分冊",
-    "problem": "本文と1通の最大バイト数に対し、各末尾に部番号と総数を付けて送れる最少通数の分割を求める。",
+    "title": "各区間末尾に番号を付加する長さ制限付き最小分割数",
+    "problem": "文字列と最大バイト長が与えられる。各分割区間の末尾にその1始まり番号 i と総区間数 k からなる `<i/k>` を付加し、合計長が上限以内になる最少個数の分割を求める。",
     "result": "組版済みの全通または不可能",
     "path": "daily/string/WordEditsAndPagination.hpp",
     "anchor": "text-numbered-message-split",
@@ -47,7 +47,7 @@
   {
     "id": "text-distinct-factor-cut",
     "family": "text",
-    "title": "すべて異なる連続片への最多分割",
+    "title": "互いに異なる非空部分文字列への最大分割数",
     "problem": "1本のバイト列に対し、互いに異なる非空の連続片へ分けられる最大個数と、その分割を求める。",
     "result": "最適分割の各末尾（半開区間）",
     "path": "daily/string/WordEditsAndPagination.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-bounded-decimal-cut-count",
     "family": "text",
-    "title": "上限以内の正整数列に十進列を分割",
+    "title": "整数上限以下の正整数に十進数字列を分割する方法数",
     "problem": "数字列と整数上限に対し、先頭ゼロなしの正整数だけに分割する方法数を指定法で求める。",
     "result": "指定法での分割数",
     "path": "daily/string/WordEditsAndPagination.hpp",
@@ -92,8 +92,8 @@
   {
     "id": "text-one-stack-print-minimum",
     "family": "text",
-    "title": "単一のスタックを経由して辞書順最小の語を印字",
-    "problem": "バイト列の先頭をスタックに移す操作と頂上を印字する操作を用い、全バイトを印字して得られる最小の語を求める。",
+    "title": "単一スタックによる全要素出力の辞書順最小列",
+    "problem": "入力列の先頭をスタックへ追加するか、スタックの末尾から1要素を出力する。全要素を出力する操作列のうち、出力が辞書順最小のものを求める。",
     "result": "バイト辞書順最小の印字列",
     "path": "daily/string/WordEditsAndPagination.hpp",
     "anchor": "text-one-stack-print-minimum",
@@ -107,7 +107,7 @@
   {
     "id": "text-parallel-cyclic-promotion-embedding",
     "family": "text",
-    "title": "一斉に選んだ英小文字を1つ進めて部分列を作る",
+    "title": "選択した英小文字を一段進めて目標部分列を含む可否",
     "problem": "2本の英小文字列に対し、元列の選んだ位置を同時に1文字進めた後で目標を部分列にできるか求める。",
     "result": "採用位置と進める位置または不可能",
     "path": "daily/string/WordEditsAndPagination.hpp",

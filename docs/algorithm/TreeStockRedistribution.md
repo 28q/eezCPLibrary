@@ -1,5 +1,5 @@
 ---
-title: 隣接した倉庫間でまとめて在庫を移し、指定の目標量にそろえる
+title: 木の辺に沿う非負在庫の一括移送による指定分布一致の最少操作列
 documentation_of: ../../daily/algorithm/TreeStockRedistribution.hpp
 ---
 

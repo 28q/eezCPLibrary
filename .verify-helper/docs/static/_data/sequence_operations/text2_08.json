@@ -32,8 +32,8 @@
   {
     "id": "text-unlisted-binary-preference-optimum",
     "family": "text",
-    "title": "禁止候補を避けて不満総数が最小の二進語を作る",
-    "problem": "同じ長さの希望語列と禁止語集合に対し、希望語からのハミング距離の和を最小にする禁止外の二進語を求める。",
+    "title": "禁止文字列を除く二値列のハミング距離和最小化",
+    "problem": "等長の二値文字列群と禁止文字列集合に対し、各入力文字列とのハミング距離の和を最小化する禁止集合外の二値列を求める。",
     "result": "最小費用と同率辞書順最小の語、全禁止なら nullopt",
     "path": "daily/string/WordRepetitionAndSelection.hpp",
     "anchor": "text-unlisted-binary-preference-optimum",
@@ -114,8 +114,8 @@
   {
     "id": "text-substring-spelling-yield",
     "family": "text",
-    "title": "全部分文字列から順に綴れる語の総収穫数",
-    "problem": "文字列と非空パターンに対し、各連続部分文字列から順序を保ち非交差に取り出せるパターンの最大個数を、全ての非空区間について合計する。",
+    "title": "各部分文字列内の非交差な目標部分列最大個数の全区間総和",
+    "problem": "文字列と非空パターンに対し、各非空連続区間に含まれる、互いに添字を共有せず順に抽出できるパターンの部分列の最大個数を求め、全区間で合計する。",
     "result": "全区間にわたる正確な合計",
     "path": "daily/string/WordRepetitionAndSelection.hpp",
     "anchor": "text-substring-spelling-yield",
@@ -144,7 +144,7 @@
   {
     "id": "text-remove-one-outer-layer-per-primitive",
     "family": "text",
-    "title": "各原始括弧ブロックの外側一対だけを剥がす",
+    "title": "原始正則括弧列ごとの外側1対除去",
     "problem": "正しい括弧列に対し、深さが0に戻るたびに得られる各原始ブロックから外側の1対だけを除いた列を求める。",
     "result": "内部の順序を保った括弧列",
     "path": "daily/string/WordRepetitionAndSelection.hpp",

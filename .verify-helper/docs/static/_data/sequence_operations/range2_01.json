@@ -93,8 +93,8 @@
   {
     "id": "cyclic-purchase-rotations",
     "family": "range",
-    "title": "価格の並びを回転させながら全種類を最安で集める",
-    "problem": "各位置の購入価格が固定され、一度の有料操作で品種だけが円環上を一斉に一つ進む。全種類を一度ずつ購入する最小費用を求める。",
+    "title": "円環上の巡回シフト費用と位置別取得費用の総和最小化",
+    "problem": "各位置の取得費用が固定され、1回の有料操作で全要素を円環上で1つ巡回シフトできる。各要素を一度ずつ取得する最小費用を求める。",
     "result": "最小総額 `cost` と必要な一括回転数 `rotations`。",
     "path": "daily/algorithm/CyclicPurchaseRotations.hpp",
     "aliases": [

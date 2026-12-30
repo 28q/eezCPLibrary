@@ -1,5 +1,5 @@
 ---
-title: 暗黙十進テープ・欄別の順位とテキスト報告
+title: 暗黙十進数字列の指定位置・辞書選択・数値集計
 documentation_of: ../../daily/string/DecimalTapeAndTextReports.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/DecimalTapeAndTextReports.hpp
 
 <a id="text-select-digit-in-growing-prefix-number-tape"></a>
 
-## 1からkまでの数字列をkごとに重ねたテープで指定桁を求める
+## 各 k の 1,…,k の十進連結を連結した巨大列の指定桁照会
 
 各kについて1,2,…,kの十進表記を連結した群を作り、その群をkの昇順に連結する。巨大なテープの指定位置にある数字を求める。
 
@@ -47,9 +47,9 @@ documentation_of: ../../daily/string/DecimalTapeAndTextReports.hpp
 
 <a id="text-select-longest-typeable-words-by-available-finger-keysets"></a>
 
-## 使える指の担当キーだけで打てる最長の語をすべて選ぶ
+## 許可文字のみからなる辞書内の最長文字列の列挙
 
-指と担当するキー集合の対応表、使用不能な指、語一覧を与える。使えるキーだけで入力できる最長語を重複なく辞書順に返す。
+文字をグループに分ける対応表、禁止グループ集合、文字列リストが与えられる。禁止グループの文字を含まない最長文字列を重複なく辞書順に求める。
 
 - **API:** `longest_typeable_words_with_unavailable_fingers(words,finger_keys,disabled)`。同じキーを複数の指が担当してよい。そこを打てる指が一つでもあれば使える。
 - **根拠:** 有効な指のキーの和集合が押せる全キー。各語の全字の所属を調べて最大長だけ残し、順序集合で重複をまとめる。
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/DecimalTapeAndTextReports.hpp
 
 <a id="text-compare-full-report-and-its-decimal-digit-stream"></a>
 
-## 二つの提出文を行完全一致・数字のみ一致・数字不一致に分ける
+## 二入力列の行境界付き完全一致・数字抽出列一致の分類
 
 正解行列と比較行列を与える。行境界を含め完全に同じか、全文字から十進数字だけを取り出した列は同じか、そのいずれでもないかを返す。
 
@@ -67,7 +67,7 @@ documentation_of: ../../daily/string/DecimalTapeAndTextReports.hpp
 
 <a id="text-sum-publication-cost-per-literal-byte"></a>
 
-## 文字単価表から複数行の原稿料の正確な合計を求める
+## バイト別重みを用いる入力行の文字総重み
 
 各バイトの非負整数単価と文章の各行を入力する。行境界そのものを除く全ての文字について単価を足し合わせた総額を求める。
 
@@ -97,9 +97,9 @@ documentation_of: ../../daily/string/DecimalTapeAndTextReports.hpp
 
 <a id="text-count-wildcard-rows-with-prescribed-damaged-run-lengths"></a>
 
-## 欠損マスを埋めて指定通りの連続区間長が並ぶ方法を数える
+## 極大1連続区間の長さ列が指定値になる二値列の補完数
 
-健全・故障・不明の一次元列と、故障部分の極大連続区間の長さを順に指定する。不明を二通りに埋めてその長さ列ちょうどを実現する方法数を求める。
+0,1,? の列と極大1連続区間の長さ列が与えられる。?を0または1に置換して指定長さ列を実現する補完数を求める。
 
 - **API:** `count_completions_with_prescribed_damaged_runs(s,groups)`。各run長は正。個数0と表現上限超過を別に返す。
 - **根拠:** 各接頭辞の末尾を健全にするか、最後の故障runが末尾で終わるかで分ける。後者は窓中に健全確定がなく、直前が故障確定でない場合だけ、runとその区切りを除いた数を加える。

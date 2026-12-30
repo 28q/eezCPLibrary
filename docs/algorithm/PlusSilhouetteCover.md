@@ -1,5 +1,5 @@
 ---
-title: 腕のある十字の和集合として印の集合を再現する
+title: 二値セル集合を十字形の和集合で表す構成
 documentation_of: ../../daily/algorithm/PlusSilhouetteCover.hpp
 ---
 

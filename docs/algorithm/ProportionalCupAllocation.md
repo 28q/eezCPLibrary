@@ -1,5 +1,5 @@
 ---
-title: 大きさの異なるカップを一人一つずつ配り、指定比率を保つ最大共通量を求める
+title: 二種類の比率を保つ容量制限付きの最大共通量
 documentation_of: ../../daily/algorithm/ProportionalCupAllocation.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 全駅を同じ駅数の頂点素な路線に分割
+title: 木の全頂点を K 頂点の頂点素パスへ分解
 documentation_of: ../../daily/algorithm/EqualVertexPathPartition.hpp
 ---
 

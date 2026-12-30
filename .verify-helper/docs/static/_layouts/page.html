@@ -12,8 +12,8 @@ layout: null
 
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
 
-  <script defer src="{{ "/assets/js/sequence-operation-text.js" | absolute_url }}"></script>
-  <link rel="stylesheet" href="{{ "/assets/css/site.css" | absolute_url }}">
+  <script defer src="{{ "/assets/js/sequence-operation-text.js" | absolute_url }}?v=20261230-search"></script>
+  <link rel="stylesheet" href="{{ "/assets/css/site.css" | absolute_url }}?v=20261230-search">
 
   {% unless page.layout == "toppage" %}
   {% include mathjax.html %}
@@ -82,6 +82,6 @@ layout: null
     </div>
   </footer>
 
-  <script defer src="{{ "/assets/js/site.js" | absolute_url }}"></script>
+  <script defer src="{{ "/assets/js/site.js" | absolute_url }}?v=20261230-search"></script>
 </body>
 </html>

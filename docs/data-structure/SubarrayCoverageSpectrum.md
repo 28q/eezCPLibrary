@@ -1,5 +1,5 @@
 ---
-title: 部分配列の要求充足分布・全 MEX のヒストグラム
+title: 部分配列の出現回数条件別の個数・長さ統計・MEX 分布
 documentation_of: ../../fast/data-structure/SubarrayCoverageSpectrum.hpp
 ---
 

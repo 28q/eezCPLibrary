@@ -1,5 +1,5 @@
 ---
-title: 時刻付きで増える本を題名順に読み、各冊の読了時刻を求める
+title: 到着時刻付きタスクを辞書順に処理する完了時刻列
 documentation_of: ../../daily/algorithm/ReleasedTitleReadingOrder.hpp
 ---
 

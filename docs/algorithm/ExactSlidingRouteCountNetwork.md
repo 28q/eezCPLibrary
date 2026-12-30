@@ -1,5 +1,5 @@
 ---
-title: 始点から終点までの道数が指定値になる滑り台網
+title: 始点終点間の経路数を M にする N 頂点DAG構成
 documentation_of: ../../daily/algorithm/ExactSlidingRouteCountNetwork.hpp
 ---
 

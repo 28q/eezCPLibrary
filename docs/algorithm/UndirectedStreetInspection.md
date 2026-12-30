@@ -1,5 +1,5 @@
 ---
-title: すべての道路を巡回して指定の終点に着く
+title: 指定始点終点の全辺巡回最短路（中国人郵便配達問題）
 documentation_of: ../../daily/algorithm/UndirectedStreetInspection.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 既知の船体への損傷更新後に生存する船の数を返す
+title: 点更新で全消去されていない固定セル集合の個数
 documentation_of: ../../daily/algorithm/FleetDamageRegister.hpp
 ---
 

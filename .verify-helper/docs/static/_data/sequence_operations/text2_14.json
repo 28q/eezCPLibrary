@@ -2,7 +2,7 @@
   {
     "id": "text-subset-with-majority-letter",
     "family": "text",
-    "title": "連結後に過半数の文字を持つ語の部分集合を最大化する",
+    "title": "連結後に厳密過半数を占める文字が存在する最大文字列部分集合",
     "problem": "語の列に対し、選んだ語の総文字数の半分を超えて現れる文字が存在するように、選ぶ語数を最大化する。",
     "result": "過半数の文字と選ぶ元添字",
     "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-sweep-reverse-all-windows",
     "family": "text",
-    "title": "全ての同幅窓を左から反転した後の最小語を選ぶ",
+    "title": "全固定長区間の順次反転による辞書順最小結果と区間長",
     "problem": "語に対し、幅を一つ決め全てのその幅の窓を左から順に反転するとき、結果が辞書順最小になる幅を求める。",
     "result": "最適幅と結果語",
     "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
@@ -77,8 +77,8 @@
   {
     "id": "text-expand-from-finite-letter-reserve",
     "family": "text",
-    "title": "有限の文字在庫から挿入して指定語にできるか判定する",
-    "problem": "元語、目標語、挿入用の文字袋に対し、元語の順序を保ちつつ袋から文字を選び挿入して目標語にできるかを判定する。",
+    "title": "文字別挿入個数上限付きの目標文字列への到達判定",
+    "problem": "元文字列、目標文字列、各文字の挿入可能個数が与えられる。元文字列の文字順を保ったまま上限内の文字を挿入し、目標文字列にできるか判定する。",
     "result": "元文字と供給文字の目標上の位置、または不可能",
     "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
     "anchor": "text-expand-from-finite-letter-reserve",
@@ -140,7 +140,7 @@
   {
     "id": "text-midpoint-of-fixed-width-letter-ranks",
     "family": "text",
-    "title": "同じ長さの2語の辞書順位の中点を返す",
+    "title": "等長文字列の辞書順位の算術平均に対応する文字列",
     "problem": "同じ長さの英小文字列二つに対し、全等長語を辞書順で0から付番したとき、二つの順位の平均を切り捨てた位置の語を求める。",
     "result": "平均順位にある固定長の語",
     "path": "daily/string/WordSelectionsAndEmbeddings.hpp",

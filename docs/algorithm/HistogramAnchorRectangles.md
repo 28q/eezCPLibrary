@@ -1,5 +1,5 @@
 ---
-title: 指定した各棒を必ず含む最大長方形を求める
+title: 指定添字を含むヒストグラム内の最大長方形
 documentation_of: ../../daily/algorithm/HistogramAnchorRectangles.hpp
 ---
 

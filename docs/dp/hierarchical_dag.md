@@ -1,5 +1,5 @@
 ---
-title: 分割木で定まる低ランク動的 DAG
+title: 分割木で低ランクな辺を表す動的 DAG の経路集約
 documentation_of: ../../fast/dp/HierarchicalDAG.hpp
 ---
 

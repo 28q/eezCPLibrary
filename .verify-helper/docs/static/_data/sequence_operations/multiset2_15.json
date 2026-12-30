@@ -2,7 +2,7 @@
   {
     "id": "bag-nonmultiple-score-selection",
     "family": "multiset",
-    "title": "合計が指定の正整数の倍数でないように得点を選んで最大化する",
+    "title": "和が指定値の倍数でない部分集合の最大和",
     "problem": "各得点は非負整数で、使わない得点を任意に捨てられる。合計が正整数 $d$ の倍数ではないことを要求する。",
     "result": "可能なら最大得点と、捨てた添字（高々一個）を返す",
     "path": "daily/algorithm/NonmultipleScoreSelection.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "bag-weekly-overlap-shop-profits",
     "family": "multiset",
-    "title": "他店との営業枠の重なり個数で利益が決まるとき、最良の営業日程を求める",
+    "title": "ビット集合の積集合サイズに依存する評価値の総和最大化",
     "problem": "共通の $W$ 枠から一つ以上の営業枠を選ぶ。各他店には営業枠の集合と、重なりがちょうど $c$ 枠のときの符号付き利益表がある。",
     "result": "総利益を最大化する枠集合と利益を返す",
     "path": "daily/algorithm/WeeklyOverlapShopProfits.hpp",
@@ -29,7 +29,7 @@
   {
     "id": "bag-three-custom-rod-orders",
     "family": "multiset",
-    "title": "棒をつなぎ長さを調節し、指定された三本を最小費用で作る",
+    "title": "三つの目標和への部分集合分割と結合・差分費用の最小化",
     "problem": "各材料棒は三注文のいずれかに一度使うか捨てられる。一注文に複数本を接合するたび定額費用がかかり、合計長は単位費用で伸縮できる。各注文に材料が少なくとも一本必要。",
     "result": "最少費用と材料別の割り当てを返す",
     "path": "daily/algorithm/ThreeCustomRodOrders.hpp",
@@ -42,7 +42,7 @@
   {
     "id": "bag-doubling-ticket-chance",
     "family": "multiset",
-    "title": "一様な初期得点から失敗せず倍々に賭けて閾値へ届く確率を求める",
+    "title": "一様な初期値を確率 1/2 で倍増させ閾値に達する確率",
     "problem": "初期得点は1から $N$ で一様。未達の間、公平なコインを投げ、表なら得点が倍、裏なら即失敗。目標 $T$ 以上なら終了。",
     "result": "成功確率と、必要な表の回数ごとの初期得点数を返す",
     "path": "daily/algorithm/DoublingTicketChance.hpp",
@@ -68,7 +68,7 @@
   {
     "id": "bag-capped-upgrade-staffing",
     "family": "multiset",
-    "title": "各施策を一回まで選び、複数の能力が全て目標に届く費用を最小化する",
+    "title": "0/1 選択でベクトルの成分下限を満たす最小費用",
     "problem": "各施策には費用と非負の能力増分がある。各能力の初期値は0。全能力について指定された下限を同時に満たす。",
     "result": "必要な最小費用を求める（不可能なら解なし）",
     "path": "daily/algorithm/CappedUpgradeStaffing.hpp",
@@ -95,7 +95,7 @@
   {
     "id": "bag-changing-two-list-pair-sums",
     "family": "multiset",
-    "title": "片方の袋の値を更新し、二袋から一品ずつ選んだ和が指定値になる対数を答える",
+    "title": "片方のみ更新可能な二列の和指定の添字対数",
     "problem": "第1列は固定し、第2列では添字を指定して値を変更する。各照会では別々の列から一品ずつ取り和を $T$ にする。",
     "result": "現在の入力に対し条件を満たす添字対の総数を返す",
     "path": "daily/algorithm/ChangingTwoListPairSums.hpp",
@@ -108,7 +108,7 @@
   {
     "id": "bag-nearest-eligible-room-id",
     "family": "multiset",
-    "title": "必要面積以上の部屋のうち、希望する番号に最も近い部屋番号を返す",
+    "title": "属性下限を満たす添字の最近傍クエリ",
     "problem": "各部屋には相異なる整数番号と面積がある。各質問で希望番号と必要面積が与えられる。番号の距離が同じときは小さい番号を選ぶ。",
     "result": "質問ごとに条件を満たす最近番号または該当なしかを返す",
     "path": "daily/algorithm/NearestEligibleRoomId.hpp",
@@ -121,7 +121,7 @@
   {
     "id": "bag-forbidden-gap-subsets",
     "family": "multiset",
-    "title": "値の差がちょうど指定値になる二品を含まない部分集合の数を求める",
+    "title": "差の絶対値が K の対を含まない非空部分集合数",
     "problem": "符号付き整数の袋から一部の添字を選ぶ。選ばれた異なる添字の値の絶対差が $K$ と等しくなってはならない。",
     "result": "条件を満たす非空の選択数を正確に返す",
     "path": "daily/algorithm/ForbiddenGapSubsetCounts.hpp",
@@ -148,7 +148,7 @@
   {
     "id": "bag-running-reward-thresholds",
     "family": "multiset",
-    "title": "現在点より額面が大きい報酬だけを取得して、最終得点を最大にする",
+    "title": "現在の総和より大きい未使用要素だけを加える最大到達和",
     "problem": "0点から始め、未使用の報酬 $x$ が現在の得点より真に大きい場合だけ取得して $x$ 点を加えられる。取得順は選べる。",
     "result": "到達できる最終得点の最大値を返す",
     "path": "daily/algorithm/RunningRewardThresholds.hpp",

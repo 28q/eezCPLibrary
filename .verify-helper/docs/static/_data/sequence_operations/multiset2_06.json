@@ -2,7 +2,7 @@
   {
     "id": "bag-score-frequency-classes",
     "family": "multiset",
-    "title": "個別加点のたびに存在する得点の種類数を求める",
+    "title": "点加算後の異なる値の個数と指定値の頻度",
     "problem": "同点から開始する各選手に対し、指定した一人の点数を符号付きで更新する。",
     "result": "各更新直後の異なる得点の種類数と、指定得点の人数を返す",
     "path": "daily/algorithm/ScoreFrequencyClasses.hpp",
@@ -15,9 +15,9 @@
   {
     "id": "bag-harvest-uniform-growth",
     "family": "multiset",
-    "title": "植えた株を一律に育て、指定の高さ以上を一括収穫する",
-    "problem": "高さ 0 の株をまとめて植える・全株を同じ非負量だけ育てる・指定高さ以上をすべて収穫する、という三操作を行う。",
-    "result": "各収穫で取り除いた株数と残る株数を求める",
+    "title": "多重集合の 0 挿入・全加算・閾値以上の一括削除",
+    "problem": "多重集合に 0 を指定個数追加する、全要素に同じ非負値を加算する、指定値以上の要素をすべて削除する、という三操作を行う。",
+    "result": "各削除操作で消えた個数と残る個数を求める。",
     "path": "daily/algorithm/UniformGrowthHarvest.hpp",
     "aliases": [
       "ABC379D",
@@ -41,9 +41,9 @@
   {
     "id": "bag-exchange-labelled-nests",
     "family": "multiset",
-    "title": "巣の中身を丸ごと交換しながら各個体の居場所を求める",
-    "problem": "初め、鳩 $i$ は巣 $i$ にいる。鳩一羽の移動と、二つの巣に属する全ての鳩の同時交換を繰り返す。",
-    "result": "任意の鳩が今いる巣の番号を定数時間で返す",
+    "title": "要素の所属移動・二集合の全要素交換・所属照会",
+    "problem": "初期状態で要素 $i$ は集合 $i$ に属する。一要素の所属移動と、二つの集合の全要素の交換を繰り返す。",
+    "result": "指定要素の現在の所属番号を定数時間で返す。",
     "path": "daily/algorithm/ExchangeableNestLabels.hpp",
     "aliases": [
       "ABC395D",
@@ -67,9 +67,9 @@
   {
     "id": "bag-joint-stock-two-recipes",
     "family": "multiset",
-    "title": "共通在庫で二種類の料理を合わせて何皿作れるか求める",
-    "problem": "各材料の在庫と、料理 A・B を 1 皿作るための必要量が与えられる。材料は購入・交換できない。",
-    "result": "在庫の範囲で二種類合計の皿数が最大となる A と B の皿数を返す",
+    "title": "二種類の非負ベクトルの最大個数（成分ごとの総和上限）",
+    "problem": "各成分の上限ベクトルと、二種類の非負消費ベクトルが与えられる。各種類の選択数は非負整数。",
+    "result": "選択した二種類のベクトル数を返す。",
     "path": "daily/algorithm/JointStockTwoRecipes.hpp",
     "aliases": [
       "ABC338C",
@@ -93,7 +93,7 @@
   {
     "id": "bag-three-note-exact-count",
     "family": "multiset",
-    "title": "三種類の額面で総額と合計枚数を同時に合わせる",
+    "title": "三種類の整数係数の非負整数解（変数の総和も指定）",
     "problem": "互いに異なる三つの正の額面がある。使う紙幣の合計枚数と支払う総額の両方が指定される。",
     "result": "すべての非負枚数解の個数と、可能なら一つの内訳を求める",
     "path": "daily/algorithm/ThreeNoteExactCount.hpp",
@@ -119,9 +119,9 @@
   {
     "id": "bag-disjoint-equal-sum-barter",
     "family": "multiset",
-    "title": "同じ合計価値の二品同士を添字の重複なく交換する",
-    "problem": "整数価値の袋から、互いに共通する添字のない二品組を二つ選ぶ。組の合計価値が等しい場合だけ交換できる。",
-    "result": "交換できる四つの異なる元添字の例を返すか、不可能と判定する",
+    "title": "和が等しい四つの相異なる添字による二ペアの構成",
+    "problem": "整数列から共通する添字のない二つの添字対を選び、それぞれの和を一致させる。",
+    "result": "条件を満たす四添字を返すか、不可能と判定する。",
     "path": "daily/algorithm/DisjointEqualSumBarter.hpp",
     "aliases": [
       "CF1500A",

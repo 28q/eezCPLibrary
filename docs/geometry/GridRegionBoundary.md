@@ -1,5 +1,5 @@
 ---
-title: グリッドの境界輪郭・穴・斜め接触
+title: 二値格子の領域境界閉路・穴・斜め接触
 documentation_of: ../../daily/geometry/GridRegionBoundary.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 非復元抽出の個数ごとに、得られる色の種類数の期待値を求める
+title: 非復元抽出した要素の異なるラベル数の期待値（全抽出数）
 documentation_of: ../../daily/algorithm/WithoutReplacementColorProfile.hpp
 ---
 

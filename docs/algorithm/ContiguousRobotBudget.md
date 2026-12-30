@@ -1,5 +1,5 @@
 ---
-title: 最大起動費と累積運転費で稼働可能な最長区間
+title: max C[i]+区間長×sum R[i] が上限以下の最長区間
 documentation_of: ../../daily/algorithm/ContiguousRobotBudget.hpp
 ---
 

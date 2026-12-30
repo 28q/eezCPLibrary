@@ -1,5 +1,5 @@
 ---
-title: 木の路線ラベルの排他的論理和を全駅対で集計
+title: 木の辺 XOR の全頂点対集計
 documentation_of: ../../daily/algorithm/TreeRouteXorPairProfile.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 立方体を彫って棒が通る軸平行の穴を数える
+title: 三次元格子の点削除と軸平行の全長直線の個数
 documentation_of: ../../daily/algorithm/CarvedCubeLines.hpp
 ---
 

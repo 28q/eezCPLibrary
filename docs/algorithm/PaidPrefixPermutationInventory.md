@@ -1,5 +1,5 @@
 ---
-title: 有料の挿入と削除で正整数の初期区間を一個ずつそろえる
+title: 多重集合の挿入・削除で正整数の初期区間を作る最小費用
 documentation_of: ../../daily/algorithm/PaidPrefixPermutationInventory.hpp
 ---
 

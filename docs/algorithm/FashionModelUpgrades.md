@@ -1,5 +1,5 @@
 ---
-title: 初期モデルを保ったまま行・列・対角線の得点を最大化
+title: 既存配置を保つ行・列および対角線の非衝突重み最大化
 documentation_of: ../../daily/algorithm/FashionModelUpgrades.hpp
 ---
 

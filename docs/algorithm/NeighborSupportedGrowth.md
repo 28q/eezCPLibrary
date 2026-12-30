@@ -1,5 +1,5 @@
 ---
-title: 隣の高さを足場に一点を伸ばす
+title: 隣接する値が自身以上の位置だけに1を加算する列変換
 documentation_of: ../../daily/algorithm/NeighborSupportedGrowth.hpp
 ---
 

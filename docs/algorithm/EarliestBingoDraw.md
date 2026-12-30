@@ -1,5 +1,5 @@
 ---
-title: 呼ばれたセル列で初めて一列がそろう時刻を求める
+title: セルの逐次マークで行・列・対角線が初めて全選択となる時刻
 documentation_of: ../../daily/algorithm/EarliestBingoDraw.hpp
 ---
 

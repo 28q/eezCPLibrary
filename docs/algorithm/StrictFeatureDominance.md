@@ -1,5 +1,5 @@
 ---
-title: 他製品が安さと機能包含の両方で勝る例を検出する
+title: 費用と属性集合の包含関係による厳密優越対の検出
 documentation_of: ../../daily/algorithm/StrictFeatureDominance.hpp
 ---
 

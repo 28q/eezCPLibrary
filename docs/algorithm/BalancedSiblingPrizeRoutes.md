@@ -1,5 +1,5 @@
 ---
-title: きょうだいの通行本数がほぼ等しい賞品経路
+title: 兄弟への通過本数差が1以下の K 根パスの最大重み和
 documentation_of: ../../daily/algorithm/BalancedSiblingPrizeRoutes.hpp
 ---
 

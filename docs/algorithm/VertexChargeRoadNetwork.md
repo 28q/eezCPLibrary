@@ -1,5 +1,5 @@
 ---
-title: 二都市の建設料和と特価辺から最安の連結道路網を作る
+title: 辺費用が頂点費用の和の完全グラフ＋追加辺の最小全域木
 documentation_of: ../../daily/algorithm/VertexChargeRoadNetwork.hpp
 ---
 

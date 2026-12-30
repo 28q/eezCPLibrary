@@ -1,5 +1,5 @@
 ---
-title: 局所多数で得る重みの総和を過半数にする
+title: 局所多数決を反転して重み付き多数を実現する最小変更数
 documentation_of: ../../daily/algorithm/WeightedMajorityFlips.hpp
 ---
 

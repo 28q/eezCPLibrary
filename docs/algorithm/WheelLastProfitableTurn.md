@@ -1,5 +1,5 @@
 ---
-title: 待ち客を載せる観覧車の利益が最大になる運転回数
+title: 有限容量のFIFO処理で累積利得最大の停止時刻
 documentation_of: ../../daily/algorithm/WheelLastProfitableTurn.hpp
 ---
 

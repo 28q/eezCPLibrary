@@ -1,5 +1,5 @@
 ---
-title: 共通の所属番号を証拠に全地点を連結する
+title: 共通ラベル集合による接続グラフの全域木
 documentation_of: ../../daily/algorithm/SharedIdentifierTreeWitness.hpp
 ---
 

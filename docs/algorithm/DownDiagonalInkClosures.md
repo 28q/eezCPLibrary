@@ -1,5 +1,5 @@
 ---
-title: 下と右下に閉じる塗り足しを数える
+title: 選択セルを下・右下方向に閉包する二値行列の個数
 documentation_of: ../../daily/algorithm/DownDiagonalInkClosures.hpp
 ---
 

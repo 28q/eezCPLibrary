@@ -1,5 +1,5 @@
 ---
-title: 中継禁止駅をすべて葉にする最安の回線網を構成
+title: 指定頂点を葉に制限する最小全域木
 documentation_of: ../../daily/algorithm/TerminalOnlyStationNetwork.hpp
 ---
 

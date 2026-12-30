@@ -1,5 +1,5 @@
 ---
-title: 道路を重複使用しない二辺旅程の最大本数
+title: 辺素な長さ2の単純路の最大本数
 documentation_of: ../../daily/algorithm/DisjointTwoRoadExcursions.hpp
 ---
 

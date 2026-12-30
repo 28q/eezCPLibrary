@@ -2,7 +2,7 @@
   {
     "id": "majority-district-partition",
     "family": "range",
-    "title": "長さ制限下で指定側が優勢でない区間を最少化する",
+    "title": "長さ K 以下の連続分割で区間和が非正の区間数を最小化",
     "problem": "整数の支持差が並ぶ列を長さ $K$ 以下の非空区間に分ける。和が正でない区間の個数を最少化する。",
     "result": "不成功区間の最少個数と、分割の右端。",
     "path": "daily/algorithm/MajorityDistrictPartition.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "line-delivery-price-updates",
     "family": "range",
-    "title": "店頭価格の更新後に距離込みの最安料金と店舗を答える",
+    "title": "点更新付き min_i(p[i]+|i−j|) と最小化位置",
     "problem": "列の各位置に店舗がある。価格を一点ずつ変更しつつ、指定位置 $j$ への価格 $p_i+|i-j|$ が最小となる店舗を求める。",
     "result": "最安額と店舗の 0 始まりの添字。同点なら左の店。",
     "path": "daily/algorithm/LineDeliveryPriceUpdates.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "leftmost-capacity-allocation",
     "family": "range",
-    "title": "要求ごとに収容可能な最も左の場所を選び残量を更新する",
+    "title": "A[i]≥x を満たす最左添字への減算 x",
     "problem": "残量のある場所が一列に並ぶ。要求が来るたびに、その量を一箇所で賄える最も左の位置を選び、そこから要求量を引く。",
     "result": "成功時は割り当て位置。不足時は `nullopt` で残量は変更しない。",
     "path": "daily/algorithm/LeftmostCapacityAllocation.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "interval-last-champion-labels",
     "family": "range",
-    "title": "各区間で一人以外の生存点を消し、最初に消した代表を記録",
+    "title": "指定区間の1点を除く一括削除と各点の初回削除代表",
     "problem": "順番に与えられる半開区間で、その時点の生存点のうち指定の代表一人以外を消す。各位置を初めて消した代表を求める。",
     "result": "位置ごとの代表の元添字。最後まで消えない点は $-1$。",
     "path": "daily/algorithm/IntervalChampionEliminations.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "editable-run-fold-statistics",
     "family": "range",
-    "title": "一点更新の後に連の最大長と全区間の連数合計を求める",
+    "title": "一点更新後の最長同値連続区間と全区間の同値区間数総和",
     "problem": "整数列の一点を随時置き換える。現在の最長同値連の長さと、全ての非空区間について区間内の同値連数を足し合わせた値を答える。",
     "result": "最長長 `longest()`、全区間の連数総和 `all_subarray_runs()`。",
     "path": "daily/algorithm/EditableRunStatistics.hpp",

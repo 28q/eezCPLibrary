@@ -1,5 +1,5 @@
 ---
-title: 出発点から全家を訪問できる最も狭い標高帯を求める
+title: 標高範囲を制限した連結性の最小値幅
 documentation_of: ../../daily/algorithm/PostmanAltitudeBand.hpp
 ---
 

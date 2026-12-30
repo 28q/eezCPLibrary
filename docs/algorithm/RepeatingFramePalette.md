@@ -1,5 +1,5 @@
 ---
-title: 外周から周期的に塗る格子の点色と色別の総数を求める
+title: 外周からの層番号の周期による点ラベルと色別頻度
 documentation_of: ../../daily/algorithm/RepeatingFramePalette.hpp
 ---
 

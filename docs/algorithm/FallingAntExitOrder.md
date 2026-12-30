@@ -1,5 +1,5 @@
 ---
-title: 衝突で向きを変えるアリの落下順を復元する
+title: 数直線上の等速点の衝突反転後の端点到達順
 documentation_of: ../../daily/algorithm/FallingAntExitOrder.hpp
 ---
 

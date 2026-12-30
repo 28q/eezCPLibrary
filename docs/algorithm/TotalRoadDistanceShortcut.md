@@ -1,5 +1,5 @@
 ---
-title: 全駅対の総移動距離を最も縮める新設道路を選ぶ
+title: 全頂点対距離和を最小にする一辺追加
 documentation_of: ../../daily/algorithm/TotalRoadDistanceShortcut.hpp
 ---
 

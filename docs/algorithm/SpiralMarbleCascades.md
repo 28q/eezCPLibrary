@@ -1,5 +1,5 @@
 ---
-title: 渦巻き状の玉列を一方向に抜き連鎖消去・群変換する
+title: 螺旋順の一次元列の削除・同値連続区間消去・ランレングス置換
 documentation_of: ../../daily/algorithm/SpiralMarbleCascades.hpp
 ---
 

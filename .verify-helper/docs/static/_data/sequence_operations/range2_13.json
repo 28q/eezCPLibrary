@@ -2,8 +2,8 @@
   {
     "id": "cyclic-full-pile-sowing",
     "family": "range",
-    "title": "選んだ山を空にして巡回配布した後の個数",
-    "problem": "石の山が円形に並ぶ。指定された山の石をすべて取り、その右隣から一つずつ巡回して配る。指示列の後の石の個数を求める。",
+    "title": "指定項を0にし元の値を右隣から円環順に単位加算する列更新",
+    "problem": "非負整数列を円環上に並べる。指定項を0にし、元の値の回数だけ右隣から順に各項へ1を加える。指定更新列を適用した後の値を求める。",
     "result": "各山の最終個数。何周しても一周ずつは処理しない。",
     "path": "daily/algorithm/CyclicMancalaSowing.hpp",
     "aliases": [
@@ -15,8 +15,8 @@
   {
     "id": "coming-of-age-stone-gifts",
     "family": "range",
-    "title": "成人順に渡せる限り一個ずつ贈った後の所持数",
-    "problem": "一列の人が左から一人ずつ成人する。成人済みで石を持つ全員が、新成人へそれぞれ一個を渡す。全員成人した後の所持数を求める。",
+    "title": "各 i へ全 j<i の正の要素から1ずつ移送する最終列",
+    "problem": "非負整数列 A を先頭から順に処理する。位置 i を処理するとき、各 j<i で A[j]>0 を満たす要素から1を減らし、その分を A[i] に加える。全位置を処理した後の列を求める。",
     "result": "全員の最終個数を `int64_t` の列で返す。",
     "path": "daily/algorithm/ComingOfAgeStoneGifts.hpp",
     "aliases": [
@@ -41,8 +41,8 @@
   {
     "id": "dual-resource-enemy-prefix",
     "family": "range",
-    "title": "二種類の支払いから選んで進める最長の敵列",
-    "problem": "各敵を倒すにはその敵の体力コストか魔力コストのどちらか一方を払う。敵を並び順に処理し、資源が負にならない範囲で倒せる最大の先頭個数を求める。",
+    "title": "二種の資源消費のいずれかを選んで満たせる最大接頭辞長",
+    "problem": "各項に2種類の非負消費量が与えられる。項を先頭から順に処理し、それぞれ対応する2資源のどちらか一方を指定量消費する。各資源の総消費が上限内となる最長接頭辞長を求める。",
     "result": "最大討伐数と、その時点で実現できる体力・魔力の残量の一例。",
     "path": "daily/algorithm/DualResourceEnemyPrefix.hpp",
     "aliases": [
@@ -54,8 +54,8 @@
   {
     "id": "cyclic-holiday-productivity",
     "family": "range",
-    "title": "最寄りの休日までの距離で決まる週の生産量を最大化",
-    "problem": "円環の曜日のうち一日以上を休日にする。平日の生産量は最も近い休日までの距離 $d$ に応じて $A_d$、休日は零のとき、一週間の総生産量を最大化する。",
+    "title": "円環上の最近傍選択点までの距離による重み和最大化",
+    "problem": "円環上から非空の点集合を選ぶ。選択点の重みを0、それ以外の点の重みを最近傍選択点への距離 d に応じた A[d] とする。全点の重み和を最大化する。",
     "result": "最大総量とそれを実現する休日の添字列。",
     "path": "daily/algorithm/CyclicHolidayProductivity.hpp",
     "aliases": [
@@ -67,7 +67,7 @@
   {
     "id": "one-unit-daily-inventory-trades",
     "family": "range",
-    "title": "一日一口の売買と複数口保有で利益を最大化",
+    "title": "一点ずつ購入・売却を選ぶ取引列の最大利益（複数保有可）",
     "problem": "価格列に対して各日、購入・売却・休みのいずれか一つを選ぶ。一回の売買は一口、空売り不可、同時保有数は無制限として最終利益を最大化する。",
     "result": "最大利益と、各日の操作（購入 `-1`、休み `0`、売却 `1`）。最後の保有数は零。",
     "path": "daily/algorithm/OneUnitDailyInventoryTrades.hpp",

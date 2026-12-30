@@ -1,5 +1,5 @@
 ---
-title: 全量を最少本数の瓶に集め、注ぐ量も最小にする
+title: 全量を保持する最少容器数と最小移送量
 documentation_of: ../../daily/algorithm/BottleLiquidConsolidation.hpp
 ---
 

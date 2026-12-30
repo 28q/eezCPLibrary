@@ -15,7 +15,7 @@
   {
     "id": "remove-leftmost-longest-run-trace",
     "family": "range",
-    "title": "左端優先で最長の同値連を繰り返し消す",
+    "title": "最大長の極大同値区間を最左優先で反復削除する順序",
     "problem": "毎回、連続した同値要素が最も多い連を一つ消す。長さが並ぶなら最左を選び、左右を詰める。空になるまでの消去順を求める。",
     "result": "各手の値・個数・元列での先頭添字。その手数は記録数に等しい。",
     "path": "daily/algorithm/LongestRunRemovalTrace.hpp",
@@ -67,8 +67,8 @@
   {
     "id": "budgeted-winter-mode-switches",
     "family": "range",
-    "title": "寒冷日に必要な装備を日数上限内で最少交換する",
-    "problem": "毎日どちらかの装備を用い、負の気温の日だけ冬装備が必須。冬装備を使える総日数が $K$ 日以下のとき、初期夏装備からの最少交換回数を求める。",
+    "title": "指定必須位置を含む二値列で1の個数上限付きの最小変化数",
+    "problem": "長さ N の二値列の一部の位置では1が必須である。1の総数を K 以下にして、初期状態0から隣接時刻で値を切り替える回数を最小化する。",
     "result": "最少回数と、各日の冬装備の有無。不能なら nullopt。",
     "path": "daily/algorithm/LimitedWinterModeChanges.hpp",
     "aliases": [

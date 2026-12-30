@@ -1,5 +1,5 @@
 ---
-title: 初手別の交互往復ジャンプの通行料
+title: 交互に前進・後退するオフセット遷移の初期移動幅別累積費用
 documentation_of: ../../daily/algorithm/AlternatingJumpTollProfile.hpp
 ---
 

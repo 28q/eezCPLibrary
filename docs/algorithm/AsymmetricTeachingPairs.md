@@ -1,5 +1,5 @@
 ---
-title: 一人がもう一人に未知の技能を少なくとも一つ教えられる順序対数を求める
+title: 第一集合が第二集合の部分集合でない順序付き添字対数
 documentation_of: ../../daily/algorithm/AsymmetricTeachingPairs.hpp
 ---
 

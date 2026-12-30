@@ -1,5 +1,5 @@
 ---
-title: 感染源を根から切り離す最小の遮断費用
+title: 木の根と全指定頂点を分離する最小辺カット
 documentation_of: ../../daily/algorithm/TreeQuarantineCut.hpp
 ---
 

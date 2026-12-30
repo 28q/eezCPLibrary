@@ -1,5 +1,5 @@
 ---
-title: 共通の並べ替え・反転結果の順位・部分列選択
+title: 同時並べ替え・区間反転の辞書順位・部分列最適化
 documentation_of: ../../daily/algorithm/PermutationOrderOptimization.hpp
 ---
 

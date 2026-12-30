@@ -1,5 +1,5 @@
 ---
-title: 連結な二枚のインク盤の共通部分
+title: 二つの四連結二値集合の積集合を指定する構成
 documentation_of: ../../daily/algorithm/ConnectedInkIntersection.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 到達駅を番号の先頭区間と一致させる最少閉鎖数
+title: 始点連結成分を番号接頭辞にする最少頂点削除
 documentation_of: ../../daily/algorithm/StationClosuresForPrefixReach.hpp
 ---
 

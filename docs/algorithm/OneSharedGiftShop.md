@@ -1,5 +1,5 @@
 ---
-title: 受取人数より一つ少ない店数で、最も低い贈り物の満足度を最大化する
+title: 行ごとの選択下限と使用可能列数制約付きボトルネック割当
 documentation_of: ../../daily/algorithm/OneSharedGiftShop.hpp
 ---
 

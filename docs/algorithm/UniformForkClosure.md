@@ -1,5 +1,5 @@
 ---
-title: 無作為分岐で通る一辺を閉鎖して最少期待到着手数にする
+title: DAGの等確率出辺選択で一辺まで除去したときの最小期待到達手数
 documentation_of: ../../daily/algorithm/UniformForkClosure.hpp
 ---
 

@@ -2,7 +2,7 @@
   {
     "id": "color-two-subsequences-run-extremes",
     "family": "range",
-    "title": "二色の部分列で同値の連の合計を最小・最大にする",
+    "title": "二部分列への分割における同値連続区間数の和の最小・最大",
     "problem": "整数列を二色に分け、各色だけを元の順番で読む。同じ値の連続を一個と数えた二列の連数の合計について、その最小と最大を求める。",
     "result": "最小連数・最大連数の組。各色は空でもよい。",
     "path": "daily/algorithm/TwoSubsequenceRunExtremes.hpp",
@@ -68,7 +68,7 @@
   {
     "id": "odd-even-watering-equal-heights",
     "family": "range",
-    "title": "奇数日と偶数日で成長量が違う列を最速で揃える",
+    "title": "奇数回は +1・偶数回は +2 の一点加算による等値化の最小回数",
     "problem": "奇数日は選んだ一項を一、偶数日は二だけ増やせる。どの日も休んでよい。全ての高さを同じにする最少の日数を求める。",
     "result": "最少日数と達成可能な目標高さ。空入力は (0,0)。",
     "path": "daily/algorithm/AlternatingWaterEqualization.hpp",
@@ -81,8 +81,8 @@
   {
     "id": "subsequence-two-sided-rank-quotas",
     "family": "range",
-    "title": "前後の許容人数を守って招ける最大の部分列を復元する",
-    "problem": "順序のある候補者に、自分より前と後に招いてよい人数の上限がそれぞれ与えられる。全員の上限を満たす招待者数を最大化する。",
+    "title": "各要素の選択前後の個数上限を満たす最長部分列",
+    "problem": "各要素 i に、自身より前の選択要素数と後の選択要素数の上限が与えられる。選択された全要素が各上限を満たす最大部分列を求める。",
     "result": "元の順序に並べた招待者の0始まり添字。",
     "path": "daily/algorithm/OrderedTwoSidedQuotaGuests.hpp",
     "aliases": [

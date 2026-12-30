@@ -1,5 +1,5 @@
 ---
-title: 長さ制限内の各ブロックを最大値で塗り総和を最大にする
+title: 長さ K 以下の区間の最大値による上書き後の総和最大化
 documentation_of: ../../daily/algorithm/BlockMaximumBroadcast.hpp
 ---
 

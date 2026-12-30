@@ -1,5 +1,5 @@
 ---
-title: 縦横三連の同時消去と重力を再現する
+title: 縦横の長さ3以上の同値連続区間消去と列圧縮の反復
 documentation_of: ../../daily/algorithm/MatchThreeCascade.hpp
 ---
 

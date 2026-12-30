@@ -1,5 +1,5 @@
 ---
-title: 分割不可の荷物を同じ合計の K 袋に分ける
+title: 指定 K 個の等和部分集合への分割判定
 documentation_of: ../../daily/algorithm/EqualSumParcelGroups.hpp
 ---
 

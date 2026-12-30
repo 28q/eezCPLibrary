@@ -1,5 +1,5 @@
 ---
-title: 横と下に連鎖して消える盤で残る符号和を最大化する
+title: 左・右・下方向の到達閉包の削除による残存重み和最大化
 documentation_of: ../../daily/algorithm/DownwardCascadeSelection.hpp
 ---
 

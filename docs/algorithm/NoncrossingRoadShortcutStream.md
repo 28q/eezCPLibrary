@@ -1,5 +1,5 @@
 ---
-title: 交差しない近道を一つずつ増設した後の距離
+title: 交差しない順方向辺の逐次追加による始点終点最短距離
 documentation_of: ../../daily/algorithm/NoncrossingRoadShortcutStream.hpp
 ---
 

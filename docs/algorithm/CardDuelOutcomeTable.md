@@ -1,5 +1,5 @@
 ---
-title: 勝敗数を指定したとき二人の札順の組を数える
+title: 厳密な大小関係の個数を指定した二列の順列対の数
 documentation_of: ../../daily/algorithm/CardDuelOutcomeTable.hpp
 ---
 

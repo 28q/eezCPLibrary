@@ -1,5 +1,5 @@
 ---
-title: 一本道を経てループへ逃げ込めるかを一閉路グラフで判定する
+title: 一閉路グラフ上の追跡回避ゲームの無限回避可能性
 documentation_of: ../../daily/algorithm/UnicyclicEscapeToLoop.hpp
 ---
 

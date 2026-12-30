@@ -1,5 +1,5 @@
 ---
-title: 四つの名前付き非空チームに分け、二組それぞれの戦力を一致させる割当数を求める
+title: 四つの区別する非空グループへのペア組和一致の分割数
 documentation_of: ../../daily/algorithm/FourBalancedNamedTeams.hpp
 ---
 

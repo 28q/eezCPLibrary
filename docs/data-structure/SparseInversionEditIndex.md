@@ -1,5 +1,5 @@
 ---
-title: 少数の仮置換による重み付き転倒スコアの変化
+title: 少数位置の仮置換による区間重み付き転倒数の差分
 documentation_of: ../../fast/data-structure/SparseInversionEditIndex.hpp
 ---
 

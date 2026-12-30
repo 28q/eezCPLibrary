@@ -1,5 +1,5 @@
 ---
-title: 隣の品と相容れない組が疎なコースから、全段一品ずつの最安メニューを選ぶ
+title: 隣接する段の禁止添字対付き最小総和選択
 documentation_of: ../../daily/algorithm/SparseForbiddenCourseMenu.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一度の合図を数直線上の全地点まで連鎖させる
+title: 半径が1ずつ減少する一次元近傍伝播で全点を覆う最小初期半径
 documentation_of: ../../daily/algorithm/LineCascadeRadius.hpp
 ---
 

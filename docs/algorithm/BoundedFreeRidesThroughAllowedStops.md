@@ -1,5 +1,5 @@
 ---
-title: 通過駅の種類と一回の距離を制限した無料移動
+title: 通過可能頂点・距離制限付き無料遷移回数上限の最短路
 documentation_of: ../../daily/algorithm/BoundedFreeRidesThroughAllowedStops.hpp
 ---
 

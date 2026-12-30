@@ -1,5 +1,5 @@
 ---
-title: 深さ優先番号の範囲を指定した最寄り終端駅
+title: DFS番号区間内の葉への木最短距離クエリ
 documentation_of: ../../daily/algorithm/PreorderBandNearestLeaf.hpp
 ---
 

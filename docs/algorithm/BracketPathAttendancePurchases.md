@@ -1,5 +1,5 @@
 ---
-title: 全勝ち上がり経路で欠席枠を守る最少観戦費
+title: 完全二分木の根葉パスに選択数下限を課す最小重み選択
 documentation_of: ../../daily/algorithm/BracketPathAttendancePurchases.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 両端更新できる回文木
+title: 両端追加・削除付き最長回文部分文字列（回文木）
 documentation_of: ../../fast/string/PalindromeDeque.hpp
 ---
 

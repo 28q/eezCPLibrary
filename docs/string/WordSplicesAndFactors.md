@@ -1,5 +1,5 @@
 ---
-title: 語の接合・反復・切断と復元
+title: 文字列の連結・周期反復・切断と復元
 documentation_of: ../../daily/string/WordSplicesAndFactors.hpp
 ---
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/WordSplicesAndFactors.hpp
 
 <a id="text-wildcard-ends-splice-cuts"></a>
 
-## 両端から繋いでワイルドカード語と一致する切れ目
+## 元列の接頭辞と接尾辞を連結して目標ワイルドカード列に一致する切断位置
 
 2本のバイト列に対し、元列の先頭と末尾を目標長へつなぎ、両側のワイルドカードを埋めて一致できる全ての境界を求める。
 
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/WordSplicesAndFactors.hpp
 
 <a id="text-ordered-joins-embed-target"></a>
 
-## 目標を部分列に含む順序付き二語連結を数える
+## 連結すると目標文字列を部分列に含む順序付き2添字の個数
 
 語のリストと目標語に対し、選んだ2語を順に連結すると目標を部分列として含む添字対の個数を求める。
 
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/WordSplicesAndFactors.hpp
 
 <a id="text-insert-distinct-superwords"></a>
 
-## 任意文字を挿入してできる相異なる拡張語数
+## 指定個数の文字挿入で得られる相異なる文字列数
 
 固定アルファベット上の1語に対し、指定個数の文字を任意位置に挿入して得られる異なる語の個数を求める。
 
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/WordSplicesAndFactors.hpp
 
 <a id="text-periodic-word-consecutive-copies"></a>
 
-## 周期無限列に連続して置ける指定語の最大個数
+## 周期無限文字列の指定文字列の連続反復回数最大化
 
 非空の周期語と非空の指定語に対し、周期語を無限反復した列のある位置から指定語を連続何個読めるかの最大とその開始位置を求める。
 
@@ -67,7 +67,7 @@ documentation_of: ../../daily/string/WordSplicesAndFactors.hpp
 
 <a id="text-mirrored-chunk-partition"></a>
 
-## 左右で同じ断片になる最多の回文状分割
+## 対称位置の部分文字列が等しい最大分割数
 
 バイト列に対し、対称位置の断片が同一となる非空連続片への分割のうち、最大片数のものを求める。
 
@@ -77,7 +77,7 @@ documentation_of: ../../daily/string/WordSplicesAndFactors.hpp
 
 <a id="text-unique-bytes-per-factor"></a>
 
-## 各片の中で文字が重ならない最少分割
+## 各区間内の文字がすべて相異なる最小分割数
 
 バイト列に対し、どの片の内部にも同じ文字が2回現れないよう、連続部分文字列へ最少個数で分ける。
 
@@ -87,7 +87,7 @@ documentation_of: ../../daily/string/WordSplicesAndFactors.hpp
 
 <a id="text-bounded-binary-value-subsequence"></a>
 
-## 上限を超えない最長の二進部分列
+## 二進数として値上限以下の最長部分列
 
 二進列と値の上限に対し、二進整数として上限以下になる最長部分列の位置を求める。
 
@@ -117,7 +117,7 @@ documentation_of: ../../daily/string/WordSplicesAndFactors.hpp
 
 <a id="text-bounded-letter-rank-steps"></a>
 
-## 連続する文字の順位差を抑えた最長の選択列
+## 隣接選択文字のアルファベット順位差に上限がある最長部分列
 
 英小文字列と差の上限に対し、隣り合う採用文字のアルファベット順位差が常に上限以下の最長部分列を構成する。
 

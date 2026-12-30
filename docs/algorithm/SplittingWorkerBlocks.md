@@ -1,5 +1,5 @@
 ---
-title: 作業者を二分して全工区を並行建築する
+title: 処理器を二分する操作を許す最短並列スケジューリング
 documentation_of: ../../daily/algorithm/SplittingWorkerBlocks.hpp
 ---
 

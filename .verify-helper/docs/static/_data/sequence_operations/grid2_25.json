@@ -2,7 +2,7 @@
   {
     "id": "single-cell-emblem-repair",
     "family": "grid",
-    "title": "一マスだけ塗り替えて 2×2 紋章の出現を最多にする",
+    "title": "一点変更後の 2×2 パターン一致数最大化",
     "problem": "文字盤と 2×2 の紋章に対し、一マスを一文字に変えるか何もせず、完全一致する窓の数を最大化する。重なる出現も別々に数える。",
     "result": "元の一致数・最良の一致数・改善する変更。",
     "path": "daily/algorithm/SingleCellEmblemRepair.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "triangular-nail-union",
     "family": "grid",
-    "title": "三角格子に重ねた同向きの正三角形が覆う釘を数える",
+    "title": "三角格子上の同向き正三角形の和集合の格子点数",
     "problem": "上から r 行目に r+1 個の釘がある。頂点 (r,c)、高さ k の三角形は d 段下の列 c から c+d を覆う。複数の三角形が覆う釘の総数を求める。",
     "result": "辺上と頂点も含めた和集合サイズ。",
     "path": "daily/algorithm/TriangularNailUnion.hpp",
@@ -28,8 +28,8 @@
   {
     "id": "sparse-axis-switch-mansion",
     "family": "grid",
-    "title": "全扉の開く軸を切り替えられる巨大屋敷を最短で抜ける",
-    "problem": "格子内では縦か横の一方にだけ進める。指定した部屋だけで1手使って軸を交換できる。縦移動で左上から出発し右下へ着く最少手数を求める。",
+    "title": "指定頂点で移動軸を切り替える巨大疎格子の最短路",
+    "problem": "巨大整数格子の移動方向を水平か垂直の一方に制限し、指定セルに限り費用 1 で移動軸を変更できる。垂直移動で左上から出発するとき、右下への最短距離を求める。",
     "result": "最短手数。到達不能なら −1。",
     "path": "daily/algorithm/SparseAxisSwitchMansion.hpp",
     "aliases": [
@@ -41,7 +41,7 @@
   {
     "id": "square-rampart-inventory",
     "family": "grid",
-    "title": "周縁だけが通る正方形城壁をまとめて数える",
+    "title": "外周に障害物がない辺長 L 以上の全正方形の個数",
     "problem": "障害マスと最小辺長 L に対し、障害が外周に載らない辺長 L 以上の全正方形を数える。内部には障害があってもよい。",
     "result": "条件に合う配置数。",
     "path": "daily/algorithm/SquareRampartInventory.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "orthoconvex-altitude-partition",
     "family": "grid",
-    "title": "行と列で連続な二地域に分けて最大標高差を最小化する",
+    "title": "行列凸な二領域への分割で領域内の最大値幅を最小化",
     "problem": "標高盤を空でない二つの四連結地域に分ける。各行・列でも各地域が連続する。各地域内の標高差のうち大きい方を最小化する。",
     "result": "最小の最大標高差。二マスに満たなければ nullopt。",
     "path": "daily/algorithm/OrthoconvexAltitudePartition.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "alternating-walk-exit",
     "family": "grid",
-    "title": "南東の矢印を反転しながら歩く第 K 回の出口を求める",
+    "title": "右・下の遷移を通過ごとに反転する第 K 回の出口座標",
     "problem": "各マスに東または南の初期矢印がある。毎回左上から歩き、矢印に従い進んだ直後にその矢印を反転する。盤外に出たら次の回を始める。第 K 回の出口を求める。",
     "result": "最初に盤外となるマスの0始まり座標。",
     "path": "daily/algorithm/AlternatingWalkExit.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "boundary-max-color-histogram",
     "family": "grid",
-    "title": "上・左の最大色を伝播する巨大盤の色別面積を求める",
+    "title": "左と上の最大値を伝播させる巨大整数行列の頻度分布",
     "problem": "一列目と一行目の色番号を固定し、内部を上と左の色の大きい方で埋める。全マスを展開せず、各色の出現数を求める。",
     "result": "昇順の色番号→個数の表。",
     "path": "daily/algorithm/BoundaryMaxColorHistogram.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "slippery-stepping-rows",
     "family": "grid",
-    "title": "一行飛ばし回数を制限して滑る石の川を最少危険で渡る",
+    "title": "一行飛ばしの回数制限と隣接列差の重み付き最短経路",
     "problem": "各行の石に列座標と滑り度がある。次行へのジャンプのほか、高々 K 回だけ二行進める。石同士の危険度は滑り度の和×列差の絶対値、岸の発着は0。総危険度を最小化する。",
     "result": "最少危険度。渡れないなら nullopt。",
     "path": "daily/algorithm/SlipperySteppingRows.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "smoke-blocked-delivery-tours",
     "family": "grid",
-    "title": "配達済みの家が通行を塞ぐ直進巡回の順序数を求める",
+    "title": "訪問済み点で直進が遮られる指定点巡回順列の個数",
     "problem": "教会から同じ行か列へ直進して未配達の家に降りる。未配達の家や教会は飛び越せるが、配達済みの家は飛び越せない。全ての家を一度ずつ訪問して教会に戻る順序を数える。",
     "result": "配達順序数。探索打ち切りは例外。",
     "path": "daily/algorithm/SmokeBlockedDeliveryTours.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "repeated-patrol-unit-squares",
     "family": "grid",
-    "title": "同じ散歩を K 日続けて四頂点を通った単位区画を数える",
+    "title": "同一移動列を K 回連結した軌跡が全頂点を覆う単位正方形数",
     "problem": "東西南北の移動列を K 回、前の終点から続ける。始点を含めて訪れた点で四頂点が全て覆われる単位正方形を、重複なく数える。",
     "result": "四頂点を全て訪れた単位区画数。",
     "path": "daily/algorithm/RepeatedPatrolUnitSquares.hpp",

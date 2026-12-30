@@ -1,5 +1,5 @@
 ---
-title: 指定個数の食塩水を混ぜ、濃度が最大になる選択を厳密に求める
+title: K 要素の選択による重み付き平均の最大化
 documentation_of: ../../daily/algorithm/ExactFixedSizeMixture.hpp
 ---
 

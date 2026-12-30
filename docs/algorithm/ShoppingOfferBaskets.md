@@ -1,5 +1,5 @@
 ---
-title: 複数の商品の数量指定を詰め合わせ割引で最安購入する
+title: 成分別目標量に一致させる無制限ベクトル選択の最小費用
 documentation_of: ../../daily/algorithm/ShoppingOfferBaskets.hpp
 ---
 

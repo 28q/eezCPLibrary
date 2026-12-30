@@ -2,7 +2,7 @@
   {
     "id": "bag-earliest-exchange-purchases",
     "family": "multiset",
-    "title": "日々の為替と通貨別の値札から、予算内に指定点数を買える最初の日を求める",
+    "title": "時刻別の二種類の換算率で個数・総費用制約を満たす最初の時刻",
     "problem": "各日の通貨別為替レート、各品の通貨と値札が与えられる。各品は一度まで、それまでのどの日でも購入可能である。",
     "result": "指定点数を予算内に買える最初の日と、購入品番号・購入日の組を返す。無理なら解なし",
     "path": "daily/algorithm/EarliestExchangePurchases.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-two-pack-charge-lifetime",
     "family": "multiset",
-    "title": "二つの電池を交互に充放電して遊べる最大時間を求める",
+    "title": "二資源の交互充放電による最大継続時間",
     "problem": "毎分、一方の電池を1充電し、他方から2消費する。開始時に両方が正で、消費側に2以上ある分だけ動かせる。消費側が0になる最後の一分も数える。",
     "result": "どちらを充電するかを自由に選んだ最大分数を返す",
     "path": "daily/algorithm/TwoPackChargeLifetime.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-preparation-and-prebuilt-offers",
     "family": "multiset",
-    "title": "単価時間の変更と完成品の先取りを一つずつ選び、必要な製作時間を最小化する",
+    "title": "処理単価時間と必要個数を一度ずつ変更する最短処理時間",
     "problem": "同じ品を $N$ 個製作する。予算を使って、一個あたりの製作時間を変更する券と、完成品を一括で受け取る券をそれぞれ高々一枚購入できる。",
     "result": "必要個数がそろうまでの最小時間と使用した二種類の券番号を返す",
     "path": "daily/algorithm/PreparationAndPrebuiltOffers.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-two-session-attendance-split",
     "family": "multiset",
-    "title": "二つの日程を選び、参加可能日と前半の定員を守って全員を振り分ける",
+    "title": "二列選択による所属可能条件と定員を満たす二群分割",
     "problem": "参加者ごとの日程別の出席可否が与えられる。異なる二日程を選び、第一の日にはちょうど $K$ 人、第二には残りの全員を割り当てる。",
     "result": "全員が出席できる二日程と各参加者の出席日を返す。無理なら解なし",
     "path": "daily/algorithm/TwoSessionAttendanceSplit.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-balanced-finalist-win-depth",
     "family": "multiset",
-    "title": "対戦前の勝数差が高々一の勝ち抜き大会で、優勝者の最多試合数を求める",
+    "title": "子の高さ差が高々 1 の全二分木の最大高さ",
     "problem": "一敗脱落の大会に $N$ 人が参加する。各試合の直前、二人の既勝数の差は1以下でなければならない。",
     "result": "組み合わせと勝者を任意に選んだときの優勝者の最大勝数を返す",
     "path": "daily/algorithm/BalancedFinalistWinDepth.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-patient-service-queue-order",
     "family": "multiset",
-    "title": "待ち時間が本人の処理時間以下になる客を最も多くする並び順を作る",
+    "title": "先行処理時間の和が個別処理時間以下となる要素数最大化",
     "problem": "各客の非負の処理時間があり、全員を一列に自由に並べ替える。列の先頭から一人ずつ連続処理する。",
     "result": "待ち時間が処理時間以下になる人数の最大値と、その人数を達成する全員の順序を返す",
     "path": "daily/algorithm/PatientServiceQueueOrder.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-absent-bidder-auction",
     "family": "multiset",
-    "title": "一部の入札者を一時的に除いた競売で、落札者と実際の落札額を求める",
+    "title": "除外要素集合付きの最上位・次点に基づく競売額クエリ",
     "problem": "金額が厳密に増加する入札履歴を前処理する。各質問では指定した入札者を除き、同一者が連続する入札はその最初だけを採用する。",
     "result": "各質問で最後に採用される入札者とその金額を返す。参加者がいなければ解なし",
     "path": "daily/algorithm/AbsentBidderAuction.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-ordered-fractional-cup-fill",
     "family": "multiset",
-    "title": "容量の決まった各容器を同じ比率以上満たし、大きい容器の割当が少なくならないように配る",
+    "title": "容量比例の下限と単調割当を満たす指定総和の整数配分",
     "problem": "容器の容量、総量、共通の最低充填率 $p/q$ が与えられる。整数量を配り、容量が厳密に大きい容器には、小さい容器以上の量を入れる。",
     "result": "全量を分配する割当を返す。条件を満たさなければ解なし",
     "path": "daily/algorithm/OrderedFractionalCupFill.hpp",

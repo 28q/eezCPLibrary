@@ -1,5 +1,5 @@
 ---
-title: 単調な最小位置を持つ各行の最小値
+title: 分割統治 DP 最適化（最左最小位置が単調な行列）
 documentation_of: ../../daily/dp/DivideConquerDP.hpp
 ---
 

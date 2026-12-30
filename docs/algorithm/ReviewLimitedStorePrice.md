@@ -1,5 +1,5 @@
 ---
-title: 悪い評価が上限を超えない共通価格で売上を最大化する
+title: 閾値別の購入数と負評価数の制約下での価格×個数最大化
 documentation_of: ../../daily/algorithm/ReviewLimitedStorePrice.hpp
 ---
 

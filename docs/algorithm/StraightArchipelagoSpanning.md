@@ -1,5 +1,5 @@
 ---
-title: 全ての島を長さ二以上の直線橋で最小総距離に結ぶ
+title: 四連結成分間の長さ2以上の直線辺による最小全域木
 documentation_of: ../../daily/algorithm/StraightArchipelagoSpanning.hpp
 ---
 

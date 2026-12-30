@@ -1,5 +1,5 @@
 ---
-title: 時間区間付き二部グラフ判定
+title: 辺の追加・削除付き二部グラフ判定（オフライン）
 documentation_of: ../../daily/graph/OfflineDynamicBipartite.hpp
 ---
 
@@ -9,7 +9,7 @@ documentation_of: ../../daily/graph/OfflineDynamicBipartite.hpp
 
 ## 問題例
 
-道路が開通・閉鎖する。各時刻に全都市を二色に分けられるか、四角形や三角形を含む成分で指定二都市の色が同じか調べる。
+有効期間付き無向辺に対し、各時刻の二部グラフ判定、指定二頂点の連結性・二部彩色での色の関係を求める。
 
 ## API
 

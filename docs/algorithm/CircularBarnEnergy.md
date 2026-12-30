@@ -1,5 +1,5 @@
 ---
-title: 円環で駒を時計回りに配り移動距離の二乗和を最小化する
+title: 円環上の一方向割当で距離の二乗和を最小化
 documentation_of: ../../daily/algorithm/CircularBarnEnergy.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 最大の山丸ごとと全山から一個ずつの二択で、最後に取った側が負けるゲームを判定する
+title: 最大要素の削除または全正要素の単位減算を選ぶミゼールゲーム
 documentation_of: ../../daily/algorithm/LargestPileOrLayerGame.hpp
 ---
 

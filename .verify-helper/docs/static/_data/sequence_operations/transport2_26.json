@@ -2,7 +2,7 @@
   {
     "id": "two-mandatory-stops-pair-count",
     "family": "transport",
-    "title": "二つの指定駅がどの行程にも含まれる起終点数",
+    "title": "指定二頂点を必ず経由する始終点対の個数",
     "problem": "連結な無向道路網と異なる指定駅 A,B に対し、他の二駅間の全ての道が A と B をともに経由するような順序なし駅対の個数を求める。",
     "result": "両方の駅を必ず通る起終点対の数と二つの端点集合。",
     "path": "daily/algorithm/MandatoryTwoStopEndpointPairs.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "heaviest-road-path-frequency",
     "family": "transport",
-    "title": "単純路で最も重い道路に選ばれる全道路別頻度",
+    "title": "単純路の最大辺重みに選ばれる各辺の頻度",
     "problem": "重み付き木で、始終点の異なる全旅程を対象に、各道路が旅程内の最大重みを取る回数を求める。同じ最大重みが複数なら全て数える。",
     "result": "入力順の各辺が最大重みに並ぶ順序付き始終点対の数。",
     "path": "daily/algorithm/HeaviestRoadPathFrequencies.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "safe-road-addition-count",
     "family": "transport",
-    "title": "二駅間の最短距離を縮めない追加道路の候補数",
+    "title": "指定頂点間の最短距離を縮めない辺追加数",
     "problem": "単純連結無向道路網に存在しない道路を一本追加する。指定された二駅の最短距離が元より短くならない追加の仕方を数える。",
     "result": "指定二駅間の距離を縮めない未接続の駅対の個数。",
     "path": "daily/algorithm/NonshorteningRoadAdditions.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "max-disjoint-two-road-excursions",
     "family": "transport",
-    "title": "道路を重複使用しない二辺旅程の最大本数",
+    "title": "辺素な長さ2の単純路の最大本数",
     "problem": "無向道路網に対して、続けて二本の異なる道路を通る旅程をできるだけ多く作る。各道路は全旅程を通して高々一回利用する。",
     "result": "使用道路番号と経由駅を持つ最大個数の二辺行程。",
     "path": "daily/algorithm/DisjointTwoRoadExcursions.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "time-and-weight-increasing-road-chain",
     "family": "transport",
-    "title": "登場順と運賃の両方が増える最長行程",
+    "title": "辺の入力順と重みがともに狭義増加する最長経路",
     "problem": "有向道路が順に利用可能になる。一つの道順の中で道路の登場番号・重みの両方が厳密に増える最大移動回数と道路列を求める。",
     "result": "最大長を達成する道路の添字列。",
     "path": "daily/algorithm/IncreasingTimeAndFareItinerary.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "compatible-line-colors-on-station-bags",
     "family": "transport",
-    "title": "各路線が木の連結部分を占めるときの最少路線色",
+    "title": "各ラベルが連結部分木を占めるときのラベル集合の最小彩色数",
     "problem": "木の各駅に通過路線の集合があり、各路線の駅は連結している。同駅に存在する路線の色をすべて異ならせる最少色割当を求める。",
     "result": "最少色数と各路線の色番号。",
     "path": "daily/algorithm/ConnectedStationBagLineColors.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "flat-fare-local-taxi-relays",
     "family": "transport",
-    "title": "駅ごとに到達距離と定額の異なる乗合の最小旅費",
+    "title": "頂点別半径と一律辺費用を持つ暗黙グラフ最短路",
     "problem": "距離付き道路網で各駅のタクシーを初乗りするたび定額を払い、走行上限まで送ってもらえる。始点から終点への最小総額と乗継駅を求める。",
     "result": "到達不可、または最小料金と乗車・乗換・下車駅の列。",
     "path": "daily/algorithm/FlatFareLocalTaxiRelays.hpp",
@@ -100,7 +100,7 @@
   {
     "id": "most-balanced-one-way-stations",
     "family": "transport",
-    "title": "入出道路数が等しくなる駅を最大化する一方通行化",
+    "title": "入次数と出次数が一致する頂点を最大化する辺向き付け",
     "problem": "無向道路すべてに一方向を割り当て、入次数と出次数が等しい駅を最多にする向きの一例を求める。",
     "result": "最大の平衡駅数と入力順の全道路の向き。",
     "path": "daily/algorithm/MostBalancedOneWayStations.hpp",
@@ -114,7 +114,7 @@
   {
     "id": "alternating-monotone-marble-game",
     "family": "transport",
-    "title": "辺ラベルを下げない二駒交互移動の勝敗表",
+    "title": "辺ラベル非減少制約付き二駒交互移動ゲームの勝敗表",
     "problem": "文字ラベル付き DAG に二駒を置き、各手番で自分の駒だけを進める。直前の手のラベル未満を使えず、動けないと負けのときの全初期対の勝敗を求める。",
     "result": "各初期配置で、先手が勝てる直前ラベルの上限。",
     "path": "daily/algorithm/MonotoneLabelAlternatingMarbles.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "smallest-concatenated-road-number",
     "family": "transport",
-    "title": "通った道路番号を連結した数を最小にする旅程",
+    "title": "辺ラベルを連結した整数の最小値を達成する経路",
     "problem": "無向道路を順に 1 から番号付けする。各駅への道路番号の十進連結が数として最小になる旅程について、値の剰余と桁数を求める。",
     "result": "各駅への最小の連結整数の桁数・剰余（到達不能は区別）。",
     "path": "daily/algorithm/SmallestJoinedRoadNumber.hpp",

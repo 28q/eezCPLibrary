@@ -1,5 +1,5 @@
 ---
-title: 全行・全列で少数色の個数を指定する
+title: 全行・全列で min(0 の個数,1 の個数) を指定した二値行列構成
 documentation_of: ../../daily/algorithm/PrescribedLineMinorities.hpp
 ---
 

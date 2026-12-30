@@ -1,5 +1,5 @@
 ---
-title: 全指定木道に検査辺を置く方法数
+title: 全指定木パスと交差する辺部分集合の個数
 documentation_of: ../../daily/algorithm/HitEveryRequestedTreeRoute.hpp
 ---
 

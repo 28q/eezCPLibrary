@@ -1,5 +1,5 @@
 ---
-title: 共有できる虹色ブロックで最大群を消し盤を回す
+title: 共通ラベルを許す最大同値成分の削除・列圧縮・全体回転
 documentation_of: ../../daily/algorithm/RainbowRotationGroups.hpp
 ---
 

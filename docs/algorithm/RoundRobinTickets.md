@@ -1,5 +1,5 @@
 ---
-title: 1枚ずつ発券して並び直す各客の完了時刻
+title: 巡回キューでの固定必要回数の各要素完了時刻
 documentation_of: ../../daily/algorithm/RoundRobinTickets.hpp
 ---
 

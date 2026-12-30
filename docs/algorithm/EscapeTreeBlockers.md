@@ -1,5 +1,5 @@
 ---
-title: 木の出口から駒を置き、逃げ駒を必ず止める最少数
+title: 木の追跡ゲームで始点から全葉への脱出を防ぐ最少追跡側始点数
 documentation_of: ../../daily/algorithm/EscapeTreeBlockers.hpp
 ---
 

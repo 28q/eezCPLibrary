@@ -1,5 +1,5 @@
 ---
-title: 減算訓練と倍率の割り当てで最大積を下げる
+title: 単位減算予算と倍率の割当で最大の積を最小化
 documentation_of: ../../daily/algorithm/TrainingMultiplierBottleneck.hpp
 ---
 

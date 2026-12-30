@@ -1,5 +1,5 @@
 ---
-title: 一日の走行上限を守ってホテルで休む最少泊数
+title: 指定頂点のみで距離上限をリセットできる最少遷移数
 documentation_of: ../../daily/algorithm/HotelOvernightDrivingPlan.hpp
 ---
 

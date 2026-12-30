@@ -1,5 +1,5 @@
 ---
-title: 二対二の交代戦で得点側の列を再生し、最長連続得点の人数組を求める
+title: 二つの長さ2の列と共有キューの置換操作による最長連続得点
 documentation_of: ../../daily/algorithm/RotatingDoublesStreaks.hpp
 ---
 

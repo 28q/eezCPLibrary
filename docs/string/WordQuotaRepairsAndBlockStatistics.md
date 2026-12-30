@@ -1,5 +1,5 @@
 ---
-title: 単交換の区間・語の四辺と文字規約の編集
+title: 一交換・部分文字列の頻度制約・文字列構成
 documentation_of: ../../daily/string/WordQuotaRepairsAndBlockStatistics.hpp
 ---
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/WordQuotaRepairsAndBlockStatistics.hpp
 
 <a id="text-count-adjacent-word-pieces-with-matching-alphabet-sizes"></a>
 
-## 隣接する二つの語片が同じ種類数の文字を持つ切り方を数える
+## 隣接する2区間の相異なる文字種数が一致する切断位置数
 
 左端、切れ目、右端を選ぶ。両側の非空な連続部分に現れる文字の種類数が等しくなる三点の組を数える。
 
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/WordQuotaRepairsAndBlockStatistics.hpp
 
 <a id="text-enumerate-four-distinct-dictionary-words-as-frame-edges"></a>
 
-## 辞書語四本で四隅の字が一致する枠を全列挙する
+## 四隅の文字一致制約付き辞書文字列の長方形構成
 
 等長で異なる辞書語から上・左・右・下に置く相異なる四語を選ぶ。左右辺は上から下、上下辺は左から右に読み、各隅の二文字が一致する全配置を求める。
 
@@ -67,7 +67,7 @@ documentation_of: ../../daily/string/WordQuotaRepairsAndBlockStatistics.hpp
 
 <a id="text-greatest-word-under-equal-neighbor-promotions"></a>
 
-## 同じ隣接文字の合成で得る辞書最大の語を圧縮して求める
+## 隣接等字対の合成による辞書順最大文字列
 
 aをX個並べる。同じ隣接文字二つを次の英字一つに置き換えられる（zは不可）。得られる辞書最大語を求める。
 
@@ -77,7 +77,7 @@ aをX個並べる。同じ隣接文字二つを次の英字一つに置き換え
 
 <a id="text-count-cased-symbols-in-nested-multiplier-formula"></a>
 
-## 括弧と後置倍率で表したラベル列の個数を集計する
+## 括弧と後置倍率を持つ反復表記の文字別個数
 
 大文字で始まり小文字を続けられるラベル、非空の括弧群、正整数の後置倍率からなる表記を与える。各ラベルの展開後の総数を展開せず求める。
 
@@ -97,7 +97,7 @@ aをX個並べる。同じ隣接文字二つを次の英字一つに置き換え
 
 <a id="text-minimum-fixed-ascii-format-and-run-repair-edits"></a>
 
-## 文字種・長さ・連続制限を全て満たす最少編集数を求める
+## 文字種・長さ・連続長制約付きの最小文字列編集回数
 
 文字列に挿入、削除、置換を1手で行える。長さ6～20、小文字・大文字・数字を各一つ以上含み、同字が三連続しないという固定規約を全て満たすまでの最少手数を求める。
 

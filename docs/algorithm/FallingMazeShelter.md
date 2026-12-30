@@ -1,5 +1,5 @@
 ---
-title: 一斉に下がる壁を避けて盤内を移動する
+title: 時刻ごとに一行下降する障害物を避ける格子到達判定
 documentation_of: ../../daily/algorithm/FallingMazeShelter.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 既知の地雷盤面を最小クリックで開く
+title: 障害物に隣接しないセルの再帰開示で全安全セルを覆う最少始点数
 documentation_of: ../../daily/algorithm/MinesweeperRevealPlan.hpp
 ---
 

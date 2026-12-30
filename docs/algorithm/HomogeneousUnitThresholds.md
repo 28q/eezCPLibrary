@@ -1,5 +1,5 @@
 ---
-title: 一種類だけを複数購入するとき、複数の必要性能を厳密に超える最少予算を求める
+title: 一種類の非負ベクトルの整数倍で複数の成分下限を超える最少費用
 documentation_of: ../../daily/algorithm/HomogeneousUnitThresholds.hpp
 ---
 

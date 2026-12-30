@@ -4,11 +4,11 @@
   if (!host) return;
   const input = host.querySelector("#op-query"), buttons = [...host.querySelectorAll("[data-op-filter]")];
   const facets = host.querySelector("#op-subfilters"), count = host.querySelector("#op-count");
-  const {searchText, searchWords} = window.eezOperationText;
+  const {searchIndex, searchWords, matches} = window.eezOperationText;
   const groups = [...host.querySelectorAll("[data-op-family]")].map(node => ({
     node, sections: [...node.querySelectorAll("[data-op-sub]")].map(sub => ({
       node: sub, rows: [...sub.querySelectorAll("[data-op-id]")].map(row => [row,
-        searchText([row.dataset.opSearch, row.dataset.opId, row.dataset.opAliases].join(" "))])
+        searchIndex([row.dataset.opSearch, row.dataset.opId, row.dataset.opAliases].join(" "))])
     }))
   }));
   let family = "", selected = "", before;
@@ -33,7 +33,7 @@
         let hits = 0;
         const eligible = (!family || family === g.node.dataset.opFamily) && (!selected || selected === s.node.dataset.opSub);
         for (const [row, hay] of s.rows) {
-          row.hidden = !eligible || !tokens.every(t => hay.includes(t));
+          row.hidden = !eligible || !matches(hay, tokens);
           if (!row.hidden) ++hits;
         }
         s.node.hidden = hits === 0;

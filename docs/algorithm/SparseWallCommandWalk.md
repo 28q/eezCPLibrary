@@ -1,5 +1,5 @@
 ---
-title: 疎な壁でスライド指示が停止する座標列
+title: 疎な障害物付き巨大格子の方向指定移動クエリ
 documentation_of: ../../daily/algorithm/SparseWallCommandWalk.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 同じ頭文字を続けない単語乗換えの最少総文字数
+title: 連続辺の先頭文字が異なるラベル付きグラフの最小総ラベル長
 documentation_of: ../../daily/algorithm/DifferentInitialWordTransferRoute.hpp
 ---
 

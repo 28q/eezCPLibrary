@@ -1,5 +1,5 @@
 ---
-title: 潮の満ち引きを待って浅瀬を渡る
+title: 三角波の時間依存制約付き一次元遷移の到達性
 documentation_of: ../../daily/algorithm/TideCauseway.hpp
 ---
 

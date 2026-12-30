@@ -1,5 +1,5 @@
 ---
-title: 一部屋一人からちょうど指定回数移動した後の占有数ベクトルを数える
+title: 各成分 1 の初期ベクトルから指定回数の単位移送後のベクトル数
 documentation_of: ../../daily/algorithm/RoamingOccupancyCount.hpp
 ---
 

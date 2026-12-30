@@ -1,5 +1,5 @@
 ---
-title: 矢印に従って動く全員の有限時刻の人口分布
+title: 二択方向の機能グラフ上の全始点分布の有限時刻遷移
 documentation_of: ../../daily/algorithm/ArrowLinePopulation.hpp
 ---
 

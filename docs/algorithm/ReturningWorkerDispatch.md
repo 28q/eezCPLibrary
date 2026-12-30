@@ -1,5 +1,5 @@
 ---
-title: 作業員が復帰する待ち行列に荷を渡す
+title: 離席時間付き最小番号の空き処理器への逐次割当
 documentation_of: ../../daily/algorithm/ReturningWorkerDispatch.hpp
 ---
 

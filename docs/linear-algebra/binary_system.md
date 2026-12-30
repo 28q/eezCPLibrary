@@ -1,5 +1,5 @@
 ---
-title: ビット詰め二元連立方程式
+title: 二元体 GF(2) の連立一次方程式・核・逆行列（ビット詰め）
 documentation_of: ../../fast/linear-algebra/BinarySystem.hpp
 ---
 

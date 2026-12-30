@@ -1,5 +1,5 @@
 ---
-title: 各班の予算が費用を上回るよう、作れる二人以上の班数を最大化する
+title: 各組の差分総和が非負となるサイズ2以上の互いに素な組数最大化
 documentation_of: ../../daily/algorithm/SelfFundedGroupPairing.hpp
 ---
 

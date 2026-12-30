@@ -1,5 +1,5 @@
 ---
-title: 二つの電池を交互に充放電して遊べる最大時間を求める
+title: 二資源の交互充放電による最大継続時間
 documentation_of: ../../daily/algorithm/TwoPackChargeLifetime.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 区間反転する所属マスクごとに各組のXORを答える
+title: 二値所属フラグの区間反転とグループ別 XOR
 documentation_of: ../../daily/algorithm/XorMembershipFlipIndex.hpp
 ---
 

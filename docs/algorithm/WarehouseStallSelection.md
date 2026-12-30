@@ -1,5 +1,5 @@
 ---
-title: 建設費の異なる候補地から倉庫一か所と店舗を選び、倉庫までの距離費を含めて最小化する
+title: 一中心点と K 個の点の選択（固定費と中心への距離和の最小化）
 documentation_of: ../../daily/algorithm/WarehouseStallSelection.hpp
 ---
 

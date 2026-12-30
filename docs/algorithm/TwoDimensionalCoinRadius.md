@@ -1,5 +1,5 @@
 ---
-title: 二成分の硬貨を重ねて指定半径に届く最少枚数を求める
+title: 非負整数ベクトルの和のノルムを R にする最少個数
 documentation_of: ../../daily/algorithm/TwoDimensionalCoinRadius.hpp
 ---
 

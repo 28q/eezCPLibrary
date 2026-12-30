@@ -1,5 +1,5 @@
 ---
-title: 時刻別の倍率で左右端から選ぶ最大得点を求める
+title: 両端削除順による指定重み付き取得値の総和最大化
 documentation_of: ../../daily/algorithm/TimedMultipliersEndPicks.hpp
 ---
 

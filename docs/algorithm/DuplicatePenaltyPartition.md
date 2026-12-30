@@ -1,5 +1,5 @@
 ---
-title: 重複した値を全出現分数える料金で列を最小費用分割する
+title: 基本費用と区間内で重複する値の全出現数の和による最小分割費用
 documentation_of: ../../daily/algorithm/DuplicatePenaltyPartition.hpp
 ---
 

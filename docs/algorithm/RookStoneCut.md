@@ -1,5 +1,5 @@
 ---
-title: 同行・同列へ跳べる足場から最少何個を外せば二地点を分離できるか
+title: 同行・同列隣接グラフの指定二頂点間最小頂点カット
 documentation_of: ../../daily/algorithm/RookStoneCut.hpp
 ---
 

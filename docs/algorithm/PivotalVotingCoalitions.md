@@ -1,5 +1,5 @@
 ---
-title: ある票団が加わることで初めて可決される連合の数を求める
+title: 指定要素の追加で部分集合和が閾値を初めて超える組数
 documentation_of: ../../daily/algorithm/PivotalVotingCoalitions.hpp
 ---
 

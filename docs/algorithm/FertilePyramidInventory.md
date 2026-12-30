@@ -1,5 +1,5 @@
 ---
-title: 上下両向きの中身が埋まった三角畑を数える
+title: 二値1セルのみからなる上下向き二等辺三角形の個数
 documentation_of: ../../daily/algorithm/FertilePyramidInventory.hpp
 ---
 

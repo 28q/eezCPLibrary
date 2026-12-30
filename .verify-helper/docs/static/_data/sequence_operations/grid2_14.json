@@ -15,7 +15,7 @@
   {
     "id": "visit-every-floor-path",
     "family": "grid",
-    "title": "障害のない全セルを一度ずつ通って終点に着く歩行数",
+    "title": "障害物付き格子の端点指定ハミルトン路の個数",
     "problem": "壁以外が20セル以下の盤で、指定開始点から指定終点へ4近傍移動する。全ての壁以外のセルをちょうど一度ずつ訪れる歩行の数を求める。",
     "result": "端点を固定した全域自己回避歩行の正確な数。",
     "path": "daily/algorithm/VisitEveryFloorPath.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "max-signed-path-product",
     "family": "grid",
-    "title": "正負のセル積が最大になる単調路を剰余の大小と混同せず選ぶ",
+    "title": "符号付き整数格子の単調路の最大積",
     "problem": "1..15行・列、絶対値4以下の整数盤で、左上から右下へ右・下移動する。訪問値の積について、非負を達成する最大のものを求める。",
     "result": "最大の非負積の厳密値（0を含む）。すべて負なら空。",
     "path": "daily/algorithm/MaxSignedPathProduct.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "three-corner-fruit-tour",
     "family": "grid",
-    "title": "三隅から右下へ各 N−1 手で集められる果実総量を最大化する",
+    "title": "三隅から N−1 歩で右下へ達する三単調路の和集合重み最大化",
     "problem": "非負得点の正方形で左上・右上・左下の3人がそれぞれ N−1 手で右下へ向かう。左上は右・下・右下、右上は次の行の隣接3列、左下は次の列の隣接3行へ進む。重複セルは一度だけ数える。",
     "result": "許された3本の道の和集合の最大合計。",
     "path": "daily/algorithm/ThreeCornerFruitTour.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "recharge-litter-tour",
     "family": "grid",
-    "title": "充電地点のある教室で全てのごみを回収する最少歩数",
+    "title": "最大残移動数のリセット点付き全指定頂点訪問最短路",
     "problem": "壁付き盤に開始点・ごみ・充電セルがある。1歩ごとに残量1を消費し、充電セル到着時は必ず満充電に戻る。すべてのごみを少なくとも一度訪れる最少歩数を求める。",
     "result": "全回収するまでの最少歩数。不能なら空。",
     "path": "daily/algorithm/RechargeLitterTour.hpp",

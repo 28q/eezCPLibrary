@@ -2,7 +2,7 @@
   {
     "id": "overlapping-dictionary-occurrence-cover",
     "family": "text",
-    "title": "出現区間を重ねて全文字を覆う",
+    "title": "辞書文字列の出現区間による最小全点被覆数",
     "problem": "目標 Q にそのまま出現する辞書語の区間を選び、全位置を最少個数で覆う。区間同士が重なってよい。",
     "result": "語IDと半開区間の最少個数の被覆。",
     "path": "daily/string/DictionarySpellingOperations.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "append-dictionary-prefix-pieces",
     "family": "text",
-    "title": "辞書語の接頭辞片を連結する",
+    "title": "辞書文字列の非空接頭辞の連結による最小構成回数",
     "problem": "各手で辞書語の空でない接頭辞を1つ追記する。目標 Q を作る最少手数を求める。",
     "result": "元の辞書IDと使った接頭辞長を復元できる。",
     "path": "daily/string/DictionarySpellingOperations.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "select-increasing-columns-to-spell",
     "family": "text",
-    "title": "異なる列を左から選んで単語を綴る",
+    "title": "狭義増加な列添字と任意行の選択による目標文字列の構成数",
     "problem": "同じ幅の複数語から、列番号を単調に増やして1列ずつ選ぶ。各列で好きな行の文字を1つ読み、Q になる選択数を求める。",
     "result": "行と列の異なる選び方の数を指定剰余で返す。",
     "path": "daily/string/DictionarySpellingOperations.hpp",
@@ -86,8 +86,8 @@
   {
     "id": "finite-hand-zuma-insertion",
     "family": "text",
-    "title": "有限の手札で球を挿入し、連鎖で盤面を空にする",
-    "problem": "安定な列に手札の文字を1個挿入する。3個以上連続した同じ文字は消え、安定するまで連鎖する。全消去までの最少挿入回数と手順を求める。",
+    "title": "文字の個数上限付き挿入と同字3連以上の連鎖削除による最小全削除回数",
+    "problem": "安定な文字列に、与えられた多重集合から文字を1個挿入する。3個以上連続した同じ文字を削除し、安定するまで繰り返す。空列にする最小挿入回数と手順を求める。",
     "result": "最短手順、不能、探索上限を区別。",
     "path": "daily/string/WordAssemblyPuzzles.hpp",
     "anchor": "finite-hand-zuma-insertion",
@@ -100,7 +100,7 @@
   {
     "id": "fuse-boundary-on-word-attachment",
     "family": "text",
-    "title": "語を左右に足し、同じ境界文字を融合する",
+    "title": "両端への文字列連結と等しい境界文字の縮約による最小長",
     "problem": "入力順を保って各語を左端か右端に付ける。結合部の2文字が等しければ1文字にする。最終長を最小化する。",
     "result": "最短の最終長。",
     "path": "daily/string/WordAssemblyPuzzles.hpp",
@@ -114,8 +114,8 @@
   {
     "id": "recover-word-counts-by-exclusive-letter",
     "family": "text",
-    "title": "固有の文字からシャッフル前の辞書語個数を復元する",
-    "problem": "辞書内の語を何個か連結し、全文字を並べ替えた列が与えられる。残存候補の1語だけに現れる文字を順に用いて個数を復元する。",
+    "title": "合成文字列の文字多重集合から辞書文字列ごとの個数を復元",
+    "problem": "辞書内の文字列をいくつか連結した文字の多重集合が与えられる。残存候補中の1文字列にだけ含まれる文字を順に利用し、各辞書文字列の使用個数を復元する。",
     "result": "一意復元できた個数、矛盾、またはこの方法では未決。",
     "path": "daily/string/WordAssemblyPuzzles.hpp",
     "anchor": "recover-word-counts-by-exclusive-letter",
@@ -129,7 +129,7 @@
   {
     "id": "ordered-grouped-hamming-one-chain",
     "family": "text",
-    "title": "グループをまたいで1文字置換を続ける",
+    "title": "異なるグループかつハミング距離1の隣接条件付き最長文字列部分列",
     "problem": "辞書語とグループ番号の列から、元の順に部分列を選ぶ。隣同士が異なるグループで、かつ1文字置換で一致するような最長鎖を求める。",
     "result": "最長鎖を構成する元ID。",
     "path": "daily/string/WordAssemblyPuzzles.hpp",

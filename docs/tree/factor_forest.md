@@ -1,5 +1,5 @@
 ---
-title: 動的な森の因子 DP
+title: 動的森上の単項・二項因子 DP（状態割当ての集約）
 documentation_of: ../../fast/tree/FactorForest.hpp
 ---
 

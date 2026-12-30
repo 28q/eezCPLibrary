@@ -1,5 +1,5 @@
 ---
-title: 燃料内で都市間を往来する経路の個数
+title: 一次元全結合グラフの距離和予算内の歩道数
 documentation_of: ../../daily/algorithm/FuelCountedCityWalks.hpp
 ---
 

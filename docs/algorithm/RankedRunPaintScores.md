@@ -1,5 +1,5 @@
 ---
-title: 連続して塗った各成分に得点が付く塗り方の上位を求める
+title: 選択点の極大連続区間の重み和が最大の点集合上位列挙
 documentation_of: ../../daily/algorithm/RankedRunPaintScores.hpp
 ---
 

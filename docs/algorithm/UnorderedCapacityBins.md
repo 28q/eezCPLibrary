@@ -1,5 +1,5 @@
 ---
-title: 1 袋に何個でも入る容量制限で最少袋数にする
+title: 総和上限付きの最少グループ分割（Bin Packing）
 documentation_of: ../../daily/algorithm/UnorderedCapacityBins.hpp
 ---
 

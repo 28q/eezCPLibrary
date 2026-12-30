@@ -1,5 +1,5 @@
 ---
-title: 班長の能力を全員が使える試合で、しきい値を厳密に超える班の最大数を求める
+title: サイズと最大値の積が閾値を厳密に超えるグループ数最大化
 documentation_of: ../../daily/algorithm/CaptainBoostedTeams.hpp
 ---
 

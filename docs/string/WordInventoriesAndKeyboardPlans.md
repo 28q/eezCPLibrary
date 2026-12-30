@@ -1,5 +1,5 @@
 ---
-title: 位置別字集合・連長編集とキー配置
+title: 位置別許可文字・同字区間の編集・文字列入力最適化
 documentation_of: ../../daily/string/WordInventoriesAndKeyboardPlans.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/WordInventoriesAndKeyboardPlans.hpp
 
 <a id="text-minimize-numeral-over-injective-digit-assignments"></a>
 
-## 異なる記号を異なる桁に割り当てて数を最小化する
+## 記号から十進数字への単射割当による数値最小化
 
 空でない記号列に対し、基数と記号から相異なる桁への対応を自由に選ぶ。先頭を0にできないときの最小の数を求める。
 
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/WordInventoriesAndKeyboardPlans.hpp
 
 <a id="text-equalize-many-word-runs-by-neighbor-replication"></a>
 
-## 同字の複製・間引きで複数の語を一つに揃える
+## 同字連続区間の伸縮で複数文字列を一致させる最小回数
 
 隣の同じ文字一つを取り去るか、一文字をその場で複製できる。全ての語を同一語にするための総操作数の最小値を求める。
 
@@ -37,9 +37,9 @@ documentation_of: ../../daily/string/WordInventoriesAndKeyboardPlans.hpp
 
 <a id="text-compare-random-and-optimal-keyboard-occurrence-counts"></a>
 
-## ランダムなタイプで指定語が現れる期待数と最大数を求める
+## 独立文字抽出によるパターンの期待出現数と最大出現数
 
-各キーを一様独立に押す。重複ラベルのあるキーボード、打鍵数、目標語から、目標語が部分語として出現する個数の期待値と最大可能値を求める。
+重複を許す文字多重集合から毎回独立一様に抽出して長さ N の文字列を得る。指定パターンの重複を許す出現数の期待値と最大値を求める。
 
 - **API:** `random_keyboard_word_occurrences(keys,word,strokes)`。期待値はlong double。重なった出現も数える。
 - **根拠:** 期待値は各開始位置の一致確率の和であり、各桁頻度の積が使える。最大詰込みは最長境界だけ重ねて繰り返す。これより短い開始間隔があればさらに長い境界があることになり矛盾。
@@ -77,9 +77,9 @@ documentation_of: ../../daily/string/WordInventoriesAndKeyboardPlans.hpp
 
 <a id="text-count-independent-copy-from-neighbor-spellings"></a>
 
-## 各位置に元の隣人の文字を写して作れる異なる語数を求める
+## 各位置の自身または隣接文字の一斉コピーによる相異なる文字列数
 
-各位置で元の同位置または左右隣の文字から独立に一字を選ぶ。一斉に書き出す結果の異なる語数を求める。
+各位置について元の同位置または左右隣の文字から独立に一文字を選ぶ。全位置の一斉置換で得られる相異なる文字列の個数を求める。
 
 - **API:** `count_neighbor_copy_words(s,mod)`。コピー元は常に更新前の語。空語は一通り。
 - **根拠:** 各位置の候補文字を最大3個から重複を除いて数える。各位置が独立で異なる結果は少なくとも一箇所で異なるため直積がちょうど答え。
@@ -87,7 +87,7 @@ documentation_of: ../../daily/string/WordInventoriesAndKeyboardPlans.hpp
 
 <a id="text-maximize-prefix-length-sum-of-equal-sized-word-groups"></a>
 
-## K語ずつのグループの共通接頭辞長の合計を最大化する
+## K 要素ごとの文字列グループ分けで共通接頭辞長の総和を最大化
 
 辞書の各語は一度だけ使い、K語ずつのグループを作る。余りを残してよいとき、各組の最長共通接頭辞長の合計の最大を求める。
 
@@ -97,7 +97,7 @@ documentation_of: ../../daily/string/WordInventoriesAndKeyboardPlans.hpp
 
 <a id="text-type-on-duplicate-key-strip-with-free-start"></a>
 
-## 同じキーが複数ある一直線の入力盤で移動距離を最小化する
+## 文字が重複する一次元座標列で目標順に読む最小移動距離
 
 キーラベルを一直線に並べた盤と目標ラベル列を与える。開始位置を自由に選べる一本指の打鍵で、移動距離の合計の最小値を求める。
 

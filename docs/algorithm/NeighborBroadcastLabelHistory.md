@@ -1,5 +1,5 @@
 ---
-title: 指定駅の現在の表示を隣駅へ同時に写す
+title: 一点のラベルを隣接全頂点にコピーする反復更新
 documentation_of: ../../daily/algorithm/NeighborBroadcastLabelHistory.hpp
 ---
 

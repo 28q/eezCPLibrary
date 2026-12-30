@@ -1,5 +1,5 @@
 ---
-title: 各タイルの二つの出口が噛み合う街路で経路を復元する
+title: 二方向の接続条件を持つ格子セル間の連結経路
 documentation_of: ../../daily/algorithm/TwoPortStreetRoute.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 東南の標識を反転した後の出口料金の総和
+title: 右・下の機能グラフの一点反転と出口重みの全始点総和
 documentation_of: ../../daily/algorithm/RoutedBorderHerd.hpp
 ---
 

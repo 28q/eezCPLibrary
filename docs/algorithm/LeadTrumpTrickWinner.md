@@ -1,5 +1,5 @@
 ---
-title: リードスートと切り札の優先順位で各トリックの勝者を求める
+title: 整数対の第一成分に優先規則を持つ最大第二成分の添字
 documentation_of: ../../daily/algorithm/LeadTrumpTrickWinner.hpp
 ---
 

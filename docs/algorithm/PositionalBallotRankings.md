@@ -1,5 +1,5 @@
 ---
-title: 各順位の得票数を上位から比べて全候補を順位付けする
+title: 複数順列の順位別頻度を辞書順比較して全要素を整列
 documentation_of: ../../daily/algorithm/PositionalBallotRankings.hpp
 ---
 

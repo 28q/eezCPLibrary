@@ -1,5 +1,5 @@
 ---
-title: 容量の決まった各容器を同じ比率以上満たし、大きい容器の割当が少なくならないように配る
+title: 容量比例の下限と単調割当を満たす指定総和の整数配分
 documentation_of: ../../daily/algorithm/OrderedFractionalCupFill.hpp
 ---
 

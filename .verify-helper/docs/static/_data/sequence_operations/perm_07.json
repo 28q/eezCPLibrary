@@ -16,7 +16,7 @@
   {
     "id": "swap-updates-on-collecting-passes",
     "family": "perm",
-    "title": "交換のたびに昇順収集の走査回数を更新",
+    "title": "点交換ごとの値の昇順取得に必要な左からの走査回数",
     "problem": "置換を左から繰り返し走査し、未収集の最小ラベルだけ拾う。任意の2位置を交換するたびに必要走査回数を求める。",
     "result": "初期化後は1回の交換あたり定数時間で回答。",
     "path": "daily/algorithm/ContestOrderProfiles.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "sort-deck-by-reversing-packet-order",
     "family": "perm",
-    "title": "各束の内部順を保ったまま束順を逆転して整列",
+    "title": "連続区間内の順序を保つ区間列反転による順列整列",
     "problem": "置換を毎回複数の連続束に区切り、束の順序だけを逆転させて整列する。",
     "result": "各回2～4束の長さ。非空列で N−1 回以下、最短とは限らない。",
     "path": "daily/algorithm/ContestOrderProfiles.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "maximize-colored-swaps-among-shortest-sorts",
     "family": "perm",
-    "title": "最短の整列手順の中で同色位置の交換を最大化",
+    "title": "任意交換の最短整列手順における同色位置交換数の最大化",
     "problem": "置換と位置の色に対し、全交換回数を最小化し、その条件下で同色位置間の交換数を最大化する。",
     "result": "最短手数とその中の最高得点。",
     "path": "daily/algorithm/ContestOrderProfiles.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "extreme-permutations-for-prefix-maxima",
     "family": "perm",
-    "title": "接頭辞最大列を実現する最小・最大の置換",
+    "title": "接頭辞最大値列を指定した辞書順最小・最大置換",
     "problem": "指定の各接頭辞最大値をもつ置換の辞書順最小・最大を求める。",
     "result": "両極端の置換。矛盾があれば nullopt。",
     "path": "daily/algorithm/ContestOrderProfiles.hpp",
@@ -114,8 +114,8 @@
   {
     "id": "draft-remaining-neighbors-of-strongest",
     "family": "perm",
-    "title": "残りの最大要素と左右 K 人を交互に獲得",
-    "problem": "優先度が相異なる列から、残り最大の人と左右の残存者を各 K 人まで取り除く。2チームが交互に操作した最終所属を求める。",
+    "title": "残存最大要素とその左右 K 個以内を削除する交互操作の所属",
+    "problem": "相異なる値の列から、残存最大要素とその左右の残存要素を各 K 個まで削除する。削除を交互のラベル0,1で記録し、各要素の削除ラベルを求める。",
     "result": "元の各位置のチーム（0または1）。",
     "path": "daily/algorithm/ContestOrderProfiles.hpp",
     "anchor": "draft-remaining-neighbors-of-strongest",
@@ -128,7 +128,7 @@
   {
     "id": "restore-permutation-from-unordered-triples",
     "family": "perm",
-    "title": "順不同の連続3項窓から全ての順列を復元",
+    "title": "連続3項の値集合の多重集合から順列を復元",
     "problem": "置換の全長3窓を、窓内・窓間ともに順序を捨てて受け取る。条件を満たすすべての置換を復元する。",
     "result": "復元候補（逆向きも別）。壊れた入力には空集合。",
     "path": "daily/algorithm/ContestOrderProfiles.hpp",

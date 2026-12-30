@@ -1,5 +1,5 @@
 ---
-title: 同行と同値の重複を禁止して盤上の値の総和を最大化する
+title: 行と値の重複を禁止する最大重み選択
 documentation_of: ../../daily/algorithm/DistinctRowValueHarvest.hpp
 ---
 

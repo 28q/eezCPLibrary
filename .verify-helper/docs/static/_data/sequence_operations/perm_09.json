@@ -2,7 +2,7 @@
   {
     "id": "count-west-stack-sort-preimages",
     "family": "perm",
-    "title": "強制スタック整列の出力を持つ元置換を数える",
+    "title": "指定出力を持つ単一スタックの強制整列の元順列数",
     "problem": "左から読み、トップが次値より小さい間に必ず取り出してから挿入する。最後にすべて取り出した出力 Q を生む置換を数える。",
     "result": "指定の正32ビット法での総数。任意時刻に取り出せる鉄道スタックとは別。",
     "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
@@ -57,7 +57,7 @@
   {
     "id": "count-divisibility-position-arrangements",
     "family": "perm",
-    "title": "位置と値が割り切れる置換の総数",
+    "title": "各 i で i|P[i] または P[i]|i を満たす順列数",
     "problem": "1,…,N の置換のうち、各位置 i の値が i の約数または倍数になるものを数える。",
     "result": "N≤20 の範囲で正確な64ビット総数。",
     "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",

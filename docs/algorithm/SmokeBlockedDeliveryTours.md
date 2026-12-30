@@ -1,5 +1,5 @@
 ---
-title: 配達済みの家が通行を塞ぐ直進巡回の順序数を求める
+title: 訪問済み点で直進が遮られる指定点巡回順列の個数
 documentation_of: ../../daily/algorithm/SmokeBlockedDeliveryTours.hpp
 ---
 

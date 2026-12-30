@@ -1,5 +1,5 @@
 ---
-title: 後継駅で値を下げない全駅への段階割当数
+title: 機能グラフ上で非減少となる頂点値割当数
 documentation_of: ../../daily/algorithm/MonotoneSuccessorStationLabelings.hpp
 ---
 

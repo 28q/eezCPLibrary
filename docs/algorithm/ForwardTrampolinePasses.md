@@ -1,5 +1,5 @@
 ---
-title: 以前の跳躍幅で前進しつつ各台を1へ減らす最少走査
+title: 現在値を歩幅として右移動し単位減算する最小走査回数
 documentation_of: ../../daily/algorithm/ForwardTrampolinePasses.hpp
 ---
 

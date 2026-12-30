@@ -1,5 +1,5 @@
 ---
-title: 頭を一歩ずつ動かす結び目列の末尾軌跡を求める
+title: チェビシェフ距離制約を保つ点列の移動追従と末尾軌跡
 documentation_of: ../../daily/algorithm/LatticeRopeTrace.hpp
 ---
 

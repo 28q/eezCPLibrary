@@ -1,5 +1,5 @@
 ---
-title: 乗車後に列の末尾へ戻る団体の延べ輸送人数
+title: 容量上限付き巡回接頭辞移動の累計選択要素重み
 documentation_of: ../../daily/algorithm/CyclicGroupCapacityRides.hpp
 ---
 

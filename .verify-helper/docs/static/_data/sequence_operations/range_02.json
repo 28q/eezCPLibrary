@@ -15,7 +15,7 @@
   {
     "id": "signed-left-donor-plan",
     "family": "range",
-    "title": "左の +1・−1 を使って右の要素を動かす",
+    "title": "値±1の左要素を右側の要素に加える列変換",
     "problem": "左にある値 +1 または −1 を一つ選び、右側の要素に加えて目標列へ変える。",
     "result": "最短の donor・変更先・符号・反復数。",
     "path": "daily/algorithm/SignedLeftDonorPlan.hpp",
@@ -29,8 +29,8 @@
   {
     "id": "exact-k-position-flips",
     "family": "range",
-    "title": "相異なるちょうど K 点を同時に反転する",
-    "problem": "各手で相異なるちょうど K 個の位置を選び、目標の二値列に一致させる。",
+    "title": "異なるちょうど K 添字の同時ビット反転による列変換",
+    "problem": "各操作で異なるちょうど K 個の添字を選び、そのビットを反転して目標二値列に一致させる。",
     "result": "最小操作回数。固定長の連続区間ではない。",
     "path": "daily/algorithm/ExactKPositionFlips.hpp",
     "aliases": [
@@ -43,8 +43,8 @@
   {
     "id": "separated-parallel-increments",
     "family": "range",
-    "title": "間隔を空けて同時加算する最少ラウンド",
-    "problem": "一ラウンドに選ぶ位置同士の距離を K 以上に保ち、選んだ全位置に 1 加算して目標列にする。",
+    "title": "選択添字間の距離が K 以上の同時単位加算の最小回数",
+    "problem": "各操作で互いの添字差が K 以上となる位置を選び、その全位置に1を加算する。元列を目標列にする最小操作回数を求める。",
     "result": "最少ラウンド数と位置別の巡回区間。",
     "path": "daily/algorithm/SeparatedParallelIncrements.hpp",
     "aliases": [
@@ -99,7 +99,7 @@
   {
     "id": "equal-level-neighbor-merges",
     "family": "range",
-    "title": "同じ値の隣接二要素を一段上へ併合する",
+    "title": "隣接する (x,x)→x+1 の縮約による列変換",
     "problem": "隣接する x, x を一要素 x+1 に置き換えて指定した列に一致できるかを求める。",
     "result": "元の区間を使う併合証明。回数は N−M。",
     "path": "daily/algorithm/EqualLevelNeighborMerges.hpp",
@@ -127,7 +127,7 @@
   {
     "id": "scheduled-minority-rewrites",
     "family": "range",
-    "title": "指定区間が単色のときだけ半数未満を変える",
+    "title": "全項同値の指定区間で半数未満のビットを反転する列変換",
     "problem": "指定順に二値列の区間を処理し、処理前に全て同色であれば半数未満を書き換えて目標列にする。",
     "result": "到達判定と、各操作直前の一様ビット。",
     "path": "daily/algorithm/ScheduledMinorityRewrites.hpp",

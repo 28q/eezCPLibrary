@@ -1,5 +1,5 @@
 ---
-title: 線形漸化式の連続項と転置
+title: 線形漸化式の連続項（任意開始添字）と転置
 documentation_of: ../../fast/fps/RecurrenceWindow.hpp
 ---
 

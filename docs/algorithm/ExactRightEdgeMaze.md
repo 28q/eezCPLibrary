@@ -1,5 +1,5 @@
 ---
-title: 右端の上下をちょうどKマスの枝なし経路で結ぶ
+title: 右上と右下を結ぶ K 頂点の格子単純路の構成
 documentation_of: ../../daily/algorithm/ExactRightEdgeMaze.hpp
 ---
 

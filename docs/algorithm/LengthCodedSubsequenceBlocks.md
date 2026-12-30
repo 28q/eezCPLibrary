@@ -1,5 +1,5 @@
 ---
-title: 先頭に長さを書いたブロック列へ削除し全部分列も数える
+title: 長さ k を先頭に持つブロックへの最小削除数と部分列数
 documentation_of: ../../daily/algorithm/LengthCodedSubsequenceBlocks.hpp
 ---
 

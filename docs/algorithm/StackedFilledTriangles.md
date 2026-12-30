@@ -1,5 +1,5 @@
 ---
-title: 土台につながる緑の三角形をちょうどK段積んだ最大面積
+title: 上下に接続する K 個の充填二等辺三角形の最大面積
 documentation_of: ../../daily/algorithm/StackedFilledTriangles.hpp
 ---
 

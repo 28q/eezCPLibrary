@@ -1,5 +1,5 @@
 ---
-title: 複数順列の共通区間索引
+title: 複数順列で値集合が連続する共通区間の判定・個数
 documentation_of: ../../fast/tree/CommonIntervalIndex.hpp
 ---
 

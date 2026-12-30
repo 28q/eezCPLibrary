@@ -1,5 +1,5 @@
 ---
-title: 棒を 2 本の同じ高さの支柱に配る
+title: 整数列を二つの等和部分集合に分ける最大共通和
 documentation_of: ../../daily/algorithm/TwinSupportHeight.hpp
 ---
 

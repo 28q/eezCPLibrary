@@ -1,5 +1,5 @@
 ---
-title: フィボナッチ頂点数を保つ区域の再帰分割
+title: フィボナッチ頂点数の二部分木への再帰分割
 documentation_of: ../../daily/algorithm/FibonacciTerritoryCuts.hpp
 ---
 

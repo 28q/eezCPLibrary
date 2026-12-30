@@ -1,5 +1,5 @@
 ---
-title: 互いに素な二つの完全な担当部分木の最大重み和
+title: 互いに素な二根付き部分木の最大重み和
 documentation_of: ../../daily/algorithm/DisjointWholeDepotSubtrees.hpp
 ---
 

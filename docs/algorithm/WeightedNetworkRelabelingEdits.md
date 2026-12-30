@@ -1,5 +1,5 @@
 ---
-title: 駅番号の対応と辺編集を同時に選ぶ最少改修費
+title: 頂点の置換と重み付き辺編集によるグラフ一致の最小費用
 documentation_of: ../../daily/algorithm/WeightedNetworkRelabelingEdits.hpp
 ---
 

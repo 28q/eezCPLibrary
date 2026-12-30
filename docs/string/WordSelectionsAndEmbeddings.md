@@ -1,5 +1,5 @@
 ---
-title: 語の選択・穴埋めと部分列の出現数
+title: 文字列の選択・ワイルドカード補完・部分列出現数
 documentation_of: ../../daily/string/WordSelectionsAndEmbeddings.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/WordSelectionsAndEmbeddings.hpp
 
 <a id="text-subset-with-majority-letter"></a>
 
-## 連結後に過半数の文字を持つ語の部分集合を最大化する
+## 連結後に厳密過半数を占める文字が存在する最大文字列部分集合
 
 語の列に対し、選んだ語の総文字数の半分を超えて現れる文字が存在するように、選ぶ語数を最大化する。
 
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/WordSelectionsAndEmbeddings.hpp
 
 <a id="text-sweep-reverse-all-windows"></a>
 
-## 全ての同幅窓を左から反転した後の最小語を選ぶ
+## 全固定長区間の順次反転による辞書順最小結果と区間長
 
 語に対し、幅を一つ決め全てのその幅の窓を左から順に反転するとき、結果が辞書順最小になる幅を求める。
 
@@ -57,9 +57,9 @@ documentation_of: ../../daily/string/WordSelectionsAndEmbeddings.hpp
 
 <a id="text-expand-from-finite-letter-reserve"></a>
 
-## 有限の文字在庫から挿入して指定語にできるか判定する
+## 文字別挿入個数上限付きの目標文字列への到達判定
 
-元語、目標語、挿入用の文字袋に対し、元語の順序を保ちつつ袋から文字を選び挿入して目標語にできるかを判定する。
+元文字列、目標文字列、各文字の挿入可能個数が与えられる。元文字列の文字順を保ったまま上限内の文字を挿入し、目標文字列にできるか判定する。
 
 - **API:** `expand_with_letter_inventory(s,goal,supply)`。各在庫は1回まで。重複する文字は同種として扱う。
 - **根拠:** 元語を部分列として左詰めに配置する。完全に配置できたなら、残りに必要な各字数はどの配置でも目標頻数と元頻数の差で一定。在庫との照合が必要十分。
@@ -97,7 +97,7 @@ documentation_of: ../../daily/string/WordSelectionsAndEmbeddings.hpp
 
 <a id="text-midpoint-of-fixed-width-letter-ranks"></a>
 
-## 同じ長さの2語の辞書順位の中点を返す
+## 等長文字列の辞書順位の算術平均に対応する文字列
 
 同じ長さの英小文字列二つに対し、全等長語を辞書順で0から付番したとき、二つの順位の平均を切り捨てた位置の語を求める。
 

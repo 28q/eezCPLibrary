@@ -1,5 +1,5 @@
 ---
-title: 二つの指定駅がどの行程にも含まれる起終点数
+title: 指定二頂点を必ず経由する始終点対の個数
 documentation_of: ../../daily/algorithm/MandatoryTwoStopEndpointPairs.hpp
 ---
 

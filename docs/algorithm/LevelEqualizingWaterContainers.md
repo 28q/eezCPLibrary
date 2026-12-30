@@ -1,5 +1,5 @@
 ---
-title: 木状の連通容器で完全に満ちた容器数を照会
+title: 木の深さ別頂点数と累積資源量から満容量の頂点数を求める
 documentation_of: ../../daily/algorithm/LevelEqualizingWaterContainers.hpp
 ---
 

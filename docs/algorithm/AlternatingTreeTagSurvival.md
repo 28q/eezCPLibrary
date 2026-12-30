@@ -1,5 +1,5 @@
 ---
-title: 交互一歩の木上鬼ごっこでの生存時間
+title: 交互一歩の木上追跡ゲームの最大生存時間
 documentation_of: ../../daily/algorithm/AlternatingTreeTagSurvival.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 固定長反転で一個の駒を禁止位置を避けて運ぶ
+title: 長さ固定の区間反転による一点の禁止位置回避最短遷移
 documentation_of: ../../daily/algorithm/BannedPositionReversalToken.hpp
 ---
 

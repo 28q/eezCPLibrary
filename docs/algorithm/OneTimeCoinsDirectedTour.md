@@ -1,5 +1,5 @@
 ---
-title: 再訪できる有向道路で一度限りの金貨を最大回収
+title: 有向グラフ上の異なる訪問頂点の重み和最大化
 documentation_of: ../../daily/algorithm/OneTimeCoinsDirectedTour.hpp
 ---
 

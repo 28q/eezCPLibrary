@@ -1,5 +1,5 @@
 ---
-title: 荷物の順番を守って港へまとめて運ぶ
+title: 順序固定要素の容量・距離制約付き最小移動費用
 documentation_of: ../../daily/algorithm/OrderedPortDelivery.hpp
 ---
 

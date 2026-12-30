@@ -1,5 +1,5 @@
 ---
-title: 互いに素な部分配列の最大和（個数ごとの全解）
+title: 互いに素な部分配列をちょうど k 個選ぶ最大和（全 k）
 documentation_of: ../../fast/dp/DisjointSubarrayCardinalityProfile.hpp
 ---
 

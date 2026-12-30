@@ -1,5 +1,5 @@
 ---
-title: 区域内の通行無料性を確かめて区域間運賃表を作る
+title: 所属集合ごとの重み0連結性判定と縮約グラフの全対最短路
 documentation_of: ../../daily/algorithm/ZeroFareInterchangeZoneMatrix.hpp
 ---
 

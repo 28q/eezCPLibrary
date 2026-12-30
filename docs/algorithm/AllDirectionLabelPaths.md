@@ -1,5 +1,5 @@
 ---
-title: 行先標識の全補完と右下経路の組を数える
+title: 右・下・両方向の未定義セルの補完と単調路の組数
 documentation_of: ../../daily/algorithm/AllDirectionLabelPaths.hpp
 ---
 

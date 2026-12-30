@@ -2,7 +2,7 @@
   {
     "id": "ordered-point-repainting",
     "family": "range",
-    "title": "決まった順の色で点を塗り直す",
+    "title": "指定値列を順に一点代入する目標列への変換",
     "problem": "指定された色列を一手ずつすべて使い、毎回一点を塗って目標配色にする。",
     "result": "全 $M$ 手の塗り先。不要な色も飛ばせない。",
     "path": "daily/algorithm/OrderedPointRepainting.hpp",
@@ -17,7 +17,7 @@
   {
     "id": "equal-bit-pair-flip",
     "family": "range",
-    "title": "隣り合う同色の 2 ビットを反転する",
+    "title": "隣接する 00↔11 の置換による二値列変換",
     "problem": "隣接する 00 と 11 だけを相互に置換し、目標列にする。",
     "result": "最小回数、または到達不能。",
     "path": "daily/algorithm/EqualBitPairFlipDistance.hpp",
@@ -46,8 +46,8 @@
   {
     "id": "clipped-lights-out-line",
     "family": "range",
-    "title": "中央と両隣の消灯：故障スイッチと価格",
-    "problem": "押した位置と両隣を反転し、故障したスイッチを使わず目標へ合わせる。",
+    "title": "中心と両隣のビット反転による最小費用変換（禁止添字あり）",
+    "problem": "許可された添字 i を選び、i と存在する両隣のビットを反転する。添字別の操作費用を用いて目標二値列に一致させる最小費用を求める。",
     "result": "最小費用と押す位置。故障も扱う。",
     "path": "daily/algorithm/ClippedLightsOutLine.hpp",
     "aliases": [
@@ -90,7 +90,7 @@
   {
     "id": "two-ended-literal-painting",
     "family": "range",
-    "title": "接頭辞・接尾辞を単色で塗り直す",
+    "title": "接頭辞または接尾辞の一括代入による列変換",
     "problem": "各手で接頭辞または接尾辞を単色で上書きし、目標配色にする。",
     "result": "最小手順。内部区間だけの上書きは禁止。",
     "path": "daily/algorithm/TwoEndedLiteralPainting.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "fence-horizontal-vertical-strokes",
     "family": "range",
-    "title": "横一段と縦一列の二種類で柵を塗る",
+    "title": "区間加算1と一点の目標値代入による最小変換回数",
     "problem": "区間に一段積むか、一列だけ完成させ、指定された高さを作る。",
     "result": "最小回数と横・縦の手順。",
     "path": "daily/algorithm/FenceHorizontalVerticalStrokes.hpp",
@@ -134,7 +134,7 @@
   {
     "id": "dictionary-set-one-cover",
     "family": "range",
-    "title": "指定区間を買って必要なビットだけを立てる",
+    "title": "費用付き指定区間の一括代入1による二値列変換",
     "problem": "価格付き区間を選び、その範囲をすべて 1 にして目標列にする。",
     "result": "最小費用と使った元の区間 ID。",
     "path": "daily/algorithm/DictionarySetOneCover.hpp",

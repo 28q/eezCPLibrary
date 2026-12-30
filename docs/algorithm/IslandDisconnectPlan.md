@@ -1,5 +1,5 @@
 ---
-title: 島が一個でなくなる最少削除セルを求める
+title: 二値セル集合の四連結成分数を1以外にする最少頂点削除
 documentation_of: ../../daily/algorithm/IslandDisconnectPlan.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: あふれさせずに貯水池を指定の最終状態へ戻す
+title: 二値状態の設定イベントと一成分解除イベントの目標状態到達判定
 documentation_of: ../../daily/algorithm/LakeDrainCompletion.hpp
 ---
 

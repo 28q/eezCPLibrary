@@ -1,5 +1,5 @@
 ---
-title: 二駒で下塗りと上塗りを行う木巡回の最少手数
+title: 二点の同時移動による先行訪問制約付き木全頂点巡回
 documentation_of: ../../daily/algorithm/TwoPassTreePaintingTour.hpp
 ---
 

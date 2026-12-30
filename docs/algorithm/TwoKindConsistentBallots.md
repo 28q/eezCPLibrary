@@ -1,5 +1,5 @@
 ---
-title: 一方の種類の品を残し他方を外す二条件を、同時に満たせる最多票を求める
+title: 選択・非選択条件を満たす最大数の制約集合
 documentation_of: ../../daily/algorithm/TwoKindConsistentBallots.hpp
 ---
 

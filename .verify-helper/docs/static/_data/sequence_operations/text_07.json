@@ -44,7 +44,7 @@
   {
     "id": "silly-substitution-phases",
     "family": "text",
-    "title": "連続数字の簡約を指定の10相順で繰り返す",
+    "title": "d(d+1)→d+2 (mod 10) の巡回順反復縮約後の文字列",
     "problem": "0から9の相を巡回し、相 d では隣接する d,(d+1) mod 10 を (d+2) mod 10 に縮める。1周で変化しなくなった列を求める。",
     "result": "決められた相順に従う最終列。",
     "path": "daily/string/DecimalDigitEdits.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "adjacent-decimal-sum-triangle",
     "family": "text",
-    "title": "隣接和で縮める十進三角形の任意の桁を読む",
+    "title": "隣接2桁の和 mod 10 の同時縮約後の指定桁照会",
     "problem": "P の各隣接対を同時に和の一の位へ置換して1桁短くする。指定した回数後の位置 i の桁を求める。",
     "result": "全段を構築せず指定位置を照会。",
     "path": "daily/string/DecimalWordAssembly.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 一山を1減らした後に同じ高さがあると敗北するゲームの勝者を判定する
+title: 一要素の単位減算後に重複値があると敗北するゲーム
 documentation_of: ../../daily/algorithm/DistinctPileDecrementGame.hpp
 ---
 

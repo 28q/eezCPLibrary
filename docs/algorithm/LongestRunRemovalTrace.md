@@ -1,5 +1,5 @@
 ---
-title: 左端優先で最長の同値連を繰り返し消す
+title: 最大長の極大同値区間を最左優先で反復削除する順序
 documentation_of: ../../daily/algorithm/LongestRunRemovalTrace.hpp
 ---
 

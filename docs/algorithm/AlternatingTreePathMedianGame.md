@@ -1,5 +1,5 @@
 ---
-title: 交互に進路を決める木道の中央値ゲーム
+title: 根から葉への交互選択ゲームのパス中央値 minimax
 documentation_of: ../../daily/algorithm/AlternatingTreePathMedianGame.hpp
 ---
 

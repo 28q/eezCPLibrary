@@ -1,5 +1,5 @@
 ---
-title: 各値が等しい二個組だけに一回ずつ現れる最長区間を残す
+title: 隣接同値ペアからなり各値が1ペアだけ現れる最長区間
 documentation_of: ../../daily/algorithm/DistinctEqualPairWindow.hpp
 ---
 

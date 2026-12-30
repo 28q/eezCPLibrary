@@ -1,5 +1,5 @@
 ---
-title: 希望席付きの券を運行回に分け、必要回数と前席への昇格数を順に最小化する
+title: 二つの識別子の重複禁止と添字上限付き割当の最少分割数
 documentation_of: ../../daily/algorithm/ReservedSeatPromotions.hpp
 ---
 

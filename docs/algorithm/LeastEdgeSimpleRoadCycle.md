@@ -1,5 +1,5 @@
 ---
-title: 最も軽い辺を含められる単純周回を復元する
+title: 全単純閉路における最小辺重みの最小化と閉路復元
 documentation_of: ../../daily/algorithm/LeastEdgeSimpleRoadCycle.hpp
 ---
 

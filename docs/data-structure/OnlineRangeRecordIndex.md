@@ -1,5 +1,5 @@
 ---
-title: 点更新付き区間レコード値の個数・順位
+title: 点更新付き・区間走査中の最大値／最小値の更新位置の個数と順位
 documentation_of: ../../daily/data-structure/OnlineRangeRecordIndex.hpp
 ---
 

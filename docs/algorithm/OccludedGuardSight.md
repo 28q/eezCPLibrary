@@ -1,5 +1,5 @@
 ---
-title: 遮蔽物・他の番人で止まる四方の視線から死角を求める
+title: 障害物で止まる四方向視線の非到達セル
 documentation_of: ../../daily/algorithm/OccludedGuardSight.hpp
 ---
 

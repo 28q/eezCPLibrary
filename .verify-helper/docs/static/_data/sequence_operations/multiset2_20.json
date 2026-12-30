@@ -2,7 +2,7 @@
   {
     "id": "bag-stage-quota-admissions",
     "family": "multiset",
-    "title": "未選抜者を段階ごとの得点順と定員で採用する",
+    "title": "複数の評価列と個数上限による段階的な要素選択",
     "problem": "同じ候補者集合に対して複数段階の得点と定員が与えられる。段階順に、まだ採用されていない人を得点降順・同点なら元番号順で採る。",
     "result": "各候補の採用段階と段階別の採用順を返す",
     "path": "daily/algorithm/StageQuotaAdmissions.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-two-color-jewel-descent",
     "family": "multiset",
-    "title": "赤青の宝石をレベル別の固定規則で展開し、最低レベルの青個数を数える",
+    "title": "二種類の個数のレベル付き置換規則による最下層個数",
     "problem": "レベル $n>1$ の赤1個を、下の赤1個と同レベルの青 $X$ 個にする。青1個は下の赤1個と下の青 $Y$ 個になる。",
     "result": "所定レベルの赤または青を一個から開始したとき得られるレベル1の青の最大個数を返す",
     "path": "daily/algorithm/TwoColorJewelDescent.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-lead-trump-trick-winner",
     "family": "multiset",
-    "title": "リードスートと切り札の優先順位で各トリックの勝者を求める",
+    "title": "整数対の第一成分に優先規則を持つ最大第二成分の添字",
     "problem": "一巡のカードを出された順に並べる。切り札があれば切り札、なければ先頭のスートが勝候補で、その中の最高ランクが勝つ。同ランクは先出し優先。",
     "result": "勝者のカード添字を返す。切り札なしのゲームにも対応",
     "path": "daily/algorithm/LeadTrumpTrickWinner.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-strict-feature-dominance",
     "family": "multiset",
-    "title": "他製品が安さと機能包含の両方で勝る例を検出する",
+    "title": "費用と属性集合の包含関係による厳密優越対の検出",
     "problem": "各製品は価格と機能集合を持つ。代替品が同額以下で元の全機能を持ち、さらに安いか機能が真に多いときに厳密優越とする。",
     "result": "厳密優越される製品と、それを優越する代替品の添字を一例返す",
     "path": "daily/algorithm/StrictFeatureDominance.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-capped-menu-pair-total",
     "family": "multiset",
-    "title": "二群から一品ずつの全セットについて上限付き価格の総和を求める",
+    "title": "二列の全添字対について min(a_i+b_j,P) の総和",
     "problem": "二群の非負価格から各一品を組にする。セット価格は二品の合計と定額上限 $P$ の小さい方。別の品なら価格が同じでも区別する。",
     "result": "全組のセット価格の合計を返す",
     "path": "daily/algorithm/CappedMenuPairTotal.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-two-taste-meal-stopping",
     "family": "multiset",
-    "title": "二つの味の累計が上限を初めて超えるまで、何皿食べるかの最小値と最大値を求める",
+    "title": "二次元非負ベクトル累積和が成分上限を初めて超える順列位置の最小・最大",
     "problem": "各皿に非負の甘さと塩味がある。自由に並べ替えた食事を先頭から食べ、どちらかの累計が上限を初めて超えた皿までで終了する。",
     "result": "食べる皿数の最小値と最大値をそれぞれ別APIで返す",
     "path": "daily/algorithm/TwoTasteMealStopping.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-universal-expense-ceiling",
     "family": "multiset",
-    "title": "各人に実費と共通上限の小さい方を支給し、予算内の最大上限を求める",
+    "title": "総和 Σ min(a_i,x) が上限以下となる最大の x",
     "problem": "非負の個別交通費 $a_i$ があり、一律の非負整数上限 $x$ を決めて支給額を $\\min(a_i,x)$ とする。総支給額が予算以下でなければならない。",
     "result": "最大の有限上限を返し、任意上限で可能なら上限なしを返す",
     "path": "daily/algorithm/UniversalExpenseCeiling.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-bottleneck-times-sum-selection",
     "family": "multiset",
-    "title": "ちょうどK品の第一属性の最大値と第二属性の総和の積を最小化する",
+    "title": "K 要素部分集合における第一成分最大値と第二成分総和の積の最小化",
     "problem": "非負整数の二属性対 $(a_i,b_i)$ から異なる $K$ 個を選ぶ。第一属性の最悪値と第二属性の総量の積を評価する。",
     "result": "最小の積と、その値を実現する選択添字を返す",
     "path": "daily/algorithm/BottleneckTimesSumSelection.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-quadratic-vendor-budget",
     "family": "multiset",
-    "title": "種類ごとに代金が個数の二乗に比例する市場で予算内の総個数を最大化する",
+    "title": "費用が個数の二乗に比例する予算内最大整数配分数",
     "problem": "種類 $i$ の商品を $k$ 個買う総額は $p_i k^2$。各商品の在庫は無限で、種類別に非負整数個を買う。",
     "result": "予算内の最大個数、支払額、そのときの種類別の購入数を返す",
     "path": "daily/algorithm/QuadraticVendorBudget.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-best-average-cardinality-window",
     "family": "multiset",
-    "title": "選択数が区間内にある部分集合の最良平均値とその達成集合数を求める",
+    "title": "指定範囲のサイズの部分集合における最大平均値と達成個数",
     "problem": "整数価値の品から $A$ 個以上 $B$ 個以下を選ぶ。品は同じ価値でも添字で区別する。",
     "result": "平均値の最大を既約分数で表し、それを達成する集合数を正確に返す",
     "path": "daily/algorithm/BestAverageCardinalityWindow.hpp",
@@ -158,7 +158,7 @@
   {
     "id": "bag-exact-two-bundle-factory",
     "family": "multiset",
-    "title": "単品と二つの固定サイズのセットで目標個数をちょうど作る購入費を最小化する",
+    "title": "単位サイズと二種類の固定サイズの無制限選択による指定総和の最小費用",
     "problem": "単品の単価と二種類のセットの個数・価格が与えられ、どの種類も無制限に利用できる。目標個数を超えて購入することは禁止する。",
     "result": "最少費用と各セット・単品の使用個数を返す",
     "path": "daily/algorithm/ExactTwoBundleFactory.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 盤面と底面の数を写すサイコロを転がす
+title: 立方体の面の回転とセル・底面の値交換のシミュレーション
 documentation_of: ../../daily/algorithm/CopyingBoardDie.hpp
 ---
 

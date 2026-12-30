@@ -1,5 +1,5 @@
 ---
-title: 経路最小輸送量を総費用で割った効率を最大にする
+title: 辺容量の最小値と総辺費用の比を最大化する経路
 documentation_of: ../../daily/algorithm/CapacityFeeRouteRatio.hpp
 ---
 

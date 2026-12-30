@@ -1,5 +1,5 @@
 ---
-title: シュート距離を二点・三点に分け、得点差が最大になるラインを選ぶ
+title: 閾値による 2・3 の得点割当における二列の得点差最大化
 documentation_of: ../../daily/algorithm/TwoAndThreePointLine.hpp
 ---
 

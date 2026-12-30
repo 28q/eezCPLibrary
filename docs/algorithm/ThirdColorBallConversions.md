@@ -1,5 +1,5 @@
 ---
-title: 異色二球を第三色二球に変え、色ごとの単色化最短回数を求める
+title: 三成分の異なる二成分を 1 減らし第三成分を 2 増やす単一成分化
 documentation_of: ../../daily/algorithm/ThirdColorBallConversions.hpp
 ---
 

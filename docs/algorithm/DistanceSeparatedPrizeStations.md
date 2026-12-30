@@ -1,5 +1,5 @@
 ---
-title: 距離を空けて獲得する駅賞品の最大合計
+title: 頂点対距離が K より大きい木の最大重み頂点集合
 documentation_of: ../../daily/algorithm/DistanceSeparatedPrizeStations.hpp
 ---
 

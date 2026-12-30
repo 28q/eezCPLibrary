@@ -1,5 +1,5 @@
 ---
-title: 行列の巡回ブロック分解と累乗
+title: 行列の巡回ブロック分解・累乗・累乗ベクトル積
 documentation_of: ../../fast/linear-algebra/CyclicBlocks.hpp
 ---
 

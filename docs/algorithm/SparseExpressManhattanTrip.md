@@ -1,5 +1,5 @@
 ---
-title: 平面の自由移動と特急道路を組み合わせて最少運賃にする
+title: マンハッタン距離の完全グラフと有向追加辺の最短路
 documentation_of: ../../daily/algorithm/SparseExpressManhattanTrip.hpp
 ---
 

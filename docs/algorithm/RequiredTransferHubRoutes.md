@@ -1,5 +1,5 @@
 ---
-title: 指定の乗換拠点を経由する最短運賃をまとめて答える
+title: 指定頂点集合の少なくとも一頂点を経由する最短距離クエリ
 documentation_of: ../../daily/algorithm/RequiredTransferHubRoutes.hpp
 ---
 

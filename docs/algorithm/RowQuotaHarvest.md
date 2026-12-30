@@ -1,5 +1,5 @@
 ---
-title: 右下へ進み各行の上限までの商品を回収する
+title: 行ごとの選択数上限付き右下単調路の最大重み和
 documentation_of: ../../daily/algorithm/RowQuotaHarvest.hpp
 ---
 

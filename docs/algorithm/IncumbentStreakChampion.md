@@ -1,5 +1,5 @@
 ---
-title: 勝者を先頭に残す列で、初めて指定連勝数に達した人と試合数を求める
+title: 先頭二値の最大を先頭、最小を末尾に置く操作の連続勝利回数
 documentation_of: ../../daily/algorithm/IncumbentStreakChampion.hpp
 ---
 

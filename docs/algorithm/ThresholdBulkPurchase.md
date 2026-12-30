@@ -1,5 +1,5 @@
 ---
-title: 累計購入数で値下がりする全商品を買い切る
+title: 累計選択数閾値で単価が下がる全要素選択の最小費用
 documentation_of: ../../daily/algorithm/ThresholdBulkPurchase.hpp
 ---
 

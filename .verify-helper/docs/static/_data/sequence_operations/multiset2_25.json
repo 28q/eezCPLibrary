@@ -2,7 +2,7 @@
   {
     "id": "bag-two-recipient-maxima-gap",
     "family": "multiset",
-    "title": "各売場をどちらかの受取人に割り当て、二人の最高額の差を最小化する",
+    "title": "二群に分割したときの各群最大値の絶対差最小化",
     "problem": "各売場には第一の人に渡す際の価格と第二の人に渡す際の価格がある。売場ごとにどちらか一方へ渡し、二人とも少なくとも一個受け取る。",
     "result": "二人それぞれの最高額の差の最小値と、各品の受取先を返す",
     "path": "daily/algorithm/TwoRecipientMaximaGap.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-proportional-cup-allocation",
     "family": "multiset",
-    "title": "大きさの異なるカップを一人一つずつ配り、指定比率を保つ最大共通量を求める",
+    "title": "二種類の比率を保つ容量制限付きの最大共通量",
     "problem": "各人の希望比率、各カップの容量、飲料の総在庫が与えられる。受取量は個人比率に共通の実数倍率を掛けた量とし、カップを自由に割り当てる。",
     "result": "実現可能な最大倍率を正確な分数で、対応するカップの割当とともに返す",
     "path": "daily/algorithm/ProportionalCupAllocation.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-neighbor-prize-expectation",
     "family": "multiset",
-    "title": "輪上の独立な整数抽選で、隣のどちらかに指定倍数が出る辺数の期待値を求める",
+    "title": "円環の隣接二変数の少なくとも一方が指定倍数となる辺数の期待値",
     "problem": "各参加者が、自分の正整数閉区間から独立かつ一様に値を一つ選ぶ。円順に並ぶ各隣接辺に対し、端点の少なくとも一方が $K$ の倍数なら1点。",
     "result": "全辺の合計点の期待値を返す。二人なら円周の二辺を別に数える",
     "path": "daily/algorithm/NeighborPrizeExpectation.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-separated-currency-pair-purchase",
     "family": "multiset",
-    "title": "両替できない複数財布の範囲で買う二品の価値総和を最大化する",
+    "title": "二種類の独立予算を満たす二要素の最大価値和",
     "problem": "各品は一つの通貨でしか買えず、通貨ごとに独立した予算がある。相異なる二品をちょうど一つずつ購入する。",
     "result": "最大合計価値と対象の元添字を返す。二品購入不可能なら解なし",
     "path": "daily/algorithm/SeparatedCurrencyPairPurchase.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-complete-task-bonus-budget",
     "family": "multiset",
-    "title": "同型の課題ごとに全小問の完了ボーナスがある時間内得点を最大化する",
+    "title": "全選択ボーナス付きグループ選択の時間制限内最大得点",
     "problem": "同じ構成の課題が $N$ 個ある。各小問は一度だけ解けて1点、同じ課題を全て解くと追加で所定点を得る。全課題の同じ番号の小問は同じ時間を要する。",
     "result": "時間上限内の最大得点を返す",
     "path": "daily/algorithm/CompleteTaskBonusBudget.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-optional-pair-distance-sum",
     "family": "multiset",
-    "title": "所定個数を外したあとの全員を組にし、組内の値の差の総和を最小にする",
+    "title": "指定個数の未選択を許す絶対差ペア和最小化",
     "problem": "一次元の整数を持つ人から $K$ 人を自由に除外し、残った全員を二人ずつ組にする。",
     "result": "各組の絶対差の総和の最小値を返す。残人数が負または奇数なら解なし",
     "path": "daily/algorithm/OptionalPairDistanceSum.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-two-minimum-capacity-groups",
     "family": "multiset",
-    "title": "人数と最小能力の積が各自の目標を満たす、重ならない二チームを構成する",
+    "title": "二つのサイズ×最小値下限を満たす互いに素な部分集合の構成",
     "problem": "正の能力を持つ人を一人一チームまで割り当てる。各チームの能力は人数と最小個人能力の積。二つの別々の下限を両方満たす。",
     "result": "可能なら二つの非空チームの元添字を返す。使わない人を許す",
     "path": "daily/algorithm/TwoMinimumCapacityGroups.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-tolerance-barrel-staves",
     "family": "multiset",
-    "title": "同数の板に分け、最短板の差を抑えながら各組の最短板の総和を最大化する",
+    "title": "等サイズ分割で群最小値の差を制限した最小値総和最大化",
     "problem": "全板を $N$ 組へ同じ本数ずつ分ける。各組の容量はその組の最短板の長さで、全組の容量の差は $L$ 以下でなければならない。",
     "result": "容量総和の最大値を返す。条件を満たせないなら解なし",
     "path": "daily/algorithm/ToleranceBarrelStaves.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-replicable-extraction-pattern",
     "family": "multiset",
-    "title": "袋から同じ品揃えを何組も取り出せるように、所定長の品揃えを選ぶ",
+    "title": "同じ長さの多重集合を最大回数抽出するための頻度割当",
     "problem": "個々の品に種類が付く。長さ $K$ の品揃えを一度選び、元の袋からその品揃えのコピーを互いに重ならないよう取り出す。",
     "result": "コピー数の最大値と、その回数だけ取り出せる長さ $K$ の品揃えを返す。1組も作れなければ解なし",
     "path": "daily/algorithm/ReplicableExtractionPattern.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-remove-or-train-average",
     "family": "multiset",
-    "title": "人を一人外すか個人に限度付きの単位訓練を使い、残った人の平均を最大化する",
+    "title": "要素削除と個別上限付き単位加算で平均値を最大化",
     "problem": "一操作で一人を除外するか、残す人一人の能力を1上げる。一人の上昇量に共通の上限があり、総操作予算内で少なくとも一人を残す。",
     "result": "達成できる最高平均を正確な分数で、除外人数とともに返す",
     "path": "daily/algorithm/RemoveOrTrainAverage.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-distinct-pile-decrement-game",
     "family": "multiset",
-    "title": "一山を1減らした後に同じ高さがあると敗北するゲームの勝者を判定する",
+    "title": "一要素の単位減算後に重複値があると敗北するゲーム",
     "problem": "公開された非負整数の山で、交互に正の山一つから1個取る。取れないか、取った直後に同じ高さの二山があれば手番側の負け。",
     "result": "最適に進めたときに先手が勝つかを返す",
     "path": "daily/algorithm/DistinctPileDecrementGame.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-daily-sweet-penalty-curve",
     "family": "multiset",
-    "title": "食べる日ごとに単価が増す菓子で、選ぶ個数すべての最小負担を求める",
+    "title": "選択順の線形価格増分に対する全選択個数別の最小総費用",
     "problem": "各菓子は一個だけあり、一日に高々 $M$ 個を選べる。日 $d$ は1始まり、価値 $x$ の菓子をその日に選ぶ負担は $dx$。",
     "result": "ちょうど $k$ 個を選ぶ最小負担を $k=0,\\ldots,N$ について返す",
     "path": "daily/algorithm/DailySweetPenaltyCurve.hpp",

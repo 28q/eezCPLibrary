@@ -2,7 +2,7 @@
   {
     "id": "weighted-swap-cost",
     "family": "perm",
-    "title": "要素の重みに比例する交換費用",
+    "title": "交換2要素の重み和を費用とする最小整列費用",
     "problem": "各要素に重みがある置換に対し、2要素の重みの和を毎回支払って整列する最小費用を求める。",
     "result": "最小費用。手数最小とは異なる。",
     "path": "daily/algorithm/PermutationArrangementPlans.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "gather-k-consecutive-marks",
     "family": "perm",
-    "title": "印を K 個連続させる隣接交換",
+    "title": "二値列に K 個連続する1を作る最小隣接交換数",
     "problem": "二値列と K に対し、どこかに K 個連続する 1 を作る最小隣接交換数を求める。",
     "result": "最小手数・移動後の左端・選んだ印の初期順位。",
     "path": "daily/algorithm/PermutationArrangementPlans.hpp",
@@ -30,8 +30,8 @@
   {
     "id": "seat-couples-together",
     "family": "perm",
-    "title": "ペアを隣席にする任意交換",
-    "problem": "全員が違う座席列に対し、各ペアを座席 (0,1),(2,3),… のどこかに同席させる。",
+    "title": "各ペアを (2i,2i+1) に配置する最小任意交換回数",
+    "problem": "相異なる要素の列とペアの分割に対し、各ペアが添字対 (0,1),(2,3),… のいずれかを占めるよう、任意の2要素の交換で並べ替える。",
     "result": "任意交換の最短手順。",
     "path": "daily/algorithm/PermutationArrangementPlans.hpp",
     "anchor": "seat-couples-together",
@@ -57,7 +57,7 @@
   {
     "id": "left-to-right-swap-passes",
     "family": "perm",
-    "title": "左から右へ掃引する隣接交換",
+    "title": "左から右への隣接交換の走査による最小整列回数",
     "problem": "1パスで隣接辺を左から順に1回ずつ訪れ、各辺で交換するか選んで整列する。",
     "result": "必要なパスの最小数。空の確認パスは含めない。",
     "path": "daily/algorithm/PermutationArrangementPlans.hpp",
@@ -71,7 +71,7 @@
   {
     "id": "burnt-pancake-plan",
     "family": "perm",
-    "title": "向き付き接頭辞反転（焦げたパンケーキ）",
+    "title": "符号付き置換の接頭辞反転と符号反転による整列",
     "problem": "符号付き置換に対し、接頭辞の順序と全符号を同時に反転して正の昇順に整列する。",
     "result": "長さの列として 3N 回以下の手順。最短保証なし。",
     "path": "daily/algorithm/PermutationArrangementPlans.hpp",
@@ -99,7 +99,7 @@
   {
     "id": "minimum-color-block-order",
     "family": "perm",
-    "title": "色の並び順も選べるブロック化",
+    "title": "各値の出現を連続区間にまとめる最小隣接交換数",
     "problem": "各色の出現を1つの連続区間にまとめる。色ブロックの順序を自由に選んだときの最小隣接交換数を求める。",
     "result": "最小手数と最適な色順。色数20以下。",
     "path": "daily/algorithm/PermutationArrangementPlans.hpp",

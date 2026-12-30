@@ -1,5 +1,5 @@
 ---
-title: 全品を非空の指定群数に分け、各群の中央値の和を最大化する
+title: 指定個数の非空グループ分割で中央値の総和を最大化
 documentation_of: ../../daily/algorithm/ImageGroupMedianPrize.hpp
 ---
 

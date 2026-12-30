@@ -1,5 +1,5 @@
 ---
-title: 有限の財布から支払い、釣銭も含めた受渡枚数を最小化する
+title: 有限個数の硬貨で過払い・釣銭を許す最少使用枚数
 documentation_of: ../../daily/algorithm/WalletAndTillExchange.hpp
 ---
 

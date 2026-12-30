@@ -117,7 +117,7 @@
   },
   {
     "id": "groups",
-    "label": "分割・詰め方・班分け",
+    "label": "グループ分割・容量制約付き詰め込み",
     "ids": [
       "bag-consecutive-hand-erasable",
       "bag-balanced-monochrome-packs",
@@ -202,7 +202,7 @@
   },
   {
     "id": "equalizing",
-    "label": "値や総和をそろえる",
+    "label": "総和・値の一致と最小変更",
     "ids": [
       "bag-robin-hood-multiset-distance",
       "bag-minimum-basket-exchange-cost",
@@ -253,7 +253,7 @@
   },
   {
     "id": "payment",
-    "label": "両替・買い物・割引",
+    "label": "費用最小化・硬貨・ナップサック",
     "ids": [
       "bag-minimum-payment-patches",
       "bag-minimum-dyadic-bill-splits",
@@ -321,8 +321,8 @@
   },
   {
     "id": "stocks",
-    "label": "種類別の個数・生産・消費・一斉更新",
-    "description": "同じ種類の品を何個持つかを管理し、配る・作る・消費する・まとめて更新する問題。「在庫」は使える個数の意味で、品の並び順は問いません。",
+    "label": "ラベル別頻度・多重集合の更新・資源配分",
+    "description": "多重集合のラベル別頻度に対する追加・削除・一括更新、消費量や配分数の制約を扱う。要素の入力順を区別しない問題が中心。",
     "ids": [
       "bag-same-level-carry-moves",
       "bag-monochrome-orders-possible",
@@ -401,7 +401,7 @@
   },
   {
     "id": "selection",
-    "label": "選別・予算配分",
+    "label": "部分集合・最適化・予算制約",
     "ids": [
       "bag-maximum-neighborhood-earnings",
       "bag-maximum-sum-after-cross-swaps",
@@ -551,7 +551,7 @@
   },
   {
     "id": "removal",
-    "label": "消去・吸収・最少手数",
+    "label": "要素削除・置換・吸収",
     "ids": [
       "bag-absorb-all-start-indices",
       "bag-minimum-splash-damage-rounds",

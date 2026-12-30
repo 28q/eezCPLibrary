@@ -1,5 +1,5 @@
 ---
-title: 語札の選択・回転の比較・動的な整列部分語
+title: 文字列選択・巡回シフト比較・点編集付き部分文字列照合
 documentation_of: ../../daily/string/OrderedWordChoiceAndRotationProfiles.hpp
 ---
 
@@ -7,9 +7,9 @@ documentation_of: ../../daily/string/OrderedWordChoiceAndRotationProfiles.hpp
 
 <a id="text-choose-k-word-cards-for-least-free-concatenation"></a>
 
-## 語札をちょうどK枚選び自由に連結して最小語を作る
+## ちょうど K 個の入力文字列の任意順連結による辞書順最小列
 
-複数の語札からちょうど $K$ 枚を選び、好きな順に連結して得られる辞書順最小語を求める。
+複数の文字列のうちちょうど K 個を選び、任意順に連結して得られる辞書順最小文字列を求める。
 
 - **API:** `least_concatenation_of_exactly_k_word_cards(words,k)`。同じ内容の札も別の札。空札も許す。
 - **根拠:** どの部分集合も $a+b<b+a$ の順が最適（隣接交換で悪化しない）。全札をこの順に整列して右から処理すれば、残り枚数ごとに現在札を先頭に付ける・見送るの辞書順最小で足りる。
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/OrderedWordChoiceAndRotationProfiles.hpp
 
 <a id="text-initial-all-mismatch-prefix-for-every-shift"></a>
 
-## 全てのずらし幅について最初の同字衝突までの長さを求める
+## 各シフト幅での元列とシフト列の連続不一致接頭辞長
 
 文字列とその非空接尾辞を先頭から重ねる。各ずらし幅について、対応する全ての位置の文字が異なる最長の先頭区間長を求める。
 
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/OrderedWordChoiceAndRotationProfiles.hpp
 
 <a id="text-dynamic-substring-of-globally-sorted-word"></a>
 
-## 点編集下で指定部分語が全文を整列した語の連続部分か判定する
+## 文字列の一点置換とソート結果に指定区間が含まれるかの照会
 
 英小文字列への点置換のたび、指定区間の語が全文を同じ文字在庫で昇順整列した語に連続部分として現れるかを判定する。
 
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/OrderedWordChoiceAndRotationProfiles.hpp
 
 <a id="text-minimum-rotation-and-letter-repair-to-palindrome"></a>
 
-## 左回転と点置換の料金を合わせて回文にする最安手順を求める
+## 巡回左シフトと一点置換による最小回文化費用
 
 語と2種類の料金に対し、左へ1字巡回する操作と1位置を別の文字にする操作を使い、回文になる最少費用を求める。
 
@@ -67,9 +67,9 @@ documentation_of: ../../daily/string/OrderedWordChoiceAndRotationProfiles.hpp
 
 <a id="text-minimum-one-word-per-ordered-bag-assembly"></a>
 
-## 各袋から高々1語を取り出して目標を作る最少使用数を求める
+## 順序付き文字列集合から各高々1個選ぶ目標文字列構成の最小選択数
 
-順序の決まった語の袋がある。各袋を一度ずつ順に通り、何も使わないか1語を末尾追加する方法で目標語をちょうど作る最少使用数を求める。
+順序付き文字列集合の列が与えられる。各集合から何も選ばないか1文字列を選んで末尾へ連結し、ちょうど目標文字列を得るための最小選択数を求める。
 
 - **API:** `minimum_ordered_bag_word_assembly(target,bags)`。同じ袋から複数語は選べない。
 - **根拠:** 処理済み袋と完成した接頭辞長を状態とし、袋を見送るか、その位置の目標と一致する袋の語を1個使う。1袋の遷移元は前段だけなので再利用せず、選択記録から復元できる。
@@ -77,7 +77,7 @@ documentation_of: ../../daily/string/OrderedWordChoiceAndRotationProfiles.hpp
 
 <a id="text-nearest-earlier-word-under-end-only-edits"></a>
 
-## 末尾の追加削除で空語または既出語に合わせる最短距離を順に求める
+## 既出文字列または空列との末尾追加・削除に関する最近傍距離
 
 語が一つずつ与えられるたび、末尾への1字追加と1字削除で、空語またはそれまでに登録した語のどれかへ変換する最少回数を求める。
 

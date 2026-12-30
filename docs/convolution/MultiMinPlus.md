@@ -7,9 +7,7 @@ documentation_of: ../../fast/convolution/MultiMinPlus.hpp
 
 ## 問題
 
-各グループから 1 つずつ選び、合計がちょうど $k$ になる最小費用を、すべての $k$ について求めます。
-例えば商品 $i$ を $j$ 個買う料金を `f[i][j]` とすると、まとめ買いの割引が不規則でも使えます。
-$F[k]=\min_{\sum_i x_i=k}\sum_i f_i[x_i]$ を返します。列ごとに長さが違っても構いません。
+長さが異なってもよい費用列 $f_1,\ldots,f_M$ が与えられる。各列から添字 $x_i$ を1つずつ選ぶとき、添字和 $k$ ごとに最小費用 $$F[k]=\min_{\sum_i x_i=k}\sum_i f_i[x_i]$$ をすべて求める。
 
 ```cpp
 #include "fast/convolution/MultiMinPlus.hpp"

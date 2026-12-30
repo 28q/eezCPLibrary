@@ -1,5 +1,5 @@
 ---
-title: 動的な森の位置付きパス作用
+title: 動的森のパスへの位置依存作用・順序付き集約
 documentation_of: ../../fast/tree/PathActionForest.hpp
 ---
 

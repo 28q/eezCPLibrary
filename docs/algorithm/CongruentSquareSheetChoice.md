@@ -1,5 +1,5 @@
 ---
-title: 同じ大きさの正方形を指定枚数切り出せる最良の原紙を選ぶ
+title: 候補長方形から K 個の同サイズ軸平行正方形を切り出す最大辺長
 documentation_of: ../../daily/algorithm/CongruentSquareSheetChoice.hpp
 ---
 

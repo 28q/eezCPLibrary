@@ -1,5 +1,5 @@
 ---
-title: 面の書き換えで 2 袋の合計をそろえる
+title: 整数列の値置換で二多重集合の総和を一致させる最少変更数
 documentation_of: ../../daily/algorithm/DiceSumEdits.hpp
 ---
 

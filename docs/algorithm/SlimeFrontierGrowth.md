@@ -1,5 +1,5 @@
 ---
-title: 体積の比率条件を満たす隣接領域を吸収する
+title: 総重みに対する比率制約付き隣接セル追加の最大成分重み
 documentation_of: ../../daily/algorithm/SlimeFrontierGrowth.hpp
 ---
 

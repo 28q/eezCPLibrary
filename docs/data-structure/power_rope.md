@@ -1,5 +1,5 @@
 ---
-title: 圧縮・繰り返し可能な永続列
+title: 永続列の連結・反復圧縮・区間反転・区間積
 documentation_of: ../../fast/data-structure/PowerRope.hpp
 ---
 

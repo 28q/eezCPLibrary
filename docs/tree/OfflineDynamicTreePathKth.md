@@ -7,7 +7,7 @@ documentation_of: ../../daily/tree/OfflineDynamicTreePathKth.hpp
 
 ## 問題例
 
-道路網が木で、各地点の測定値を変更できる。過去のイベント列が与えられたとき、各照会時点のパス上の中央値や下位分位点を答える。
+頂点値付き木への点代入とパス上の第 k 小の値の照会をオフラインで処理する。
 
 ## API
 

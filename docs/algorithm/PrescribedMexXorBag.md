@@ -1,5 +1,5 @@
 ---
-title: MEXと全要素のXORが指定値になる最短の非負整数袋を構成する
+title: MEX と XOR が指定値になる最小サイズの非負整数多重集合
 documentation_of: ../../daily/algorithm/PrescribedMexXorBag.hpp
 ---
 

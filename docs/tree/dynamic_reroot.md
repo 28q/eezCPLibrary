@@ -1,5 +1,5 @@
 ---
-title: 値更新付き全方位木 DP
+title: 頂点・辺の値更新付き全方位木 DP
 documentation_of: ../../fast/tree/DynamicReroot.hpp
 ---
 

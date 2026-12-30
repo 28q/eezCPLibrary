@@ -9,7 +9,7 @@ documentation_of: ../../daily/graph/BatchEdgeFailureConnectivity.hpp
 
 ## 問題例
 
-複数の道路を未使用にする事故シナリオごとに、二都市が連結か、何都市の成分に属するかを求める。
+無向グラフからクエリごとに複数辺を同時削除し、指定二頂点の連結性と連結成分サイズを求める。
 
 ## API
 

@@ -1,5 +1,5 @@
 ---
-title: 3次元の重み付き箱の最大重なり
+title: 3次元軸平行直方体の被覆重み和の最大値
 documentation_of: ../../fast/geometry/WeightedBoxMaximumDepth.hpp
 ---
 

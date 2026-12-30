@@ -1,5 +1,5 @@
 ---
-title: 点ごとの採用得点と連続長のボーナスで総得点を最大化
+title: 点の選択重みと連続選択長別の加算重みの総和最大化
 documentation_of: ../../daily/algorithm/RewardedRunResetSequence.hpp
 ---
 

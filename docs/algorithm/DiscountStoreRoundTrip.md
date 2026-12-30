@@ -1,5 +1,5 @@
 ---
-title: 任意の特売店を回収する往復の最大純節約額
+title: 初回頂点利得と辺費用の差を最大化する閉歩道
 documentation_of: ../../daily/algorithm/DiscountStoreRoundTrip.hpp
 ---
 

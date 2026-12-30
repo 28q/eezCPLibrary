@@ -1,5 +1,5 @@
 ---
-title: 希望面積との許容差を守って部屋をできるだけ多く割り当てる
+title: 絶対差が閾値以下となる二列間の最大マッチング
 documentation_of: ../../daily/algorithm/TolerantApartmentMatches.hpp
 ---
 

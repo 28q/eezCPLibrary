@@ -1,5 +1,5 @@
 ---
-title: Rook 多項式
+title: Rook 多項式（行・列を共有しないセル選択の個数別重み和）
 documentation_of: ../../daily/dp/RookPolynomial.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 倍数の個数が制限内にある異なる連続値列を数える
+title: P の倍数を高々 K 項含む相異なる連続部分列の個数
 documentation_of: ../../daily/algorithm/DistinctDivisibilityBudgetWindows.hpp
 ---
 

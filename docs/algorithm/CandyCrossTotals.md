@@ -1,5 +1,5 @@
 ---
-title: 行と列の和集合にちょうどK個の飴がある交点数
+title: 行と列の和集合上の指定点数が K となる行列添字対数
 documentation_of: ../../daily/algorithm/CandyCrossTotals.hpp
 ---
 

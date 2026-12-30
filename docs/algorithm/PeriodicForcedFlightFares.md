@@ -1,5 +1,5 @@
 ---
-title: 曜日ごとに変わる運賃で毎日違う都市へ渡る最安額
+title: 周期的辺費用で指定歩数の有向グラフ最短路
 documentation_of: ../../daily/algorithm/PeriodicForcedFlightFares.hpp
 ---
 

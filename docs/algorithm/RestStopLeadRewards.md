@@ -1,5 +1,5 @@
 ---
-title: 追い越されない範囲で休憩時間の報酬を最大化する
+title: 一次元位置ごとの累積時間予算付き線形利得配分最大化
 documentation_of: ../../daily/algorithm/RestStopLeadRewards.hpp
 ---
 

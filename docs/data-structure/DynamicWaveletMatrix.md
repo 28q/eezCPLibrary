@@ -1,5 +1,5 @@
 ---
-title: 挿入・削除できる Wavelet Matrix
+title: 動的 Wavelet Matrix（挿入・削除・区間順位・値域頻度）
 documentation_of: ../../fast/data-structure/DynamicWaveletMatrix.hpp
 ---
 

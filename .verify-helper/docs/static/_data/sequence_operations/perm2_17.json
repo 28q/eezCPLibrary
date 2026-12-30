@@ -2,8 +2,8 @@
   {
     "id": "ranked-circular-reveal-deck",
     "family": "perm",
-    "title": "増加する数え上げで順番に開く初期の札列を構成する",
-    "problem": "円環の札を先頭から回し、第 $i$ 回に $i$ 番目の札を除く。取り出し順が $1,2,\\ldots,N$ となる初期配置を求める。",
+    "title": "円環の第 i 回に i 番目の要素を削除する順列の復元",
+    "problem": "円環上の要素を順に数え、第 i 回に i 番目の要素を削除する。削除順が 1,2,…,N となる初期配置を求める。",
     "result": "値1..Nのデッキ。第i回にi枚回してから次の札を開く規則も指定できる",
     "path": "daily/algorithm/CircularCardRankProcesses.hpp",
     "anchor": "ranked-circular-reveal-deck",
@@ -17,8 +17,8 @@
   {
     "id": "two-cursors-simultaneous-ring-selection",
     "family": "perm",
-    "title": "逆向きの二つのカーソルによる同時選択順を求める",
-    "problem": "円環上の生存席から順向きの第K席と逆向きの第M席を同時に除く。同一なら一席だけ除く。各手で選んだ席を求める。",
+    "title": "円環上の順方向 K 番目と逆方向 M 番目の同時削除順",
+    "problem": "円環上の残存要素から順方向の第 K 要素と逆方向の第 M 要素を同時に削除する。同じ要素なら1つだけ削除し、各回の削除位置を求める。",
     "result": "順向き・逆向きの席の対を選択順に返す",
     "path": "daily/algorithm/CircularCardRankProcesses.hpp",
     "anchor": "two-cursors-simultaneous-ring-selection",
@@ -31,7 +31,7 @@
   {
     "id": "ring-replacement-survivor-position",
     "family": "perm",
-    "title": "脱落位置を次の選択者で埋める円環で開始点を求める",
+    "title": "円環の K 番目の削除と K 番目の移動で最後に残る指定値の開始位置",
     "problem": "第K番のラベルを除き、続く第K番の生存ラベルをその空席に移す。移動先の次から数え直すとき、指定ラベルが最後に残る開始席を求める。",
     "result": "開始席の番号",
     "path": "daily/algorithm/CircularCardRankProcesses.hpp",
@@ -45,8 +45,8 @@
   {
     "id": "split-hand-circular-last-player",
     "family": "perm",
-    "title": "二枚に分かれてから裏返る手札の巡回ゲームで勝者を求める",
-    "problem": "選択された閉じ札は二枚に分かれ、表の札は裏返り、裏の札は除かれる。毎回S番目を選ぶ円環で最後に残る参加者を求める。",
+    "title": "円環上で選択要素を分裂・状態変更・削除する最終残存値",
+    "problem": "円環上に (i,0)（i=0,…,N−1）を並べる。毎回 S 番目の組 (i,s) を選び、s=0 なら同じ i を持つ状態1の2組に置換、s=1 なら状態2に更新、s=2 なら削除する。分裂直後は新しい1組目、それ以外は次の残存組から数え直し、最後に残る i を求める。",
     "result": "0始まりの勝者",
     "path": "daily/algorithm/CircularCardRankProcesses.hpp",
     "anchor": "split-hand-circular-last-player",
@@ -87,7 +87,7 @@
   {
     "id": "pure-iterated-subset-rank-count",
     "family": "perm",
-    "title": "選択部分集合で順位を引き続けて1に至る場合を数える",
+    "title": "部分集合内の順位写像を反復して1に到達する部分集合数",
     "problem": "各 $2\\le n\\le L$ に対し、$n$ を含む $\\{2,\\ldots,n\\}$ の部分集合で、$n$ の順位を同じ集合で再び引き続けて1に至るものの個数を求める。",
     "result": "各nの個数 modulo 100003。添字0,1は0",
     "path": "daily/algorithm/StructuredPermutationSortStatistics.hpp",
@@ -115,8 +115,8 @@
   {
     "id": "fewest-top-pile-swaps-to-group-card-ranks",
     "family": "perm",
-    "title": "上の二山の交換で周期札列を同順位ごとに集める",
-    "problem": "$(1,\\ldots,R)$ をS回連結した札列に対し、先頭の二つの非空な連続部分を交換できる。札を順位順にまとめる最短手順を求める。",
+    "title": "先頭2連続区間の交換による周期列の同値区間への最小整列",
+    "problem": "(1,…,R) を S 回連結した列に対し、先頭の2つの非空連続区間を交換する操作を許す。同値要素をまとめて値順に整列する最短手順を求める。",
     "result": "各手の二つの山の長さの列",
     "path": "daily/algorithm/StructuredPermutationSortStatistics.hpp",
     "anchor": "fewest-top-pile-swaps-to-group-card-ranks",
@@ -129,7 +129,7 @@
   {
     "id": "positive-two-feature-ranking-weights",
     "family": "perm",
-    "title": "二つの特徴の正の加重和で指定順位を実現する",
+    "title": "2変数の正整数線形結合による指定順位の実現",
     "problem": "既知の特徴対が与えられる。$ux_i+vy_i$ が指定順で狭義増加する正整数係数(u,v)を辞書順最小にする。また、正の係数で実現できる狭義順位の総数を求める。",
     "result": "最小(u,v)またはなし。順位総数は別API",
     "path": "daily/algorithm/StructuredPermutationSortStatistics.hpp",

@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/RequiredEdgeWalk.hpp
 
 ## 問題例
 
-複数の橋をすべて渡る移動について、順序と各橋を渡る向きを自由にして最小費用を求める。[ABC369 E](https://atcoder.jp/contests/abc369/tasks/abc369_e) のように指定辺だけがクエリごとに変わる場合、通常の最短距離を使い回せる。
+指定辺をすべて通る最短ウォークを、指定辺を通る順序と向きを選んで求める。[ABC369 E](https://atcoder.jp/contests/abc369/tasks/abc369_e) のように指定辺だけがクエリごとに変わる場合、通常の最短距離を使い回せる。
 
 ## API
 

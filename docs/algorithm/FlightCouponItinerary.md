@@ -1,5 +1,5 @@
 ---
-title: 航空券を使い切る辞書順最小の旅程
+title: 辞書順最小の有向オイラー路
 documentation_of: ../../daily/algorithm/FlightCouponItinerary.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: ランプ配置の全ての部分集合について照らされる床数を合計する
+title: 全始点部分集合に対する四方向可視セル和（遮蔽あり）
 documentation_of: ../../daily/algorithm/AllLampSubsetIllumination.hpp
 ---
 

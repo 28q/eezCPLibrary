@@ -67,7 +67,7 @@
   {
     "id": "periodic-pick-weight-optimum",
     "family": "range",
-    "title": "周期的な取得倍率で部分列スコアを最大化する",
+    "title": "周期重み付き部分列和の最大化",
     "problem": "整数列から一部を順に選ぶ。選んだ回数に応じて指定の重み列を周期的に掛けた総和を最大にする。",
     "result": "最大 score と選んだ indices。未選択スコア0を許す。",
     "path": "daily/algorithm/PeriodicPickWeightOptimum.hpp",

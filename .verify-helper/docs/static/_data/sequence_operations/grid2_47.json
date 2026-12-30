@@ -28,7 +28,7 @@
   {
     "id": "occupied-rectangle-meeting-home",
     "family": "grid",
-    "title": "住宅長方形の実在する家から総移動距離最小の集合場所を選ぶ",
+    "title": "長方形内の格子点からマンハッタン距離総和最小の点を選択",
     "problem": "重ならない閉整数長方形内の各格子点に一世帯ずつ住む。参加者宅のうち全世帯からのマンハッタン距離の和が最小で、同点時は座標辞書順が最小の家を求める。",
     "result": "家のx,yと総距離。",
     "path": "daily/algorithm/OccupiedRectangleMeetingHome.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "directional-toll-deliveries",
     "family": "grid",
-    "title": "方向別の料金演算がある街で全配達後の最大所持金を求める",
+    "title": "辺方向ごとの算術更新と指定セル集合訪問の最大到達値",
     "problem": "各方向の移動によって所持金に正定数の加減乗除が適用される。格子で待機もでき、顧客を訪問したとき一回限りの配達収入を任意で得る。制限手数で全配達する最大の最終所持金を求める。",
     "result": "最大金額または時間内不可能を表すnullopt。",
     "path": "daily/algorithm/DirectionalTollDeliveries.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "persistent-magnified-patch",
     "family": "grid",
-    "title": "何段階拡大しても現れる元盤の最大連結模様を求める",
+    "title": "反復拡大された格子部分行列に常に現れる最大連結パターン",
     "problem": "各セルを同じ色の2×2で置換する拡大を繰り返す。元の二色盤から選ぶ四連結セル集合のうち、任意に大きな拡大段階にも平行移動で現れるものの最大サイズと一例を返す。",
     "result": "選んだ元盤セル。穴は許し、回転と反転は不可。",
     "path": "daily/algorithm/PersistentMagnifiedPatch.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "cylindrical-other-continents",
     "family": "grid",
-    "title": "左右がつながる地図で現在地以外の同地形大陸を列挙する",
+    "title": "円筒格子の指定セルと同値の他の四連結成分列挙",
     "problem": "左右端がつながり上下端はつながらない文字地図で、現在位置と同じ文字の四連結領域を調べる。現在の大陸と、それ以外の大陸の面積・代表点を求める。",
     "result": "現在大陸の面積と他大陸の面積順リスト。",
     "path": "daily/algorithm/CylindricalOtherContinents.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 帯幅の小さい有向グラフの多点間最短距離
+title: 有界帯幅の有向グラフの頂点対最短距離
 documentation_of: ../../fast/graph/BandedDistanceIndex.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一点更新の後に連の最大長と全区間の連数合計を求める
+title: 一点更新後の最長同値連続区間と全区間の同値区間数総和
 documentation_of: ../../daily/algorithm/EditableRunStatistics.hpp
 ---
 

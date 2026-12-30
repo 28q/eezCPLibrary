@@ -29,7 +29,7 @@ documentation_of: ../../daily/algorithm/StructuredPermutationSortStatistics.hpp
 
 <a id="pure-iterated-subset-rank-count"></a>
 
-## 選択部分集合で順位を引き続けて1に至る場合を数える
+## 部分集合内の順位写像を反復して1に到達する部分集合数
 
 各 $2\le n\le L$ に対し、$n$ を含む $\{2,\ldots,n\}$ の部分集合で、$n$ の順位を同じ集合で再び引き続けて1に至るものの個数を求める。
 
@@ -51,9 +51,9 @@ documentation_of: ../../daily/algorithm/StructuredPermutationSortStatistics.hpp
 
 <a id="fewest-top-pile-swaps-to-group-card-ranks"></a>
 
-## 上の二山の交換で周期札列を同順位ごとに集める
+## 先頭2連続区間の交換による周期列の同値区間への最小整列
 
-$(1,\ldots,R)$ をS回連結した札列に対し、先頭の二つの非空な連続部分を交換できる。札を順位順にまとめる最短手順を求める。
+(1,…,R) を S 回連結した列に対し、先頭の2つの非空連続区間を交換する操作を許す。同値要素をまとめて値順に整列する最短手順を求める。
 
 - **API:** `shortest_rank_deck_top_pile_swaps(r,s)`。各手の二つの山の長さの列。正のR,Sで $RS\le10000$。同順位内は任意順。
 - **根拠:** 一手で結合できる同順位境界は高々二つ。同順位をまとめたランの値は巡回順のまま、先頭二ランx,yを次のx,y境界へ挿入して二つ結合できる。最後の周回に足りないときは先頭ランを末尾に移す。一順位の場合を除き $\lceil R(S-1)/2\rceil$ 手で下界を達成する。
@@ -62,7 +62,7 @@ $(1,\ldots,R)$ をS回連結した札列に対し、先頭の二つの非空な�
 
 <a id="positive-two-feature-ranking-weights"></a>
 
-## 二つの特徴の正の加重和で指定順位を実現する
+## 2変数の正整数線形結合による指定順位の実現
 
 既知の特徴対が与えられる。$ux_i+vy_i$ が指定順で狭義増加する正整数係数(u,v)を辞書順最小にする。また、正の係数で実現できる狭義順位の総数を求める。
 

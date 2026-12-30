@@ -1,5 +1,5 @@
 ---
-title: 2 変数整数計画の順位と累積目的値
+title: 2変数整数線形計画の目的値順位・小さい方から k 点の目的値和
 documentation_of: ../../fast/optimization/LatticeIndex2.hpp
 ---
 

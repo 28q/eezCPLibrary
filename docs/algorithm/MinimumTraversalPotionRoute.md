@@ -1,5 +1,5 @@
 ---
-title: 最少回数で木全体を踏破し各回限定の薬を最多回収する
+title: 木の最少辺通過回数の全域巡回で回収可能な最大報酬
 documentation_of: ../../daily/algorithm/MinimumTraversalPotionRoute.hpp
 ---
 

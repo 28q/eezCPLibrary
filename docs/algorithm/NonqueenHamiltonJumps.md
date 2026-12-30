@@ -1,5 +1,5 @@
 ---
-title: 同じ行・列・対角線を避けるジャンプで全マスを一度ずつ巡る
+title: 同行・同列・同対角線を避ける完全格子のハミルトン路
 documentation_of: ../../daily/algorithm/NonqueenHamiltonJumps.hpp
 ---
 

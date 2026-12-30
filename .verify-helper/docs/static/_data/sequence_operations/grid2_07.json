@@ -2,7 +2,7 @@
   {
     "id": "vacant-rectangle-size-inventory",
     "family": "grid",
-    "title": "全サイズの長方形スタンプを空きマスに置く方法数",
+    "title": "障害物を含まない全高さ・幅の軸平行長方形の個数",
     "problem": "空き・障害物の盤面に対し、すべての高さと幅の組について、障害物に重ならずに長方形を置ける左上隅の個数をまとめて求める。",
     "result": "高さ i+1、幅 j+1 ごとの配置数を持つ二次元配列。",
     "path": "daily/algorithm/VacantRectangleSizeInventory.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "fence-clear-rectangle",
     "family": "grid",
-    "title": "内部に障害物を許す長方形の柵を最大面積で置く",
+    "title": "外周が全て空きセルとなる最大面積長方形",
     "problem": "障害物のある盤面に、外周の全セルが空いている軸平行長方形を置く。内部には障害物があってもよいとき、最大面積と一つの配置を求める。",
     "result": "最大セル数と両端の角。空きがなければ空。",
     "path": "daily/algorithm/FenceClearRectangle.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "blocked-room-lamp-sight",
     "family": "grid",
-    "title": "障害物で遮られる四方向灯の照明域と追加灯の最適位置",
+    "title": "障害物付き四方向可視領域と追加一始点の最大増分",
     "problem": "壁と床、設置済みの灯りを与える。各灯りは壁まで四方向を照らす。現在の照明域を求め、さらに空いている床に1灯を追加して新しく照らせる最大セル数とその位置を求める。",
     "result": "現時点の照明盤と、追加1灯による最大増分・設置例。",
     "path": "daily/algorithm/BlockedRoomLampSight.hpp",
@@ -82,7 +82,7 @@
   {
     "id": "thawing-swan-meeting",
     "family": "grid",
-    "title": "氷が毎日岸から融ける湖で二羽の白鳥が出会う最初の日",
+    "title": "四近傍の空領域の反復拡張で指定二セルが連結する最早時刻",
     "problem": "水または氷のセルからなる長方形がある。水に四近傍で接する氷は1日で一斉に水になる。2羽の白鳥が水だけを歩いて出会える最初の日を求める。",
     "result": "最初に同じ水域へ入れる日。最初から同じなら0。",
     "path": "daily/algorithm/ThawingSwanMeeting.hpp",
@@ -95,7 +95,7 @@
   {
     "id": "air-purifier-dust-steps",
     "family": "grid",
-    "title": "微塵を同時拡散し上下二つの循環路で取り除く",
+    "title": "格子上の同時近傍拡散と二閉路のシフト操作",
     "problem": "空気清浄機が左端の連続二段にある。毎秒、各室の微塵の5分の1を通行可能な四近傍の各室へ同時に移し、次いで上室では反時計回り・下室では時計回りの外周循環で微塵を除去する。指定手数後の水準を求める。",
     "result": "各室の微塵量。吸入口セルは0。",
     "path": "daily/algorithm/AirPurifierDustSteps.hpp",
@@ -108,7 +108,7 @@
   {
     "id": "ladder-identity-repairs",
     "family": "grid",
-    "title": "あみだくじに横棒を高々3本足して恒等にする",
+    "title": "隣接交換を高々3個追加して順列を恒等にする構成",
     "problem": "複数の縦線と段ごとの横棒の配置に対し、横棒を高々3本追加し、すべての縦線が最上段から同じ番号の最下段へ着くようにする。可能なら最少の追加と位置を求める。",
     "result": "追加する (段,左縦線) の最短列、または不可能。",
     "path": "daily/algorithm/LadderIdentityRepairs.hpp",
@@ -121,7 +121,7 @@
   {
     "id": "rotating-disc-erasure",
     "family": "grid",
-    "title": "円盤を回して隣接等値を消し、消えないとき平均へ近付ける",
+    "title": "行の循環シフト・隣接等値削除・平均への単位更新",
     "problem": "同じ数の目盛を持つ同心円盤に正整数を書き込む。指定番号の倍数の円盤を回し、円周または半径方向に等しい数で隣接する全セルを同時に消す。対象なしなら残った各値を全体平均に向けて1変化させる。全指示後の状態を求める。",
     "result": "0を消失セルとする最終行列。",
     "path": "daily/algorithm/RotatingDiscErasure.hpp",

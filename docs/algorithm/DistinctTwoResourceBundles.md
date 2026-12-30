@@ -1,5 +1,5 @@
 ---
-title: 二色の品を使い切って、色ごとの個数の組がすべて異なる非空束を最大数作る
+title: 互いに異なる二成分の非零ベクトルへの総量最大個数分割
 documentation_of: ../../daily/algorithm/DistinctTwoResourceBundles.hpp
 ---
 

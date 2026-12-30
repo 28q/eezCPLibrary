@@ -1,5 +1,5 @@
 ---
-title: 同時に落下する横棒の停止行
+title: 互いに重ならない水平区間の垂直移動後の停止座標
 documentation_of: ../../daily/algorithm/FallingHorizontalBars.hpp
 ---
 

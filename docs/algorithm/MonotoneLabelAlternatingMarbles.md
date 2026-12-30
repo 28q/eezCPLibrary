@@ -1,5 +1,5 @@
 ---
-title: 辺ラベルを下げない二駒交互移動の勝敗表
+title: 辺ラベル非減少制約付き二駒交互移動ゲームの勝敗表
 documentation_of: ../../daily/algorithm/MonotoneLabelAlternatingMarbles.hpp
 ---
 

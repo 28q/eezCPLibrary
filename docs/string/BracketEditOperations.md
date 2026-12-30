@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/BracketEditOperations.hpp
 
 <a id="nullable-star-bracket-expansion"></a>
 
-## 星印を空・開き・閉じ括弧にする
+## * を空・(・) に置換する正則括弧列補完
 
 丸括弧と星印の列を、星印を空文字または括弧 1 文字にして正しい括弧列にする。
 
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/BracketEditOperations.hpp
 
 <a id="consecutive-closing-group-insertions"></a>
 
-## 閉じ括弧が K 個連続する入れ子へ補完する
+## 各開き括弧に連続 K 個の閉じ括弧が対応する最小挿入数
 
 各開き括弧に対し、閉じ側が連続した $K$ 個の `)` である正しい入れ子にする。入力に足す括弧数を最小化する。
 

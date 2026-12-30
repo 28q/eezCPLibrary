@@ -1,5 +1,5 @@
 ---
-title: 加速・反転コマンドで目的座標へ到達する
+title: 位置に速度加算し速度を倍増・単位速度へ反転する最短命令列
 documentation_of: ../../daily/algorithm/RaceCarCommands.hpp
 ---
 

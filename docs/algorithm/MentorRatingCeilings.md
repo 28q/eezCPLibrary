@@ -1,5 +1,5 @@
 ---
-title: 本人を除いて評価の倍率条件を満たす指導者の最高評価を全員分求める
+title: 各要素に対する K 倍以下の他要素の最大値
 documentation_of: ../../daily/algorithm/MentorRatingCeilings.hpp
 ---
 

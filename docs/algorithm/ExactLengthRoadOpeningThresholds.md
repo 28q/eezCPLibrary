@@ -1,11 +1,11 @@
 ---
-title: 指定歩数で到達可能になる最初の道路追加時刻
+title: 有向辺追加列でちょうど K 歩で到達可能となる最早時刻
 documentation_of: ../../daily/algorithm/ExactLengthRoadOpeningThresholds.hpp
 ---
 
 ## 問題
 
-有向辺を順に追加する。ちょうど指定歩数で始点から各地点へ到達できる最初の追加時刻を求める。
+有向辺を順に追加する。ちょうど指定歩数で始点から各頂点へ到達できる最初の追加時刻を求める。
 
 ## API
 

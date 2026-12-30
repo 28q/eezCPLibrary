@@ -1,5 +1,5 @@
 ---
-title: 左右の足を交互に置く足場盤の最小所要時間を求める
+title: 二種類の点を交互に移す格子最短路
 documentation_of: ../../daily/algorithm/AlternatingFootCliff.hpp
 ---
 

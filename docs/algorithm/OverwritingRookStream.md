@@ -1,5 +1,5 @@
 ---
-title: 同行・同列の駒を追い出すルーク配置列を処理する
+title: 行・列に高々一要素を保つ点挿入・競合点削除の個数管理
 documentation_of: ../../daily/algorithm/OverwritingRookStream.hpp
 ---
 

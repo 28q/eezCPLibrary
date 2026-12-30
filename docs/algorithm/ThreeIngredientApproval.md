@@ -1,5 +1,5 @@
 ---
-title: 三成分の総量を固定し、すべての最低配合量を満たす注文数を最大化する
+title: 三成分の総和制約で成分ごとの下限を満たす点の個数最大化
 documentation_of: ../../daily/algorithm/ThreeIngredientApproval.hpp
 ---
 

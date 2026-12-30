@@ -1,5 +1,5 @@
 ---
-title: 待つと通行時間が短くなる道路の最早到着
+title: 辺移動時間 c+floor(d/(t+1)) の最早到着経路
 documentation_of: ../../daily/algorithm/ReciprocalDelayRoute.hpp
 ---
 

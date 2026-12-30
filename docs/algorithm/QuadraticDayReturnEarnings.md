@@ -1,5 +1,5 @@
 ---
-title: 日数の二乗の旅費を払って出発都市へ戻る最大収益
+title: 閉歩道の頂点利得和から歩数二乗費用を引いた最大値
 documentation_of: ../../daily/algorithm/QuadraticDayReturnEarnings.hpp
 ---
 

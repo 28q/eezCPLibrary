@@ -19,7 +19,7 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 
 <a id="text-greatest-fragment-of-any-k-cut"></a>
 
-## 指定個数への全分割で現れうる最大の1片を選ぶ
+## 指定個数の連続分割で現れうる辞書順最大部分文字列
 
 語と正の個数に対し、非空の連続片へその個数ちょうどに切り分けたとき、いずれかの分割で得られる辞書順最大の片を求める。
 
@@ -29,7 +29,7 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 
 <a id="text-minimum-span-three-ordered-literals"></a>
 
-## 3個のリテラルが順に非重複で現れる最短区間を求める
+## 3パターンが指定順に重ならず現れる最短区間
 
 語と順序付きの3リテラルに対し、それぞれの出現がこの順で重ならず、両方の間隙を任意長としてよいときの最短区間を求める。
 
@@ -49,9 +49,9 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 
 <a id="text-swap-word-initials-to-new-names"></a>
 
-## 二語の頭文字を交換して両方とも未登録になる順序対を数える
+## 先頭文字の交換で両方が辞書外となる文字列の順序対数
 
-相異なる名前の集合に対し、二つの名前の頭文字を交換するとどちらも元集合にない名前になる順序付きの選び方を求める。
+相異なる文字列群から二つの異なる添字を選び、それらの先頭文字を交換する。得られる両方の文字列が元の辞書に含まれない順序対の個数を求める。
 
 - **API:** `count_legal_initial_swap_name_pairs(names)`。各名前は非空で頭文字は英小文字。重複した入力はエラー。
 - **根拠:** 接尾辞ごとに、それを持つ頭文字の集合を集める。二つの頭文字を固定したら両者に共通の接尾辞は使えず、片方にだけある接尾辞同士の選択は独立。積を両順序分足す。
@@ -71,7 +71,7 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 
 英小文字専用のこのAPIに加え、一般のバイト列向けの[別実装と旧API](ForbiddenWordWindowsAndMirrorBatches.hpp.html#text-longest-factor-free-of-a-forbidden-dictionary)も利用できます。
 
-## 禁止辞書のいずれも部分語に含まない最長の連続区間を返す
+## 禁止パターンを部分文字列に含まない最長区間
 
 英小文字列と英小文字の禁止語一覧に対し、禁止語を含まない最長の連続部分文字列を求める。
 
@@ -91,7 +91,7 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 
 <a id="text-complete-windows-with-local-letter-limit"></a>
 
-## 各出現文字が同じ指定回数で近接字の飛び幅も小さい区間を数える
+## 全出現文字の頻度が指定値で隣接文字差に上限のある区間数
 
 英小文字列と正整数に対し、区間内の各文字種がちょうど指定回数現れ、隣接文字の順位差も上限以下である区間数を求める。
 
@@ -101,9 +101,9 @@ documentation_of: ../../daily/string/BoundariesAndLetterWindows.hpp
 
 <a id="text-minimum-width-of-anagram-tiles"></a>
 
-## 等幅に切った全ブロックの文字袋が一致する最小幅を求める
+## 各固定長区間の文字多重集合が一致する最小分割幅
 
-語に対し、同じ長さの連続ブロックに切り分けると全て互いにアナグラムになる最小のブロック幅を求める。
+文字列を同じ長さの非空連続区間に分割する。全区間の文字の多重集合が一致する最小区間長を求める。
 
 - **API:** `shortest_equal_anagram_block_width(s)`。バイト単位。全体を1枚にする幅は非空なら常に有効。
 - **根拠:** 候補は全長の約数だけ。小さい順に先頭ブロックの頻度を他の各ブロックと比較し、一致した最初の幅を返す。

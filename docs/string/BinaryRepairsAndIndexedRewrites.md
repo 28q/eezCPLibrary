@@ -1,5 +1,5 @@
 ---
-title: 局所編集の最短手順・文字の合流・二語からの埋め込み
+title: 二値列の局所編集・隣接削除・二列の部分列配置
 documentation_of: ../../daily/string/BinaryRepairsAndIndexedRewrites.hpp
 ---
 
@@ -17,9 +17,9 @@ documentation_of: ../../daily/string/BinaryRepairsAndIndexedRewrites.hpp
 
 <a id="text-single-bit-raise-adjacent-pair-reset-plan"></a>
 
-## 0の単点昇格と隣接11の同時消去で目標二進列を作る
+## 0→1 の一点置換と隣接11→00 による二値列変換
 
-等長の二進列に対し、0を1にする操作と隣接11を00にする操作によって一方を他方へ変換する最短手順を求める。
+等長の二値列に対し、0→1 の一点置換と隣接11→00 の置換操作によって一方を他方に変換する最短手順を求める。
 
 - **API:** `binary_raise_or_reset_adjacent_ones(s,t)`。Stepのerase_pairが真ならindexとその右を同時に0、偽ならindexを1にする。
 - **根拠:** 消去の回数を $E$、最初と最後の1数の差を $d$（最後から最初を引く）とすると昇格は $d+2E$ 回で、$E$ を最小化すればよい。元1から目標0の各位置を辺で覆う必要がある。連続する必要位置を2個ずつ組み、余りを任意の隣と組むと最少。選択辺の端を昇格して消去し、最後に必要な1を立てる。
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/BinaryRepairsAndIndexedRewrites.hpp
 
 <a id="text-least-subsequence-retaining-each-letter-at-least-once"></a>
 
-## 最後の1個を消せないときの辞書順最小の残り語を求める
+## 各文字を少なくとも1個残す削除による辞書順最小列
 
 英小文字列で、現在2個以上ある文字の好きな1個を消せる。0回以上の削除で得られる辞書順最小の語を求める。
 
@@ -78,7 +78,7 @@ documentation_of: ../../daily/string/BinaryRepairsAndIndexedRewrites.hpp
 
 <a id="text-count-binary-words-glued-from-odd-monochrome-runs"></a>
 
-## 奇数長の単色片から異色境界で合成できる語数を求める
+## 奇数長同値区間の境界を異値にした連結による二値列数
 
 奇数長の単色語を出発点とし、端の文字が異なる2語だけを連結できる。長さ $N$ の異なる完成二進語の個数を求める。
 
@@ -88,7 +88,7 @@ documentation_of: ../../daily/string/BinaryRepairsAndIndexedRewrites.hpp
 
 <a id="text-priority-close-equal-letter-merges"></a>
 
-## 更新後の距離に従い優先順で近い同字を合流させる
+## 現在の添字差が K 以下の同字対の右要素の辞書順選択削除
 
 文字列で現在位置の距離が $K$ 以下の同字対を選び、右側を消す。左端が最小、次に右端が最小の対を毎回使った後の語を求める。
 

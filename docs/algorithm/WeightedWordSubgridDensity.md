@@ -1,5 +1,5 @@
 ---
-title: 盤上の辞書語の総長を半周長で割った密度が最大の矩形
+title: 部分矩形内の指定文字列出現長合計と半周長の比の最大化
 documentation_of: ../../daily/algorithm/WeightedWordSubgridDensity.hpp
 ---
 

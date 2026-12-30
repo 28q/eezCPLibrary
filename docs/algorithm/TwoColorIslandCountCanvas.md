@@ -1,5 +1,5 @@
 ---
-title: 二色の島の個数を指定した盤面構成
+title: 二値ごとの四連結成分数を指定した格子構成
 documentation_of: ../../daily/algorithm/TwoColorIslandCountCanvas.hpp
 ---
 

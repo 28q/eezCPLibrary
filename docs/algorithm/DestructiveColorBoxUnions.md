@@ -1,5 +1,5 @@
 ---
-title: 箱の全品を別箱に移して移動先の色数を答える
+title: 多重集合間の破壊的マージと異なる値の個数
 documentation_of: ../../daily/algorithm/DestructiveColorBoxUnions.hpp
 ---
 

@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/OutdegreeParityOrientation.hpp
 
 ## 問題例
 
-道路の一部を既存の一方通行のまま残して、各交差点から出る道路の本数を指定された偶数・奇数にする。
+一部の辺の向きが固定された無向グラフに対し、全頂点の出次数の偶奇を指定通りにする向き付けを求める。
 
 ## API
 

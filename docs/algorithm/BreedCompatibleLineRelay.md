@@ -1,5 +1,5 @@
 ---
-title: 種類ごとの伝達制限の下で一列の受取人へ最少時間で伝言する
+title: 頂点ラベル間の許可行列付き一次元距離グラフの最短路
 documentation_of: ../../daily/algorithm/BreedCompatibleLineRelay.hpp
 ---
 

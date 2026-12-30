@@ -1,5 +1,5 @@
 ---
-title: 傷セルだけを重なり可の正方形で覆う最少枚数と配置を求める
+title: 二値1セルのみを覆う重複可正方形の最少個数
 documentation_of: ../../daily/algorithm/OverlappingSquareCarpets.hpp
 ---
 

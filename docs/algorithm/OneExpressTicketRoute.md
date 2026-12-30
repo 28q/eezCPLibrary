@@ -1,5 +1,5 @@
 ---
-title: 普通路線と一回限りの特急券で最短行程を復元
+title: 追加辺群から高々一辺を利用する最短路
 documentation_of: ../../daily/algorithm/OneExpressTicketRoute.hpp
 ---
 

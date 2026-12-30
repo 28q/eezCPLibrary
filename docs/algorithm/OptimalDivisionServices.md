@@ -1,5 +1,5 @@
 ---
-title: 決まった数で割る方法とダイスで割る方法から期待支払額を最小にする
+title: 定数除算または一様確率除算で 0 に至る最小期待費用
 documentation_of: ../../daily/algorithm/OptimalDivisionServices.hpp
 ---
 

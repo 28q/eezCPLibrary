@@ -1,5 +1,5 @@
 ---
-title: 同じ操縦列を繰り返すロボットの全訪問範囲
+title: 同一の平面移動・旋回命令列の無限反復軌跡の有界性・外接矩形
 documentation_of: ../../daily/algorithm/RepeatingRobotFootprint.hpp
 ---
 

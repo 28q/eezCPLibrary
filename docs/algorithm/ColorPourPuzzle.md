@@ -1,5 +1,5 @@
 ---
-title: 色層の注ぎ替えで指定配置を作る
+title: 容量付きスタックの同値接尾辞移送による最短配置変換
 documentation_of: ../../daily/algorithm/ColorPourPuzzle.hpp
 ---
 

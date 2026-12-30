@@ -1,5 +1,5 @@
 ---
-title: 部分木ごとの単価で二色積荷を目標配置へ並べ替える
+title: 部分木別費用付き二値ラベル交換の木上最小費用
 documentation_of: ../../daily/algorithm/BinaryCargoSubtreeReshuffleCost.hpp
 ---
 

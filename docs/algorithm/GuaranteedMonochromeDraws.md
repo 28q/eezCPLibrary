@@ -1,5 +1,5 @@
 ---
-title: 見ずに引いて同色 H 個の組を K 組保証する
+title: 未知の選択順で同ラベル H 個の組を K 組保証する抽出数
 documentation_of: ../../daily/algorithm/GuaranteedMonochromeDraws.hpp
 ---
 

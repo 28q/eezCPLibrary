@@ -1,5 +1,5 @@
 ---
-title: 二駅先への直通を加えた全駅対距離の和
+title: 木の距離2の全頂点対に辺を追加した全頂点対距離和
 documentation_of: ../../daily/algorithm/TwoHopSubwayDistanceTotal.hpp
 ---
 

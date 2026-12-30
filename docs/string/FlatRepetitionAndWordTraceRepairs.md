@@ -1,5 +1,5 @@
 ---
-title: 平坦な反復符号・隣接ペア削除と桁表記
+title: 反復符号・隣接ペア削除・数値表記
 documentation_of: ../../daily/string/FlatRepetitionAndWordTraceRepairs.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/FlatRepetitionAndWordTraceRepairs.hpp
 
 <a id="text-shortest-flat-decimal-count-and-repeat-block-code"></a>
 
-## 回数と生の語片を並べる平坦な最短符号を求める
+## 反復回数と文字列の連結による平坦な最短符号
 
 各語片を十進の繰り返し回数と文字列で記録する。各記録を展開して元の語に一致する表現の最小長と分割を求める。
 
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/FlatRepetitionAndWordTraceRepairs.hpp
 
 <a id="text-stable-sort-fixed-width-words-under-alternating-collation"></a>
 
-## 桁ごとに昇順・降順が交替する辞書順で等長語を並べる
+## 添字偶奇で昇順・降順を交替させた等長文字列の整列
 
 同じ長さの語を並べ替える。最初に異なる桁が0始まり偶数ならバイト昇順、奇数なら降順とし、完全に等しい語は入力順を保つ。
 
@@ -97,7 +97,7 @@ aから順に互いに異なる英字を一つずつ、左端か右端に追加�
 
 <a id="text-minimum-flips-for-each-exact-overlapping-pattern-count"></a>
 
-## 二進の指定語の出現回数ごとに最小反転数を求める
+## 指定二値パターンの出現数ごとの最小ビット反転回数
 
 二進列の各ビットを反転できる。指定した非空の二進語の連続出現がちょうどK個になる最少反転数を、可能な全てのKで求める。
 

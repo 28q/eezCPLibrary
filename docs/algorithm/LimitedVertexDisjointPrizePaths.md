@@ -1,5 +1,5 @@
 ---
-title: 重複しない高々 K 本の木上行程で回収する駅価値
+title: 互いに素な高々 K 木パスの最大重み和
 documentation_of: ../../daily/algorithm/LimitedVertexDisjointPrizePaths.hpp
 ---
 

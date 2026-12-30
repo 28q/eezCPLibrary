@@ -1,5 +1,5 @@
 ---
-title: 同じ高さの極大区間を一段ずつ持ち上げる
+title: 極大同値区間への単位加算による列変換
 documentation_of: ../../daily/algorithm/PlateauUnitGrowth.hpp
 ---
 
