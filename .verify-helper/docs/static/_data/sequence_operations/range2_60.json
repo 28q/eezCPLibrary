@@ -86,7 +86,7 @@
     "id": "fatigue-limited-parallel-work",
     "family": "range",
     "title": "担当 i に k 項を割り振る費用 t[i]k(k+1)/2 の最大値最小化",
-    "problem": "整数 H と係数 t[i] が与えられる。非負整数 k[i] に対し Σk[i]=H、費用 t[i]k[i](k[i]+1)/2 の最大値を最小化する。",
+    "problem": "整数 H と係数 t[i] が与えられる。非負整数 k[i] に対し Σk[i]=H、費用 `t[i]k[i](k[i]+1)/2` の最大値を最小化する。",
     "result": "time と総和が H の非負整数列 units を返す。",
     "path": "daily/algorithm/FatigueLimitedParallelWork.hpp",
     "aliases": [

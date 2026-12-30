@@ -41,6 +41,8 @@ for path in sorted(manifests.glob("*.json")):
         assert isinstance(op["aliases"], list) and op["aliases"] and all(isinstance(x, str) and x.strip() for x in op["aliases"]), op["id"]
         for field in ("problem", "result"):
             prose = re.sub(r"`[^`]+`", "", op[field])
+            # A subscript followed by parentheses becomes an unintended Markdown link.
+            assert not re.search(r"\]\s*\(", prose), ("unexpected Markdown link; use inline code for formulas", op["id"], field)
             assert prose.count("$") % 2 == 0, ("unclosed math", op["id"], field)
             prose = re.sub(r"\$[^$]+\$", "", prose)
             assert not re.search(r"\\[A-Za-z]+", prose), ("TeX outside math", op["id"], field)
