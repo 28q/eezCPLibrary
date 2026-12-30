@@ -1,5 +1,5 @@
 ---
-title: 果実を籠に分け、大きい半分を譲った後の収穫を最大にする
+title: 整数を分割して下位半数の和を最大化（異なる元要素は混合不可）
 documentation_of: ../../daily/algorithm/CededBerryBaskets.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 全駅を本部から二辺以内にする最少追加路線
+title: 根からの全頂点距離を2以下にする最少辺追加
 documentation_of: ../../daily/algorithm/TwoHopRootShortcutCoverage.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 各店で買えるだけ買う人の総購入数を、二店以内の価格設定で指定する
+title: 二つ以下の固定単価を選び貪欲購入の総数を指定値にする構成
 documentation_of: ../../daily/algorithm/GreedyJewelStallPrices.hpp
 ---
 

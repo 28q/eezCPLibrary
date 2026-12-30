@@ -1,5 +1,5 @@
 ---
-title: 長い巡回路または互いに直結しない駅の集合を構成
+title: √N 個以上の独立集合または長さ√N以上の単純閉路構成
 documentation_of: ../../daily/algorithm/LongCycleOrIndependentStations.hpp
 ---
 

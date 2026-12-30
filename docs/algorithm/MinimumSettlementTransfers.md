@@ -1,5 +1,5 @@
 ---
-title: 任意額を移して最少回数で残高を精算する
+title: 任意二要素間の移送による全残高零化の最少操作数
 documentation_of: ../../daily/algorithm/MinimumSettlementTransfers.hpp
 ---
 

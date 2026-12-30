@@ -1,5 +1,5 @@
 ---
-title: 種類ごとに在庫と生育日数がある種を植えて収益を最大化する
+title: 数量上限・締切付き単位タスクの最大利益スケジューリング
 documentation_of: ../../daily/algorithm/BulkDeadlineSeedPlanting.hpp
 ---
 

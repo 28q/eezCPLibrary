@@ -1,5 +1,5 @@
 ---
-title: 開始時刻が異なる同周期の点灯器すべてがオンになる最初の区間を求める
+title: 開始時刻の異なる周期 2K の半周期区間の共通最早時刻
 documentation_of: ../../daily/algorithm/SynchronizedHalfPeriod.hpp
 ---
 

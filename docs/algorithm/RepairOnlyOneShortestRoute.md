@@ -1,5 +1,5 @@
 ---
-title: 最短経路だけを開通させるための最少の開閉切替を構成する
+title: 辺の0/1状態を最少変更して一つの最短路の辺だけを1にする
 documentation_of: ../../daily/algorithm/RepairOnlyOneShortestRoute.hpp
 ---
 

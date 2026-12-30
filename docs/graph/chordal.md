@@ -1,5 +1,5 @@
 ---
-title: 弦グラフの認識・彩色・重み付き独立集合
+title: 弦グラフの判定・彩色・最大クリーク・最大重み独立集合
 documentation_of: ../../fast/graph/Chordal.hpp
 ---
 

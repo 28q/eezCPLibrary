@@ -1,5 +1,5 @@
 ---
-title: ラベル重複を起こさない原点中心の正方形に入る点を最大化する
+title: 原点中心の正方形内でラベルが重複しない最大点数
 documentation_of: ../../daily/algorithm/UniqueLabelSquareRadius.hpp
 ---
 

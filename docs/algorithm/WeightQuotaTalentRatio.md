@@ -1,5 +1,5 @@
 ---
-title: 最低総重量を満たしながら単位重量あたりの能力を最大化する
+title: 重量下限を満たす部分集合の価値重量比最大化
 documentation_of: ../../daily/algorithm/WeightQuotaTalentRatio.hpp
 ---
 

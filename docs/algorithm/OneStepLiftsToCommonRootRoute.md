@@ -1,5 +1,5 @@
 ---
-title: 各駅を一段まで上げて一本の首都行き路線にそろえる
+title: 各頂点を親へ高々一回移しすべてを根からの一パスに載せる判定
 documentation_of: ../../daily/algorithm/OneStepLiftsToCommonRootRoute.hpp
 ---
 

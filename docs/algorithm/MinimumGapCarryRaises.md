@@ -1,5 +1,5 @@
 ---
-title: 一点加算を右へ必要なだけ伝播し区間和を答える
+title: 隣接差の下限を維持する一点加算と区間和
 documentation_of: ../../daily/algorithm/MinimumGapCarryRaises.hpp
 ---
 

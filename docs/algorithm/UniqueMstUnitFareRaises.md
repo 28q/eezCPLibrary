@@ -1,5 +1,5 @@
 ---
-title: 最小全域木の重みを保つ一意化値上げ
+title: 最小全域木の総重みを変えない一意化のための最少辺重み増加
 documentation_of: ../../daily/algorithm/UniqueMstUnitFareRaises.hpp
 ---
 

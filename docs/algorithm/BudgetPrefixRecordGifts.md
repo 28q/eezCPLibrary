@@ -1,5 +1,5 @@
 ---
-title: 配布予算と個別上限を守り、各時点の最高配布数の総和を最大化する
+title: 個別上限・総和上限付きの全接頭辞最大値の総和最大化
 documentation_of: ../../daily/algorithm/BudgetPrefixRecordGifts.hpp
 ---
 

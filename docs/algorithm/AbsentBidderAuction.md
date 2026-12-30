@@ -1,5 +1,5 @@
 ---
-title: 一部の入札者を一時的に除いた競売で、落札者と実際の落札額を求める
+title: 除外要素集合付きの最上位・次点に基づく競売額クエリ
 documentation_of: ../../daily/algorithm/AbsentBidderAuction.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 容量制限のある 2 人乗りボートに詰める
+title: 各組サイズ2以下・和の上限付きの最少組数
 documentation_of: ../../daily/algorithm/TwoSeatPacking.hpp
 ---
 

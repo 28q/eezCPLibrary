@@ -1,5 +1,5 @@
 ---
-title: 木の下り一方通行に祖先への帰還路を追加して最小到達番号を得る
+title: 祖先への逆辺追加を伴う根付き有向木の最小到達頂点番号
 documentation_of: ../../daily/algorithm/AncestorReturnPasses.hpp
 ---
 

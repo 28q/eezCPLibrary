@@ -1,5 +1,5 @@
 ---
-title: 要求ごとに収容可能な最も左の場所を選び残量を更新する
+title: A[i]≥x を満たす最左添字への減算 x
 documentation_of: ../../daily/algorithm/LeftmostCapacityAllocation.hpp
 ---
 

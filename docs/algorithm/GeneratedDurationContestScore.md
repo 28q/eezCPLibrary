@@ -1,5 +1,5 @@
 ---
-title: 漸化式で生成する大量の問題から、制限時間内の最多正解数と最小ペナルティを求める
+title: 漸化式で生成した処理時間列の最大処理件数と最小完了時刻総和
 documentation_of: ../../daily/algorithm/GeneratedDurationContestScore.hpp
 ---
 

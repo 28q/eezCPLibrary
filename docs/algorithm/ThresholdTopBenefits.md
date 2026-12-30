@@ -1,5 +1,5 @@
 ---
-title: 条件値が厳密に小さい品から上位の利得を選ぶ
+title: 各要素より条件値が小さい候補から高々 K 個の最大利得和
 documentation_of: ../../daily/algorithm/ThresholdTopBenefits.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 語の在庫・辞書接頭辞・照合の編集
+title: 文字頻度・辞書接頭辞・文字列照合
 documentation_of: ../../daily/string/WordSupplyAndMatching.hpp
 ---
 
@@ -7,9 +7,9 @@ documentation_of: ../../daily/string/WordSupplyAndMatching.hpp
 
 <a id="text-terminator-suffix-reference"></a>
 
-## 共通接尾辞を共有する最短の参照テープ
+## 接尾辞共有による区切り文字付き辞書文字列の最小格納長
 
-語の列と終端文字に対し、各語を指定位置から次の終端文字まで読む形式で格納する最短テープと開始位置を求める。
+文字列群と終端文字が与えられる。連結列の指定位置から次の終端文字まで読むと各入力文字列を復元できるようにする。最短連結列と各開始位置を求める。
 
 - **API:** `minimum_suffix_word_tape(words,delim='#')`。終端文字を語に含めない。重複・空語可。
 - **根拠:** 他の語の接尾辞でない各極大語は別々の終端を必要とし、各極大語と終端を1回ずつ書けば全語を収容できる。逆向き辞書順で走査すれば、接尾辞となる語には直前の語の開始点からのずれを割り当てられる。
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/WordSupplyAndMatching.hpp
 
 <a id="text-ordered-palindrome-word-pairs"></a>
 
-## 順に連結して回文になる相異なる二添字を列挙
+## 文字列を順に連結すると回文となる相異なる添字対の列挙
 
 語列に対し、指定順に連結すると回文になる相異なる添字の順序対を全て求める。
 
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/WordSupplyAndMatching.hpp
 
 <a id="text-all-prefixes-in-dictionary"></a>
 
-## 一字ずつ完成語を経由できる最長辞書語
+## すべての非空接頭辞が辞書にある最長文字列
 
 辞書に対し、空語から1文字ずつ末尾に付け、各段階で辞書に含まれる語だけを経由して作れる最長の非空語を求める。
 
@@ -47,9 +47,9 @@ documentation_of: ../../daily/string/WordSupplyAndMatching.hpp
 
 <a id="text-run-limited-greatest-subbag"></a>
 
-## 同字ランの上限を守り在庫から最大の語を作る
+## 各文字の個数上限と同字連続長上限付き辞書順最大文字列
 
-文字の在庫と同字の連続長上限に対し、一部を捨ててもよいとして構成可能な辞書順最大語を求める。
+各文字の使用可能個数と同じ文字の連続長上限が与えられる。上限を満たす文字列の辞書順最大値を求める（余る文字は使わなくてよい）。
 
 - **API:** `lexicographic_run_limited_supply(s,k)`。$k=0$ は空語。在庫を使い切る必要はない。
 - **根拠:** 現時点で使える最大文字を上限まで置く。まだ同じ文字が残れば、一つ下の使用可能な最大文字を1つだけ挟めば最大文字を再開できる。区切りがなければ終了してよい。
@@ -67,9 +67,9 @@ documentation_of: ../../daily/string/WordSupplyAndMatching.hpp
 
 <a id="text-flexible-source-match-intervals"></a>
 
-## 自由に合わせる文字種を選び一致区間数を最大化
+## 高々 K 文字種の自由置換による一致連続区間数の最大化
 
-等長2文字列と種類数上限に対し、元の語の高々指定種類の文字を出現ごとに自由に変更して、一致する連続区間の個数を最大化する。
+等長二文字列と整数 K に対し、元列の高々 K 種類の文字を選び、それらの各出現を独立に置換できる。置換後に対応するすべての位置が一致する連続区間数を最大化する。
 
 - **API:** `maximize_flexible_match_intervals(a,b,k,symbol_cap=20)`。不一致位置の文字種数 $V$ が予算内なら全て採用。超えるときは $V\le\min(31,\mathrm{symbol\_cap})$ が必要。長さは32ビット以内。
 - **根拠:** 選んだ文字種では全て目標文字に合わせるのが最適で、元々一致するか選択された位置の連続長を足し込めば一致区間数になる。不一致に使われる文字種だけを部分集合列挙する。
@@ -97,9 +97,9 @@ documentation_of: ../../daily/string/WordSupplyAndMatching.hpp
 
 <a id="text-expiring-position-equality"></a>
 
-## 一時非表示と交換を挟んで二語の一致を照会
+## 期限付き比較位置除外・文字交換・二文字列一致クエリ
 
-等長2語に対し、指定期限まで両語の同じ位置を比較から外す操作・任意2セルの交換・非表示位置を除く一致照会を時刻順に処理する。
+等長の二文字列を保持する。指定位置を期限付きで両列の比較から除く操作、任意の二セルを交換する操作、除外位置を無視した二列一致照会を時刻順に処理する。
 
 - **API:** `TimedBlockedWordComparison(a,b); block(t,p,duration); exchange(t,row1,p,row2,q); equal(t)`。行番号は0/1、時刻非減少、非表示は半開区間。重複指定では期限の長い方を残す。
 - **根拠:** 表示中の不一致数を持つ。交換は関係する高々2位置の寄与だけを更新する。最小ヒープから期限切れを復帰させ、古い期限のイベントは現期限との照合で無視する。

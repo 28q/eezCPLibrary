@@ -1,5 +1,5 @@
 ---
-title: 同時に開いた周期窓口で指定番の客が呼ばれる時刻と担当を求める
+title: 複数周期列のマージにおける第 K イベントの時刻と列番号
 documentation_of: ../../daily/algorithm/NthPeriodicServiceStart.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 全都市で満タンに戻せる道路網での最少給油回数
+title: 指定距離以内の歩道を一遷移とするグラフ最短遷移数
 documentation_of: ../../daily/algorithm/FullTankRefuelHops.hpp
 ---
 

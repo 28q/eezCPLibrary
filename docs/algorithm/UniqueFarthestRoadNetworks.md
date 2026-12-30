@@ -1,5 +1,5 @@
 ---
-title: 特定駅だけが最遠になるラベル付き道路網の個数
+title: 指定頂点が唯一の最遠点となる連結無向グラフ数
 documentation_of: ../../daily/algorithm/UniqueFarthestRoadNetworks.hpp
 ---
 

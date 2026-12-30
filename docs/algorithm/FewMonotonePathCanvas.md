@@ -1,5 +1,5 @@
 ---
-title: 単調路がちょうど指定本数になる障害物盤を構成する
+title: 右下単調路数が指定された二値障害物盤の構成
 documentation_of: ../../daily/algorithm/FewMonotonePathCanvas.hpp
 ---
 

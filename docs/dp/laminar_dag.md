@@ -1,5 +1,5 @@
 ---
-title: ラミナー区間の動的 DAG 最短・最長路
+title: ラミナー区間制約付き動的 DAG の最短路・最長路
 documentation_of: ../../fast/dp/LaminarDAG.hpp
 ---
 

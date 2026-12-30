@@ -1,5 +1,5 @@
 ---
-title: 標本化・局所移動と部分語の集計
+title: 等差添字列・部分列・部分文字列の局所操作
 documentation_of: ../../daily/string/WordSamplingAndLocalMoves.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/WordSamplingAndLocalMoves.hpp
 
 <a id="text-normalize-leftmost-wa-to-ac"></a>
 
-## 左端のWAをACにする規則で語を正規化する
+## 最左 WA→AC の反復適用後の文字列
 
 語と相異なる三文字に対し、先頭二文字の組を見つけるたび左端から後ろ二文字の組へ置き換えた最終語を求める。
 
@@ -87,7 +87,7 @@ documentation_of: ../../daily/string/WordSamplingAndLocalMoves.hpp
 
 <a id="text-shortest-word-with-two-strided-readings"></a>
 
-## 二つの等間隔な読み方をもつ最短の語長を求める
+## 二つの等差添字列を部分列に持つ最小文字列長
 
 二つの非空語に対し、一つの語から同じ先頭を起点にそれぞれ異なる等間隔でサンプリングして両方を得られるとき、その最短の全長を求める。
 

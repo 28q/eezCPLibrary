@@ -1,5 +1,5 @@
 ---
-title: 氷が毎日岸から融ける湖で二羽の白鳥が出会う最初の日
+title: 四近傍の空領域の反復拡張で指定二セルが連結する最早時刻
 documentation_of: ../../daily/algorithm/ThawingSwanMeeting.hpp
 ---
 

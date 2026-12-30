@@ -1,5 +1,5 @@
 ---
-title: 2 つの非空袋に分けて平均を等しくする
+title: 等平均の二非空部分集合への分割判定
 documentation_of: ../../daily/algorithm/EqualAverageBipartition.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 引いた色を一個ずつ補充し、どれかが上限になるまでの期待回数を求める
+title: 現在頻度に比例した一成分加算の閾値到達期待回数
 documentation_of: ../../daily/algorithm/ProportionalUrnRace.hpp
 ---
 

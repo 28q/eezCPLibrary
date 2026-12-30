@@ -1,5 +1,5 @@
 ---
-title: 全ウェイポイントを往来できる最小の高低差制限
+title: 指定頂点集合を連結する隣接絶対差の最小閾値
 documentation_of: ../../daily/algorithm/SkiWaypointThreshold.hpp
 ---
 

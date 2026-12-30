@@ -1,5 +1,5 @@
 ---
-title: 二つの味の累計が上限を初めて超えるまで、何皿食べるかの最小値と最大値を求める
+title: 二次元非負ベクトル累積和が成分上限を初めて超える順列位置の最小・最大
 documentation_of: ../../daily/algorithm/TwoTasteMealStopping.hpp
 ---
 

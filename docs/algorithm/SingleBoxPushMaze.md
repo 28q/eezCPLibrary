@@ -1,5 +1,5 @@
 ---
-title: 箱一個の倉庫番を最少押しで解く
+title: 移動主体による一点の押し操作の最少回数（倉庫番）
 documentation_of: ../../daily/algorithm/SingleBoxPushMaze.hpp
 ---
 

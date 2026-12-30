@@ -15,8 +15,8 @@
   {
     "id": "charged-neighbor-painting-seeds",
     "family": "range",
-    "title": "隣を塗れる回数が点別に違う列の最少種点を復元する",
-    "problem": "初めすべて白の列で、一点を有料で赤くするか、赤い点の残回数を一消費し白い隣点を赤くできる。全赤にする最少の有料点と無料操作の順を求める。",
+    "title": "点ごとの隣接有効化回数上限付きで全点を有効化する最小初期点",
+    "problem": "初め全点が無効な列で、一点を有料で有効にするか、有効点の残回数を1消費して隣接無効点を有効にする。全点を有効にする最少初期点と操作順を求める。",
     "result": "有料の種点と、そこから実行できる順に並んだ (塗り元,塗り先) の列。",
     "path": "daily/algorithm/ChargedNeighborPainting.hpp",
     "aliases": [
@@ -67,8 +67,8 @@
   {
     "id": "declining-marginal-track-rewards",
     "family": "range",
-    "title": "得点が一歩ずつ下がる練習の最適終了区間を引く",
-    "problem": "各トラックは正の区画数を持つ。指定トラックから連続して一つ以上を最後まで走り、最初の区画で $U$ 点、以後は前区画より一点ずつ少なく得る。最適な終了位置を求める。",
+    "title": "接頭累積長に対する等差数列報酬を最大化する区間右端",
+    "problem": "正整数列 A と開始添字 l、整数 U が与えられる。l≤r を満たす右端 r を選び、区間 [l,r] の総和 S に対する等差数列 U+(U−1)+…+(U−S+1) を最大化する右端を求める。",
     "result": "最適な0始まりの最終トラックと通過区画数。同点なら最左。",
     "path": "daily/algorithm/DecliningTrackRewardIndex.hpp",
     "aliases": [

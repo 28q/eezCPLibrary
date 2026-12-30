@@ -1,5 +1,5 @@
 ---
-title: 内部に障害物を許す長方形の柵を最大面積で置く
+title: 外周が全て空きセルとなる最大面積長方形
 documentation_of: ../../daily/algorithm/FenceClearRectangle.hpp
 ---
 

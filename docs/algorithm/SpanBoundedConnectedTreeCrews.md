@@ -1,5 +1,5 @@
 ---
-title: 標高差を制限した連結担当区域の数
+title: 頂点重みの最大値と最小値の差が D 以下の木の連結部分集合数
 documentation_of: ../../daily/algorithm/SpanBoundedConnectedTreeCrews.hpp
 ---
 

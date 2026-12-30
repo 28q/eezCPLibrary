@@ -1,5 +1,5 @@
 ---
-title: 環状線一本を持つ道路網の単純旅程総数
+title: 単一閉路グラフにおける単純路数
 documentation_of: ../../daily/algorithm/OneCycleNetworkSimpleItineraries.hpp
 ---
 

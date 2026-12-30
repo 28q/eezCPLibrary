@@ -1,5 +1,5 @@
 ---
-title: 色付き立方体の指示された面だけを順に回転する
+title: 3 次元立方体の各面の指定回転列の反映
 documentation_of: ../../daily/algorithm/FaceTurnCube.hpp
 ---
 

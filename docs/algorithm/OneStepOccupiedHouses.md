@@ -1,5 +1,5 @@
 ---
-title: 各人を直線上で一歩まで動かして、使う家の数の最小と最大を求める
+title: 整数点の ±1 移動で異なる座標の個数を最小・最大化
 documentation_of: ../../daily/algorithm/OneStepOccupiedHouses.hpp
 ---
 

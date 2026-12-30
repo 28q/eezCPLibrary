@@ -41,8 +41,8 @@
   {
     "id": "neighbor-distinct-face-choices",
     "family": "range",
-    "title": "両面カードの隣同士が異なる向きの数を求める",
-    "problem": "各位置に整数二つを記した両面カードがある。各カードの向きを選び、隣接する表示値がすべて異なるようにする選び方を数える。",
+    "title": "各位置の2候補から選び隣接値が異なる列の個数",
+    "problem": "各位置に整数の候補が二つずつある。位置ごとに片方を選び、すべての隣接項が異なる選び方を数える。二候補が同値でも選択を区別する。",
     "result": "表裏の向きで区別した総数を指定法で返す。",
     "path": "daily/algorithm/NeighborDistinctFaceChoices.hpp",
     "aliases": [
@@ -93,7 +93,7 @@
   {
     "id": "adaptive-attempt-budget",
     "family": "range",
-    "title": "結果を見て次の挑戦を選ぶときの最大期待得点を求める",
+    "title": "成功確率・費用のある再試行で予算内の最大期待得点",
     "problem": "得点・1回の費用・成功率が公開された課題列と予算が与えられる。挑戦結果を見て次の課題を選び、同じ課題の得点は一度だけ受け取るときの最大期待得点を求める。",
     "result": "最適期待値を long double で返す。未成功の課題への再挑戦を許す。",
     "path": "daily/algorithm/AdaptiveAttemptBudget.hpp",

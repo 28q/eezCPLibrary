@@ -1,5 +1,5 @@
 ---
-title: 二分区間を任意色で塗り直す最小費用
+title: 完全二分木の節点区間への一括代入による最小変換費用
 documentation_of: ../../daily/algorithm/DyadicLiteralRepaint.hpp
 ---
 

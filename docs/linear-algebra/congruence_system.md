@@ -1,5 +1,5 @@
 ---
-title: 任意法の連立一次合同式
+title: 合成数を含む任意法の連立一次合同式・解数
 documentation_of: ../../fast/linear-algebra/CongruenceSystem.hpp
 ---
 

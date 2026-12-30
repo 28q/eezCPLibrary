@@ -1,5 +1,5 @@
 ---
-title: 二人に同じ方向を指示して合流させる
+title: 同方向命令に対する二つの格子状態の最短合流命令列
 documentation_of: ../../daily/algorithm/PairedMazeCommands.hpp
 ---
 

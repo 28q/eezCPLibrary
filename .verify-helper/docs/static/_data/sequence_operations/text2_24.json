@@ -2,8 +2,8 @@
   {
     "id": "text-parallel-left-neighbor-copy-journey",
     "family": "text",
-    "title": "左隣の同時コピーで目標にする最少ラウンドと中間語を求める",
-    "problem": "等長の二語に対し、毎ラウンド各位置が自分か左隣の変更前の文字を選ぶとき、一方を他方にする最少ラウンドを求める。",
+    "title": "左隣の直前値の同時コピーによる二列一致の最小操作回数",
+    "problem": "等長の二文字列に対し、各操作で全位置が独立に自分か左隣の操作直前の文字を選ぶ。一方を他方に変換する最小操作回数と中間列を求める。",
     "result": "最少回数と各文字の起点、必要なら全中間語",
     "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
     "anchor": "text-parallel-left-neighbor-copy-journey",
@@ -17,7 +17,7 @@
   {
     "id": "text-minimum-all-nonpalindrome-factor-partition",
     "family": "text",
-    "title": "全文を非回文の連続片だけに切る最少分割を求める",
+    "title": "全区間が非回文となる最小連続分割",
     "problem": "語に対し、全ての片が非回文となる非空連続片への分割のうち最少片数と切れ目を求める。",
     "result": "高々2片の最適区間列、または不可能",
     "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
@@ -32,7 +32,7 @@
   {
     "id": "text-double-one-slide-factor-equivalence",
     "family": "text",
-    "title": "011と110を相互に置き換える二進語の距離と区間到達を求める",
+    "title": "011↔110 の置換による最小変換回数と区間到達判定",
     "problem": "二進語に対し、011と110の相互置換による最少手数を求める。同じ本文の等長二区間については到達可否を繰り返し照会できる。",
     "result": "最少手数または不可、索引版は到達可否",
     "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "text-rotate-to-maximize-linear-run-count",
     "family": "text",
-    "title": "循環の切れ目を選び等文字ランが最多になる開始位置を列挙する",
+    "title": "全巡回シフト後の極大同字連続区間数最大化",
     "problem": "語を自由に循環回転した後の、線形な同一文字ランの最大個数と、それを達成する全ての回転開始位置を求める。",
     "result": "最大ラン数と回転開始添字列",
     "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
@@ -122,7 +122,7 @@
   {
     "id": "text-one-nested-erasure-to-remove-all-bracket-pairs",
     "family": "text",
-    "title": "入れ子型部分列の削除を尽くす最少手順を求める",
+    "title": "開き括弧 k 個の後に閉じ括弧 k 個を選ぶ部分列削除の最小操作回数",
     "problem": "括弧列に対し、開き括弧を $k$ 個選んだ後に閉じ括弧を $k$ 個選んで同時に消す操作を、もう何も消せなくなるまで行う最少手順を求める。",
     "result": "1回で消す元添字列、操作不要なら空",
     "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
@@ -137,7 +137,7 @@
   {
     "id": "text-optional-point-flip-before-run-contraction",
     "family": "text",
-    "title": "端以外の高々1反転とラン縮約で得る異なる二進語を列挙する",
+    "title": "内部ビット高々1回反転後の極大同値区間単位の縮約結果列挙",
     "problem": "二進語の内部位置を高々1つ反転し、各等文字ランを1文字に縮約して得る相異なる語を求める。",
     "result": "異なる縮約長の昇順列、各結果は元の先頭字から始まる交互語",
     "path": "daily/string/OneWayCopyAndRunGrammar.hpp",

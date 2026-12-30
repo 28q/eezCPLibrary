@@ -1,5 +1,5 @@
 ---
-title: 参加・不参加の全員が規模に納得できる人数を列挙する
+title: 閾値によって選択可否が決まる部分集合サイズの列挙
 documentation_of: ../../daily/algorithm/HappyParticipationSizes.hpp
 ---
 

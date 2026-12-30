@@ -1,5 +1,5 @@
 ---
-title: 左旋回・後退する掃除機の停止状態を求める
+title: 未訪問隣接セルへの優先旋回・後退による格子移動の停止状態
 documentation_of: ../../daily/algorithm/LeftTurningFloorCleaner.hpp
 ---
 

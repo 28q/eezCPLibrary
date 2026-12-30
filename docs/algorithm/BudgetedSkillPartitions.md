@@ -1,5 +1,5 @@
 ---
-title: 班ごとの最大値と最小値の差の合計が予算以下になる班分けを数える
+title: グループ内の最大値と最小値の差の総和を制限した分割数
 documentation_of: ../../daily/algorithm/BudgetedSkillPartitions.hpp
 ---
 

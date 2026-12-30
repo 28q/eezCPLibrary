@@ -1,5 +1,5 @@
 ---
-title: 定規に二種類の測れる距離を最少の印で追加する
+title: 指定二距離を実現する整数点の最少追加
 documentation_of: ../../daily/algorithm/CompleteTwoDistanceMarks.hpp
 ---
 

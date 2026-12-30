@@ -1,5 +1,5 @@
 ---
-title: 隣の駒を飛び越えて取り除き指定配置を作る
+title: 二隣接駒の飛越削除による一次元配置変換
 documentation_of: ../../daily/algorithm/LinePegCapture.hpp
 ---
 

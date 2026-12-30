@@ -1,9 +1,9 @@
 ---
-title: 並べ替え後の重み付き移動距離を最大化する
+title: 重み付き添字移動距離 Σw[i]|P[i]−i| の最大化
 documentation_of: ../../daily/algorithm/WeightedOutwardSeatAssignment.hpp
 ---
 
-各人が一列の元の席を持ち、各人に非負重みがある。全員を一席ずつに割り当て、元と新しい席の距離に重みを掛けた総和を最大化する。
+各添字 i に非負重み w[i] が与えられる。添字の順列 P を選び、Σ w[i]|P[i]−i| を最大化する。
 
 ## API
 

@@ -1,5 +1,5 @@
 ---
-title: 周縁だけが通る正方形城壁をまとめて数える
+title: 外周に障害物がない辺長 L 以上の全正方形の個数
 documentation_of: ../../daily/algorithm/SquareRampartInventory.hpp
 ---
 

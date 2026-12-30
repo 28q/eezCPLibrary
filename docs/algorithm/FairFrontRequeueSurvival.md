@@ -1,5 +1,5 @@
 ---
-title: 先頭の公平な離脱・並び直しで最後に残る位置分布
+title: 先頭の一様確率削除・末尾移動で最後に残る初期位置の確率
 documentation_of: ../../daily/algorithm/FairFrontRequeueSurvival.hpp
 ---
 

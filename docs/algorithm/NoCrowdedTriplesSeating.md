@@ -1,5 +1,5 @@
 ---
-title: 縦横の連続3席をすべて埋めない最大着席配置
+title: 縦横の連続3セルを同時選択しない最大点集合
 documentation_of: ../../daily/algorithm/NoCrowdedTriplesSeating.hpp
 ---
 

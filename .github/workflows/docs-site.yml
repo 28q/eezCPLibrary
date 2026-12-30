@@ -42,16 +42,17 @@ jobs:
           python3 .verify-helper/docs/status/build_status.py preview
       - name: Preview every named operation guide even when gh-pages metadata lags
         run: '"$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/tests/sequence-operations/preview_missing.py preview'
-      - name: Add the proposed Markdown to the generated preview
+      - name: Add the proposed Markdown and titles to the generated preview
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          python3 - <<'PY'
+          "$RUNNER_TEMP/eez-badge-test/bin/python" - <<'PY'
           import os
           import posixpath
           import re
           import subprocess
           from pathlib import Path
+          import yaml
 
           def split_markdown(text):
               if not text.startswith("---\n"):
@@ -67,8 +68,9 @@ jobs:
           ]).decode().split("\0"))
           names = subprocess.check_output(["git", "ls-files", "-z", "--", "docs"]).decode().split("\0")
           overlay = []
+          titles = {}
           # The generated gh-pages checkout can lag main between closely spaced PRs.
-          # Use current authored bodies whenever the generated metadata already exists.
+          # Overlay current authored bodies and changed titles before building the preview.
           for name in names:
               source = Path(name)
               if source.suffix != ".md":
@@ -93,11 +95,37 @@ jobs:
               parsed = split_markdown(generated.read_text(encoding="utf-8"))
               if not parsed:
                   raise ValueError(f"Missing generated front matter for {target}")
-              generated.write_text(f"---\n{parsed[0]}\n---\n{body}", encoding="utf-8")
+              page_header = parsed[0]
+              if name in changed:
+                  authored = yaml.safe_load(header)
+                  proposed_title = authored.get("title")
+                  if not isinstance(proposed_title, str) or not proposed_title.strip():
+                      raise ValueError(f"Missing authored title: {name}")
+                  generated_header = yaml.safe_load(page_header)
+                  if generated_header.get("title") != proposed_title:
+                      generated_header["title"] = proposed_title
+                      page_header = yaml.safe_dump(generated_header, allow_unicode=True, sort_keys=False).rstrip("\n")
+                  titles[target] = proposed_title
+              generated.write_text(f"---\n{page_header}\n---\n{body}", encoding="utf-8")
               overlay.append([target, "<!-- eez:problem-statement -->" in body])
+          # The dashboard uses a separate generated libraryCategories listing.
+          # Update the same path-keyed titles there, preserving all other fields.
+          index = Path("preview/index.md")
+          index_header, index_body = split_markdown(index.read_text(encoding="utf-8"))
+          metadata = yaml.safe_load(index_header)
+          updated_titles = 0
+          for category in metadata["data"]["libraryCategories"]:
+              for item in category["pages"]:
+                  if item["path"] in titles:
+                      item["title"] = titles[item["path"]]
+                      updated_titles += 1
+          if titles:
+              index_header = yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False).rstrip("\n")
+              index.write_text(f"---\n{index_header}\n---\n{index_body}", encoding="utf-8")
           import json
           Path("docs-preview-overlay.json").write_text(json.dumps(overlay), encoding="utf-8")
-          print(f"Preview overlaid {len(overlay)} authored Markdown pages")
+          Path("docs-preview-titles.json").write_text(json.dumps(titles), encoding="utf-8")
+          print(f"Preview overlaid {len(overlay)} authored Markdown pages and {updated_titles} dashboard titles")
           PY
       - uses: actions/jekyll-build-pages@v1
         with:
@@ -170,6 +198,9 @@ jobs:
           dashboard.feed(index_html)
           assert "MathJax.js" not in index_html, "The compact listing must not load MathJax"
           assert dashboard.paths
+          for path, title in json.loads(Path("docs-preview-titles.json").read_text()).items():
+              if path in dashboard.paths:
+                  assert dashboard.card_attrs[path]["data-title"] == title, (path, title)
           assert dashboard.index_url and dashboard.index_url.endswith("/assets/search-index.json")
           index = json.loads(Path("_site/assets/search-index.json").read_text(encoding="utf-8"))
           assert dashboard.paths <= index.keys(), dashboard.paths - index.keys()
@@ -292,3 +323,4 @@ jobs:
           check_formulas("fast/data-structure/OnlineRectangle.hpp", "authored")
           PY
           node .verify-helper/docs/check-search.cjs _site/assets/js/site.js docs-preview-search.json
+          node .verify-helper/docs/tests/sequence-operations/test-home-facets.cjs _site/assets/js/site.js docs-preview-search.json

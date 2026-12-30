@@ -1,5 +1,5 @@
 ---
-title: 大小関係を保つ部分列の照合
+title: 大小関係・等号関係を保つ連続部分列の照合
 documentation_of: ../../daily/string/OrderPreservingMatching.hpp
 ---
 

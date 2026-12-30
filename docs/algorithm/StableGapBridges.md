@@ -1,5 +1,5 @@
 ---
-title: 補助の数を挿入し値が連なる班数を最小にする
+title: 整数挿入で隣接差 D 以下の連結成分数を最小化
 documentation_of: ../../daily/algorithm/StableGapBridges.hpp
 ---
 

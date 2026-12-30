@@ -1,5 +1,5 @@
 ---
-title: 行・列の裏返しで表を最多にする
+title: 任意行・列の反転による二値1セル数の最大化
 documentation_of: ../../daily/algorithm/MaximumHeadsLineFlips.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 括弧・鏡位置とブロック操作
+title: 括弧列・対称位置・区間反転と文字列変換
 documentation_of: ../../daily/string/BlockRewritesAndMirrors.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/BlockRewritesAndMirrors.hpp
 
 <a id="text-sibling-dyck-max"></a>
 
-## 隣接する正則二進ブロックを交換して最大化
+## 隣接する平衡二進区間の交換による辞書順最大列
 
 1を開き、0を閉じとする正則列に対し、隣接する非空正則部分列（連続区間）を交換して得られる辞書順最大の列を求める。
 
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/BlockRewritesAndMirrors.hpp
 
 <a id="text-cross-palindrome-cut"></a>
 
-## 二語の同じ切れ目でつなぎ替えて回文にする
+## 一方の接頭辞と他方の接尾辞を同位置で連結する回文判定
 
 等長の二語に対し、一方の接頭辞ともう一方の同じ位置からの接尾辞を連結して回文となる向きと切断点を求める。
 
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/BlockRewritesAndMirrors.hpp
 
 <a id="text-closed-letter-blocks"></a>
 
-## 内部の文字の全出現を含む区間を切り出す
+## 内部の文字の全出現を含む非交差区間の最大選択数
 
 全ての中身の文字について同じ文字の全出現を含む非空区間を、互いに交わらず最多個選び、同数なら総長を最小化する。
 
@@ -87,7 +87,7 @@ documentation_of: ../../daily/string/BlockRewritesAndMirrors.hpp
 
 <a id="text-cut-reversed-prefix-to-binary-runs"></a>
 
-## 反転接頭辞を末尾へ移し等幅の二進ブロックにする
+## 接頭辞反転・末尾移動で固定長の交互同値区間にする全切断位置
 
 二進列と長さを割り切る正整数に対し、空でない接頭辞を反転して末尾へ移した結果が指定長の交互な同色ブロックになる全ての切れ目を求める。
 
@@ -97,7 +97,7 @@ documentation_of: ../../daily/string/BlockRewritesAndMirrors.hpp
 
 <a id="text-disjoint-half-palindrome-shuffles"></a>
 
-## 左右各1区間の独立シャッフルで回文化
+## 左右各半分の1区間を独立に並べ替える回文判定
 
 偶数長の英小文字列と、左半分・右半分に1つずつある区間に対し、両区間を別々に並べ替えて全文を回文にできるか答える。
 

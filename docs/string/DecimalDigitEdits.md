@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/DecimalDigitEdits.hpp
 
 <a id="silly-substitution-phases"></a>
 
-## 連続数字の簡約を指定の10相順で繰り返す
+## d(d+1)→d+2 (mod 10) の巡回順反復縮約後の文字列
 
 0から9の相を巡回し、相 d では隣接する d,(d+1) mod 10 を (d+2) mod 10 に縮める。1周で変化しなくなった列を求める。
 

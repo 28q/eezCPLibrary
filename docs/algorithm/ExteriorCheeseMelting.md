@@ -1,5 +1,5 @@
 ---
-title: 外気に二辺以上触れたチーズを同時に融かす
+title: 外部の空領域に二辺以上接するセルを反復削除する時刻行列
 documentation_of: ../../daily/algorithm/ExteriorCheeseMelting.hpp
 ---
 

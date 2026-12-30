@@ -1,5 +1,5 @@
 ---
-title: 無料の歩行と近傍へのワープの最少回数
+title: 四近傍費用 0・周囲 5×5 への移動費用 1 の格子最短路
 documentation_of: ../../daily/algorithm/FreeWalkSquareWarp.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 同型の課題ごとに全小問の完了ボーナスがある時間内得点を最大化する
+title: 全選択ボーナス付きグループ選択の時間制限内最大得点
 documentation_of: ../../daily/algorithm/CompleteTaskBonusBudget.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一定割合を上乗せして切り捨てた価格に現れない第 $k$ の正整数を求める
+title: 床線形写像 floor((D+T)i/D) の像に含まれない第 k 正整数
 documentation_of: ../../daily/algorithm/MissingMarkedUpPriceRank.hpp
 ---
 

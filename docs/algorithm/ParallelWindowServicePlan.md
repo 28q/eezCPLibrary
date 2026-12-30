@@ -1,5 +1,5 @@
 ---
-title: 各利用者の時間窓と必要量を満たす並列サービス割当
+title: 時間窓・処理量付きの割込可能並列スケジューリングの可否・構成
 documentation_of: ../../daily/algorithm/ParallelWindowServicePlan.hpp
 ---
 

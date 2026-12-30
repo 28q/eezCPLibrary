@@ -1,5 +1,5 @@
 ---
-title: 重さに応じた移動費で、全箱をちょうど一個入りに整える
+title: 重み付き要素移送で各集合の個数を 1 にする最小費用
 documentation_of: ../../daily/algorithm/OneItemPerBoxRelocation.hpp
 ---
 

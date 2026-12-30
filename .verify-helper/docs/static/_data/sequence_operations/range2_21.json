@@ -15,7 +15,7 @@
   {
     "id": "floor-quotient-point-growth-prizes",
     "family": "range",
-    "title": "自分の商を足す点更新で指定値の獲得報酬を最大化する",
+    "title": "v←v+floor(v/x) の回数制約下で目標値に達する点の最大重み和",
     "problem": "全一列の一項 $v$ に $\\lfloor v/x\\rfloor$（$x$ は正整数）を足せる。合計予算内で、指定値と一致した位置の非負報酬和を最大化する。",
     "result": "最大報酬と、各指定値を一から作る最少手数。",
     "path": "daily/algorithm/QuotientGrowthTargetPrizes.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "two-sided-length-block-decoding",
     "family": "range",
-    "title": "長さ印が左右どちらにも置かれる列をブロックに復号する",
+    "title": "区間長と等しい値を左右端のどちらかに持つブロック分割判定",
     "problem": "連続した非空のデータの左端または右端に、そのデータ数と等しい正の長さ印が一つ付く。受信列全体をそのようなブロックに分けられるか判定する。",
     "result": "成功なら各ブロック全体 [l,r) と長さ印の添字。失敗なら nullopt。",
     "path": "daily/algorithm/TwoSidedLengthBlockDecode.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "ranked-maximal-paint-run-scores",
     "family": "range",
-    "title": "連続して塗った各成分に得点が付く塗り方の上位を求める",
+    "title": "選択点の極大連続区間の重み和が最大の点集合上位列挙",
     "problem": "各非空区間の得点が指定される。好きな位置を塗り、塗った連結成分ごとに得点を得るとき、異なる塗り方の合計得点を大きい順に求める。",
     "result": "上位 $K$ 個、同点は異なる塗り方の個数だけ繰り返す。",
     "path": "daily/algorithm/RankedRunPaintScores.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "distinct-minimum-collapse-outcomes",
     "family": "range",
-    "title": "区間を最小値一個へ潰して得られる異なる列を数える",
+    "title": "区間を最小値1項に縮約して得られる相異なる列の個数",
     "problem": "相異なる整数列の連続区間を、その最小値一個に置き換えられる。何回でも行って得られる相異なる列の個数を所定の法で求める。",
     "result": "零回の操作も含む結果の個数。空の入力なら空列の一通り。",
     "path": "daily/algorithm/RangeMinCollapseOutcomes.hpp",

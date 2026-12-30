@@ -17,7 +17,7 @@
   {
     "id": "text-three-double-block-inventory-no-triples",
     "family": "text",
-    "title": "三種の2文字片をつないで同字3連を含まない最長語を作る",
+    "title": "AA・BB・AB の個数上限で AAA・BBB を含まない最長連結列",
     "problem": "AA・BB・ABの各在庫に対し、任意個の片を連結しAAAもBBBも含まない最長語を求める。",
     "result": "最長語と各片の使用量",
     "path": "daily/string/LetterFrequencyEditProfiles.hpp",
@@ -47,8 +47,8 @@
   {
     "id": "text-erase-first-of-each-symbol-round-profile",
     "family": "text",
-    "title": "各文字の最左出現を毎回消したときの消滅ラウンドを返す",
-    "problem": "文字列に対し、毎ラウンド残っている各文字の最も左の出現を一斉に消す。各元位置が何回目に消えるかと最後の非空語を求める。",
+    "title": "各文字の最左出現の一斉削除による各位置の削除操作番号",
+    "problem": "文字列に対し、各操作で残存する各文字の最左出現を同時に削除する。各元位置が何回目に削除されるかと最後の非空文字列を求める。",
     "result": "位置別の消滅時刻、総回数、最後の非空語",
     "path": "daily/string/LetterFrequencyEditProfiles.hpp",
     "anchor": "text-erase-first-of-each-symbol-round-profile",
@@ -77,7 +77,7 @@
   {
     "id": "text-overwrite-aligned-blocks-to-periodic",
     "family": "text",
-    "title": "整列した同幅ブロックのコピーで全てのブロックを一致させる",
+    "title": "固定長ブロックの相互コピーで全ブロックを等しくする最小操作回数",
     "problem": "長さが $k$ の倍数の語を $k$ 字ずつ区切る。一つのブロックを別のブロックの内容で上書きし、全ブロックを等しくする最少手順を求める。",
     "result": "コピー元ブロックの添字と最少の書込先一覧",
     "path": "daily/string/LetterFrequencyEditProfiles.hpp",
@@ -92,7 +92,7 @@
   {
     "id": "text-minimum-histogram-flat-substring-partition",
     "family": "text",
-    "title": "各片内で出現字の頻度が全て同じになる最少分割を求める",
+    "title": "区間内の正の文字頻度が全て等しい最小連続分割",
     "problem": "語に対し、片内に出た文字が全て同じ回数ずつ現れるような非空連続片に切り分ける最少片数を求める。",
     "result": "最適な半開区間列",
     "path": "daily/string/LetterFrequencyEditProfiles.hpp",
@@ -122,7 +122,7 @@
   {
     "id": "text-length-filtered-long-press-source-count",
     "family": "text",
-    "title": "同字長押し前の候補語のうち長さ下限を満たすものを数える",
+    "title": "各極大同字区間を短縮して得られる長さ下限付き相異なる文字列数",
     "problem": "同じ文字の連続入力がそれぞれ1回以上に伸びて得られた語と下限 $K$ に対し、伸長前として可能な長さ $K$ 以上の異なる語の数を求める。",
     "result": "候補数を指定法で返す",
     "path": "daily/string/LetterFrequencyEditProfiles.hpp",
@@ -137,7 +137,7 @@
   {
     "id": "text-latest-unused-alphabet-mirror-pair-score",
     "family": "text",
-    "title": "各文字と最も近い未使用の鏡文字を対にした距離を合計する",
+    "title": "アルファベット逆順対応文字の最も近い未使用先行位置との距離和",
     "problem": "英小文字列を左から読み、各字のa↔z型の鏡文字が左に未使用であれば最も近い位置と組にする。得点として組の位置差の総和を求める。",
     "result": "総得点と組となった元位置の一覧",
     "path": "daily/string/LetterFrequencyEditProfiles.hpp",

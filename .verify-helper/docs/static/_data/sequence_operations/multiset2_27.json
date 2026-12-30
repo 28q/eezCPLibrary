@@ -28,7 +28,7 @@
   {
     "id": "bag-daily-receipt-extrema",
     "family": "multiset",
-    "title": "追加された伝票と前日残高から最大・最小の二枚を精算し続ける",
+    "title": "多重集合への一括挿入と最大・最小要素の同時削除による差の総和",
     "problem": "営業日ごとに伝票を追加する。その時点で残っている伝票の最大額と最小額を一枚ずつ除き、その差を支払う。残りは翌日に持ち越す。",
     "result": "日別の支払差と総額を返す。精算時に伝票が二枚未満なら解なし",
     "path": "daily/algorithm/DailyReceiptExtrema.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-modal-course-bundles",
     "family": "multiset",
-    "title": "履修順を区別せず科目の組合せを集計し、一番人気の組合せに属する人数を求める",
+    "title": "要素順を区別しない集合の最頻値に属する入力数",
     "problem": "各人の選んだ科目リストを与える。科目の順序、同じリスト内の同じ科目の重複は無視して組合せを比較する。",
     "result": "最多の履修人数、その人数で並んだ組合せの一覧、それらに属する人数の合計を返す",
     "path": "daily/algorithm/ModalCourseBundles.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-balanced-bag-nesting",
     "family": "multiset",
-    "title": "大きさが厳密に増える入れ子にして外袋数を最少にし、次に最大深さを最少にする",
+    "title": "狭義単調増加列への分割数と最大列長の辞書順最小化",
     "problem": "大きさが一つの整数で表される袋を全て使い、同じ大きさを重ねずに小さい袋を大きい袋に順に入れる。",
     "result": "第一に外袋数、第二に最深の入れ子の長さを最小化する分割を元添字で返す",
     "path": "daily/algorithm/BalancedBagNesting.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-rounded-trip-reimbursements",
     "family": "multiset",
-    "title": "最終負担を一セント以内にそろえる旅行精算で、お金を動かす総量を最小化する",
+    "title": "整数配分差が 1 以下となる最少移送量",
     "problem": "各人の支払済み額を最小通貨単位の非負整数で与える。任意の二人間で、整数額の精算を行う。",
     "result": "最終負担の差を高々1にするときの最小移動金額と、達成できる各人の最終負担を返す",
     "path": "daily/algorithm/RoundedTripReimbursements.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-passing-course-hour-allocation",
     "family": "multiset",
-    "title": "全科目を合格させた上で、総勉強時間の範囲内で得点和を最大化する",
+    "title": "各群の解の下限付き時間制限配分の得点総和最大化",
     "problem": "各科目について、1時間以上の各勉強時間に対応する得点と、全体で使える時間が与えられる。",
     "result": "各科目で最低点以上を取り、得点和が最大となる配分とその和を返す。無理なら解なし",
     "path": "daily/algorithm/PassingCourseHourAllocation.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-adversarial-card-supplement",
     "family": "multiset",
-    "title": "どんなカードの対応でも指定勝数を保証する、最小の追加札を求める",
+    "title": "全マッチングに対して指定比較勝数を保証する最小追加値",
     "problem": "相手の $N$ 枚、自分の $N-1$ 枚、デッキ最大値が与えられる。未使用の一枚を手札に追加し、一対一で比較する。",
     "result": "どの対応に対しても指定勝数以上になる最小の追加札を返す。存在しなければ解なし",
     "path": "daily/algorithm/AdversarialCardSupplement.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-rotating-priority-print-order",
     "family": "multiset",
-    "title": "高優先度が残る間は先頭を末尾に回す印刷キューの完了順を求める",
+    "title": "先頭移動・最大優先度削除を繰り返すキューの削除順",
     "problem": "優先度つきジョブが順に並ぶ。先頭が今の最高優先度なら印刷し、それ以外は列末尾へ回す。",
     "result": "全ジョブの実行順と各ジョブの完了順位を返す",
     "path": "daily/algorithm/RotatingPriorityPrintOrder.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-distinct-table-team-seating",
     "family": "multiset",
-    "title": "同じチームの参加者を別々の卓につける席割りを構成する",
+    "title": "グループ内の要素を互いに異なる容量制約枠へ割当",
     "problem": "各チームの人数と、各卓に座れる人数の上限が与えられる。同じチームから同じ卓には一人まで配置できる。",
     "result": "全員が座れるかを判定し、可能なら各チームが使う卓を返す",
     "path": "daily/algorithm/DistinctTableTeamSeating.hpp",

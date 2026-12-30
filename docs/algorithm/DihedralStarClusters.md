@@ -1,5 +1,5 @@
 ---
-title: 回転・反転・平行移動で一致する星団を同じ種類に分類する
+title: 四連結成分の二面体群作用・平行移動による形状分類
 documentation_of: ../../daily/algorithm/DihedralStarClusters.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: スタック線路の全車をまとめて出庫する
+title: スタックへの挿入・全要素一括削除による指定列変換
 documentation_of: ../../daily/algorithm/BatchDumpSiding.hpp
 ---
 

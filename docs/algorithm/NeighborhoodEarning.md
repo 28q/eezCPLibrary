@@ -1,5 +1,5 @@
 ---
-title: 値を選ぶと近い値がすべて消える得点ゲーム
+title: 選んだ値の近傍を全削除する多重集合の最大得点
 documentation_of: ../../daily/algorithm/NeighborhoodEarning.hpp
 ---
 

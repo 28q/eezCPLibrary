@@ -1,5 +1,5 @@
 ---
-title: 格子点の数え上げ
+title: 不等式を満たす格子点の個数・座標和
 documentation_of: ../../fast/geometry/lattice.hpp
 ---
 

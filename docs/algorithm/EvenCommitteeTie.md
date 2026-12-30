@@ -1,5 +1,5 @@
 ---
-title: 独立に投票する人から偶数人を選び賛否が同数になる確率を最大化する
+title: 偶数個のベルヌーイ試行を選び成功数が半分になる確率を最大化
 documentation_of: ../../daily/algorithm/EvenCommitteeTie.hpp
 ---
 

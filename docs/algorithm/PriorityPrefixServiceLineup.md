@@ -1,5 +1,5 @@
 ---
-title: 優先度順の作業列をできる限り保つ駅の処理順
+title: 列の順序制約の最大接頭辞を満たす辞書順最小トポロジカル順序
 documentation_of: ../../daily/algorithm/PriorityPrefixServiceLineup.hpp
 ---
 

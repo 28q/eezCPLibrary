@@ -2,7 +2,7 @@
   {
     "id": "bag-increasing-two-pile-orders",
     "family": "multiset",
-    "title": "大きい山から順に注文量を1ずつ増やして取り、停止時の両山を求める",
+    "title": "二変数の大きい方から i を引く反復（i は 1 ずつ増加）",
     "problem": "左右の山に非負整数個の品がある。第 $i$ 回には現在多い山（同数なら左）だけから $i$ 個を取り、足りなければ停止する。",
     "result": "成功した回数と残った左右の個数を返す",
     "path": "daily/algorithm/IncreasingTwoPileOrders.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-bulk-deadline-seed-planting",
     "family": "multiset",
-    "title": "種類ごとに在庫と生育日数がある種を植えて収益を最大化する",
+    "title": "数量上限・締切付き単位タスクの最大利益スケジューリング",
     "problem": "全 $D$ 日に一日あたり最大 $X$ 個を植えられる。各種は数量、生育日数、販売額が指定され、収穫が最終日に間に合う場合だけ収益になる。",
     "result": "最大収益と、種類ごとの植付個数を返す",
     "path": "daily/algorithm/BulkDeadlineSeedPlanting.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-two-closest-raffle-picks",
     "family": "multiset",
-    "title": "整数くじの番号を二つ選び、既販番号に厳密距離で勝つ抽選結果を最大化する",
+    "title": "二点追加で既存点より厳密に近い整数点の個数を最大化",
     "problem": "区間 $[1,K]$ の既販番号が与えられる。番号を二つ追加し、抽選値と追加番号の最小距離が既販番号との最小距離より小さいと当選する。同じ番号も選べる。",
     "result": "当選する抽選値の最大個数と、それを実現する二番号を返す",
     "path": "daily/algorithm/TwoClosestRafflePicks.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-warehouse-stall-selection",
     "family": "multiset",
-    "title": "建設費の異なる候補地から倉庫一か所と店舗を選び、倉庫までの距離費を含めて最小化する",
+    "title": "一中心点と K 個の点の選択（固定費と中心への距離和の最小化）",
     "problem": "直線上の各候補地に位置と建設費がある。異なる場所に倉庫一つと $K$ 店舗を建てると、全建設費に各店舗と倉庫の距離を加えた金額がかかる。",
     "result": "最小費用と、それを実現する倉庫の元添字を返す",
     "path": "daily/algorithm/WarehouseStallSelection.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-recurring-toy-playtime",
     "family": "multiset",
-    "title": "休止時間の必要なおもちゃを間引き、一周順を繰り返せる時間を最大化する",
+    "title": "部分列を周期的に処理する再実行間隔制約付き最長実行時間",
     "problem": "各おもちゃには一回の遊び時間 $E_i$ と、遊び終えてから再使用までの最短待ち時間 $R_i$ がある。いくつか捨て、残りを元順で一周ずつ繰り返す。次のおもちゃが間に合わなければ終了する。",
     "result": "可能なら無限に遊ぶ最少廃棄数、そうでなければ最長の遊び時間とその最少廃棄数を返す",
     "path": "daily/algorithm/RecurringToyPlaytime.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-understudy-role-pairing",
     "family": "multiset",
-    "title": "各役の二人が同時に欠けるのを避け、公演成立の確率を最大化する",
+    "title": "独立故障確率付きペア分割で全ペアに生存要素がある確率を最大化",
     "problem": "偶数人が独立に指定確率で欠席する。全員を二人一組にして、すべての組で少なくとも一人が出席したときに公演が成立する。",
     "result": "最大成立確率、その自然対数、最適ペアの元添字を返す",
     "path": "daily/algorithm/UnderstudyRolePairing.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-best-event-season-rankings",
     "family": "multiset",
-    "title": "大会の重み付き順位点の上位所定件だけを数えてシーズン順位を付ける",
+    "title": "重み付き順位値の上位 K 個和による順位付け",
     "problem": "順位ごとの基礎点、各大会の重みと入賞者名が与えられる。各選手が得た重み付き順位点のうち上位 $M$ 件のみを集計する。",
     "result": "全入賞者の合計得点と順位を返す。同点は同順位、同点内は名前順",
     "path": "daily/algorithm/BestEventSeasonRankings.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-strict-ballot-lead-fraction",
     "family": "multiset",
-    "title": "二候補への既知の票を無作為順に開き、全接頭辞で先行する確率を分数で返す",
+    "title": "固定個数の ±1 の無作為順列で全接頭辞和が正になる確率",
     "problem": "二候補の票数が与えられ、全投票用紙を一様ランダムな順に開票する。最初の候補が毎回の開票直後に厳密にリードする必要がある。",
     "result": "条件を満たす確率の既約分子・分母を返す",
     "path": "daily/algorithm/StrictBallotLeadFraction.hpp",

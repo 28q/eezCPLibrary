@@ -1,5 +1,5 @@
 ---
-title: 各区間で一人以外の生存点を消し、最初に消した代表を記録
+title: 指定区間の1点を除く一括削除と各点の初回削除代表
 documentation_of: ../../daily/algorithm/IntervalChampionEliminations.hpp
 ---
 

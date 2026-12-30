@@ -1,5 +1,5 @@
 ---
-title: 途中の駅番号が巨大になる二分木移動の終点整理
+title: 巨大な二進ヒープ木の移動列の終点番号
 documentation_of: ../../daily/algorithm/ImplicitBinaryStationNavigation.hpp
 ---
 

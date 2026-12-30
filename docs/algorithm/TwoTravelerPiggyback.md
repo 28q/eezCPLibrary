@@ -1,5 +1,5 @@
 ---
-title: 二人が途中で合流し共通運賃で帰る最安の合流点
+title: 二始点から共通終点への合流前後の辺単価付き最短経路
 documentation_of: ../../daily/algorithm/TwoTravelerPiggyback.hpp
 ---
 

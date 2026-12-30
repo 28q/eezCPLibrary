@@ -1,5 +1,5 @@
 ---
-title: 既設の水平・垂直柵を間引いて作れる最大の正方形を求める
+title: 水平・垂直の既存整数境界から等間隔の二対を選ぶ最大正方形
 documentation_of: ../../daily/algorithm/FenceSpanSquare.hpp
 ---
 

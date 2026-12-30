@@ -1,5 +1,5 @@
 ---
-title: 履修順を区別せず科目の組合せを集計し、一番人気の組合せに属する人数を求める
+title: 要素順を区別しない集合の最頻値に属する入力数
 documentation_of: ../../daily/algorithm/ModalCourseBundles.hpp
 ---
 

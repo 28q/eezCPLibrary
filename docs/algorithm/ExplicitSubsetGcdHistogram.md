@@ -1,5 +1,5 @@
 ---
-title: 選んだ品の最大公約数ごとに部分集合の数を集計する
+title: 非空部分集合の GCD ごとの個数
 documentation_of: ../../daily/algorithm/ExplicitSubsetGcdHistogram.hpp
 ---
 

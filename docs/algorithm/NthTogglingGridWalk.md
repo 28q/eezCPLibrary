@@ -1,5 +1,5 @@
 ---
-title: 通過で矢印が反転する散歩の第N回の出口と経路を求める
+title: 通過点の方向を反転する格子移動の第 N 回の出口と経路
 documentation_of: ../../daily/algorithm/NthTogglingGridWalk.hpp
 ---
 

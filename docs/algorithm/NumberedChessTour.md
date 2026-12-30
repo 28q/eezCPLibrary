@@ -1,5 +1,5 @@
 ---
-title: 番号順に全マスを巡るチェス駒の最少手数・駒替え数
+title: 駒種3種類の移動・切替で順列番号順に訪問する辞書順最短路
 documentation_of: ../../daily/algorithm/NumberedChessTour.hpp
 ---
 

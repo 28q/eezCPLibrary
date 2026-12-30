@@ -1,5 +1,5 @@
 ---
-title: 収入は翌期から使える場合の時系列購入報酬を最大化する
+title: 時刻ごとの資源補充後の累積消費制約付き最大選択重み和
 documentation_of: ../../daily/algorithm/IncomeConstrainedOffers.hpp
 ---
 

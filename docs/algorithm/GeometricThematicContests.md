@@ -1,5 +1,5 @@
 ---
-title: 別々の分野を使い、一定倍率で増える日別出題数の総和を最大化する
+title: 異なるラベルの容量に収まる等比数列の総和最大化
 documentation_of: ../../daily/algorithm/GeometricThematicContests.hpp
 ---
 

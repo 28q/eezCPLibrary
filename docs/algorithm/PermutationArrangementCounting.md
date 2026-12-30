@@ -1,5 +1,5 @@
 ---
-title: 置換の距離・制約・操作結果の数え上げ
+title: 任意交換・隣接交換・位置変位制約の順列数
 documentation_of: ../../daily/algorithm/PermutationArrangementCounting.hpp
 ---
 
@@ -28,9 +28,9 @@ int main() {
 
 <a id="count-disjoint-arbitrary-swap-round"></a>
 
-## 1ラウンドの任意離散ペア交換の全結果分布
+## 添字を重ねない任意交換で得られる順列数（交換対数別）
 
-各ラベルが異なる置換に対し、各位置を高々1回だけ使用する任意交換ラウンドを行う。ちょうど K ペアの交換結果数を求める。
+相異なる要素の列に対し、各添字を高々1回使用して交換対数 K ごとに相異なる結果列数を求める。
 
 `count_disjoint_swap_round_outcomes(n,max_swaps,mod=998244353,budget=50000000)`：result[k] が正の法 mod での個数。k≤min(K,N/2)、既定DP予算50000000。
 
@@ -38,7 +38,7 @@ int main() {
 
 <a id="count-shortest-adjacent-sort-schedules"></a>
 
-## 最短隣接整列の操作列の数
+## 隣接交換の最短整列手順の個数
 
 置換 P を隣接交換のみで昇順にする。交換回数が最小の操作列の総数を数える。
 
@@ -48,7 +48,7 @@ int main() {
 
 <a id="sum-neighbor-differences-after-random-swaps"></a>
 
-## M回任意交換の全操作列における隣接差和
+## 任意交換 M 回の全操作列についての隣接絶対差和
 
 置換の任意2位置を M 回交換する全操作列について、最後の隣接絶対差の和を合計する。
 
@@ -68,7 +68,7 @@ int main() {
 
 <a id="count-permutations-exact-absolute-displacement"></a>
 
-## 位置への絶対変位合計指定の置換数
+## Σ|P[i]−i| が K となる順列の個数
 
 N,K に対して、全位置の添字と値の差の絶対値合計が K となる置換を数える。
 

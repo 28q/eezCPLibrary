@@ -1,5 +1,5 @@
 ---
-title: 各椀から左の許容区間へ豆を移して全量を先頭へ集める
+title: 位置別の左方区間への一括移送で先頭に全量を集約する最少回数
 documentation_of: ../../daily/algorithm/LeftReachBowlConsolidation.hpp
 ---
 

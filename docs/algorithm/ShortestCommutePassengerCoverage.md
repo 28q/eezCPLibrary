@@ -1,5 +1,5 @@
 ---
-title: 最短距離で帰る運転者で送迎できる同乗者数
+title: 終点への最短経路集合の選択で指定頂点被覆数を最大化
 documentation_of: ../../daily/algorithm/ShortestCommutePassengerCoverage.hpp
 ---
 

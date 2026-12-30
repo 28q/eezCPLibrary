@@ -1,5 +1,5 @@
 ---
-title: 毎日値上がりする店で全期間の購入個数を最大にする
+title: 全価格が日ごとに 1 増えるとき固定予算で選べる累計個数
 documentation_of: ../../daily/algorithm/RisingDailyStorePrices.hpp
 ---
 

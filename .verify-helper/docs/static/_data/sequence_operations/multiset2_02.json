@@ -2,9 +2,9 @@
   {
     "id": "bag-guaranteed-election-top",
     "family": "multiset",
-    "title": "残余票をどう配られても当選できる票数を候補別に求める",
-    "problem": "現在票と未配分の $R$ 票が与えられる。ある候補に $x$ 票を確保した後、他候補に残り全票を任意に配る。自分より票が多い候補が $M$ 人未満なら当選する。",
-    "result": "全候補それぞれについて当選を保証する最少の $x$ を求める",
+    "title": "残余加算の任意配分に対する上位 M 位の保証に必要な加算量",
+    "problem": "現在値の列と未配分の非負整数 $R$ が与えられる。要素 $i$ に $x$ を加えた後、残り $R-x$ を他要素へ任意に配分する。",
+    "result": "自分より大きい要素が常に $M$ 個未満となる最小の $x$ を各要素について求める。",
     "path": "daily/algorithm/GuaranteedTopElection.hpp",
     "aliases": [
       "ABC373E",
@@ -15,9 +15,9 @@
   {
     "id": "bag-gift-extrema-allocation",
     "family": "multiset",
-    "title": "指定個数ずつ贈り物を配って最小価値と最大価値の合計を最大にする",
-    "problem": "各人の受取個数が正整数で指定される。全品を使い切り、各人に最小価値と最大価値の和（1 品ならその 2 倍）を与える。",
-    "result": "評価総和が最大の元添字による贈り分けを返す",
+    "title": "指定サイズの分割で各組の最大値と最小値の和を最大化",
+    "problem": "各組の正の要素数が指定される。全要素を分割し、各組の最小値と最大値の和を評価値とする（1 要素ならその 2 倍）。",
+    "result": "評価値の総和が最大となる添字分割を返す。",
     "path": "daily/algorithm/GiftExtremaAllocation.hpp",
     "aliases": [
       "CF1369C",
@@ -28,9 +28,9 @@
   {
     "id": "bag-one-hero-reserve",
     "family": "multiset",
-    "title": "代表一人と残り全員の二つの強さ下限を満たす",
-    "problem": "代表一人の強さを $X$ 以上にし、残る全員の強さの合計を $Y$ 以上にする。訓練 1 回で誰か一人の強さを 1 上げられる。",
-    "result": "各下限に対して最少の訓練回数を求める",
+    "title": "選んだ一要素と残りの総和に下限を課す最小加算回数",
+    "problem": "一要素を $X$ 以上にし、残りの総和を $Y$ 以上にする。一操作で任意の要素を 1 増やせる。",
+    "result": "各組の下限値 $(X,Y)$ に対する最少加算回数を求める。",
     "path": "daily/algorithm/OneHeroReserve.hpp",
     "aliases": [
       "CF1574C",
@@ -41,7 +41,7 @@
   {
     "id": "bag-specialist-job-reassignment",
     "family": "multiset",
-    "title": "担当者なら一時間・代役なら二時間の仕事を再配分する",
+    "title": "指定担当者では処理時間 1、他では 2 の最短並列スケジューリング",
     "problem": "仕事にはそれぞれ一人の専門担当者がいる。自分の仕事は 1 時間、それ以外の人の仕事は 2 時間かかり、各人は同時に一つだけ作業できる。",
     "result": "全仕事を終える最短時間を求める",
     "path": "daily/algorithm/SpecialistJobReassignment.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-one-donation-minima",
     "family": "multiset",
-    "title": "各袋から高々一品だけ寄付して袋の最小値の和を最大にする",
+    "title": "各多重集合から高々一要素を移して最小値の総和を最大化",
     "problem": "各袋に 2 品以上入っている。各袋は元の品のうち高々一つを他の任意の袋へ送れる。受け取る品数は無制限。",
     "result": "操作後の各袋の最小値の総和の最大値を求める",
     "path": "daily/algorithm/OneDonationMinima.hpp",
@@ -80,9 +80,9 @@
   {
     "id": "bag-parallel-or-personal",
     "family": "multiset",
-    "title": "並行配送と一人の逐次受取を組み合わせる",
-    "problem": "品ごとに配送に任せたときの時間 $a_i$ と、自分が取りに行く時間 $b_i$ がある。配送は全件同時開始、自分は受取を一件ずつ行い、両方を並行できる。",
-    "result": "すべて受け取るまでの最短時間を求める",
+    "title": "並列処理と直列処理を選べるタスクの最短完了時刻",
+    "problem": "タスク $i$ について並列処理なら時間 $a_i$、共有の直列処理器なら時間 $b_i$ がかかる。並列処理は同時に開始でき、直列処理とも同時進行できる。",
+    "result": "全タスクの最短完了時刻を求める。",
     "path": "daily/algorithm/ParallelOrPersonalOrders.hpp",
     "aliases": [
       "CF1443C",
@@ -106,7 +106,7 @@
   {
     "id": "bag-h-index-reviews",
     "family": "multiset",
-    "title": "一つのレビューが同じ論文を二度引用しない条件で H 指数を上げる",
+    "title": "指定個数の異なる位置への加算を繰り返す H 指数最大化",
     "problem": "論文の現在引用数と、追加レビュー $K$ 本が与えられる。各レビューは相異なる論文を高々 $L$ 本選び、それぞれを一度引用する。",
     "result": "実現できる最大の H 指数を求める",
     "path": "daily/algorithm/ReviewCitationIndex.hpp",
@@ -119,9 +119,9 @@
   {
     "id": "bag-manhattan-cake-selection",
     "family": "multiset",
-    "title": "三つの属性の合計ベクトルの絶対値和を最大にする",
-    "problem": "符号つきの属性を三つ持つ品から、ちょうど $K$ 個を選ぶ。属性ごとに選択品の値を足してから各合計の絶対値を取る。",
-    "result": "三属性の絶対値和の最大値を求める",
+    "title": "K 個の 3 次元ベクトルの和の L1 ノルムを最大化",
+    "problem": "3 次元の符号付きベクトル列からちょうど $K$ 個を選ぶ。",
+    "result": "選んだベクトルの和の L1 ノルムの最大値を求める。",
     "path": "daily/algorithm/ManhattanCakeSelection.hpp",
     "aliases": [
       "ABC100D",
@@ -132,7 +132,7 @@
   {
     "id": "bag-positive-blank-sum",
     "family": "multiset",
-    "title": "空欄を正整数で埋めて二つの袋の合計を一致させる",
+    "title": "二列の 0 を正整数に置換して総和を一致させる最小値",
     "problem": "0 は空欄、他の正整数は変更不可とする。各袋の空欄すべてを個別に任意の正整数に置き換える。",
     "result": "両袋で一致させられる最小の総和を求める",
     "path": "daily/algorithm/PositiveBlankSum.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-alternating-two-valuations",
     "family": "multiset",
-    "title": "二人が異なる評価額で交互に品を取る",
+    "title": "要素選択ゲーム（二人の評価値が異なる場合の最適得点差）",
     "problem": "各品につける二人の評価額が与えられる。交互に残る一品を選び、自分の評価額を得る。どちらも最終得点差を自分に有利にする。",
     "result": "先手得点から後手得点を引いた最適差と最適な取り順を求める",
     "path": "daily/algorithm/AlternatingValuationDraft.hpp",
@@ -171,9 +171,9 @@
   {
     "id": "bag-uniform-domino-face",
     "family": "multiset",
-    "title": "各ドミノを反転して片側の記号を一色にする",
-    "problem": "上下に記号のあるドミノを複数並べる。1 手で任意の一枚を反転し、その上下の記号を入れ替えられる。片側は上でも下でもよい。",
-    "result": "一色にする最少反転数を求める",
+    "title": "整数対の成分交換で全対の一方の成分を統一する最小回数",
+    "problem": "整数対の列がある。一操作で任意の対の二成分を交換できる。全対について第一成分が等しいか、第二成分が等しい状態にする。",
+    "result": "必要な最少成分交換数を求める。",
     "path": "daily/algorithm/UniformDominoFace.hpp",
     "aliases": [
       "LC1007",
@@ -184,9 +184,9 @@
   {
     "id": "bag-trade-for-prefix-volumes",
     "family": "multiset",
-    "title": "不要な巻をまとめて交換し先頭から通読する",
-    "problem": "巻番号つきの本が重複を許して与えられる。任意の $R$ 冊を渡すと、任意の巻番号の一冊を受け取れる。",
-    "result": "同時に所持できる $1,2,\\ldots,K$ の最大 $K$ を求める",
+    "title": "任意の R 要素を一要素に交換して正整数の初期区間を最大化",
+    "problem": "正整数の多重集合が与えられる。任意の $R$ 個を削除して任意の正整数を 1 個追加できる。",
+    "result": "集合が $1,2,\\ldots,K$ をすべて含むようにできる最大 $K$ を求める。",
     "path": "daily/algorithm/TradeForPrefixVolumes.hpp",
     "aliases": [
       "ABC271C",
@@ -197,7 +197,7 @@
   {
     "id": "bag-wildcard-color-pairs",
     "family": "multiset",
-    "title": "無色の品を含む左右二袋から最大数の同色ペアを作る",
+    "title": "任意ラベルに一致する要素を含む二集合の最大マッチング",
     "problem": "左と右から一品ずつ使う。通常は同じ色だけ組めるが、無色の品はどの色・無色ともペアにできる。各品は一度しか使えない。",
     "result": "作れる最大個数のペアを元添字で返す",
     "path": "daily/algorithm/WildcardColorPairs.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 日ごとの移動距離予算で補給拠点を広げる
+title: 日別距離閾値で反復する多始点グラフ到達の初回時刻
 documentation_of: ../../daily/algorithm/DailyRelayRadius.hpp
 ---
 

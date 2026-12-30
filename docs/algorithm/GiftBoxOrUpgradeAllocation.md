@@ -1,5 +1,5 @@
 ---
-title: 箱の品質か追加料金で贈答条件を満たし、満足する人数を最大化する
+title: 一対一割当または追加費用で個別閾値を満たす最大個数
 documentation_of: ../../daily/algorithm/GiftBoxOrUpgradeAllocation.hpp
 ---
 

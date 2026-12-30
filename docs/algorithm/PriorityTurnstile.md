@@ -1,5 +1,5 @@
 ---
-title: 前の通行方向を優先する改札の通過時刻
+title: 直前の種別を優先する到着イベントの処理時刻
 documentation_of: ../../daily/algorithm/PriorityTurnstile.hpp
 ---
 

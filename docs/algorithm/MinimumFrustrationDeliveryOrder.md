@@ -1,5 +1,5 @@
 ---
-title: 各駅一件の先渡し希望で不満費を最小にする配給順
+title: 機能グラフの前後制約違反の重み和を最小化する順位付け
 documentation_of: ../../daily/algorithm/MinimumFrustrationDeliveryOrder.hpp
 ---
 

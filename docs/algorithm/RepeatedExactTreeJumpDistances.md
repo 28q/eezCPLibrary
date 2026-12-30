@@ -1,5 +1,5 @@
 ---
-title: 木上で一定距離だけ繰り返す各駅への最少ジャンプ数
+title: 木距離 K の遷移のみで各頂点へ到達する最少遷移数
 documentation_of: ../../daily/algorithm/RepeatedExactTreeJumpDistances.hpp
 ---
 

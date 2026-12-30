@@ -79,7 +79,7 @@ int main() {
 
 <a id="count-ordered-one-position-swap-matchings-for-binary-target"></a>
 
-## 両二値列の1位置順序対交換で一致する順序対数
+## 二値列の1の出現位置で順に交換して列を一致させる順序対数
 
 二値語A,Bの1位置の個数Kが等しい。各々の1位置列を独立に任意順へ並べ、同じ順位の2位置をAで順次交換する。AがBになる順序対の個数を求める。
 

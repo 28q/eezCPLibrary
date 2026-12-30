@@ -1,5 +1,5 @@
 ---
-title: 片方の袋の値を更新し、二袋から一品ずつ選んだ和が指定値になる対数を答える
+title: 片方のみ更新可能な二列の和指定の添字対数
 documentation_of: ../../daily/algorithm/ChangingTwoListPairSums.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 固定幅の単色スタンプで全面を塗れる配色数を求める
+title: 固定長区間を同値で上書きする相異なる完成列数
 documentation_of: ../../daily/algorithm/FixedWidthStampWordCount.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 分流と任意の二乗増幅で全末端を満たす最少注入量
+title: 辺比率と任意二乗変換による全葉需要達成の最小根値
 documentation_of: ../../daily/algorithm/SwitchableSquareBranchSupply.hpp
 ---
 

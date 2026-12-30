@@ -1,5 +1,5 @@
 ---
-title: 各荷物を受け取ってから届ける最短巡回を求める
+title: 容量・開始先行制約付き対座標訪問の一次元最短巡回
 documentation_of: ../../daily/algorithm/ParcelPickupDeliveryTour.hpp
 ---
 

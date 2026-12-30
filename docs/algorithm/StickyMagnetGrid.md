@@ -1,5 +1,5 @@
 ---
-title: 磁石に隣接すると停止する盤の到達範囲
+title: 障害物隣接セルで移動停止する格子の出発点別到達セル数
 documentation_of: ../../daily/algorithm/StickyMagnetGrid.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 穴埋め・部分列追記・一区間シャッフル
+title: ワイルドカード補完・部分列追加・区間並べ替え
 documentation_of: ../../daily/string/WildcardEmbeddingsAndShuffles.hpp
 ---
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/WildcardEmbeddingsAndShuffles.hpp
 
 <a id="text-select-whole-words-for-cycle-reward"></a>
 
-## 語を丸ごと採否して周回成立の得点を最大化する
+## 文字列選択による周期パターンの部分列出現得点最大化
 
 順序つき語列と異なる字からなる周回パターンに対し、一部の語を順に連結する。パターンを貪欲に周回して完了に使った字を加点し、他のパターン字を減点した最大スコアを求める。
 
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/WildcardEmbeddingsAndShuffles.hpp
 
 <a id="text-overlapping-identical-word-factorizations"></a>
 
-## 同じ語を真に重ねて全体を覆うすべての長さを列挙する
+## 同じ文字列2個の真の重なりで作れる全ての元文字列長
 
 語に対し、同じ二つの語を同じ向きにずらして非空かつ真に重ね、指定語を得られる全てのコピー長を求める。
 
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/WildcardEmbeddingsAndShuffles.hpp
 
 <a id="text-exact-factor-balance-span-with-inventory"></a>
 
-## 全部分語の最大の0・1個数差が指定値となる語を構成する
+## 全区間の |#0−#1| の最大値が指定値となる二値列構成
 
 0と1の在庫と整数 $k$ に対し、在庫を使い切り、連続部分語について0と1の個数差の絶対値の最大がちょうど $k$ になる二進語を作る。
 
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/WildcardEmbeddingsAndShuffles.hpp
 
 <a id="text-shortest-palindromizing-shuffle-interval"></a>
 
-## 中だけを並べ替えて回文化できる最短区間を求める
+## 1区間内だけの並べ替えによる最短回文化区間
 
 英小文字列に対し、一つの連続区間内だけを任意に並べ替えて全文を回文にできる最短区間を求める。
 
@@ -67,7 +67,7 @@ documentation_of: ../../daily/string/WildcardEmbeddingsAndShuffles.hpp
 
 <a id="text-append-to-miss-a-subsequence-index"></a>
 
-## 与えた接頭辞への最短追記で本文の部分列から外す
+## 文字列への最短末尾追加で指定列の部分列から外す構成
 
 固定の本文と複数の問い合わせ語に対し、許可文字を右に足し、本文の部分列でなくする最小の追記長と実例を求める。
 
@@ -87,9 +87,9 @@ documentation_of: ../../daily/string/WildcardEmbeddingsAndShuffles.hpp
 
 <a id="text-least-full-bag-permutation-covering-subsequence"></a>
 
-## 指定語を部分列に含む文字袋の最小並べ替えを求める
+## 指定部分列を含む文字多重集合の辞書順最小並べ替え
 
-必須の語と文字袋に対し、袋を使い切る全順列のうち、必須語を部分列として含む辞書順最小の語を求める。
+必須部分列と使用する文字の多重集合が与えられる。多重集合の全文字を並べ替え、指定部分列を含む辞書順最小文字列を求める。
 
 - **API:** `least_bag_order_embedding(required,bag)`。辞書順は符号なしバイト。
 - **根拠:** 埋込みに必要な字を取り分け、余分は昇順に扱えばよい。次に置けるのは必須列の先頭か余分の最小で、小さい方を採る。同字なら必須側を先に消費しても、逆順で使う解の同字の役割を交換できる。

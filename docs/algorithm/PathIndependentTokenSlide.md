@@ -1,5 +1,5 @@
 ---
-title: 隣り合わない駒のスライド
+title: 独立集合を保つ隣接頂点へのトークンスライド
 documentation_of: ../../daily/algorithm/PathIndependentTokenSlide.hpp
 ---
 

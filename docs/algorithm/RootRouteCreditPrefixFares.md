@@ -1,5 +1,5 @@
 ---
-title: 根からの獲得額で一区間目から何駅分の運賃を払えるか
+title: 根からの二種類の辺重み累積和による最長パス接頭辞
 documentation_of: ../../daily/algorithm/RootRouteCreditPrefixFares.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 倍率条件を満たす大小の箱を 1 対 1 に重ねる
+title: 倍率条件を満たす二要素の最大ペア数
 documentation_of: ../../daily/algorithm/DisjointNestedPairs.hpp
 ---
 

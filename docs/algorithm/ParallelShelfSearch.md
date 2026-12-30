@@ -1,5 +1,5 @@
 ---
-title: 検索速度の違う担当者の棚に品を配り、需要重み付きの検索時間を最小化する
+title: 処理速度が異なる列への重み付き線形探索費最小化
 documentation_of: ../../daily/algorithm/ParallelShelfSearch.hpp
 ---
 

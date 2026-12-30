@@ -1,5 +1,5 @@
 ---
-title: 二人が別々の道路網を使うときの最小費用合流地
+title: 別々のグラフの二始点からの距離和が最小の全頂点
 documentation_of: ../../daily/algorithm/SeparateRoadSystemMeetingStations.hpp
 ---
 

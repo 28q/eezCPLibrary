@@ -1,5 +1,5 @@
 ---
-title: どんなカードの対応でも指定勝数を保証する、最小の追加札を求める
+title: 全マッチングに対して指定比較勝数を保証する最小追加値
 documentation_of: ../../daily/algorithm/AdversarialCardSupplement.hpp
 ---
 

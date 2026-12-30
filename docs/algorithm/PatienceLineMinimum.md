@@ -1,5 +1,5 @@
 ---
-title: 待てる人数の違う客の到着順を選び、実際に並ぶ人数を最小化する
+title: 現在の選択数が個別上限以下なら追加する操作の最小選択数
 documentation_of: ../../daily/algorithm/PatienceLineMinimum.hpp
 ---
 

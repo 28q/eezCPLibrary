@@ -1,5 +1,5 @@
 ---
-title: 最長の脚が全体の過半数になるよう、脚を取り除く費用を最小にする
+title: 最大値の頻度が残存数の過半数となる最小削除費用
 documentation_of: ../../daily/algorithm/LongestLegMajorityRemoval.hpp
 ---
 

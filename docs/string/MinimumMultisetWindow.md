@@ -1,5 +1,5 @@
 ---
-title: 必要な重複個数を満たす最短の窓
+title: 重複個数を指定した多重集合を含む最短連続区間（窓）
 documentation_of: ../../daily/string/MinimumMultisetWindow.hpp
 ---
 

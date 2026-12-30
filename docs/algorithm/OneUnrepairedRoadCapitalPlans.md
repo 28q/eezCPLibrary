@@ -1,5 +1,5 @@
 ---
-title: 首都発のどこへの旅でも未改修道路を一本までにする整備案数
+title: 根からの各パスの未処理辺数が1以下となる辺集合数
 documentation_of: ../../daily/algorithm/OneUnrepairedRoadCapitalPlans.hpp
 ---
 

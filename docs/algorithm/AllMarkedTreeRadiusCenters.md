@@ -1,5 +1,5 @@
 ---
-title: すべての指定地点に制限距離内で到達できる木の出発地を選ぶ
+title: 木の全指定頂点からの最大距離が閾値以下となる頂点集合
 documentation_of: ../../daily/algorithm/AllMarkedTreeRadiusCenters.hpp
 ---
 

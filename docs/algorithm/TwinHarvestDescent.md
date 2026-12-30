@@ -1,5 +1,5 @@
 ---
-title: 二人が同時に下降する収穫路の最大得点
+title: 二本の単調下降路の和集合重み最大化
 documentation_of: ../../daily/algorithm/TwinHarvestDescent.hpp
 ---
 

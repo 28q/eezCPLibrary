@@ -1,5 +1,5 @@
 ---
-title: 二駅間の最短距離を縮めない追加道路の候補数
+title: 指定頂点間の最短距離を縮めない辺追加数
 documentation_of: ../../daily/algorithm/NonshorteningRoadAdditions.hpp
 ---
 

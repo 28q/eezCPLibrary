@@ -1,5 +1,5 @@
 ---
-title: 削除時刻が未知の動的凸包を償却 O(log^(3/2) N) で更新する (IndexedDynamicHull)
+title: 完全オンライン動的凸包の支持点・接線（更新償却 O(log^(3/2) N)）
 documentation_of: ../../fast/geometry/IndexedDynamicHull.hpp
 ---
 

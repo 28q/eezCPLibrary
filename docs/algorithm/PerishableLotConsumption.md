@@ -1,5 +1,5 @@
 ---
-title: 失効時刻の違う入荷ロットを日々できるだけ消費する
+title: 使用可能区間付きの単位タスクの最大実行数
 documentation_of: ../../daily/algorithm/PerishableLotConsumption.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 区間符号反転と最大・最小部分列和
+title: 区間符号反転・区間最大／最小連続部分配列和
 documentation_of: ../../daily/data-structure/MaxSubarrayTree.hpp
 ---
 

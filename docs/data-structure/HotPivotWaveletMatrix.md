@@ -1,5 +1,5 @@
 ---
-title: 頻出する値が一つある動的 Wavelet Matrix
+title: 頻出値を分離した動的 Wavelet Matrix（区間順位・値域頻度）
 documentation_of: ../../fast/data-structure/HotPivotWaveletMatrix.hpp
 ---
 

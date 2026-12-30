@@ -1,5 +1,5 @@
 ---
-title: 出口までの最小歩数を保ったまま拾える報酬を最大化する
+title: 最短距離を保つ格子路の最大回収重み
 documentation_of: ../../daily/algorithm/ShortestMazeLoot.hpp
 ---
 

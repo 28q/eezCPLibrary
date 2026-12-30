@@ -1,5 +1,5 @@
 ---
-title: 部分正方形を回転して周囲の薄い氷を同時に減らす
+title: 二冪サイズ部分正方形の回転と正近傍数による減算反復
 documentation_of: ../../daily/algorithm/IceBlockFirestorm.hpp
 ---
 

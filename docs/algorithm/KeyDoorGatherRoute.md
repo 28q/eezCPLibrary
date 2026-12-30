@@ -1,5 +1,5 @@
 ---
-title: 迷路で対応する鍵を集めながら扉を通る
+title: ラベル集合の収集状態と進入条件付き格子最短路
 documentation_of: ../../daily/algorithm/KeyDoorGatherRoute.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 隣り合う同色の 2 ビットを反転する
+title: 隣接する 00↔11 の置換による二値列変換
 documentation_of: ../../daily/algorithm/EqualBitPairFlipDistance.hpp
 ---
 

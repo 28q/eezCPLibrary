@@ -1,5 +1,5 @@
 ---
-title: 駅ごとに到達距離と定額の異なる乗合の最小旅費
+title: 頂点別半径と一律辺費用を持つ暗黙グラフ最短路
 documentation_of: ../../daily/algorithm/FlatFareLocalTaxiRelays.hpp
 ---
 

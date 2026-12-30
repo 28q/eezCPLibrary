@@ -1,5 +1,5 @@
 ---
-title: 小置換の異なる固定操作での厳密最短距離
+title: 小規模順列の制約付き交換・区間反転の最短手順
 documentation_of: ../../daily/algorithm/SmallPermutationMoveDistances.hpp
 ---
 
@@ -19,7 +19,7 @@ int main() {
 
 <a id="weighted-boundary-adjacent-swap-distance"></a>
 
-## 境界別の料金で隣接交換を最小化
+## 添字境界ごとの費用付き最小隣接交換費用
 
 2小置換 A,B と各隣接境界の非負費用が与えられる。境界 i の隣接交換のたびに費用 price[i] を払うとき、A から B への最小費用を求める。
 
@@ -29,9 +29,9 @@ int main() {
 
 <a id="minimum-path-parallel-swap-rounds"></a>
 
-## 離散隣接ペアの同時交換の最小ラウンド
+## 添字の重ならない隣接対の同時交換による小規模置換変換の最小回数
 
-2小置換 A,B が与えられる。1ラウンドで位置を共有しない複数の隣接ペアを一斉に交換できるとき、最少ラウンドの手順を求める。
+長さ N≤9 の2置換 A,B に対し、1回の操作で位置を共有しない複数の隣接対を同時に交換できる。A を B にする最小操作回数と手順を求める。
 
 `minimum_parallel_adjacent_swap_rounds(a,b)`：各ラウンドの隣接交換左端集合列。N≤9。
 
@@ -39,7 +39,7 @@ int main() {
 
 <a id="minimum-fixed-width-reversal-schedule"></a>
 
-## 指定長区間の反転だけで置換を一致
+## 固定長区間の反転だけで置換を一致させる最小回数
 
 2小置換 A,B と固定長 K が与えられる。毎回ちょうど K 項の連続区間を反転する操作に限り、A を B に一致させる最短手順を求める。
 

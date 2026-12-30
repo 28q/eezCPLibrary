@@ -1,5 +1,5 @@
 ---
-title: 三つの所属枠をちょうど満たし、個人別の報酬合計を最大化する
+title: 三グループの指定サイズを満たす割当利得最大化
 documentation_of: ../../daily/algorithm/ThreeQuotaRewardAssignment.hpp
 ---
 

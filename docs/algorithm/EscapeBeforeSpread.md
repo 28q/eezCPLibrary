@@ -1,5 +1,5 @@
 ---
-title: 拡散が来る前に避難できる最遅出発を求める
+title: 多始点の最早到達時刻より前を通る経路の最遅出発時刻
 documentation_of: ../../daily/algorithm/EscapeBeforeSpread.hpp
 ---
 

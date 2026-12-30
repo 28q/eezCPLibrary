@@ -1,5 +1,5 @@
 ---
-title: 一斉解禁後に選んだ区間だけを倍速にする最短所要時間
+title: 解禁時刻後の倍速化区間数上限付き最短移動時間
 documentation_of: ../../daily/algorithm/LateSectionAccelerations.hpp
 ---
 

@@ -2,8 +2,8 @@
   {
     "id": "cyclic-unit-consumption-quotas",
     "family": "range",
-    "title": "円環を巡って空の点を飛ばし K 個消費した後の残量",
-    "problem": "非負在庫列を位置 0 から円環順に巡る。空でない点からだけ一つずつ取り、合計 $K$ 個取ったときの全在庫を求める。",
+    "title": "円環上の正の要素を順に単位減算する K 回後の列",
+    "problem": "非負整数列を位置0から円環順に走査する。正の要素からだけ1ずつ減算し、計 K 回減算した後の列を求める。",
     "result": "元の順序の残量列。在庫が $K$ に満たなければ全て 0。",
     "path": "daily/algorithm/CyclicUnitConsumption.hpp",
     "aliases": [
@@ -28,8 +28,8 @@
   {
     "id": "typed-demand-minimum-peak-stock",
     "family": "range",
-    "title": "需要を全て満たし保管数のピークを最小にする採取計画",
-    "problem": "時刻順に品目付きの入手機会と必須消費が与えられる。各機会を受け取るか見送るか選び、全消費を満たしたときの同時保管個数のピークを最小化する。",
+    "title": "時系列の種類別追加・必須削除における最大保持数の最小化",
+    "problem": "種類ごとの追加候補と必須削除が時系列に与えられる。各追加候補を採用するか選択して、すべての種類別必須削除が可能な状態を保つ。保持する要素数の最大値を最小化する。",
     "result": "最少ピークと、受け取るイベントの 0 始まりの位置。実現不能なら `nullopt`。",
     "path": "daily/algorithm/TypedDemandPeakInventory.hpp",
     "aliases": [
@@ -69,7 +69,7 @@
   {
     "id": "monochrome-component-online-repaint",
     "family": "range",
-    "title": "指定点の単色連を塗り替えて任意色の個数を答える",
+    "title": "極大同値区間への一括代入と値の出現数クエリ",
     "problem": "整数色列に対し、「指定位置を含む極大な同色区間全体を指定色に塗る」と「指定色の点数を返す」を順次行う。",
     "result": "`paint(i,v)`、`count(v)`、`color_at(i)` で更新と状態参照を行う。",
     "path": "daily/algorithm/MonochromeComponentRepaint.hpp",
@@ -174,7 +174,7 @@
   {
     "id": "paired-distinct-retained-window",
     "family": "range",
-    "title": "各値が等しい二個組だけに一回ずつ現れる最長区間を残す",
+    "title": "隣接同値ペアからなり各値が1ペアだけ現れる最長区間",
     "problem": "両端を好きな個数ずつ削り、残る列を「同じ値 2 個ずつの組からなり、各値の組は一度だけ」の形にする。残せる最長区間を求める。",
     "result": "0 始まり半開区間。最長が複数なら最も左のもの、有効な非空区間がないなら `[0,0)`。",
     "path": "daily/algorithm/DistinctEqualPairWindow.hpp",
@@ -187,7 +187,7 @@
   {
     "id": "trampoline-pass-minimum",
     "family": "range",
-    "title": "以前の跳躍幅で前進しつつ各台を1へ減らす最少走査",
+    "title": "現在値を歩幅として右移動し単位減算する最小走査回数",
     "problem": "正の整数列の任意の位置から走査を開始する。現在値 $s$ だけ右へ跳び、踏んだ点の値は $\\max(1,s-1)$ にする。列外で一走査を終える。全点を 1 にする最少走査数を求める。",
     "result": "最少走査数と各位置から追加で開始する回数。",
     "path": "daily/algorithm/ForwardTrampolinePasses.hpp",
@@ -213,7 +213,7 @@
   {
     "id": "batched-quota-debt-repayments",
     "family": "range",
-    "title": "残量に比例する日次引き落としの最大除数を求める",
+    "title": "残量 D から max(floor(D/X),M) を引く K 回以内の最大 X",
     "problem": "残量 $D$ から毎日、現在残量を除数 $X$ で割った商と最低日量 $M$ の大きい方だけを引く（0 を下回ると終了）。$K$ 日以内に終える正の除数のうち指定上限以下で最大のものを求める。",
     "result": "最大の除数。正の上限が無いか期日内に終えられない場合は `nullopt`。",
     "path": "daily/algorithm/GroupedQuotaRepayment.hpp",

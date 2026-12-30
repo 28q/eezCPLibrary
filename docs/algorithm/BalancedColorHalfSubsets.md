@@ -1,5 +1,5 @@
 ---
-title: 半分ずつに分けて両袋の種類数を等しくする方法数
+title: 等サイズ分割で両集合の異なる値の個数が一致する分割数
 documentation_of: ../../daily/algorithm/BalancedColorHalfSubsets.hpp
 ---
 

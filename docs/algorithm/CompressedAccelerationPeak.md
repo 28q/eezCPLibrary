@@ -1,5 +1,5 @@
 ---
-title: 等加速度の区間列から二重累積和の最高位置を計算
+title: 区間ごとに一定増分の二重累積和の最大値
 documentation_of: ../../daily/algorithm/CompressedAccelerationPeak.hpp
 ---
 

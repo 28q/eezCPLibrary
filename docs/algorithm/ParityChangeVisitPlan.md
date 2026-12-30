@@ -1,5 +1,5 @@
 ---
-title: 前方だけを訪れ偶奇を切り替えるたび課金される最高得点
+title: 偶奇が異なる連続選択に費用がかかる部分列和の最大化
 documentation_of: ../../daily/algorithm/ParityChangeVisitPlan.hpp
 ---
 

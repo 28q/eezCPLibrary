@@ -1,5 +1,5 @@
 ---
-title: 同行か同列に仲間が残る石を最大個数だけ取り除く
+title: 同行・同列グラフの連結成分ごとの一点を残す最大削除数
 documentation_of: ../../daily/algorithm/SharedLineStoneRemoval.hpp
 ---
 

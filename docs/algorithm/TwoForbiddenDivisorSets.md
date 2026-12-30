@@ -1,5 +1,5 @@
 ---
-title: 倍数を避ける 2 袋を重複なしで作る
+title: 指定倍数を除いた互いに重ならない二集合の最大要素の最小化
 documentation_of: ../../daily/algorithm/TwoForbiddenDivisorSets.hpp
 ---
 

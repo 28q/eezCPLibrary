@@ -2,7 +2,7 @@
   {
     "id": "parking-arrival-order",
     "family": "transport",
-    "title": "希望枠から順に停めた車の入庫順を復元する",
+    "title": "希望添字からの逐次空き位置割当における挿入順復元",
     "problem": "円形の駐車場と、各車の希望枠・最終配置が与えられる。希望枠から時計回りに最初の空枠へ停める操作でその配置を作る到着順を求める。",
     "result": "可否・実際の入庫順",
     "path": "daily/algorithm/ParkingArrivalOrder.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "circular-fuel-starts",
     "family": "transport",
-    "title": "有限タンクで一周する最小出発燃料を全駅で求める",
+    "title": "容量上限付き円環の全始点の最小初期残量",
     "problem": "円形の道の各駅に補給量と次駅までの消費量が与えられる。タンク容量を越えた補給は捨て、各出発駅から一周するための最小初期燃料を求める。",
     "result": "駅ごとの最小初期燃料または不可能",
     "path": "daily/algorithm/CircularFuelStarts.hpp",
@@ -30,9 +30,9 @@
   {
     "id": "line-machine-balance",
     "family": "transport",
-    "title": "洗濯機が1回ずつ隣に渡して在庫を均等化する",
-    "problem": "道上の各機械の在庫が与えられる。各ラウンド、各機械は開始時の在庫から高々1個をどちらかの隣へ渡せる。全機械を同数にする最少ラウンド数を求める。",
-    "result": "最少ラウンド数、均等化できなければ不可能",
+    "title": "隣接要素への同時単位移送で全要素を一致させる最小時刻",
+    "problem": "非負整数列が与えられる。各整数時刻に各位置は開始時の残量から高々一単位を左右いずれかの隣へ送れる。",
+    "result": "全成分を同値にする最少時刻を求める。不可能なら解なし。",
     "path": "daily/algorithm/LineMachineBalance.hpp",
     "aliases": [
       "均等化",
@@ -47,7 +47,7 @@
   {
     "id": "momentum-frog-route",
     "family": "transport",
-    "title": "直前の跳躍距離から1だけ伸縮して石を渡る",
+    "title": "前回跳躍距離±1の遷移制約付き一次元点間到達",
     "problem": "0から始まる整列済みの石の座標が与えられる。最初は1、以後は前回の距離から高々1変えて右へ跳ぶとき、最後の石への最少手順を求める。",
     "result": "最少跳躍回数の石番号列、または不可能",
     "path": "daily/algorithm/MomentumFrogRoute.hpp",
@@ -61,7 +61,7 @@
   {
     "id": "line-peg-capture",
     "family": "transport",
-    "title": "隣の駒を飛び越えて取り除き指定配置を作る",
+    "title": "二隣接駒の飛越削除による一次元配置変換",
     "problem": "長さ22以下の一次元盤と0/1配置 $P,Q$ が与えられる。駒が隣の駒を越えて空きマスへ着地し、越えた駒を除いて $Q$ を作る手順を求める。",
     "result": "可否・飛ぶ駒の始点と着地点",
     "path": "daily/algorithm/LinePegCapture.hpp",
@@ -75,7 +75,7 @@
   {
     "id": "two-courier-requests",
     "family": "transport",
-    "title": "2人の配達員で順番どおりに地点を訪れる",
+    "title": "二点による固定順の指定座標訪問の最短総移動距離",
     "problem": "数直線上の2人の初期位置と依頼地点列が与えられる。各依頼でどちらか1人をその地点に移し、順に全依頼を処理する最小総移動距離を求める。",
     "result": "最小総移動距離",
     "path": "daily/algorithm/TwoCourierRequests.hpp",
@@ -89,7 +89,7 @@
   {
     "id": "circular-barn-energy",
     "family": "transport",
-    "title": "円環で駒を時計回りに配り移動距離の二乗和を最小化する",
+    "title": "円環上の一方向割当で距離の二乗和を最小化",
     "problem": "各位置の供給個数 $P$ と需要個数 $Q$ が与えられる。各駒を時計回りに割り当てるとき、個別の移動距離の二乗和を最小にする。",
     "result": "最小エネルギーと供給元・需要先の数量対応",
     "path": "daily/algorithm/CircularBarnEnergy.hpp",
@@ -103,7 +103,7 @@
   {
     "id": "falling-ant-exit-order",
     "family": "transport",
-    "title": "衝突で向きを変えるアリの落下順を復元する",
+    "title": "数直線上の等速点の衝突反転後の端点到達順",
     "problem": "棒の内側の相異なる位置にアリがいて、速さ1で進む。出会うと両者とも反転し、端で落ちる。各個体の落下時刻・端・番号を求める。",
     "result": "実際の個体番号つきの落下イベント",
     "path": "daily/algorithm/FallingAntExitOrder.hpp",
@@ -117,7 +117,7 @@
   {
     "id": "car-fleet-merge-times",
     "family": "transport",
-    "title": "前の車列に追いつく最初の時刻を分数で求める",
+    "title": "同方向の等速点列で前方点に追いつく最初の時刻",
     "problem": "位置順に並んだ車の位置と速度が与えられる。追いついた車は前車列と同じ速度になるとき、各車自身が前車列に合流する最初の時刻を求める。",
     "result": "各車の初回合流時刻（既約分数）または接触なし",
     "path": "daily/algorithm/CarFleetMergeTimes.hpp",
@@ -131,7 +131,7 @@
   {
     "id": "domino-push-completion",
     "family": "transport",
-    "title": "指定の倒れ方を作る最少の追加初動を求める",
+    "title": "方向付き一次元伝播で指定最終状態を作る最少初期追加点数",
     "problem": "初めに倒す向きが一部指定されたドミノ列 $P$ と、静止後の目標 $Q$ が与えられる。時刻0に追加で倒す枚数を最小にして $Q$ を作る。",
     "result": "可否・最少追加枚数・完成した初期配置",
     "path": "daily/algorithm/DominoPushCompletion.hpp",

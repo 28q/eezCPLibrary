@@ -1,5 +1,5 @@
 ---
-title: 連番駅が誘導する区画の連結成分数の総和
+title: 全頂点番号区間の誘導森の連結成分数総和
 documentation_of: ../../daily/algorithm/IntervalInducedForestComponentTotal.hpp
 ---
 

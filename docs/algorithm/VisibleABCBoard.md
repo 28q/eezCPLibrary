@@ -1,5 +1,5 @@
 ---
-title: 最初に見える文字から ABC 盤面を構成する
+title: 行・列のラベル数と最初の非空ラベル指定による配置構成
 documentation_of: ../../daily/algorithm/VisibleABCBoard.hpp
 ---
 

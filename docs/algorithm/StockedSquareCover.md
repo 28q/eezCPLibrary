@@ -1,5 +1,5 @@
 ---
-title: 各辺長の在庫が限られる正方形紙で印だけを覆う最少枚数
+title: 個数上限付き正方形による二値1セルの非重複完全被覆の最少個数
 documentation_of: ../../daily/algorithm/StockedSquareCover.hpp
 ---
 

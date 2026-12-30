@@ -1,5 +1,5 @@
 ---
-title: 少数の特別頂点を除くと森になるグラフの最短距離
+title: 指定頂点集合を除くと森になるグラフの頂点対最短距離
 documentation_of: ../../fast/graph/ForestPortalDistanceIndex.hpp
 ---
 

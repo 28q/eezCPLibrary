@@ -1,5 +1,5 @@
 ---
-title: 袋から同じ品揃えを何組も取り出せるように、所定長の品揃えを選ぶ
+title: 同じ長さの多重集合を最大回数抽出するための頻度割当
 documentation_of: ../../daily/algorithm/ReplicableExtractionPattern.hpp
 ---
 

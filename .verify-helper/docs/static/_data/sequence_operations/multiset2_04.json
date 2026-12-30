@@ -2,7 +2,7 @@
   {
     "id": "bag-pair-with-guest-height",
     "family": "multiset",
-    "title": "ゲスト一人を足して身長差の総和が最小のペアを組む",
+    "title": "一要素を追加して全要素をペアにする絶対差総和最小化",
     "problem": "奇数人の身長とゲスト候補の身長が与えられる。候補から 1 人を選び、全員を 2 人組にする。",
     "result": "組内の身長差の合計が最小となる値とゲストの添字を求める",
     "path": "daily/algorithm/GuestHeightPairing.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-perishable-lot-consumption",
     "family": "multiset",
-    "title": "失効時刻の違う入荷ロットを日々できるだけ消費する",
+    "title": "使用可能区間付きの単位タスクの最大実行数",
     "problem": "各ロットには入荷日 $s$、失効日 $e$、個数がある。利用日は $s\\le d<e$ で、全ロット合計で 1 日に 1 個まで消費できる。",
     "result": "消費可能な最大個数を、日付ごとの配列に展開せず求める",
     "path": "daily/algorithm/PerishableLotConsumption.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-split-and-cede-largest-baskets",
     "family": "multiset",
-    "title": "果実を籠に分け、大きい半分を譲った後の収穫を最大にする",
+    "title": "整数を分割して下位半数の和を最大化（異なる元要素は混合不可）",
     "problem": "木ごとに果実数がある。偶数 $K$ 個の籠に分け、同じ籠に異なる木の果実は入れない。取り残し・空の籠を許す。",
     "result": "中身の大きい $K/2$ 籠を相手に渡したあとの個数を最大化する",
     "path": "daily/algorithm/CededBerryBaskets.hpp",
@@ -41,9 +41,9 @@
   {
     "id": "bag-uniform-plate-depletion",
     "family": "multiset",
-    "title": "空皿も含めた一様抽選で全皿を空にする期待回数を求める",
-    "problem": "各皿に 0～3 個の寿司がある。毎回、空皿を含め全皿から一様に選び、中身があれば 1 個食べる。",
-    "result": "全て空になるまでに選ぶ回数の期待値を求める",
+    "title": "各要素を一様に選んで正なら 1 減らす全零化の期待回数",
+    "problem": "各値は 0〜3 の整数である。毎回、全位置から一様に一位置を選び、正なら 1 減らす。",
+    "result": "全要素が 0 になるまでの期待操作回数を求める。",
     "path": "daily/algorithm/UniformPlateDepletion.hpp",
     "aliases": [
       "AtCoder DP J",
@@ -54,7 +54,7 @@
   {
     "id": "bag-paired-or-single-increments",
     "family": "multiset",
-    "title": "単独と二人同時の加算を使い最小費用で全値をそろえる",
+    "title": "一要素・二要素同時加算で全値を一致させる最小費用",
     "problem": "一つの値を 1 増やす費用を $u$、異なる二つの値をそれぞれ 1 増やす費用を $v$ とする。目標値は自由。",
     "result": "全部が同じ値になる最小費用と、省略できない場合がある初期最大値を超えた目標も求める",
     "path": "daily/algorithm/PairedOrSingleIncrements.hpp",
@@ -80,9 +80,9 @@
   {
     "id": "bag-two-star-unlock-completion",
     "family": "multiset",
-    "title": "二段階の星条件を満たして全ステージを最少手数で完了する",
-    "problem": "ステージごとに 1 星・2 星クリアの現在星数しきい値がある。2 星は直接クリアでき、各ステージから得る星は合計 2 まで。",
-    "result": "全ステージで 2 星にする最少プレイ回数と順番を求める",
+    "title": "二段階の到達条件と 1・2 の加算値をもつ操作の最小実行回数",
+    "problem": "各対象に現在の合計値が満たすべき 1 段階目・2 段階目の下限がある。直接 2 段階目を実行してよく、その対象で初めて得た増分と残りの増分を合わせて対象ごとに合計 2 を得る。",
+    "result": "全対象を 2 段階目まで実行する最少回数と順序を求める。",
     "path": "daily/algorithm/TwoStarUnlockCompletion.hpp",
     "aliases": [
       "Code Jam Kingdom Rush",
@@ -93,9 +93,9 @@
   {
     "id": "bag-absorb-or-edit-motes",
     "family": "multiset",
-    "title": "小さい粒を吸収し、全粒を処理する最小編集回数を求める",
-    "problem": "初期の正の大きさが与えられる。それより厳密に小さい粒は無料で吸収して自分に加えられる。正の大きさの新粒追加と既存粒削除は 1 回 1 費用。",
-    "result": "既存粒をすべて吸収または削除するための最少費用を求める",
+    "title": "現在値より小さい正整数の加算と挿入・削除による全要素消去",
+    "problem": "初期値が正整数で与えられる。現在値未満の要素を無料で取り除き、その値を現在値に加えられる。正整数の追加と既存要素の削除の費用は各 1。",
+    "result": "元の全要素を加算による除去または単純削除する最小費用を求める。",
     "path": "daily/algorithm/AbsorbOrEditMotes.hpp",
     "aliases": [
       "Code Jam Osmos",

@@ -1,5 +1,5 @@
 ---
-title: 浸水後も上下を渡れる最後の時点を求める
+title: 点削除後に上辺と下辺が連結な最後の時刻
 documentation_of: ../../daily/algorithm/LastDryCrossing.hpp
 ---
 

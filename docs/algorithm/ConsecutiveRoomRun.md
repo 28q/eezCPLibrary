@@ -1,5 +1,5 @@
 ---
-title: 連番の部屋だけに進める迷路の最長訪問列を求める
+title: 値が 1 ずつ増加する格子隣接路の最大長
 documentation_of: ../../daily/algorithm/ConsecutiveRoomRun.hpp
 ---
 

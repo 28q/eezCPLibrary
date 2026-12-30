@@ -1,5 +1,5 @@
 ---
-title: 駅を順に閉鎖した際の全駅対最短距離の総和
+title: 逐次頂点削除後の全頂点対距離和
 documentation_of: ../../daily/algorithm/StationRetirementDistanceTotals.hpp
 ---
 

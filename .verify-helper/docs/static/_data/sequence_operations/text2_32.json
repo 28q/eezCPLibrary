@@ -47,7 +47,7 @@
   {
     "id": "text-reorder-bag-to-pack-two-fixed-literal-words",
     "family": "text",
-    "title": "並べ替え後に二種類の指定語の非重複コピーを合計最多にする",
+    "title": "文字の多重集合から二パターンの非交差出現数を最大化",
     "problem": "文字在庫と固定の非空語 $X,Y$ に対し、全在庫を並べ替えて、互いに位置が重ならない $X,Y$ のコピーの個数を合計最大にする。",
     "result": "各語の採用数と全文字を使った完成語",
     "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
@@ -92,7 +92,7 @@
   {
     "id": "text-allocate-equal-width-words-minimizing-order-statistic",
     "family": "text",
-    "title": "文字在庫を等幅の複数語に分け、指定順位の語を最小にする",
+    "title": "等長 N 文字列への文字分配による辞書順第 K 位の最小化",
     "problem": "全ての文字を幅 $L$ の $N$ 語に分配し、完成語を整列した際の第 $K$ 語が辞書順最小になる割当を求める。",
     "result": "実際の整列済み語列、在庫数が合わなければなし",
     "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
@@ -107,8 +107,8 @@
   {
     "id": "text-split-two-role-bit-columns-into-complementary-balanced-halves",
     "family": "text",
-    "title": "二つの役割ビット列から、互いに補集合の等人数組で件数をそろえる",
-    "problem": "2本の同長ビット列で、ちょうど半数の添字を選ぶ。選択側の第1列の1数が非選択側の第2列の1数に等しい選び方を求める。",
+    "title": "半数の添字を選び第1二値列の選択和と第2列の非選択和を一致",
+    "problem": "等長の二値列 A,B について、全添字のちょうど半数を選んだ集合 S を作り、選択した A の要素和と選択しなかった B の要素和が等しくなる選択を求める。",
     "result": "選択した0始まりの添字列、または不可能",
     "path": "daily/string/ConstrainedWordBagsAndPrefixes.hpp",
     "anchor": "text-split-two-role-bit-columns-into-complementary-balanced-halves",

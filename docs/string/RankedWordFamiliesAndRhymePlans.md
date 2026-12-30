@@ -1,5 +1,5 @@
 ---
-title: ラン言語の抽出・語順の選択・押韻の組合せ
+title: 同字区間の抽出・辞書順位・終端クラス付き列数
 documentation_of: ../../daily/string/RankedWordFamiliesAndRhymePlans.hpp
 ---
 
@@ -7,9 +7,9 @@ documentation_of: ../../daily/string/RankedWordFamiliesAndRhymePlans.hpp
 
 <a id="text-count-distinct-extractions-with-self-describing-runs"></a>
 
-## 各ランの長さがその値に等しい抽出結果を数える
+## 各極大同値区間の長さが値と等しい相異なる部分列・部分区間数
 
-正整数列から、各同値ランの長さがその値である非空列を抽出する。非連続部分列または連続区間として現れる、異なる値列の個数を求める。
+正整数列から、各極大同値連続区間の長さがその値である非空列を抽出する。部分列または連続区間として現れる相異なる値列の個数を求める。
 
 - **API:** `SelfDescribingRunWords::distinct_subsequences(a); distinct_factors(a)`。値は任意の正整数。出現位置だけが違う同じ結果は一度だけ数える。
 - **根拠:** 非連続版は各語の最左埋め込みの末尾でのみ数える。新たな v のランを完了するとき、直近v回の最初の位置とその一つ前の出現の間で終わる既存語を足す（前の出現がなければ空語も可）。区間版は開始と終了のランだけ切ってよいので、各開始ランの最大トークン長を逆算する。この長さで切った接尾辞を整列し、直前とのLCPを差し引く。
@@ -37,9 +37,9 @@ documentation_of: ../../daily/string/RankedWordFamiliesAndRhymePlans.hpp
 
 <a id="text-count-fixed-meter-lines-with-rhyme-classes"></a>
 
-## 音節長と脚韻の指定に従う詩の個数を求める
+## 長さと終端クラス制約を満たす複数の文字列連結の個数
 
-各語の音節長と韻クラス、各行の合計音節長、行ごとの韻記号を与える。同じ記号の行は同じクラスの語で終わるように、語を繰り返し選ぶ詩の個数を求める。
+各辞書要素の正整数長とクラス番号、各行の合計長の指定値、行ごとの同値条件ラベルが与えられる。各行を要素列で埋めて合計長を指定値と等しくし、同じラベルの行の末尾クラスを一致させる割当数を求める。
 
 - **API:** `count_rhyme_class_poems(words,syllables,scheme)`。同じ属性の異なる語は別候補。各語と行の音節数は正。異なる記号同士は同じ韻でも可。
 - **根拠:** 音節長ごとの語列数に最終語を足して韻クラス別の行数を得る。m行を持つ韻記号の選択数は各クラスの行数のm乗の和。異なる記号は独立なので積を取る。
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/RankedWordFamiliesAndRhymePlans.hpp
 
 <a id="text-reduce-three-symbol-fission-factors"></a>
 
-## 等字対の消去と他二字への分裂で一字にできるか調べる
+## 隣接等字の削除と他の二文字への置換による長さ1への縮約
 
 三種類の文字からなる語に対して、隣接等字を消すか、一文字を残り二文字（任意順）に分裂できる。指定区間を一字にできる場合、その文字を求める。
 
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/RankedWordFamiliesAndRhymePlans.hpp
 
 <a id="text-trim-and-reletter-exposed-endpoints"></a>
 
-## 両端削除と露出文字の変更だけで目標語にする
+## 両端削除と両端の一点置換による最小文字列変換回数
 
 元語の先頭か末尾を一字削除するか、その位置を任意の一字に書き換える。目標と一致する最少手数と保存した区間を求める。
 
@@ -67,7 +67,7 @@ documentation_of: ../../daily/string/RankedWordFamiliesAndRhymePlans.hpp
 
 <a id="text-shortest-aligned-block-separating-labeled-words"></a>
 
-## 二群の語を必ず区別する最短の共通列区間を求める
+## 二群の文字列の部分区間集合が交わらない最短共通添字区間
 
 等幅の語を二群に分けて与える。同じ列区間を全語から切り出したとき、二群の部分語集合が交わらない最短区間を求める。
 
@@ -87,7 +87,7 @@ documentation_of: ../../daily/string/RankedWordFamiliesAndRhymePlans.hpp
 
 <a id="text-choose-cyclic-alphabet-for-fewest-passes"></a>
 
-## 語を順に打つアルファベット周回の最少回数と順序を求める
+## アルファベット順を選んだ周期列に入力を含む最小周期数
 
 文字の巡回順を一度自由に選び、その並びを繰り返した語から入力を部分列として読む。必要な最少周回数と一つの最適順を求める。
 
@@ -97,7 +97,7 @@ documentation_of: ../../daily/string/RankedWordFamiliesAndRhymePlans.hpp
 
 <a id="text-possible-rank-intervals-of-distinct-anagrams"></a>
 
-## 元の語が全て異なる条件で各アナグラムの順位範囲を求める
+## 各文字列の相異なる並べ替え結果の順位の最小・最大
 
 複数の語の各内部を並べ替え、結果が相異なるようにする。ソートしたリスト上で各項目が取りうる最小順位と最大順位を求める。
 

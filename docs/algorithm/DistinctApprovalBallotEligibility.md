@@ -1,5 +1,5 @@
 ---
-title: 各審査員が異なる定数個に加点するとき、入選できる候補を判定する
+title: 一回に異なる V 要素へ加算する操作後に上位 P 位になれる添字
 documentation_of: ../../daily/algorithm/DistinctApprovalBallotEligibility.hpp
 ---
 

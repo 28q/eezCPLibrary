@@ -1,5 +1,5 @@
 ---
-title: 各点の倍数・約数条件に共通解がある最少区間へ分ける
+title: b[i]|x かつ x|a[i]b[i] を満たす共通 x ごとの最小区間分割
 documentation_of: ../../daily/algorithm/BundleRatioOfferBlocks.hpp
 ---
 

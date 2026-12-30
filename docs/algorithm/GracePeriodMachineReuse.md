@@ -1,5 +1,5 @@
 ---
-title: 使用後の準備状態が猶予時間だけ続く設備に予約を割り当て、再準備を減らす
+title: 終了と次の開始の間隔制約付き区間マッチングの最大組数
 documentation_of: ../../daily/algorithm/GracePeriodMachineReuse.hpp
 ---
 

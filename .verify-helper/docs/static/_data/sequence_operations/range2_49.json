@@ -2,7 +2,7 @@
   {
     "id": "periodic-duplicate-stack-erasure",
     "family": "range",
-    "title": "周期列を読み、重複した値まで巻き戻した後の列",
+    "title": "既出値からの接尾辞削除を周期列に適用した最終列",
     "problem": "整数列を $K$ 回繰り返して順に読む。読んだ値がスタックにないなら追加し、あるならその位置から末尾までを消して今回は追加しない。最終スタックを求める。",
     "result": "スタック底からの値を返す。",
     "path": "daily/algorithm/PeriodicDuplicateStackErasure.hpp",
@@ -82,7 +82,7 @@
   {
     "id": "fixed-bracket-rating-probabilities",
     "family": "range",
-    "title": "固定された勝ち抜き表で各ラウンドを通過する確率",
+    "title": "固定二分トーナメントにおける各要素の勝利数別到達確率",
     "problem": "強さが整数レーティングの選手が、並び順を固定した二分トーナメントで争う。選手ごとに、各ラウンドを生き残る確率を求める。",
     "result": "結果 [r][i] は選手 i が r 回勝つ確率。最終行は優勝確率。",
     "path": "daily/algorithm/FixedBracketRatingProbabilities.hpp",

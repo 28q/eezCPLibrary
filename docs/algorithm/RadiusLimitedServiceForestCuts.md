@@ -1,5 +1,5 @@
 ---
-title: どの駅も指定距離以内で窓口に届くように最多の路線を外す
+title: 全頂点から指定集合への距離制約を保つ木の最大辺削除
 documentation_of: ../../daily/algorithm/RadiusLimitedServiceForestCuts.hpp
 ---
 

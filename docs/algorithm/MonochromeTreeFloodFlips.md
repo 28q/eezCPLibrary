@@ -1,5 +1,5 @@
 ---
-title: 木の単色連結領域の反転で全体を統一
+title: 同値連結成分の二値反転による木全体同値化の最少回数
 documentation_of: ../../daily/algorithm/MonochromeTreeFloodFlips.hpp
 ---
 

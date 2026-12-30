@@ -1,5 +1,5 @@
 ---
-title: 外周に達しない陸地だけの成分・面積・所属をまとめて求める
+title: 外周と非連結な二値四連結成分の面積・所属
 documentation_of: ../../daily/algorithm/ClosedLandComponents.hpp
 ---
 

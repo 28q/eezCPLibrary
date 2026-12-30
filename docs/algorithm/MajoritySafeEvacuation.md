@@ -1,5 +1,5 @@
 ---
-title: 一手二人までで絶対多数を残さず退場させる
+title: 1・2 要素ずつ削除し過半数のラベルを作らない操作列
 documentation_of: ../../daily/algorithm/MajoritySafeEvacuation.hpp
 ---
 

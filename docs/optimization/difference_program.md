@@ -1,5 +1,5 @@
 ---
-title: 硬制約とペナルティ付き差分制約最適化
+title: 整数差分制約と超過ペナルティ付き線形目的最小化
 documentation_of: ../../fast/optimization/DifferenceProgram.hpp
 ---
 

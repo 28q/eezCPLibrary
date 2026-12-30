@@ -1,5 +1,5 @@
 ---
-title: 一票だけを好きな位置に挿せる開票で、途中優勢の発表列の種類数を求める
+title: 一要素挿入で生じる接頭辞和の符号列の種類数
 documentation_of: ../../daily/algorithm/MovableBallotLeadTraces.hpp
 ---
 

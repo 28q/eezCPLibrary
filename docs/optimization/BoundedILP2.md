@@ -1,5 +1,5 @@
 ---
-title: 有界 2 変数整数線形計画 (BoundedILP2)
+title: 有界2変数整数線形計画（ILP）
 documentation_of: ../../fast/optimization/BoundedILP2.hpp
 ---
 

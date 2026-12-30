@@ -1,5 +1,5 @@
 ---
-title: 各袋から高々一品だけ寄付して袋の最小値の和を最大にする
+title: 各多重集合から高々一要素を移して最小値の総和を最大化
 documentation_of: ../../daily/algorithm/OneDonationMinima.hpp
 ---
 

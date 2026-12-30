@@ -1,5 +1,5 @@
 ---
-title: 一定長に達したランの文字だけを複製する
+title: 最小同字連続長制約付き文字複製による列変換
 documentation_of: ../../daily/string/RunStretchPlan.hpp
 ---
 

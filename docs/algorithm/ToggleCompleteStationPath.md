@@ -1,5 +1,5 @@
 ---
-title: 駅の有効無効を反転した後の一本路線判定
+title: 木の頂点集合の動的反転と単純路頂点集合の判定
 documentation_of: ../../daily/algorithm/ToggleCompleteStationPath.hpp
 ---
 

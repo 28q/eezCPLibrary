@@ -1,5 +1,5 @@
 ---
-title: 材料を消費せずに作れる料理を順番に解放する
+title: 前提要素集合付き規則の反復適用による閉包と適用順序
 documentation_of: ../../daily/algorithm/ReusableRecipeUnlocks.hpp
 ---
 

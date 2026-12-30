@@ -1,5 +1,5 @@
 ---
-title: 三角形の部屋で未塗装の隣室を奪い合う二人零和ゲーム
+title: 三角格子上の未訪問隣接セルを選択する零和ゲームの得点差
 documentation_of: ../../daily/algorithm/TriangularPaintingDuel.hpp
 ---
 

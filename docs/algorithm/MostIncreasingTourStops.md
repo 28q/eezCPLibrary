@@ -1,5 +1,5 @@
 ---
-title: 一本道の途中を飛ばして昇順に立ち寄る最大駅数
+title: 木の有向単純路上の最長狭義増加部分列
 documentation_of: ../../daily/algorithm/MostIncreasingTourStops.hpp
 ---
 

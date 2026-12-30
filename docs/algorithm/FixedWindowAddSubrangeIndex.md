@@ -1,5 +1,5 @@
 ---
-title: 指定区間の内側だけで固定幅加算して目標に合わせる
+title: 固定長部分区間の加算による指定区間の列一致判定
 documentation_of: ../../daily/algorithm/FixedWindowAddSubrangeIndex.hpp
 ---
 

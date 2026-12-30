@@ -1,5 +1,5 @@
 ---
-title: 各勤務に必ず一人以上を配置し、二人が別々の満足度基準を満たす割当数を求める
+title: 各位置を A・B・両方に割り当てて二つの総和下限を満たす割当数
 documentation_of: ../../daily/algorithm/DualShiftQuorumCount.hpp
 ---
 

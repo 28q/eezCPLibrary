@@ -1,5 +1,5 @@
 ---
-title: 下りまたは水平移動で二つの海岸へ流れ出せるセルを列挙する
+title: 標高非増加移動で二つの境界集合に到達可能な全セル
 documentation_of: ../../daily/algorithm/DualCoastDrainage.hpp
 ---
 

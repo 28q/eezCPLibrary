@@ -1,5 +1,5 @@
 ---
-title: 独立な一様ダイスの合計点が指定範囲に入る確率を求める
+title: 独立一様整数の和が指定区間に入る確率
 documentation_of: ../../daily/algorithm/UniformDiceSumDistribution.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 数字菱形を両軸対称に埋め込む最小の外枠
+title: 既存ラベル配置を保存する上下・左右対称菱形への最少セル追加
 documentation_of: ../../daily/algorithm/DiamondSymmetryPadding.hpp
 ---
 

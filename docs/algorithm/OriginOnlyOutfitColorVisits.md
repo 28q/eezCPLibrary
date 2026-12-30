@@ -1,5 +1,5 @@
 ---
-title: 原点でのみ装備を替えて色別の地点を巡る最短距離
+title: 原点でのみラベルを変更できる一次元 K 点訪問最短距離
 documentation_of: ../../daily/algorithm/OriginOnlyOutfitColorVisits.hpp
 ---
 

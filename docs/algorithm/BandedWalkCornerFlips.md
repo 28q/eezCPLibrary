@@ -1,5 +1,5 @@
 ---
-title: 上下限のある ±1 歩道で山と谷を入れ替える
+title: 隣接差±1・各点上下限付きの局所極値反転による列変換
 documentation_of: ../../daily/algorithm/BandedWalkCornerFlips.hpp
 ---
 

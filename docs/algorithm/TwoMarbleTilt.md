@@ -1,5 +1,5 @@
 ---
-title: 二つの玉を同時に傾け赤だけを穴に落とす
+title: 二つの点の同時直進移動による指定点のみの吸収到達
 documentation_of: ../../daily/algorithm/TwoMarbleTilt.hpp
 ---
 

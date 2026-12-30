@@ -1,5 +1,5 @@
 ---
-title: 在庫のある色で幅二以上の帯を敷く
+title: 色別個数上限付き幅2以上の単色帯による全盤敷き詰め
 documentation_of: ../../daily/algorithm/StockedStripePainting.hpp
 ---
 

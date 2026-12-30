@@ -2,8 +2,8 @@
   {
     "id": "neighbor-key-spelling-turns",
     "family": "text",
-    "title": "隣のキーだけで綴るときの方向転換数",
-    "problem": "1列の文字盤 P で好きな位置から始め、毎回左右の隣へ 1 歩移って次の文字を読む。単語 Q を綴るときの最少方向転換数を求める。",
+    "title": "一次元文字列の隣接位置への歩行で目標文字列を読む最小方向転換数",
+    "problem": "一次元に並んだ文字列 P 上の好きな位置から始め、毎回左右の隣へ1歩移って次の文字を読む。目標文字列 Q を読む最少方向転換数を求める。",
     "result": "最少方向転換数、綴れなければ到達不能。",
     "path": "daily/string/KeyboardSpellingOperations.hpp",
     "anchor": "neighbor-key-spelling-turns",
@@ -17,8 +17,8 @@
   {
     "id": "rotating-dial-word-spelling",
     "family": "text",
-    "title": "円盤を回して押す最少操作数",
-    "problem": "環状の文字盤 P の位置 0 から開始する。隣への回転または現在文字の確定を 1 手として Q を綴る。",
+    "title": "円環文字列の隣接移動と現在要素取得による最小構成回数",
+    "problem": "円環文字列 P の位置0から始める。隣接位置への移動または現在文字の出力を1操作として、目標文字列 Q を出力する最小操作回数を求める。",
     "result": "回転と確定を合計した最少手数。",
     "path": "daily/string/KeyboardSpellingOperations.hpp",
     "anchor": "rotating-dial-word-spelling",
@@ -31,7 +31,7 @@
   {
     "id": "bidirectional-subsequence-passes",
     "family": "text",
-    "title": "左右を選ぶ複数回走査で単語を綴る",
+    "title": "順方向・逆方向の部分列の反復連結による最小走査回数",
     "problem": "毎回 P の左端か右端を選んで一方向に読み、任意の部分列を追記する。Q を作る最少走査回数と走査方向を求める。",
     "result": "最少回数分の方向と目標の終端。",
     "path": "daily/string/KeyboardSpellingOperations.hpp",
@@ -45,8 +45,8 @@
   {
     "id": "cut-stickers-to-spell-target",
     "family": "text",
-    "title": "シールの文字を切り出して目標を作る",
-    "problem": "各種類を何枚でも使える単語シールから文字を切り離し、自由に並べて Q を作る。使う枚数を最小化する。",
+    "title": "使い放題の文字多重集合から目標文字頻度を満たす最小個数",
+    "problem": "複数種類の文字多重集合を任意個使用できる。そこから取り出した文字を自由に並べて目標文字列 Q を得るのに必要な最小使用個数を求める。",
     "result": "使う最少枚数分のシールの元ID。",
     "path": "daily/string/KeyboardSpellingOperations.hpp",
     "anchor": "cut-stickers-to-spell-target",
@@ -59,8 +59,8 @@
   {
     "id": "two-finger-keyboard-spelling",
     "family": "text",
-    "title": "2本指で単語を打つ最短移動距離",
-    "problem": "幅 W の文字盤に A から Z を行順に配置する。両指の初期位置を自由に選び、単語を打つ移動距離の合計を最小化する。",
+    "title": "格子上の2点による目標文字列の読み出し最小マンハッタン距離",
+    "problem": "幅 W の格子上に A,…,Z を行順に配置する。初期位置が自由な二点から片方ずつ選んで目標文字を持つ座標へ移動し、目標順に文字を取得する最小総マンハッタン距離を求める。",
     "result": "最少マンハッタン移動距離。",
     "path": "daily/string/KeyboardSpellingOperations.hpp",
     "anchor": "two-finger-keyboard-spelling",
@@ -73,7 +73,7 @@
   {
     "id": "delete-before-run-length-encoding",
     "family": "text",
-    "title": "削除予算の下でラン長符号を最短にする",
+    "title": "高々 K 文字削除後のラン長符号の最小長",
     "problem": "P から高々 K 文字を消し、残った列のラン長符号の長さを最小化する。1 個のランは文字のみ、それ以外は文字と十進個数で表す。",
     "result": "最短の符号長。",
     "path": "daily/string/LiteralExpansionOperations.hpp",
@@ -88,7 +88,7 @@
   {
     "id": "square-score-equal-run-removal",
     "family": "text",
-    "title": "同字ブロックを消して二乗得点を最大化する",
+    "title": "同字連続区間の削除長の二乗和最大化",
     "problem": "現在隣接する同じ文字 c 個を消すと c^2 点を得る。どの順で列を空にすれば総得点が最大になるかを値として求める。",
     "result": "最大得点。",
     "path": "daily/string/LiteralExpansionOperations.hpp",
@@ -102,7 +102,7 @@
   {
     "id": "intersect-digit-abbreviated-words",
     "family": "text",
-    "title": "長さ省略を含む二語に共通の綴りがあるか",
+    "title": "数値で任意長部分文字列を表す二パターンの共通展開判定",
     "problem": "英小文字と数字 1..9 からなる二つの省略表記に、共通の展開文字列があるかを判定する。連続数字は最大 3 桁で、任意に区切った各十進数はその長さの自由な文字列を表す。",
     "result": "共通の展開の有無。",
     "path": "daily/string/LiteralExpansionOperations.hpp",
@@ -130,7 +130,7 @@
   {
     "id": "nested-insertion-of-one-literal",
     "family": "text",
-    "title": "固定語を好きな隙間に挿入して列を作る",
+    "title": "固定文字列の反復挿入で目標文字列を構成できるか",
     "problem": "空列から、毎回同じ空でない語 W を現在の任意の隙間に丸ごと挿入できる。目標列 P を作れるかを求める。",
     "result": "厳密な到達判定。固定語が自己重なりする場合も可能。",
     "path": "daily/string/LiteralExpansionOperations.hpp",

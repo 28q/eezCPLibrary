@@ -1,5 +1,5 @@
 ---
-title: 晴天区間で蓄電池を充電しながら歩く
+title: 二種類の残量と条件付き片側回復による最大移動長
 documentation_of: ../../daily/algorithm/SunChargeWalk.hpp
 ---
 

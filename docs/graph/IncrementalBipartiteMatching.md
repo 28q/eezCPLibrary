@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/IncrementalBipartiteMatching.hpp
 
 ## 問題例
 
-作業と担当者の割り当て候補が順に増える。現在の候補で同時に割り当てられる作業数の最大値と、その割り当てを確認する。
+二部グラフへの辺追加ごとに最大マッチングの大きさと対応する辺集合を求める。
 
 ## API
 

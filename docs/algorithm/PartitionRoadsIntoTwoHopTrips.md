@@ -1,5 +1,5 @@
 ---
-title: 全道路を二辺ずつの連続した行程に分ける
+title: 全グラフ辺を長さ2の歩道に分割する構成
 documentation_of: ../../daily/algorithm/PartitionRoadsIntoTwoHopTrips.hpp
 ---
 

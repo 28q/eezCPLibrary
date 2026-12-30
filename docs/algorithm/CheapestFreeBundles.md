@@ -1,5 +1,5 @@
 ---
-title: まとめ買いでグループ内の安い F 個を無料にする
+title: 指定サイズのグループの最小 F 要素を無料にする総費用最小化
 documentation_of: ../../daily/algorithm/CheapestFreeBundles.hpp
 ---
 

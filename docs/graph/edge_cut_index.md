@@ -1,5 +1,5 @@
 ---
-title: 二辺故障索引と三辺連結成分
+title: 高々2辺削除後の連結性・三辺連結成分
 documentation_of: ../../fast/graph/EdgeCutIndex.hpp
 ---
 

@@ -59,7 +59,7 @@
   {
     "id": "dynamic-directional-neighbor-swap-sortability",
     "family": "perm",
-    "title": "左右矢印の更新ごとに隣接交換整列の可否を判定",
+    "title": "各位置の許可交換方向の反転更新後の整列可否",
     "problem": "置換 P と各位置の方向 L/R が与えられる。L の位置では左隣、R の位置では右隣との交換が許可される。矢印を反転する各更新後、P の昇順整列可否を求める。",
     "result": "sortable と flip(i) の真偽。端の外向き矢印は交換なし。",
     "path": "daily/algorithm/PermutationDynamicSortability.hpp",
@@ -115,7 +115,7 @@
   {
     "id": "repair-permutation-after-progressive-erasure",
     "family": "perm",
-    "title": "置換の値を順次消した状態で位置値代入による最小復元",
+    "title": "順列の欠損位置を増やすとき P[i]←i で復元する最小回数",
     "problem": "元置換 P と消失添字列が与えられる。各接頭辞の指定位置の値を欠損とし、位置 i に値 i を書く操作だけで任意の置換に戻す最小回数を求める。",
     "result": "各消失クエリ後の最小書込数。消失は永続だが復元は独立。",
     "path": "daily/algorithm/PermutationConstraintCompletion.hpp",

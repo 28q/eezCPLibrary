@@ -1,5 +1,5 @@
 ---
-title: 連続する指定駅数の上限を守って着ける終端駅
+title: 根からのパス上の連続指定ラベル数上限を満たす葉数
 documentation_of: ../../daily/algorithm/ConsecutiveMarkLimitedLeafArrivals.hpp
 ---
 

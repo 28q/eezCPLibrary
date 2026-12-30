@@ -1,5 +1,5 @@
 ---
-title: 両岸に時刻順の待ち行列ができる渡船
+title: 容量・時刻付き二つのFIFO列の交互移送の到着時刻
 documentation_of: ../../daily/algorithm/TwoBankFerryQueue.hpp
 ---
 

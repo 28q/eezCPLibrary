@@ -1,5 +1,5 @@
 ---
-title: 隣接しない都市に割引を適用して木の全旅程を最安にする
+title: 木の独立頂点集合の通過費半減による全指定経路費用最小化
 documentation_of: ../../daily/algorithm/IndependentTreeTripDiscounts.hpp
 ---
 

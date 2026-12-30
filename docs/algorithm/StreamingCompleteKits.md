@@ -1,5 +1,5 @@
 ---
-title: 必要数が種類ごとに決まったキットを、入荷のたびに完成させる
+title: 動的ラベル頻度から必要頻度ベクトルのコピーを最大抽出
 documentation_of: ../../daily/algorithm/StreamingCompleteKits.hpp
 ---
 

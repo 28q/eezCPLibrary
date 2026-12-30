@@ -1,5 +1,5 @@
 ---
-title: 先行関係の下で枠ごとの選抜確定・不可能人数を求める
+title: 半順序制約下の各要素の可能順位区間と順位閾値の確定数
 documentation_of: ../../daily/algorithm/GuaranteedPrecedencePromotionQuotas.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 同居禁止を保つ合流要求の逐次採否
+title: 禁止頂点対の同成分所属を避ける成分併合クエリ
 documentation_of: ../../daily/algorithm/RestrictedCrewUnionRequests.hpp
 ---
 

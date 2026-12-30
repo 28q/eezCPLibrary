@@ -1,5 +1,5 @@
 ---
-title: 同時刻の面会を伝って知らせが届く最初の時刻
+title: 時刻付き無向辺による同時刻連鎖を許した情報伝播の最早時刻
 documentation_of: ../../daily/algorithm/SimultaneousMeetingNews.hpp
 ---
 

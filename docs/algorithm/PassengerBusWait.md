@@ -1,5 +1,5 @@
 ---
-title: 乗客の最大待ち時間が最小になるように配車する
+title: 到着列の容量付き分割で各組の最大待ち時間を最小化
 documentation_of: ../../daily/algorithm/PassengerBusWait.hpp
 ---
 

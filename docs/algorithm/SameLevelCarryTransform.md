@@ -1,5 +1,5 @@
 ---
-title: 同レベル K 個を次のレベルへ合成する
+title: K 個の同値要素を次の値へ繰り上げる多重集合変換
 documentation_of: ../../daily/algorithm/SameLevelCarryTransform.hpp
 ---
 

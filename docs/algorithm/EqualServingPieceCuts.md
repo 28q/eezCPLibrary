@@ -1,5 +1,5 @@
 ---
-title: 注文数だけ同じ大きさの品片を取り出す最小切断回数を求める
+title: 同長の断片を指定個数取り出す最少切断回数
 documentation_of: ../../daily/algorithm/EqualServingPieceCuts.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 接続先未定の路線を同じ駅に集めた各場合の最短距離
+title: 未定端点を一頂点にまとめて追加したグラフの全候補最短距離
 documentation_of: ../../daily/algorithm/MovableHubStops.hpp
 ---
 

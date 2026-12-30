@@ -2,9 +2,9 @@
   {
     "id": "bag-synchronized-battery-runtime",
     "family": "multiset",
-    "title": "電池を差し替えながら全端末を同時に動かす",
-    "problem": "容量の異なる電池と $K$ 台の端末がある。各分の開始時に電池を自由に割り当て直せるが、同じ電池を同じ分に複数台には使えない。",
-    "result": "全端末が同時に動く最長の整数分数を求める",
+    "title": "K 本の同時処理を容量付き資源で継続できる最大時間",
+    "problem": "容量の異なる資源がある。各整数時刻に相異なる $K$ 個の資源を選び、それぞれの残容量を 1 減らす。各時刻に選び直してよい。",
+    "result": "非負残容量を保って毎時刻 $K$ 個を選べる最大整数時刻数を求める。",
     "path": "daily/algorithm/SwappableBatteryRuntime.hpp",
     "aliases": [
       "LC2141",
@@ -15,9 +15,9 @@
   {
     "id": "bag-two-tariff-eviction",
     "family": "multiset",
-    "title": "二種類の削除費用で必要な空き容量を確保する",
-    "problem": "各アプリに解放容量と削除費用 1 または 2 が与えられる。一度削除したアプリを重ねて選べない。",
-    "result": "合計で少なくとも $T$ を解放する削除費用の最小値を求める",
+    "title": "重みの総和を T 以上にする費用 1・2 の部分集合選択",
+    "problem": "各要素には重みと費用 1 または 2 が与えられる。各要素は高々一度選べる。",
+    "result": "重みの総和が $T$ 以上となる最小費用を求める。",
     "path": "daily/algorithm/TwoTariffEviction.hpp",
     "aliases": [
       "CF1475D",
@@ -28,9 +28,9 @@
   {
     "id": "bag-dyadic-bulk-cover",
     "family": "multiset",
-    "title": "二冪容量の容器を必要量以上になるまで購入する",
-    "problem": "種類 $i$ の容器には $2^i$ 単位入り、価格 $c_i$ で個数制限なく買える。余分に買ってもよい。",
-    "result": "指定量以上を購入する最小費用を求める",
+    "title": "サイズが 2 の冪の無制限ナップサック（必要量以上の最小費用）",
+    "problem": "種類 $i$ の要素はサイズ $2^i$、費用 $c_i$ で、任意個選べる。",
+    "result": "サイズの合計を指定量以上にする最小費用を求める。",
     "path": "daily/algorithm/DyadicBulkCoverCost.hpp",
     "aliases": [
       "CF913C",
@@ -41,9 +41,9 @@
   {
     "id": "bag-best-allowed-menu-pair",
     "family": "multiset",
-    "title": "禁止されたセットを避けて異なる棚から一品ずつ選ぶ",
-    "problem": "二つの棚に価格つきの品がある。各棚から一品ずつ選ぶが、一部の添字の組は同時に選べない。",
-    "result": "合計価格が最大の許可ペアと価格を求める",
+    "title": "禁止添字対を除く二列の最大値和",
+    "problem": "数列 $A,B$ から一要素ずつ選ぶ。一部の添字対 $(i,j)$ は選べない。",
+    "result": "許可された対の最大和とその添字を求める。",
     "path": "daily/algorithm/ForbiddenMenuPairs.hpp",
     "aliases": [
       "ABC331E",
@@ -54,9 +54,9 @@
   {
     "id": "bag-overlapping-approval-quotas",
     "family": "multiset",
-    "title": "二人の支持件数を満たす品を共通の予算から選ぶ",
-    "problem": "各候補に非負費用と、それぞれの人が支持するかを表す 2 個の印がある。両者が支持する品は両者の必要件数に数える。",
-    "result": "両者の指定下限を同時に満たす最小総費用を求める",
+    "title": "二種類の選択数下限を同時に満たす最小費用部分集合",
+    "problem": "各要素は非負費用と二つの二値属性を持つ。選んだ要素の各属性が 1 である個数を独立に数える。",
+    "result": "両属性の個数下限を満たす最小費用を求める。",
     "path": "daily/algorithm/OverlappingApprovalQuotas.hpp",
     "aliases": [
       "CF1374E1",
@@ -67,9 +67,9 @@
   {
     "id": "bag-team-efficiency-performance",
     "family": "multiset",
-    "title": "各人の速度と効率から最良チームを選ぶ",
-    "problem": "人 $i$ の速度 $s_i$ と効率 $e_i$ が与えられる。チームの評価は速度の総和とメンバーの最低効率の積。",
-    "result": "高々 $K$ 人で得られる最大の評価値を求める",
+    "title": "K 要素以下の選択で総和と最小値の積を最大化",
+    "problem": "各要素は値 $s_i,e_i$ を持つ。空でない選択集合について $s_i$ の総和と $e_i$ の最小値の積で評価する。",
+    "result": "高々 $K$ 要素を選んだときの最大評価値を求める。",
     "path": "daily/algorithm/TeamEfficiencyPerformance.hpp",
     "aliases": [
       "LC1383",
@@ -93,9 +93,9 @@
   {
     "id": "bag-bounded-team-widths",
     "family": "multiset",
-    "title": "人数に上下限のある班で最大値と最小値の差の合計を最小化する",
-    "problem": "技能値つきの全員を、各班が $L$ 人以上 $U$ 人以下になるように分ける。各班の費用は技能の最大値と最小値の差。",
-    "result": "最小総費用とその班分けを求める",
+    "title": "サイズに上下限のある分割で各組の最大値と最小値の差の総和を最小化",
+    "problem": "全要素をサイズが $L$ 以上 $U$ 以下の組に分ける。各組の費用は最大値と最小値の差。",
+    "result": "最小総費用と要素の分割を求める。",
     "path": "daily/algorithm/BoundedTeamWidths.hpp",
     "aliases": [
       "CF1256E",
@@ -106,9 +106,9 @@
   {
     "id": "bag-chain-extension-outlets",
     "family": "multiset",
-    "title": "電源タップをつないで必要口数を確保する",
-    "problem": "初期の空きコンセントに、未使用の電源タップを一つずつ挿せる。タップは空き口を一つ消費し、そのタップの全口が使えるようになる。",
-    "result": "指定数以上の空き口を得る最少タップ数を求める",
+    "title": "各要素を一度だけ a_i−1 の増分として加える最小回数",
+    "problem": "初期値が与えられ、未選択の正整数 $a_i$ を一つ選ぶ操作で現在値に $a_i-1$ を加える。",
+    "result": "現在値を指定値以上にする最小操作回数を求める。",
     "path": "daily/algorithm/ChainExtensionOutlets.hpp",
     "aliases": [
       "CF257A",
@@ -119,9 +119,9 @@
   {
     "id": "bag-heaviest-stone-collisions",
     "family": "multiset",
-    "title": "毎回いちばん重い二石を衝突させる",
-    "problem": "石の重さの多重集合に対し、毎回最も重い二石を取り除く。差が正ならその重さの石を戻す。",
-    "result": "最後に残る重さ（なければ 0）を求める",
+    "title": "最大二要素を差で置換する多重集合の縮約",
+    "problem": "非負整数の多重集合から最大の二要素を取り除き、差が正ならその差を追加する操作を繰り返す。",
+    "result": "最後に残る値を求める。空集合なら 0。",
     "path": "daily/algorithm/HeaviestStoneCollisions.hpp",
     "aliases": [
       "LC1046",
@@ -132,9 +132,9 @@
   {
     "id": "bag-balance-sock-sides",
     "family": "multiset",
-    "title": "片方ずつの左右移動・染色で全靴下をペアにする",
-    "problem": "左右の色つき靴下を、それぞれ一手で反対側に移すか好きな色に染める。左右に同じ色を一つずつ置いたペアに全てを分ける。",
-    "result": "必要な最小手数を求める",
+    "title": "二つの多重集合を要素移動・置換で一致させる最小回数",
+    "problem": "二つのラベルの多重集合に対し、一要素を他方へ移すか一要素のラベルを任意の値に変更する操作を行う。",
+    "result": "二集合を一致させる最小操作回数を求める。",
     "path": "daily/algorithm/BalanceSockSides.hpp",
     "aliases": [
       "CF1515D",

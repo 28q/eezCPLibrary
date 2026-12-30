@@ -1,5 +1,5 @@
 ---
-title: 通行禁止辺を避けて指定回数だけ移動する旅程数
+title: 自己ループ・指定辺を除いた完全グラフの K 歩の歩道数
 documentation_of: ../../daily/algorithm/ForbiddenRoadJourneyCounts.hpp
 ---
 

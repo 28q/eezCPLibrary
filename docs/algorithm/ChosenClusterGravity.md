@@ -1,5 +1,5 @@
 ---
-title: 選んだ同値成分を消して下詰め・左詰めする指示列を再生する
+title: 指定同値四連結成分の削除・列下詰め・行左詰めの反復
 documentation_of: ../../daily/algorithm/ChosenClusterGravity.hpp
 ---
 

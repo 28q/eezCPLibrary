@@ -1,5 +1,5 @@
 ---
-title: 点更新付き長さ制約部分配列和
+title: 点更新付き・長さ制約付き部分配列和の最小値・最大値
 documentation_of: ../../daily/data-structure/DynamicBoundedSubarraySums.hpp
 ---
 

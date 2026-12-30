@@ -1,5 +1,5 @@
 ---
-title: 区間生存辺の最小全域森
+title: 辺の有効期間付き最小全域森（オフライン動的 MST）
 documentation_of: ../../fast/graph/IntervalMSF.hpp
 ---
 

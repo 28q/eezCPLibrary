@@ -1,5 +1,5 @@
 ---
-title: 全経路上の未使用最小道路番号を小さくする番号付け
+title: 木の辺への順列割当で全単純路 MEX の最大値を最小化
 documentation_of: ../../daily/algorithm/MinimaxRouteMissingRoadNumber.hpp
 ---
 

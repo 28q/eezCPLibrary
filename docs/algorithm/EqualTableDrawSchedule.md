@@ -1,5 +1,5 @@
 ---
-title: 全チームが同点になる総当たりの結果を最少引き分け数で構成する
+title: 総当たりの勝敗割当で全得点を一致させる最少引分数
 documentation_of: ../../daily/algorithm/EqualTableDrawSchedule.hpp
 ---
 

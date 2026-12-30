@@ -1,5 +1,5 @@
 ---
-title: 全科目を合格させた上で、総勉強時間の範囲内で得点和を最大化する
+title: 各群の解の下限付き時間制限配分の得点総和最大化
 documentation_of: ../../daily/algorithm/PassingCourseHourAllocation.hpp
 ---
 

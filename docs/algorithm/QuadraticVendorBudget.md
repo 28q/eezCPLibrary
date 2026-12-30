@@ -1,5 +1,5 @@
 ---
-title: 種類ごとに代金が個数の二乗に比例する市場で予算内の総個数を最大化する
+title: 費用が個数の二乗に比例する予算内最大整数配分数
 documentation_of: ../../daily/algorithm/QuadraticVendorBudget.hpp
 ---
 

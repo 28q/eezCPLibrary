@@ -1,5 +1,5 @@
 ---
-title: 開封後の期限と待ち時間を守る最少バッチ
+title: 指定時刻の列を最大待ち時間・有効期間・個数制限で分割する最小群数
 documentation_of: ../../daily/algorithm/ExpiringBatchAppointments.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 標高を下げずに進む旅程の最大段階数
+title: 頂点値非減少経路の異なる値の個数最大化
 documentation_of: ../../daily/algorithm/MonotoneLevelRoadScore.hpp
 ---
 

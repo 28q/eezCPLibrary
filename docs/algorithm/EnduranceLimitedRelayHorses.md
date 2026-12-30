@@ -1,5 +1,5 @@
 ---
-title: 馬ごとの速度と持久距離を持つ最速乗継
+title: 頂点別速度・最大距離制約付き多段乗換の全頂点対最短時間
 documentation_of: ../../daily/algorithm/EnduranceLimitedRelayHorses.hpp
 ---
 

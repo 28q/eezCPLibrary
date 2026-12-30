@@ -1,5 +1,5 @@
 ---
-title: 最短巡回の中で初回到着時刻の重み付き総和を最小化
+title: 木の最短全域巡回における初回訪問時刻の重み付き和最小化
 documentation_of: ../../daily/algorithm/FirstVisitWeightedTreeService.hpp
 ---
 

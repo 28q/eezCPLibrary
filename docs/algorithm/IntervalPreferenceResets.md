@@ -1,5 +1,5 @@
 ---
-title: 各点の許容範囲を満たす設定値の変更を最少化する
+title: 各要素の許容区間を満たす列の隣接変化数の最小化
 documentation_of: ../../daily/algorithm/IntervalPreferenceResets.hpp
 ---
 

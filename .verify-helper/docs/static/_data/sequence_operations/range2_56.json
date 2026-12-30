@@ -2,8 +2,8 @@
   {
     "id": "repeated-bottle-exchange-plan",
     "family": "range",
-    "title": "消費と返却の異なる交換を行える最大回数を求める",
-    "problem": "保有個数と交換規則 $(A_i,B_i)$ が与えられる。高々保有数の $A_i$ 個を渡して $B_i<A_i$ 個取り戻す交換を繰り返す。最多交換回数を求める。",
+    "title": "x≥A[i] のとき x←x−A[i]+B[i] を行える最大回数",
+    "problem": "初期整数 x と整数対 (A[i],B[i])（0≤B[i]<A[i]）が与えられる。x≥A[i] の場合に x←x−A[i]+B[i] と更新できる。最大更新回数を求める。",
     "result": "exchanges、remaining、各規則の使用回数 times。",
     "path": "daily/algorithm/RepeatedBottleExchangePlan.hpp",
     "aliases": [
@@ -15,8 +15,8 @@
   {
     "id": "longest-halving-order-statistic",
     "family": "range",
-    "title": "最長の棒を二分する操作の後の順位長を求める",
-    "problem": "正の整数長の棒がある。最長の1本を同じ長さの2本に置き換える操作を $K$ 回行った後、長い順で第 $X$ 位の長さを求める。",
+    "title": "最大値の半分2項への反復縮約後の K 番目の値",
+    "problem": "正の整数列から最大値 x の1項を x/2 の2項へ置換する。K 回の操作後、大きい順で第 X 位の値を求める。",
     "result": "長さを odd × 2^exponent として厳密に返す。odd は正の奇数、指数は負も可。",
     "path": "daily/algorithm/LongestHalvingOrderStatistic.hpp",
     "aliases": [
@@ -82,8 +82,8 @@
   {
     "id": "five-card-triple-harvest",
     "family": "range",
-    "title": "先頭五枚から三枚を捨てて同値の三枚組を最多にする",
-    "problem": "長さ $3N$ の整数列の先頭5枚から任意の3枚を捨て、3値が同じなら1点を得る。最後の3枚の得点も含む最大値を求める。",
+    "title": "先頭5項から3項を削除して同値3項組の個数を最大化",
+    "problem": "長さ3Nの整数列に対して、先頭5項から任意の3項を削除する。削除3項がすべて同じ値なら1点を得る。最後の3項の得点も含め、得点を最大化する。",
     "result": "各段の先頭5枚に残す2枚の順は問わない。",
     "path": "daily/algorithm/FiveCardTripleHarvest.hpp",
     "aliases": [

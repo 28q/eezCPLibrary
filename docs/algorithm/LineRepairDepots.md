@@ -1,5 +1,5 @@
 ---
-title: ロボットを容量付きの修理工場へ割り当てる
+title: 一次元点の容量付き割当による絶対差和最小化
 documentation_of: ../../daily/algorithm/LineRepairDepots.hpp
 ---
 

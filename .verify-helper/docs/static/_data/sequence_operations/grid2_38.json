@@ -54,7 +54,7 @@
   {
     "id": "quadrant-half-turn-stream",
     "family": "grid",
-    "title": "縦横の切れ目で四分した各領域の半回転を一括適用する",
+    "title": "四分割した各部分行列の半回転列の一括適用",
     "problem": "各命令で指定行境界・列境界により盤を四分し、四つの領域をそれぞれ180度回す。命令列をすべて実行した後の盤を求める。",
     "result": "最終文字盤。各命令で全セルを動かさない。",
     "path": "daily/algorithm/QuadrantHalfTurnStream.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "distinct-black-rectangle-outcomes",
     "family": "grid",
-    "title": "一回の黒長方形塗りでできる異なる盤面数を数える",
+    "title": "長方形を1で上書きして得る異なる二値行列数",
     "problem": "0/1盤の軸平行長方形を高々一回すべて1にする。既に1の部分を余分に塗っただけの結果は同じ盤として、異なる最終状態の数を求める。",
     "result": "操作なしを含む最終盤の個数。",
     "path": "daily/algorithm/DistinctBlackRectangleOutcomes.hpp",

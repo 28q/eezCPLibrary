@@ -1,5 +1,5 @@
 ---
-title: 全ての定数個選択について最大値と最小値の差を足す
+title: K 要素部分集合すべての最大値−最小値の総和
 documentation_of: ../../daily/algorithm/FixedSubsetSpreadSum.hpp
 ---
 

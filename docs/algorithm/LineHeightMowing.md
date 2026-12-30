@@ -1,5 +1,5 @@
 ---
-title: 行と列を一定高さで刈り込んで目標の芝生を作る
+title: 行・列に対する chmin 操作で目標行列を構成
 documentation_of: ../../daily/algorithm/LineHeightMowing.hpp
 ---
 

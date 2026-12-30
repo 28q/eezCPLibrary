@@ -1,5 +1,5 @@
 ---
-title: 根を選び完全二分岐で残す最少頂点削除
+title: 根を選び各頂点の子の個数を0か2にする木の最少頂点削除
 documentation_of: ../../daily/algorithm/FewestFullBinaryTreePrunings.hpp
 ---
 

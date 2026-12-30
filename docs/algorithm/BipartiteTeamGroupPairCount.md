@@ -1,5 +1,5 @@
 ---
-title: 二組合同チームを二分できる組対の数
+title: グループの二つを選んだ誘導部分グラフの二部性を満たす組数
 documentation_of: ../../daily/algorithm/BipartiteTeamGroupPairCount.hpp
 ---
 

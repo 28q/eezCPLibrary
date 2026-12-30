@@ -1,5 +1,5 @@
 ---
-title: 各段で横移動を高々一度使う登攀経路を数える
+title: 各行で高々一回の水平移動を許す上昇経路数
 documentation_of: ../../daily/algorithm/RowHoldClimbingRoutes.hpp
 ---
 

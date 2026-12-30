@@ -1,5 +1,5 @@
 ---
-title: 辺一本で全て三叉路の環を作る駅対
+title: 木に一辺追加して全頂点次数3の唯一閉路を作る頂点対数
 documentation_of: ../../daily/algorithm/OneRoadCubicCycleAdditions.hpp
 ---
 

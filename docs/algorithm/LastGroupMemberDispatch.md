@@ -1,5 +1,5 @@
 ---
-title: 班の残り一人も呼ぶ規則で必要になる最小の招集集合
+title: 集合の未選択要素が一つのとき追加する閉包
 documentation_of: ../../daily/algorithm/LastGroupMemberDispatch.hpp
 ---
 

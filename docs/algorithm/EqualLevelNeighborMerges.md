@@ -1,5 +1,5 @@
 ---
-title: 同じ値の隣接二要素を一段上へ併合する
+title: 隣接する (x,x)→x+1 の縮約による列変換
 documentation_of: ../../daily/algorithm/EqualLevelNeighborMerges.hpp
 ---
 

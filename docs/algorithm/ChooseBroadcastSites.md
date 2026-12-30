@@ -1,5 +1,5 @@
 ---
-title: 候補地点を指定数だけ起動して全ての対象セルに届く最少時間
+title: 候補から M 始点を選ぶ多始点到達時刻最大値の最小化
 documentation_of: ../../daily/algorithm/ChooseBroadcastSites.hpp
 ---
 

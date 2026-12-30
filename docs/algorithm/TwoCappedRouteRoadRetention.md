@@ -1,5 +1,5 @@
 ---
-title: 二つの旅程の上限手数を同時に保って道路を最多廃止する
+title: 二組の距離上限を保つ最大辺削除数
 documentation_of: ../../daily/algorithm/TwoCappedRouteRoadRetention.hpp
 ---
 

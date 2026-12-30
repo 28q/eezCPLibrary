@@ -1,5 +1,5 @@
 ---
-title: 種類と個数でまとめた二本の出荷列を順に突き合わせ、同種の対を最多にする
+title: ランレングス圧縮された二列の最長共通部分列長
 documentation_of: ../../daily/algorithm/OrderedLotTypeMatching.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: カクタスで 2 頂点まで削除したときの連結性
+title: カクタスグラフの高々2頂点削除後の連結性・成分サイズ
 documentation_of: ../../fast/graph/CactusVertexFailureIndex.hpp
 ---
 

@@ -2,7 +2,7 @@
   {
     "id": "bag-three-ingredient-approval",
     "family": "multiset",
-    "title": "三成分の総量を固定し、すべての最低配合量を満たす注文数を最大化する",
+    "title": "三成分の総和制約で成分ごとの下限を満たす点の個数最大化",
     "problem": "総量 $B$ の整数単位を三成分に配分する。客ごとに三成分それぞれの最低必要量があり、三つとも満たすと承認する。",
     "result": "最大承認人数と最適な配合を一つ返す",
     "path": "daily/algorithm/ThreeIngredientApproval.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-surprising-jury-totals",
     "family": "multiset",
-    "title": "例外的な点差の人数をちょうど指定し、最高点の基準を満たす人数を最大化する",
+    "title": "三値の和と最大値−最小値の制約下で最大値閾値を満たす組数最大化",
     "problem": "各人に三つの整数点（0から10）が付き、合計だけが与えられる。点差は最大2で、最大と最小の差が2の人をちょうど $S$ 人とする。",
     "result": "三点中の最高点が基準 $P$ 以上になる人数の最大値を返す",
     "path": "daily/algorithm/SurprisingJuryTotals.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-renewable-activity-energy",
     "family": "multiset",
-    "title": "回復量と容量のあるエネルギーを固定順の仕事に配分し評価を最大化する",
+    "title": "容量と定量回復のある資源を固定順の線形利得へ配分する最大値",
     "problem": "容量 $E$ で満充電から始める。仕事 $i$ にエネルギーを任意の整数単位使うと単位あたり $v_i$ を得て、終了後に容量を超えない範囲で $R$ 回復する。",
     "result": "最大評価と各仕事で使う整数エネルギーを返す",
     "path": "daily/algorithm/RenewableActivityEnergy.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-periodic-stock-consumption-bounds",
     "family": "multiset",
-    "title": "定期的な在庫観測から自由消費と一定速度消費の最低量を計算する",
+    "title": "非負補充付き離散観測から消費総量の下限を求める",
     "problem": "等時間隔の在庫数が与えられ、補充量は非負で自由である。消費は自由な場合と、在庫が正なら一定速度で減る場合の二通りを考える。",
     "result": "観測と両立する最小消費量を各方式について返し、後者の一区間あたりの必要速度も示す",
     "path": "daily/algorithm/PeriodicStockConsumptionBounds.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-even-committee-tie",
     "family": "multiset",
-    "title": "独立に投票する人から偶数人を選び賛否が同数になる確率を最大化する",
+    "title": "偶数個のベルヌーイ試行を選び成功数が半分になる確率を最大化",
     "problem": "各人の賛成確率が既知で投票は互いに独立である。ちょうど偶数 $K$ 人を選んで一人一票を投じる。",
     "result": "賛否同数となる最大確率と選んだ元添字を返す",
     "path": "daily/algorithm/EvenCommitteeTie.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-rounded-survey-shares",
     "family": "multiset",
-    "title": "集計途中の票を既存・新規項目へ配分して四捨五入した割合合計を最大化する",
+    "title": "整数配分の四捨五入百分率の総和最大化",
     "problem": "総投票数 $N$ と既存の各選択肢の票数が与えられる。残りの票を任意に配り、新しい選択肢も作ってよい。各項目の百分率はちょうど半分なら切り上げる。",
     "result": "丸めた百分率の最大合計とそれを達成する最終票数を返す",
     "path": "daily/algorithm/RoundedSurveyShares.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-distinct-two-resource-bundles",
     "family": "multiset",
-    "title": "二色の品を使い切って、色ごとの個数の組がすべて異なる非空束を最大数作る",
+    "title": "互いに異なる二成分の非零ベクトルへの総量最大個数分割",
     "problem": "同じ色どうしは区別しない赤品 $R$ 個と青品 $B$ 個がある。各束に少なくとも一品入れ、どの二束も赤・青の個数の組が一致しないようにする。",
     "result": "作れる束数の最大値を返す。指定上限までの複数質問を一度の前計算で扱う",
     "path": "daily/algorithm/DistinctTwoResourceBundles.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-common-ink-quota",
     "family": "multiset",
-    "title": "どの印刷機でも単独で賄える共通の色配合を指定総量だけ作る",
+    "title": "複数の上限制約を満たす指定成分和の非負整数ベクトル",
     "problem": "各印刷機に色別容量がある。どの印刷機一台だけに任せても同じ配合を出力でき、全色の使用量合計はちょうど $T$ とする。",
     "result": "条件を満たす色ごとの整数使用量を一例返し、無理なら解なし",
     "path": "daily/algorithm/CommonInkQuota.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-target-dice-group-rerolls",
     "family": "multiset",
-    "title": "振り直しを選べる公平なサイコロで、最終の出目頻度の指定分割を最小期待回数で作る",
+    "title": "一様抽選の採否選択で指定頻度分割を作る最少期待試行回数",
     "problem": "公平な $M$ 面のサイコロを順に振り、出目を確定すると次へ進む。一度の出目を見て捨て、同じサイコロを振り直してもよい。最後に正の出現回数を並べ替えた列を指定分割に一致させる。",
     "result": "最適な採否選択による総ロール数の期待値を返す",
     "path": "daily/algorithm/TargetDiceGroupRerolls.hpp",

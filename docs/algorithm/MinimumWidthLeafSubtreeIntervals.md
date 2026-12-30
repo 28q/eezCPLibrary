@@ -1,5 +1,5 @@
 ---
-title: 全ての部分木を最小の座標幅で区間表示する
+title: 全部分木を最小座標幅で表現する区間割当
 documentation_of: ../../daily/algorithm/MinimumWidthLeafSubtreeIntervals.hpp
 ---
 

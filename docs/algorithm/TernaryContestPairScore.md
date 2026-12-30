@@ -1,5 +1,5 @@
 ---
-title: 三段階の札を一対一に対戦させ、符号付き得点を最大化する
+title: 三値ラベルの符号付き積評価による一対一割当最大化
 documentation_of: ../../daily/algorithm/TernaryContestPairScore.hpp
 ---
 

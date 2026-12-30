@@ -1,5 +1,5 @@
 ---
-title: ゲスト一人を足して身長差の総和が最小のペアを組む
+title: 一要素を追加して全要素をペアにする絶対差総和最小化
 documentation_of: ../../daily/algorithm/GuestHeightPairing.hpp
 ---
 

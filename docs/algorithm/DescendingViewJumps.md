@@ -1,5 +1,5 @@
 ---
-title: より高い障害に遮られず低い地点へ跳んで最多地点を訪れる
+title: 高さ遮蔽・距離上限付きの狭義減少遷移の最長経路
 documentation_of: ../../daily/algorithm/DescendingViewJumps.hpp
 ---
 

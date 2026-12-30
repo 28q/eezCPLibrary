@@ -1,5 +1,5 @@
 ---
-title: 両側の届け先へ定員つきで配送し最終便だけ片道にする
+title: 一次元点の容量付き原点往復巡回（最後のみ帰還不要）
 documentation_of: ../../daily/algorithm/DepotParcelPickup.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 各ラベルの人数を固定し辺の両端のラベル差を1にする
+title: 隣接頂点の色差が1となる三整数ラベルの指定個数彩色
 documentation_of: ../../daily/algorithm/ThreeGroupAdjacentCityLabels.hpp
 ---
 

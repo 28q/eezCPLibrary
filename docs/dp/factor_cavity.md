@@ -1,5 +1,5 @@
 ---
-title: 離散因子の消去と一因子差し替え
+title: 因子グラフの変数消去・周辺値・一因子置換
 documentation_of: ../../fast/dp/FactorCavity.hpp
 ---
 

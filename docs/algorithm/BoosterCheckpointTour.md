@@ -1,5 +1,5 @@
 ---
-title: 加速点を任意に経由して全必須地点を巡る最短時間
+title: 必須点の巡回と初回訪問で速度が倍増する追加点の経路最適化
 documentation_of: ../../daily/algorithm/BoosterCheckpointTour.hpp
 ---
 

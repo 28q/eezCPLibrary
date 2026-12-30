@@ -1,5 +1,5 @@
 ---
-title: 2 属性とも小さい品を大きい品に 1 対 1 で収める
+title: 二属性とも厳密に小さい要素対の最大マッチング
 documentation_of: ../../daily/algorithm/TwoTraitDominancePairs.hpp
 ---
 

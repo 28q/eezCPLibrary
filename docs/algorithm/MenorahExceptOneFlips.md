@@ -1,5 +1,5 @@
 ---
-title: 点灯した一箇所を残して他の全ビットを反転する
+title: 値1の一点を除く全ビットの反転による列変換
 documentation_of: ../../daily/algorithm/MenorahExceptOneFlips.hpp
 ---
 

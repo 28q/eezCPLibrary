@@ -1,5 +1,5 @@
 ---
-title: 祖先関係を避けた二人組の最大数
+title: 祖先関係にない頂点の最大非重複ペア数
 documentation_of: ../../daily/algorithm/IncomparableTreeCrewPairs.hpp
 ---
 

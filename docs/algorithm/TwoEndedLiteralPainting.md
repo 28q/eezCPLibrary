@@ -1,5 +1,5 @@
 ---
-title: 接頭辞・接尾辞を単色で塗り直す
+title: 接頭辞または接尾辞の一括代入による列変換
 documentation_of: ../../daily/algorithm/TwoEndedLiteralPainting.hpp
 ---
 

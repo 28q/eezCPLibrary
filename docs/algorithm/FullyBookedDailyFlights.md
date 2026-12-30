@@ -1,5 +1,5 @@
 ---
-title: 一日一便だけ乗れる客で全定期便を満席にできるか判定
+title: 時刻別頂点流入量と容量付き辺の一日一遷移による全辺飽和判定
 documentation_of: ../../daily/algorithm/FullyBookedDailyFlights.hpp
 ---
 

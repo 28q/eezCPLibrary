@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/UndirectedShortestCycles.hpp
 
 ## 問題例
 
-ある地点から出発し、同じ道路や途中の地点を繰り返さずに出発点へ戻る最短の経路を求める。平行二辺は別々の道路として扱える。
+各指定頂点を含む無向単純閉路の最小重み和を求める。多重辺は区別する。
 
 ## API
 

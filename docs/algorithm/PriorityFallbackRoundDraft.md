@@ -1,5 +1,5 @@
 ---
-title: 個別の希望リストを優先する巡回ドラフトの各チームの獲得順を求める
+title: 個別順位リストと共通順位表を用いた巡回貪欲割当
 documentation_of: ../../daily/algorithm/PriorityFallbackRoundDraft.hpp
 ---
 

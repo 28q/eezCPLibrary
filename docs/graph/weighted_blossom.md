@@ -1,5 +1,5 @@
 ---
-title: 重み付き一般グラフマッチングと最適性証明
+title: 一般グラフの最大重みマッチング（Blossom・最適性証明）
 documentation_of: ../../fast/graph/WeightedBlossom.hpp
 ---
 

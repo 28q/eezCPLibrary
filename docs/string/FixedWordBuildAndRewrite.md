@@ -1,5 +1,5 @@
 ---
-title: 全文複製・一括昇格・ログ復元などの文字列構築
+title: 全文複製・文字一斉増加・削除ログ復元
 documentation_of: ../../daily/string/FixedWordBuildAndRewrite.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/FixedWordBuildAndRewrite.hpp
 
 <a id="alphabet-subset-raise"></a>
 
-## 同じ記号の一部をまとめて昇格する
+## 同字の任意個をより大きい共通文字にする最小変換回数
 
 バイト列 $P,Q$ に対して、値が $a$ の位置を任意個選び、一斉に $b>a$ にする操作の最少回数と手順を求める。
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/FixedWordBuildAndRewrite.hpp
 
 <a id="scheduled-one-shot-letter-shift"></a>
 
-## 時刻に応じて未使用の 1 文字だけ進める
+## 時刻 t に未使用位置を t だけ巡回シフトする最短完了時刻
 
 英小文字列 $P,Q$ に対して、時刻 $t=1,2,\ldots$ に未使用の 1 位置を $t$ 文字だけ巡回昇格できる。操作を飛ばしてもよい。$Q$ への最早完了時刻を達成する割当を求める。
 

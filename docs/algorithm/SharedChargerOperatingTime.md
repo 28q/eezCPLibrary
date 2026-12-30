@@ -1,5 +1,5 @@
 ---
-title: 単一の充電器を時間配分して全装置を動かせる限界時間
+title: 共有加算速度で各成分を連続時間消費から維持する最大時刻
 documentation_of: ../../daily/algorithm/SharedChargerOperatingTime.hpp
 ---
 

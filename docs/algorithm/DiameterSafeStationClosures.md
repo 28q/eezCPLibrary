@@ -1,5 +1,5 @@
 ---
-title: 支店を一斉閉鎖して全営業店対を距離内に残す
+title: 誘導部分グラフの全頂点対距離が閾値以下となる頂点部分集合数
 documentation_of: ../../daily/algorithm/DiameterSafeStationClosures.hpp
 ---
 

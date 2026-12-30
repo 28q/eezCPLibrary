@@ -1,5 +1,5 @@
 ---
-title: 全都市への最短距離を変えず取り止められる首都特急の最大集合
+title: 単一始点最短距離を保つ始点隣接追加辺の最大削除集合
 documentation_of: ../../daily/algorithm/RedundantCapitalExpressTrains.hpp
 ---
 

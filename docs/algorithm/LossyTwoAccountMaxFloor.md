@@ -1,5 +1,5 @@
 ---
-title: 二口間で異なる単位を移し、最小残高を最大化する
+title: 一成分から B 減算・他成分へ A 加算で最小値を最大化
 documentation_of: ../../daily/algorithm/LossyTwoAccountMaxFloor.hpp
 ---
 

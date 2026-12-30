@@ -1,5 +1,5 @@
 ---
-title: 子孫それぞれの上り予算内にある祖先の担当件数
+title: 各子孫の上昇距離上限内の祖先に対する個数集計
 documentation_of: ../../daily/algorithm/DescendantUpwardBudgetCoverage.hpp
 ---
 

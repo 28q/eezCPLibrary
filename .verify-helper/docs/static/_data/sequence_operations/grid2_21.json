@@ -80,8 +80,8 @@
   {
     "id": "toggle-door-maze-route",
     "family": "grid",
-    "title": "スイッチで全扉の開閉を反転しながら最短で進む",
-    "problem": "壁・二種類の扉・スイッチのある格子で、スイッチに入るごと全ての扉の開閉が逆転する。始点から終点までの最少歩数を求める。",
+    "title": "指定セルで状態ビットを反転する二種類の通過条件付き格子最短路",
+    "problem": "壁、状態ビットが 0 または 1 の場合だけ通過可能な二種類のセル、状態ビットを反転するセルからなる格子で、始点から終点への最小移動辺数を求める。",
     "result": "最少歩数。不能なら −1。",
     "path": "daily/algorithm/ToggleDoorMazeRoute.hpp",
     "aliases": [
@@ -106,7 +106,7 @@
   {
     "id": "all-direction-label-paths",
     "family": "grid",
-    "title": "行先標識の全補完と右下経路の組を数える",
+    "title": "右・下・両方向の未定義セルの補完と単調路の組数",
     "problem": "右・下・両方を許す標識と未指定マスのある盤を与える。各未指定を三種いずれかに決め、許可された方向で左上から右下へ進む経路との組を何通り作れるか求める。",
     "result": "998244353 を法とした補完と経路の組数。",
     "path": "daily/algorithm/AllDirectionLabelPaths.hpp",

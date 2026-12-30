@@ -1,5 +1,5 @@
 ---
-title: 満員バスに乗れる追加客の最終到着時刻
+title: 容量付き時刻順割当に追加できる要素の最遅到着時刻
 documentation_of: ../../daily/algorithm/LatestPassengerBoarding.hpp
 ---
 

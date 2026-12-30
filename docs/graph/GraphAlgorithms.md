@@ -1,5 +1,5 @@
 ---
-title: 共通グラフから探索・経路復元・連結性・全域森を求める
+title: 共通グラフの探索・経路復元・連結成分・全域森
 documentation_of: ../../daily/graph/GraphAlgorithms.hpp
 ---
 

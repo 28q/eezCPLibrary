@@ -28,7 +28,7 @@
   {
     "id": "monotone-wage-journey",
     "family": "grid",
-    "title": "途中のマスで働いて通行料を払い右下へ進む",
+    "title": "頂点での残量増加・有料辺移動による右下単調路の最少手数",
     "problem": "各マスの日給、右・下の辺ごとの通行料が与えられる。所持金0から、その場で1日働くか通行料を払って1日で次のマスに進む。左上から右下に達する最少日数を求める。",
     "result": "移動日も含む最少日数。",
     "path": "daily/algorithm/MonotoneWageJourney.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "stride-label-grid-distance",
     "family": "grid",
-    "title": "番号を一定間隔でたどる移動距離を繰り返し調べる",
+    "title": "添字が D ずつ増える座標列のマンハッタン距離和クエリ",
     "problem": "1 から HW を一度ずつ書いた格子と間隔 D に対し、L, L+D, …, R の順にラベル間をマンハッタン距離で移動する。各区間の総距離を求める。",
     "result": "前処理後、各区間の距離を定数時間で取得。",
     "path": "daily/algorithm/StrideLabelGridDistance.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "all-lamp-subset-illumination",
     "family": "grid",
-    "title": "ランプ配置の全ての部分集合について照らされる床数を合計する",
+    "title": "全始点部分集合に対する四方向可視セル和（遮蔽あり）",
     "problem": "壁に遮られるまで上下左右を照らすランプを、任意の床の部分集合に置く。全ての配置について照らされる床数の合計を指定法で求める。",
     "result": "配置ごとの照明マス数の総和を指定法で返す。",
     "path": "daily/algorithm/AllLampSubsetIllumination.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "rectangle-token-assignments",
     "family": "grid",
-    "title": "長方形制約つきの駒を別々の行・列にできるだけ置く",
+    "title": "行・列の区間制約付き要素の重複なし最大割当",
     "problem": "駒ごとに置ける行列の長方形が指定される。各行・各列に高々一駒、各駒も一度だけという条件で最大個数を置き、割当を求める。",
     "result": "駒順の optional 座標。値がある駒の個数が最適値。",
     "path": "daily/algorithm/RectangleTokenAssignments.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 指定駅を葉として外すまでの最少廃駅数
+title: 葉削除で指定頂点を除去できるまでの最少頂点数
 documentation_of: ../../daily/algorithm/LeafDeparturesUntilTarget.hpp
 ---
 

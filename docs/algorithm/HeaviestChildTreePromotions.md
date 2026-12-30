@@ -1,5 +1,5 @@
 ---
-title: 最大の子を回転して親へ昇格させる木の部分木集計
+title: 最大サイズ子への木の局所回転と部分木サイズ・重み和
 documentation_of: ../../daily/algorithm/HeaviestChildTreePromotions.hpp
 ---
 

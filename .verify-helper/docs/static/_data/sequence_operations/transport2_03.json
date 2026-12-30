@@ -2,7 +2,7 @@
   {
     "id": "subdivided-road-budget",
     "family": "transport",
-    "title": "長い道路を実体化せず途中の駅まで到達数を数える",
+    "title": "辺ごとの分割点数が大きいグラフの歩数制限内到達頂点数",
     "problem": "各無向辺の途中に指定個数の停留所を挿入。一定歩数で到達できる元駅と中間駅の総数。",
     "result": "到達できる停留所・元駅の総数",
     "path": "daily/algorithm/SubdividedRoadBudget.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "exact-nearest-beacon-paint",
     "family": "transport",
-    "title": "最寄りの標識までの距離指定を満たす配置",
+    "title": "指定頂点集合への最近傍距離が指定値となる黒頂点集合の構成",
     "problem": "道路網上の複数地点で最も近い黒い標識までの距離が指定値。可能なら配置を構成。",
     "result": "全距離指定を満たす標識配置",
     "path": "daily/algorithm/ExactNearestBeaconPaint.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "residue-fare-network",
     "family": "transport",
-    "title": "乗車値と降車値の和を周期で折り返す全結合路線",
+    "title": "重み (A_i+B_j) mod M の完全有向グラフ最短路",
     "problem": "都市i→jの料金が (A_i+B_j) mod M の全結合網、辺列挙なしに最短運賃。",
     "result": "各都市への最少運賃",
     "path": "daily/algorithm/ResidueFareNetwork.hpp",
@@ -57,7 +57,7 @@
   {
     "id": "target-shortest-road-signs",
     "family": "transport",
-    "title": "未設定の道路料金で最短経路を指定距離にする",
+    "title": "重み未定辺に整数重みを割り当てて指定最短距離を実現する構成",
     "problem": "複数の重み未定の正重み道路に整数料金を設定し、最短距離を指定値に一致させる。",
     "result": "料金設定の証人、または不可能",
     "path": "daily/algorithm/TargetShortestRoadSigns.hpp",
@@ -70,7 +70,7 @@
   {
     "id": "forest-degree-road-completion",
     "family": "transport",
-    "title": "既設道路を維持して指定次数の道路木を完成する",
+    "title": "既存森林を指定次数列の木に補完する辺追加",
     "problem": "既設辺を残し、各街の目標次数を満たして全体を一つの木にする追加辺列。",
     "result": "追加道路の列、または不可能",
     "path": "daily/algorithm/ForestDegreeRoadCompletion.hpp",
@@ -83,7 +83,7 @@
   {
     "id": "downhill-enjoyment-trip",
     "family": "transport",
-    "title": "上りの損失が大きい高低差の経路で満足度を最大にする",
+    "title": "上昇と下降の辺評価が異なるグラフで最大得点の終点を選択",
     "problem": "任意地点で終了可能。下りは標高差だけ得、上りはその倍失う移動の最大得点。",
     "result": "最大満足度と終了都市",
     "path": "daily/algorithm/DownhillEnjoymentTrip.hpp",
@@ -109,7 +109,7 @@
   {
     "id": "restart-die-road",
     "family": "transport",
-    "title": "振り出しマスのある直線でゴールまでの期待手数",
+    "title": "指定位置で0に戻る一様正整数加算の閾値到達期待回数",
     "problem": "公平なM面サイコロで前進し指定マスで開始点へ戻る。ゴール以上で終了する期待手数。",
     "result": "終了までの期待手数、または到達不能",
     "path": "daily/algorithm/RestartDieRoad.hpp",
@@ -122,7 +122,7 @@
   {
     "id": "full-tank-refuel-hops",
     "family": "transport",
-    "title": "全都市で満タンに戻せる道路網での最少給油回数",
+    "title": "指定距離以内の歩道を一遷移とするグラフ最短遷移数",
     "problem": "容量つき満タンから始めるとき、各都市で一回の給油で満タンにしてよい。全頂点対の最少給油回数。",
     "result": "全出発点・目的地の最少給油回数",
     "path": "daily/algorithm/FullTankRefuelHops.hpp",

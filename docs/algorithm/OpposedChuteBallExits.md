@@ -1,5 +1,5 @@
 ---
-title: 逆向きの斜板の間で詰まる球の落下先
+title: 各行の隣接方向一致で定まる列遷移の最終到達列
 documentation_of: ../../daily/algorithm/OpposedChuteBallExits.hpp
 ---
 

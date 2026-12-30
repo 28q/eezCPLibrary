@@ -1,5 +1,5 @@
 ---
-title: 種を含む連結成分の色替えで全盤を統一する
+title: 固定点を含む同値連結成分の反転による全盤一致の最少回数
 documentation_of: ../../daily/algorithm/BinarySeedFloodDistance.hpp
 ---
 

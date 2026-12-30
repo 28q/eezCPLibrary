@@ -86,7 +86,7 @@
   {
     "id": "count-ordered-one-position-swap-matchings-for-binary-target",
     "family": "perm",
-    "title": "両二値列の1位置順序対交換で一致する順序対数",
+    "title": "二値列の1の出現位置で順に交換して列を一致させる順序対数",
     "problem": "二値語A,Bの1位置の個数Kが等しい。各々の1位置列を独立に任意順へ並べ、同じ順位の2位置をAで順次交換する。AがBになる順序対の個数を求める。",
     "result": "個数 mod 998244353。長さ≤20000。1個数不一致なら0。",
     "path": "daily/algorithm/PermutationInsertionCounting.hpp",
@@ -170,7 +170,7 @@
   {
     "id": "synchronous-pivot-block-swap-sort-two-permutations",
     "family": "perm",
-    "title": "2順列同時ピボット外側ブロック交換",
+    "title": "L x R→R x L を同時適用して二順列を恒等置換にする手順",
     "problem": "長さN,Mの置換 P,Q に対し、各列で独立にピボットxを選び L x R を R x L に変え、両列を必ず同時に操作する。両方を恒等置換にする手順を求める。",
     "result": "各手の2ピボット添字または nullopt（不可能）。最少手数は要求しない。",
     "path": "daily/algorithm/PermutationConstructsAndGames.hpp",
@@ -338,7 +338,7 @@
   {
     "id": "possible-ranks-from-pairwise-rank-differences",
     "family": "perm",
-    "title": "順位差分制約を満たす各人可能順位",
+    "title": "順位差制約を満たす各要素の可能な順位",
     "problem": "N人の順位が0,…,N−1で相異なり、指定された人ペアの順位差が完全に与えられる。全条件を満たす順位付けのうち各人の取り得る順位集合を求める。",
     "result": "各人の可能順位のビット集合、または nullopt（解なし）。N≤18。",
     "path": "daily/algorithm/PermutationRankPlacement.hpp",

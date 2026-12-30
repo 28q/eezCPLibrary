@@ -1,5 +1,5 @@
 ---
-title: 上りの損失が大きい高低差の経路で満足度を最大にする
+title: 上昇と下降の辺評価が異なるグラフで最大得点の終点を選択
 documentation_of: ../../daily/algorithm/DownhillEnjoymentTrip.hpp
 ---
 

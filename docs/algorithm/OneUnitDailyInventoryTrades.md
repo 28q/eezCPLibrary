@@ -1,5 +1,5 @@
 ---
-title: 一日一口の売買と複数口保有で利益を最大化
+title: 一点ずつ購入・売却を選ぶ取引列の最大利益（複数保有可）
 documentation_of: ../../daily/algorithm/OneUnitDailyInventoryTrades.hpp
 ---
 

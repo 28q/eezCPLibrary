@@ -1,5 +1,5 @@
 ---
-title: 時計だけ巻き戻せる全駅閉路の最小時刻上限
+title: 時刻巻き戻し操作を許す全頂点訪問閉歩道の最小時刻上限
 documentation_of: ../../daily/algorithm/RewindClockStationCoverTour.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 木の空きマスに駒を滑らせる
+title: 木上の一空頂点との隣接交換による配置変換
 documentation_of: ../../daily/algorithm/TreeHoleSlide.hpp
 ---
 

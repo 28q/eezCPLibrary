@@ -1,5 +1,5 @@
 ---
-title: 点代入ありの部分配列 GCD の個数と最長長
+title: 点代入付き・GCD が指定値の連続区間の個数と最長長
 documentation_of: ../../daily/data-structure/DynamicGcdSubarrays.hpp
 ---
 

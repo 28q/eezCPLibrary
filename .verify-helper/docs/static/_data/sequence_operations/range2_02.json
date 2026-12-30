@@ -2,7 +2,7 @@
   {
     "id": "circular-staircase-additions",
     "family": "range",
-    "title": "円環に階段状の加算を重ねて目標列を作る",
+    "title": "円環上の 1,2,…,N の加算による列変換の可否",
     "problem": "整数列 $P,Q$ に対して、円環上の好きな位置から順に $1,2,\\ldots,N$ を全周に加算して $Q$ を作れるか判定する。",
     "result": "開始位置別の非負の使用回数。不能なら `nullopt`。",
     "path": "daily/algorithm/CircularStaircaseAdditions.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "fixed-window-add-subrange-index",
     "family": "range",
-    "title": "指定区間の内側だけで固定幅加算して目標に合わせる",
+    "title": "固定長部分区間の加算による指定区間の列一致判定",
     "problem": "二列 $P,Q$ と窓幅 $K$ を固定する。問い合わせ区間に含まれる長さ $K$ の窓だけに任意の整数を加えて区間内を一致させられるか求める。",
     "result": "静的な列に対する半開区間 `[l,r)` の到達可否。",
     "path": "daily/algorithm/FixedWindowAddSubrangeIndex.hpp",
@@ -93,8 +93,8 @@
   {
     "id": "two-ended-candidate-removals",
     "family": "range",
-    "title": "両端から見える候補の最安点を順に取り除く",
-    "problem": "毎回、残った列の先頭または末尾 $C$ 個に含まれる最安点を取り除く。価格が同じなら元の添字の小さい方を選び、$K$ 回の取り出し順を求める。",
+    "title": "現在の両端 C 個から最小要素を K 回削除した順序",
+    "problem": "毎回、残った列の先頭または末尾 C 個に含まれる最小値を削除する。同値なら元の添字の小さい方を選び、K 回の削除順を求める。",
     "result": "支払総額 `total` と元添字の列 `order`。",
     "path": "daily/algorithm/TwoEndedCandidateRemovals.hpp",
     "aliases": [
@@ -106,7 +106,7 @@
   {
     "id": "leftward-transfer-peak",
     "family": "range",
-    "title": "在庫を左隣へ送って最終最大値を最小化する",
+    "title": "左隣への単位移送による列の最大値の最小化",
     "problem": "非負の整数列で、右の点から左隣へ1単位ずつ移せる。最終列の最大値の最小値と移送量を求める。",
     "result": "最小最大値 `peak`、各境界を左に渡る量 `crossings`。",
     "path": "daily/algorithm/LeftwardTransferPeak.hpp",

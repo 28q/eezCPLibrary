@@ -1,5 +1,5 @@
 ---
-title: ビット衝突のない連続区間の最左端を求める
+title: 全相異項対の bitwise AND が0となる区間の最左端
 documentation_of: ../../daily/algorithm/CarryFreeWindowStarts.hpp
 ---
 

@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/WordFragmentsAndFilters.hpp
 
 <a id="text-even-parities-one-erase"></a>
 
-## 1削除を許す偶数長の周期2化
+## 高々1文字削除と一点置換による偶数長周期2の列変換
 
 英小文字列に対し、高々1回の削除と位置置換で偶数長かつ偶数位置・奇数位置がそれぞれ同字の列にする。
 
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/WordFragmentsAndFilters.hpp
 
 <a id="text-assemble-fixed-length-factors"></a>
 
-## 等長断片を全て用いた文字列復元
+## 固定長の全部分文字列の多重集合から文字列を復元
 
 同じ長さの断片の多重集合に対し、連続する窓がその多重集合に一致する列を1つ復元する。
 
@@ -37,9 +37,9 @@ documentation_of: ../../daily/string/WordFragmentsAndFilters.hpp
 
 <a id="text-reconstruct-prefix-suffix-bag"></a>
 
-## 接頭辞・接尾辞の混合袋から復元
+## 全ての真接頭辞・真接尾辞の多重集合から文字列を復元
 
-長さ n の語の全ての非空な真接頭辞と真接尾辞を混ぜた断片列に対し、可能な元の語を全て求める。
+長さ n の文字列の全ての非空真接頭辞・真接尾辞の多重集合が与えられる。多重集合を実現する元文字列を全て求める。
 
 - **API:** `restore_prefix_suffix_fragments(n,pieces)`。$n\ge2$、解は高々2語。ラベルが複数通りなら各語につき1例。
 - **根拠:** 長さ $n-1$ の2片のうち一方は接頭辞、他方は接尾辞。2方向の候補を作り、全長の断片の対が一致するか確認する。

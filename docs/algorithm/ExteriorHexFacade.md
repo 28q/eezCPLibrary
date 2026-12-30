@@ -1,5 +1,5 @@
 ---
-title: 六角形の建物で外から飾れる壁の長さを数える
+title: 六角格子における穴の周長を除いた外周長
 documentation_of: ../../daily/algorithm/ExteriorHexFacade.hpp
 ---
 

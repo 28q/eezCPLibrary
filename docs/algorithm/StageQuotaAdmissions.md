@@ -1,5 +1,5 @@
 ---
-title: 未選抜者を段階ごとの得点順と定員で採用する
+title: 複数の評価列と個数上限による段階的な要素選択
 documentation_of: ../../daily/algorithm/StageQuotaAdmissions.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 期限までに目的駅へ着ける各駅の最終乗車時刻
+title: 周期的時刻付き辺で終点への到着期限を満たす最遅出発時刻
 documentation_of: ../../daily/algorithm/LastPeriodicTrainDepartures.hpp
 ---
 

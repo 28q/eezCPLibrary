@@ -1,5 +1,5 @@
 ---
-title: 膨大な手数で移動か待機を選ぶ獲得点の最大値
+title: K 歩の移動または待機による格子上の最大重み和
 documentation_of: ../../daily/algorithm/StayOrStepRewardTour.hpp
 ---
 

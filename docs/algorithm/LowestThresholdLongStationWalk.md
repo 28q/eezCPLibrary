@@ -1,5 +1,5 @@
 ---
-title: 必要な駅数だけ歩ける最少の駅重み上限
+title: ちょうど K 頂点を記録する歩道の最大頂点重み最小化
 documentation_of: ../../daily/algorithm/LowestThresholdLongStationWalk.hpp
 ---
 

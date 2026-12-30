@@ -1,5 +1,5 @@
 ---
-title: 指数多項式の和と差分逆演算
+title: 指数重み付き多項式の累積和・差分方程式
 documentation_of: ../../fast/fps/GeometricSum.hpp
 ---
 

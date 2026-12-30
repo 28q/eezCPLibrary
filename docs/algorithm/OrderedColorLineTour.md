@@ -1,5 +1,5 @@
 ---
-title: 色番号順に直線上の品をすべて回収して戻る最短距離
+title: ラベル昇順に全指定点を訪問する一次元最短巡回
 documentation_of: ../../daily/algorithm/OrderedColorLineTour.hpp
 ---
 

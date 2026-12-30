@@ -1,5 +1,5 @@
 ---
-title: 二段の道を先手が消した後の後手の最大得点を抑える
+title: 二行格子の単調路消去ゲームの minimax 重み和
 documentation_of: ../../daily/algorithm/TwoRowClearingDuel.hpp
 ---
 

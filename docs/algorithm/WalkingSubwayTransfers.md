@@ -1,5 +1,5 @@
 ---
-title: 歩行と高速な地下鉄を乗り合わせた最少旅行時間
+title: ユークリッド距離辺と高速移動辺の最短路
 documentation_of: ../../daily/algorithm/WalkingSubwayTransfers.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 地面の複数の綱でつながれた気球の最大高度と水平位置を求める
+title: 複数の三次元球の共通部分における高さの最大値
 documentation_of: ../../daily/algorithm/TetheredBalloonCeiling.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 各地点で一度だけ成功する試行の期待収集数を最大化する経路
+title: 再訪問可能な頂点別独立成功試行の期待成功頂点数最大化
 documentation_of: ../../daily/algorithm/RevisitCaptureExpectation.hpp
 ---
 

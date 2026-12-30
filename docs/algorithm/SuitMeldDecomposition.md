@@ -1,5 +1,5 @@
 ---
-title: 数牌を順子と刻子、指定なら雀頭に分ける
+title: 整数多重集合の連続三値・同値三個・同値二個への分割判定
 documentation_of: ../../daily/algorithm/SuitMeldDecomposition.hpp
 ---
 

@@ -15,7 +15,7 @@
   {
     "id": "trap-potion-exit-energy",
     "family": "grid",
-    "title": "一度限りの罠と薬がある洞窟で脱出時エネルギーを最大化する",
+    "title": "初回だけ頂点重みを加算する非負残量制約付き経路の最大終端値",
     "problem": "正のセルの薬は一度だけ回収でき、負のセルの罠を初めて踏むときは残量から費用を支払う。壁つき四近傍盤、初期残量、入口・出口に対し、出口で得られるエネルギーの最大値を求める。",
     "result": "最大残量。出口に到達できない場合は nullopt。",
     "path": "daily/algorithm/TrapPotionExitEnergy.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "diamond-symmetry-padding",
     "family": "grid",
-    "title": "数字菱形を両軸対称に埋め込む最小の外枠",
+    "title": "既存ラベル配置を保存する上下・左右対称菱形への最少セル追加",
     "problem": "段ごとのセル数が1,2,…,K,…,2,1の菱形と整数ラベルに対し、既存部分をそのまま含む上下・左右対称な菱形へ拡張するのに必要な追加セル数を最小化する。",
     "result": "追加セルの最小数と、元の外接格子を基準にした新中心の座標。",
     "path": "daily/algorithm/DiamondSymmetryPadding.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "window-maximum-raster",
     "family": "grid",
-    "title": "全ての固定寸法の窓に対する最大値盤と総和",
+    "title": "固定サイズ矩形の二次元スライド最大値",
     "problem": "整数盤と窓の高さ・幅に対し、窓を全ての有効な左上位置へ平行移動したときの最大値を並べた盤と、それらの総和を求める。",
     "result": "各窓の最大値を並べた行列と符号付き64ビットの合計。",
     "path": "daily/algorithm/WindowMaximumRaster.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bijective-torus-belts",
     "family": "grid",
-    "title": "各ベルトの向きを選び、トーラス盤の一斉移動を全単射にする",
+    "title": "トーラス格子の方向付き一斉移動を全単射にする向き割当",
     "problem": "各マスに縦・横・二種類の対角ベルトがあり、向きは両端のいずれかに選べる。トーラス上で全マスの駒を同時に1歩動かしても衝突しない向き付けの数を求める。",
     "result": "指定法での向き付け数。合同な着地点になっても物理的な正逆の向きは区別する。",
     "path": "daily/algorithm/BijectiveTorusBelts.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "revisit-capture-expectation",
     "family": "grid",
-    "title": "各地点で一度だけ成功する試行の期待収集数を最大化する経路",
+    "title": "再訪問可能な頂点別独立成功試行の期待成功頂点数最大化",
     "problem": "セルごとの独立な成功確率、開始点と歩数 S に対し、上下左右へ S 回歩く固定経路を選ぶ。入るたびに未収集のセルで試行し、成功時はそのセルを以後収集できないときの最大期待収集数を求める。",
     "result": "最大期待値と、その値を達成する事前固定の移動列。ちょうどS回歩けなければ nullopt。",
     "path": "daily/algorithm/RevisitCaptureExpectation.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "nonqueen-hamilton-jumps",
     "family": "grid",
-    "title": "同じ行・列・対角線を避けるジャンプで全マスを一度ずつ巡る",
+    "title": "同行・同列・同対角線を避ける完全格子のハミルトン路",
     "problem": "毎回、直前と同じ行・列・斜め線上にないマスへ跳ぶ。H×W個の全マスを一度ずつ訪れる順序を構成する。",
     "result": "訪問順の座標列。不可能なら nullopt。",
     "path": "daily/algorithm/NonqueenHamiltonJumps.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "no-crowded-triples-seating",
     "family": "grid",
-    "title": "縦横の連続3席をすべて埋めない最大着席配置",
+    "title": "縦横の連続3セルを同時選択しない最大点集合",
     "problem": "H×Wの座席に対し、横または縦に3つの連続する着席席がない条件での最大人数と、その一例を求める。",
     "result": "最大着席数。必要なら対応する二値配置も得られる。",
     "path": "daily/algorithm/NoCrowdedTriplesSeating.hpp",

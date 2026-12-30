@@ -1,5 +1,5 @@
 ---
-title: 他店との営業枠の重なり個数で利益が決まるとき、最良の営業日程を求める
+title: ビット集合の積集合サイズに依存する評価値の総和最大化
 documentation_of: ../../daily/algorithm/WeeklyOverlapShopProfits.hpp
 ---
 

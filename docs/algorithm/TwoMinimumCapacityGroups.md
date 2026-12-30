@@ -1,5 +1,5 @@
 ---
-title: 人数と最小能力の積が各自の目標を満たす、重ならない二チームを構成する
+title: 二つのサイズ×最小値下限を満たす互いに素な部分集合の構成
 documentation_of: ../../daily/algorithm/TwoMinimumCapacityGroups.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 同じ散歩を K 日続けて四頂点を通った単位区画を数える
+title: 同一移動列を K 回連結した軌跡が全頂点を覆う単位正方形数
 documentation_of: ../../daily/algorithm/RepeatedPatrolUnitSquares.hpp
 ---
 

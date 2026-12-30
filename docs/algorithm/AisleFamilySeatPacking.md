@@ -1,5 +1,5 @@
 ---
-title: 予約済みの映画館で4人家族の座れる列内グループを最大化する
+title: 予約済みセルを避ける固定4セルパターンの非重複最大配置
 documentation_of: ../../daily/algorithm/AisleFamilySeatPacking.hpp
 ---
 

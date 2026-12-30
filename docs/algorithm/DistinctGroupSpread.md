@@ -1,5 +1,5 @@
 ---
-title: 等人数・同値なしの班編成で班内の幅合計を最小にする
+title: 等サイズかつ同値を含まない分割の群幅総和最小化
 documentation_of: ../../daily/algorithm/DistinctGroupSpread.hpp
 ---
 

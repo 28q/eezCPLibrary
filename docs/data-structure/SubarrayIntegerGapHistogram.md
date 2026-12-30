@@ -1,5 +1,5 @@
 ---
-title: 部分配列の整数の欠け数のヒストグラム
+title: 部分配列の min～max に現れない整数の個数分布
 documentation_of: ../../fast/data-structure/SubarrayIntegerGapHistogram.hpp
 ---
 

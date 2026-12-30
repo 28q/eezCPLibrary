@@ -1,5 +1,5 @@
 ---
-title: 砂の強度と周囲八マスによる同時崩壊時刻を求める
+title: 各セルの八近傍零個数が閾値以上となる反復削除時刻
 documentation_of: ../../daily/algorithm/SandcastleWaveTimes.hpp
 ---
 

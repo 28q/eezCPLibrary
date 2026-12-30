@@ -2,7 +2,7 @@
   {
     "id": "bag-capped-checkout-lanes",
     "family": "multiset",
-    "title": "選べるレジ数を制限して指定個数の精算が終わる最初の時刻を求める",
+    "title": "処理器の選択数上限付き周期処理の最短完了時間",
     "problem": "各レジは固定の準備時間後に一定時間ごとに一品を処理し、生涯の処理数にも上限がある。高々 $R$ 台を同時に選べる。",
     "result": "全レジ合計で目標個数が終わる最早時刻を求める",
     "path": "daily/algorithm/CappedCheckoutLanes.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-stack-of-exercise-plates",
     "family": "multiset",
-    "title": "順に指定されるプレートの多重集合を最少の積み降ろしで用意する",
+    "title": "指定多重集合列を実現する最短スタック push/pop 列",
     "problem": "各運動に必要な種類別プレート枚数が順に与えられる。一本のバーの端に一枚ずつ積み降ろしする。運動時は枚数が一致すれば内側の順番は任意。",
     "result": "空で始まり空で終わる全手順の最少操作回数を求める",
     "path": "daily/algorithm/ExercisePlateStackMoves.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-fresh-batch-service-orders",
     "family": "multiset",
-    "title": "グループの最初の客に新品の箱を渡せる回数を最大化する",
+    "title": "各ブロックを並べ替えて累積和が B の倍数となる境界数を最大化",
     "problem": "一箱には $B$ 個の菓子が入り、空になると次の箱を開ける。グループの客を連続して接客し、グループ順だけを自由に決める。",
     "result": "グループ開始時に箱の残りがない回数の最大値と、その順番を求める",
     "path": "daily/algorithm/FreshBatchServiceOrders.hpp",
@@ -42,7 +42,7 @@
   {
     "id": "bag-teach-one-shared-language",
     "family": "multiset",
-    "title": "交流できない友人対に共通語を一つ教えて全対をつなぐ",
+    "title": "指定ペアすべての集合を共通要素付きにする単一ラベルの最少追加",
     "problem": "各人が習得済みの言語集合と、会話したい友人対がある。全計画で一つだけ言語を選び、任意の人に追加で教えられる。",
     "result": "全友人対が共通語を持つための最少人数、選ぶ言語、教える人の一覧を返す",
     "path": "daily/algorithm/TeachOneSharedLanguage.hpp",
@@ -55,7 +55,7 @@
   {
     "id": "bag-base-and-double-toppings",
     "family": "multiset",
-    "title": "一つのベースと各二口までのトッピングで目標価格に近づける",
+    "title": "一列から一要素と他列から各 0〜2 個を選ぶ最近部分和",
     "problem": "一つのベースを選び、各トッピングを0・1・2個から選ぶ。総額と目標価格の絶対差を小さくする。同差なら安い方を優先する。",
     "result": "最良の価格、ベースの元添字、各トッピングの個数を返す",
     "path": "daily/algorithm/BaseDoubleToppingCost.hpp",
@@ -68,7 +68,7 @@
   {
     "id": "bag-shopping-offer-baskets",
     "family": "multiset",
-    "title": "複数の商品の数量指定を詰め合わせ割引で最安購入する",
+    "title": "成分別目標量に一致させる無制限ベクトル選択の最小費用",
     "problem": "商品には定価がある。同時に決まった個数ずつをまとめて買える詰め合わせが複数あり、どれも何度でも使える。指定数を超えて買うことはできない。",
     "result": "全商品の必要数ちょうどをそろえる最少費用を求める",
     "path": "daily/algorithm/ShoppingOfferBaskets.hpp",
@@ -81,7 +81,7 @@
   {
     "id": "bag-positional-ballot-ranking",
     "family": "multiset",
-    "title": "各順位の得票数を上位から比べて全候補を順位付けする",
+    "title": "複数順列の順位別頻度を辞書順比較して全要素を整列",
     "problem": "各投票用紙は全候補を重複なく並べた順位表。第一位票が多い候補を上に置き、同数なら第二位票、以後同様。全順位が同じなら候補番号の小さい方を優先する。",
     "result": "全候補の最終順位と候補別の順位票数を返す",
     "path": "daily/algorithm/PositionalBallotRankings.hpp",
@@ -94,7 +94,7 @@
   {
     "id": "bag-weight-quota-talent-ratio",
     "family": "multiset",
-    "title": "最低総重量を満たしながら単位重量あたりの能力を最大化する",
+    "title": "重量下限を満たす部分集合の価値重量比最大化",
     "problem": "各品は正の重さと非負の能力を持ち、高々一度使える。選んだ品の総重量は $W$ 以上でなければならない。",
     "result": "能力総和を重量総和で割った値の最大値について、指定倍率を掛けた床を整数で求める",
     "path": "daily/algorithm/WeightQuotaTalentRatio.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "bag-ranked-team-building-count",
     "family": "multiset",
-    "title": "強さ順に一対一で全員勝つ二チームの選び方を数える",
+    "title": "選んだ二つの K 部分列をソートして成分ごとに厳密比較する選択数",
     "problem": "二つの名簿からそれぞれ $K$ 人を選び、選ばれた人を強さ順で対応させる。全順位で一つ目の名簿の人が厳密に強くなければならない。",
     "result": "添字部分集合の組として異なる選び方を指定法で数える",
     "path": "daily/algorithm/RankedTeamBuildingCount.hpp",
@@ -120,7 +120,7 @@
   {
     "id": "bag-nearest-spare-integer-seats",
     "family": "multiset",
-    "title": "各希望番号に最も近い未割当の整数枠を取り出す",
+    "title": "最近傍の未使用整数を逐次選択して削除",
     "problem": "初期の利用可能な番号が整数閉区間の列で与えられる。希望番号ごとに最も距離が小さい未使用番号を割り当て、同距離なら小さい方を選ぶ。",
     "result": "各希望への実割当または在庫切れを逐次返す",
     "path": "daily/algorithm/NearestSpareIntegerSeats.hpp",
@@ -133,7 +133,7 @@
   {
     "id": "bag-nth-periodic-service-start",
     "family": "multiset",
-    "title": "同時に開いた周期窓口で指定番の客が呼ばれる時刻と担当を求める",
+    "title": "複数周期列のマージにおける第 K イベントの時刻と列番号",
     "problem": "全窓口は時刻0から休まず、窓口ごとの固定時間で次の受付を始める。複数窓口が同時に空けば元の窓口番号が小さい順に待ち客を呼ぶ。",
     "result": "指定した一始まりの受付番号について、開始時刻と担当窓口を求める",
     "path": "daily/algorithm/NthPeriodicServiceStart.hpp",
@@ -146,7 +146,7 @@
   {
     "id": "bag-complete-two-distance-marks",
     "family": "multiset",
-    "title": "定規に二種類の測れる距離を最少の印で追加する",
+    "title": "指定二距離を実現する整数点の最少追加",
     "problem": "整数定規 $[0,L]$ に両端を含む印がある。二つの指定距離それぞれについて、その距離だけ離れた印の対が存在するように印を足す。",
     "result": "追加印が最少となる位置の列を返す",
     "path": "daily/algorithm/CompleteTwoDistanceMarks.hpp",

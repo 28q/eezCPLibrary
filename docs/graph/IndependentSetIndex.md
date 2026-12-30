@@ -1,5 +1,5 @@
 ---
-title: 重み付き最大独立集合と頂点制約
+title: 最大重み独立集合（必須・禁止頂点制約）
 documentation_of: ../../daily/graph/IndependentSetIndex.hpp
 ---
 

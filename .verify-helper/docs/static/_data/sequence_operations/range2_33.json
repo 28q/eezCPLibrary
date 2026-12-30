@@ -41,7 +41,7 @@
   {
     "id": "smaller-side-split-rewards",
     "family": "range",
-    "title": "小さい和の側を残す分割ゲームの最大総得点",
+    "title": "分割して和の小さい側を残す反復操作の累積和最大化",
     "problem": "正整数列を二つの非空区間に切り、和の小さい側を残してその和を得点に加える。同点時は好きな側を残す。これを繰り返す最大総得点を求める。",
     "result": "最終得点の最大値を int64_t で返す。要素数が 1 以下なら 0。",
     "path": "daily/algorithm/SmallerSideSplitRewards.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "subarray-value-gap-components",
     "family": "range",
-    "title": "全区間の異なる値を整列したときの飛び越しを合計する",
+    "title": "区間内の相異なる値の連続整数区間数から1引いた値の総和",
     "problem": "各非空連続区間の異なる値だけを整列し、隣り合う値の差が 1 より大きい箇所の数を得点とする。全区間についてこの得点を合計する。",
     "result": "64 ビットの得点和。結果が表現不能なら overflow_error。",
     "path": "daily/algorithm/SubarrayValueGapComponents.hpp",

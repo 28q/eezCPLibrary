@@ -1,5 +1,5 @@
 ---
-title: 区間内の3添字の大小関係を6通りに数える
+title: 区間内の添字三つ組の6種類の狭義大小順序パターン数
 documentation_of: ../../fast/data-structure/OfflineTripleOrderPatterns.hpp
 ---
 

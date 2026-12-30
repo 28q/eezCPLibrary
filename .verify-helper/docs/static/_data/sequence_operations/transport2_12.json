@@ -2,7 +2,7 @@
   {
     "id": "assigned-road-prices-three-stop",
     "family": "transport",
-    "title": "道路に料金を割り当て、指定三都市を順番に通る合計を最安にする",
+    "title": "辺の重み多重集合から割当を選ぶ A→B→C 最小移動費",
     "problem": "無向道路の重みに与えられた料金の多重集合を任意に割当てる。三都市 A→B→C の移動料金を最小化する。",
     "result": "辺料金の最適な割当てと旅程による最少支払額（値）",
     "path": "daily/algorithm/AssignedRoadPricesThreeStop.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "repair-only-one-shortest-route",
     "family": "transport",
-    "title": "最短経路だけを開通させるための最少の開閉切替を構成する",
+    "title": "辺の0/1状態を最少変更して一つの最短路の辺だけを1にする",
     "problem": "無向辺の初期開閉状態に対し、元のグラフの最少辺数の道一本だけを開け残りを閉じる。必要な状態変更が最少の操作列。",
     "result": "最短路の辺 ID 列と、変更する各辺の新しい開閉状態",
     "path": "daily/algorithm/RepairOnlyOneShortestRoute.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "minimum-weight-shortest-path-tree",
     "family": "transport",
-    "title": "全都市への最短距離を保存する木の建設費を最小にする",
+    "title": "単一始点距離を保存する最小辺重み和の最短路木",
     "problem": "路線費用が移動距離でも建設費でもある正重み無向網から、首都への全距離を保存した最安の辺部分集合を選ぶ。",
     "result": "首都への距離を保存する最小重みの全域木の辺IDと重み",
     "path": "daily/algorithm/MinimumWeightShortestPathTree.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "toggle-portal-line-crossing",
     "family": "transport",
-    "title": "踏むたびに開閉する後戻りポータル列を通過する時刻",
+    "title": "反復訪問時の状態反転で左方遷移を行う一次元経路の到達時刻",
     "problem": "右への単位移動中、開いているポータルでは所定の左方に戻る。各ポータルを踏む度に状態を反転するとき、最後を越える時刻を法付きで求める。",
     "result": "最後のポータルの一つ先へ着く時刻の指定法での剰余",
     "path": "daily/algorithm/TogglePortalLineCrossing.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "degree-capped-longest-road-tree",
     "family": "transport",
-    "title": "各都市の道路本数上限を守る全域木の最大直径を構成する",
+    "title": "指定次数上限を満たす木で最大直径を構成",
     "problem": "各都市の次数上限から、許される連結な道路網で直径を最大にする木の辺列を返す。",
     "result": "次数上限を守る最大の直径と、その直径の木の辺列",
     "path": "daily/algorithm/DegreeCappedLongestRoadTree.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "all-marked-tree-radius-centers",
     "family": "transport",
-    "title": "すべての指定地点に制限距離内で到達できる木の出発地を選ぶ",
+    "title": "木の全指定頂点からの最大距離が閾値以下となる頂点集合",
     "problem": "木の上の複数の必須地点と距離上限に対し、どの必須地点へもその距離以内で到達できる頂点を列挙する。",
     "result": "どの指定地点へも半径以内で届く開始頂点列（昇順）",
     "path": "daily/algorithm/AllMarkedTreeRadiusCenters.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "ancestral-distance-limit-pruning",
     "family": "transport",
-    "title": "祖先からの距離上限を破る頂点をなくす最少の葉撤去",
+    "title": "任意祖先からの経路和上限を満たす最少の葉削除",
     "problem": "負の辺長もある根付き木で、各頂点までの任意の祖先からの経路和がその頂点の上限以下となるよう、最少数の葉を順に消す。",
     "result": "すべての距離上限を満たす最少の葉削除列",
     "path": "daily/algorithm/AncestralDistanceLimitPruning.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "three-group-adjacent-city-labels",
     "family": "transport",
-    "title": "各ラベルの人数を固定し辺の両端のラベル差を1にする",
+    "title": "隣接頂点の色差が1となる三整数ラベルの指定個数彩色",
     "problem": "無向グラフの頂点へ1,2,3を指定個数だけ配り、すべての道路で端点のラベル差がちょうど1になる塗り分けを返す。",
     "result": "各色の指定個数と全道路の両端差 1 を満たすラベル列",
     "path": "daily/algorithm/ThreeGroupAdjacentCityLabels.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "heaviest-child-tree-promotions",
     "family": "transport",
-    "title": "最大の子を回転して親へ昇格させる木の部分木集計",
+    "title": "最大サイズ子への木の局所回転と部分木サイズ・重み和",
     "problem": "頂点重み付きの根付き木で、指定頂点の最大サイズの子を一段昇格させ、更新後に頂点の部分木和と大きさを得る。",
     "result": "最大部分木の子を昇格する更新後の任意部分木の重み和・頂点数",
     "path": "daily/algorithm/HeaviestChildTreePromotions.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "unicyclic-escape-to-loop",
     "family": "transport",
-    "title": "一本道を経てループへ逃げ込めるかを一閉路グラフで判定する",
+    "title": "一閉路グラフ上の追跡回避ゲームの無限回避可能性",
     "problem": "連結な単純一閉路グラフで同時に隣接移動または待機できる追跡者・逃走者について、逃走者が捕まらず動き続けられるかを判定する。",
     "result": "追跡者の一手を知って応答する駒が、永久に捕まらないか",
     "path": "daily/algorithm/UnicyclicEscapeToLoop.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 区間ごとに上下から一つずつ選んで上下の合計を等しくする
+title: 二列の各位置から一方を選んで選択元ごとの和が等しい区間数
 documentation_of: ../../daily/algorithm/BalancedTwoRowIntervalSelections.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 選択駅の連結区域数別に選び方を数える
+title: 木の頂点部分集合の誘導連結成分数の分布
 documentation_of: ../../daily/algorithm/InducedTreeRegionCountProfile.hpp
 ---
 

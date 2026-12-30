@@ -1,5 +1,5 @@
 ---
-title: 二色の成分比を厳密に合わせて購入費を最小にする
+title: 二成分和の比を指定した部分集合の最小費用
 documentation_of: ../../daily/algorithm/ExactTwoComponentPurchase.hpp
 ---
 

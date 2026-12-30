@@ -1,5 +1,5 @@
 ---
-title: k-truss 分解：各辺を支える三角形
+title: k-truss 分解：各辺を含む最大 k
 documentation_of: ../../fast/graph/EdgeTrussness.hpp
 ---
 

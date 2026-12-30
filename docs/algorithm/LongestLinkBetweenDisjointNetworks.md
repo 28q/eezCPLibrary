@@ -1,5 +1,5 @@
 ---
-title: 二路線網を一本つないだときの最長となる端点間距離
+title: 二連結成分を一辺で接続する指定頂点対距離の最大化
 documentation_of: ../../daily/algorithm/LongestLinkBetweenDisjointNetworks.hpp
 ---
 

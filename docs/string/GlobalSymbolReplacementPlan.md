@@ -1,5 +1,5 @@
 ---
-title: 全出現を一斉置換する最短手順
+title: 同一記号の全出現を一括置換する最小列変換回数
 documentation_of: ../../daily/string/GlobalSymbolReplacementPlan.hpp
 ---
 

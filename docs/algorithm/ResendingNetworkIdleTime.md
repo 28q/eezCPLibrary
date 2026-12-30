@@ -1,5 +1,5 @@
 ---
-title: 再送を伴う返信網が空く最初の時刻
+title: 固定周期の再送と最短路往復時間による全通信終了時刻
 documentation_of: ../../daily/algorithm/ResendingNetworkIdleTime.hpp
 ---
 

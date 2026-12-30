@@ -1,5 +1,5 @@
 ---
-title: 読み手固有の歩数で数え直す円環から、全員の脱落順を求める
+title: 現在要素に依存する歩数のヨセフス順列
 documentation_of: ../../daily/algorithm/CallerStepCircleElimination.hpp
 ---
 

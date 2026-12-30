@@ -1,5 +1,5 @@
 ---
-title: 直線衝突で体力を失うロボットの生存結果を求める
+title: 正重み付き等速点の衝突による弱点削除と強点単位減算
 documentation_of: ../../daily/algorithm/RobotCollisionSurvivors.hpp
 ---
 

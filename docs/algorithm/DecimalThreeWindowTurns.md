@@ -1,5 +1,5 @@
 ---
-title: 連続 1～3 色を十色環で一段回す
+title: 長さ1〜3の区間への mod 10 の同時±1による列変換
 documentation_of: ../../daily/algorithm/DecimalThreeWindowTurns.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 積雪に合わせ長靴を履き捨てて前進する
+title: 順序付き閾値・跳躍幅を切り替える一次元最少切替回数
 documentation_of: ../../daily/algorithm/SnowBootWalk.hpp
 ---
 

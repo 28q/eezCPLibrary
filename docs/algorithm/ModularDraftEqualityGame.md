@@ -1,5 +1,5 @@
 ---
-title: 交互に数を取るドラフトで後手が両者の合計を法Mで一致させられるか判定する
+title: 整数の交互選択ゲームで二者の部分和を法 M で一致させる勝敗判定
 documentation_of: ../../daily/algorithm/ModularDraftEqualityGame.hpp
 ---
 

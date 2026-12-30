@@ -183,19 +183,71 @@
     ], /interval[^/ ]*schedul/]
   ].map(([id, label, dirs, children, extra]) => ({id, label, dirs: dirs.split(" "), children, extra}));
 
-  // Exact aliases expand only whole query terms. The patterns identify API
-  // families; they don't turn incidental occurrences into title matches.
+  // Exact aliases expand only whole query terms, not acronym substrings
+  // hidden inside unrelated CamelCase names (LCA in "tropical", MST in
+  // "maximumStrict", etc.). Prefer the conventional reusable implementation.
   const aliasFamilies = [
     ["segment tree|seg tree|segtree|セグ木|せぐき|セグメント木|セグメントツリー", /segmenttree/, "segmenttree"],
     ["lazy segment tree|lazy segtree|遅延セグ木|遅延セグメント木|らじーせぐき", /lazysegmenttree/, "lazysegmenttree"],
-    ["fenwick tree|fenwick|bit|フェニック木|二分索引木", /fenwick|binaryindexedtree/, "fenwicktree"],
-    ["union find|dsu|素集合データ構造|素集合|ユニオンファインド", /unionfind|disjointsetunion|dsu$/, "unionfind"],
-    ["scc|強連結成分|強連結成分分解", /stronglyconnectedcomponents|scc/, "stronglyconnectedcomponents"],
-    ["lca|最小共通祖先|最近共通祖先|最低共通祖先", /lca|lowestcommonancestor/, "offlinelca"],
+    ["fenwick tree|fenwick|bit|フェニック木|二分索引木|binary indexed tree", /fenwick|binaryindexedtree|wideprefixsum/, "fenwicktree"],
+    ["union find|dsu|素集合データ構造|素集合|ユニオンファインド|disjoint set union", /unionfind|disjointsetunion|dsu$/, "unionfind"],
+    ["scc|強連結成分|強連結成分分解|strongly connected components", /stronglyconnectedcomponents|scc$/, "stronglyconnectedcomponents"],
+    ["lca|最小共通祖先|最近共通祖先|最低共通祖先|lowest common ancestor", /^(?:offlinelca|lca|lowestcommonancestor|heavylightdecomposition)$/, "offlinelca"],
+    ["hld|hl分解|重軽分解|heavy light decomposition|heavy light", /heavylightdecomposition/, "heavylightdecomposition"],
     ["回文|palindrome", /manacher|eertree|palindrome/, "manacher"],
     ["線形漸化式|linear recurrence", /linearrecurrence|bostanmori|berlekampmassey|recurrencewindow/, "linearrecurrence"],
     ["格子点|lattice points", /latticepolygon|latticeindex|surdlattice|^lattice$/, "latticepolygon"],
-    ["k番目|第k位|kth|k-th", /rangekth|wavelet|quantile|orderstatistic/, "waveletmatrix"]
+    ["k番目|第k位|kth|k-th|区間第k小|区間k番目|range kth|range kth smallest", /rangekth|wavelet|quantile|orderstatistic/, "waveletmatrix"],
+    ["最短路|最短経路|shortest path", /^(?:shortestpath|bellmanford|floydwarshall|negativeedgesssp|johnsonshortestpaths)$/, "shortestpath"],
+    ["ダイクストラ|dijkstra|ダイクストラ法", /^(?:shortestpath|graphalgorithms|canonicalshortestroutes)$/, "shortestpath"],
+    ["bfs|幅優先探索|breadth first search|0-1 bfs|01bfs", /^(?:shortestpath|graphalgorithms)$/, "shortestpath"],
+    ["dfs|深さ優先探索|depth first search", /^graphalgorithms$/, "graphalgorithms"],
+    ["連結成分|connected components", /^(?:graphalgorithms|unionfind)$/, "graphalgorithms"],
+    ["ワーシャルフロイド|ワーシャル・フロイド|フロイドワーシャル|floyd warshall|warshall floyd|apsp|全点対最短路|all pairs shortest path", /^(?:floydwarshall|johnsonshortestpaths|incrementalshortestpaths)$/, "floydwarshall"],
+    ["mst|最小全域木|minimum spanning tree|クラスカル法|クラスカル|kruskal", /^(?:kruskalforest|manhattanmst|kbestspanningtrees|minimumspanningforestcount|spanningforestsensitivity|offlinedynamicspanningforest)$/, "kruskalforest"],
+    ["トポロジカルソート|トポロジカル順序|topological sort", /topological(?:sort|order)/, "topologicalsort"],
+    ["二部グラフ|二部性|bipartite|bipartite graph|bipartite coloring", /^(?:bipartitecoloring|offlinedynamicbipartite)$/, "bipartitecoloring"],
+    ["二部マッチング|二部最大マッチング|bipartite matching|hopcroft karp", /bipartitematching/, "bipartitematching"],
+    ["最大流|max flow|maximum flow|最大フロー|dinic", /^(?:maxflow|boundedflow)$/, "maxflow"],
+    ["最小費用流|min cost flow|minimum cost flow|最小費用フロー", /^(?:mincostflow|convexcostflow|cactusconvexflow)$/, "mincostflow"],
+    ["橋|関節点|lowlink|ローリンク|articulation point|bridge", /^(?:lowlink|blockcutforest|incrementalbridgeforest)$/, "lowlink"],
+    ["rmq|range minimum query|range min query|sparse table|スパーステーブル|静的区間最小値|区間最小値|区間の最小値", /^(?:rangeextremumindex|rectanglesparsetable)$/, "rangeextremumindex"],
+    ["累積和|prefix sum|static range sum|静的区間和|range sum|区間和|区間の和", /^(?:prefixsum|fenwicktree|wideprefixsum)$/, "prefixsum"],
+    ["転倒数|inversion count|inversion number", /inversioncount/, "inversioncount"],
+    ["2次元セグ木|二次元セグ木|2次元セグメント木|2d segment tree", /^densesegmenttree2d$/, "densesegmenttree2d"],
+    ["2次元bit|二次元bit|2d bit|2d fenwick tree|2次元fenwick木", /^(?:fenwicktree2d|registeredfenwick2d)$/, "fenwicktree2d"],
+    ["ウェーブレット行列|ウェーブレットマトリクス|wavelet matrix|wm", /waveletmatrix|waveletrangesum/, "waveletmatrix"],
+    ["動的ウェーブレット行列|動的ウェーブレットマトリクス|動的 wavelet matrix|dynamic wavelet matrix|dynamic wm|動的wm", /^(?:dynamicwaveletmatrix|hotpivotwaveletmatrix)$/, "dynamicwaveletmatrix"],
+    ["接尾辞配列|サフィックス配列|suffix array|sa", /^(?:suffixindex|suffixtree)$/, "suffixindex"],
+    ["kmp|knuth morris pratt|接頭辞関数|prefix function", /^(?:prefixfunction|kmp)$/, "prefixfunction"],
+    ["z algorithm|z配列|zアルゴリズム|z array", /^zalgorithm$/, "zalgorithm"],
+    ["lis|longest increasing subsequence|最長増加部分列", /longestincreasingsubsequence|longestincreasingparticipation/, "longestincreasingsubsequence"],
+    ["lcs|longest common subsequence|最長共通部分列", /longestcommonsubsequence|distinctlcsindex|prefixlcs/, "longestcommonsubsequence"],
+    ["edit distance|minimum edit distance|levenshtein|編集距離|レーベンシュタイン距離", /editdistance/, "editdistance"],
+    ["ntt|number theoretic transform|数論変換|数論的変換", /^ntt998$/, "ntt998"],
+    ["fft|fast fourier transform|高速フーリエ変換|高速フーリエ", /^(?:fouriertransform|ntt998)$/, "fouriertransform"],
+    ["fps|formal power series|形式的冪級数|形式的べき級数", /^(?:fps|modfps|formalpowerseries|sparseformalpowerseries)$/, "formalpowerseries"],
+    ["fps合成|fps composition|多項式合成|polynomial composition|冪級数合成|関数合成", /seriescomposition|multivariateseries/, "seriescomposition"],
+    ["berlekamp massey|berlekamp-massey|ベルレカンプマッセイ|バーレカンプマッセイ", /^berlekampmassey$/, "berlekampmassey"],
+    ["bm", /^(?:berlekampmassey|bostanmori)$/, "berlekampmassey"],
+    ["bostan mori|ボスタン森|ボスタンモリ|ボスタン・モリ", /^(?:bostanmori|rationalqueries)$/, "bostanmori"],
+    ["凸包|convex hull", /^(?:convexhull|dynamicconvexhull|convexpolygonindex|activehull)$/, "convexhull"],
+    ["cht|convex hull trick|凸包トリック", /^(?:monotoneconvexhulltrick|integerlineenvelope|onlinedeletablelineminimum|persistentlichao|rollbacklichao)$/, "monotoneconvexhulltrick"],
+    ["line container|削除可能cht|動的直線最小化|deletable cht", /^(?:onlinedeletablelineminimum|integerlineenvelope)$/, "onlinedeletablelineminimum"],
+    ["crt|chinese remainder theorem|chinese remainder|中国剰余定理", /^chineseremainder$/, "chineseremainder"],
+    ["素因数分解|prime factorization", /^(?:factor64|primesieve|segmentedmultiplicativevalues)$/, "factor64"],
+    ["pollard rho|ポラードロー|pollard's rho", /^factor64$/, "factor64"],
+    ["mod inverse|modular inverse|剰余逆元|mod逆元", /^(?:extendedgcd|modint|batchinverse)$/, "extendedgcd"],
+    ["多項式除算|poly div|polynomial division", /^(?:fps|polyeuclid)$/, "fps"],
+    ["二項係数|binomial coefficient|nck|ncr", /^(?:primecombinatorics|compositebinomial)$/, "primecombinatorics"],
+    ["ナップサック|knapsack", /knapsack/, "knapsack"],
+    ["部分和問題|subset sum|部分和", /^(?:bitsetsubsetsum|rollbacksubsetsum|dynamicsubsetsummex)$/, "bitsetsubsetsum"],
+    ["xor basis|xor基底|線形基底|linear basis", /xorbasis/, "xorbasis"],
+    ["ガウス消去|ガウスの消去法|gaussian elimination|行基本変形", /^(?:fieldlinearsystem|binarysystem|fractionfreesolveplan)$/, "fieldlinearsystem"],
+    ["単体法|simplex|simplex method|線形計画|linear programming", /^(?:simplexlinearprogram|boundedlinearprogram2)$/, "simplexlinearprogram"],
+    ["整数計画|ilp|integer programming|整数線形計画", /^(?:boundedilp2|vectorshortestpath|latticeindex2)$/, "boundedilp2"],
+    ["線分交差|segment intersection", /^(?:integergeometry|segmentintersectionsweep|orthogonalcrossings)$/, "integergeometry"],
+    ["点と直線の距離|point line distance|distance point line", /^planarprojection$/, "planarprojection"]
   ].map(([words, pattern, preferred]) => ({keys: words.split("|").map(compact), pattern, preferred}));
 
   const problemQueries = [
@@ -205,8 +257,16 @@
       /edgefailureconnectivity|dynamiccomponents|offlinelifetimes/],
     [/^(?:区間(?:への)?加算|区間更新)(?:と|および)?(?:区間)?最小(?:値)?$/u,
       /lazysegmenttree|segmenttreebeats/, "lazysegmenttree"],
-    [/^点(?:への)?(?:代入|更新)(?:と|および)?(?:区間)?最小(?:値)?$/u,
-      /^(?:segmenttree|int32mintree|bitsegmenttree)$/, "segmenttree"]
+    [/^(?:一|1)?点(?:への)?(?:代入|更新)(?:と|および)?(?:区間)?最小(?:値)?$/u,
+      /^(?:segmenttree|int32mintree|bitsegmenttree)$/, "segmenttree"],
+    [/^(?:(?:区間(?:の)?和|区間和)(?:と|および)?(?:一|1)?点(?:への)?(?:加算|更新|代入)|(?:一|1)?点(?:への)?(?:加算|更新|代入)(?:と|および)?区間(?:の)?和|point(?:add|set|update)rangesum)$/u,
+      /^(?:fenwicktree|segmenttree|wideprefixsum)$/, "fenwicktree"],
+    [/^(?:区間(?:への)?(?:加算|更新)(?:と|および)?区間(?:の)?和|rangeaddrangesum|rangeaddsum)$/u,
+      /^(?:fenwicktree|lazysegmenttree|progressionfenwick)$/, "fenwicktree"],
+    [/^(?:区間(?:の)?(?:アフィン|affine)(?:変換|作用|更新)?(?:と|および)?区間(?:の)?和|rangeaffinerangesum)$/u,
+      /^(?:lazysegmenttree|sparseaffinerangesum|dynamicsequencefold|persistentrangefold)$/, "lazysegmenttree"],
+    [/^隣接(?:する要素の?|する要素を|要素の|要素を)?交換(?:の)?(?:最小回数|最小手数|回数の最小値)$/u,
+      /^(?:inversioncount|adjacentswapstringdistance)$/, "inversioncount"]
   ];
 
   const operationText = typeof document === "undefined" ? require("./sequence-operation-text.js") : window.eezOperationText;
@@ -215,14 +275,35 @@
     return compact(value).replace(/[、,+＋]/gu, "");
   }
 
+  // Unlike the ordinary compact index, an exact authored title/alias must
+  // not erase operators or subscripts (a_i+k b_i differs from a_i-k b_i).
+  // Keep Unicode/case/kana normalization and ignore typographical spaces.
+  function exactTextKey(value) {
+    return normalize(operationText.canonical(value)).replace(/\s+/gu, "")
+      .replace(/[ァ-ヶ]/gu, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  }
+
   function parseQuery(value) {
-    const normalized = normalize(operationText.canonical(value));
+    // "Yosupo range_affine_range_sum" and "Library Checker: ..." are
+    // common copy/paste forms of a specific judge ID, not two extra keywords.
+    const rawQuery = String(value ?? "").normalize("NFKC").trim();
+    const yosupoUrl = /^https?:\/\/judge\.yosupo\.jp\/problem\/([a-z0-9_]+)\/?(?:[?#].*)?$/iu.exec(rawQuery);
+    const atcoderUrl = /^https?:\/\/atcoder\.jp\/contests\/[a-z0-9_-]+\/tasks\/([a-z0-9_]+)\/?(?:[?#].*)?$/iu.exec(rawQuery);
+    const cfUrl = /^https?:\/\/codeforces\.com\/(?:problemset\/problem\/(\d+)\/([a-z]\d?)|contest\/(\d+)\/problem\/([a-z]\d?))\/?(?:[?#].*)?$/iu.exec(rawQuery);
+    const cfId = cfUrl ? "cf" + (cfUrl[1] || cfUrl[3]) + (cfUrl[2] || cfUrl[4]) : undefined;
+    const normalized = normalize(operationText.canonical(yosupoUrl?.[1] ?? atcoderUrl?.[1] ?? cfId ?? rawQuery)).replace(
+      /^(?:library[\s_-]*checker|yosupo|ライブラリチェッカー)[:\s]+(?=[a-z0-9_]+$)/u, "");
     const key = queryKey(normalized);
+    // Keep mathematical punctuation in the exact-title/alias key. The
+    // separator-stripped query key is useful for recognizing task phrases,
+    // but would lose authored operators in titles such as a_i+k b_i.
+    const exactKey = exactTextKey(normalized);
     const words = normalized.split(/[\s、,]+/u).filter(word => word && word !== "+");
     const terms = [];
     // Prefer multi-word aliases such as "lazy segment tree" over individual tokens.
+    // Match longer families as well (all pairs shortest path).
     for (let i = 0; i < words.length;) {
-      let end = Math.min(words.length, i + 3);
+      let end = Math.min(words.length, i + 4);
       let family;
       for (; end > i; end--) {
         const candidate = compact(words.slice(i, end).join(" "));
@@ -230,53 +311,157 @@
         if (family || end === i + 1) break;
       }
       const raw = words.slice(i, end).join(" ");
-      terms.push({raw, key: compact(raw), family});
+      const key = compact(raw);
+      if (!terms.some(term => term.key === key)) {
+        const shortLatin = /^[a-z]{1,3}$/u.test(key);
+        terms.push({raw, key, family, synonym: compact(operationText.searchText(raw)), shortLatin,
+          fullPattern: shortLatin ? new RegExp("(?:^|[^a-z0-9])" + key + "(?:$|[^a-z0-9])", "u") : null});
+      }
       i = end;
     }
     const problem = problemQueries.find(([pattern]) =>
-      pattern.test(normalized.replace(/[\s、,+＋]/gu, "")));
-    return {key, terms, problem};
+      pattern.test(normalized.replace(/[\s、,_+＋‐‑–—-]/gu, "")));
+    return {key, exactKey, terms, problem};
+  }
+
+  // Preserve original word boundaries (including CamelCase and snake_case)
+  // separately from the compact Japanese/case-insensitive phrase index.
+  // NUL separates distinct fields, so a phrase can't straddle two metadata
+  // slots. A short English abbreviation must be a whole ASCII token.
+  function rankingFields(...values) {
+    // Build individual representations only when a query needs them. In
+    // particular Japanese search should not first tokenize all English code
+    // names, and a short acronym does not need compact phrase construction.
+    return {raw: values.filter(Boolean).join("\0")};
+  }
+
+  function fieldMatches(field, term) {
+    if (!term.key) return false;
+    if (term.shortLatin) {
+      field.words ??= operationText.wordTokens(field.raw);
+      if (field.words.has(term.key)) return true;
+      // Conventional mathematical abbreviations are exact lexical variants,
+      // not arbitrary leading substrings of English words.
+      return term.key === "min" && field.words.has("minimum")
+        || term.key === "max" && field.words.has("maximum");
+    }
+    field.key ??= compact(operationText.canonical(field.raw));
+    if (field.key.includes(term.key)) return true;
+    field.synonym ??= compact(operationText.searchText(field.raw));
+    return !!term.synonym && field.synonym.includes(term.synonym);
+  }
+
+  const rankingCache = new WeakMap();
+  function rankFields(record) {
+    if (rankingCache.has(record)) return rankingCache.get(record);
+    const data = record.card.dataset;
+    // Individual problem cards must not inherit their implementation's title
+    // or file path as problem-search evidence.
+    const ownPath = data.kind === "problem" ? data.searchId || record.file : record.path;
+    const title = rankingFields(data.title, ownPath.split("/").pop());
+    const tags = rankingFields(data.tags);
+    const guide = rankingFields(ownPath, record.statement, data.guideProblem, data.guideSummary,
+      data.guideHow, data.guideCost, data.guideGiven, data.guideFind, data.guideConstraints);
+    // The standalone problem record already exposes its one operation through
+    // its own fields; reindexing it as a library's alias would only duplicate
+    // search work. On a shared header use a cheap combined prefilter before
+    // testing individual operations (it never decides that a row matches).
+    const rows = data.kind === "problem" ? [] : (record.operationRows || []);
+    const combined = rankingFields(...rows.flatMap(op => [op.title, op.id, ...op.aliases, op.problem, op.result]));
+    const fields = {title, tags, guide, rows, combined};
+    rankingCache.set(record, fields);
+    return fields;
   }
 
   function searchScore(record, query, mode, full) {
-    const {terms, problem, key} = query;
+    const {terms, problem, exactKey} = query;
     if (!terms.length) return 0;
+    const library = record.card.dataset.kind === "library";
     const problemScore = mode !== "title" && problem?.[1].test(record.file)
-      && record.card.dataset.kind === "library" ? (record.file === problem[2] ? 500 : 190) : 0;
+      && library ? (record.file === problem[2] ? 500 : 190) : 0;
+    // Exact full title or API identifier, regardless of token count/spaces.
+    if (exactKey && ((record.exactName ?? record.name) === exactKey
+        || (record.exactFile ?? record.file) === exactKey || record.file === exactKey)) return 220 + problemScore;
     // An independently named, anchored operation can share a guide with others.
-    if (key && record.namedTitles?.has(key)) return 180 + problemScore;
-    // Only in title mode: a query may match one named operation title. It must
-    // not fabricate a match across two different operations in a shared header.
-    if (mode === "title" && record.namedTitles &&
-        [...record.namedTitles].some(title => terms.every(term => term.key && title.includes(term.key)))) return 46;
-    let score = 0;
-    for (const term of terms) {
-      let strength = 0;
-      if (mode === "full" && full?.includes(term.raw)) strength = 3;
-      if (term.key && (record.name === term.key || record.file === term.key)) strength = 90;
-      else if (term.family?.preferred === record.file) strength = 105;
-      else if (term.key && (term.family && /^[a-z]{1,3}$/u.test(term.key)
-        ? record.titleWords.includes(term.key) : record.titleKey.includes(term.key))) strength = 46;
-      else if (term.family?.pattern.test(record.file)) strength = 34;
-      else if (mode !== "title" && term.key && record.tags.includes(term.key)) strength = 18;
-      else if (mode !== "title" && term.key && record.guide.includes(term.key)) strength = 9;
-      if (!strength) {
-        // Problem recipes are limited to complete, recognized task phrasings.
-        return problemScore || -1;
-      }
-      score += strength;
+    if (exactKey && record.namedTitles?.has(exactKey)) return 180 + problemScore;
+    // Problem title mode explicitly accepts a problem number, even when the
+    // named operation is displayed by a mathematical title instead of its
+    // original contest title. Only a complete, authored judge ID qualifies,
+    // never a general alias or a code path shared with another problem.
+    const exactAuthoredAlias = exactKey && record.exactOperationAliases?.has(exactKey);
+    const singleId = terms.length === 1 ? terms[0].key : "";
+    if (record.card.dataset.kind === "problem" && record.exactOperationAliases?.has(singleId) &&
+        /^(?:(?:abc|arc|agc|ahc|cf)\d{1,6}[a-z]\d?|(?:lc|cses|uva|aoj|poj|boj)\d{1,7})$/u.test(singleId)) {
+      return 210 + problemScore;
     }
-    if (key && record.name === key) score += 100;
-    return score + problemScore;
+    const fields = rankFields(record);
+    const exactAlias = mode !== "title" && exactAuthoredAlias;
+    function inFull(term) {
+      if (mode !== "full" || !full) return false;
+      // Full-text mode can search code including punctuation. For short
+      // ASCII acronyms use a boundary check, not a per-query source token set.
+      return term.shortLatin
+        ? term.fullPattern.test(full) : full.includes(term.raw);
+    }
+    function strength(term) {
+      if (library && term.family?.preferred === record.file) return terms.length === 1 ? 200 : 105;
+      if (record.name === term.key || record.file === term.key) return 90;
+      if (fieldMatches(fields.title, term)) return 46;
+      if (library && term.family?.pattern.test(record.file)) return 34;
+      if (mode !== "title") {
+        if (fieldMatches(fields.tags, term)) return 18;
+        if (fieldMatches(fields.guide, term)) return 9;
+        if (inFull(term)) return 3;
+      }
+      return 0;
+    }
+    const base = terms.map(strength);
+    let best = base.every(Boolean) ? base.reduce((sum, weight) => sum + weight, 0) : -1;
+    // Every term must refer to the library itself or the SAME named operation,
+    // never to unrelated operations sharing one implementation header.
+    // The combined index only rules out impossible candidates; the final
+    // score always checks each individual operation.
+    if (fields.rows.length && terms.some((term, i) => base[i] < 46)
+        && terms.every((term, i) => base[i] > 0 || fieldMatches(fields.combined, term))) {
+      fields.ops ??= fields.rows.map(op => ({
+        title: rankingFields(op.title, op.id),
+        tags: rankingFields(...op.aliases),
+        guide: rankingFields(op.problem, op.result)
+      }));
+      for (const op of fields.ops) {
+        let sum = 0;
+        for (let i = 0; i < terms.length; ++i) {
+          const term = terms[i];
+          let weight = base[i];
+          if (weight < 46 && fieldMatches(op.title, term)) weight = 46;
+          else if (mode !== "title") {
+            if (weight < 18 && fieldMatches(op.tags, term)) weight = 18;
+            else if (weight < 9 && fieldMatches(op.guide, term)) weight = 9;
+          }
+          if (!weight) { sum = -1; break; }
+          sum += weight;
+        }
+        best = Math.max(best, sum);
+      }
+    }
+    // Compatibility for record producers without raw rows. An exact operation
+    // title/alias is still admissible, but not a cross-operation partial match.
+    if (mode === "title" && record.namedTitles &&
+        [...record.namedTitles].some(title => terms.every(term => term.key && !term.shortLatin && title.includes(term.key)))) {
+      best = Math.max(best, 46);
+    }
+    if (exactAlias) best = Math.max(best, 170);
+    if (best < 0) return problemScore || -1;
+    return best + problemScore;
   }
 
-  // Keep relevance scores dominant; an exact authored alias resolves only a
-  // tie, independently of verification-helper's generated card order.
+  // Keep relevance scores dominant; an exact authored alias resolves a
+  // remaining tie independently of verification-helper's generated order.
   function compareSearchResults(a, b, query, mode) {
     const relevance = b.score - a.score;
     if (relevance) return relevance;
-    if (mode !== "title" && query.key) {
-      const exact = Number(b.exactOperationAliases.has(query.key)) - Number(a.exactOperationAliases.has(query.key));
+    if (mode !== "title" && query.exactKey) {
+      const exact = Number(!!b.exactOperationAliases?.has(query.exactKey)) - Number(!!a.exactOperationAliases?.has(query.exactKey));
       if (exact) return exact;
     }
     return Number(a.helper) - Number(b.helper) || a.index - b.index;
@@ -296,13 +481,15 @@
     const guideKey = value => compact(operationText.canonical(value));
     const opAliases = named.flatMap(op => [op.id, op.title, ...op.aliases]).map(guideKey).join(" ");
     const path = card.dataset.path;
-    const file = compact(path.split("/").pop().replace(/\.(?:hpp|test\.cpp)$/iu, ""));
-    const name = compact(card.dataset.title);
-    const namedTitles = new Set(named.flatMap(op => [guideKey(op.id), guideKey(op.title)]));
-    const exactOperationAliases = new Set(named.flatMap(op => op.aliases)
-      .map(alias => queryKey(operationText.canonical(alias))));
+    const fileTitle = card.dataset.searchId || path.split("/").pop();
+    const fileStem = fileTitle.replace(/\.(?:hpp|test\.cpp)$/iu, "");
+    const file = compact(fileStem);
+    const name = guideKey(card.dataset.title);
+    const exactName = exactTextKey(card.dataset.title), exactFile = exactTextKey(fileStem);
+    const namedTitles = new Set(named.flatMap(op => [exactTextKey(op.id), exactTextKey(op.title)]));
+    const exactOperationAliases = new Set(named.flatMap(op => op.aliases).map(exactTextKey));
     const titleKey = name + " " + file;
-    const titleWords = normalize((card.dataset.title + " " + path.split("/").pop())
+    const titleWords = normalize((card.dataset.title + " " + fileTitle)
       .replace(/([a-z0-9])([A-Z])/gu, "$1 $2")
       .replace(/([A-Z])([A-Z][a-z])/gu, "$1 $2")).split(/[^a-z0-9]+/u);
     const tags = [guideKey(card.dataset.tags), opAliases].filter(Boolean).join(" ");
@@ -312,12 +499,69 @@
       card.dataset.guideGiven, card.dataset.guideFind, card.dataset.guideConstraints, ...named.flatMap(op => [op.problem, op.result])];
     // Keep separate fields apart to avoid matches across field boundaries.
     const guide = fields.filter(Boolean).map(guideKey).join(" ");
-    return {card, path, file, name, titleKey, titleWords, namedTitles, exactOperationAliases, tags, statement, guide, index,
+    return {card, path, file, name, exactName, exactFile, titleKey, titleWords, namedTitles, exactOperationAliases, tags, statement, guide, index,
+      operationRows: named,
       operationFamily: named[0]?.family, helper: card.dataset.kind === "library" && !named.length && !card.hasAttribute("data-tags")};
   }
 
+  // A problem has its own searchable title and metadata, even when several
+  // problems share one header. Keep these records off-DOM until displayed.
+  function makeProblemRecords(records, operations, baseUrl) {
+    const libraries = new Map(records.filter(r => r.card.dataset.kind === "library").map(r => [r.path, r]));
+    const result = [];
+    function add(entry, parents, named = []) {
+      const path = entry.path;
+      const dataset = {
+        kind: "problem", path, title: entry.title, searchId: entry.id,
+        tags: entry.aliases.join(" "), guideProblem: entry.problem || "",
+        guideSummary: entry.result || "", guideHow: "", guideCost: "",
+        status: parents[0]?.card.dataset.status ?? "unverified",
+        category: entry.source === "operation" ? catalogCategory(path, named[0].family)
+          : parents[0].card.dataset.category
+      };
+      const card = {
+        dataset,
+        hasAttribute: name => name === "data-tags",
+        querySelector: () => ({textContent: entry.problem || ""})
+      };
+      result.push({...makeSearchRecord(card, records.length + result.length, new Map([[path, named]])),
+        problemEntry: entry, parents});
+    }
+    for (const [path, rows] of operations) {
+      const parent = libraries.get(path);
+      // Exact href and anchor agree with the standalone operation chooser.
+      // Also support catalog entries whose header is awaiting its first build.
+      for (const op of rows) {
+        const href = new URL(path + ".html", baseUrl);
+        if (op.anchor) href.hash = op.anchor;
+        add({source: "operation", id: op.id, title: op.title, problem: op.problem,
+          result: op.result, aliases: op.aliases, path, href: href.href}, parent ? [parent] : [], [op]);
+      }
+    }
+
+    // Only explicit judge problem IDs from existing guide.examples, not file
+    // names guessed from a verification driver. A task linked by several
+    // libraries is one problem; all associated library categories are retained.
+    const judge = new Map();
+    for (const parent of libraries.values()) {
+      let examples;
+      try { examples = JSON.parse(parent.card.dataset.guideExamples || "{}"); } catch (_) { continue; }
+      for (const id of Object.keys(examples || {})) {
+        if (!/^[a-z][a-z0-9_]*$/u.test(id)) continue;
+        if (!judge.has(id)) judge.set(id, []);
+        judge.get(id).push(parent);
+      }
+    }
+    for (const [id, parents] of judge)
+      add({source: "judge", id, title: id.replace(/_/gu, " "), aliases: [id, "Library Checker"],
+        path: parents[0].path, href: "https://judge.yosupo.jp/problem/" + id}, parents);
+    return result;
+  }
+
   function topicMatches(topic, record, child) {
-    if (record.card.dataset.kind !== "library") return false;
+    if (record.problemEntry?.source === "judge")
+      return record.parents.some(parent => topicMatches(topic, parent, child));
+    if (!["library", "problem"].includes(record.card.dataset.kind)) return false;
     if (record.operationFamily && (topic.id === "sequence" || topic.id === "string")) {
       const canonical = record.operationFamily === "text" ? "string" : record.operationFamily === "grid" ? "grid" : "sequence";
       if (topic.id !== canonical) return false;
@@ -327,6 +571,17 @@
     const directory = record.path.split("/").slice(-2, -1)[0];
     if (!topic.dirs.includes(directory) && !topic.extra?.test(identity)) return false;
     return !child || child[2].test(identity + " " + record.tags + " " + record.statement);
+  }
+
+  function matchesFacets(record, state) {
+    const sources = record.problemEntry?.source === "judge" ? record.parents : [record];
+    return sources.some(source => {
+      const {status, category} = source.card.dataset;
+      return (!state.topic || topicMatches(state.topic, source, state.child))
+        && (state.status === "all" || state.status === status)
+        && (state.category === "all" || state.category === category
+            || category.startsWith(state.category + "/"));
+    });
   }
 
   // Browse paths are a public taxonomy, not the generated verifier directories.
@@ -500,6 +755,71 @@
     root.replaceChildren(renderList(tree, 0));
   }
 
+  function categoryCounts(records) {
+    const counts = new Map();
+    for (const record of records) {
+      const kind = record.card.dataset.kind;
+      if (kind === "verification") continue;
+      const sources = record.problemEntry?.source === "judge" ? record.parents : [record];
+      const categories = new Set();
+      for (const source of sources) {
+        const parts = source.card.dataset.category.split("/");
+        for (let i = 1; i <= parts.length; i++) categories.add(parts.slice(0, i).join("/"));
+      }
+      // One Library Checker problem may belong to several branches; count it
+      // only once within each common ancestor (e.g. daily).
+      for (const category of categories) {
+        for (const type of ["all", kind]) {
+          const key = type + ":" + category;
+          counts.set(key, (counts.get(key) || 0) + 1);
+        }
+      }
+    }
+    return counts;
+  }
+
+  function createProblemCard(record, state) {
+    const {problemEntry: entry} = record;
+    const card = document.createElement("a");
+    card.className = "library-card problem-card";
+    card.href = entry.href;
+    card.setAttribute("data-library-card", "");
+    Object.assign(card.dataset, record.card.dataset, {problemId: entry.id, problemSource: entry.source});
+    // Use only source text, never HTML assembled from untrusted search terms.
+    const span = (className, value) => {
+      const node = document.createElement("span");
+      node.className = className;
+      node.textContent = value;
+      return node;
+    };
+    const icon = span("library-card-icon", entry.source === "operation" ? "∴" : "LC");
+    icon.setAttribute("aria-hidden", "true");
+    const copy = span("library-card-copy", "");
+    copy.append(span("library-card-title", entry.title));
+    if (entry.problem) copy.append(span("guide-problem", entry.problem.replace(/[$`]/gu, "")));
+    if (entry.result) copy.append(span("problem-result", entry.result.replace(/[$`]/gu, "")));
+    if (entry.source === "operation") {
+      const problemIds = entry.aliases.filter(alias =>
+        /^(?:abc|arc|agc|ahc|cf|leetcode|lc|cses|uva|aoj|poj|boj)[\s_-]*\d/iu.test(alias));
+      if (problemIds.length) copy.append(span("problem-source", "関連問題：" + problemIds.slice(0, 3).join(" / ")));
+    }
+    const parent = entry.source === "judge" ?
+      record.parents.find(source => matchesFacets(source, state)) || record.parents[0] : null;
+    if (parent) Object.assign(card.dataset, {path: parent.path, category: parent.card.dataset.category,
+      status: parent.card.dataset.status});
+    copy.append(span("library-card-path", parent ? parent.path : entry.path));
+    const meta = span("library-card-meta", "");
+    meta.append(span("library-category", catalogLabel(parent?.card.dataset.category ?? record.card.dataset.category)),
+      span("problem-source", entry.source === "operation" ? "列操作" : "Library Checker"));
+    if (entry.source === "judge" && record.parents.length > 1)
+      meta.append(span("problem-source", "関連ライブラリ " + record.parents.length + " 件"));
+    copy.append(meta);
+    const arrow = span("library-card-arrow", entry.source === "operation" ? "›" : "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    card.append(icon, copy, arrow);
+    return card;
+  }
+
   function setupDashboard() {
     const searchInput = document.getElementById("library-search");
     const cards = Array.from(document.querySelectorAll("[data-library-card]"));
@@ -539,6 +859,19 @@
       mode: modes.find(mode => mode.checked)?.value ?? "guide"};
     const guidePlaceholder = searchInput.placeholder;
     const records = cards.map((card, i) => makeSearchRecord(card, i, operations));
+    const problemSection = document.getElementById("problem-results");
+    const problemGrid = document.getElementById("problem-grid");
+    const problemMore = document.getElementById("problem-more");
+    const problemPagination = document.getElementById("problem-pagination");
+    const problemPageCount = document.getElementById("problem-page-count");
+    const problemRecords = problemSection && problemGrid
+      ? makeProblemRecords(records, operations, new URL(problemSection.dataset.baseUrl, location.href)) : [];
+    const allRecords = [...records, ...problemRecords];
+    const countsByCategory = categoryCounts(allRecords);
+    const kindCounts = Array.from(document.querySelectorAll("[data-kind-count]"));
+    const problemPageSize = 48;
+    let matchingProblems = [];
+    let displayedProblems = 0;
     const grids = new Map();
     for (const record of records) {
       const grid = record.card.parentElement;
@@ -558,9 +891,9 @@
     }
 
     const availableTopics = topics
-      .filter(topic => records.some(record => topicMatches(topic, record)))
+      .filter(topic => allRecords.some(record => topicMatches(topic, record)))
       .map(topic => ({...topic, children: topic.children.filter(child =>
-        records.some(record => topicMatches(topic, record, child))) }));
+        allRecords.some(record => topicMatches(topic, record, child))) }));
     let renderedTopic;
     function syncTopics() {
       if (!topicGroups || !topicChildren) return;
@@ -592,6 +925,7 @@
         state.child = null;
       }
       if (topic && state.kind === "verification") state.kind = "library";
+      updatePlaceholder();
       syncTopics();
       syncFilterButtons();
       applyFilters();
@@ -615,12 +949,46 @@
         button.setAttribute("aria-pressed", String(
           state[button.dataset.filterGroup] === button.dataset.filterValue
         ));
+        const count = button.querySelector(".category-count");
+        if (count) count.textContent = String(countsByCategory.get(state.kind + ":" + button.dataset.filterValue) || 0);
       });
     }
 
+    function renderMoreProblems(focus = false) {
+      if (!problemGrid) return;
+      const added = document.createDocumentFragment();
+      const last = Math.min(displayedProblems + problemPageSize, matchingProblems.length);
+      for (; displayedProblems < last; displayedProblems++)
+        added.append(createProblemCard(matchingProblems[displayedProblems], state));
+      const first = added.firstElementChild;
+      problemGrid.append(added);
+      if (problemPagination) problemPagination.hidden = displayedProblems === matchingProblems.length && displayedProblems <= problemPageSize;
+      if (problemMore) problemMore.hidden = displayedProblems === matchingProblems.length;
+      if (problemPageCount) problemPageCount.textContent = displayedProblems + " / " + matchingProblems.length + " 件";
+      if (focus && first) first.focus();
+    }
+    if (problemMore) problemMore.addEventListener("click", () => renderMoreProblems(true));
+
+    // Typing a multi-character term should not synchronously scan and move
+    // thousands of cards for every intermediate keystroke. Explicit actions
+    // (facets, mode changes, reset, Enter, history restore) still apply now.
+    let pendingQueryTimer = null;
+    function cancelPendingQuery() {
+      if (pendingQueryTimer !== null) clearTimeout(pendingQueryTimer);
+      pendingQueryTimer = null;
+    }
+    function queueQuery() {
+      cancelPendingQuery();
+      if (!searchInput.value) applyFilters();
+      else pendingQueryTimer = setTimeout(applyFilters, 100);
+    }
+
     function applyFilters() {
+      cancelPendingQuery();
       const query = parseQuery(searchInput.value);
-      const needsIndex = state.mode === "full" && query.terms.length > 0;
+      // Problem records already carry their own complete local metadata. Do
+      // not load a large C++ full-text index for problem-only searches.
+      const needsIndex = state.kind !== "problem" && state.mode === "full" && query.terms.length > 0;
       if (needsIndex && indexState === "idle") loadIndex();
       const waiting = needsIndex && indexState === "loading";
       const failed = needsIndex && indexState === "error";
@@ -631,20 +999,46 @@
         indexRetry.hidden = !failed;
       }
 
+      const matchedCounts = {library: 0, problem: 0, verification: 0};
       let visibleTotal = 0;
       for (const record of records) {
         const {card, path} = record;
-        const {kind, status, category} = card.dataset;
-        const full = needsIndex && indexState === "ready" ? searchIndex.get(path) : null;
-        record.score = searchScore(record, query, state.mode, full);
-        const visible = record.score >= 0
-          && (!state.topic || topicMatches(state.topic, record, state.child))
-          && (state.kind === "all" || state.kind === kind)
-          && (state.status === "all" || state.status === status)
-          && (state.category === "all" || state.category === category
-              || category.startsWith(state.category + "/"));
-        card.hidden = !visible;
+        const {kind} = card.dataset;
+        const full = state.mode === "full" && indexState === "ready" ? searchIndex.get(path) : null;
+        const canCount = state.kind !== "problem" || state.mode !== "full" || indexState === "ready" || !query.terms.length;
+        record.score = canCount && matchesFacets(record, state)
+          ? searchScore(record, query, state.mode, full) : -1;
+        const matched = record.score >= 0;
+        if (matched) matchedCounts[kind]++;
+        const visible = matched && (state.kind === "all" || state.kind === kind);
+        if (card.hidden === visible) card.hidden = !visible;
         if (visible) visibleTotal++;
+      }
+      matchingProblems = [];
+      for (const record of problemRecords) {
+        // In full mode an individual operation searches only its own problem
+        // metadata, not unrelated operations' C++ source via a shared header.
+        record.score = matchesFacets(record, state) ? searchScore(record, query, state.mode, null) : -1;
+        if (record.score >= 0) {
+          matchedCounts.problem++;
+          if (state.kind === "all" || state.kind === "problem") matchingProblems.push(record);
+        }
+      }
+      if (query.terms.length) matchingProblems.sort((a, b) => compareSearchResults(a, b, query, state.mode));
+      visibleTotal += matchingProblems.length;
+      displayedProblems = 0;
+      if (problemGrid) {
+        problemGrid.replaceChildren();
+        renderMoreProblems();
+      }
+      const allMatches = Object.values(matchedCounts).reduce((sum, count) => sum + count, 0);
+      for (const node of kindCounts) {
+        const kind = node.dataset.kindCount;
+        const count = kind === "all" ? allMatches : matchedCounts[kind];
+        // A full-text search can still be loading (or problem-only, where no
+        // C++ index is needed). Don't advertise incomplete cross-type counts.
+        node.textContent = state.mode === "full" && query.terms.length > 0 &&
+          indexState !== "ready" && kind !== "problem" ? "" : String(count);
       }
 
       // Move DOM nodes, not just their CSS order, so keyboard navigation follows rank.
@@ -662,15 +1056,35 @@
 
       sections.forEach(section => {
         const kind = section.dataset.resultSection;
-        const visibleCards = section.querySelectorAll("[data-library-card]:not([hidden])");
+        const count = kind === "problem" ? matchingProblems.length
+          : state.kind === "all" || state.kind === kind ? matchedCounts[kind] : 0;
         const countTarget = section.querySelector(`[data-visible-count="${kind}"]`);
-        section.hidden = visibleCards.length === 0;
-        if (countTarget) countTarget.textContent = String(visibleCards.length);
+        section.hidden = count === 0;
+        if (countTarget) countTarget.textContent = String(count);
       });
+      // With an actual query, surface the best matching result type first.
+      // Restore the original order on clearing the query.
+      if (sections.length) {
+        const bestByKind = {
+          problem: matchingProblems[0]?.score ?? -1,
+          library: -1, verification: -1
+        };
+        for (const record of records) if (!record.card.hidden)
+          bestByKind[record.card.dataset.kind] = Math.max(bestByKind[record.card.dataset.kind], record.score);
+        const ordered = query.terms.length ? [...sections].sort((a, b) =>
+          bestByKind[b.dataset.resultSection] - bestByKind[a.dataset.resultSection]) : sections;
+        const container = sections[0].parentElement;
+        let cursor = container.firstElementChild;
+        for (const section of ordered) {
+          if (cursor === section) cursor = cursor.nextElementSibling;
+          else container.insertBefore(section, cursor || emptyState || null);
+        }
+      }
       if (resultCount) resultCount.textContent = String(visibleTotal);
-      if (resultLabel) resultLabel.textContent = visibleTotal === 1 ? "item" : "items";
+      if (resultLabel) resultLabel.textContent = "件";
       if (emptyState) emptyState.hidden = waiting || visibleTotal !== 0;
       if (clearTopic) clearTopic.hidden = !state.topic;
+      saveUrlState();
     }
 
     async function loadIndex() {
@@ -694,8 +1108,61 @@
     }
 
     function updatePlaceholder() {
-      searchInput.placeholder = state.mode === "full" ? "説明、ソースコード、ファイル名などで検索…"
+      searchInput.placeholder = state.kind === "problem"
+        ? (state.mode === "title" ? "問題タイトル・番号で検索…" : "問題名・操作・制約・問題番号で検索…")
+        : state.mode === "full" ? "説明、ソースコード、ファイル名などで検索…"
         : state.mode === "title" ? "タイトルやファイル名で検索…" : guidePlaceholder;
+    }
+
+    function saveUrlState() {
+      const url = new URL(location.href);
+      const values = {
+        q: searchInput.value, kind: state.kind === "all" ? "" : state.kind,
+        category: state.category === "all" ? "" : state.category,
+        status: state.status === "all" ? "" : state.status,
+        mode: state.mode === "guide" ? "" : state.mode,
+        topic: state.topic?.id || "", child: state.child?.[0] || ""
+      };
+      for (const [key, value] of Object.entries(values)) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) {
+        try { history.replaceState(history.state, "", url); } catch (_) {
+          // Search still works if the host/browser denies History API updates.
+        }
+      }
+    }
+
+    function restoreUrlState(initial = false) {
+      const params = new URLSearchParams(location.search);
+      const readFacet = group => {
+        const value = params.get(group);
+        return filterButtons.some(button => button.dataset.filterGroup === group && button.dataset.filterValue === value)
+          ? value : "all";
+      };
+      state.kind = readFacet("kind");
+      state.status = readFacet("status");
+      state.category = state.kind === "verification" ? "all" : readFacet("category");
+      state.topic = state.kind === "verification" ? null :
+        availableTopics.find(topic => topic.id === params.get("topic")) || null;
+      state.child = state.topic?.children.find(child => child[0] === params.get("child")) || null;
+      state.mode = modes.some(mode => mode.value === params.get("mode")) ? params.get("mode") : "guide";
+      modes.forEach(mode => { mode.checked = mode.value === state.mode; });
+      if (!initial || params.has("q")) searchInput.value = params.get("q") || "";
+      // A deep link to a child category should make the path visible.
+      for (const button of filterButtons) {
+        const {filterGroup, filterValue} = button.dataset;
+        if (filterGroup === "category" && button.hasAttribute("aria-controls") &&
+            (state.category === filterValue || state.category.startsWith(filterValue + "/"))) {
+          document.getElementById(button.getAttribute("aria-controls")).hidden = false;
+          button.setAttribute("aria-expanded", "true");
+        }
+      }
+      updatePlaceholder();
+      syncTopics();
+      syncFilterButtons();
+      applyFilters();
     }
 
     function resetFilters() {
@@ -723,13 +1190,14 @@
           button.setAttribute("aria-expanded", String(!children.hidden));
         }
         state[group] = value;
-        if (group === "category" && value !== "all") state.kind = "library";
+        if (group === "category" && value !== "all" && state.kind === "verification") state.kind = "library";
         if (group === "kind" && value === "verification") {
           state.category = "all";
           state.topic = null;
           state.child = null;
           syncTopics();
         }
+        updatePlaceholder();
         syncFilterButtons();
         applyFilters();
       });
@@ -746,9 +1214,16 @@
       applyFilters();
     });
     searchInput.addEventListener("input", event => {
-      if (!event.isComposing) applyFilters();
+      if (!event.isComposing) queueQuery();
     });
-    searchInput.addEventListener("compositionend", applyFilters);
+    searchInput.addEventListener("compositionstart", cancelPendingQuery);
+    searchInput.addEventListener("compositionend", queueQuery);
+    searchInput.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        applyFilters();
+      }
+    });
     document.addEventListener("keydown", event => {
       const active = document.activeElement;
       const typing = active && (active.matches("input,textarea,select") || active.isContentEditable);
@@ -763,12 +1238,8 @@
         applyFilters();
       }
     });
-    const initialQuery = new URLSearchParams(location.search).get("q");
-    if (initialQuery && !searchInput.value) searchInput.value = initialQuery;
-    updatePlaceholder();
-    syncTopics();
-    syncFilterButtons();
-    applyFilters();
+    window.addEventListener("popstate", () => restoreUrlState());
+    restoreUrlState(true);
   }
 
   function initialize() {
@@ -778,7 +1249,8 @@
   }
 
   if (typeof document === "undefined") {
-    module.exports = {operationMap, catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, compareSearchResults, topicMatches, topics};
+    module.exports = {operationMap, catalogCategory, catalogLabel, makeSearchRecord, makeProblemRecords,
+      matchesFacets, categoryCounts, parseQuery, searchScore, compareSearchResults, topicMatches, topics};
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);
   } else {

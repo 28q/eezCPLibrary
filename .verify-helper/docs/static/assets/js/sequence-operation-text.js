@@ -11,7 +11,7 @@
   // Match equivalent operation terminology without conflating a subsequence
   // (not necessarily contiguous) with a subarray (always contiguous).
   const synonyms = [
-    [/\badjacent\s+swaps?\b/gu, "隣接交換"],
+    [/\badjacent\s+swaps?\b|隣接(?:する|した)(?:2つの|二つの)?(?:要素|文字)(?:を|の)?交換|隣接(?:要素|文字)(?:を|の)?交換/gu, "隣接交換"],
     [/\bcyclic\s+shifts?\b|\bcircular\s+shifts?\b/gu, "巡回シフト"],
     [/\bprefix\b|プレフィックス/gu, "接頭辞"],
     [/\bsuffix\b|サフィックス/gu, "接尾辞"],
@@ -26,14 +26,33 @@
     [/輸送/gu, "移送"],
     [/有限在庫|個数制限|数量制限/gu, "個数上限"],
     [/在庫/gu, "個数"],
+    [/⊕|排他的論理和/gu, "xor"],
+    [/取り除く|取り除き|削除する/gu, "削除"],
+    [/(?<![一二三四五六七八九十百千万億\d])一要素/gu, "1要素"],
   ];
   function searchText(value) {
     let text = canonical(value).replace(/[$`]/gu, "");
     for (const [pattern, replacement] of synonyms) text = text.replace(pattern, replacement);
     return text;
   }
+  // A short Latin abbreviation should match a word, never an incidental
+  // substring such as "MST" in maximumStrict... . Preserve identifiers
+  // split by CamelCase as well as those written with spaces or underscores.
+  function wordTokens(value) {
+    const text = String(value ?? "").normalize("NFKC");
+    const split = text.replace(/([a-z0-9])([A-Z])/gu, "$1 $2")
+      .replace(/([A-Z])([A-Z][a-z])/gu, "$1 $2");
+    return new Set((canonical(text) + " " + canonical(split) + " " + searchText(split)).match(/[a-z0-9]+/gu) || []);
+  }
+  function searchIndex(value) {
+    return {text: searchText(value), words: wordTokens(value)};
+  }
+  function matches(index, tokens) {
+    return tokens.every(token => /^[a-z]{1,3}$/u.test(token) ? index.words.has(token) : index.text.includes(token));
+  }
   const api = {canonical, words: v => canonical(v).trim().split(/\s+/u).filter(Boolean),
-    searchText, searchWords: v => searchText(v).trim().split(/[\s、,]+/u).filter(Boolean)};
+    searchText, searchWords: v => searchText(v).trim().split(/[\s、,]+/u).filter(Boolean),
+    wordTokens, searchIndex, matches};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.eezOperationText = api;
 })(globalThis);

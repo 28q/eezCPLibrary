@@ -1,5 +1,5 @@
 ---
-title: 区間束辺の DAG 経路集約
+title: 連続区間間の全点対辺を持つ DAG の動的経路集約
 documentation_of: ../../fast/dp/IntervalBundleDAG.hpp
 ---
 

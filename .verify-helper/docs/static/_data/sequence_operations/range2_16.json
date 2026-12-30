@@ -2,7 +2,7 @@
   {
     "id": "isolated-intersecting-interval-pairs",
     "family": "range",
-    "title": "交差する二本組だけを互いに離して残す",
+    "title": "同じ組の二区間は交差し異なる組は交差しない最大組数",
     "problem": "閉区間の列から何本かを削る。残りを、同じ組の二本は共通点を持ち、異なる組の区間は共通点を持たないよう分ける。最大数の組を残す。",
     "result": "残す元添字の組。最少削除数は入力本数からその二倍を引いたもの。",
     "path": "daily/algorithm/IsolatedIntersectingIntervalPairs.hpp",
@@ -44,7 +44,7 @@
     "id": "increase-antenna-radii-line-cover",
     "family": "range",
     "title": "半径を増やして整数点列を覆う最小費用を復元する",
-    "problem": "位置と初期半径が既知のアンテナがある。半径を一増やす費用を一として、位置 $0$ から $M-1$ までを全て覆う。総費用と最終半径を求める。",
+    "problem": "整数座標と初期半径の組が与えられる。各半径を1増やす費用を1とし、対応する閉区間の和集合が指定された範囲の全整数点を含むようにする。最小総費用と最終半径を求める。",
     "result": "最小増加合計と入力順の最終半径。正の長さの列にアンテナが無ければ nullopt。",
     "path": "daily/algorithm/AntennaRadiusCover.hpp",
     "aliases": [
@@ -56,7 +56,7 @@
   {
     "id": "no-consecutive-skip-mean-median",
     "family": "range",
-    "title": "連続二点をともに捨てずに残す列の平均・中央値を最大化する",
+    "title": "任意の隣接対から一方以上を選ぶ部分列の最大平均・中央値",
     "problem": "整数列から非空な部分列を選ぶ。元の任意の隣接二点から少なくとも一方を残す条件で、残存値の平均と下側中央値をそれぞれ最大化する。",
     "result": "最大下側中央値とその添字列、最大平均の近似とその実現添字列。二つは別々に最適化する。",
     "path": "daily/algorithm/NoConsecutiveSkipStatistics.hpp",

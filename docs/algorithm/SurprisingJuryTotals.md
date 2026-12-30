@@ -1,5 +1,5 @@
 ---
-title: 例外的な点差の人数をちょうど指定し、最高点の基準を満たす人数を最大化する
+title: 三値の和と最大値−最小値の制約下で最大値閾値を満たす組数最大化
 documentation_of: ../../daily/algorithm/SurprisingJuryTotals.hpp
 ---
 

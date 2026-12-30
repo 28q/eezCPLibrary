@@ -1,5 +1,5 @@
 ---
-title: 四隅を取り除いて重心が幾何中心に重なる最大正方形
+title: 四隅を除く質量の重心が中心に一致する最大正方形
 documentation_of: ../../daily/algorithm/CornerlessBalancedBlade.hpp
 ---
 

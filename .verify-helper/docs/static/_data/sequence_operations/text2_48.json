@@ -17,8 +17,8 @@
   {
     "id": "text-validate-nested-capacity-token-records",
     "family": "text",
-    "title": "開閉する容器の番号と直接の子の総容量を検査する",
-    "problem": "負数を同じ絶対値の容器の開始、正数を終了とする非空の記録を与える。正しく入れ子になり、各容器の直接の子の容量和がその容量未満かを判定する。",
+    "title": "符号付き入れ子表記の対応と直接子の重み和制約の検査",
+    "problem": "負整数をその絶対値を重みとする節点の開始、同じ正整数を終了とする非空列が与えられる。入れ子の対応が正しく、各節点の直接の子の重み和が自身の重みより小さいか判定する。",
     "result": "最初に否定できる添字、末尾の不足位置、または適正",
     "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
     "anchor": "text-validate-nested-capacity-token-records",
@@ -92,8 +92,8 @@
   {
     "id": "text-replay-fixed-target-letter-guess-record",
     "family": "text",
-    "title": "決まった答えと入力履歴から文字当ての最初の終局を求める",
-    "problem": "答えの語と全推測文字を入力し、同じ字の再入力は無視する。すべての文字種を開いたか、外れ種類の上限に達したか、どちらの時点でもないかを求める。",
+    "title": "文字の初出列における目標文字全充足・非目標文字数閾値の初到達判定",
+    "problem": "目標文字列の相異なる文字集合と入力文字列が与えられる。再出現した入力記号を無視し、目標文字が全て現れる時点と、目標外文字種数が上限に達する時点のどちらが先かを求める。",
     "result": "結果、消費した推測数、異なる誤推測数",
     "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
     "anchor": "text-replay-fixed-target-letter-guess-record",
@@ -137,8 +137,8 @@
   {
     "id": "text-minimize-width-of-overlapping-height-two-strips",
     "family": "text",
-    "title": "横滑りできる二本の歯形を厚さ3に収める最短幅を求める",
-    "problem": "各位置の厚さが1か2の二本の帯を与える。一方を整数だけ左右にずらし、重なる厚さの和が各位置で3以下になる配置の最小の外幅を求める。",
+    "title": "二整数列の相対シフトで重なりの和を3以下とする最小外幅",
+    "problem": "各値が1または2の二整数列が与えられる。一方を整数だけ相対シフトし、重なる各位置の和が3以下になるようにする。両列の占める全幅の最小値を求める。",
     "result": "最小幅とそれを与える整数シフト",
     "path": "daily/string/DocumentIndexesAndLiteralRecords.hpp",
     "anchor": "text-minimize-width-of-overlapping-height-two-strips",

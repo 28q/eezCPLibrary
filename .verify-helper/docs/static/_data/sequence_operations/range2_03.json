@@ -2,8 +2,8 @@
   {
     "id": "ordered-radius-attack-plan",
     "family": "range",
-    "title": "一次元の範囲ダメージで全ての敵を倒す",
-    "problem": "数直線上の各点に体力がある。任意の中心から距離 $R$ 以下の全点に同じダメージを与えて全体を倒す最少回数を求める。",
+    "title": "固定半径の一括減算で全点の値を0以下にする最小回数",
+    "problem": "数直線上の各点の正の初期値と定数 R が与えられる。任意の中心から距離 R 以下の全点の値を指定の同じ量だけ減らす操作で、全点を0以下にする最小回数を求める。",
     "result": "最少回数 `attacks` と中心ごとの圧縮攻撃列 `batches`。",
     "path": "daily/algorithm/OrderedRadiusAttackPlan.hpp",
     "aliases": [
@@ -15,8 +15,8 @@
   {
     "id": "rounded-sleep-schedule",
     "family": "range",
-    "title": "一日を一単位だけ短縮して指定時間帯の到着日を増やす",
-    "problem": "周期 $H$ の時計で、各日の経過時間は $a_i$ または $a_i-1$。指定された閉時間帯に一日の終わりが入る日数の最大値を求める。",
+    "title": "周期 H の累積値を指定区間に収める回数の最大化",
+    "problem": "増分列 a に対し、各項で a[i] または a[i]−1 を選んで累積値を法 H で計算する。各累積値が指定の閉区間に入る回数を最大化する。",
     "result": "時間帯内に着く最大日数。",
     "path": "daily/algorithm/RoundedSleepSchedule.hpp",
     "aliases": [
@@ -28,8 +28,8 @@
   {
     "id": "consecutive-spell-demands",
     "family": "range",
-    "title": "時刻ごとの威力条件を満たす連続詠唱の最小魔力を求める",
-    "problem": "整数時刻ごとに待機・威力1で再始動・直前より威力を1増やして継続のいずれかを選ぶ。指定時刻の最低威力を満たす魔力合計を最小化する。",
+    "title": "0へのリセットと単位増加で時刻別下限制約を満たす総和最小化",
+    "problem": "各整数時刻で値を0にする、1から再開する、または直前の値を1増やす。指定時刻の値が各下限以上になる全時刻の値の総和を最小化する。",
     "result": "最小魔力 `mana` とリスタートで区切った詠唱の半開区間 `runs`。",
     "path": "daily/algorithm/ConsecutiveSpellDemands.hpp",
     "aliases": [
@@ -41,8 +41,8 @@
   {
     "id": "bounded-carpet-coverage",
     "family": "range",
-    "title": "固定長の敷物で重み付きの点を隠す",
-    "problem": "非負の重みの列に高々 $C$ 枚の敷物を置く。一枚が連続する高々 $L$ 点を覆うとき、覆われない重みの最小和を求める。",
+    "title": "長さ L 以下の区間を高々 C 個選ぶ未被覆重み和の最小化",
+    "problem": "非負重み列に対し、長さ L 以下の区間を高々 C 個選び、どの区間にも含まれない位置の重み和を最小化する。",
     "result": "最小の未被覆重み。",
     "path": "daily/algorithm/BoundedCarpetCoverage.hpp",
     "aliases": [
@@ -93,7 +93,7 @@
   {
     "id": "capacity-expanding-merge",
     "family": "range",
-    "title": "容量を広げる命令つきの二列を合法にマージする",
+    "title": "0の出現で許容上限が増える二列の順序付きマージ",
     "problem": "二つの命令列を各列内の順序を保ってマージする。0は容量を1増やし、正の値は現在の容量以下の場合に限り実行できる。全命令を並べる順を求める。",
     "result": "実行可能な元列識別子 `from_second` と `index` の列。不能なら `nullopt`。",
     "path": "daily/algorithm/CapacityExpandingMerge.hpp",
@@ -132,8 +132,8 @@
   {
     "id": "daily-snow-melt",
     "family": "range",
-    "title": "毎日追加される雪山が一斉に溶ける量を計算する",
-    "problem": "各日の朝に雪山が一つ加わり、その日の気温に応じて各山が独立に一定量まで溶ける。日ごとに全山から溶ける量の合計を求める。",
+    "title": "各時刻に要素を追加し全残存値から一定量を減算する総減少量",
+    "problem": "時刻ごとに正の量を持つ要素を1個追加し、その時刻の指定量だけ各要素を独立に0を下限として減らす。毎時刻の総減少量を求める。",
     "result": "日ごとの総融雪量。",
     "path": "daily/algorithm/DailySnowMelt.hpp",
     "aliases": [

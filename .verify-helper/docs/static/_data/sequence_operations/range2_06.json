@@ -2,8 +2,8 @@
   {
     "id": "strictly-increasing-shelf-harvest",
     "family": "range",
-    "title": "連続する棚から右ほど多く取り出して読める冊数を最大化する",
-    "problem": "各棚の冊数が与えられる。連続区間を選び、各棚から正の冊数を取り、右ほど厳密に多く取る。取れる冊数の総和を最大化する。",
+    "title": "各項の上限内で狭義増加する連続区間の正整数列の最大総和",
+    "problem": "非負整数の上限列 A が与えられる。連続区間 [l,r) と、各 i で 1≤B[i]≤A[i]、B[i]<B[i+1] を満たす整数列 B を選び、その総和を最大化する。",
     "result": "最大冊数と各採用棚から取る冊数。区間左端は 0 始まり。",
     "path": "daily/algorithm/StrictShelfHarvest.hpp",
     "aliases": [
@@ -41,8 +41,8 @@
   {
     "id": "circle-triple-slice-draft",
     "family": "range",
-    "title": "両隣も消える円形の取り分けで自分の合計を最大化する",
-    "problem": "$3M$ 個の値を円形に並べ、一つ選んで自分の得点に加え、その時点の両隣とともに取り除く。$M$ 回の合計点の最大値を求める。",
+    "title": "円環で選んだ要素と両隣を削除する選択値総和の最大化",
+    "problem": "3M 個の整数を円環上に並べる。一点を選んでその値を得点に加え、その時点で残存する両隣とともに3点を削除する。M 回で得られる得点和を最大化する。",
     "result": "最大得点。負値を含んでも全ラウンドを行う。",
     "path": "daily/algorithm/CircularTripleSliceDraft.hpp",
     "aliases": [
@@ -54,7 +54,7 @@
   {
     "id": "timed-multiplier-end-picks",
     "family": "range",
-    "title": "時刻別の倍率で左右端から選ぶ最大得点を求める",
+    "title": "両端削除順による指定重み付き取得値の総和最大化",
     "problem": "整数列の左右いずれかの端を一つずつ取り除く。第 $i$ 手に取る値と指定倍率 $W_i$ の積を得点とし、全倍率を使う最大得点を求める。",
     "result": "最大得点。端のどちらを選ぶかは各時刻に変えられる。",
     "path": "daily/algorithm/TimedMultipliersEndPicks.hpp",
@@ -93,8 +93,8 @@
   {
     "id": "ordered-pile-prefix-quota",
     "family": "range",
-    "title": "複数の山から先頭側だけを合計ちょうど K 個取って得点を最大化する",
-    "problem": "各山に上から順に整数の価値が並ぶ。山の先頭から一個ずつ、全体でちょうど $K$ 個を取るときの最大得点を求める。",
+    "title": "複数列から接頭辞を合計 K 項選ぶ最大和",
+    "problem": "複数の整数列からそれぞれ接頭辞を選ぶ。合計項数がちょうど K となる選択で要素和を最大化する。",
     "result": "最大得点、または総個数不足なら `nullopt`。選択順違いは区別しない。",
     "path": "daily/algorithm/OrderedPilePrefixAllocation.hpp",
     "aliases": [

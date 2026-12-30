@@ -1,5 +1,5 @@
 ---
-title: 根から一駅へ非減少額を付けて目標区間に入れる
+title: 根からの単調パス加算で各頂点値を指定区間に収める最少回数
 documentation_of: ../../daily/algorithm/NondecreasingRootRouteGrants.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 配送木の下流で世代ごとに増減が反転する加算
+title: 深さの偶奇で符号が反転する部分木加算
 documentation_of: ../../daily/algorithm/AlternatingDepthSubtreeCredits.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 円環の1空所を隣の駒と交換する
+title: 円環上の空所との隣接交換による最少配置変換
 documentation_of: ../../daily/algorithm/CircularHoleSlide.hpp
 ---
 

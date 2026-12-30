@@ -1,5 +1,5 @@
 ---
-title: 複数の単調条件が初めて真になる時刻
+title: 並列二分探索（各単調条件が初めて真になる時刻）
 documentation_of: ../../daily/algorithm/ParallelBinarySearch.hpp
 ---
 
@@ -20,5 +20,5 @@ documentation_of: ../../daily/algorithm/ParallelBinarySearch.hpp
 
 ## 計算量
 
-ラウンド数 $O(\log(U+2))$。各回は 1 回のリセット、最大 $U$ 回の更新、最大 $Q$ 回の判定。
+反復回数 $O(\log(U+2))$。各回は 1 回のリセット、最大 $U$ 回の更新、最大 $Q$ 回の判定。
 コールバックを除く計算は各回 $O(Q\log Q)$（中点の収集・整列）、追加領域は $O(Q)$。$Q=1$ なら各回のコールバック外は定数時間。$Q=0$ なら定数時間・領域で終了。

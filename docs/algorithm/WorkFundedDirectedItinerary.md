@@ -1,5 +1,5 @@
 ---
-title: 途中駅の仕事で運賃を貯める最少勤務回数
+title: 頂点で一定量を自由加算・辺で残量を消費する最少加算回数経路
 documentation_of: ../../daily/algorithm/WorkFundedDirectedItinerary.hpp
 ---
 

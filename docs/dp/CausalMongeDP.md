@@ -1,5 +1,5 @@
 ---
-title: 因果順序を守る Monge DP
+title: 因果順序付き Monge DP（確定済み DP 値で遷移）
 documentation_of: ../../daily/dp/CausalMongeDP.hpp
 ---
 

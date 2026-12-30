@@ -16,7 +16,7 @@
   {
     "id": "monochrome-layer-printer",
     "family": "grid",
-    "title": "各色一度の長方形印刷を復元する",
+    "title": "色別一度の長方形上書きによる目標行列の構成",
     "problem": "空白盤面から各色一度の長方形印刷で目標を作る。",
     "result": "到達判定・最短印刷順",
     "path": "daily/algorithm/MonochromeLayerPrinter.hpp",
@@ -59,7 +59,7 @@
   {
     "id": "cross-lights-out-plan",
     "family": "grid",
-    "title": "上下左右と自身の同時反転を最短で解く",
+    "title": "十字近傍の同時 XOR による二値行列変換の最少回数",
     "problem": "二値盤面でマスと上下左右を反転し、目標を最短で作る。",
     "result": "最小押下数・押下位置／幅超過は未判定",
     "path": "daily/algorithm/CrossLightsOutPlan.hpp",

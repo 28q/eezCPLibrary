@@ -1,5 +1,5 @@
 ---
-title: 未設定の道路料金で最短経路を指定距離にする
+title: 重み未定辺に整数重みを割り当てて指定最短距離を実現する構成
 documentation_of: ../../daily/algorithm/TargetShortestRoadSigns.hpp
 ---
 

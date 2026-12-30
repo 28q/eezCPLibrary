@@ -1,5 +1,5 @@
 ---
-title: 数直線の集荷順を選んで重み付き待ち時間を最小にする
+title: 一次元点訪問順による重み付き初回到着時刻和最小化
 documentation_of: ../../daily/algorithm/LinePickupLatency.hpp
 ---
 

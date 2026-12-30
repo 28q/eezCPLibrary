@@ -1,5 +1,5 @@
 ---
-title: 特別駅の隣を下位種に限る種別割当の数
+title: ラベル K の個数上限と隣接ラベル制約付き木彩色数
 documentation_of: ../../daily/algorithm/LimitedSpecialStationTypeCount.hpp
 ---
 

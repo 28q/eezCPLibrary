@@ -1,5 +1,5 @@
 ---
-title: 自由に動かせる左右端の間に指定人数を収める最少単位変更費を求める
+title: 区間端点と点の単位移動による M 点以上の包含の最小費用
 documentation_of: ../../daily/algorithm/EditableEndpointQuorum.hpp
 ---
 

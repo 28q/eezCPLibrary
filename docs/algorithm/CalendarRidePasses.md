@@ -1,5 +1,5 @@
 ---
-title: 利用日を覆う期間乗車券の最安購入計画
+title: 指定整数点集合を区間で覆う最小費用
 documentation_of: ../../daily/algorithm/CalendarRidePasses.hpp
 ---
 

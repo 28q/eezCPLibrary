@@ -1,5 +1,5 @@
 ---
-title: 各区域の荷重和が割り切れる木の最大分割
+title: 成分重み総和が指定値の倍数となる木の最大分割数
 documentation_of: ../../daily/algorithm/DivisibleLoadTreeRegions.hpp
 ---
 

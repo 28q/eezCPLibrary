@@ -1,5 +1,5 @@
 ---
-title: 全ての長方形に同じ個数のチップが入る格子切断
+title: 全分割矩形の二値1セル数を等しくする格子切断
 documentation_of: ../../daily/algorithm/EqualChipWaffleCuts.hpp
 ---
 

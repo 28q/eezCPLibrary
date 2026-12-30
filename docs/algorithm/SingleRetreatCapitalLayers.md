@@ -1,5 +1,5 @@
 ---
-title: 首都から一度だけ後退できる道路旅程
+title: 始点距離非増加の辺を高々一度通る最小到達距離層
 documentation_of: ../../daily/algorithm/SingleRetreatCapitalLayers.hpp
 ---
 

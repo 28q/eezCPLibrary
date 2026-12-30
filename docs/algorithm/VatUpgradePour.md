@@ -1,5 +1,5 @@
 ---
-title: バケツを個別に拡張し一斉注水で各水槽を満たす
+title: 個別容量増分と全成分同時加算による上限到達の最少操作数
 documentation_of: ../../daily/algorithm/VatUpgradePour.hpp
 ---
 

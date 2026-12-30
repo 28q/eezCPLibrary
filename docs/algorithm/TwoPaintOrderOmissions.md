@@ -1,5 +1,5 @@
 ---
-title: 二つの塗装指示を取り消して被覆点を最大化する
+title: 指定区間をちょうど2個削除したときの最大被覆点数
 documentation_of: ../../daily/algorithm/TwoPaintOrderOmissions.hpp
 ---
 

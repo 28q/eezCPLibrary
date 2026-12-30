@@ -1,5 +1,5 @@
 ---
-title: 列ごとに最上の魚を釣り、反射移動後は最大魚だけ残す
+title: 反射付き点の移動・衝突時の最大値残存・列別先頭削除
 documentation_of: ../../daily/algorithm/ReflectingLakeHarvest.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 正負のセル積が最大になる単調路を剰余の大小と混同せず選ぶ
+title: 符号付き整数格子の単調路の最大積
 documentation_of: ../../daily/algorithm/MaxSignedPathProduct.hpp
 ---
 

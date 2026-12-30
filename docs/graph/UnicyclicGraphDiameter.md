@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/UnicyclicGraphDiameter.hpp
 
 ## 問題例
 
-木に道路を一本だけ追加したネットワークで、どの二地点が最短経路でも最も遠いかを、全点対最短路を作らずに求める。
+単閉路を持つ重み付き無向グラフで、頂点対間の最短距離の最大値を求める。
 
 ## API
 

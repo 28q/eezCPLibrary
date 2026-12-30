@@ -1,5 +1,5 @@
 ---
-title: ちょうどK品の第一属性の最大値と第二属性の総和の積を最小化する
+title: K 要素部分集合における第一成分最大値と第二成分総和の積の最小化
 documentation_of: ../../daily/algorithm/BottleneckTimesSumSelection.hpp
 ---
 

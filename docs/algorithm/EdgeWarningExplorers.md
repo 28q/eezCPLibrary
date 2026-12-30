@@ -1,5 +1,5 @@
 ---
-title: 転落位置に印を残す探査駒の命令列を順に実行する
+title: 格子外遷移が発生した位置を保存する複数移動命令の実行
 documentation_of: ../../daily/algorithm/EdgeWarningExplorers.hpp
 ---
 

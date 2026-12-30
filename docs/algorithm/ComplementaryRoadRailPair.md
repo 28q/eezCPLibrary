@@ -1,5 +1,5 @@
 ---
-title: 補路線同士を二人が同時に通って早く終点へ着く
+title: グラフと補グラフで終点以外で非衝突な二歩道の最早到達
 documentation_of: ../../daily/algorithm/ComplementaryRoadRailPair.hpp
 ---
 

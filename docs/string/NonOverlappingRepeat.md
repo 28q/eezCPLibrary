@@ -1,5 +1,5 @@
 ---
-title: 重ならない最長の繰り返し部分列
+title: 重ならない最長繰り返し連続部分列
 documentation_of: ../../daily/string/NonOverlappingRepeat.hpp
 ---
 

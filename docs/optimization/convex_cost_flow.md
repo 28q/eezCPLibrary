@@ -1,5 +1,5 @@
 ---
-title: 離散凸費用最小流
+title: 離散凸費用の最小費用流
 documentation_of: ../../fast/optimization/ConvexCostFlow.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 区間を最小値一個へ潰して得られる異なる列を数える
+title: 区間を最小値1項に縮約して得られる相異なる列の個数
 documentation_of: ../../daily/algorithm/RangeMinCollapseOutcomes.hpp
 ---
 

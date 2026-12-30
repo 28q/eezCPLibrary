@@ -39,7 +39,7 @@ documentation_of: ../../daily/string/ConstrainedMirrorEdits.hpp
 
 <a id="text-histogram-palindrome-fill"></a>
 
-## 文字数指定の最小回文補完
+## 文字頻度を指定した辞書順最小回文補完
 
 穴付き列と使用後の全ての文字を表す多重集合に対し、辞書順最小の回文補完を求める。
 

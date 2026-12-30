@@ -1,5 +1,5 @@
 ---
-title: 検査駅をちょうど一つ通る木の駅対数
+title: 指定頂点をちょうど一つ含む木の頂点対数
 documentation_of: ../../daily/algorithm/TreePathsWithOneInspectionStop.hpp
 ---
 

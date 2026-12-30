@@ -1,5 +1,5 @@
 ---
-title: 残量に比例する日次引き落としの最大除数を求める
+title: 残量 D から max(floor(D/X),M) を引く K 回以内の最大 X
 documentation_of: ../../daily/algorithm/GroupedQuotaRepayment.hpp
 ---
 

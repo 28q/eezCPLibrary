@@ -1,5 +1,5 @@
 ---
-title: 任意長の上昇だけ開始料が掛かる格子の最安経路を求める
+title: 上方向の連続移動に開始費用がある格子最短路
 documentation_of: ../../daily/algorithm/UpwardActivationGridRoute.hpp
 ---
 

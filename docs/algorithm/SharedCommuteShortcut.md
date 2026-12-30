@@ -1,5 +1,5 @@
 ---
-title: 一斉通勤経路の一点に近道を設置する最大時短
+title: 固定最短路木の一頂点から終点への短絡で総距離を最小化
 documentation_of: ../../daily/algorithm/SharedCommuteShortcut.hpp
 ---
 

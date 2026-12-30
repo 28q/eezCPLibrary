@@ -1,5 +1,5 @@
 ---
-title: ちょうどK個を重複可で選ぶ全多重集合の上位X個の評価合計を求める
+title: 重複可の K 要素選択で上位 X 個の評価値を合計
 documentation_of: ../../daily/algorithm/RepeatedCookieTopTotals.hpp
 ---
 

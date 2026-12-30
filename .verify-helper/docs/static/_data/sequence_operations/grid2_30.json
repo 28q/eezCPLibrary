@@ -2,7 +2,7 @@
   {
     "id": "timed-intersection-corners",
     "family": "grid",
-    "title": "各交差点の四隅を歩道と時差信号で結ぶ最短到着時刻",
+    "title": "周期時間制約付き辺と固定費用辺の格子最短到着時刻",
     "problem": "各交差点の南北青・東西青の継続時間と位相を格子状に与える。横断には青信号中に出発して1、隣接する交差点への歩道には2かかる。都市の南西端から北東端までの最短時間を求める。",
     "result": "時刻0出発から到着までの最小時間。",
     "path": "daily/algorithm/TimedIntersectionCorners.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "receding-cave-paddling",
     "family": "grid",
-    "title": "水位が下がる洞窟で漕ぐ・引くを切り替える最短脱出時間",
+    "title": "時間に依存する通過条件と移動費用を持つ格子の最短到着時刻",
     "problem": "床高と天井高を持つ格子洞窟で、初期水位から毎0.1秒に1 cm水位が下がる。通行に必要な高さ50 cmと、出発床上の水深20 cmによる1秒/10秒の速度差を満たす最短到着時間を求める。",
     "result": "0.1秒単位の最短時間。地形で通行不能なら nullopt。",
     "path": "daily/algorithm/RecedingCavePaddling.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "one-click-mine-layout",
     "family": "grid",
-    "title": "一度のクリックですべての安全マスが開く盤を作る",
+    "title": "八近傍障害物数が0の点からの再帰開示で全安全セルを開示する二値盤構成",
     "problem": "縦横の寸法と地雷数を指定し、8近傍に地雷がないマスの自動展開を使って、1クリックですべての安全マスを表示できる地雷配置を一つ構成する。",
     "result": "c がクリック位置、. が安全マス、* が地雷の盤。不可能なら nullopt。",
     "path": "daily/algorithm/OneClickMineLayout.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "rounded-disk-raster-gap",
     "family": "grid",
-    "title": "円盤を距離丸めと円周の重ね描きで描いたときの差分画素数",
+    "title": "二種類の整数丸めによる円盤格子点集合の対称差の個数",
     "problem": "半径Rの円盤を「原点距離を最寄り整数に丸めてR以下」とする描画と、整数半径0からRまで各円周の一方の座標を丸めて対称点を塗る描画で比較する。色の異なる格子点の数を求める。",
     "result": "描画の異なる画素数。浮動小数の誤差を使わない。",
     "path": "daily/algorithm/RoundedDiskRasterGap.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "exact-exit-arrow-design",
     "family": "grid",
-    "title": "ちょうどK個の出発マスが盤外に抜ける矢印盤を作る",
+    "title": "盤外への有向遷移を持つ頂点数を指定した機能グラフ構成",
     "problem": "H×W盤の各マスに東西南北の矢印を一つ置く。出発点から矢印に従ったとき、ちょうど K 箇所の出発点でいずれ盤外へ出る配置を構成する。",
     "result": "NESW の盤。不可能なら nullopt。",
     "path": "daily/algorithm/ExactExitArrowDesign.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "shortest-maze-loot",
     "family": "grid",
-    "title": "出口までの最小歩数を保ったまま拾える報酬を最大化する",
+    "title": "最短距離を保つ格子路の最大回収重み",
     "problem": "障害物と非負報酬の迷路、入口と出口に対し、上下左右に移動する最小歩数と、それを満たす経路中の報酬和の最大値を求める。",
     "result": "最小歩数・最大報酬・それらを達成する経路。到達不能なら nullopt。",
     "path": "daily/algorithm/ShortestMazeLoot.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "weighted-word-subgrid-density",
     "family": "grid",
-    "title": "盤上の辞書語の総長を半周長で割った密度が最大の矩形",
+    "title": "部分矩形内の指定文字列出現長合計と半周長の比の最大化",
     "problem": "英大文字盤と重複のない辞書に対し、部分矩形内で東西南北に現れる語の長さの総和を、矩形の縦横長の和で割る。最大値とそれを達成する部分矩形数を求める。",
     "result": "既約分数の分子・分母、最大矩形数。逆方向も別の出現。1文字は4方向を数える。",
     "path": "daily/algorithm/WeightedWordSubgridDensity.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "stacked-filled-triangles",
     "family": "grid",
-    "title": "土台につながる緑の三角形をちょうどK段積んだ最大面積",
+    "title": "上下に接続する K 個の充填二等辺三角形の最大面積",
     "problem": "二値盤で、下に向けて各段が2マスずつ広がる中身の埋まった三角形をK個縦に積む。直下の三角形の頂点を直上の底辺の真下に置くとき、覆える最大面積を求める。",
     "result": "最大面積。K個並べられなければ0。",
     "path": "daily/algorithm/StackedFilledTriangles.hpp",

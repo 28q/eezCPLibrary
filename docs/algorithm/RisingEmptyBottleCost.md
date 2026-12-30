@@ -1,5 +1,5 @@
 ---
-title: 値上がりする空瓶交換で飲める本数をまとめて計算する
+title: 交換費用が等差増加する残量減少操作の最大反復回数
 documentation_of: ../../daily/algorithm/RisingEmptyBottleCost.hpp
 ---
 

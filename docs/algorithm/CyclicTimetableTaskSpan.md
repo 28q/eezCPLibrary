@@ -1,5 +1,5 @@
 ---
-title: 巡回時計の実行時刻と前提路から全工程の最短幅
+title: DAGの先行制約と周期時刻制約付き最小実行期間
 documentation_of: ../../daily/algorithm/CyclicTimetableTaskSpan.hpp
 ---
 

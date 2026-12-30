@@ -1,5 +1,5 @@
 ---
-title: 段状の岩の間で砂を一粒ずつ落とし、停止までの堆積を求める
+title: 格子上の下・左下・右下の優先移動による逐次点配置
 documentation_of: ../../daily/algorithm/RockShelfSandFill.hpp
 ---
 

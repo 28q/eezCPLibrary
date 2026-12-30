@@ -1,5 +1,5 @@
 ---
-title: 各駅の二色端子を無作為に一対一接続したときの成分数
+title: 頂点の異色端点を一様完全マッチングしたグラフの連結成分数期待値
 documentation_of: ../../daily/algorithm/RandomTerminalPairingComponentMean.hpp
 ---
 

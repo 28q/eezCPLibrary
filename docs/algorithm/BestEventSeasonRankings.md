@@ -1,5 +1,5 @@
 ---
-title: 大会の重み付き順位点の上位所定件だけを数えてシーズン順位を付ける
+title: 重み付き順位値の上位 K 個和による順位付け
 documentation_of: ../../daily/algorithm/BestEventSeasonRankings.hpp
 ---
 

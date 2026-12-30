@@ -1,5 +1,5 @@
 ---
-title: 各組を完答した時だけのボーナスを含めて目標点に届く
+title: グループ全選択ボーナス付き閾値到達の最少要素数
 documentation_of: ../../daily/algorithm/CompleteSeriesBonuses.hpp
 ---
 

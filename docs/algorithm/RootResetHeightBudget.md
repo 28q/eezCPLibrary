@@ -1,5 +1,5 @@
 ---
-title: 根への付け替え予算内で木の高さを最小化
+title: 親を根に変更する回数制限付き木の高さ最小化
 documentation_of: ../../daily/algorithm/RootResetHeightBudget.hpp
 ---
 

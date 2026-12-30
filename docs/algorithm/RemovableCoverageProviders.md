@@ -1,5 +1,5 @@
 ---
-title: 資源別の必要担当人数を保ったまま外せる担当者を全て求める
+title: 多重集合被覆の必要頻度を保つ単一集合の削除可能性
 documentation_of: ../../daily/algorithm/RemovableCoverageProviders.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一次元の切替費用付き多段階計画
+title: 各段階の状態選択と距離比例切替費用の最小化 DP
 documentation_of: ../../daily/dp/MultistageSwitchingPlan.hpp
 ---
 

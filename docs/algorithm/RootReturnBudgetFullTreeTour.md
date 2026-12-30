@@ -1,5 +1,5 @@
 ---
-title: 根へ無料で戻れる回数に上限のある全駅訪問
+title: 根への無料帰還回数に上限のある木の全頂点訪問最少移動
 documentation_of: ../../daily/algorithm/RootReturnBudgetFullTreeTour.hpp
 ---
 

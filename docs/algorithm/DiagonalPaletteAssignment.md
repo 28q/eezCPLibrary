@@ -1,5 +1,5 @@
 ---
-title: 斜めの剰余類ごとに異なる色を割り当てる
+title: (i+j) mod K ごとに異なるラベルを割り当てる最小変更費用
 documentation_of: ../../daily/algorithm/DiagonalPaletteAssignment.hpp
 ---
 

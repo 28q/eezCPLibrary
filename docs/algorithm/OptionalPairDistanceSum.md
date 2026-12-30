@@ -1,5 +1,5 @@
 ---
-title: 所定個数を外したあとの全員を組にし、組内の値の差の総和を最小にする
+title: 指定個数の未選択を許す絶対差ペア和最小化
 documentation_of: ../../daily/algorithm/OptionalPairDistanceSum.hpp
 ---
 

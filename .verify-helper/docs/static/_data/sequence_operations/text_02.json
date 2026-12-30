@@ -2,7 +2,7 @@
   {
     "id": "alphabet-subset-raise",
     "family": "text",
-    "title": "同じ記号の一部をまとめて昇格する",
+    "title": "同字の任意個をより大きい共通文字にする最小変換回数",
     "problem": "バイト列 P,Q に対して、値が a の位置を任意個選び、一斉に b>a にする操作の最少回数と手順を求める。",
     "result": "最少手順。各手では目標が現在値より大きい対象だけを選ぶ。",
     "path": "daily/string/FixedWordBuildAndRewrite.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "scheduled-one-shot-letter-shift",
     "family": "text",
-    "title": "時刻に応じて未使用の 1 文字だけ進める",
+    "title": "時刻 t に未使用位置を t だけ巡回シフトする最短完了時刻",
     "problem": "英小文字列 P,Q に対して、時刻 t=1, 2, … に未使用の 1 位置を t 文字だけ巡回昇格できる。操作を飛ばしてもよい。Q への最早完了時刻を達成する割当を求める。",
     "result": "各位置の使用時刻。最大値が最早完了時刻。",
     "path": "daily/string/FixedWordBuildAndRewrite.hpp",
@@ -87,7 +87,7 @@
   {
     "id": "histogram-interval-patch",
     "family": "text",
-    "title": "1 区間を書き換えて文字別の個数を合わせる",
+    "title": "1区間の書換えで文字頻度を一致させる最短区間",
     "problem": "P の 1 区間を同じ長さの任意文字列に書き換え、各文字の個数を Q と一致させる。最短の書き換え区間と置換内容を求める。",
     "result": "最短区間の開始位置と具体的な置換文字列。",
     "path": "daily/string/ConstrainedWordErases.hpp",
@@ -123,7 +123,7 @@
   {
     "id": "delete-unlike-position-pairs",
     "family": "text",
-    "title": "異なる記号を 2 個ずつ消して目標列を残す",
+    "title": "異なる記号2個の同時削除による目標部分列の構成",
     "problem": "P の異なる値をもつ任意の 2 位置を同時に消す。Q を順序通りに残せるかを判定し、できれば消去ペアを列挙する。",
     "result": "削る元添字の組。成功時の回数は長さ差の半分で固定。",
     "path": "daily/string/ConstrainedWordErases.hpp",
@@ -137,7 +137,7 @@
   {
     "id": "star-erase-lexicographic-tie",
     "family": "text",
-    "title": "星印ごとに左の最小文字を削る",
+    "title": "各 * と左側残存最小文字の削除による辞書順最小列",
     "problem": "左から各星印で、その星と左に残る最小バイト 1 個を削る。同じ値の候補から選択して、最終文字列を辞書順最小にする。",
     "result": "辞書順最小結果と各星印が削った元添字。",
     "path": "daily/string/ConstrainedWordErases.hpp",

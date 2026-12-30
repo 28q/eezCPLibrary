@@ -1,5 +1,5 @@
 ---
-title: 根を含む連結区域の単位加減で木を零化
+title: 根を含む連結頂点集合の単位加減算による全零化
 documentation_of: ../../daily/algorithm/RootConnectedUnitClearing.hpp
 ---
 

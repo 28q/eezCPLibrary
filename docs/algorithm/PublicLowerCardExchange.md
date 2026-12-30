@@ -1,5 +1,5 @@
 ---
-title: 小さい場札を任意に拾える捨て札ゲームの勝者を判定する
+title: 手元集合・共有集合間の値減少交換ゲームの勝敗
 documentation_of: ../../daily/algorithm/PublicLowerCardExchange.hpp
 ---
 

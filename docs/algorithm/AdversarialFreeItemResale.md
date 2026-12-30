@@ -1,5 +1,5 @@
 ---
-title: 買い手が指定個数を無料で取れる再販売で、仕入れ側の保証利益を最大化する
+title: 指定個数の無料取得による最悪値を考慮した最大保証利益
 documentation_of: ../../daily/algorithm/AdversarialFreeItemResale.hpp
 ---
 

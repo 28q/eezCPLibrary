@@ -1,5 +1,5 @@
 ---
-title: 周期風を受ける船で指定座標へ着く最少日数
+title: 周期強制移動と任意単位移動で指定座標へ至る最少時刻
 documentation_of: ../../daily/algorithm/WindAssistedVoyage.hpp
 ---
 

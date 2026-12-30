@@ -1,5 +1,5 @@
 ---
-title: 各曜日の道路を閉路なしにする最少曜日割当
+title: 有向グラフの辺をDAGへ分割する最少色数
 documentation_of: ../../daily/algorithm/MinimumAcyclicRoadCalendar.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 指定した葉の訪問順でどの道路も往復一回だけ使う巡回路を作る
+title: 指定葉順を守って全木辺を二回通る閉歩道の構成
 documentation_of: ../../daily/algorithm/PrescribedLeafInspectionTour.hpp
 ---
 

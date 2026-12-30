@@ -1,7 +1,7 @@
 [
   {
     "id": "tree",
-    "label": "木上の回収・避難・伝令",
+    "label": "木の経路・部分木・連結・木DP",
     "ids": [
       "tree-directed-path-reversals",
       "tree-telephone-broadcast",
@@ -163,7 +163,7 @@
   },
   {
     "id": "queue",
-    "label": "車庫・空港・待ち行列",
+    "label": "キュー・スタック・逐次割当",
     "ids": [
       "parallel-fifo-yard",
       "double-stack-rail-yard",
@@ -208,7 +208,7 @@
   },
   {
     "id": "ferry",
-    "label": "橋・フェリー・集配",
+    "label": "時刻・容量制約付きスケジューリングと移送",
     "ids": [
       "bridge-torch-crossing",
       "timed-ferry-convoys",
@@ -230,8 +230,8 @@
   },
   {
     "id": "supplies",
-    "label": "数量の移送・燃料補給・道具の割当",
-    "description": "地点ごとの数量を移して目標にそろえる問題や、燃料・電池・装備を割り当てて移動する問題。初期量・容量・一回に運べる量を確認してください。",
+    "label": "資源・残量制約付き移動と整数配分",
+    "description": "頂点や位置ごとの非負量の移送、容量・消費量・回復量の制約付き経路、限られた資源の割当を扱う。",
     "ids": [
       "line-repair-depots",
       "circular-fuel-starts",
@@ -273,7 +273,7 @@
   },
   {
     "id": "token",
-    "label": "駒の移動・交換・物理パズル",
+    "label": "配置変換・状態遷移・組合せゲーム",
     "ids": [
       "tree-one-hole-slide",
       "path-independent-token-slide",
@@ -305,7 +305,7 @@
   },
   {
     "id": "network",
-    "label": "グラフの経路・伝播・点灯",
+    "label": "グラフの連結・最短路・向き付け・伝播",
     "ids": [
       "anonymous-deadline-routing",
       "distinct-color-pair-walk",
@@ -435,7 +435,7 @@
   },
   {
     "id": "road",
-    "label": "路上の制約・操縦・ルート設計",
+    "label": "一次元・平面上の移動と経路制約",
     "ids": [
       "line-sweep-agents",
       "momentum-frog-route",
@@ -544,7 +544,7 @@
   },
   {
     "id": "motion",
-    "label": "衝突・反射・連鎖運動",
+    "label": "等速移動・衝突・反射・連鎖",
     "ids": [
       "falling-ant-exit-order",
       "car-fleet-merge-times",

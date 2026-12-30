@@ -1,5 +1,5 @@
 ---
-title: 小行列式・余因子の索引
+title: 行・列削除または成分加算後の小行列式・余因子
 documentation_of: ../../fast/linear-algebra/MinorIndex.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 長方形テープを除いた成分ごとの面積を求める
+title: 長方形集合で覆われていない格子の四連結成分面積
 documentation_of: ../../daily/algorithm/MaskingTapeRegions.hpp
 ---
 

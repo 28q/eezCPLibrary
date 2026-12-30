@@ -1,5 +1,5 @@
 ---
-title: 同じラベルの間に一定の休止を置いて全件を消化する
+title: 同ラベルの処理間隔制約付きの最短スケジュール
 documentation_of: ../../daily/algorithm/UniformCooldownBag.hpp
 ---
 

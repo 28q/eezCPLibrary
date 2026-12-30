@@ -1,5 +1,5 @@
 ---
-title: 各ジャンルの初購入に加点がある買い物の満足度を最大にする
+title: ラベル別初回ボーナス付き 0/1 ナップサック
 documentation_of: ../../daily/algorithm/FirstGenreShoppingReward.hpp
 ---
 

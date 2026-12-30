@@ -1,5 +1,5 @@
 ---
-title: 道路の閉鎖中に到達可能な最大景品を一度ずつ取り出す
+title: 辺削除と連結成分最大重み頂点の取得・重み削除
 documentation_of: ../../daily/algorithm/RoadClosuresAndPrizeCollection.hpp
 ---
 

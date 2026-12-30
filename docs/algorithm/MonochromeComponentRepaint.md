@@ -1,5 +1,5 @@
 ---
-title: 指定点の単色連を塗り替えて任意色の個数を答える
+title: 極大同値区間への一括代入と値の出現数クエリ
 documentation_of: ../../daily/algorithm/MonochromeComponentRepaint.hpp
 ---
 

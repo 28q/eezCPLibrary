@@ -264,3 +264,112 @@ for (const [query, name] of [
   ["abc-351-d", "daily/algorithm/StickyMagnetGrid.hpp"],
   ["ＡＢＣ３２０＿Ｅ", "daily/algorithm/ReturningWorkerDispatch.hpp"],
 ]) assert.equal(top(query)[0], name, query);
+
+// Queries typed by contestants often use acronyms, Japanese transliterations,
+// operation notation or a judge URL, rather than the guide's exact wording.
+// Prefer the conventional general-purpose header over incidental substrings.
+const relevanceChecks = [
+  ["最短路", "daily/graph/ShortestPath.hpp"],
+  ["ダイクストラ", "daily/graph/ShortestPath.hpp"],
+  ["BFS", "daily/graph/ShortestPath.hpp"],
+  ["DFS", "daily/graph/GraphAlgorithms.hpp"],
+  ["ワーシャルフロイド", "daily/graph/FloydWarshall.hpp"],
+  ["MST", "daily/graph/KruskalForest.hpp"],
+  ["最小全域木", "daily/graph/KruskalForest.hpp"],
+  ["二部マッチング", "daily/graph/BipartiteMatching.hpp"],
+  ["トポロジカルソート", "daily/graph/TopologicalSort.hpp"],
+  ["HLD", "daily/tree/HeavyLightDecomposition.hpp"],
+  ["RMQ", "daily/data-structure/RangeExtremumIndex.hpp"],
+  ["区間の最小値", "daily/data-structure/RangeExtremumIndex.hpp"],
+  ["累積和", "daily/data-structure/PrefixSum.hpp"],
+  ["range sum", "daily/data-structure/PrefixSum.hpp"],
+  ["区間和 一点加算", "daily/data-structure/FenwickTree.hpp"],
+  ["一点更新 区間和", "daily/data-structure/FenwickTree.hpp"],
+  ["range add range sum", "daily/data-structure/FenwickTree.hpp"],
+  ["2次元セグ木", "daily/data-structure/DenseSegmentTree2D.hpp"],
+  ["転倒数", "daily/algorithm/InversionCount.hpp"],
+  ["inversion count", "daily/algorithm/InversionCount.hpp"],
+  ["dynamic WM", "fast/data-structure/DynamicWaveletMatrix.hpp"],
+  ["区間第k小", "daily/data-structure/WaveletMatrix.hpp"],
+  ["suffix array", "daily/string/SuffixIndex.hpp"],
+  ["サフィックス配列", "daily/string/SuffixIndex.hpp"],
+  ["ＫＭＰ", "daily/string/PrefixFunction.hpp"],
+  ["Z algorithm", "daily/string/ZAlgorithm.hpp"],
+  ["LCS", "daily/algorithm/LongestCommonSubsequence.hpp"],
+  ["LIS", "daily/algorithm/LongestIncreasingSubsequence.hpp"],
+  ["minimum edit distance", "daily/string/EditDistance.hpp"],
+  ["NTT", "daily/convolution/ntt998.hpp"],
+  ["FFT", "daily/convolution/FourierTransform.hpp"],
+  ["多項式 合成", "daily/fps/SeriesComposition.hpp"],
+  ["polynomial composition", "daily/fps/SeriesComposition.hpp"],
+  ["ベルレカンプマッセイ", "daily/dp/BerlekampMassey.hpp"],
+  ["BM", "daily/dp/BerlekampMassey.hpp"],
+  ["CHT", "daily/optimization/MonotoneConvexHullTrick.hpp"],
+  ["CRT", "daily/math/ChineseRemainder.hpp"],
+  ["nCk", "daily/math/PrimeCombinatorics.hpp"],
+  ["xor basis", "daily/linear-algebra/XorBasis.hpp"],
+  ["部分和問題", "daily/dp/BitsetSubsetSum.hpp"],
+  ["単体法", "daily/optimization/SimplexLinearProgram.hpp"],
+  ["整数計画", "fast/optimization/BoundedILP2.hpp"],
+  ["点と直線の距離", "daily/geometry/PlanarProjection.hpp"],
+  ["隣接交換最小回数", "daily/algorithm/InversionCount.hpp"],
+  ["Library Checker range_affine_range_sum", "daily/data-structure/LazySegmentTree.hpp"],
+  ["https://judge.yosupo.jp/problem/range_affine_range_sum", "daily/data-structure/LazySegmentTree.hpp"],
+  ["https://atcoder.jp/contests/abc233/tasks/abc233_f", "daily/algorithm/LeafRoutedEdgeSwaps.hpp"],
+];
+for (const [query, file] of relevanceChecks) {
+  assert.ok(records.some(r => r.card.dataset.kind === "library" && r.path === file), file);
+  assert.equal(top(query)[0], file, query);
+}
+
+function synthetic(title, file, tags = "", body = "", rows = []) {
+  const card = {
+    dataset: {kind: "library", title, path: "daily/algorithm/" + file + ".hpp", tags, guideProblem: body},
+    hasAttribute: () => true,
+    querySelector: () => null
+  };
+  return makeSearchRecord(card, 0, operationMap(rows));
+}
+const falseAcronyms = synthetic("MaximumStrict TropicalCycle BalancedPlaylist", "MaximumStrictTropicalBalancedPlaylist", "maximum strict interval", "maximumstrict tropicalcycle");
+for (const query of ["MST", "LCA", "LIS"]) {
+  for (const mode of ["title", "guide", "full"])
+    assert.equal(searchScore(falseAcronyms, parseQuery(query), mode, "maximumstrict tropicalcycle balancedplaylist"), -1, query + " is an accidental substring");
+}
+const actualAcronym = synthetic("求める LCA", "CustomLCAHelper");
+assert.ok(searchScore(actualAcronym, parseQuery("LCA"), "title") >= 0);
+assert.equal(searchScore(actualAcronym, parseQuery("LCA ZZZZX9"), "guide"), -1);
+
+const samePath = "daily/algorithm/SyntheticOperationCollection.hpp";
+const collection = synthetic("操作をまとめる", "SyntheticOperationCollection", "", "", [
+  {path: samePath, id: "prime-check", title: "素数判定", aliases: ["素数"], problem: "素数か判定", result: ""},
+  {path: samePath, id: "palindrome-check", title: "回文判定", aliases: ["回文"], problem: "回文か判定", result: ""}
+]);
+assert.ok(searchScore(collection, parseQuery("素数 判定"), "guide") >= 0);
+assert.ok(searchScore(collection, parseQuery("回文 判定"), "guide") >= 0);
+const formulaPath = "daily/algorithm/MathematicalOperationCollection.hpp";
+const formulaTitle = "選択数 k に依存する費用 a_i+k b_i の予算内最大部分集合";
+const formulaAlias = "a_i+k b_i、予算制約";
+const mathematical = synthetic("数式を含む問題の集合", "MathematicalOperationCollection", "", "", [{
+  path: formulaPath, id: "formula-budget", title: formulaTitle,
+  aliases: [formulaAlias], problem: "整数列に対して部分集合を選ぶ", result: ""
+}]);
+assert.ok(searchScore(mathematical, parseQuery(formulaTitle), "title") >= 180,
+  "Exact authored title must match even with +, underscores and short math symbols");
+assert.ok(searchScore(mathematical, parseQuery(formulaAlias), "guide") >= 170,
+  "Exact authored alias must retain mathematical punctuation");
+assert.notEqual(parseQuery(formulaTitle).exactKey, parseQuery(formulaTitle.replace("+", "-")).exactKey);
+assert.ok(mathematical.exactOperationAliases.has(parseQuery(formulaAlias).exactKey));
+assert.ok(!mathematical.exactOperationAliases.has(parseQuery(formulaAlias.replace("+", "-")).exactKey));
+assert.notEqual(parseQuery(formulaTitle.replace("+", "-")).exactKey, parseQuery(formulaTitle.replace("+", " ")).exactKey);
+for (const mode of ["title", "guide"])
+  assert.equal(searchScore(collection, parseQuery("素数 回文"), mode), -1,
+    "Do not join keywords from different operations sharing a header");
+
+const singleProblem = synthetic("異なる文字を数える", "DistinctLetters", "文字 個数");
+const problemRecord = {...singleProblem, path: "daily/graph/ShortestPath.hpp", file: "distinctletters",
+  card: {...singleProblem.card, dataset: {...singleProblem.card.dataset, kind: "problem"}}};
+assert.equal(searchScore(problemRecord, parseQuery("ShortestPath"), "title"), -1,
+  "Problem search must not inherit the implementation filename as its title");
+assert.equal(searchScore(problemRecord, parseQuery("最短路"), "guide"), -1);
+assert.ok(searchScore(problemRecord, parseQuery("異なる文字"), "title") >= 0);
+console.log(relevanceChecks.length + " CP terminology/judge URL top-result checks; acronym, strict query and cross-operation/type isolation checks");

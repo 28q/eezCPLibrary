@@ -1,5 +1,5 @@
 ---
-title: 同じ道路を再訪できるときの運賃 AND 最小
+title: 任意回の辺通過を許す歩道辺重みのビットAND最小化
 documentation_of: ../../daily/algorithm/RepeatableRoadBitAndFares.hpp
 ---
 

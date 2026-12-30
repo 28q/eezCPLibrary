@@ -1,5 +1,5 @@
 ---
-title: 袋全体の複製と交換で一色の袋を作る
+title: 全多重集合の複製と要素交換による全値一致
 documentation_of: ../../daily/algorithm/ArrayCloneEqualization.hpp
 ---
 

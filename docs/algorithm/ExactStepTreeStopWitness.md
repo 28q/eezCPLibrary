@@ -1,5 +1,5 @@
 ---
-title: 明示した木の乗車駅から指定歩数にある停車駅
+title: 木の各クエリ始点から距離 K の頂点の取得
 documentation_of: ../../daily/algorithm/ExactStepTreeStopWitness.hpp
 ---
 

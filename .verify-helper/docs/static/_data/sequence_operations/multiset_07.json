@@ -2,7 +2,7 @@
   {
     "id": "bag-largest-pile-elimination-order",
     "family": "multiset",
-    "title": "最大の山を定数ずつ削ったときの消滅順",
+    "title": "最大要素の定量減算による削除順",
     "problem": "毎手、今もっとも高い正の山から $K$ 個を取り除く（0 で打ち切る）。同じ高さなら元添字が小さい方を選ぶ。",
     "result": "全山の消滅順を求める",
     "path": "daily/algorithm/LargestPileStrikeOrder.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-maximum-uniform-rainbow-squads",
     "family": "multiset",
-    "title": "同一色班と全色異なる班を同人数で編成する",
+    "title": "同値のみの群と全値相異なる群の最大共通サイズ",
     "problem": "一つの多重集合から同じサイズの 2 班を作る。一班の色は全て同一、もう一班は全て相異なる。残りは不採用でよい。",
     "result": "班サイズの最大値を求める",
     "path": "daily/algorithm/UniformRainbowSquads.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-minimum-bounded-spells",
     "family": "multiset",
-    "title": "半減補正と一定ダメージを回数内で組み合わせる",
+    "title": "回数制限付き半減変換と定量減算による最少操作数",
     "problem": "HP を $\\lfloor h/2\\rfloor+c$ に変える術と、$d$ 減らす術にそれぞれ回数上限がある。HP は 0 で停止する。",
     "result": "HP を 0 にできる最少術数、または不可能を求める",
     "path": "daily/algorithm/HalvingSpellBudget.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-minimum-swing-throw-attacks",
     "family": "multiset",
-    "title": "繰り返せる一打と、道具を失う一投を使い分ける",
+    "title": "反復可能な減算と一回限りの減算による最少操作数",
     "problem": "各道具は何回でも振れて、投げると一度だけ大きなダメージを与え失われる。HP を 0 以下にする。",
     "result": "必要な最少攻撃数を求める",
     "path": "daily/algorithm/ReusableAndThrownTools.hpp",
@@ -83,7 +83,7 @@
   {
     "id": "bag-strict-dominance-bag-pairs",
     "family": "multiset",
-    "title": "2 属性とも小さい品を大きい品に 1 対 1 で収める",
+    "title": "二属性とも厳密に小さい要素対の最大マッチング",
     "problem": "赤と青の 2 種類の品はそれぞれ 2 属性を持つ。赤の両属性が青より厳密に小さいときのみまとめて消費できる。",
     "result": "最大個数の対応を元添字ペアで返す",
     "path": "daily/algorithm/TwoTraitDominancePairs.hpp",
@@ -112,7 +112,7 @@
   {
     "id": "bag-minimum-vat-actions",
     "family": "multiset",
-    "title": "バケツを個別に拡張し一斉注水で各水槽を満たす",
+    "title": "個別容量増分と全成分同時加算による上限到達の最少操作数",
     "problem": "バケツ $i$ の容量と水槽 $i$ の必要量がある。一手は 1 個のバケツ容量を 1 増やすか、全バケツで対応水槽へそれぞれ容量ぶんを注ぐ。",
     "result": "すべての水槽を必要量以上にする最少手数を求める",
     "path": "daily/algorithm/VatUpgradePour.hpp",
@@ -125,7 +125,7 @@
   {
     "id": "bag-minimum-supplier-waste",
     "family": "multiset",
-    "title": "梱包箱の仕入れ先を一つ選び総余りを最小にする",
+    "title": "候補の容量集合から一集合を選ぶ最小空き容量割当",
     "problem": "荷物はそれぞれ箱 1 個を必要とする。指定した一社だけの箱を使い、その会社の各サイズは何個でも使える。",
     "result": "総空き容量最小の仕入先番号と空き容量を返す",
     "path": "daily/algorithm/SingleSupplierPackageWaste.hpp",
@@ -138,7 +138,7 @@
   {
     "id": "bag-minimum-proportional-pay",
     "family": "multiset",
-    "title": "最低要求を満たす比例配分で K 人を選ぶ",
+    "title": "個別下限を満たす比例配分の K 要素選択最小費用",
     "problem": "各人は正の品質 $q_i$ と最低額 $w_i$ を持つ。選んだ全員の配分は品質に比例し、各人の最低額以上とする。",
     "result": "ちょうど $K$ 人の総配分の最小値を既約分数で返す",
     "path": "daily/algorithm/ProportionalWageSelection.hpp",
@@ -151,7 +151,7 @@
   {
     "id": "bag-optimal-success-additions",
     "family": "multiset",
-    "title": "追加の成功を各集団に配って成功率の平均を最大にする",
+    "title": "二項比の分子・分母同時増分による平均比最大化",
     "problem": "各集団の成功数と試行数がある。追加の 1 個を集団に配ると、その成功数と試行数がともに 1 増える。",
     "result": "指定個数を配る最適な追加数ベクトルを返す",
     "path": "daily/algorithm/ClassSuccessAllocation.hpp",
@@ -177,7 +177,7 @@
   {
     "id": "bag-minimum-avoiding-set-maximum",
     "family": "multiset",
-    "title": "倍数を避ける 2 袋を重複なしで作る",
+    "title": "指定倍数を除いた互いに重ならない二集合の最大要素の最小化",
     "problem": "正整数を 2 袋に必要個数ずつ入れる。第 1 袋では $a$ の倍数、第 2 袋では $b$ の倍数を禁じ、同じ数は全体で 1 回まで。",
     "result": "使用する整数の最大値の最小を求める",
     "path": "daily/algorithm/TwoForbiddenDivisorSets.hpp",
@@ -190,7 +190,7 @@
   {
     "id": "bag-minimum-weighted-majority-flips",
     "family": "multiset",
-    "title": "局所多数で得る重みの総和を過半数にする",
+    "title": "局所多数決を反転して重み付き多数を実現する最小変更数",
     "problem": "各箱に A 個体・B 個体と重みがある。1 手で B の 1 個を A に変える。箱は A の個数が B を厳密に超えるとその重みを獲得する。",
     "result": "獲得重みを全体の過半数にする最少手数を求める",
     "path": "daily/algorithm/WeightedMajorityFlips.hpp",
@@ -205,7 +205,7 @@
   {
     "id": "bag-same-average-bag-subset",
     "family": "multiset",
-    "title": "2 つの非空袋に分けて平均を等しくする",
+    "title": "等平均の二非空部分集合への分割判定",
     "problem": "すべての品を 2 つの非空袋に分配し、両袋の値の算術平均を一致させる。",
     "result": "一方に入れる元添字集合、または不可能を返す",
     "path": "daily/algorithm/EqualAverageBipartition.hpp",

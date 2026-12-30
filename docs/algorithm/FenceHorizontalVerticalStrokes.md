@@ -1,5 +1,5 @@
 ---
-title: 横一段と縦一列の二種類で柵を塗る
+title: 区間加算1と一点の目標値代入による最小変換回数
 documentation_of: ../../daily/algorithm/FenceHorizontalVerticalStrokes.hpp
 ---
 

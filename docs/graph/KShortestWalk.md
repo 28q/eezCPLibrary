@@ -1,5 +1,5 @@
 ---
-title: 同じ終点への短い歩道を順に列挙 (KShortestWalk)
+title: 始点から終点への短いウォーク K 本の列挙（再訪可）
 documentation_of: ../../daily/graph/KShortestWalk.hpp
 ---
 

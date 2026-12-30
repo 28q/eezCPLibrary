@@ -1,5 +1,5 @@
 ---
-title: 休止時間の必要なおもちゃを間引き、一周順を繰り返せる時間を最大化する
+title: 部分列を周期的に処理する再実行間隔制約付き最長実行時間
 documentation_of: ../../daily/algorithm/RecurringToyPlaytime.hpp
 ---
 

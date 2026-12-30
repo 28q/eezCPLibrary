@@ -1,5 +1,5 @@
 ---
-title: 予定外の移動を一度だけ許す自走駒の停止地点
+title: 機能グラフに一度だけ追加辺の利用を許す到達終端集合
 documentation_of: ../../daily/algorithm/OneUnforcedMoveTerminals.hpp
 ---
 

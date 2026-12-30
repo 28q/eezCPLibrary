@@ -1,5 +1,5 @@
 ---
-title: 指定区間が単色のときだけ半数未満を変える
+title: 全項同値の指定区間で半数未満のビットを反転する列変換
 documentation_of: ../../daily/algorithm/ScheduledMinorityRewrites.hpp
 ---
 

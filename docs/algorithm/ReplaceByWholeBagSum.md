@@ -1,5 +1,5 @@
 ---
-title: すべて 1 の山から一山を全体和で置き換える
+title: 全要素 1 から一要素を総和で置換する配列構築
 documentation_of: ../../daily/algorithm/ReplaceByWholeBagSum.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 内壁一枚の撤去で最大の部屋を作る
+title: 一辺追加後の最大連結成分サイズ
 documentation_of: ../../daily/algorithm/CastleWallMerge.hpp
 ---
 

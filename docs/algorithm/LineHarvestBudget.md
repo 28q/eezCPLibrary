@@ -1,5 +1,5 @@
 ---
-title: 歩数予算内で直線上の収穫量を最大化する
+title: 一次元経路の距離予算内で初回回収重み和最大化
 documentation_of: ../../daily/algorithm/LineHarvestBudget.hpp
 ---
 

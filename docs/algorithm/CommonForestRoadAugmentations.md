@@ -1,5 +1,5 @@
 ---
-title: 二つの森に同時追加できる最多の道路
+title: 二森林の両方を非巡回に保つ最大共通辺追加
 documentation_of: ../../daily/algorithm/CommonForestRoadAugmentations.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 符号付き荷重木を等重みの三成分へ分割
+title: 符号付き頂点重みの木を等重み三成分へ切断する二辺
 documentation_of: ../../daily/algorithm/EqualThirdsTreeCuts.hpp
 ---
 

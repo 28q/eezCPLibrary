@@ -1,5 +1,5 @@
 ---
-title: 複数区間を並列運転する輸送ラインの全員到着時刻
+title: 直列工程の単位時刻容量・処理時間付きの最終完了時刻
 documentation_of: ../../daily/algorithm/PipelineTransitCompletion.hpp
 ---
 

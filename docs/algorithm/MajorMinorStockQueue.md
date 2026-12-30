@@ -1,5 +1,5 @@
 ---
-title: 多い側・少ない側の在庫を一つ取る二種類の客を全員受け入れられるか判定する
+title: 二成分の最大側・最小側を単位減算する指示の実行順可否
 documentation_of: ../../daily/algorithm/MajorMinorStockQueue.hpp
 ---
 

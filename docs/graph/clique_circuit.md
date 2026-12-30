@@ -1,5 +1,5 @@
 ---
-title: 全クリークの重み・感度・順位アクセス
+title: 全非空クリークの頂点重み積和・形式微分・順位列挙
 documentation_of: ../../fast/graph/CliqueCircuit.hpp
 ---
 

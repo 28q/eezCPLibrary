@@ -1,5 +1,5 @@
 ---
-title: 大きな盤で列挙された少数の罠を踏まない右下経路数
+title: 疎な禁止セル付き巨大格子の右下単調路数
 documentation_of: ../../daily/algorithm/SparseTrapMonotonePaths.hpp
 ---
 

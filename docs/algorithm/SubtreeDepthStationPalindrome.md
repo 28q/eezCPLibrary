@@ -1,5 +1,5 @@
 ---
-title: 部分木の指定深度にある駅ラベルを回文に並べられるか
+title: 部分木の指定深さにある頂点ラベルの回文順列判定
 documentation_of: ../../daily/algorithm/SubtreeDepthStationPalindrome.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 料理の採用と調理順を選び日順で重み付けした満足度を最大にする
+title: 部分集合の順列における選択順と値の積の総和最大化
 documentation_of: ../../daily/algorithm/WeightedCompletionDishes.hpp
 ---
 

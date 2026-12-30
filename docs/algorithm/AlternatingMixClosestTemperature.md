@@ -1,5 +1,5 @@
 ---
-title: 二つの温度を交互に一杯ずつ注ぎ、目標平均に最も近くする
+title: 二値を交互に並べる列の平均と目標値の絶対差最小化
 documentation_of: ../../daily/algorithm/AlternatingMixClosestTemperature.hpp
 ---
 

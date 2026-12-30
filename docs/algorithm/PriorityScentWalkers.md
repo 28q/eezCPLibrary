@@ -1,5 +1,5 @@
 ---
-title: 期限付きの跡と優先方向に従う複数の駒を進める
+title: 有効期限付きセル印と方向優先順を用いた複数点の合流時刻
 documentation_of: ../../daily/algorithm/PriorityScentWalkers.hpp
 ---
 

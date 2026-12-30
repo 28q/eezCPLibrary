@@ -1,5 +1,5 @@
 ---
-title: 2列の候補位置からギャップ罰則付き最大得点の増加列を選ぶ
+title: アフィンギャップ費用付き最大重み二次元増加点列
 documentation_of: ../../fast/dp/SparseAffineChain.hpp
 ---
 

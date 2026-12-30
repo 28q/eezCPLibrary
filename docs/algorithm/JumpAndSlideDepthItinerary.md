@@ -1,5 +1,5 @@
 ---
-title: 跳躍後に滑り戻る深さ列の最短脱出
+title: 位置別の跳躍幅と着地後強制遷移の最短到達回数
 documentation_of: ../../daily/algorithm/JumpAndSlideDepthItinerary.hpp
 ---
 

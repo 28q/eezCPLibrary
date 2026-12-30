@@ -1,5 +1,5 @@
 ---
-title: 全線分を向き付きで描くペンの最短作業時間
+title: 向きを選べる全線分の訪問順最短総移動時間
 documentation_of: ../../daily/algorithm/OrientedSegmentPlotterTour.hpp
 ---
 

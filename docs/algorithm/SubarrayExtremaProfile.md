@@ -1,5 +1,5 @@
 ---
-title: 全区間長の最小値・最大値集計
+title: 全区間長別の区間最小値・最大値の総和と極値
 documentation_of: ../../daily/algorithm/SubarrayExtremaProfile.hpp
 ---
 

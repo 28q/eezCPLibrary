@@ -1,5 +1,5 @@
 ---
-title: 前向き路線における総便益対総費用比の最大化
+title: DAGの経路利得和と費用和の比最大化
 documentation_of: ../../daily/algorithm/DagTotalBenefitPriceRoute.hpp
 ---
 

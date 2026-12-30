@@ -1,5 +1,5 @@
 ---
-title: 三種類の額面で総額と合計枚数を同時に合わせる
+title: 三種類の整数係数の非負整数解（変数の総和も指定）
 documentation_of: ../../daily/algorithm/ThreeNoteExactCount.hpp
 ---
 

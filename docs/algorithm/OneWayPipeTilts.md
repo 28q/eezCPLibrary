@@ -1,5 +1,5 @@
 ---
-title: 横・縦・斜めのパイプ先端を右下へ運ぶ
+title: 二セル幅の向き付き単調移動による格子経路数
 documentation_of: ../../daily/algorithm/OneWayPipeTilts.hpp
 ---
 

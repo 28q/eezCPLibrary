@@ -1,5 +1,5 @@
 ---
-title: 駅別の受信遅延で全駅に広がるまでの時間
+title: 頂点別到達遅延のある木の全頂点の離心度
 documentation_of: ../../daily/algorithm/AsymmetricTreeActivationTimes.hpp
 ---
 

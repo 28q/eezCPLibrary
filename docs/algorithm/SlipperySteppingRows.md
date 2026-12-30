@@ -1,5 +1,5 @@
 ---
-title: 一行飛ばし回数を制限して滑る石の川を最少危険で渡る
+title: 一行飛ばしの回数制限と隣接列差の重み付き最短経路
 documentation_of: ../../daily/algorithm/SlipperySteppingRows.hpp
 ---
 

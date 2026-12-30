@@ -94,7 +94,7 @@
   {
     "id": "bag-robin-hood-multiset-distance",
     "family": "multiset",
-    "title": "大きい山から小さい山へ 1 個移して目標にする",
+    "title": "大きい要素から小さい要素への単位移送による多重集合変換",
     "problem": "非負整数の山の多重集合 $P,Q$ が与えられる。差が 2 以上の 2 山を選び、高い方から低い方へ 1 個移す。並べ替えは自由。",
     "result": "到達可能なら最小移動数を求める",
     "path": "daily/algorithm/RobinHoodMultisetDistance.hpp",
@@ -108,7 +108,7 @@
   {
     "id": "bag-minimum-split-peak",
     "family": "multiset",
-    "title": "分割回数を制限して最大の山を小さくする",
+    "title": "分割回数を制限した最大要素の最小化",
     "problem": "非負整数の各山は、1 手で任意の正整数 2 山に分けられる。操作回数に上限 $B$ がある。",
     "result": "達成可能な最大山サイズの最小値を求める",
     "path": "daily/algorithm/BagSplitCap.hpp",
@@ -121,7 +121,7 @@
   {
     "id": "bag-same-level-carry-moves",
     "family": "multiset",
-    "title": "同レベル K 個を次のレベルへ合成する",
+    "title": "K 個の同値要素を次の値へ繰り上げる多重集合変換",
     "problem": "各レベルの個数 $P_i,Q_i$ と $K\\ge2$ に対し、同レベルの品 $K$ 個を 1 段上の品 1 個にできる。",
     "result": "ちょうど目標になる合成回数または不可能を求める",
     "path": "daily/algorithm/SameLevelCarryTransform.hpp",
@@ -134,7 +134,7 @@
   {
     "id": "bag-minimum-basket-exchange-cost",
     "family": "multiset",
-    "title": "2 つの袋を値の安い交換で同じにする",
+    "title": "二多重集合間の要素交換による一致の最小費用",
     "problem": "非負整数の 2 袋から 1 個ずつ選び交換する。コストは交換する 2 値の小さい方である。",
     "result": "両袋の多重集合を一致させる最小コストを求める",
     "path": "daily/algorithm/BasketMinimumExchange.hpp",

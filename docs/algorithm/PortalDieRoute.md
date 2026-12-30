@@ -1,5 +1,5 @@
 ---
-title: 強制ワープの連鎖を考えて最少の出目列を求める
+title: 強制遷移付き一次元点列で上限 D の任意加算を使う最少手順
 documentation_of: ../../daily/algorithm/PortalDieRoute.hpp
 ---
 

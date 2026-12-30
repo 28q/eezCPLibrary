@@ -1,5 +1,5 @@
 ---
-title: 二つの一定の前後跳躍を交互に繰り返して葉の得点を最大化
+title: 固定の前進・後退幅の交互移動による一次元到達路の最大得点
 documentation_of: ../../daily/algorithm/AlternatingLotusLeaps.hpp
 ---
 

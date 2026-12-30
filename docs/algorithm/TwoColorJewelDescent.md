@@ -1,5 +1,5 @@
 ---
-title: 赤青の宝石をレベル別の固定規則で展開し、最低レベルの青個数を数える
+title: 二種類の個数のレベル付き置換規則による最下層個数
 documentation_of: ../../daily/algorithm/TwoColorJewelDescent.hpp
 ---
 

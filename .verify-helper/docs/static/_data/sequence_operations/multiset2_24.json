@@ -28,7 +28,7 @@
   {
     "id": "bag-equal-table-draw-schedule",
     "family": "multiset",
-    "title": "全チームが同点になる総当たりの結果を最少引き分け数で構成する",
+    "title": "総当たりの勝敗割当で全得点を一致させる最少引分数",
     "problem": "全チームが他の各チームと一試合ずつ対戦する。勝ちは3点、引き分けは双方1点、負けは0点。",
     "result": "全員同点となる結果のうち引き分けが最少のものを定数時間で個別照会できる形で返す",
     "path": "daily/algorithm/EqualTableDrawSchedule.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-reversible-two-ingredient-kits",
     "family": "multiset",
-    "title": "二色の材料比を入れ替えられる二種類の贈答セットを最多数作る",
+    "title": "二成分の係数を入れ替えた消費ベクトルの最大個数",
     "problem": "一セットには赤 $A$・青 $B$、または赤 $B$・青 $A$ が必要。二色それぞれの在庫が与えられる。",
     "result": "最多セット数と最初・二番目の配合で作る個数を返す",
     "path": "daily/algorithm/ReversibleTwoIngredientKits.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-paired-bundle-quotients",
     "family": "multiset",
-    "title": "全品を二個ずつ組にして、組ごとのまとめ売り単位数の合計を最大化する",
+    "title": "ペア分割で各組和の床除算値の総和を最大化",
     "problem": "偶数個の非負整数を二個ずつ組にする。各組 $(x,y)$ の販売単位数は $\\lfloor(x+y)/K\\rfloor$。",
     "result": "全組の合計の最大値と、実現する元添字対を返す",
     "path": "daily/algorithm/PairedBundleQuotients.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-parallel-shelf-search",
     "family": "multiset",
-    "title": "検索速度の違う担当者の棚に品を配り、需要重み付きの検索時間を最小化する",
+    "title": "処理速度が異なる列への重み付き線形探索費最小化",
     "problem": "各品を一人の棚の一箇所に置く。担当者 $j$ の棚の先頭から $k$ 番目の品を見つけるまでの時間は $k s_j$。品ごとに検索の重みがある。",
     "result": "重み付き検索時間の合計が最少となる、各棚の先頭からの品の元添字列を返す",
     "path": "daily/algorithm/ParallelShelfSearch.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-aggregate-scoreline-allocation",
     "family": "multiset",
-    "title": "二チームの総得点を試合に配り、同点試合を最少にする",
+    "title": "二つの指定総和を整数対に分割して成分一致数を最小化",
     "problem": "二チームが $N$ 試合で取った総得点を与える。各試合の二人の得点は任意の非負整数。",
     "result": "引き分けになる試合の最小数と、総得点に一致する全試合の得点を返す",
     "path": "daily/algorithm/AggregateScorelineAllocation.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-two-domino-label-shelves",
     "family": "multiset",
-    "title": "両端に番号を持つ札を、同じ番号が重ならない二つの棚へ分ける",
+    "title": "整数対を二群に分け各群で成分のラベルを重複させない割当",
     "problem": "各札には番号が二つ記される。全札をいずれかの棚に置き、一本の棚に同じ番号の出現が二つ以上あってはいけない。",
     "result": "二分できるなら各札の棚番号を、できないなら解なしを返す",
     "path": "daily/algorithm/TwoDominoLabelShelves.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "bag-prescribed-mex-xor-bag",
     "family": "multiset",
-    "title": "MEXと全要素のXORが指定値になる最短の非負整数袋を構成する",
+    "title": "MEX と XOR が指定値になる最小サイズの非負整数多重集合",
     "problem": "二つの非負整数 $A,B$ に対し、最小未出現値が $A$、全体の排他的論理和が $B$ になる多重集合を選ぶ。",
     "result": "最小件数の解を、必須の連続範囲と高々二つの追加値で表して返す",
     "path": "daily/algorithm/PrescribedMexXorBag.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-one-shared-gift-shop",
     "family": "multiset",
-    "title": "受取人数より一つ少ない店数で、最も低い贈り物の満足度を最大化する",
+    "title": "行ごとの選択下限と使用可能列数制約付きボトルネック割当",
     "problem": "店と受取人ごとの満足度表がある。各人へ一つずつ贈り、訪ねられる店数は人数 $N$ より一つ少ない。各店で複数人分を購入できる。",
     "result": "各人の満足度の最小値を最大化し、その値と店の割当を返す",
     "path": "daily/algorithm/OneSharedGiftShop.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-homogeneous-unit-thresholds",
     "family": "multiset",
-    "title": "一種類だけを複数購入するとき、複数の必要性能を厳密に超える最少予算を求める",
+    "title": "一種類の非負ベクトルの整数倍で複数の成分下限を超える最少費用",
     "problem": "各機種は正の単価と一台の性能を持つ。予算内で選べる機種は一種だけだが、その機種は何台でも買え、性能は加算される。",
     "result": "予算上限まで前処理し、指定性能を厳密に超える最小費用を返す。届かない場合は解なし",
     "path": "daily/algorithm/HomogeneousUnitThresholds.hpp",
@@ -171,7 +171,7 @@
   {
     "id": "bag-one-item-per-box-relocation",
     "family": "multiset",
-    "title": "重さに応じた移動費で、全箱をちょうど一個入りに整える",
+    "title": "重み付き要素移送で各集合の個数を 1 にする最小費用",
     "problem": "品と箱は同数。各品の現在の箱と非負の移動費があり、任意の別箱へ動かす度に費用が掛かる。",
     "result": "全箱が一個入りになる最小費用と、移す品・移動先の組を返す",
     "path": "daily/algorithm/OneItemPerBoxRelocation.hpp",
@@ -184,7 +184,7 @@
   {
     "id": "bag-pair-sum-residue-total",
     "family": "multiset",
-    "title": "異なる二位置の和をそれぞれ剰余に直してから全対ぶん足す",
+    "title": "全ての異なる二添字について和の剰余の総和",
     "problem": "非負整数列と正整数 $M$ を与える。相異なる二位置の順序なし対を全て一度ずつ選ぶ。",
     "result": "各対の和の $M$ による剰余を合計した正確な整数を返す",
     "path": "daily/algorithm/PairSumResidueTotal.hpp",

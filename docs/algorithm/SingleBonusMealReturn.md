@@ -1,5 +1,5 @@
 ---
-title: 帰路で一箇所の休憩食を受け取って許容損失を満たせるか
+title: 一頂点の重みを一度だけ差し引く最短路の改善量
 documentation_of: ../../daily/algorithm/SingleBonusMealReturn.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 同数の板に分け、最短板の差を抑えながら各組の最短板の総和を最大化する
+title: 等サイズ分割で群最小値の差を制限した最小値総和最大化
 documentation_of: ../../daily/algorithm/ToleranceBarrelStaves.hpp
 ---
 

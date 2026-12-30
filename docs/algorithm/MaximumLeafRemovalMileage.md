@@ -1,5 +1,5 @@
 ---
-title: 葉の二点間を走って片方を撤去する最大総距離
+title: 二葉間距離を加点して一葉を削除する最大得点手順
 documentation_of: ../../daily/algorithm/MaximumLeafRemovalMileage.hpp
 ---
 

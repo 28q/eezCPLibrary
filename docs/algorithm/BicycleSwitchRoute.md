@@ -1,5 +1,5 @@
 ---
-title: 街で自転車を乗り換えて移動時間を最小化する
+title: 訪問済み頂点の係数で辺重みを乗算できる最短路
 documentation_of: ../../daily/algorithm/BicycleSwitchRoute.hpp
 ---
 

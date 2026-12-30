@@ -2,7 +2,7 @@
   {
     "id": "text-enforce-literal-placement-list",
     "family": "text",
-    "title": "指定位置に辞書語を置いて辞書順最小の語を作る",
+    "title": "指定位置に辞書文字列を出現させる辞書順最小文字列",
     "problem": "長さと英小文字辞書および配置指定に対し、全ての指定開始位置に指定語が現れる辞書順最小の語を求める。",
     "result": "完成語、矛盾する場合は不可能",
     "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
@@ -47,7 +47,7 @@
   {
     "id": "text-extend-tail-for-largest-tandem",
     "family": "text",
-    "title": "任意の文字を末尾に足して最大の連続二乗語を作る",
+    "title": "末尾への文字挿入でタンデム反復を含む最大長部分文字列",
     "problem": "語と追加文字数に対し、その数の任意文字を末尾に加えた後で、同じ語を2回続けた部分文字列の長さを最大化する。",
     "result": "二乗語の開始位置と片側長",
     "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
@@ -77,7 +77,7 @@
   {
     "id": "text-erase-pattern-occurrences-independently",
     "family": "text",
-    "title": "重ならない出現を印付けして全パターン出現を壊す",
+    "title": "非交差なパターン出現選択で全出現に交差する最小選択数",
     "problem": "語と非空パターンに対し、まだ壊れていない出現を一つ選んでその区間を全て印に変え、全出現を壊す最少選択数と最適な位置集合数を求める。",
     "result": "最少個数と指定法での最適集合数",
     "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
@@ -92,7 +92,7 @@
   {
     "id": "text-certify-bracket-completion-multiplicity",
     "family": "text",
-    "title": "括弧の補完が不可能・一意・複数かを証人付きで区別する",
+    "title": "正則括弧列補完の不可能・一意・複数判定と構成",
     "problem": "開括弧・閉括弧・穴からなる語に対し、正しい括弧列への補完を0・1・2通り以上に分類する。",
     "result": "存在すれば1例、さらに別解があれば2例目",
     "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 既存拠点に一つだけ加えて最悪のサービス距離を最小化
+title: 一拠点追加で全頂点から最近傍拠点への最大距離を最小化
 documentation_of: ../../daily/algorithm/BestAdditionalServiceDepot.hpp
 ---
 

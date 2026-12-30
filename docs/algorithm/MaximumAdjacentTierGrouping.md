@@ -1,5 +1,5 @@
 ---
-title: 隣接駅を隣の層に置く最大層数
+title: 隣接頂点の整数ラベル差が1となる最大層数
 documentation_of: ../../daily/algorithm/MaximumAdjacentTierGrouping.hpp
 ---
 

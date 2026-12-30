@@ -2,7 +2,7 @@
   {
     "id": "text-uniform-nonmultiple-overwrite",
     "family": "text",
-    "title": "倍数位置以外を上書きして最少手で単色化する",
+    "title": "指定整数の倍数添字以外への一括代入による等値化の最小回数",
     "problem": "語と目標文字に対し、正整数を選び、その倍数でない位置を目標文字にする操作の最少回数と操作列を求める。",
     "result": "選ぶ整数の列、または不可能",
     "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
@@ -32,7 +32,7 @@
   {
     "id": "text-balanced-every-window-fill",
     "family": "text",
-    "title": "全ての指定幅窓が均衡するように穴を埋める",
+    "title": "全固定長区間で0と1の個数が等しい二値列補完",
     "problem": "0・1・疑問符の列と窓幅に対し、各窓の0と1が同数になる辞書順最小の補完を求める。",
     "result": "完成列、または不可能",
     "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-delete-ten-inversion-shortlex",
     "family": "text",
-    "title": "隣接する10の片方を消して短い順で最小にする",
+    "title": "隣接10のうち1文字を削除する反復操作の最短辞書順最小列",
     "problem": "二進語に対し、隣接する10からどちらか1字を消す操作で到達する最短の語のうち、辞書順最小のものを求める。",
     "result": "最短長・同長なら辞書順最小の結果",
     "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
@@ -92,8 +92,8 @@
   {
     "id": "text-period-prefix-signed-balance",
     "family": "text",
-    "title": "無限反復する二進語の接頭辞で指定の収支となる回数を数える",
-    "problem": "非空の二進語と整数に対し、語を無限に反復したとき、0の数から1の数を引いた値が指定値になる接頭辞数を求める。",
+    "title": "周期無限二値列の接頭辞の0個数−1個数が指定値になる個数",
+    "problem": "非空の二値列を無限に反復した列で、0の出現数−1の出現数が指定整数と等しい接頭辞の個数を求める。",
     "result": "有限個数、または無限の区別",
     "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
     "anchor": "text-period-prefix-signed-balance",
@@ -107,7 +107,7 @@
   {
     "id": "text-periodic-decimal-ceiling",
     "family": "text",
-    "title": "指定周期を持つ同じ桁数の最小の上側表記を作る",
+    "title": "指定周期を持つ入力以上かつ等長の辞書順最小十進表記",
     "problem": "非空の十進表記と周期に対し、入力以上かつ指定周期を持つ同じ文字数の辞書順最小表記を求める。",
     "result": "固定長の十進表記",
     "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
@@ -137,7 +137,7 @@
   {
     "id": "text-least-positive-decimal-split-sum",
     "family": "text",
-    "title": "正の整数表記を一度切って二数の和を最小化する",
+    "title": "十進数字列の二分割による正整数和の最小化",
     "problem": "先頭0のない正の十進表記に対し、両片を先頭0のない正整数にする一つの切れ目のうち、和を最小にするものを求める。",
     "result": "切れ目と多倍長の正確な和、または不可能",
     "path": "daily/string/DivisibilityAndPeriodEdits.hpp",

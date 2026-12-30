@@ -1,5 +1,5 @@
 ---
-title: セル反転ごとに星を列優先の先頭へ詰める最少交換数
+title: 二値セル反転クエリと列優先接頭辞への最少任意交換回数
 documentation_of: ../../daily/algorithm/ColumnMajorStarPacking.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 二駅間を一社の道路だけで結べる会社数
+title: 単一辺色のみで各頂点対が連結となる色の個数
 documentation_of: ../../daily/algorithm/SingleCompanyConnectivityCounts.hpp
 ---
 

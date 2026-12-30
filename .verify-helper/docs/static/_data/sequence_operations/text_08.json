@@ -16,7 +16,7 @@
   {
     "id": "recursive-scramble-minimum-swapped-nodes",
     "family": "text",
-    "title": "自由二分割のスクランブルで入替節数を最小化する",
+    "title": "再帰二分割の左右交換による最小交換節数",
     "problem": "文字列を好きな位置で非空な二つに再帰分割し、各分割節で左右を交換してもよい。P を Q にする最少の交換節数を求める。",
     "result": "最少交換節数。固定の中央二分割ではない。",
     "path": "daily/string/RecursiveWordEdits.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "good-halves-recursive-substitutions",
     "family": "text",
-    "title": "片方の半分を指定文字にそろえる再帰語へ置換する",
+    "title": "半区間が同一文字で他半区間が次の文字の再帰条件を満たす最小置換数",
     "problem": "長さ2の冪の P を、片半分が指定文字だけ、もう片半分が次レベルの同じ条件を満たす語にする。1文字置換数を最小化する。",
     "result": "最少置換数と結果の語。",
     "path": "daily/string/RecursiveWordEdits.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "shortest-uncommon-source-subsequence",
     "family": "text",
-    "title": "元列から選べる最短の非共通部分列を作る",
+    "title": "P の部分列かつ Q の部分列でない最短文字列",
     "problem": "P の部分列であって Q の部分列ではない最短の語を作る。任意のアルファベットから新しい文字を選ぶのではない。",
     "result": "P 上の元添字。",
     "path": "daily/string/RecursiveWordEdits.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "substitute-fresh-labels-for-spacing",
     "family": "text",
-    "title": "新しいラベルへの置換で同値位置の間隔を確保する",
+    "title": "等値な添字間距離を K より大きくする最小新値置換数",
     "problem": "各位置を未使用の別々の新ラベルへ置き換えられる。同値な位置間の距離が必ず K を超えるようにする最少置換を求める。",
     "result": "新ラベルを付ける元添字列。",
     "path": "daily/string/RecursiveWordEdits.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "merge-adjacent-distinct-ternary-to-third",
     "family": "text",
-    "title": "隣接する異なる二文字を残りの一文字へ融合する",
+    "title": "三文字アルファベットの隣接異字2項から第三文字への縮約判定",
     "problem": "a,b,c の列 P の隣接する異字2つを、残りの第三の文字に置換できる。Q に到達するか求める。",
     "result": "Q の各文字に融合される元ブロックの終端。",
     "path": "daily/string/NeighborWordReductions.hpp",
@@ -100,8 +100,8 @@
   {
     "id": "parallel-different-neighbor-erosion",
     "family": "text",
-    "title": "別色の隣人がいる点を一斉に取り除く",
-    "problem": "各ラウンドで、左右いずれかに異なる文字の隣人をもつ全位置を同時に削る。各元位置の削除時刻と安定列を求める。",
+    "title": "左右いずれかの残存隣接文字が異なる全位置の一斉削除",
+    "problem": "各操作で、左右いずれかの残存隣接位置の文字が自身と異なる全位置を同時に削除する。各元位置の削除時刻と最終安定列を求める。",
     "result": "元添字ごとのラウンドと最後の列。",
     "path": "daily/string/NeighborWordReductions.hpp",
     "anchor": "parallel-different-neighbor-erosion",
@@ -128,7 +128,7 @@
   {
     "id": "maximize-ranom-notation-by-substitutions",
     "family": "text",
-    "title": "右側の上位文字で符号が変わる表記を最大化する",
+    "title": "右側に大きい文字があれば符号が負となる重み和の最大化",
     "problem": "A..E の重みは1,10,100,1000,10000。右側に自分より大きな文字があれば負、なければ正として和を取る。高々 K 文字の置換で値を最大化する。",
     "result": "達成可能な最大の符号付き値。",
     "path": "daily/string/NeighborWordReductions.hpp",

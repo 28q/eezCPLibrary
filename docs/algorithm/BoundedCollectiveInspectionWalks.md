@@ -1,5 +1,5 @@
 ---
-title: 複数の短い点検歩行で全駅を少なくとも一度訪れる
+title: 長さ制限された K 個の歩道による全頂点被覆
 documentation_of: ../../daily/algorithm/BoundedCollectiveInspectionWalks.hpp
 ---
 

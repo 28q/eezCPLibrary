@@ -1,5 +1,5 @@
 ---
-title: 最小二品か最大一品を捨てて残価を最大にする
+title: 最小二要素または最大一要素を K 回削除する残存和最大化
 documentation_of: ../../daily/algorithm/ExtremeOneOrTwoDisposals.hpp
 ---
 

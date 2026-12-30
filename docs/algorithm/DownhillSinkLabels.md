@@ -1,5 +1,5 @@
 ---
-title: 降水が一つの窪地に集まる区域と分水嶺を分類する
+title: 厳密な標高降下の有向グラフで到達する終点の一意性分類
 documentation_of: ../../daily/algorithm/DownhillSinkLabels.hpp
 ---
 

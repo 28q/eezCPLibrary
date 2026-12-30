@@ -1,5 +1,5 @@
 ---
-title: 半分の重量が出口に着くまでに起きる行き違いを数える
+title: 等速直線移動の衝突回数と端点到達重み閾値時刻
 documentation_of: ../../daily/algorithm/WeightedBarnExitMeetings.hpp
 ---
 

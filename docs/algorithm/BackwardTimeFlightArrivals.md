@@ -1,5 +1,5 @@
 ---
-title: 到着が出発より過去でもよい航空券の最早到着
+title: 過去へ向かう時刻付き辺も許す最早到達時刻
 documentation_of: ../../daily/algorithm/BackwardTimeFlightArrivals.hpp
 ---
 

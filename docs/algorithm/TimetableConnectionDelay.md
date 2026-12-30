@@ -1,5 +1,5 @@
 ---
-title: 時刻表の乗継をすべて保存する最小遅延列
+title: 時刻付き辺の既存接続を保つ遅延伝播の最小値
 documentation_of: ../../daily/algorithm/TimetableConnectionDelay.hpp
 ---
 

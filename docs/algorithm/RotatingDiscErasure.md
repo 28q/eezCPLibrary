@@ -1,5 +1,5 @@
 ---
-title: 円盤を回して隣接等値を消し、消えないとき平均へ近付ける
+title: 行の循環シフト・隣接等値削除・平均への単位更新
 documentation_of: ../../daily/algorithm/RotatingDiscErasure.hpp
 ---
 

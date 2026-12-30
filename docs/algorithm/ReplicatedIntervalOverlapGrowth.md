@@ -1,5 +1,5 @@
 ---
-title: 同じ区間ペアの複製を伸ばし総共通長を安く確保する
+title: 同じ区間対を N 組用意し共通区間長の和を増やす最小端点移動費用
 documentation_of: ../../daily/algorithm/ReplicatedIntervalOverlapGrowth.hpp
 ---
 

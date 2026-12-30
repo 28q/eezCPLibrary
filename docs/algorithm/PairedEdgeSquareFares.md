@@ -1,5 +1,5 @@
 ---
-title: 連続する二辺の重み和の二乗を払う偶数辺の最安旅程
+title: 連続二辺の重み和の二乗を費用とする偶数長歩道最短路
 documentation_of: ../../daily/algorithm/PairedEdgeSquareFares.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: あみだくじに横棒を高々3本足して恒等にする
+title: 隣接交換を高々3個追加して順列を恒等にする構成
 documentation_of: ../../daily/algorithm/LadderIdentityRepairs.hpp
 ---
 

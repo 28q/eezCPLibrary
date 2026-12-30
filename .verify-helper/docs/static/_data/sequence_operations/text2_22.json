@@ -17,7 +17,7 @@
   {
     "id": "text-select-whole-words-for-cycle-reward",
     "family": "text",
-    "title": "語を丸ごと採否して周回成立の得点を最大化する",
+    "title": "文字列選択による周期パターンの部分列出現得点最大化",
     "problem": "順序つき語列と異なる字からなる周回パターンに対し、一部の語を順に連結する。パターンを貪欲に周回して完了に使った字を加点し、他のパターン字を減点した最大スコアを求める。",
     "result": "空選択を許す最大スコア",
     "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
@@ -32,7 +32,7 @@
   {
     "id": "text-overlapping-identical-word-factorizations",
     "family": "text",
-    "title": "同じ語を真に重ねて全体を覆うすべての長さを列挙する",
+    "title": "同じ文字列2個の真の重なりで作れる全ての元文字列長",
     "problem": "語に対し、同じ二つの語を同じ向きにずらして非空かつ真に重ね、指定語を得られる全てのコピー長を求める。",
     "result": "コピー長の降順列、各コピー自体は入力接頭辞",
     "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-exact-factor-balance-span-with-inventory",
     "family": "text",
-    "title": "全部分語の最大の0・1個数差が指定値となる語を構成する",
+    "title": "全区間の |#0−#1| の最大値が指定値となる二値列構成",
     "problem": "0と1の在庫と整数 $k$ に対し、在庫を使い切り、連続部分語について0と1の個数差の絶対値の最大がちょうど $k$ になる二進語を作る。",
     "result": "構成した二進語、または不可能",
     "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
@@ -77,7 +77,7 @@
   {
     "id": "text-shortest-palindromizing-shuffle-interval",
     "family": "text",
-    "title": "中だけを並べ替えて回文化できる最短区間を求める",
+    "title": "1区間内だけの並べ替えによる最短回文化区間",
     "problem": "英小文字列に対し、一つの連続区間内だけを任意に並べ替えて全文を回文にできる最短区間を求める。",
     "result": "最短かつ最も左の半開区間、または不可能",
     "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
@@ -92,7 +92,7 @@
   {
     "id": "text-append-to-miss-a-subsequence-index",
     "family": "text",
-    "title": "与えた接頭辞への最短追記で本文の部分列から外す",
+    "title": "文字列への最短末尾追加で指定列の部分列から外す構成",
     "problem": "固定の本文と複数の問い合わせ語に対し、許可文字を右に足し、本文の部分列でなくする最小の追記長と実例を求める。",
     "result": "必要な長さと追記語、既に未出なら長さ0",
     "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
@@ -122,8 +122,8 @@
   {
     "id": "text-least-full-bag-permutation-covering-subsequence",
     "family": "text",
-    "title": "指定語を部分列に含む文字袋の最小並べ替えを求める",
-    "problem": "必須の語と文字袋に対し、袋を使い切る全順列のうち、必須語を部分列として含む辞書順最小の語を求める。",
+    "title": "指定部分列を含む文字多重集合の辞書順最小並べ替え",
+    "problem": "必須部分列と使用する文字の多重集合が与えられる。多重集合の全文字を並べ替え、指定部分列を含む辞書順最小文字列を求める。",
     "result": "最小語、必要文字が不足なら不可能",
     "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
     "anchor": "text-least-full-bag-permutation-covering-subsequence",

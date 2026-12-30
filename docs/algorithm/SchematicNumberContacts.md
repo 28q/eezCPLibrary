@@ -1,5 +1,5 @@
 ---
-title: 図面の各記号に隣接する横書き数値を一度ずつ対応づける
+title: 記号セルの八近傍に接する最大数字ランの対応付け
 documentation_of: ../../daily/algorithm/SchematicNumberContacts.hpp
 ---
 

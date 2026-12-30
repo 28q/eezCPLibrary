@@ -1,5 +1,5 @@
 ---
-title: 例外駅を限定する最少の道路色数
+title: 隣接同色辺を持つ頂点数上限付き木の最少辺彩色数
 documentation_of: ../../daily/algorithm/TreeRoadColoringWithExceptions.hpp
 ---
 

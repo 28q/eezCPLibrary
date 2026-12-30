@@ -1,5 +1,5 @@
 ---
-title: 直線上の時刻つき集荷を一人一件で最大化
+title: 一次元時空の到達可能性を辺とする最大一対一マッチング
 documentation_of: ../../daily/algorithm/SpacetimeOneShotPickups.hpp
 ---
 

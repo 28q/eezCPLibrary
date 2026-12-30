@@ -1,5 +1,5 @@
 ---
-title: 資金条件を満たす事業を選び収益を再投資する
+title: 資本下限と非負増分のある K 操作以下の最大到達値
 documentation_of: ../../daily/algorithm/FundedProjectSelection.hpp
 ---
 

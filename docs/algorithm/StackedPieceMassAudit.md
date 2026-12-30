@@ -1,5 +1,5 @@
 ---
-title: 樹状に積んだピースの累積重心が支持端の内側かを検算する
+title: 木上の部分木重心が支持区間内にあるかの検証
 documentation_of: ../../daily/algorithm/StackedPieceMassAudit.hpp
 ---
 

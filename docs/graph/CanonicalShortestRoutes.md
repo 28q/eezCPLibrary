@@ -1,5 +1,5 @@
 ---
-title: 同値規則つきの固定終点最短路
+title: 固定終点最短路（距離・辺数・頂点列・辺 ID 列の辞書順）
 documentation_of: ../../daily/graph/CanonicalShortestRoutes.hpp
 ---
 
@@ -10,7 +10,7 @@ documentation_of: ../../daily/graph/CanonicalShortestRoutes.hpp
 
 ## 問題例
 
-各駅から一つの目的地へ、料金が最小で乗換回数も最小、同点なら停車駅番号順で最小の経路を求める。
+固定終点への最短経路のうち最少辺数、さらに頂点列・入力辺 ID 列の辞書順が最小の経路を求める。
 
 ## API
 

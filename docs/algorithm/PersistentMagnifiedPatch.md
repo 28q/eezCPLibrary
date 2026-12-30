@@ -1,5 +1,5 @@
 ---
-title: 何段階拡大しても現れる元盤の最大連結模様を求める
+title: 反復拡大された格子部分行列に常に現れる最大連結パターン
 documentation_of: ../../daily/algorithm/PersistentMagnifiedPatch.hpp
 ---
 

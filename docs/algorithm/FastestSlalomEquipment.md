@@ -1,5 +1,5 @@
 ---
-title: 全ゲートを横移動制約内で通れる最速の滑走速度
+title: 横移動速度制約付き区間列の最大移動速度
 documentation_of: ../../daily/algorithm/FastestSlalomEquipment.hpp
 ---
 

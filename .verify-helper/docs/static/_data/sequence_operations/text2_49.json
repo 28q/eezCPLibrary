@@ -2,7 +2,7 @@
   {
     "id": "text-select-digit-in-growing-prefix-number-tape",
     "family": "text",
-    "title": "1からkまでの数字列をkごとに重ねたテープで指定桁を求める",
+    "title": "各 k の 1,…,k の十進連結を連結した巨大列の指定桁照会",
     "problem": "各kについて1,2,…,kの十進表記を連結した群を作り、その群をkの昇順に連結する。巨大なテープの指定位置にある数字を求める。",
     "result": "該当する十進数字",
     "path": "daily/string/DecimalTapeAndTextReports.hpp",
@@ -62,8 +62,8 @@
   {
     "id": "text-select-longest-typeable-words-by-available-finger-keysets",
     "family": "text",
-    "title": "使える指の担当キーだけで打てる最長の語をすべて選ぶ",
-    "problem": "指と担当するキー集合の対応表、使用不能な指、語一覧を与える。使えるキーだけで入力できる最長語を重複なく辞書順に返す。",
+    "title": "許可文字のみからなる辞書内の最長文字列の列挙",
+    "problem": "文字をグループに分ける対応表、禁止グループ集合、文字列リストが与えられる。禁止グループの文字を含まない最長文字列を重複なく辞書順に求める。",
     "result": "同点をすべて含む最長語リスト",
     "path": "daily/string/DecimalTapeAndTextReports.hpp",
     "anchor": "text-select-longest-typeable-words-by-available-finger-keysets",
@@ -77,7 +77,7 @@
   {
     "id": "text-compare-full-report-and-its-decimal-digit-stream",
     "family": "text",
-    "title": "二つの提出文を行完全一致・数字のみ一致・数字不一致に分ける",
+    "title": "二入力列の行境界付き完全一致・数字抽出列一致の分類",
     "problem": "正解行列と比較行列を与える。行境界を含め完全に同じか、全文字から十進数字だけを取り出した列は同じか、そのいずれでもないかを返す。",
     "result": "相互排他的な三通りの判定",
     "path": "daily/string/DecimalTapeAndTextReports.hpp",
@@ -92,7 +92,7 @@
   {
     "id": "text-sum-publication-cost-per-literal-byte",
     "family": "text",
-    "title": "文字単価表から複数行の原稿料の正確な合計を求める",
+    "title": "バイト別重みを用いる入力行の文字総重み",
     "problem": "各バイトの非負整数単価と文章の各行を入力する。行境界そのものを除く全ての文字について単価を足し合わせた総額を求める。",
     "result": "64ビットに収まる整数の総額、超過ならなし",
     "path": "daily/string/DecimalTapeAndTextReports.hpp",
@@ -137,8 +137,8 @@
   {
     "id": "text-count-wildcard-rows-with-prescribed-damaged-run-lengths",
     "family": "text",
-    "title": "欠損マスを埋めて指定通りの連続区間長が並ぶ方法を数える",
-    "problem": "健全・故障・不明の一次元列と、故障部分の極大連続区間の長さを順に指定する。不明を二通りに埋めてその長さ列ちょうどを実現する方法数を求める。",
+    "title": "極大1連続区間の長さ列が指定値になる二値列の補完数",
+    "problem": "0,1,? の列と極大1連続区間の長さ列が与えられる。?を0または1に置換して指定長さ列を実現する補完数を求める。",
     "result": "64ビットの正確な個数、超過ならなし",
     "path": "daily/string/DecimalTapeAndTextReports.hpp",
     "anchor": "text-count-wildcard-rows-with-prescribed-damaged-run-lengths",

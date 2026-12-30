@@ -1,5 +1,5 @@
 ---
-title: 在庫を一個も余らせず、希望ぴったりの受取人数を最大化する
+title: 非負整数の指定総和配分で目標値との一致数を最大化
 documentation_of: ../../daily/algorithm/ExhaustiveWishDistribution.hpp
 ---
 

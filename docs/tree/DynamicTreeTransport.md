@@ -1,5 +1,5 @@
 ---
-title: 供給量を更新できる木の最小輸送費 (DynamicTreeTransport)
+title: 頂点供給量の更新付き木の最小費用フロー
 documentation_of: ../../daily/tree/DynamicTreeTransport.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/tree/DynamicTreeTransport.hpp
 
 ## 問題例
 
-複数の倉庫と配送先が木状の道路でつながる。需要や供給の移し替えのたびに、道路ごとの正味輸送量と全体の最小輸送費を求める。
+総和が 0 の符号付き頂点供給量を持つ木で、二頂点の供給量を反対方向に同量更新し、辺フローと全体の最小費用を求める。
 
 ## API
 

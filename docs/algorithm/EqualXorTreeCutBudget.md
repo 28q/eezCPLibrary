@@ -1,5 +1,5 @@
 ---
-title: 成分の XOR が等しくなる道路切断
+title: 切断本数上限付き木分割で成分 XOR をすべて一致させる判定
 documentation_of: ../../daily/algorithm/EqualXorTreeCutBudget.hpp
 ---
 

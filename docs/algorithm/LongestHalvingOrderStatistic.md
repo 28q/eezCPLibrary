@@ -1,9 +1,9 @@
 ---
-title: 最長の棒を二分する操作の後の順位長を求める
+title: 最大値の半分2項への反復縮約後の K 番目の値
 documentation_of: ../../daily/algorithm/LongestHalvingOrderStatistic.hpp
 ---
 
-正の整数長の棒がある。最長の1本を同じ長さの2本に置き換える操作を $K$ 回行った後、長い順で第 $X$ 位の長さを求める。
+正の整数列から最大値 x の1項を x/2 の2項へ置換する。K 回の操作後、大きい順で第 X 位の値を求める。
 
 ## API
 

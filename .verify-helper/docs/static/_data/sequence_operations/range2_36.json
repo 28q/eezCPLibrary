@@ -2,7 +2,7 @@
   {
     "id": "dice-subset-target-probability",
     "family": "range",
-    "title": "独立な出目を選んで目標和を作れる確率",
+    "title": "独立な離散一様分布の部分集合和が指定値になる確率",
     "problem": "面数の異なる公平なサイコロを独立に振る。出目の部分集合で指定した総和を作れる確率を求める。作り方が複数でもその出目列は一度だけ数える。",
     "result": "確率を 998244353 上で返す。空部分集合を許すので目標 0 の確率は 1。",
     "path": "daily/algorithm/DiceSubsetTargetProbability.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "cooldown-batch-shipping-wait",
     "family": "range",
-    "title": "発送間隔と積載上限を守って注文の待ち時間総和を最小化する",
+    "title": "発生時刻付き要素を処理間隔・個数上限付きで処理する総待ち時間最小化",
     "problem": "発注時刻が昇順の注文列が与えられる。一度に最大 $K$ 件を発送し、次の発送まで最低 $X$ 時間待つ。総待ち時間の最小値を求める。",
     "result": "最小総待ち時間を int64_t で返す。発送時刻は注文到着時刻より遅くてもよい。",
     "path": "daily/algorithm/CooldownBatchShippingWait.hpp",
@@ -55,8 +55,8 @@
   {
     "id": "recovery-gate-meal-selection",
     "family": "range",
-    "title": "回復料理を挟む制約のもとで順序付き料理の総価値を最大化する",
-    "problem": "食べるか見送るかを順番に選ぶ。注意が必要な料理を取ると、次に同種を取る前に回復料理を食べなければならない。取った料理の価値合計を最大にする。",
+    "title": "順序付き二種類の項で一方の連続選択を禁止する最大部分列和",
+    "problem": "時系列の二種類の値から任意の部分列を選ぶ。一方の種類を選んだ後、次に同じ種類を選ぶまでにはもう一方の種類を少なくとも1つ選ばなければならない。選択値の総和を最大化する。",
     "result": "最大価値と、それを達成する料理の添字の列を返す。",
     "path": "daily/algorithm/RecoveryGateMealSelection.hpp",
     "aliases": [
@@ -68,8 +68,8 @@
   {
     "id": "balanced-three-team-transfers",
     "family": "range",
-    "title": "重み合計を三チームで揃える最少移籍数",
-    "problem": "各人の元チームと非負整数の強さが与えられる。一人を他チームへ動かす費用を 1 として、三チームの強さの総和を等しくする最少移籍人数を求める。",
+    "title": "3群の重み和を等しくする最小所属変更数",
+    "problem": "各要素に所属群（3種類）と非負重みが与えられる。所属群を変更する費用を1として、三群の重み和を等しくする最小変更数を求める。",
     "result": "最少移籍人数。不可能なら nullopt。",
     "path": "daily/algorithm/BalancedThreeTeamTransfers.hpp",
     "aliases": [
@@ -94,8 +94,8 @@
   {
     "id": "marked-random-swap-law",
     "family": "range",
-    "title": "無作為な二位置交換後の一マーカーの分布と期待位置",
-    "problem": "一列の指定位置に一つマーカーがある。二つの位置を独立に一様抽出し、同位置なら何もせず、それ以外なら交換する操作を $K$ 回行う。マーカーの位置分布と期待位置を求める。",
+    "title": "一様な任意2位置の交換を K 回行った指定要素の位置分布・期待値",
+    "problem": "初期位置を1つ指定する。二つの添字を独立一様に選び、異なれば交換する操作を K 回行う。指定要素の位置分布と期待位置を求める。",
     "result": "開始点に残る確率、各指定他点にいる確率、0 始まりの期待位置を法 998244353 上で返す。",
     "path": "daily/algorithm/MarkedRandomSwapLaw.hpp",
     "aliases": [

@@ -1,5 +1,5 @@
 ---
-title: 同じ重さを分けずに三階級へ分け、全階級の人数を二冪にする追加人数を最小化する
+title: 同一値を分割しない三群分割で各サイズを二冪にする追加数最小化
 documentation_of: ../../daily/algorithm/ThreePowerWeightDivisions.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 駅の許容段位から道路差の合計を最大化
+title: 木の各頂点に区間内値を割り当てる隣接絶対差和の最大化
 documentation_of: ../../daily/algorithm/IntervalStationLevelDifferences.hpp
 ---
 

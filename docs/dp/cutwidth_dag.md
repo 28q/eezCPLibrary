@@ -1,5 +1,5 @@
 ---
-title: 固定順序・カット幅付き動的 DAG
+title: カット幅制限付き動的 DAG の経路重み積和
 documentation_of: ../../fast/dp/CutwidthDAG.hpp
 ---
 

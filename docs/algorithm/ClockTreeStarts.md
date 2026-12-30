@@ -1,5 +1,5 @@
 ---
-title: 訪れるたび時計が一目盛り進む木で全時計を揃える始点
+title: 到着時に頂点値を法12で加算する木歩道の全頂点一致の始点
 documentation_of: ../../daily/algorithm/ClockTreeStarts.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 環状路線の固定幅接続で全駅を結ぶ最小費用
+title: 円環群上の固定差辺の最小全域木
 documentation_of: ../../daily/algorithm/MinimumRingJumpRoadCost.hpp
 ---
 

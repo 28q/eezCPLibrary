@@ -1,5 +1,5 @@
 ---
-title: 一要素を半分にして袋の総和を半減させる
+title: 要素の半減操作で総和を初期値の半分以下にする最小回数
 documentation_of: ../../daily/algorithm/ExactHalfSumCuts.hpp
 ---
 

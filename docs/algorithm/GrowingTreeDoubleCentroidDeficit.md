@@ -1,5 +1,5 @@
 ---
-title: 新駅追加の各段階で二重心にするための最少増設数
+title: 葉追加の各時点で木が二重心を持つために必要な最少追加頂点数
 documentation_of: ../../daily/algorithm/GrowingTreeDoubleCentroidDeficit.hpp
 ---
 

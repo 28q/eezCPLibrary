@@ -1,5 +1,5 @@
 ---
-title: 箱を時計回りに回して石を障害物まで落とす
+title: 行列の 90 度回転と障害物付き列圧縮
 documentation_of: ../../daily/algorithm/RotateSettlingBox.hpp
 ---
 

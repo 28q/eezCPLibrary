@@ -1,5 +1,5 @@
 ---
-title: 指定の三都市連続訪問を避ける最短の旅程
+title: 禁止連続頂点三つ組を避ける最短歩道
 documentation_of: ../../daily/algorithm/ForbiddenThreeStopRoute.hpp
 ---
 

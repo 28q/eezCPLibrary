@@ -1,5 +1,5 @@
 ---
-title: 待機優先順位のある1本橋で荷物を運ぶ
+title: 優先条件付き排他資源を往復するタスクの最終完了時刻
 documentation_of: ../../daily/algorithm/PriorityBridgeRelay.hpp
 ---
 

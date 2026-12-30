@@ -1,5 +1,5 @@
 ---
-title: 塗りつぶした多角形が作る連結なインク領域を分類する
+title: 接触・交差・包含する閉多角形の連結成分
 documentation_of: ../../daily/algorithm/FilledPolygonInkGroups.hpp
 ---
 

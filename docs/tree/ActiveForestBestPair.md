@@ -1,5 +1,5 @@
 ---
-title: 符号付き森の有効頂点の最良ペア
+title: 動的な有効頂点対のパス重み＋両端費用の最小値・最大値（森）
 documentation_of: ../../fast/tree/ActiveForestBestPair.hpp
 ---
 

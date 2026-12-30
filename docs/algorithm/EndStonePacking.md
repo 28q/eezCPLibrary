@@ -1,5 +1,5 @@
 ---
-title: 端の石だけを動かして隙間なく詰める
+title: 端点を厳密内部の未選択座標へ移す連続整数集合化の最少・最多回数
 documentation_of: ../../daily/algorithm/EndStonePacking.hpp
 ---
 

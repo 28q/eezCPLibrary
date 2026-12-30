@@ -1,5 +1,5 @@
 ---
-title: 途中の送電線撤去ごとに発電所につながる都市数
+title: 辺の逐次削除後に指定頂点集合と連結する一般頂点数
 documentation_of: ../../daily/algorithm/PoweredCitiesAfterLineRetirements.hpp
 ---
 

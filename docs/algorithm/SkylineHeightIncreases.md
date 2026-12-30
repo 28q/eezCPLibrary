@@ -1,5 +1,5 @@
 ---
-title: 各行・各列のスカイラインを保ったまま建物を最大限に高くする
+title: 行・列ごとの最大値を保つ行列の総増分最大化
 documentation_of: ../../daily/algorithm/SkylineHeightIncreases.hpp
 ---
 

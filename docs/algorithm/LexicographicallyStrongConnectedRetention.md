@@ -1,5 +1,5 @@
 ---
-title: 大きい駅番号から優先して指定数の連結駅を残す
+title: 指定サイズで連結な木頂点部分集合の逆添字辞書順最大化
 documentation_of: ../../daily/algorithm/LexicographicallyStrongConnectedRetention.hpp
 ---
 

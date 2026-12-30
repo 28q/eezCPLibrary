@@ -1,5 +1,5 @@
 ---
-title: 上または左を順に渡すピザ切断列を数える
+title: 各片が1セル以上を含む二値盤の K 片への上・左逐次切断順数
 documentation_of: ../../daily/algorithm/OrderedAppleCutCount.hpp
 ---
 

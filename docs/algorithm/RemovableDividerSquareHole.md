@@ -1,5 +1,5 @@
 ---
-title: 取り除ける仕切り線から最大の正方形の穴を作る
+title: 連続して撤去できる水平・垂直境界から最大正方形領域を求める
 documentation_of: ../../daily/algorithm/RemovableDividerSquareHole.hpp
 ---
 

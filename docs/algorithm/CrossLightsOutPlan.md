@@ -1,5 +1,5 @@
 ---
-title: 上下左右と自身の同時反転を最短で解く
+title: 十字近傍の同時 XOR による二値行列変換の最少回数
 documentation_of: ../../daily/algorithm/CrossLightsOutPlan.hpp
 ---
 

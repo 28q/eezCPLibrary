@@ -1,5 +1,5 @@
 ---
-title: 先行便が通る間だけ進入できない道路の最短時間
+title: 他経路の辺通過時間帯に進入禁止となる最早到達路
 documentation_of: ../../daily/algorithm/ConvoyEntryBlackoutJourney.hpp
 ---
 

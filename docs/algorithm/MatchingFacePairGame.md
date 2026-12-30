@@ -1,5 +1,5 @@
 ---
-title: 表または裏の印が等しいカード二枚を交互に取り除く
+title: 二成分のいずれかが等しい整数対を削除するゲーム
 documentation_of: ../../daily/algorithm/MatchingFacePairGame.hpp
 ---
 

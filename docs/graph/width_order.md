@@ -1,5 +1,5 @@
 ---
-title: 幅制限付き木分解と消去順
+title: 木幅制限付き頂点消去順の探索
 documentation_of: ../../fast/graph/WidthOrder.hpp
 ---
 

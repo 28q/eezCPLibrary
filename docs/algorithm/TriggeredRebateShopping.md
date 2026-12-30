@@ -1,5 +1,5 @@
 ---
-title: 一定額を超すと還元される店で満足度を最大にする
+title: 選択費用の閾値超過時に定額控除するナップサック
 documentation_of: ../../daily/algorithm/TriggeredRebateShopping.hpp
 ---
 

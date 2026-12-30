@@ -1,5 +1,5 @@
 ---
-title: 氷上で停止位置まで滑り、目標に止まる
+title: 壁・盤端で停止する直進移動の最短格子路
 documentation_of: ../../daily/algorithm/IceStopRoute.hpp
 ---
 

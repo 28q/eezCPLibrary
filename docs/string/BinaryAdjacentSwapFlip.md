@@ -1,5 +1,5 @@
 ---
-title: 二進列を隣接交換と 1 点反転で一致させる最小費用
+title: 隣接交換と一点ビット反転による最小列変換費用
 documentation_of: ../../daily/string/BinaryAdjacentSwapFlip.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 反復記法・ワイルドカードと発話列の固定操作
+title: 反復表記・ワイルドカード共通列・パターン分割
 documentation_of: ../../daily/string/WordPrograms.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/WordPrograms.hpp
 
 <a id="text-nested-repeat-encoding"></a>
 
-## 反復ブロックで最短に符号化
+## 連結と同一ブロックの反復表記の最小符号長
 
 英小文字列に対し、文字の連結とブロック反復で最短の表記を求める。
 
@@ -17,9 +17,9 @@ documentation_of: ../../daily/string/WordPrograms.hpp
 
 <a id="text-copied-tape-index"></a>
 
-## テープ全体の反復後の文字
+## 末尾追加と全体複製後の展開文字列での位置照会
 
-文字を追記する命令とテープ全体を複製する命令に対し、展開後の指定位置の文字を求める。
+末尾への一文字追加と現在列全体の末尾への複製を繰り返す操作列が与えられる。展開せずに最終列の指定位置の文字を求める。
 
 - **API:** `copied_tape_byte(commands, k)`。英小文字は追記、2〜9は空でないテープをその倍数にする。位置は1始まりの uint64_t。
 - **根拠:** 長さが $k$ に達するまで記録し、反復を逆にたどるたび元のコピー内の位置に戻す。
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/WordPrograms.hpp
 
 <a id="text-shortest-common-glob"></a>
 
-## グロブ2個の最短共通展開
+## 2ワイルドカードパターンの最短共通文字列
 
 指定した文字集合と2個のワイルドカードパターンに対し、両方に一致する最短の文字列を求める。
 
@@ -37,9 +37,9 @@ documentation_of: ../../daily/string/WordPrograms.hpp
 
 <a id="text-interleaved-actor-word"></a>
 
-## 固定語を並行して発する最小人数
+## 固定パターンの反復列への分割の最小並列列数
 
-相異なる文字からなる語と発話ログに対し、各人がその語を繰り返してログを作る最少人数を求める。
+相異なる文字からなるパターンと入力文字列に対し、各部分列がパターンの反復になるよう全添字を分割する。必要部分列数の最小値と各添字の所属を求める。
 
 - **API:** `word_actor_schedule(stream,word)`。全員が単語境界で終了する。空語・重複文字の語は invalid_argument。
 - **根拠:** 文字は進行段階を一意に決める。開始時に休止中の人を優先すれば、必要人数は同時進行数の最大になる。
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/WordPrograms.hpp
 
 <a id="text-insert-for-universality"></a>
 
-## 全長k語を部分列として含める挿入
+## 全長 k の文字列を部分列として含む最小挿入数
 
 有限アルファベット上の列に対し、長さ k の全語を部分列として含むようにする最少挿入を求める。
 

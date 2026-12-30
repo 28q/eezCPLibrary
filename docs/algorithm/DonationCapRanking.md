@@ -1,5 +1,5 @@
 ---
-title: 自分の得点を渡して相手が上限を超えると除外される順位表で、最高順位を求める
+title: 得点の移送で閾値超過した相手を削除する最良順位
 documentation_of: ../../daily/algorithm/DonationCapRanking.hpp
 ---
 

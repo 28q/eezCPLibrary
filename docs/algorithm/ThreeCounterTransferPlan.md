@@ -1,5 +1,5 @@
 ---
-title: 指定された二種類の在庫間で一つずつ融通する
+title: 三変数で指定した二変数間を単位移送する非負性判定
 documentation_of: ../../daily/algorithm/ThreeCounterTransferPlan.hpp
 ---
 

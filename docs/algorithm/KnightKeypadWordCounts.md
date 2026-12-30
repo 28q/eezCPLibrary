@@ -1,5 +1,5 @@
 ---
-title: 電話テンキー上のナイト移動で作る桁列を始点・終点別に数える
+title: 固定テンキーグラフ上のナイト移動による桁列の数
 documentation_of: ../../daily/algorithm/KnightKeypadWordCounts.hpp
 ---
 

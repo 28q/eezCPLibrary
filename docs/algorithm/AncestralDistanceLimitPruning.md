@@ -1,5 +1,5 @@
 ---
-title: 祖先からの距離上限を破る頂点をなくす最少の葉撤去
+title: 任意祖先からの経路和上限を満たす最少の葉削除
 documentation_of: ../../daily/algorithm/AncestralDistanceLimitPruning.hpp
 ---
 

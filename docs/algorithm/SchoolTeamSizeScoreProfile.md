@@ -1,5 +1,5 @@
 ---
-title: 学校別の成績から、指定チーム人数ごとの有効得点を一括で求める
+title: 各群の上位要素からサイズ K の組を作る全 K の採用値総和
 documentation_of: ../../daily/algorithm/SchoolTeamSizeScoreProfile.hpp
 ---
 

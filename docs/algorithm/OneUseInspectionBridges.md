@@ -1,5 +1,5 @@
 ---
-title: 指定辺だけを各一度使う街路巡回の可否
+title: 指定辺を各一度、他辺を任意回通る歩道の構成
 documentation_of: ../../daily/algorithm/OneUseInspectionBridges.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 定時に埋め直す電球が十字近傍を消す盤の巨大時刻状態
+title: 周期的全補完と過去追加セルの十字近傍削除による二値盤の長時間更新
 documentation_of: ../../daily/algorithm/TimedBulbGarden.hpp
 ---
 

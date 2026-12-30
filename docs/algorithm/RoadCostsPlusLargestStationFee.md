@@ -1,5 +1,5 @@
 ---
-title: 道路費の総和と最大の一駅料金を合わせた最小費用
+title: 辺重み和＋最大頂点重みの全頂点対最小費用
 documentation_of: ../../daily/algorithm/RoadCostsPlusLargestStationFee.hpp
 ---
 

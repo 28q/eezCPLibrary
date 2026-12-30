@@ -1,5 +1,5 @@
 ---
-title: 順に指定されるプレートの多重集合を最少の積み降ろしで用意する
+title: 指定多重集合列を実現する最短スタック push/pop 列
 documentation_of: ../../daily/algorithm/ExercisePlateStackMoves.hpp
 ---
 

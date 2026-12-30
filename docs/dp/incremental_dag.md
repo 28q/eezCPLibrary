@@ -1,5 +1,5 @@
 ---
-title: 変更伝播型の動的 DAG DP
+title: 辺重み更新付き DAG DP（値変更の伝播）
 documentation_of: ../../fast/dp/IncrementalDAG.hpp
 ---
 

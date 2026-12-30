@@ -1,5 +1,5 @@
 ---
-title: 全行程予算内に含められる最高額の一本道路
+title: 総辺重み上限の始点終点間歩道に含められる最大辺重み
 documentation_of: ../../daily/algorithm/HighestSingleTollWithinTripBudget.hpp
 ---
 

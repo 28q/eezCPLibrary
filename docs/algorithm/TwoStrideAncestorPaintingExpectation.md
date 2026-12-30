@@ -1,5 +1,5 @@
 ---
-title: 二種類の祖先ジャンプで塗られる駅数の期待値
+title: 独立一様な始点から二種類の固定距離祖先ジャンプで訪問する頂点数の期待値
 documentation_of: ../../daily/algorithm/TwoStrideAncestorPaintingExpectation.hpp
 ---
 

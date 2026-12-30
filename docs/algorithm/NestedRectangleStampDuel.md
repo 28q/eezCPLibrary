@@ -1,5 +1,5 @@
 ---
-title: 二人が順に長方形を塗るとき残る重みの最適値
+title: 二長方形の塗りと消去による残存重み和の minimax
 documentation_of: ../../daily/algorithm/NestedRectangleStampDuel.hpp
 ---
 

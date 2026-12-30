@@ -2,7 +2,7 @@
   {
     "id": "alternating-tree-path-median-game",
     "family": "transport",
-    "title": "交互に進路を決める木道の中央値ゲーム",
+    "title": "根から葉への交互選択ゲームのパス中央値 minimax",
     "problem": "整数付き根付き木で、二人が交互に子への移動を選ぶ。葉に着いた時の道上の中央値を先手は最大化、後手は最小化するときの値を求める。",
     "result": "最適プレイ時の終端中央値。偶数個なら中央二値の平均を切り捨てる。",
     "path": "daily/algorithm/AlternatingTreePathMedianGame.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "all-pairs-preserving-road-removals",
     "family": "transport",
-    "title": "全駅対の最短距離を保った最大道路撤去",
+    "title": "全頂点対最短距離を保存する最大辺削除",
     "problem": "正の辺長を持つ無向道路網で、全ての駅対の距離を変えずに一斉撤去できる最大本数と道路番号を求める。",
     "result": "一斉に消せる最大個数の道路の番号（昇順）。",
     "path": "daily/algorithm/AllPairsPreservingRoadRemovals.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "induced-tree-region-count-profile",
     "family": "transport",
-    "title": "選択駅の連結区域数別に選び方を数える",
+    "title": "木の頂点部分集合の誘導連結成分数の分布",
     "problem": "木から任意の駅を選ぶ。選んだ駅が誘導する連結成分数ごとに駅集合の個数を求める。",
     "result": "添字 k に、ちょうど k 成分となる駅部分集合数を格納した列。",
     "path": "daily/algorithm/InducedTreeRegionCountProfile.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "station-beacon-remaining-reach",
     "family": "transport",
-    "title": "個別半径の一斉通知が届く駅と残り到達力",
+    "title": "各頂点の半径以内の到達可能性と最大残余距離",
     "problem": "無向道路網と駅ごとの発信半径に対し、いずれかの発信から到達できる駅、および各駅に到達した後に残る最大伝播距離を求める。",
     "result": "残余距離（未到達は -1）を駅順に返す。",
     "path": "daily/algorithm/StationBeaconRemainingReach.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "implicit-heap-tree-distance-shell",
     "family": "transport",
-    "title": "巨大な番号付き二分木の指定距離にある駅数",
+    "title": "暗黙完全二分木における指定距離の頂点数",
     "problem": "頂点番号 1 から N までで親が番号の半分の切り捨てである木を考える。X からちょうど K 辺離れた頂点数を、木を展開せず求める。",
     "result": "指定距離にちょうど存在する頂点数を返す。",
     "path": "daily/algorithm/ImplicitHeapTreeDistanceShell.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "monotone-level-road-score",
     "family": "transport",
-    "title": "標高を下げずに進む旅程の最大段階数",
+    "title": "頂点値非減少経路の異なる値の個数最大化",
     "problem": "無向道路の各駅に高さがある。出発地から目的地まで高さを一度も下げずに進める旅程で、訪れる異なる高さの数を最大化する。",
     "result": "最大の異なる高さ数。到達できなければ 0。",
     "path": "daily/algorithm/MonotoneLevelRoadScore.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "priced-clique-road-group-purchases",
     "family": "transport",
-    "title": "グループ内の道路を同じ単価で敷設する最小費用",
+    "title": "一様重みのクリーク集合の和グラフの最小全域木",
     "problem": "各グループ内の任意の二駅を固定単価で結べるとき、全駅を連結する最小敷設費と購入辺を、各グループの完全グラフを展開せず求める。",
     "result": "最小費用と購入する各辺・その提供元を返す。全駅を結べなければ `nullopt`。",
     "path": "daily/algorithm/PricedCliqueRoadGroupPurchases.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "signed-road-profit-trip-status",
     "family": "transport",
-    "title": "往復で符号が変わる精算道路の最大収益",
+    "title": "逆方向の重みが符号反転するグラフの最大歩道和と無限判定",
     "problem": "方向により金額の符号が反転する道路網で、辺を何度も使えるときの二駅間最大収益を、到達不能・有限値・上限なしに区別して求める。",
     "result": "駅対を到達不能・有限の収益・上限なしの三状態に分類する。",
     "path": "daily/algorithm/SignedRoadProfitTripStatus.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "deadline-chick-overtake-assists",
     "family": "transport",
-    "title": "制限時刻に指定匹数を到着させる最少追い越し補助",
+    "title": "一定速度の点列で期限内に K 点を到達させる最少隣接追越数",
     "problem": "一直線に並んだ一定速度の動物が、放っておくと前の遅い動物を追い越せない。期限内にゴールへ K 匹到着させるのに必要な最少の隣接追い越し補助回数を求める。",
     "result": "必要最小補助回数と目標匹数分の個体番号。期限に間に合わなければ `nullopt`。",
     "path": "daily/algorithm/DeadlineChickOvertakeAssists.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "divisible-load-tree-regions",
     "family": "transport",
-    "title": "各区域の荷重和が割り切れる木の最大分割",
+    "title": "成分重み総和が指定値の倍数となる木の最大分割数",
     "problem": "整数荷重の付いた木の道路を取り除き、各連結区域の荷重和が指定の正整数で割り切れるようにする。得られる最大区域数と切断辺を求める。",
     "result": "最大分割の切断辺一覧。不可能なら `nullopt`。",
     "path": "daily/algorithm/DivisibleLoadTreeRegions.hpp",

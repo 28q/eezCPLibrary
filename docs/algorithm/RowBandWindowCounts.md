@@ -1,5 +1,5 @@
 ---
-title: 各行に一本の黒帯がある巨大盤の窓内個数を一括で求める
+title: 各行を半開区間で表す巨大二値盤の矩形範囲和
 documentation_of: ../../daily/algorithm/RowBandWindowCounts.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一枚の窓を覆った後に外側に残る色数
+title: 固定サイズ長方形の外部にある異なる値の個数
 documentation_of: ../../daily/algorithm/WindowPaintExteriorColors.hpp
 ---
 

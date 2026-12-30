@@ -2,7 +2,7 @@
   {
     "id": "text-restore-a-literal-in-holes",
     "family": "text",
-    "title": "指定語を含む辞書順最小の穴埋め",
+    "title": "指定部分文字列を含む辞書順最小ワイルドカード補完",
     "problem": "小文字と疑問符の列、連続して含める目標語に対し、全穴を英小文字で埋めた辞書順最小解を求める。",
     "result": "完成語、または不可能",
     "path": "daily/string/ContestWordGameAndGrowth.hpp",
@@ -62,8 +62,8 @@
   {
     "id": "text-symbolwise-stretch-in-repetitions",
     "family": "text",
-    "title": "反復テープに埋め込める各文字の等倍率引伸ばし",
-    "problem": "基礎語と反復数、非空の目標語に対し、目標の各文字をそれぞれ $K$ 回ずつ連続させた語が反復テープの部分列となる最大の $K$ を求める。",
+    "title": "目標文字列の各文字を K 回複製した列が周期反復列の部分列となる最大 K",
+    "problem": "基礎文字列 S とその反復回数および目標文字列 T が与えられる。T の各文字を K 個ずつ複製した列が S の反復列の部分列となる最大 K を求める。",
     "result": "1文字当たりの最大反復数",
     "path": "daily/string/ContestWordGameAndGrowth.hpp",
     "anchor": "text-symbolwise-stretch-in-repetitions",
@@ -77,8 +77,8 @@
   {
     "id": "text-periodic-tape-repair-window",
     "family": "text",
-    "title": "反復テープで限られた印を直せる最長区間",
-    "problem": "基礎語と複製数、印文字、変更予算に対し、展開せずに、印文字が予算以下である最長の連続区間を求める。",
+    "title": "周期反復文字列における指定文字が K 個以下の最長区間",
+    "problem": "基礎文字列と複製数、指定文字、個数上限 K が与えられる。反復列を展開せず、指定文字の出現が K 個以下となる最長連続区間を求める。",
     "result": "同長なら開始位置が最小の半開区間",
     "path": "daily/string/ContestWordGameAndGrowth.hpp",
     "anchor": "text-periodic-tape-repair-window",
@@ -92,7 +92,7 @@
   {
     "id": "text-lexical-substitution-trajectory",
     "family": "text",
-    "title": "最短置換列の途中経過を辞書順最小にする",
+    "title": "最小一点置換回数の途中状態列の辞書順最小化",
     "problem": "等長2語に対し、1回に1文字を置換して目標へ移る最短手順のうち、各手後の語の列が辞書順最小のものを求める。",
     "result": "各手で目標文字に変える位置の列",
     "path": "daily/string/ContestWordGameAndGrowth.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "text-unrank-star-b-runs",
     "family": "text",
-    "title": "星をbの列に展開した相異なる語の順位復元",
+    "title": "各 * を指定上限の個数の b に置換する文字列の辞書順 K 番目",
     "problem": "aと星の列、星1個が出せるbの上限と順位に対し、相異なる完成語を辞書順に並べた指定順位の語を求める。",
     "result": "文字と長さのラン列、または順位外",
     "path": "daily/string/ContestWordGameAndGrowth.hpp",
@@ -137,7 +137,7 @@
   {
     "id": "text-erase-typing-triples-and-double-pairs",
     "family": "text",
-    "title": "三連字と二連続ペアを同時に除く最少削除",
+    "title": "aaa と aabb（a≠b）を含まない最小文字削除数",
     "problem": "文字列に対し、同じ文字3連続と、異なる文字での AABB をどちらも含まないように、最少の文字を削除する。",
     "result": "最長の有効な部分列",
     "path": "daily/string/ContestWordGameAndGrowth.hpp",

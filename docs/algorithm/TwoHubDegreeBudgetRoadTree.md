@@ -1,5 +1,5 @@
 ---
-title: 二駅の次数予算を守る全域道路木
+title: 二指定頂点の次数上限付き全域木の構成
 documentation_of: ../../daily/algorithm/TwoHubDegreeBudgetRoadTree.hpp
 ---
 

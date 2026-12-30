@@ -1,5 +1,5 @@
 ---
-title: 対応するハンマーを拾いながら数直線の壁を越えてゴールへ向かう
+title: 対応する取得点の訪問を要する遮断点付き数直線最短路
 documentation_of: ../../daily/algorithm/OrderedHammersWallRoute.hpp
 ---
 

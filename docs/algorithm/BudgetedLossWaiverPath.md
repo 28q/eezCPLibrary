@@ -1,5 +1,5 @@
 ---
-title: 損失をいくつか無効化できる右下路の利益を最大化する
+title: 負重みを高々 K 個だけ 0 とみなす単調路最大和
 documentation_of: ../../daily/algorithm/BudgetedLossWaiverPath.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 逆転した隣接対だけを交換する列変換（最短手順・反証）
+title: 逆転隣接対の交換による列変換の可否・最小回数
 documentation_of: ../../daily/algorithm/InversionOnlyAdjacentSwaps.hpp
 ---
 

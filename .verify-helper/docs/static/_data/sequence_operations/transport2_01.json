@@ -2,7 +2,7 @@
   {
     "id": "first-departure-passenger",
     "family": "transport",
-    "title": "必ず最初の便に乗る旅客を指定時刻に観測する",
+    "title": "最早出発辺を逐次選択する時刻付き有向グラフ上の位置照会",
     "problem": "発着時刻つきの便が与えられる。旅客は駅に着くたびに乗車可能な最初の便を選ぶ。出発駅・開始時刻・観測時刻から、その時点の駅または乗車中の便を求める。",
     "result": "駅 ID または便 ID",
     "path": "daily/algorithm/FirstDeparturePassenger.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "reciprocal-delay-route",
     "family": "transport",
-    "title": "待つと通行時間が短くなる道路の最早到着",
+    "title": "辺移動時間 c+floor(d/(t+1)) の最早到着経路",
     "problem": "有向道を整数時刻 $t$ に発つと $c+\\lfloor d/(t+1)\\rfloor$ 時間かかる。各頂点で自由に待機できるとき、指定始点から各地点への最早到着時刻を求める。",
     "result": "各頂点の最早到着時刻",
     "path": "daily/algorithm/ReciprocalDelayRoute.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "forward-station-closures",
     "family": "transport",
-    "title": "前向き交通網で各駅を閉鎖したときの最少移動回数",
+    "title": "DAGの各頂点を独立に削除した始点終点間距離",
     "problem": "番号の増える方向のみに移動できる交通網が与えられる。各駅を1つずつ閉鎖した場合の、駅0から終点までの最少移動回数をすべて求める。",
     "result": "各閉鎖駅についての距離列",
     "path": "daily/algorithm/ForwardStationClosures.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "movable-hub-stops",
     "family": "transport",
-    "title": "接続先未定の路線を同じ駅に集めた各場合の最短距離",
+    "title": "未定端点を一頂点にまとめて追加したグラフの全候補最短距離",
     "problem": "無向交通網と、片方の駅だけが決まっている路線のリストが与えられる。未定端点をすべて同じ候補駅に置いたとき、始点から終点への最少移動回数を全候補駅について求める。",
     "result": "接続先ごとの最短距離列",
     "path": "daily/algorithm/MovableHubStops.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "temporary-tree-shortcut-walk",
     "family": "transport",
-    "title": "木に1本だけ臨時道路を加えてちょうど指定歩数で移る",
+    "title": "木にクエリごとに一辺を追加した K 歩の到達判定",
     "problem": "無向木に各問い合わせだけで有効な辺 $(x,y)$ を1本加える。指定の始点から終点までちょうど $K$ 回の移動が可能か判定する。",
     "result": "ちょうど K 歩の到達可否",
     "path": "daily/algorithm/TemporaryTreeShortcutWalk.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "fuel-counted-city-walks",
     "family": "transport",
-    "title": "燃料内で都市間を往来する経路の個数",
+    "title": "一次元全結合グラフの距離和予算内の歩道数",
     "problem": "数直線上の相異なる都市間を任意に移動でき、1回ごとに座標差の絶対値だけ燃料を使う。燃料予算内で始点から終点に到達して停止する経路列の個数を法 $m$ で求める。",
     "result": "経路数の剰余",
     "path": "daily/algorithm/FuelCountedCityWalks.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "degrading-tire-race",
     "family": "transport",
-    "title": "劣化タイヤの交換タイミングを決めてレース時間を最小化する",
+    "title": "連続処理時間が等比増加し固定費用でリセットできる最短処理時間",
     "problem": "新品での周回時間 $f$ と連続周回ごとの倍率 $r$ が異なるタイヤを何本でも使える。交換時間が一定のとき、規定の周回数を走り切る最短時間を求める。",
     "result": "規定周回の最少所要時間",
     "path": "daily/algorithm/DegradingTireRace.hpp",
@@ -114,7 +114,7 @@
   {
     "id": "calendar-ride-passes",
     "family": "transport",
-    "title": "利用日を覆う期間乗車券の最安購入計画",
+    "title": "指定整数点集合を区間で覆う最小費用",
     "problem": "利用日が昇順に並び、有効日数と価格の異なる期間券を何枚でも購入できる。全利用日を覆う料金の最小値と、購入日・券種を求める。",
     "result": "最安料金と購入列",
     "path": "daily/algorithm/CalendarRidePasses.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "repeating-robot-footprint",
     "family": "transport",
-    "title": "同じ操縦列を繰り返すロボットの全訪問範囲",
+    "title": "同一の平面移動・旋回命令列の無限反復軌跡の有界性・外接矩形",
     "problem": "ロボットが原点から北向きで出発し、前進・左折・右折の指令列を無限に反復する。訪問位置が有界か判定し、有界なら全訪問点の最小軸平行矩形を求める。",
     "result": "全訪問点の外接矩形または非有界",
     "path": "daily/algorithm/RepeatingRobotFootprint.hpp",

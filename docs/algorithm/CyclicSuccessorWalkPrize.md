@@ -1,5 +1,5 @@
 ---
-title: 順列の後続へ進む駒の歩数制限付き最大得点
+title: 順列の後続遷移の指定歩数以内での最大累積重み
 documentation_of: ../../daily/algorithm/CyclicSuccessorWalkPrize.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 最大の山を定数ずつ削ったときの消滅順
+title: 最大要素の定量減算による削除順
 documentation_of: ../../daily/algorithm/LargestPileStrikeOrder.hpp
 ---
 

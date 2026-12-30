@@ -1,5 +1,5 @@
 ---
-title: 長方形の穴を避けて右下に到達する確率
+title: 長方形禁止領域付きの右下ランダムウォーク到達確率
 documentation_of: ../../daily/algorithm/RectangularHoleSurvival.hpp
 ---
 

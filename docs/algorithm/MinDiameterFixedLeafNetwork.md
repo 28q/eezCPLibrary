@@ -1,5 +1,5 @@
 ---
-title: 葉の駅数を指定して直径が最小の木状網をつくる
+title: N 頂点 K 葉の木の最小直径構成
 documentation_of: ../../daily/algorithm/MinDiameterFixedLeafNetwork.hpp
 ---
 

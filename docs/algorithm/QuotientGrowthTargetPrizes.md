@@ -1,5 +1,5 @@
 ---
-title: 自分の商を足す点更新で指定値の獲得報酬を最大化する
+title: v←v+floor(v/x) の回数制約下で目標値に達する点の最大重み和
 documentation_of: ../../daily/algorithm/QuotientGrowthTargetPrizes.hpp
 ---
 

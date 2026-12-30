@@ -41,7 +41,7 @@
   {
     "id": "sparse-trap-monotone-paths",
     "family": "grid",
-    "title": "大きな盤で列挙された少数の罠を踏まない右下経路数",
+    "title": "疎な禁止セル付き巨大格子の右下単調路数",
     "problem": "縦横が大きく罠の座標だけが少数与えられる盤で、左上から右下へ右・下移動を行う。どの罠にも着地しない経路の個数を法10^9+7で求める。",
     "result": "盤を展開せずに得られる経路数の剰余。",
     "path": "daily/algorithm/SparseTrapMonotonePaths.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "independent-robot-vacancies",
     "family": "grid",
-    "title": "各セルから独立に歩くロボットが残す空きセルの期待数",
+    "title": "全セルを出発点とする独立ランダムウォーク後の空セル数の期待値",
     "problem": "長方形盤の全セルに1台ずつロボットを置く。各刻、各ロボットが上下左右の合法な隣接セルから等確率・独立に1つを選ぶ。K刻後に無人となるセルの期待個数を求める。",
     "result": "空きセル数の期待値と、各セルが空く確率。",
     "path": "daily/algorithm/IndependentRobotVacancies.hpp",

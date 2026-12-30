@@ -1,5 +1,5 @@
 ---
-title: 木の経路列の赤と青の通過回数差を指定値にする
+title: 木の指定経路列の辺通過頻度の符号付き総和の数え上げ
 documentation_of: ../../daily/algorithm/SignedTreeItinerary.hpp
 ---
 

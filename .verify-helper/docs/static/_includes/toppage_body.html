@@ -1,26 +1,18 @@
 <script id="sequence-operation-catalog" type="application/json">{% include sequence_operation_records.json %}</script>
+{% assign verification_directories = "verify,verification,tests,benchmarks" | split: "," %}
 <div class="dashboard-layout">
   <aside class="filter-panel panel" aria-label="一覧の絞り込み">
     <button type="button" id="filter-toggle" aria-controls="filter-options" aria-expanded="false">絞り込み</button>
     <div id="filter-options" class="filter-panel-scroll" tabindex="0" role="region" aria-label="カテゴリと絞り込み">
       <div class="filter-panel-header">
-        <p class="dashboard-eyebrow">Filters</p>
-        <button class="filter-reset" id="filter-reset" type="button">Reset</button>
+        <p class="dashboard-eyebrow">絞り込み</p>
+        <button class="filter-reset" id="filter-reset" type="button">解除</button>
       </div>
 
       <div class="filter-group">
-        <h2 class="filter-title">Type</h2>
+        <h2 class="filter-title">検証状況</h2>
         <div class="filter-options">
-          <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="all" aria-pressed="true">All</button>
-          <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="library" aria-pressed="false">Libraries</button>
-          <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="verification" aria-pressed="false">Tests</button>
-        </div>
-      </div>
-
-      <div class="filter-group">
-        <h2 class="filter-title">Status</h2>
-        <div class="filter-options">
-          <button class="filter-button" type="button" data-filter-group="status" data-filter-value="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter-group="status" data-filter-value="all" aria-pressed="true">すべて</button>
           {% assign status_order = "verified,partial,failed,stale,unverified,untested" | split: "," %}
           {% for key in status_order %}
           {% assign status = site.data.verification_labels[key] %}
@@ -43,16 +35,15 @@
     <section class="result-section panel" data-result-section="library">
       <header class="result-section-header">
         <div>
-          <p class="dashboard-eyebrow">Reusable code</p>
-          <h2>Library Files</h2>
+          <h2>ライブラリ</h2>
         </div>
-        <span class="section-count"><strong data-visible-count="library">0</strong> files</span>
+        <span class="section-count"><strong data-visible-count="library">0</strong> 件</span>
       </header>
 
       <div class="library-grid">
         {% for category in page.data.libraryCategories %}
           {% assign directory = category.name | split: "/" | first %}
-          {% if directory == "verification" %}{% continue %}{% endif %}
+          {% if verification_directories contains directory %}{% continue %}{% endif %}
           {% for item in category.pages %}
             {% assign guide = site.data.problems[item.path] | default: site.data.fps_search[item.path] %}
             {% assign key = site.data.verify_status[item.path] %}
@@ -72,6 +63,7 @@
               data-guide-given="{{ guide.given | join: ' ' | escape }}"
               data-guide-find="{{ guide.find | join: ' ' | escape }}"
               data-guide-constraints="{{ guide.constraints | join: ' ' | escape }}"
+              {% if guide.examples %}data-guide-examples="{{ guide.examples | jsonify | escape }}"{% endif %}
               {% endif %}
               data-status="{{ status.key }}"
               data-category="{{ category.name | downcase | escape }}"
@@ -100,24 +92,39 @@
       </div>
     </section>
 
+    <section class="result-section panel" data-result-section="problem" id="problem-results" data-base-url="{{ '/' | relative_url }}" hidden>
+      <header class="result-section-header">
+        <div>
+          <h2>問題</h2>
+          <a class="problem-catalog-link" href="{{ '/sequence-operations/' | relative_url }}">列操作カタログを開く</a>
+        </div>
+        <span class="section-count"><strong data-visible-count="problem">0</strong> 件</span>
+      </header>
+      <div class="library-grid" id="problem-grid"></div>
+      <div class="problem-pagination" id="problem-pagination" hidden>
+        <button type="button" class="filter-button" id="problem-more">さらに表示</button>
+        <span id="problem-page-count" role="status"></span>
+      </div>
+    </section>
+
     <section class="result-section panel" data-result-section="verification">
       <header class="result-section-header">
         <div>
-          <p class="dashboard-eyebrow">Verification</p>
-          <h2>Verification Files</h2>
+          <h2>検証・ベンチマーク</h2>
         </div>
-        <span class="section-count"><strong data-visible-count="verification">0</strong> files</span>
+        <span class="section-count"><strong data-visible-count="verification">0</strong> 件</span>
       </header>
 
       <div class="library-grid">
         {% comment %}
-        Standalone contest drivers in verification/ need not have a PROBLEM
-        directive: verification-helper then emits them under libraryCategories.
-        Keep their real paths, full-text records and Tests section membership.
+        Drivers without a PROBLEM directive, reference headers under tests/,
+        and benchmarks may be emitted under libraryCategories by the verifier.
+        Keep their real paths and full-text records, but don't list them as
+        reusable library implementations.
         {% endcomment %}
         {% for category in page.data.libraryCategories %}
           {% assign directory = category.name | split: "/" | first %}
-          {% if directory == "verification" %}
+          {% if verification_directories contains directory %}
             {% for item in category.pages %}{% include verification_card.html %}{% endfor %}
           {% endif %}
         {% endfor %}
@@ -129,7 +136,7 @@
 
     <section class="dashboard-empty panel" id="dashboard-empty" hidden>
       <span class="dashboard-empty-icon" aria-hidden="true">⌕</span>
-      <h2>一致するファイルがありません</h2>
+      <h2>一致する結果がありません</h2>
       <p>検索語または絞り込み条件を変更してください。</p>
       <button class="dashboard-empty-reset" id="clear-search-topic" type="button" hidden>分野の絞り込みを外す</button>
       <button class="dashboard-empty-reset" type="button" data-reset-filters>すべて表示</button>

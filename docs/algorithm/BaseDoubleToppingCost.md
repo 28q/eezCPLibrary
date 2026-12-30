@@ -1,5 +1,5 @@
 ---
-title: 一つのベースと各二口までのトッピングで目標価格に近づける
+title: 一列から一要素と他列から各 0〜2 個を選ぶ最近部分和
 documentation_of: ../../daily/algorithm/BaseDoubleToppingCost.hpp
 ---
 

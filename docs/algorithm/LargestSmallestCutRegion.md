@@ -1,5 +1,5 @@
 ---
-title: 指定本数の切断後の最小区域サイズを最大化
+title: K 辺削除後の最小木連結成分サイズ最大化
 documentation_of: ../../daily/algorithm/LargestSmallestCutRegion.hpp
 ---
 

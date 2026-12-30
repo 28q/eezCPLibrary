@@ -1,5 +1,5 @@
 ---
-title: 増加・減少・増加の三相を備えた連続区間和を最大化する
+title: 狭義増加・減少・増加の3区間を持つ区間和の最大化
 documentation_of: ../../daily/algorithm/ThreeSlopeRunMaximumSum.hpp
 ---
 

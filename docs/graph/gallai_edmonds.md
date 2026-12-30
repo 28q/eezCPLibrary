@@ -1,5 +1,5 @@
 ---
-title: 一般マッチングの 1 頂点変更と Gallai–Edmonds 分解
+title: 一般グラフの最大マッチング・1頂点追加/削除・Gallai–Edmonds 分解
 documentation_of: ../../fast/graph/GallaiEdmonds.hpp
 ---
 

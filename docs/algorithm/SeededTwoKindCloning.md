@@ -1,5 +1,5 @@
 ---
-title: 二つの複製規則で目標の元品数とコピー数を作れるか求める
+title: 二成分の整数加算規則による指定ベクトルの到達判定
 documentation_of: ../../daily/algorithm/SeededTwoKindCloning.hpp
 ---
 

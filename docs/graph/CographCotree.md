@@ -1,5 +1,5 @@
 ---
-title: カグラフの判定と和・結合の分解木
+title: コグラフの判定・非交和と結合の分解木（cotree）
 documentation_of: ../../fast/graph/CographCotree.hpp
 ---
 

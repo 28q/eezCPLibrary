@@ -2,8 +2,8 @@
   {
     "id": "parallel-neighbor-threshold-erasure",
     "family": "range",
-    "title": "両隣の値の合計が耐量を超える点を同時消去",
-    "problem": "各点に隣へ与える重みと自身の耐量がある。各ラウンド開始時、左右の現存する最近点の重み和が耐量を超えた点を同時に全て消す。消去順と最後の生存点を求める。",
+    "title": "左右の残存隣接要素の重み和が閾値を超える点の同時削除",
+    "problem": "各点に重みと閾値がある。各操作の直前に左右の現存する最近点の重み和が自身の閾値を超える点を一斉に削除する。削除順と最後の残存点を求める。",
     "result": "各ラウンドに消えた元添字の集合と生存した元添字。ラウンド内は順不同、空ラウンドは記録しない。",
     "path": "daily/algorithm/ParallelNeighborThresholdErasure.hpp",
     "aliases": [
@@ -15,8 +15,8 @@
   {
     "id": "mandatory-cooldown-workdays",
     "family": "range",
-    "title": "休み日数を守る全勤務予定に共通する勤務日",
-    "problem": "勤務可否が日別に与えられる。勤務後は少なくとも $C$ 日休み、合計ちょうど $K$ 日働く。どの有効な予定でも必ず働く日を全て求める。",
+    "title": "間隔下限付き K 点選択で必ず選ばれる位置",
+    "problem": "選択可能位置の二値列が与えられる。互いに隣接する選択位置の添字差を C+1 以上にしてちょうど K 点を選ぶ。全ての有効な選択集合に共通する点を求める。",
     "result": "必須日の昇順リスト、または予定なし。",
     "path": "daily/algorithm/MandatoryCooldownWorkdays.hpp",
     "aliases": [
@@ -28,8 +28,8 @@
   {
     "id": "uniform-stamp-blank-gaps",
     "family": "range",
-    "title": "障害に触れない共通幅スタンプで空白を埋める",
-    "problem": "列の一部は着色禁止、それ以外はすべて塗る。正の幅を一つ選んで、その同じ幅のスタンプだけを重なりを許して押すときの最少回数を求める。",
+    "title": "禁止点を避ける共通長区間による全許可点の最小被覆数",
+    "problem": "列の一部の位置は禁止点、それ以外を許可点とする。正の共通長を一つ決め、禁止点を含まない同じ長さの区間を重複可で選ぶ。全許可点を覆う最小区間数を求める。",
     "result": "選んだ共通幅と最少回数。全て禁止位置なら幅 0・0 回。",
     "path": "daily/algorithm/BlankGapStampWidth.hpp",
     "aliases": [
@@ -54,8 +54,8 @@
   {
     "id": "cycle-neighbor-feed-purchases",
     "family": "range",
-    "title": "円環で自己と次点に配る購入で全点を最安被覆",
-    "problem": "円環の位置 $i$ で購入すると自身と次の点を満たす。各購入費用が与えられたとき、全点を満たす最小費用と購入位置を求める。",
+    "title": "円環上の隣接2点被覆の最小費用",
+    "problem": "円環の位置 i ごとに区間 {i,i+1 mod N} の選択費用が与えられる。全点を覆う最小費用と選択区間を求める。",
     "result": "最小費用と昇順の購入位置。",
     "path": "daily/algorithm/CircularNeighborFeedCover.hpp",
     "aliases": [
@@ -80,8 +80,8 @@
   {
     "id": "repeating-threshold-packages",
     "family": "range",
-    "title": "円環を順に消費する定量箱詰めの第K箱",
-    "problem": "正の重さが円環上に並ぶ。位置 0 から順に取り、合計が指定量以上に初めて達したら一箱を終えて、次の位置から続ける。第 $K$ 箱を求める。",
+    "title": "円環を順に区切り区間和が初めて閾値以上になる第 K 区間",
+    "problem": "正整数列を円環上に並べる。位置0から順に、総和が初めて指定値以上になるまで要素を数え、次の位置から同じ操作を行う。第 K 区間の始点と要素数を求める。",
     "result": "最初の位置（0 始まり）と入った個数。第何箱かは 1 始まり。",
     "path": "daily/algorithm/RepeatingThresholdPackages.hpp",
     "aliases": [
@@ -93,7 +93,7 @@
   {
     "id": "rewarded-run-reset-sequence",
     "family": "range",
-    "title": "点ごとの採用得点と連続長のボーナスで総得点を最大化",
+    "title": "点の選択重みと連続選択長別の加算重みの総和最大化",
     "problem": "各時刻に採用またはリセットを一つ選ぶ。採用するとその時刻の得点と現在の連続採用長へのボーナスを得る。リセットは無得点で連続長を 0 にする。最大得点を求める。",
     "result": "最大総得点。ボーナスは各連長に達するたびに発生する。",
     "path": "daily/algorithm/RewardedRunResetSequence.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "ramped-additions-mex-timeline",
     "family": "range",
-    "title": "位置別の等差加算を一斉に繰り返した各回のMEX",
+    "title": "第 i 項に i を加える反復更新後の MEX",
     "problem": "第 $i$ 成分（1 始まり）に毎回 $i$ を足す全列一斉更新を $M$ 回行う。各更新直後に列に含まれない最小の非負整数を求める。",
     "result": "第 1 回から第 $M$ 回までの MEX の列。",
     "path": "daily/algorithm/RampedAdditionMexTimeline.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "compressed-acceleration-peak",
     "family": "range",
-    "title": "等加速度の区間列から二重累積和の最高位置を計算",
+    "title": "区間ごとに一定増分の二重累積和の最大値",
     "problem": "初速と初期位置を 0 とし、各ステップで「速度に加速度を足し、その新速度を位置に足す」。区間ごとに一定加速度と反復数が与えられたとき、1 ステップ目以降の最高位置を求める。",
     "result": "最高位置とそれを最初に取るステップ番号。空または全て長さ 0 なら `nullopt`。",
     "path": "daily/algorithm/CompressedAccelerationPeak.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bundle-ratio-contiguous-offers",
     "family": "range",
-    "title": "各点の倍数・約数条件に共通解がある最少区間へ分ける",
+    "title": "b[i]|x かつ x|a[i]b[i] を満たす共通 x ごとの最小区間分割",
     "problem": "正整数の組 $(a_i,b_i)$ の列を最少個数の連続区間に分ける。各区間では共通の正整数 $x$ を選び、その区間の全ての組に対して $b_i\\mid x$ かつ $x\\mid a_i b_i$ を満たすこと。",
     "result": "最少区間分割の各右端と、区間ごとの実現可能な共通倍数。",
     "path": "daily/algorithm/BundleRatioOfferBlocks.hpp",

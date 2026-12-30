@@ -1,5 +1,5 @@
 ---
-title: ハフニアンと全2頂点削除
+title: ハフニアン・任意の2頂点削除後の完全マッチング重み積和
 documentation_of: ../../fast/linear-algebra/HafnianMinors.hpp
 ---
 

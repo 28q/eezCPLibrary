@@ -1,5 +1,5 @@
 ---
-title: 残りの振り直しを失う代わりに出目を確定できるゲームの最適期待得点を求める
+title: 回数制限付き一様分布の最適停止期待値
 documentation_of: ../../daily/algorithm/FiniteRerollStoppingValue.hpp
 ---
 

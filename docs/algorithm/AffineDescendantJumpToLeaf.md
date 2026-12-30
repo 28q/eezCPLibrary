@@ -1,5 +1,5 @@
 ---
-title: 任意の子孫へ有料で乗り継ぎ葉へ到達する最小費用
+title: 子孫への移動費用が二頂点係数の積となる葉への最小費用
 documentation_of: ../../daily/algorithm/AffineDescendantJumpToLeaf.hpp
 ---
 

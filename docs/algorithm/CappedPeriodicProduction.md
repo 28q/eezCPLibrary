@@ -1,5 +1,5 @@
 ---
-title: 生産周期と台数上限から目標在庫の完成時刻を求める
+title: 複数周期列と使用可能数上限で目標個数に到達する最早時刻
 documentation_of: ../../daily/algorithm/CappedPeriodicProduction.hpp
 ---
 

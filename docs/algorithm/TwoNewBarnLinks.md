@@ -1,5 +1,5 @@
 ---
-title: 番号差二乗の道路を二本まで新設して二つの農場を結ぶ
+title: 頂点番号の差の二乗費用で高々2辺追加する最小連結費用
 documentation_of: ../../daily/algorithm/TwoNewBarnLinks.hpp
 ---
 

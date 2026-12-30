@@ -1,5 +1,5 @@
 ---
-title: modint998
+title: 固定 modint（mod 998244353・Montgomery 表現）
 documentation_of: ../../fast/math/modint998.hpp
 ---
 

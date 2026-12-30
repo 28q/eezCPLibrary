@@ -1,5 +1,5 @@
 ---
-title: 行列ベクトル積からの証明付き行列式
+title: 行列ベクトル積によるブラックボックス行列式（検証付き）
 documentation_of: ../../fast/linear-algebra/BlackBoxDeterminant.hpp
 ---
 

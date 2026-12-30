@@ -1,5 +1,5 @@
 ---
-title: 順繰りに指名されるサーバーが満員なら依頼を破棄する
+title: 巡回順で最初の空きサーバーへの時刻付き割当
 documentation_of: ../../daily/algorithm/CyclicPreferredServer.hpp
 ---
 

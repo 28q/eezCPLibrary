@@ -1,9 +1,9 @@
 ---
-title: 二群から一本ずつ混ぜた濃度を順位で選ぶ
+title: 二群から一組ずつ選ぶ比 (a+c)/(a+b+c+d) の K 番目
 documentation_of: ../../daily/algorithm/RankedMixtureConcentration.hpp
 ---
 
-各容器に溶質量と溶媒量が入った二群がある。各群から一容器ずつ選び全量を混ぜた濃度のうち、大きい順で $K$ 番目を求める。
+正の総量 a+b を持つ対 (a,b) の二集合が与えられる。各集合から1対を選び、(a+c)/(a+b+c+d) の大きい順で K 番目を求める。
 
 ## API
 

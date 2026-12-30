@@ -1,5 +1,5 @@
 ---
-title: 整数くじの番号を二つ選び、既販番号に厳密距離で勝つ抽選結果を最大化する
+title: 二点追加で既存点より厳密に近い整数点の個数を最大化
 documentation_of: ../../daily/algorithm/TwoClosestRafflePicks.hpp
 ---
 

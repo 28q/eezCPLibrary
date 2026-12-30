@@ -1,5 +1,5 @@
 ---
-title: 各室二品までで部屋の重さを平均に近づける
+title: 各組サイズ 2 以下の分割で組和と平均の絶対差総和を最小化
 documentation_of: ../../daily/algorithm/BalancedTwoSlotChambers.hpp
 ---
 

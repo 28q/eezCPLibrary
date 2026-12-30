@@ -1,5 +1,5 @@
 ---
-title: 良い駒だけが出口へ届くよう空き床を塞ぐ
+title: 一方の頂点集合だけを出口へ連結できる障害セル配置
 documentation_of: ../../daily/algorithm/SelectiveExitBarriers.hpp
 ---
 

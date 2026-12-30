@@ -15,7 +15,7 @@
   {
     "id": "exact-right-edge-maze",
     "family": "grid",
-    "title": "右端の上下をちょうどKマスの枝なし経路で結ぶ",
+    "title": "右上と右下を結ぶ K 頂点の格子単純路の構成",
     "problem": "長方形の右上と右下を端点として、ちょうど K マスを一度ずつ通る四近傍路を構成する。経路上の連続マス間だけを開けば、枝のない迷路になる。",
     "result": "経路座標、または nullopt。",
     "path": "daily/algorithm/ExactRightEdgeMaze.hpp",
@@ -68,7 +68,7 @@
   {
     "id": "prescribed-line-minorities",
     "family": "grid",
-    "title": "全行・全列で少数色の個数を指定する",
+    "title": "全行・全列で min(0 の個数,1 の個数) を指定した二値行列構成",
     "problem": "二値長方形の各行で少ない方の色を A 個、各列で少ない方の色を B 個とする盤を一つ求める。各線でどちらの色が少ないかは固定しない。",
     "result": "成立する盤、または nullopt。",
     "path": "daily/algorithm/PrescribedLineMinorities.hpp",
@@ -94,7 +94,7 @@
   {
     "id": "downward-cascade-selection",
     "family": "grid",
-    "title": "横と下に連鎖して消える盤で残る符号和を最大化する",
+    "title": "左・右・下方向の到達閉包の削除による残存重み和最大化",
     "problem": "正負の印と壁がある盤で、一点を選ぶとそこから壁を通らず左・右・下だけで行ける全マスが壁になる。繰り返した後に残る正負の印の合計の最大値を求める。",
     "result": "最大値と残すマスの配置。",
     "path": "daily/algorithm/DownwardCascadeSelection.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "plus-silhouette-cover",
     "family": "grid",
-    "title": "腕のある十字の和集合として印の集合を再現する",
+    "title": "二値セル集合を十字形の和集合で表す構成",
     "problem": "二値盤に対して上下左右の腕が同じ正の長さの十字を何枚でも重ね、1のセル集合をちょうど再現できるかを求める。可能なら配置を返す。",
     "result": "十字の中心と腕長の一覧、または nullopt。最小枚数ではない。",
     "path": "daily/algorithm/PlusSilhouetteCover.hpp",
@@ -121,7 +121,7 @@
   {
     "id": "dihedral-star-clusters",
     "family": "grid",
-    "title": "回転・反転・平行移動で一致する星団を同じ種類に分類する",
+    "title": "四連結成分の二面体群作用・平行移動による形状分類",
     "problem": "二値の星図から8近傍でつながる星団を取り出す。同じ形を回転・鏡映・平行移動した星団に同じ種類番号を割り当てた盤を求める。",
     "result": "背景0、種類番号1以上の盤。番号は各種類の最初の星の走査順。",
     "path": "daily/algorithm/DihedralStarClusters.hpp",

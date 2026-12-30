@@ -1,5 +1,5 @@
 ---
-title: 敵対する加算を受けながら降順上限で品を取り除く
+title: 降順の閾値以下の削除と敵対的な点加算の最大反復回数
 documentation_of: ../../daily/algorithm/AdversarialCountdownRemovals.hpp
 ---
 

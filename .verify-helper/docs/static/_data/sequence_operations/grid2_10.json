@@ -2,7 +2,7 @@
   {
     "id": "face-turn-cube",
     "family": "grid",
-    "title": "色付き立方体の指示された面だけを順に回転する",
+    "title": "3 次元立方体の各面の指定回転列の反映",
     "problem": "完成状態の3×3×3立方体と既知の面回転列を与える。各手をその面の外から見た向きに適用した後の6面の色を求める。",
     "result": "6面各9個の色。解き方や回転列を推定する機能はない。",
     "path": "daily/algorithm/FaceTurnCube.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "colored-stack-board",
     "family": "grid",
-    "title": "色床上で駒の上の山を運び初めて4段になる手番を求める",
+    "title": "セル属性に応じたスタック移動・反転の高さ閾値到達時刻",
     "problem": "異なる開始セルの駒を番号順に動かす。駒とその上の山を白ならそのまま、赤なら上下反転して移す。移動先が青または盤外なら、その駒の向きを反転して一度だけ再試行する。",
     "result": "制限ターン内に4段に達した最初のターンと駒番号。",
     "path": "daily/algorithm/ColoredStackBoard.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "parity-split-fireballs",
     "family": "grid",
-    "title": "トーラス上で同着した粒を方向の偶奇に応じて4分裂させる",
+    "title": "トーラス上の点集合の合流・重み配分・方向偶奇別分裂",
     "problem": "質量・速度・8方向を持つ粒を正方形トーラス上で同時移動する。同着した2粒以上を合体後、方向の偶奇がそろうかで定まる4方向に同一質量・速度で分裂させ、指定回数後の配置を求める。",
     "result": "残った粒の位置・質量・速度・方向。",
     "path": "daily/algorithm/ParitySplitFireballs.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "lamp-facing-coverage",
     "family": "grid",
-    "title": "最大8灯の直線照明の向きを選び暗いセルを最小にする",
+    "title": "方向選択付き最大8始点の障害物付き可視領域最大化",
     "problem": "8×8以下の壁付き盤に、単方向・対向・直角・三方向・四方向の直線ランプを最大8個置く。各ランプを90度単位で回転し、どの光も当たらない空きセルを最小にする。",
     "result": "最少の暗いセル数と、それを達成する各ランプの回転数。",
     "path": "daily/algorithm/LampFacingCoverage.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "spiral-marble-cascades",
     "family": "grid",
-    "title": "渦巻き状の玉列を一方向に抜き連鎖消去・群変換する",
+    "title": "螺旋順の一次元列の削除・同値連続区間消去・ランレングス置換",
     "problem": "奇数辺の正方形の中心から左・下・右・上を巻く順でセルに玉が並ぶ。中心から指定方向の指定距離までを消し、寄せた後4個以上の同色群を同時消去し、安定した列を「群長、色」の対に変換する。",
     "result": "連鎖で消えた玉の色別個数と最終配置。",
     "path": "daily/algorithm/SpiralMarbleCascades.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "component-score-die",
     "family": "grid",
-    "title": "ダイスの底面と着地点を比較して向きを決め同値領域の得点を積む",
+    "title": "立方体回転と格子の同値連結成分サイズによる累積得点",
     "problem": "正の整数盤の左上から東向きにダイスを転がす。はみ出すなら反転して進み、着地点の値と同じ4連結領域の大きさ×その値を加算する。底面値の大小で次の進行方向を決める。",
     "result": "指定歩数の累積得点・最終座標・次の向き。",
     "path": "daily/algorithm/ComponentScoreDie.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "monopole-magnet-components",
     "family": "grid",
-    "title": "磁石を通せる行列の黒区間条件を判定して必要個数を求める",
+    "title": "各行列の黒セル連続区間制約の判定と四連結成分数",
     "problem": "黒白盤に対し、各行各列の黒セルが空または連続区間を成し、さらに空行が存在することと空列が存在することが同値かを判定する。条件を満たすとき黒の4連結成分数を求める。",
     "result": "不適格なら空。適格なら黒成分数（磁石の最少個数）。",
     "path": "daily/algorithm/MonopoleMagnetComponents.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "three-barrier-flood",
     "family": "grid",
-    "title": "3個の壁で格子の水の広がりを遮り残る空地を最大化する",
+    "title": "三頂点削除で多始点から未到達となる格子セル数最大化",
     "problem": "8×8以下の盤に壁・空地・水源を与える。空地をちょうど3個壁に変えた後、水が辺を共有する全空地へ広がる。濡れずに残る空地数を最大化する。",
     "result": "最大の乾燥空地数と、それを達成する3個の壁。",
     "path": "daily/algorithm/ThreeBarrierFlood.hpp",

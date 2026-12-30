@@ -2,7 +2,7 @@
   {
     "id": "priority-color-flood",
     "family": "grid",
-    "title": "同時に広がる複数の色を到着時刻と同着優先順で塗り分ける",
+    "title": "到達時刻・同着優先順位による多始点ラベル伝播",
     "problem": "各初期色セルから四方へ一歩ずつ同時に塗り広げる。最初に到達した色で確定し、同じ時刻なら大きい色番号が勝つ。全セルの確定色とその時刻を求める。",
     "result": "色と到着時刻の二行列。色源が無い場合は時刻−1。",
     "path": "daily/algorithm/PriorityColorFlood.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "max-coordinate-steps",
     "family": "grid",
-    "title": "大きい方の座標を片側に足して指定点へ移る最短手順を求める",
+    "title": "一方の座標へ現在二座標の最大値を加算する最短経路",
     "problem": "非負座標(x,y)に対し、現在のmax(x,y)を一方の座標だけに加える。既知の始点・終点が与えられたとき、最小手数の経路を求める。",
     "result": "始終点を含む経路、到達不能ならnullopt。",
     "path": "daily/algorithm/MaxCoordinateSteps.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "recursive-quadrant-ranks",
     "family": "grid",
-    "title": "四分割の大小順で一意に決まる盤の順位と逆座標を直接求める",
+    "title": "再帰四分割順序での格子座標と順位の相互変換",
     "problem": "辺長2のD乗の正方形を繰り返し四分し、右上・右下・左下・左上の順に連続した小さい順位を割り当てる。盤全体を作らず一点の順位・順位からの座標を返す。",
     "result": "双方向の順位変換と、必要なら呼び出し側での行列生成。",
     "path": "daily/algorithm/RecursiveQuadrantRanks.hpp",

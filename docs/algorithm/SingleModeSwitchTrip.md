@@ -1,5 +1,5 @@
 ---
-title: 途中で一度だけ車から列車へ乗り換える最少料金
+title: 二種類の辺費用体系を途中で一度変更する最短路
 documentation_of: ../../daily/algorithm/SingleModeSwitchTrip.hpp
 ---
 

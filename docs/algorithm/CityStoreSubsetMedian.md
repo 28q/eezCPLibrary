@@ -1,5 +1,5 @@
 ---
-title: 残す店舗を選び全住宅から最寄り店までの距離和を最小化する
+title: K 点選択による最近傍マンハッタン距離総和最小化
 documentation_of: ../../daily/algorithm/CityStoreSubsetMedian.hpp
 ---
 

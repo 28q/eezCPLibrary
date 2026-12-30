@@ -1,5 +1,5 @@
 ---
-title: 二段の迷路の開閉後に対角の端点がつながるか
+title: 2×W の二値格子のセル反転と対角端点間連結性
 documentation_of: ../../daily/algorithm/TwoRowToggleCorridor.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 強さ順に一対一で全員勝つ二チームの選び方を数える
+title: 選んだ二つの K 部分列をソートして成分ごとに厳密比較する選択数
 documentation_of: ../../daily/algorithm/RankedTeamBuildingCount.hpp
 ---
 

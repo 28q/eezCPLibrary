@@ -1,5 +1,5 @@
 ---
-title: 競合する固定拠点より近くなるよう新拠点を置いて獲得量を最大化する
+title: 数直線上で既存点より近い K 点追加による最大重み被覆
 documentation_of: ../../daily/algorithm/ContestedPasturePlacement.hpp
 ---
 

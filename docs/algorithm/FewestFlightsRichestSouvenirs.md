@@ -1,5 +1,5 @@
 ---
-title: 最少搭乗の中で土産価値最大の全都市間旅程
+title: 最短辺数の中で頂点重み和が最大の全頂点対経路
 documentation_of: ../../daily/algorithm/FewestFlightsRichestSouvenirs.hpp
 ---
 

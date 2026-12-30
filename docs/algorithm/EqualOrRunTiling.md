@@ -1,5 +1,5 @@
 ---
-title: 同値の二・三要素または三連番で列を敷き詰める
+title: 同値2・3項または公差1の3項への連続分割の可否
 documentation_of: ../../daily/algorithm/EqualOrRunTiling.hpp
 ---
 

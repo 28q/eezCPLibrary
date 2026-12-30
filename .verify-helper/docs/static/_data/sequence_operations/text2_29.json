@@ -17,8 +17,8 @@
   {
     "id": "text-single-bit-raise-adjacent-pair-reset-plan",
     "family": "text",
-    "title": "0の単点昇格と隣接11の同時消去で目標二進列を作る",
-    "problem": "等長の二進列に対し、0を1にする操作と隣接11を00にする操作によって一方を他方へ変換する最短手順を求める。",
+    "title": "0→1 の一点置換と隣接11→00 による二値列変換",
+    "problem": "等長の二値列に対し、0→1 の一点置換と隣接11→00 の置換操作によって一方を他方に変換する最短手順を求める。",
     "result": "実行可能な最短操作列、または不可能",
     "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
     "anchor": "text-single-bit-raise-adjacent-pair-reset-plan",
@@ -77,7 +77,7 @@
   {
     "id": "text-least-subsequence-retaining-each-letter-at-least-once",
     "family": "text",
-    "title": "最後の1個を消せないときの辞書順最小の残り語を求める",
+    "title": "各文字を少なくとも1個残す削除による辞書順最小列",
     "problem": "英小文字列で、現在2個以上ある文字の好きな1個を消せる。0回以上の削除で得られる辞書順最小の語を求める。",
     "result": "必要なら同じ文字を複数回残す最小語",
     "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
@@ -111,7 +111,7 @@
   {
     "id": "text-count-binary-words-glued-from-odd-monochrome-runs",
     "family": "text",
-    "title": "奇数長の単色片から異色境界で合成できる語数を求める",
+    "title": "奇数長同値区間の境界を異値にした連結による二値列数",
     "problem": "奇数長の単色語を出発点とし、端の文字が異なる2語だけを連結できる。長さ $N$ の異なる完成二進語の個数を求める。",
     "result": "指定法における完成語数",
     "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
@@ -126,7 +126,7 @@
   {
     "id": "text-priority-close-equal-letter-merges",
     "family": "text",
-    "title": "更新後の距離に従い優先順で近い同字を合流させる",
+    "title": "現在の添字差が K 以下の同字対の右要素の辞書順選択削除",
     "problem": "文字列で現在位置の距離が $K$ 以下の同字対を選び、右側を消す。左端が最小、次に右端が最小の対を毎回使った後の語を求める。",
     "result": "最終語と各合流の元添字対",
     "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",

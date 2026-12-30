@@ -1,5 +1,5 @@
 ---
-title: 店頭価格の更新後に距離込みの最安料金と店舗を答える
+title: 点更新付き min_i(p[i]+|i−j|) と最小化位置
 documentation_of: ../../daily/algorithm/LineDeliveryPriceUpdates.hpp
 ---
 

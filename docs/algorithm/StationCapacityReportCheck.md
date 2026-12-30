@@ -1,5 +1,5 @@
 ---
-title: 乗降人数と乗り残しの駅別記録から、最初に矛盾する駅を求める
+title: 容量上限付き増減・待機記録の初回矛盾検出
 documentation_of: ../../daily/algorithm/StationCapacityReportCheck.hpp
 ---
 

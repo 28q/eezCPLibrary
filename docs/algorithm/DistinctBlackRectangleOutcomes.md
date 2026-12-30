@@ -1,5 +1,5 @@
 ---
-title: 一回の黒長方形塗りでできる異なる盤面数を数える
+title: 長方形を1で上書きして得る異なる二値行列数
 documentation_of: ../../daily/algorithm/DistinctBlackRectangleOutcomes.hpp
 ---
 

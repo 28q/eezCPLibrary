@@ -1,5 +1,5 @@
 ---
-title: 補給地点の間を何度でも満充電しながら移動する最小電池容量
+title: 補給点間の距離上限の最小値（補給点対ボトルネック距離）
 documentation_of: ../../daily/algorithm/RechargingStationCapacity.hpp
 ---
 

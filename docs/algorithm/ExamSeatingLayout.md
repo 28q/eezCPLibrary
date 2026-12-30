@@ -1,5 +1,5 @@
 ---
-title: 横・斜めに隣接しない座席配置を最大化する
+title: 横・斜め隣接を禁止する格子最大重み独立集合
 documentation_of: ../../daily/algorithm/ExamSeatingLayout.hpp
 ---
 

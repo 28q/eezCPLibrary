@@ -1,5 +1,5 @@
 ---
-title: 全駅対の最短距離を保った最大道路撤去
+title: 全頂点対最短距離を保存する最大辺削除
 documentation_of: ../../daily/algorithm/AllPairsPreservingRoadRemovals.hpp
 ---
 

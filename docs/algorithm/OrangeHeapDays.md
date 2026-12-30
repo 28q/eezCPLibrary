@@ -1,5 +1,5 @@
 ---
-title: 1 個食べるか、割り切れれば半分・3 分の 2 を食べる
+title: 1 減算または整除可能な 2・3 での除算による最少全零化回数
 documentation_of: ../../daily/algorithm/OrangeHeapDays.hpp
 ---
 

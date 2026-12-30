@@ -28,7 +28,7 @@
   {
     "id": "growing-fish-hunt",
     "family": "grid",
-    "title": "最寄りの小魚を食べながら成長する捕食者の経路",
+    "title": "現在値より小さい最寄りセルの削除と段階的な閾値増加",
     "problem": "魚の大きさが記された盤面で、初期サイズ2の捕食者は自分より大きな魚を通れず、小さな魚だけを食べる。最短距離、上の行、左の列の順に次の獲物を選び、現在サイズと同数食べるたびに成長する。停止までの移動時間と捕食順を求める。",
     "result": "総移動時間、成長後の大きさ、捕食順。",
     "path": "daily/algorithm/GrowingFishHunt.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "forced-opening-times-walk",
     "family": "grid",
-    "title": "足踏みできない格子で解禁時刻を満たす最短到着",
+    "title": "セルの通過可否開始時刻付き格子の待機不可最短路",
     "problem": "各セルに初めて進入可能な時刻がある盤面で、左上から毎秒必ず四近傍の一つへ移る。元のセルで待機できないとき、右下へ着く最少時刻を求める。",
     "result": "最少到着時刻、または到達不能。",
     "path": "daily/algorithm/ForcedOpeningTimesWalk.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "max-clearance-grid-route",
     "family": "grid",
-    "title": "危険地点までの距離の最小値を最大化した経路",
+    "title": "指定点集合からの最小距離を最大化する格子経路",
     "problem": "危険地点をマークした長方形で、左上から右下まで歩く。経路上から最寄り危険地点までのマンハッタン距離の最小値を最大にし、それを満たす最短の経路を一つ求める。",
     "result": "最大の安全距離と、その条件で最短の経路。",
     "path": "daily/algorithm/MaxClearanceGridRoute.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "mixed-apartment-lights",
     "family": "grid",
-    "title": "点灯列を一人部屋と二人部屋に分けるときの入居数の幅",
+    "title": "二値列を単独セルと K 個の隣接ペアに分ける非零組数の最小・最大",
     "problem": "各行の窓の点灯状況が与えられる。横隣接2セルをまとめた部屋を行ごとにちょうど K 個、残りを単独の部屋にする。点灯セルを一つでも含む部屋の最少数と最多数を求める。",
     "result": "可能な入居部屋数の最小値・最大値。",
     "path": "daily/algorithm/MixedApartmentLights.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "column-major-star-packing",
     "family": "grid",
-    "title": "セル反転ごとに星を列優先の先頭へ詰める最少交換数",
+    "title": "二値セル反転クエリと列優先接頭辞への最少任意交換回数",
     "problem": "星と空きからなる長方形と、1セルの星の有無を反転する指示列が与えられる。各反転直後の盤について、星を列優先で先頭から詰めるのに必要な任意2セル交換の最少回数を求める。交換は計算上だけ行い、次の指示には持ち越さない。",
     "result": "各反転に対する最少交換回数。",
     "path": "daily/algorithm/ColumnMajorStarPacking.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "reflecting-lake-harvest",
     "family": "grid",
-    "title": "列ごとに最上の魚を釣り、反射移動後は最大魚だけ残す",
+    "title": "反射付き点の移動・衝突時の最大値残存・列別先頭削除",
     "problem": "釣り人が左から右へ一列ずつ進み、その列の最上段の魚を1匹釣る。各魚は指定速度で壁で反射しながら移動し、同じセルで出会うと最大魚のみが残る。釣った魚の大きさの和を求める。",
     "result": "全列の処理で釣った魚の総サイズ。",
     "path": "daily/algorithm/ReflectingLakeHarvest.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 同じ絵柄だけを重ねる紙折りを復元する
+title: 対応セルが一致する部分行列の反射折り重ねによる変換
 documentation_of: ../../daily/algorithm/MatchingPaperFoldPlan.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 商集合上の Dirichlet 積と除算
+title: 商集合上の Dirichlet 畳み込み・除算と累積和
 documentation_of: ../../fast/math/QuotientAlgebra.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 交換ラウンド・両隣コピー・重み付き整列
+title: 同時隣接交換・隣接コピー・重み付き整列
 documentation_of: ../../daily/algorithm/PermutationRoundAndWeightedTransforms.hpp
 ---
 
@@ -28,7 +28,7 @@ int main() {
 
 <a id="permutation-target-reachable-by-bilateral-neighbor-copy"></a>
 
-## 両側の隣接コピーで置換から重複目標へ到達
+## 隣接要素の相互コピーだけで順列から目標整数列への到達判定
 
 置換Pと同長の整数列Aが与えられる。隣接する2要素のどちらかを他方へ上書きする操作を繰り返し、PをAにできるか判定する。
 
@@ -68,7 +68,7 @@ int main() {
 
 <a id="queue-front-reinsert-by-backward-comparisons-sort"></a>
 
-## 先頭末尾移送後の逆向き比較交換での整列回数
+## 先頭要素を末尾に移して逆向き隣接交換する整列回数
 
 整数列の先頭を末尾へ移し、その要素が直前の値以下である限り左へ隣接交換する操作を反復する。全体が非減少となるまでの最少回数を求める。
 

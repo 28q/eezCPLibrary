@@ -1,5 +1,5 @@
 ---
-title: 各点の許容区間と辺ごとの段差から高さ列を構成する
+title: 各要素の区間制約と隣接絶対差上限を満たす列の構成
 documentation_of: ../../daily/algorithm/BandedFenceConstruction.hpp
 ---
 

@@ -82,7 +82,7 @@
   {
     "id": "escalating-prefix-partition",
     "family": "range",
-    "title": "区間番号と累積値が単価に入る分割の最小費用を求める",
+    "title": "区間番号と累積総和に比例する重み付き分割費用の最小化",
     "problem": "二つの非負列と係数 $k$ を与える。第 j 区間が半開区間 [l,r) のとき、費用は（r までの値の累計＋kj）×区間内の重み和。全体を非空区間に分ける最少費用を求める。",
     "result": "cost と、選んだ全区間の半開終端 ends。区間番号は1始まり。",
     "path": "daily/algorithm/EscalatingPrefixPartition.hpp",

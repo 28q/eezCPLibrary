@@ -1,5 +1,5 @@
 ---
-title: 区間sort費用・反射・算術整列の最適化
+title: 区間ソート費用・片側反射・整数加減算による整列
 documentation_of: ../../daily/algorithm/PermutationValueSortingObjectives.hpp
 ---
 
@@ -29,7 +29,7 @@ int main() {
 
 <a id="minimum-positive-reflection-sorted-tail"></a>
 
-## 端側反射で正の昇順へし末尾最小
+## 軸の片側を 2A[i]−A[j] に置換して正の非減少列にする最小末尾値
 
 正整数列 A で任意の軸位置iを選び、その厳密な左側か右側全要素を $2A_i-A_j$ へ反射できる。全要素正かつ非減少な列にしたときの末尾値の最小を求める。
 
@@ -39,7 +39,7 @@ int main() {
 
 <a id="maximum-permutation-dot-product-minus-largest-term"></a>
 
-## 最大項を差し引く順列内積最大
+## ΣiP[i]−max(iP[i]) を最大化する順列
 
 長さNの置換P（数式は1始まり）について $\sum_i iP_i-\max_i iP_i$ を最大にする置換を求める。
 
@@ -49,7 +49,7 @@ int main() {
 
 <a id="sort-by-rightward-three-index-difference-assignment"></a>
 
-## 右二値差の左位置代入整列
+## x<y<z に対する A[x]←A[y]−A[z] による整列構成
 
 整数列 A に対し x<y<z を選び、A[x] を A[y]−A[z] にできる。高々N手で非減少整列する操作列を求める。
 

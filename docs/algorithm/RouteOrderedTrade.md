@@ -1,5 +1,5 @@
 ---
-title: 前向き街道で移動前後に一度ずつ取引するときの最大差益
+title: DAG上の到達可能頂点対の重み差最大化
 documentation_of: ../../daily/algorithm/RouteOrderedTrade.hpp
 ---
 

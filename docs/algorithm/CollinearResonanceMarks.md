@@ -1,5 +1,5 @@
 ---
-title: 同じ記号の二点を一間隔だけ外挿した共鳴位置を求める
+title: 同値ラベルの点対から等差外挿した格子点集合
 documentation_of: ../../daily/algorithm/CollinearResonanceMarks.hpp
 ---
 

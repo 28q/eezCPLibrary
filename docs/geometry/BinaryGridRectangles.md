@@ -1,5 +1,5 @@
 ---
-title: すべて真の長方形の個数と最大面積
+title: 二値格子の全要素 1 の長方形の個数・最大面積
 documentation_of: ../../daily/geometry/BinaryGridRectangles.hpp
 ---
 

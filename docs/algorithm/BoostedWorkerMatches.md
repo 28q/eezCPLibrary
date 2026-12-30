@@ -1,5 +1,5 @@
 ---
-title: 補助券付きの作業者に割り当てられる件数を最大化する
+title: P 要素まで能力値を加算できる二部閾値マッチング
 documentation_of: ../../daily/algorithm/BoostedWorkerMatches.hpp
 ---
 

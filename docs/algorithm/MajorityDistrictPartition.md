@@ -1,5 +1,5 @@
 ---
-title: 長さ制限下で指定側が優勢でない区間を最少化する
+title: 長さ K 以下の連続分割で区間和が非正の区間数を最小化
 documentation_of: ../../daily/algorithm/MajorityDistrictPartition.hpp
 ---
 

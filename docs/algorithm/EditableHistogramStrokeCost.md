@@ -1,5 +1,5 @@
 ---
-title: 高さ変更を K 列まで許してヒストグラムの横塗り回数を最小化する
+title: 高々 K 項変更後のヒストグラム水平連結成分数の最小化
 documentation_of: ../../daily/algorithm/EditableHistogramStrokeCost.hpp
 ---
 

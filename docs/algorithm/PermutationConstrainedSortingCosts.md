@@ -1,5 +1,5 @@
 ---
-title: マーカー制約・値区分・接頭辞接尾辞ソート費用
+title: 隣接マーカー付き再挿入・二群の値分離・区間ソート費用
 documentation_of: ../../daily/algorithm/PermutationConstrainedSortingCosts.hpp
 ---
 
@@ -19,7 +19,7 @@ int main() {
 
 <a id="minimum-relocations-with-inserted-marker-budgets"></a>
 
-## 挿入マーカーに隣接する項だけ移動して整列
+## 指定マーカーの隣接要素のみを再挿入する最小整列回数
 
 置換 P に対し、K個までの固定マーカーを任意位置に挿入できる。マーカーに隣接した値のみを任意位置へ再挿入し、最後はマーカーを捨てて整列する。全K=1,…,Nについて最小移動数を求める。
 
@@ -29,7 +29,7 @@ int main() {
 
 <a id="weighted-two-group-permutation-separation"></a>
 
-## 切断後の振り分け変更費用を最小にする値区分
+## 接頭辞・接尾辞の二群を値で分離する最小移動費用
 
 置換 P を非空の接頭辞・接尾辞の2群に分けた後、各項を指定費用で他方へ移せる。最終的に左群の全値が右群の全値より小さい状態へする最小費用を求める（最終一方空も可）。
 

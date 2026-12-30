@@ -1,5 +1,5 @@
 ---
-title: 自駅以外を目的地とした最大旅行費を全駅から求める
+title: 根付き木の各頂点に対する距離＋他頂点値の最大値
 documentation_of: ../../daily/algorithm/LargestOtherTownTripExpense.hpp
 ---
 

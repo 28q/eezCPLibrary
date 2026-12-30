@@ -1,5 +1,5 @@
 ---
-title: 歩幅が一定の平面移動で指定の整数座標に立つ最少歩数
+title: 一定のユークリッド長の自由方向移動による最少歩数
 documentation_of: ../../daily/algorithm/FixedRadiusPlanarSteps.hpp
 ---
 

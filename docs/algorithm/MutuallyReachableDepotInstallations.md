@@ -1,5 +1,5 @@
 ---
-title: 相互到達できる駅を覆う最小費用の拠点配置と場合の数
+title: 各強連結成分から一頂点選ぶ最少費用と最適選択数
 documentation_of: ../../daily/algorithm/MutuallyReachableDepotInstallations.hpp
 ---
 

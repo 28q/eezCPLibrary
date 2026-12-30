@@ -1,5 +1,5 @@
 ---
-title: 全都市往復便に共通する会期の最小運賃
+title: 全頂点から同一頂点への往復時刻付き辺の共通滞在期間最小費用
 documentation_of: ../../daily/algorithm/MeetingHubFlightWindow.hpp
 ---
 

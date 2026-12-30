@@ -1,5 +1,5 @@
 ---
-title: 分割回数を制限して最大の山を小さくする
+title: 分割回数を制限した最大要素の最小化
 documentation_of: ../../daily/algorithm/BagSplitCap.hpp
 ---
 

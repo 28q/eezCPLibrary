@@ -1,5 +1,5 @@
 ---
-title: 同期信号の下で2番目に早く到着する
+title: 周期的な全頂点の出発可否制約付き第二最早到着時刻
 documentation_of: ../../daily/algorithm/SignalSecondArrival.hpp
 ---
 

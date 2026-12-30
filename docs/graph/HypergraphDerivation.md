@@ -1,5 +1,5 @@
 ---
-title: 複数の前提を持つ規則の最小導出費用 (HypergraphDerivation)
+title: 有向超辺の前提集合をすべて満たす最小導出費用
 documentation_of: ../../daily/graph/HypergraphDerivation.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/HypergraphDerivation.hpp
 
 ## 問題例
 
-素材を全て用意して製品を作る。素材調達や作り方には選択肢があり、規則の依存関係に閉路があっても、有限の手順で作れる製品とその最小費用を求める。前提を並行処理した場合の完了時刻も扱う。
+複数の前提頂点すべてが得られた場合に終点を導出できる重み付き規則から、有限導出の最小費用と並行実行時の完了時刻を求める。
 
 ## API
 

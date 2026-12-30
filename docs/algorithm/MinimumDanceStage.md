@@ -1,5 +1,5 @@
 ---
-title: 順番固定の演目を締切内に終える最少舞台枠
+title: 順序固定タスクを締切までに処理する最小並列数
 documentation_of: ../../daily/algorithm/MinimumDanceStage.hpp
 ---
 

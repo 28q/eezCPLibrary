@@ -1,5 +1,5 @@
 ---
-title: ちょうど指定行数を担当者に配り、誤り総数が上限内となる配分数を求める
+title: 重み付き非負整数配分で個数総和と重み和上限を満たす解数
 documentation_of: ../../daily/algorithm/BugBudgetLineAllocation.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 得点範囲を守って隣接駅を開設する有効な順序数
+title: 接頭辞重み和が許容区間内となる連結頂点追加順の数
 documentation_of: ../../daily/algorithm/ScoreWindowConnectedRoadOpenings.hpp
 ---
 

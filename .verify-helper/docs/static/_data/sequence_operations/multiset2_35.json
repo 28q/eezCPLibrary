@@ -15,7 +15,7 @@
   {
     "id": "bag-three-quota-reward-assignment",
     "family": "multiset",
-    "title": "三つの所属枠をちょうど満たし、個人別の報酬合計を最大化する",
+    "title": "三グループの指定サイズを満たす割当利得最大化",
     "problem": "各人には三種類の所属に応じて別々の報酬がある。一人を一所属に割り当て、三つの定員を過不足なく満たす。",
     "result": "達成可能な最大報酬を返す",
     "path": "daily/algorithm/ThreeQuotaRewardAssignment.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-exhaustive-wish-distribution",
     "family": "multiset",
-    "title": "在庫を一個も余らせず、希望ぴったりの受取人数を最大化する",
+    "title": "非負整数の指定総和配分で目標値との一致数を最大化",
     "problem": "非負の個別希望数と在庫がある。各人に任意の非負整数を配り、全在庫を配り切る。",
     "result": "希望をちょうど満たせた最大人数と、元の人数順での配分を返す",
     "path": "daily/algorithm/ExhaustiveWishDistribution.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-modular-pair-sum-bottleneck",
     "family": "multiset",
-    "title": "全要素を二人組に分け、組和の剰余の最大値を最小化する",
+    "title": "ペア分割における組和の剰余の最大値最小化",
     "problem": "法 $M$ と $[0,M)$ にある偶数個の値を、要素を余らせずペアにする。",
     "result": "各ペアの和を $M$ で割った余りの最大値を最小化し、元の添字の組も返す",
     "path": "daily/algorithm/ModularPairSumBottleneck.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-tricolor-min-span-allocations",
     "family": "multiset",
-    "title": "三色一個ずつ配る割当の最小の総幅と、その達成数を求める",
+    "title": "三色の位置列の一対一割当で組内位置幅の総和最小化と達成数",
     "problem": "三色が同数ずつ並んでいる。区別する各人に三色一個ずつ配り、各人の最大位置と最小位置の差を足す。",
     "result": "幅の合計の最小値と、達成する割当数を指定法で返す",
     "path": "daily/algorithm/TricolorMinSpanAllocations.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-twin-division-author-kits",
     "family": "multiset",
-    "title": "作者ごとの三難度在庫から、二部門セットを最大で何組作れるか求める",
+    "title": "ラベル別の三成分頻度から二種類の消費規則を同数実行する最大回数",
     "problem": "上位部門用に同一作者の難・中を一個ずつ、下位部門用に同一作者の中・易を一個ずつ消費する。二部門間の作者は異なってよい。",
     "result": "両部門が一つずつそろう開催回数の最大値を返す",
     "path": "daily/algorithm/TwinDivisionAuthorKits.hpp",

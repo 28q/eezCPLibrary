@@ -1,5 +1,5 @@
 ---
-title: 交差では直進し曲がり印でだけ折れる線路図の文字を読む
+title: 直進・曲がり角の経路上のラベル列の取得
 documentation_of: ../../daily/algorithm/TurningTubeLetterTrace.hpp
 ---
 

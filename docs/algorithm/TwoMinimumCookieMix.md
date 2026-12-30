@@ -1,5 +1,5 @@
 ---
-title: 最小 2 個を重み付きで混ぜ、全品を基準以上にする
+title: 最小二値を重み付き和に置換して全値を閾値以上にする最少回数
 documentation_of: ../../daily/algorithm/TwoMinimumCookieMix.hpp
 ---
 

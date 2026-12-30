@@ -1,5 +1,5 @@
 ---
-title: 二駒の距離を制限した指定駅往復巡回
+title: 二点間距離を常に D 以下に制限した木の指定点訪問の最少総移動
 documentation_of: ../../daily/algorithm/LeashedPairRequiredTreeTour.hpp
 ---
 

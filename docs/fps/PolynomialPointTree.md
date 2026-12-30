@@ -1,5 +1,5 @@
 ---
-title: 積木による多点評価・補間
+title: 多項式の積木（Product Tree）による多点評価・補間
 documentation_of: ../../daily/fps/PolynomialPointTree.hpp
 ---
 

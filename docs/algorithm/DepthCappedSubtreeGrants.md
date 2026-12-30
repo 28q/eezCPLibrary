@@ -1,5 +1,5 @@
 ---
-title: 指定された下り段数までの子孫に一括支給
+title: 頂点の深さ上限付き部分木加算
 documentation_of: ../../daily/algorithm/DepthCappedSubtreeGrants.hpp
 ---
 

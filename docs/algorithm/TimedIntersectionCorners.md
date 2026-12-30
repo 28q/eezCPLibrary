@@ -1,5 +1,5 @@
 ---
-title: 各交差点の四隅を歩道と時差信号で結ぶ最短到着時刻
+title: 周期時間制約付き辺と固定費用辺の格子最短到着時刻
 documentation_of: ../../daily/algorithm/TimedIntersectionCorners.hpp
 ---
 

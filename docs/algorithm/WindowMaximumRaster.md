@@ -1,5 +1,5 @@
 ---
-title: 全ての固定寸法の窓に対する最大値盤と総和
+title: 固定サイズ矩形の二次元スライド最大値
 documentation_of: ../../daily/algorithm/WindowMaximumRaster.hpp
 ---
 

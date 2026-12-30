@@ -1,5 +1,5 @@
 ---
-title: 連続二点をともに捨てずに残す列の平均・中央値を最大化する
+title: 任意の隣接対から一方以上を選ぶ部分列の最大平均・中央値
 documentation_of: ../../daily/algorithm/NoConsecutiveSkipStatistics.hpp
 ---
 

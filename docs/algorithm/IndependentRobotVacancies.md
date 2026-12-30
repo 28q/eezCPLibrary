@@ -1,5 +1,5 @@
 ---
-title: 各セルから独立に歩くロボットが残す空きセルの期待数
+title: 全セルを出発点とする独立ランダムウォーク後の空セル数の期待値
 documentation_of: ../../daily/algorithm/IndependentRobotVacancies.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: テトロミノの直下落とし一手を逆算する
+title: テトロミノ落下・完成行削除による二値盤変換の逆算
 documentation_of: ../../daily/algorithm/TetrominoHardDrop.hpp
 ---
 

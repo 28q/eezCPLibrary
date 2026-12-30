@@ -1,5 +1,5 @@
 ---
-title: 人数と最低技能の積が基準を満たすチームを作る
+title: グループサイズと最小値の積が閾値以上となるグループ数最大化
 documentation_of: ../../daily/algorithm/MinimumSkillTeamPacking.hpp
 ---
 

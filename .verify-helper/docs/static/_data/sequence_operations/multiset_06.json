@@ -2,7 +2,7 @@
   {
     "id": "bag-earliest-stock-completion",
     "family": "multiset",
-    "title": "生産周期と台数上限から目標在庫の完成時刻を求める",
+    "title": "複数周期列と使用可能数上限で目標個数に到達する最早時刻",
     "problem": "機械 $i$ は時刻 $p_i,2p_i,\\ldots$ に 1 個ずつ生産し、合計 $c_i$ 個で停止する。",
     "result": "総在庫が $T$ に達する最初の時刻を求める",
     "path": "daily/algorithm/CappedPeriodicProduction.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-minimum-orange-heap-days",
     "family": "multiset",
-    "title": "1 個食べるか、割り切れれば半分・3 分の 2 を食べる",
+    "title": "1 減算または整除可能な 2・3 での除算による最少全零化回数",
     "problem": "1 手で 1 山を選び、1 個食べる、偶数個なら半分を食べる、または 3 の倍数なら 3 分の 2 を食べる。",
     "result": "全山を空にする最小手数を求める",
     "path": "daily/algorithm/OrangeHeapDays.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-whole-sum-build-moves",
     "family": "multiset",
-    "title": "すべて 1 の山から一山を全体和で置き換える",
+    "title": "全要素 1 から一要素を総和で置換する配列構築",
     "problem": "目標と同数の山がすべて 1 から始まる。1 手で一山を、その手の直前の全体和に置き換える。",
     "result": "目標多重集合に到達できるなら最少手数を返す",
     "path": "daily/algorithm/ReplaceByWholeBagSum.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-complete-pile-stabilization",
     "family": "multiset",
-    "title": "N 個を払い他の各山に 1 個配る操作の安定化",
+    "title": "一要素から N 減算し他の全要素へ 1 加算する安定化",
     "problem": "山が $N$ 個ある。$N$ 個以上ある山を一つ選び $N$ 個を取り、他の $N-1$ 山へ 1 個ずつ配る。",
     "result": "全山が $N$ 未満になるまでの手数と最終各山を求める",
     "path": "daily/algorithm/UniformPileFiring.hpp",
@@ -68,7 +68,7 @@
   {
     "id": "bag-paired-gift-equalization",
     "family": "multiset",
-    "title": "同一の箱で 2 種の品を一緒に減らして全箱をそろえる",
+    "title": "各対の二成分の共通減算と全対の一致",
     "problem": "各箱に品 A・品 B がある。一手は 1 箱だけで A を 1 減らす、B を 1 減らす、または両方を 1 減らす。",
     "result": "全箱の A 個数と B 個数をそれぞれ等しくする最少手数を求める",
     "path": "daily/algorithm/PairedGiftEqualization.hpp",
@@ -95,7 +95,7 @@
   {
     "id": "bag-maximum-openable-can-value",
     "family": "multiset",
-    "title": "缶切りも持込枠を使うとき缶の価値を最大にする",
+    "title": "補助要素も選択数に含める解除制約付き最大価値選択",
     "problem": "そのまま食べる缶、缶切りが必要な缶、最大 $c_i$ 缶を開ける缶切りがある。持込枠 $K$ は缶切りにも 1 枠かかる。",
     "result": "食べられる缶の価値の最大和を求める",
     "path": "daily/algorithm/CanOpenerSelection.hpp",
@@ -109,7 +109,7 @@
   {
     "id": "bag-maximum-wildcard-quota-sum",
     "family": "multiset",
-    "title": "無色の品をどちらにしてもよい 2 色の定数個選択",
+    "title": "任意ラベルとして扱える要素付きの二種類指定個数選択",
     "problem": "赤を $R$ 個、緑を $G$ 個きっちり選ぶ。無色の各品はどちらか一色として使える。",
     "result": "達成不能なら空、可能なら選ぶ価値の総和の最大値を返す",
     "path": "daily/algorithm/WildcardTwoQuotas.hpp",
@@ -124,7 +124,7 @@
   {
     "id": "bag-minimum-trained-product-cap",
     "family": "multiset",
-    "title": "減算訓練と倍率の割り当てで最大積を下げる",
+    "title": "単位減算予算と倍率の割当で最大の積を最小化",
     "problem": "値 $a_i$ と倍率 $f_j$ の 2 袋を一対一に割り当てる。先に $K$ 手まで値を単位減算でき、負にはできない。",
     "result": "割り当て後の最大積を最小化する",
     "path": "daily/algorithm/TrainingMultiplierBottleneck.hpp",
@@ -166,7 +166,7 @@
   {
     "id": "bag-equal-palette-half-selections",
     "family": "multiset",
-    "title": "半分ずつに分けて両袋の種類数を等しくする方法数",
+    "title": "等サイズ分割で両集合の異なる値の個数が一致する分割数",
     "problem": "色別の個数が与えられる。個体を区別して半数を左袋、残りを右袋に入れ、両袋の種類数を等しくする。",
     "result": "選び方の数を与えた法で返す",
     "path": "daily/algorithm/BalancedColorHalfSubsets.hpp",

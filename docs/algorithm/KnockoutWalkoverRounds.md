@@ -1,5 +1,5 @@
 ---
-title: 開始前の棄権者を指定し、トーナメントの各回戦に発生する不戦勝数を求める
+title: 葉の除外指定付き完全二分木トーナメントの層別不戦勝数
 documentation_of: ../../daily/algorithm/KnockoutWalkoverRounds.hpp
 ---
 

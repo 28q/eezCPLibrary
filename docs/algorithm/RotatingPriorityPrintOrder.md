@@ -1,5 +1,5 @@
 ---
-title: 高優先度が残る間は先頭を末尾に回す印刷キューの完了順を求める
+title: 先頭移動・最大優先度削除を繰り返すキューの削除順
 documentation_of: ../../daily/algorithm/RotatingPriorityPrintOrder.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 各品物の重量を整数区間から選んで目標重量を満たす
+title: 選んだ各項の重みを区間内で調整する厳密総重量ナップサック
 documentation_of: ../../daily/algorithm/IntervalWeightExactKnapsack.hpp
 ---
 

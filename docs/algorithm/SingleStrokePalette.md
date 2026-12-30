@@ -1,5 +1,5 @@
 ---
-title: 各色一筆だけで区間を塗り分ける
+title: 各正の値を高々1回使う区間一括代入による列構成
 documentation_of: ../../daily/algorithm/SingleStrokePalette.hpp
 ---
 

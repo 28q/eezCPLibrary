@@ -1,5 +1,5 @@
 ---
-title: 行・列内の重複を最少の塗り替えでなくす
+title: 各行・各列に重複値を含まない行列への最少変更
 documentation_of: ../../daily/algorithm/CostumeConflictRecolor.hpp
 ---
 

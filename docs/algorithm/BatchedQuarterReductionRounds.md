@@ -1,5 +1,5 @@
 ---
-title: 整数区間を同時二項の四分の一切り捨てでゼロにする
+title: 異なる2項を floor(x/4) に置換して全項0にする最小回数
 documentation_of: ../../daily/algorithm/BatchedQuarterReductionRounds.hpp
 ---
 

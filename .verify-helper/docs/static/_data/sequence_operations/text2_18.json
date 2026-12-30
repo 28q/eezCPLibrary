@@ -2,7 +2,7 @@
   {
     "id": "text-second-permuted-block-concatenation",
     "family": "text",
-    "title": "全語を一度ずつつないだ表記の2番目を求める",
+    "title": "全入力文字列を一度ずつ連結した結果の辞書順第2位",
     "problem": "語の列に対し、全添字順列による連結結果を辞書順に重複込みで並べたときの2番目を求める。",
     "result": "2番目の結果語、順列が2通り未満なら不可能",
     "path": "daily/string/WordCollectionsAndParenthesisPlans.hpp",
@@ -17,7 +17,7 @@
   {
     "id": "text-rank-concatenations-of-reusable-blocks",
     "family": "text",
-    "title": "辞書から重複可で決めた個数をつなぐ語の順位を指定する",
+    "title": "辞書から重複可で指定個数を連結した文字列の順位照会",
     "problem": "辞書と選択回数、正の順位に対し、復元抽出で選んだ語をつないでできる全表記の中から辞書順で指定順位のものを求める。",
     "result": "位置を区別する選択列を重複込みで並べた語",
     "path": "daily/string/WordCollectionsAndParenthesisPlans.hpp",
@@ -93,8 +93,8 @@
   {
     "id": "text-binary-prefix-cover-subset-updates",
     "family": "text",
-    "title": "登録語の部分集合が全ての二進路を覆う選び方を数える",
-    "problem": "二文字アルファベットの語を逐次登録したとき、全ての無限語が少なくとも一つの選択済み語を接頭辞にもつような登録項目の部分集合数を求める。",
+    "title": "全二値無限列を被覆する接頭辞辞書の部分集合数",
+    "problem": "二値文字列を辞書に順次挿入する。各時点で、すべての二値無限列が選んだ辞書語のいずれかを接頭辞として持つような辞書部分集合の個数を求める。",
     "result": "各挿入後の被覆部分集合数（指定法）",
     "path": "daily/string/WordCollectionsAndParenthesisPlans.hpp",
     "anchor": "text-binary-prefix-cover-subset-updates",
@@ -108,7 +108,7 @@
   {
     "id": "text-minimum-swaps-or-flips-to-dyck",
     "family": "text",
-    "title": "任意交換と単字反転に別料金を付けて括弧を修復する",
+    "title": "任意交換と一点反転による正則括弧列への最小変換費用",
     "problem": "括弧列と交換・反転の単価に対し、任意の二位置交換または開閉反転で正しい列にする最小費用を求める。",
     "result": "最小費用と交換・反転の手順、または不可能",
     "path": "daily/string/WordCollectionsAndParenthesisPlans.hpp",
@@ -138,7 +138,7 @@
   {
     "id": "text-query-balanced-subsequence-around-slash",
     "family": "text",
-    "title": "区間内で斜線を挟む等長の1列と2列の最長部分列を求める",
+    "title": "区間クエリの最長 1^k / 2^k 部分列",
     "problem": "1・2・斜線の語と区間に対し、1を同数の2と斜線の左右で選んで作る部分列の最長長を求める。",
     "result": "各半開区間の答え、斜線がないなら0",
     "path": "daily/string/WordCollectionsAndParenthesisPlans.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 折返し整備を伴う二車庫の最少始発編成数
+title: 二頂点間の時刻付き移動と再使用可能時刻付き最少初期資源数
 documentation_of: ../../daily/algorithm/TwoDepotTimetableStocks.hpp
 ---
 

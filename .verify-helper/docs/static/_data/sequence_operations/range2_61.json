@@ -41,7 +41,7 @@
   {
     "id": "capped-subset-target-profile",
     "family": "range",
-    "title": "値を切り詰める全上限について目標部分集合和を判定する",
+    "title": "全上限 x に対する min(A[i],x) の部分集合和判定",
     "problem": "非負整数列の各要素を $\\min(A_i,x)$ に置き換える。各 $x=1,\\ldots,N$ について部分集合和を $K$ にできるか判定する。",
     "result": "戻り列[x−1]が上限 x の真偽。K は非負、空集合も許す。",
     "path": "daily/algorithm/CappedSubsetTargetProfile.hpp",

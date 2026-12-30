@@ -1,5 +1,5 @@
 ---
-title: 全皿の一斉消費と一皿だけの分割を使って全てを最短時間で食べる
+title: 全正要素の同時減算と一要素の二分割による最小全零化回数
 documentation_of: ../../daily/algorithm/PancakeParallelEating.hpp
 ---
 

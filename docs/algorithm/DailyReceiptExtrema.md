@@ -1,5 +1,5 @@
 ---
-title: 追加された伝票と前日残高から最大・最小の二枚を精算し続ける
+title: 多重集合への一括挿入と最大・最小要素の同時削除による差の総和
 documentation_of: ../../daily/algorithm/DailyReceiptExtrema.hpp
 ---
 

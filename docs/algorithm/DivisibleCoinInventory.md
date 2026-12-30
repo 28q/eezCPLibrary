@@ -1,5 +1,5 @@
 ---
-title: 倍数列の有限在庫で最少枚数の支払いを作る
+title: 整除鎖の額面を持つ有限多重集合で指定和を作る最少選択数
 documentation_of: ../../daily/algorithm/DivisibleCoinInventory.hpp
 ---
 

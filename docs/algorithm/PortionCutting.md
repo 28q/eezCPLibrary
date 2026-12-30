@@ -1,5 +1,5 @@
 ---
-title: 同じ大きさの K 個の取り分を切る
+title: 分割可能な非負量から同サイズ K 個を取り出す最大サイズ
 documentation_of: ../../daily/algorithm/PortionCutting.hpp
 ---
 

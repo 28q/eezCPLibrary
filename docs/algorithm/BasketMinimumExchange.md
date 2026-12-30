@@ -1,5 +1,5 @@
 ---
-title: 2 つの袋を値の安い交換で同じにする
+title: 二多重集合間の要素交換による一致の最小費用
 documentation_of: ../../daily/algorithm/BasketMinimumExchange.hpp
 ---
 

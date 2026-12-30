@@ -1,5 +1,5 @@
 ---
-title: 交差する二本組だけを互いに離して残す
+title: 同じ組の二区間は交差し異なる組は交差しない最大組数
 documentation_of: ../../daily/algorithm/IsolatedIntersectingIntervalPairs.hpp
 ---
 

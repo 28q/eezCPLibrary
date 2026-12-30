@@ -1,5 +1,5 @@
 ---
-title: 大きい山から順に注文量を1ずつ増やして取り、停止時の両山を求める
+title: 二変数の大きい方から i を引く反復（i は 1 ずつ増加）
 documentation_of: ../../daily/algorithm/IncreasingTwoPileOrders.hpp
 ---
 

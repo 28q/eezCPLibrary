@@ -1,5 +1,5 @@
 ---
-title: 読書順に走るトロッコが最初に衝突するマスと時刻を求める
+title: 順序付き格子上の複数点移動の初回衝突時刻と座標
 documentation_of: ../../daily/algorithm/ReadingOrderRailCollision.hpp
 ---
 

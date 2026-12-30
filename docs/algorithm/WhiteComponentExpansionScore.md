@@ -1,5 +1,5 @@
 ---
-title: 未開通区域の大きさで得点する隣接開通順
+title: 木の隣接頂点追加時の未選択連結成分サイズ和最大化
 documentation_of: ../../daily/algorithm/WhiteComponentExpansionScore.hpp
 ---
 

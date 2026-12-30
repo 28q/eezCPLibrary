@@ -1,5 +1,5 @@
 ---
-title: 一方の路線図で根道・他方で別枝となる最大駅集合
+title: 二本の根付き木の鎖と反鎖を同時に満たす最大頂点集合
 documentation_of: ../../daily/algorithm/TwoTreeChainAntichainStations.hpp
 ---
 

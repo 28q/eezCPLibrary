@@ -1,5 +1,5 @@
 ---
-title: 二つの島を最短の埋立て橋でつなぐ
+title: 二つの四連結成分間を連結する最少0→1変更
 documentation_of: ../../daily/algorithm/IslandBridgeFill.hpp
 ---
 

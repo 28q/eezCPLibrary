@@ -1,5 +1,5 @@
 ---
-title: 生産物を農場に再投資するか待つかを選び目標量への到達時刻を最小にする
+title: 資源を消費する速度の定量増加と目標量到達の最短時間
 documentation_of: ../../daily/algorithm/UpgradeCookieFarms.hpp
 ---
 

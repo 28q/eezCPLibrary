@@ -1,5 +1,5 @@
 ---
-title: 既着色点を保って色の連続区間数を指定する
+title: 既知の色を保つ極大同値区間数指定の最小彩色費用
 documentation_of: ../../daily/algorithm/PaintExactNeighborhoodCount.hpp
 ---
 

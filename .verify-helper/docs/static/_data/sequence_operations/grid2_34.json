@@ -2,7 +2,7 @@
   {
     "id": "two-region-palette-repaint",
     "family": "grid",
-    "title": "指定した形と背景を異なる単色にする最少変更を求める",
+    "title": "指定セル集合と補集合を異なる単色にする最少変更数",
     "problem": "三色盤と形を示す0/1マスクに対し、形の内側を一色、外側を別の一色で統一する最少変更数を求める。奇数正方形のY字マスクを生成する関数も備える。",
     "result": "最少セル数と選んだ内外の2色。",
     "path": "daily/algorithm/TwoRegionPaletteRepaint.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "removable-divider-square-hole",
     "family": "grid",
-    "title": "取り除ける仕切り線から最大の正方形の穴を作る",
+    "title": "連続して撤去できる水平・垂直境界から最大正方形領域を求める",
     "problem": "単位格子の長方形で、指定された内部の水平線・垂直線だけを全長にわたって除去できる。仕切りを含まない正方形の一区画の最大辺長を求める。",
     "result": "辺長と左上の単位セル。該当線だけを取り除けば復元できる。",
     "path": "daily/algorithm/RemovableDividerSquareHole.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "perimeter-command-robot",
     "family": "grid",
-    "title": "長方形の縁を反時計回りに進むロボットの位置と到着方向を得る",
+    "title": "格子長方形の周上の巡回移動と接線方向の計算",
     "problem": "左下から東を向いて進み、次の一歩で外に出るときだけ左へ90度曲がる。複数の大量歩行命令の後の位置と向きを求める。",
     "result": "各命令後の座標(x,y)と東・北・西・南。初期位置に一周して帰った場合の向きも区別。",
     "path": "daily/algorithm/PerimeterCommandRobot.hpp",
@@ -108,7 +108,7 @@
   {
     "id": "few-monotone-path-canvas",
     "family": "grid",
-    "title": "単調路がちょうど指定本数になる障害物盤を構成する",
+    "title": "右下単調路数が指定された二値障害物盤の構成",
     "problem": "H×W盤の左上から右下へ右または下に進む経路がちょうどK本になるように障害物を配置する。ここで0≤K≤4。",
     "result": "可能なら . と # の盤。不可能なら nullopt。Kの大きな一般問題は対象外。",
     "path": "daily/algorithm/FewMonotonePathCanvas.hpp",

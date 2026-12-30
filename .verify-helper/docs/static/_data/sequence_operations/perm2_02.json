@@ -2,7 +2,7 @@
   {
     "id": "arbitrary-inversion-only-swap-reachability",
     "family": "perm",
-    "title": "任意位置の逆転対だけ交換できる可否",
+    "title": "逆転対 i<j, P[i]>P[j] の任意交換による到達判定",
     "problem": "2置換 P,Q が与えられる。i<j かつ現在 P[i]>P[j] の任意位置交換だけで Q にできるか判定する。",
     "result": "到達判定。手順版は reachable・complete・交換列（予算超過は reachable=true, complete=false、途中までの列）。",
     "path": "daily/algorithm/PermutationAdvancedMoves.hpp",
@@ -15,8 +15,8 @@
   {
     "id": "capacity-fatigue-permutation-sort",
     "family": "perm",
-    "title": "現在の値の重さ制約つき交換整列",
-    "problem": "置換 P と位置ごとの耐荷重 A[i]、値ごとの重量 B[x] に対し、現在荷重が耐荷重未満の2位置だけを交換して昇順にする。",
+    "title": "位置・値ごとの不等式制約付き任意交換整列",
+    "problem": "置換 P と位置ごとの整数 A[i]、値ごとの整数 B[x] に対し、両端それぞれで B[P[i]]<A[i] を満たす2位置だけを交換して昇順にする。",
     "result": "可否と最短任意交換列。",
     "path": "daily/algorithm/PermutationAdvancedMoves.hpp",
     "anchor": "capacity-fatigue-permutation-sort",
@@ -29,7 +29,7 @@
   {
     "id": "inverse-position-valued-insertion",
     "family": "perm",
-    "title": "挿入位置を値とする追加手順の逆構成",
+    "title": "長さが増える列への位置 j・値 j の挿入列復元",
     "problem": "空列から、現在の位置 j に値 j を挿入する操作を繰り返す（0始まり）。指定列と一致する手順を求める。",
     "result": "時系列の挿入位置、または nullopt。",
     "path": "daily/algorithm/PermutationAdvancedMoves.hpp",
@@ -57,7 +57,7 @@
   {
     "id": "least-permutation-disjoint-swaps-budget",
     "family": "perm",
-    "title": "各位置1回だけ交換できる予算内辞書最小",
+    "title": "各添字高々1回かつ任意交換高々 K 回の辞書順最小置換",
     "problem": "置換 P と K に対し、任意の2位置を高々 K 回交換する。各位置は交換に高々一度しか使えない。",
     "result": "辞書順最小の置換と合法な交換列。",
     "path": "daily/algorithm/PermutationAdvancedMoves.hpp",
@@ -83,7 +83,7 @@
   {
     "id": "minimum-arbitrary-swaps-to-alternate-classes",
     "family": "perm",
-    "title": "任意交換で2種類のクラスを交互にする最短",
+    "title": "二値列を任意交換で交互列にする最小回数",
     "problem": "0と1の列を任意の2位置の交換によって交互列にする。最初のビットは自由。",
     "result": "最短任意交換の位置対列、または nullopt。",
     "path": "daily/algorithm/PermutationAdvancedMoves.hpp",
@@ -97,7 +97,7 @@
   {
     "id": "weighted-end-or-arbitrary-reinsertion-sort",
     "family": "perm",
-    "title": "先頭末尾と任意挿入の費用が別の整列",
+    "title": "任意位置・先頭・末尾の値別移動費用による最小整列費用",
     "problem": "置換に対し値ごとに任意位置・先頭・末尾に移動する3つの非負費用 A,B,C が与えられる。昇順整列の最小費用を求める。",
     "result": "最小費用と動かさずに残す値の増加列。",
     "path": "daily/algorithm/PermutationAdvancedMoves.hpp",
@@ -111,7 +111,7 @@
   {
     "id": "minimum-inversion-stable-interleaving",
     "family": "perm",
-    "title": "2列の順序を保つ合流で転倒数最小",
+    "title": "二列の相対順序を保つマージでの最小転倒数",
     "problem": "2つの整数列 A,B を各列内部の順序を変えずに混ぜ、最終列の転倒数を最小化する。",
     "result": "最小転倒数と各出力位置がB由来かのフラグ。既定DPセル予算10000000。",
     "path": "daily/algorithm/PermutationAdvancedMoves.hpp",
@@ -124,8 +124,8 @@
   {
     "id": "swap-schedule-omitted-interval-index",
     "family": "perm",
-    "title": "交換列の指定連続区間を省いた各値の最終位置",
-    "problem": "任意位置交換の固定時系列 S に対し、任意の指定半開区間 [l,r) を省略した場合の初期トークン x の最終位置を求める。",
+    "title": "交換操作列の区間省略後の指定要素の位置",
+    "problem": "時系列順の任意位置交換列 S に対し、操作番号の半開区間 [l,r) を省略して適用した後の初期要素 x の最終位置を求める。",
     "result": "OmittedSwapIntervalIndex(n,swaps) を構築。position(token,l,r) が最終位置。",
     "path": "daily/algorithm/PermutationScheduledTransformations.hpp",
     "anchor": "swap-schedule-omitted-interval-index",
@@ -137,7 +137,7 @@
   {
     "id": "rotation-inversions-all-fixed-strides",
     "family": "perm",
-    "title": "固定歩幅の回転を繰返す全歩幅の最少転倒数",
+    "title": "固定長 K の巡回シフトで到達する最小転倒数（全 K）",
     "problem": "重複可の整数列に対し各 K=1,…,N を固定する。K 個だけ左回転する操作を繰り返して得られる最小転倒数を全 K について求める。",
     "result": "result[K−1] がその歩幅の最少転倒数。",
     "path": "daily/algorithm/PermutationScheduledTransformations.hpp",
@@ -178,8 +178,8 @@
   {
     "id": "nondecreasing-prefix-bubble-inversion-profile",
     "family": "perm",
-    "title": "非減少の接頭辞バブル掃引列による転倒数変化",
-    "problem": "置換 P と非減少のprefix長列を与える。各prefixを左から右へ隣接比較交換で一度掃引した後の転倒数を求める。",
+    "title": "接頭辞長が非減少なバブルソート1パス後の転倒数",
+    "problem": "置換 P と非減少の接頭辞長列を与える。各接頭辞の隣接対を左から右へ順に1回ずつ比較交換し、その直後の転倒数を求める。",
     "result": "各操作後の転倒数。prefix長は0〜N、降順の指定は例外。",
     "path": "daily/algorithm/PermutationScheduledTransformations.hpp",
     "anchor": "nondecreasing-prefix-bubble-inversion-profile",
@@ -234,8 +234,8 @@
   {
     "id": "count-disjoint-arbitrary-swap-round",
     "family": "perm",
-    "title": "1ラウンドの任意離散ペア交換の全結果分布",
-    "problem": "各ラベルが異なる置換に対し、各位置を高々1回だけ使用する任意交換ラウンドを行う。ちょうど K ペアの交換結果数を求める。",
+    "title": "添字を重ねない任意交換で得られる順列数（交換対数別）",
+    "problem": "相異なる要素の列に対し、各添字を高々1回使用して交換対数 K ごとに相異なる結果列数を求める。",
     "result": "result[k] が正の法 mod での個数。k≤min(K,N/2)、既定DP予算50000000。",
     "path": "daily/algorithm/PermutationArrangementCounting.hpp",
     "anchor": "count-disjoint-arbitrary-swap-round",
@@ -247,7 +247,7 @@
   {
     "id": "count-shortest-adjacent-sort-schedules",
     "family": "perm",
-    "title": "最短隣接整列の操作列の数",
+    "title": "隣接交換の最短整列手順の個数",
     "problem": "置換 P を隣接交換のみで昇順にする。交換回数が最小の操作列の総数を数える。",
     "result": "N≤9 の正の法 mod での厳密個数。上限超過は length_error。",
     "path": "daily/algorithm/PermutationArrangementCounting.hpp",
@@ -260,7 +260,7 @@
   {
     "id": "sum-neighbor-differences-after-random-swaps",
     "family": "perm",
-    "title": "M回任意交換の全操作列における隣接差和",
+    "title": "任意交換 M 回の全操作列についての隣接絶対差和",
     "problem": "置換の任意2位置を M 回交換する全操作列について、最後の隣接絶対差の和を合計する。",
     "result": "正の法 mod での総和。M は64ビット。",
     "path": "daily/algorithm/PermutationArrangementCounting.hpp",
@@ -288,7 +288,7 @@
   {
     "id": "count-permutations-exact-absolute-displacement",
     "family": "perm",
-    "title": "位置への絶対変位合計指定の置換数",
+    "title": "Σ|P[i]−i| が K となる順列の個数",
     "problem": "N,K に対して、全位置の添字と値の差の絶対値合計が K となる置換を数える。",
     "result": "N≤100。正の法 mod での個数（K が奇数などなら0）。",
     "path": "daily/algorithm/PermutationArrangementCounting.hpp",

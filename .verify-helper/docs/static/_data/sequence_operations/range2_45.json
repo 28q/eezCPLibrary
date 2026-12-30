@@ -2,8 +2,8 @@
   {
     "id": "circular-neighbor-consensus",
     "family": "range",
-    "title": "円環で隣の値を同期コピーして全体を同じ値にする",
-    "problem": "整数の円環が与えられる。毎ラウンド、全点が同時に自分または左右隣の直前の値を選ぶ。各出現値ごとに、円環全体をその値にする最短ラウンド数を求める。",
+    "title": "円環上の左右隣接値の同時コピーによる等値化の最小回数（値別）",
+    "problem": "整数の円環が与えられる。各操作で全点が同時に自分または左右隣の直前の値を選ぶ。各出現値について円環全体をその値にする最小操作回数を求める。",
     "result": "値の昇順で (value, rounds) を返す。",
     "path": "daily/algorithm/CircularNeighborConsensus.hpp",
     "aliases": [
@@ -55,8 +55,8 @@
   {
     "id": "doubling-stair-walk-counts",
     "family": "range",
-    "title": "倍増する上り幅と単発の下りで指定段に止まる手順数",
-    "problem": "1 段目から始める。上りは順に $1,2,4,\\ldots$ 段、下りは 1 段で連続不可、負段へは降りられない。整数 $K$ 段目で止まる異なる手順数を求める。",
+    "title": "上向き移動 2^j と連続不可の −1 移動による目標座標への手順数",
+    "problem": "位置1から始める。上向き移動幅は順に1,2,4,…、下向き移動幅は1で連続不可とする。負の座標は許さない。整数 K に止まる手順を数える。",
     "result": "途中で同じ段に着いても止まらず続行してよい。0 手で終了する経路を含む。",
     "path": "daily/algorithm/DoublingStairWalkCounts.hpp",
     "aliases": [

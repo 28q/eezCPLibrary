@@ -1,5 +1,5 @@
 ---
-title: N 個を払い他の各山に 1 個配る操作の安定化
+title: 一要素から N 減算し他の全要素へ 1 加算する安定化
 documentation_of: ../../daily/algorithm/UniformPileFiring.hpp
 ---
 

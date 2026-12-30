@@ -2,7 +2,7 @@
   {
     "id": "best-arrival-before-window-close",
     "family": "transport",
-    "title": "閉店までに窓口を利用できる最少待ちの到着時刻",
+    "title": "時間窓内の利用時間制約付き最小待ち時間",
     "problem": "営業時間と一定の受付所要時間、他の客の到着時刻がある。同着では自分が後ろに並ぶとき、受付が閉店までに終わり待ち時間が最少となる到着時刻を求める。",
     "result": "最小待ち時間・その中で最も早い到着・サービス開始の各時刻。利用不能なら `nullopt`。",
     "path": "daily/algorithm/BestArrivalBeforeWindowClose.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "consecutive-mark-limited-leaf-arrivals",
     "family": "transport",
-    "title": "連続する指定駅数の上限を守って着ける終端駅",
+    "title": "根からのパス上の連続指定ラベル数上限を満たす葉数",
     "problem": "根からどの葉へ向かうかを選ぶ。途中で指定された種類の駅が上限を超えて連続しない旅程の行先を求める。",
     "result": "向かえる葉の駅番号一覧。単一駅も葉とする。",
     "path": "daily/algorithm/ConsecutiveMarkLimitedLeafArrivals.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "most-increasing-tour-stops",
     "family": "transport",
-    "title": "一本道の途中を飛ばして昇順に立ち寄る最大駅数",
+    "title": "木の有向単純路上の最長狭義増加部分列",
     "problem": "各駅に値のある木で一本の有向き単純路を選び、その上で任意に駅を飛ばして立ち寄る。訪問値が狭義昇順になる最大件数と訪問駅列を求める。",
     "result": "昇順訪問駅の最大本数と、その一例となる停車駅列（途中通過駅は含めない）。",
     "path": "daily/algorithm/MostIncreasingTourStops.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "two-tree-chain-antichain-stations",
     "family": "transport",
-    "title": "一方の路線図で根道・他方で別枝となる最大駅集合",
+    "title": "二本の根付き木の鎖と反鎖を同時に満たす最大頂点集合",
     "problem": "駅集合を共有する二つの根付き木がある。選んだ駅が一方では一本道上の祖先子孫、他方ではどの二駅も祖先子孫でないときの最大個数と駅集合を求める。",
     "result": "最大数の相異なる駅と、その集合の一例。",
     "path": "daily/algorithm/TwoTreeChainAntichainStations.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "editable-downward-and-depot-roads",
     "family": "transport",
-    "title": "下り道路と各駅からの直行帰還路の運賃更新",
+    "title": "木の下降辺と各頂点から根への辺の重み更新・最短路",
     "problem": "木の辺は親から子へ一方通行で、各非根駅から根に戻る専用道路もある。運賃の変更と任意二駅間の最短旅費を処理する。",
     "result": "道路料金更新後、指定二駅間の最小費用をオンラインで返す。",
     "path": "daily/algorithm/EditableDownwardAndDepotRoads.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "one-unrepaired-road-capital-plans",
     "family": "transport",
-    "title": "首都発のどこへの旅でも未改修道路を一本までにする整備案数",
+    "title": "根からの各パスの未処理辺数が1以下となる辺集合数",
     "problem": "木の道路の一部を改修する。各候補首都について、首都から全駅への道に未改修道路が高々一本だけ含まれる改修集合の数を求める。",
     "result": "各首都に対する改修案数（指定法）。",
     "path": "daily/algorithm/OneUnrepairedRoadCapitalPlans.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "tied-interview-server-possibilities",
     "family": "transport",
-    "title": "同時に空く窓口の選択から次人を担当可能な全員を求める",
+    "title": "同時に空く並列処理器の任意選択で次タスクを担当可能な処理器集合",
     "problem": "当初は窓口ごとに一人を割り当て、その後は先着の人から、空いた窓口のいずれかを選ぶ。全ての所要時間がわかるとき次の人が呼ばれる時刻と担当可能な窓口を求める。",
     "result": "次の人の開始時刻と、担当可能な初期窓口番号一覧。",
     "path": "daily/algorithm/TiedInterviewServerPossibilities.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "best-no-worse-gift-redistribution",
     "family": "transport",
-    "title": "誰も元より悪くならない配り直しで各人が得うる最高品",
+    "title": "各要素の初期割当以上の選好を保つ再割当での最良候補",
     "problem": "各人が一品を持ち、全品の厳密な好み順を持つ。全員が元の品以上に好む品を一つずつ得る配り直しの中で、各人にとって可能な最高の品を求める。",
     "result": "各人について、本人が受け取れる最良の品の番号。他人の回答との同時実現は保証しない。",
     "path": "daily/algorithm/BestNoWorseGiftRedistribution.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "expected-random-preorder-station-time",
     "family": "transport",
-    "title": "子の訪問順を等確率にした深さ優先巡回の期待到着順",
+    "title": "子の順列を一様に選んだDFS訪問番号の期待値",
     "problem": "各駅で子の順序を一様ランダムに並べて、根から深さ優先で巡る。各駅の初訪問番号の期待値を正確な二倍整数で求める。",
     "result": "各駅の初訪問順位の期待値の厳密な 2 倍。浮動小数の誤差なし。",
     "path": "daily/algorithm/ExpectedRandomPreorderStationTime.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "largest-root-rank-by-leaf-permutation",
     "family": "transport",
-    "title": "各分岐で最大または最小を取る木の根値を最大にする葉順位",
+    "title": "各内部頂点の min/max 演算付き木の葉への順列割当による根値最大化",
     "problem": "葉に相異なる連続順位を付ける。各内部駅で指示どおり子の値の最小か最大を取り、根の値を最大にする順位割当を求める。",
     "result": "根で達成できる最大値と、その値を実現する各葉の順位（内部駅は 0）。",
     "path": "daily/algorithm/LargestRootRankByLeafPermutation.hpp",

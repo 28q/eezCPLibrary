@@ -1,5 +1,5 @@
 ---
-title: ハイパーグラフ Potts 分配関数
+title: ハイパーグラフの重み付き彩色多項式（Potts 分配関数）
 documentation_of: ../../fast/graph/HypergraphPotts.hpp
 ---
 

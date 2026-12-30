@@ -2,7 +2,7 @@
   {
     "id": "four-city-world-tour",
     "family": "transport",
-    "title": "互いに異なる四都市を順に結ぶ最短距離の合計を最大にする",
+    "title": "相異なる四頂点 A,B,C,D の三つの最短距離和の最大値",
     "problem": "有向道路の距離を最短通行本数とし、到達可能な四つの相異なる都市の旅程で三つの区間距離の合計を最大化する。",
     "result": "最大距離和と、それを実現する異なる四都市を順番に返す",
     "path": "daily/algorithm/FourCityWorldTour.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "two-capped-route-road-retention",
     "family": "transport",
-    "title": "二つの旅程の上限手数を同時に保って道路を最多廃止する",
+    "title": "二組の距離上限を保つ最大辺削除数",
     "problem": "無向道路と二組の始終点・距離上限から、両方の旅程を守って削除できる道路の最大本数を求める。",
     "result": "二つの距離制約を満たしたまま廃止できる道路の最大本数。不可能は空",
     "path": "daily/algorithm/TwoCappedRouteRoadRetention.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "recharging-station-capacity",
     "family": "transport",
-    "title": "補給地点の間を何度でも満充電しながら移動する最小電池容量",
+    "title": "補給点間の距離上限の最小値（補給点対ボトルネック距離）",
     "problem": "道路距離と補給駅集合から、指定した各補給駅対の間を移動できる最小タンク容量を問い合わせる。",
     "result": "満充電を繰り返せる駅対ごとの最小容量。到達不能は空",
     "path": "daily/algorithm/RechargingStationCapacity.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "separate-marked-tree-stations",
     "family": "transport",
-    "title": "指定駅を残して互いに行き来できなくする最少の中継駅休止数",
+    "title": "木で指定頂点同士を分離する最小非指定頂点カット",
     "problem": "木上の指定駅を除去せず、どの二指定駅間も切断するために休止する非指定駅の最小数を各問合せで求める。",
     "result": "指定駅を互いに分ける最少の非指定駅休止集合。不可能なら空の optional",
     "path": "daily/algorithm/SeparateMarkedTreeStations.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "grouped-tree-road-multipliers",
     "family": "transport",
-    "title": "道路の正乗数を配分して全都市対の距離和を最大化する",
+    "title": "木の辺の正整数積への乗数割当で全頂点対距離和最大化",
     "problem": "与えられた乗数を木の各辺へ積として配分する。空群を最少にしてから、すべての都市対の距離和を最大にする。",
     "result": "空の辺グループを最少にした上での、最大距離和の指定法での剰余",
     "path": "daily/algorithm/GroupedTreeRoadMultipliers.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "cover-marked-tree-roads",
     "family": "transport",
-    "title": "根へ向かう路線で全要点検辺を覆う最少の終点を選ぶ",
+    "title": "全指定辺を覆う最小本数の根からの単純路",
     "problem": "木の指定辺をすべて通るよう、根から選んだ頂点までの経路を取る。選ぶ頂点数が最少の集合を返す。",
     "result": "各指定辺を最低一回通る根発の経路に必要な最小終点集合",
     "path": "daily/algorithm/CoverMarkedTreeRoads.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "optimal-forest-diameter-merges",
     "family": "transport",
-    "title": "森の成分どうしを最善の橋で順に結んだ後の直径を答える",
+    "title": "直径が最小となる辺追加による動的森林の成分併合",
     "problem": "初期の森に対し、指定した二成分から一本ずつ端点を選んで統合したあとの直径が最小になるよう結び、成分直径をオンラインで問う。",
     "result": "構成可能な最短直径で成分を併合し、以後の成分直径を返す",
     "path": "daily/algorithm/OptimalForestDiameterMerges.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "prescribed-leaf-inspection-tour",
     "family": "transport",
-    "title": "指定した葉の訪問順でどの道路も往復一回だけ使う巡回路を作る",
+    "title": "指定葉順を守って全木辺を二回通る閉歩道の構成",
     "problem": "根付き木と葉の順に対し、根に戻り全辺をちょうど二度通り、各葉を指定順に訪れる歩道を構成する。",
     "result": "各木辺をちょうど二度通り、葉を指定順に訪ねて根に戻る都市列",
     "path": "daily/algorithm/PrescribedLeafInspectionTour.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "vertex-charge-road-network",
     "family": "transport",
-    "title": "二都市の建設料和と特価辺から最安の連結道路網を作る",
+    "title": "辺費用が頂点費用の和の完全グラフ＋追加辺の最小全域木",
     "problem": "都市の料金からすべての都市間に料金和で道を造れ、別に特価の道路候補もある。全都市を結ぶ最小建設費と選ぶ道路を求める。",
     "result": "特価辺と二端点料金和の一般辺を用いる最安の木と、特価辺の使用 ID",
     "path": "daily/algorithm/VertexChargeRoadNetwork.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "incident-road-color-toggles",
     "family": "transport",
-    "title": "頂点の接続道路の色を一斉反転し全辺同色にする最少操作",
+    "title": "接続全辺の二値反転による辺色一致の最少頂点操作数",
     "problem": "二色の無向辺に対し、頂点一つに接続する辺全部を一斉反転できる。全辺が同色となる最少の頂点反転集合を求める。",
     "result": "全辺を同色にする最少の頂点反転集合と最終辺色。不可能なら空",
     "path": "daily/algorithm/IncidentRoadColorToggles.hpp",

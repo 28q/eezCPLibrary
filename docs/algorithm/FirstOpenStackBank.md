@@ -1,5 +1,5 @@
 ---
-title: 左の空きへ積み右の非空から下ろすスタック列を管理
+title: 容量制限付きスタック列への最左追加・最右削除
 documentation_of: ../../daily/algorithm/FirstOpenStackBank.hpp
 ---
 

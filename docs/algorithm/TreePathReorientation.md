@@ -1,5 +1,5 @@
 ---
-title: 有向路の反転で木の辺の向きを直す
+title: 有向木のパス全辺反転による辺向き変換
 documentation_of: ../../daily/algorithm/TreePathReorientation.hpp
 ---
 

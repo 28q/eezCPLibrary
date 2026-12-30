@@ -1,5 +1,5 @@
 ---
-title: 木の灯台が照らす駅の符号付き価値和最大化
+title: 木の閉近傍和集合の符号付き重み和最大化
 documentation_of: ../../daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp
 ---
 

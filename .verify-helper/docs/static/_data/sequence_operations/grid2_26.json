@@ -28,7 +28,7 @@
   {
     "id": "skybridge-stair-index",
     "family": "grid",
-    "title": "高層街の空中通路を使う階段の最少段数を二点間で引く",
+    "title": "隣接列間の同高さ移動費 0・列内の垂直移動費 1 の最短距離クエリ",
     "problem": "各区画に指定階数の建物があり、隣の建物の同じ階へは無料で渡れる。建物内の上下には一階につき1かかる。出発階・到着階を含む各問い合わせに対する最少の階段段数を求める。",
     "result": "前計算済み索引から最少段数。",
     "path": "daily/algorithm/SkybridgeStairIndex.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "red-pivot-line-erasure",
     "family": "grid",
-    "title": "赤い支点だけを選ぶ行・列の白塗りで最大面積を作る",
+    "title": "残存指定ラベルのセルを使った行・列全体削除による最大削除面積",
     "problem": "赤または青のマスから始め、残った赤マスを選んでその行全体か列全体を白にできる。最終的な白マス数を最大化する操作列を求める。",
     "result": "最大面積と順に実行できる支点・行列の証人。",
     "path": "daily/algorithm/RedPivotLineErasure.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "overwriting-rook-stream",
     "family": "grid",
-    "title": "同行・同列の駒を追い出すルーク配置列を処理する",
+    "title": "行・列に高々一要素を保つ点挿入・競合点削除の個数管理",
     "problem": "空盤に駒を順に置く。置く直前にその行と列にいた駒をすべて除く。各時点で残る駒数と最終配置を求める。",
     "result": "各操作直後の個数と行順の最終駒。",
     "path": "daily/algorithm/OverwritingRookStream.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "row-band-window-counts",
     "family": "grid",
-    "title": "各行に一本の黒帯がある巨大盤の窓内個数を一括で求める",
+    "title": "各行を半開区間で表す巨大二値盤の矩形範囲和",
     "problem": "各行の黒マスは一つの半開区間で表される。指定された長方形窓ごとに中の黒マス数を求める。盤面の幅の大きさによらず処理する。",
     "result": "問い合わせ順の黒マス数。",
     "path": "daily/algorithm/RowBandWindowCounts.hpp",

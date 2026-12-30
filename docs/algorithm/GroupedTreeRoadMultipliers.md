@@ -1,5 +1,5 @@
 ---
-title: 道路の正乗数を配分して全都市対の距離和を最大化する
+title: 木の辺の正整数積への乗数割当で全頂点対距離和最大化
 documentation_of: ../../daily/algorithm/GroupedTreeRoadMultipliers.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 縦横の全単語が回文になるクロスワードの強制文字
+title: 全水平・垂直極大連続区間の回文制約による強制ラベル
 documentation_of: ../../daily/algorithm/PalindromicCrosswordFill.hpp
 ---
 

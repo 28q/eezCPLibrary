@@ -1,5 +1,5 @@
 ---
-title: 木の合流点で乗り換えて相乗りする
+title: 木の各頂点から根への定員付き移送の最小費用
 documentation_of: ../../daily/algorithm/TreeCarpoolGather.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 下流の終点への分散で最大収容数を最小化
+title: 頂点重みを子孫葉に配分する最大葉重みの最小化
 documentation_of: ../../daily/algorithm/DownstreamLeafLoadCap.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一駅を除くと各枝が単色になる全候補
+title: 各残存連結成分が単色となる単一頂点削除の全候補
 documentation_of: ../../daily/algorithm/OneHubMonochromeBranches.hpp
 ---
 

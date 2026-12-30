@@ -1,5 +1,5 @@
 ---
-title: 互換表を満たす最寄りの厳密祖先駅
+title: 頂点型の互換表による各頂点の最近傍厳密祖先
 documentation_of: ../../daily/algorithm/NearestCompatibleUpstreamStations.hpp
 ---
 

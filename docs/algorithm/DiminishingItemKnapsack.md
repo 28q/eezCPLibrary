@@ -1,5 +1,5 @@
 ---
-title: 同じ型を買うほど価値が逓減する品を重さ予算で選ぶ
+title: 価値 k v_i−k² の無制限ナップサック
 documentation_of: ../../daily/algorithm/DiminishingItemKnapsack.hpp
 ---
 

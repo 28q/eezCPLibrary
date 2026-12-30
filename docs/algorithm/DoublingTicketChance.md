@@ -1,5 +1,5 @@
 ---
-title: 一様な初期得点から失敗せず倍々に賭けて閾値へ届く確率を求める
+title: 一様な初期値を確率 1/2 で倍増させ閾値に達する確率
 documentation_of: ../../daily/algorithm/DoublingTicketChance.hpp
 ---
 

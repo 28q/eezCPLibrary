@@ -1,5 +1,5 @@
 ---
-title: 各街で両替して通行料を払う最短通勤
+title: 二資源の片方の加算と辺ごとの残量消費・時間付き最短路
 documentation_of: ../../daily/algorithm/TwoCurrencyCommute.hpp
 ---
 

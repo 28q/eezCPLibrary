@@ -1,5 +1,5 @@
 ---
-title: 一度のクリックですべての安全マスが開く盤を作る
+title: 八近傍障害物数が0の点からの再帰開示で全安全セルを開示する二値盤構成
 documentation_of: ../../daily/algorithm/OneClickMineLayout.hpp
 ---
 

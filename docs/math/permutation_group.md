@@ -1,5 +1,5 @@
 ---
-title: 置換群の所属判定と辞書順索引
+title: 置換群の所属判定・群位数・辞書順順位と逆引き
 documentation_of: ../../fast/math/PermutationGroup.hpp
 ---
 

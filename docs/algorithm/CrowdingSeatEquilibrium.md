@@ -1,5 +1,5 @@
 ---
-title: 周囲の混み具合で一斉に着席・離席する座席盤を安定まで更新する
+title: 近傍占有数に依存する二値同時更新の安定状態
 documentation_of: ../../daily/algorithm/CrowdingSeatEquilibrium.hpp
 ---
 

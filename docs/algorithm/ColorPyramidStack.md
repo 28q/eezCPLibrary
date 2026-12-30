@@ -1,5 +1,5 @@
 ---
-title: 隣り合う2色の上に許された色を積み三角形を完成させる
+title: 隣接二値から上段の値を指定する規則で三角行列を構成
 documentation_of: ../../daily/algorithm/ColorPyramidStack.hpp
 ---
 

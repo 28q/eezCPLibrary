@@ -1,5 +1,5 @@
 ---
-title: 鏡映と反周期・二語の共有・交互語片の構成
+title: 周期反復・逆順・共通上位列・回文構成
 documentation_of: ../../daily/string/TandemAndMirrorWordConstructions.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/TandemAndMirrorWordConstructions.hpp
 
 <a id="text-short-common-superword-of-two-of-three-binaries"></a>
 
-## 三つの二進語のうち二つを含む短い上位列を作る
+## 長さ2Nの3二値列のうち2個を部分列に含む長さ3N以下の構成
 
 長さ $2N$ の二進語が三つ与えられる。うち二つを部分列として含む長さ $3N$ 以下の語を作る。
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/TandemAndMirrorWordConstructions.hpp
 
 <a id="text-exact-tiling-by-oriented-ab-and-singletons"></a>
 
-## 指定数のA・B・AB・BAで元の語を分割できるか判定する
+## A・B・AB・BA の指定個数への連続分割判定
 
 二文字語を区切り、一文字のA,Bおよび向き付き二文字AB,BAの個数を、与えられた四つの値に正確に一致させられるか判定する。
 
@@ -37,9 +37,9 @@ documentation_of: ../../daily/string/TandemAndMirrorWordConstructions.hpp
 
 <a id="text-least-possible-bidirectional-anagram-ceiling"></a>
 
-## 正順と逆順のうち大きい方が最小となる並べ替えを求める
+## max(S,reverse(S)) の辞書順最小化
 
-文字袋を並べ替え、得た語とその逆転語の辞書順最大値をできるだけ小さくする。その最小値を求める。
+文字の多重集合を並べ替えて文字列 S を得る。S とその逆順のうち辞書順で大きい方を最小化する。
 
 - **API:** `least_bidirectional_anagram_ceiling(s)`。符号なしバイト順、空語を許す。
 - **根拠:** 最小字の対は両端に置くのが最善。最小字が一つ余り、他に二種類以上あれば次の最小字を大きい側の先頭へ全て寄せ、残りを昇順、余りを末尾にするのが最善。一種類だけなら余りを中央に近付け、逆読みで遠い側を返す。
@@ -67,7 +67,7 @@ documentation_of: ../../daily/string/TandemAndMirrorWordConstructions.hpp
 
 <a id="text-shortest-periodic-root-after-one-substitution"></a>
 
-## 高々一字を変更し完全反復にしたときの最短の基語を求める
+## 一点置換高々1回で完全反復列にする最短周期
 
 高々一箇所の置換を行い、元語を同じ基語の整数回の繰り返しにする。可能な最短の基語を一つ求める。
 
@@ -77,7 +77,7 @@ documentation_of: ../../daily/string/TandemAndMirrorWordConstructions.hpp
 
 <a id="text-common-prefix-spectrum-of-contiguous-partitions"></a>
 
-## 連続分割の各個数に対する最長共通接頭辞を求める
+## 分割数ごとに全区間が共有する接頭辞長を最大化
 
 文字列をちょうど $k$ 個の非空区間に分割する。分割片全ての共通接頭辞長を最大化した値を、全ての $k$ で求める。
 
@@ -97,7 +97,7 @@ documentation_of: ../../daily/string/TandemAndMirrorWordConstructions.hpp
 
 <a id="text-common-glob-with-bounded-star-literal-ratio"></a>
 
-## 二語に共通して一致し星の数が文字数以下の型を作る
+## 二文字列に一致する * の個数がリテラル数以下のパターン構成
 
 二語に一致するワイルドカード型で、任意長記号の星がリテラルの個数以下であるものを一つ求める。
 

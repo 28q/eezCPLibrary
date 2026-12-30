@@ -2,9 +2,9 @@
   {
     "id": "synchronous-leaf-closure-rounds",
     "family": "transport",
-    "title": "端駅を一斉に廃止する各駅の消滅ラウンド",
-    "problem": "木の次数が 1 以下の駅をラウンドごとに同時に除く。各駅が消える回と、指定回数後の残存駅数を求める。",
-    "result": "各駅の消滅ラウンドと、指定回の直後に残る駅数。",
+    "title": "次数1以下の頂点を同時削除する反復の各頂点削除時刻",
+    "problem": "木の各反復において残存グラフで次数 1 以下の頂点を全て同時に削除する。各頂点の削除時刻と、指定反復回数後の残存頂点数を求める。",
+    "result": "各頂点の削除時刻と、指定回数の反復直後に残る頂点数。",
     "path": "daily/algorithm/SynchronousLeafClosureRounds.hpp",
     "aliases": [
       "CF1593E",
@@ -15,7 +15,7 @@
   {
     "id": "nondecreasing-root-route-grants",
     "family": "transport",
-    "title": "根から一駅へ非減少額を付けて目標区間に入れる",
+    "title": "根からの単調パス加算で各頂点値を指定区間に収める最少回数",
     "problem": "各駅の残高を 0 から始め、根から任意の駅までの各駅に下るほど小さくならない額を一度に加える。全残高を指定区間にする最少操作数を求める。",
     "result": "最小回数で操作を終える駅の一覧と、一例の最終残高。",
     "path": "daily/algorithm/NondecreasingRootRouteGrants.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "balanced-sibling-prize-routes",
     "family": "transport",
-    "title": "きょうだいの通行本数がほぼ等しい賞品経路",
+    "title": "兄弟への通過本数差が1以下の K 根パスの最大重み和",
     "problem": "根から出る K 本の旅程を選び、兄弟駅の通行本数差を 1 以下に保つ。各駅の非負得点と通行本数との積の総和の最大値を求める。",
     "result": "全経路の最大得点合計。",
     "path": "daily/algorithm/BalancedSiblingPrizeRoutes.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "leashed-pair-required-tree-tour",
     "family": "transport",
-    "title": "二駒の距離を制限した指定駅往復巡回",
+    "title": "二点間距離を常に D 以下に制限した木の指定点訪問の最少総移動",
     "problem": "根の二駒を一歩ずつ別々に動かす。駒ごとの要訪問駅リストを満たし、二駒の距離を常に D 以下に保って根へ戻る最少総手数を求める。",
     "result": "最少総手数を返す。駒を一歩ずつ動かせない距離 0 制約で不可能なら `nullopt`。",
     "path": "daily/algorithm/LeashedPairRequiredTreeTour.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "root-credit-by-descendant-levies",
     "family": "transport",
-    "title": "部分木全体への徴収で根の残高を最大化",
+    "title": "厳密子孫全体の単位減算と親側一点加算による根値最大化",
     "problem": "非負残高のある木で、非葉駅に 1 加算し、その厳密な全子孫から各 1 を引く。途中も非負に保つときの根の最大残高を求める。",
     "result": "全残高を非負に保って達成できる根残高の最大値。",
     "path": "daily/algorithm/RootCreditByDescendantLevies.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "single-road-break-pair-loss",
     "family": "transport",
-    "title": "一本道路の通行止めで分かれる駅対を最大化",
+    "title": "一辺削除後に連結な頂点対数の最小値",
     "problem": "無向連結道路網で道路を高々一本通行止めにする。互いに往来可能な駅対の残りを最小化し、道路番号を返す。",
     "result": "到達可能な二駅対の最小残数と、閉じる道路 ID（差がなければ -1）。",
     "path": "daily/algorithm/SingleRoadBreakPairLoss.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "toggle-complete-station-path",
     "family": "transport",
-    "title": "駅の有効無効を反転した後の一本路線判定",
+    "title": "木の頂点集合の動的反転と単純路頂点集合の判定",
     "problem": "木の各駅を有効または無効とする。一駅ずつ反転した後、有効駅の集合が一本の単純路の頂点集合とちょうど一致するかを毎回求める。",
     "result": "一駅反転した後の有効駅が、空でない一本の単純路そのものかを返す。",
     "path": "daily/algorithm/ToggleCompleteStationPath.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "mounted-station-rendezvous",
     "family": "transport",
-    "title": "乗り換えで以降半額となる二旅客の最早合流",
+    "title": "指定頂点通過後に辺時間半減できる二始点の最早合流",
     "problem": "偶数時間の無向道路、乗馬できる駅、二人の出発駅がある。乗馬後の移動時間が半分となるとき、駅上で合流する最早時刻と合流駅を求める。",
     "result": "最早時刻と合流駅。合流できなければ `nullopt`。",
     "path": "daily/algorithm/MountedStationRendezvous.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "lexicographically-strong-connected-retention",
     "family": "transport",
-    "title": "大きい駅番号から優先して指定数の連結駅を残す",
+    "title": "指定サイズで連結な木頂点部分集合の逆添字辞書順最大化",
     "problem": "木で指定数の駅を閉鎖し、残る駅を連結に保つ。大きい駅番号から見た存続指標が辞書順最大となる閉鎖駅集合を求める。",
     "result": "辞書順最良の存続集合の補集合（閉鎖駅を昇順で返す）。",
     "path": "daily/algorithm/LexicographicallyStrongConnectedRetention.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "limited-special-station-type-count",
     "family": "transport",
-    "title": "特別駅の隣を下位種に限る種別割当の数",
+    "title": "ラベル K の個数上限と隣接ラベル制約付き木彩色数",
     "problem": "木の各駅に 1 から M の種別を付ける。種別 K の駅は高々 X 個で、その隣の種別は全て K 未満であるときの全割当数を求める。",
     "result": "条件を満たす種別割当の数を指定の法で返す。",
     "path": "daily/algorithm/LimitedSpecialStationTypeCount.hpp",

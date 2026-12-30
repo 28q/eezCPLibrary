@@ -1,5 +1,5 @@
 ---
-title: 料金別の道路長半減で全終点距離を圧縮
+title: 費用1・2の辺重み半減操作で根から葉への距離和を閾値以下にする最小費用
 documentation_of: ../../daily/algorithm/PricedTreeRoadHalvings.hpp
 ---
 

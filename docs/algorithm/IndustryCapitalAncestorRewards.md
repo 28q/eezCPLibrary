@@ -1,5 +1,5 @@
 ---
-title: 産業駅から首都までに通る観光駅数の最大化
+title: K 頂点選択で非選択祖先数の選択頂点別総和最大化
 documentation_of: ../../daily/algorithm/IndustryCapitalAncestorRewards.hpp
 ---
 

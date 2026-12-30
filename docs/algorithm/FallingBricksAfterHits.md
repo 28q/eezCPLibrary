@@ -1,5 +1,5 @@
 ---
-title: 打撃ごとの落下レンガ数を求める
+title: セル削除クエリによる上辺からの非連結化セル数
 documentation_of: ../../daily/algorithm/FallingBricksAfterHits.hpp
 ---
 

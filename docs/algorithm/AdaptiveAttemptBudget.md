@@ -1,5 +1,5 @@
 ---
-title: 結果を見て次の挑戦を選ぶときの最大期待得点を求める
+title: 成功確率・費用のある再試行で予算内の最大期待得点
 documentation_of: ../../daily/algorithm/AdaptiveAttemptBudget.hpp
 ---
 

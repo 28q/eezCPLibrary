@@ -1,5 +1,5 @@
 ---
-title: 集計途中の票を既存・新規項目へ配分して四捨五入した割合合計を最大化する
+title: 整数配分の四捨五入百分率の総和最大化
 documentation_of: ../../daily/algorithm/RoundedSurveyShares.hpp
 ---
 

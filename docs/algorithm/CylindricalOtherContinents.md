@@ -1,5 +1,5 @@
 ---
-title: 左右がつながる地図で現在地以外の同地形大陸を列挙する
+title: 円筒格子の指定セルと同値の他の四連結成分列挙
 documentation_of: ../../daily/algorithm/CylindricalOtherContinents.hpp
 ---
 

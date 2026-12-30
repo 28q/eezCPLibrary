@@ -1,5 +1,5 @@
 ---
-title: 指定の折線で透明な点群を折り重ねる
+title: 座標の指定軸反射と重複点の統合
 documentation_of: ../../daily/algorithm/TransparentDotFolds.hpp
 ---
 

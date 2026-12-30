@@ -1,5 +1,5 @@
 ---
-title: 最寄りの小魚を食べながら成長する捕食者の経路
+title: 現在値より小さい最寄りセルの削除と段階的な閾値増加
 documentation_of: ../../daily/algorithm/GrowingFishHunt.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 同じチームの参加者を別々の卓につける席割りを構成する
+title: グループ内の要素を互いに異なる容量制約枠へ割当
 documentation_of: ../../daily/algorithm/DistinctTableTeamSeating.hpp
 ---
 

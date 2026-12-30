@@ -1,5 +1,5 @@
 ---
-title: 二つの品の値の積が第三の品の値に等しい三つ組を数える
+title: 積 a_i a_j = a_k を満たす順序付き添字三つ組の個数
 documentation_of: ../../daily/algorithm/OrderedBagProductTriples.hpp
 ---
 

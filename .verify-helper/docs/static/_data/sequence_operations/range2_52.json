@@ -15,7 +15,7 @@
   {
     "id": "carry-free-window-starts",
     "family": "range",
-    "title": "ビット衝突のない連続区間の最左端を求める",
+    "title": "全相異項対の bitwise AND が0となる区間の最左端",
     "problem": "非負整数列に対して、区間内のどの二要素にも共通の立ちビットがないような最左端を右端ごとに求める。",
     "result": "出力 [r] を l とすると、全合法開始位置は l から r。区間長の最大と全合法区間数を同時に取り出せる。",
     "path": "daily/algorithm/CarryFreeWindowStarts.hpp",
@@ -43,7 +43,7 @@
   {
     "id": "histogram-anchor-rectangles",
     "family": "range",
-    "title": "指定した各棒を必ず含む最大長方形を求める",
+    "title": "指定添字を含むヒストグラム内の最大長方形",
     "problem": "非負の高さからなるヒストグラムに対して、各位置を必ずまたぐ長方形の最大面積とその区間をすべて求める。",
     "result": "各要素の area は面積、[l,r) はその位置を含む実現区間。",
     "path": "daily/algorithm/HistogramAnchorRectangles.hpp",
@@ -69,8 +69,8 @@
   {
     "id": "alternating-coupon-repeat-costs",
     "family": "range",
-    "title": "交互抽選で各人に生じる重複回数の期待値を求める",
-    "problem": "$N$ 種のラベルを交互に一様復元抽出し、全種が出た時点で終える。既出ラベルを引いた回数の期待値を手番別・既出種類数別に求める。",
+    "title": "全 N 記号が出るまでの復元抽出の重複回数の期待値（手番別）",
+    "problem": "N 種類の記号を二人が交互に一様復元抽出し、全種が出た時点で終了する。既出記号を抽出した回数の期待値を手番別・既出種類数別に求める。",
     "result": "出力 [i] の current と other は i 種既出のとき手番側と相手側の期待回数（法 998244353）。",
     "path": "daily/algorithm/AlternatingCouponRepeatCosts.hpp",
     "aliases": [

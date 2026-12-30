@@ -1,5 +1,5 @@
 ---
-title: 予約済みの乗降を担当する最少タクシー台数を求める
+title: 時刻・座標制約付きDAGの最小パス被覆
 documentation_of: ../../daily/algorithm/TaxiFleetChains.hpp
 ---
 

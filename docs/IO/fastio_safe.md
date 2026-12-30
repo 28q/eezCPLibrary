@@ -1,5 +1,5 @@
 ---
-title: fastio_safe
+title: 高速整数入出力（範囲・形式チェックあり）
 documentation_of: ../../fast/io/fastio_safe.hpp
 ---
 

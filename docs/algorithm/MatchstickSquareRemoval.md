@@ -1,5 +1,5 @@
 ---
-title: 全ての軸平行正方形を壊す最少のマッチ棒除去を求める
+title: 格子辺の最少削除で全軸平行正方形を破壊する
 documentation_of: ../../daily/algorithm/MatchstickSquareRemoval.hpp
 ---
 

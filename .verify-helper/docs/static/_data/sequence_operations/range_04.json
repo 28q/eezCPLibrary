@@ -2,8 +2,8 @@
   {
     "id": "minimum-subset-window-coupons",
     "family": "range",
-    "title": "窓内の好きな点を 1 増やす券を最少枚数選ぶ",
-    "problem": "一回限りの区間券から必要なものを選び、それぞれの区間で任意の点を 1 増やして目標列を作る。",
+    "title": "指定区間内の一点への単位加算で目標列を作る最小区間使用数",
+    "problem": "使用回数1の指定区間群から一部を選び、各区間に含まれる任意の1点へ1を加える。目標列に一致する選択区間数を最小化する。",
     "result": "最少枚数分の元の券 ID。",
     "path": "daily/algorithm/MinimumSubsetWindowCoupons.hpp",
     "aliases": [
@@ -16,8 +16,8 @@
   {
     "id": "interval-ticket-allocation",
     "family": "range",
-    "title": "有効区間つきの券を一点ずつに配る",
-    "problem": "各券の使用可能な位置と在庫が与えられる。各枚をその区間の一点だけに使って不足量を満たす。",
+    "title": "各指定区間の有限回数の一点加算で目標列への変換判定",
+    "problem": "選択区間の使用可能範囲と使用個数上限が与えられる。各使用回を範囲内の一点にだけ割り当てて不足量を満たせるか判定する。",
     "result": "使ったグループ・位置・枚数の圧縮列。",
     "path": "daily/algorithm/IntervalTicketAllocation.hpp",
     "aliases": [
@@ -30,8 +30,8 @@
   {
     "id": "indivisible-window-prefix",
     "family": "range",
-    "title": "分割できない区間配布で目標に届く最初の時点",
-    "problem": "指定順の窓ごとに、内部の各位置に所定の量を丸ごと付与するかスキップして目標列にする。",
+    "title": "指定区間内の各点への不可分な加算を選ぶ目標列の初到達時刻",
+    "problem": "値列と時系列の指定区間・加算量の組が与えられる。各更新で区間内の各位置について指定量を加えるか何もしないかを選ぶ。目標列に厳密一致できる最短の更新接頭辞長を求める。",
     "result": "全位置で厳密一致できる最短の先頭クエリ数。",
     "path": "daily/algorithm/IndivisibleWindowPrefix.hpp",
     "aliases": [
@@ -72,7 +72,7 @@
   {
     "id": "single-stroke-palette",
     "family": "range",
-    "title": "各色一筆だけで区間を塗り分ける",
+    "title": "各正の値を高々1回使う区間一括代入による列構成",
     "problem": "背景色 0 の列に各正の色を高々一度ずつ区間塗りし、指定された配色を作る。",
     "result": "一色一手の塗装順と区間。",
     "path": "daily/algorithm/SingleStrokePalette.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "growing-component-flood-paint",
     "family": "range",
-    "title": "一つの起点の連だけを塗って全体を同色にする",
+    "title": "指定点を含む極大同値区間の一括代入による等値化",
     "problem": "起点を一つ選び、そこを含む極大同色区間全体の塗り替えだけで指定色の一様列を作る。",
     "result": "最小手数の起点と塗り替え色列。",
     "path": "daily/algorithm/GrowingComponentFloodPaint.hpp",
@@ -100,8 +100,8 @@
   {
     "id": "ordered-kary-pile-merges",
     "family": "range",
-    "title": "連続する K 山を合計にまとめる最小費用",
-    "problem": "正の山をちょうど K 個ずつ連続にまとめ、その都度の合計を支払い指定の山列にする。",
+    "title": "連続 K 項を和1項に縮約する最小費用",
+    "problem": "正整数列のちょうど K 項の連続区間をその総和1項に置換できる。各操作の費用をその総和とし、指定列に変換する最小費用を求める。",
     "result": "最小総費用と元区間による合流順。",
     "path": "daily/algorithm/OrderedKaryPileMerges.hpp",
     "aliases": [
@@ -115,7 +115,7 @@
   {
     "id": "proper-palette-path-distance",
     "family": "range",
-    "title": "隣接色を一致させず円形色順を一段ずつ動かす",
+    "title": "隣接異値制約付きの一点 mod 加減算による列変換",
     "problem": "隣同士の色を異なるまま保ち、一点の色を環状の色順で一段だけ進退して指定列へ変える。",
     "result": "最小操作回数または到達不能。",
     "path": "daily/algorithm/ProperPalettePathDistance.hpp",

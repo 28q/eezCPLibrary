@@ -16,7 +16,7 @@
   {
     "id": "minimum-direction-priced-unit-rotation-sort",
     "family": "perm",
-    "title": "左右で料金が違う単位区間回転による整列",
+    "title": "左右の単位区間回転に異なる費用を設定した最小整列費用",
     "problem": "置換 P と非負費用 A,B が与えられる。任意の区間を1つ左に回すと A、右に回すと B が掛かるとき、昇順整列の最小費用を求める。",
     "result": "最小費用 cost と一度も自分を抜き出さない値の増加部分列 unmoved_values。N≤5000、費用≤10^12。",
     "path": "daily/algorithm/PermutationStructuralOptimization.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "maximize-hamming-by-cycle-choices",
     "family": "perm",
-    "title": "置換サイクルごとの恒等・置換選択で距離最大",
+    "title": "各位置で恒等写像か指定置換を選ぶ二置換の最大ハミング距離",
     "problem": "2置換 P,Q が与えられる。各位置 i で i または P[i] を選んで置換 A を、i または Q[i] で置換 B を作る。A,B の異なる位置数を最大化する。",
     "result": "最大距離 distance と実現する2置換 first,second。",
     "path": "daily/algorithm/PermutationStructuralOptimization.hpp",
@@ -57,7 +57,7 @@
   {
     "id": "minimum-arbitrary-swaps-to-cyclic-sorted-order",
     "family": "perm",
-    "title": "任意交換で昇順循環列への最小距離",
+    "title": "任意交換で恒等置換の巡回シフトにする最小回数",
     "problem": "置換 P を任意2位置の交換で、昇順置換のいずれかの循環回転にする。回転位置を選んだ最小交換数と手順を求める。",
     "result": "回転目標の先頭値 shift と最短交換列 swaps。既定 N²≤100000000。",
     "path": "daily/algorithm/PermutationStructuralOptimization.hpp",
@@ -70,7 +70,7 @@
   {
     "id": "equalize-via-permutation-additions",
     "family": "perm",
-    "title": "全位置に別々の順位値を加えて列を等値化",
+    "title": "各回に 1,…,N の順列を加算して全項を等しくする可否",
     "problem": "整数列 A が与えられる。各手で 1,…,N の置換を選んで全項に加算する。この操作を繰り返して等値化できるか判定し、可能な場合は操作列を求める。",
     "result": "1始まり加算順位列の列、または nullopt。既定出力要素数10000000、超過は length_error。最短保証なし。",
     "path": "daily/algorithm/PermutationStructuralOptimization.hpp",
@@ -84,7 +84,7 @@
   {
     "id": "minimum-parity-changes-under-partial-permutation-fill",
     "family": "perm",
-    "title": "未定置換で隣接偶奇変化数を最小",
+    "title": "隣接する値の偶奇の変化数を最小化する部分順列補完",
     "problem": "欠損値 −1 を含む長さ N の部分置換が与えられる。欠けた値を補完し、隣接2値の偶奇が異なる位置の個数を最小化する。",
     "result": "最少変化数 changes と実現する置換 permutation、固定値重複なら nullopt。既定DPセル予算20000000。",
     "path": "daily/algorithm/PermutationStructuralOptimization.hpp",
@@ -98,7 +98,7 @@
   {
     "id": "count-partial-one-pass-bubble-preimages",
     "family": "perm",
-    "title": "一回バブル掃引の欠損付き結果に対する元置換数",
+    "title": "バブルソート1パス後の一部指定結果を生む元順列数",
     "problem": "欠損 −1 を含む長さ N の列 Q が与えられる。置換 P の左から右への隣接比較交換を1掃引した結果が Q の既知位置すべてに一致する P の個数を求める。",
     "result": "正の法 mod での個数。既定 N≤5000。",
     "path": "daily/algorithm/PermutationWeightedCounting.hpp",
@@ -140,7 +140,7 @@
   {
     "id": "count-random-stable-digit-sort-schedules",
     "family": "perm",
-    "title": "桁選択安定ソート反復の一致手順数",
+    "title": "指定桁の安定ソートを M 回行って二列を一致させる操作列数",
     "problem": "10進 K 桁以内の非負整数列 A,B に対して、M 回それぞれ任意の1桁を選び、その桁で A 全体を安定ソートする。一致する操作列の総数を求める。",
     "result": "正の法 mod での個数、1≤K≤18、全列値は10^K未満。M は64ビット。",
     "path": "daily/algorithm/PermutationWeightedCounting.hpp",
@@ -238,7 +238,7 @@
   {
     "id": "maximize-directed-gcd-pair-score",
     "family": "perm",
-    "title": "倍数付きGCD比較の成立組数を並べ替えで最大",
+    "title": "gcd(A[i],2A[j])>1 となる i<j の個数を最大化する並べ替え",
     "problem": "正整数列を自由に並べ替える。i<j について gcd(A[i],2A[j])>1 が成立する組数を最大化する。",
     "result": "最大組数 score と実現する列 values。既定 N≤10000。",
     "path": "daily/algorithm/PermutationConstructiveProfiles.hpp",
@@ -322,7 +322,7 @@
   {
     "id": "restore-circular-prefix-record-counts",
     "family": "perm",
-    "title": "全循環回転の接頭辞記録最大数を満たす置換",
+    "title": "巡回シフトごとの接頭辞最大値更新回数から順列を復元",
     "problem": "0,…,N−1 回右循環させたそれぞれの接頭辞最大値更新数が与えられる。全更新数を実現する置換を求める。",
     "result": "0始まり置換の構成例または nullopt。",
     "path": "daily/algorithm/PermutationConstructiveProfiles.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 親が順次決まる森の発送時点の文書経路
+title: 親辺の逐次追加と過去時点の祖先関係クエリ
 documentation_of: ../../daily/algorithm/HistoricalUpwardDocumentItineraries.hpp
 ---
 

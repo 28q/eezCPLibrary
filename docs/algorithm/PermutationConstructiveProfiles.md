@@ -1,5 +1,5 @@
 ---
-title: 置換の局所観測・辞書順・増減部分列の構成
+title: 局所条件・辞書順・LIS/LDS による順列構成
 documentation_of: ../../daily/algorithm/PermutationConstructiveProfiles.hpp
 ---
 
@@ -38,7 +38,7 @@ int main() {
 
 <a id="maximize-directed-gcd-pair-score"></a>
 
-## 倍数付きGCD比較の成立組数を並べ替えで最大
+## gcd(A[i],2A[j])>1 となる i<j の個数を最大化する並べ替え
 
 正整数列を自由に並べ替える。i<j について gcd(A[i],2A[j])>1 が成立する組数を最大化する。
 
@@ -98,7 +98,7 @@ LIS長 N−1 を実現するには差が $1,2,\ldots,N-1$ の順である必要�
 
 <a id="restore-circular-prefix-record-counts"></a>
 
-## 全循環回転の接頭辞記録最大数を満たす置換
+## 巡回シフトごとの接頭辞最大値更新回数から順列を復元
 
 0,…,N−1 回右循環させたそれぞれの接頭辞最大値更新数が与えられる。全更新数を実現する置換を求める。
 

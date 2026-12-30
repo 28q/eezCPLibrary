@@ -41,7 +41,7 @@
   {
     "id": "exposed-disc-pair-removal",
     "family": "grid",
-    "title": "重なる円板から露出した同色対を消す最大枚数を求める",
+    "title": "交差する円板集合から露出している同色対を削除する最大個数",
     "problem": "前後順に重なる色付き円板がある。手前の残り円板と内部が重ならない二枚は同色なら同時に消せる。最大何枚を消せるか、その手順を求める。",
     "result": "最適除去対列。外接のみでは覆われない。",
     "path": "daily/algorithm/ExposedDiscPairRemoval.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "compacting-pair-patience",
     "family": "grid",
-    "title": "同値近接対を消して行優先に詰め直す盤の最少残数を求める",
+    "title": "同値近接対の削除と行優先列圧縮による最小残存数",
     "problem": "一列のカードを幅Wに折り返す。八近傍の同値対を消し、残りを元順で左上から詰め直す。最少の残存枚数と一手順を返す。",
     "result": "最小残数、元番号の除去対列。",
     "path": "daily/algorithm/CompactingPairPatience.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "orthogonal-royal-move-audit",
     "family": "grid",
-    "title": "直交二駒の指示手を違反・継続・手詰まりに分類する",
+    "title": "直交移動二点の操作合法性と停止条件の判定",
     "problem": "一歩の直交駒Kと飛車型の駒Qがあり、相手が到達可能なマスには動けない。Qの指示手に対し、状態違反・移動違反・相手隣接・継続・手詰まりを区別する。",
     "result": "五種の状態と任意の次のKの合法着手先。",
     "path": "daily/algorithm/OrthogonalRoyalMoveAudit.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "consecutive-room-run",
     "family": "grid",
-    "title": "連番の部屋だけに進める迷路の最長訪問列を求める",
+    "title": "値が 1 ずつ増加する格子隣接路の最大長",
     "problem": "1..HWの異なる番号の部屋から、隣のちょうど1大きい番号にだけ進める。四近傍の最長訪問列を求め、同長なら最も小さい開始番号を選ぶ。",
     "result": "開始番号と経路。",
     "path": "daily/algorithm/ConsecutiveRoomRun.hpp",

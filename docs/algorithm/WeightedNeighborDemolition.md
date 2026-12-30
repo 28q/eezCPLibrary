@@ -1,5 +1,5 @@
 ---
-title: 残っている隣接頂点の重み和の最大値を最小にして全頂点を撤去する
+title: 隣接残存頂点重み和の最大値を最小化する頂点削除順
 documentation_of: ../../daily/algorithm/WeightedNeighborDemolition.hpp
 ---
 

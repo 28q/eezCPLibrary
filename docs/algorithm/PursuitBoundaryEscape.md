@@ -1,5 +1,5 @@
 ---
-title: 複数の追手より先に境界へ着く安全な最短経路
+title: 複数始点の最早到達時刻を厳密に下回る境界への最短路
 documentation_of: ../../daily/algorithm/PursuitBoundaryEscape.hpp
 ---
 

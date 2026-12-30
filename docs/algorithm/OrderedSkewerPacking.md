@@ -1,5 +1,5 @@
 ---
-title: 三色を順に通る水平・垂直の串を重ねず最多本取る
+title: 三色の指定パターンをなす水平・垂直三連続セルの最大非重複選択
 documentation_of: ../../daily/algorithm/OrderedSkewerPacking.hpp
 ---
 

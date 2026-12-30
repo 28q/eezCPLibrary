@@ -1,5 +1,5 @@
 ---
-title: 到着時刻つきの車列を片岸から渡す
+title: 到着時刻付きFIFO列の容量制限付き往復スケジューリング
 documentation_of: ../../daily/algorithm/TimedFerryConvoys.hpp
 ---
 

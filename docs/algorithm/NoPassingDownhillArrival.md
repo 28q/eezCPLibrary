@@ -1,5 +1,5 @@
 ---
-title: 先行車を追い越せない加速走行の最早到着
+title: 区分線形な位置上限と加速度上限の最早到達時刻
 documentation_of: ../../daily/algorithm/NoPassingDownhillArrival.hpp
 ---
 

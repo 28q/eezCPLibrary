@@ -1,5 +1,5 @@
 ---
-title: 二進語の操作予算・短語の組み立て・頻度の修復
+title: 二値列の費用付き操作・パターン連結・頻度均一化
 documentation_of: ../../daily/string/BinaryWordBudgetsAndAssemblies.hpp
 ---
 
@@ -19,7 +19,7 @@ documentation_of: ../../daily/string/BinaryWordBudgetsAndAssemblies.hpp
 
 ## 01と10の部分列の異なる料金を最小化して空欄を埋める
 
-0・1・?の列と01・10の各料金に対し、?を二進文字に置換し、異なる文字の順序付き位置対の総料金を最小化する。
+0,1,? の文字列と順序対01,10の重みが与えられる。?を0または1に置換し、i<j で文字が異なる添字対の重み和を最小化する。
 
 - **API:** `fill_binary_holes_minimizing_pair_penalties(s,c01,c10)`。料金は非負。全位置対数×高い方の料金がint64に収まる場合を扱う。
 - **根拠:** 01が安いとき、?に代入した1とその右の?の0を入れ替えると費用は上がらない。二点間の各字による差もこの方向で同符号だからである。従って?に限って先に0、後に1という全境界だけ試せばよく、移す1字の寄与を左右の0・1数から更新する。10が安ければ文字を逆に扱う。
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/BinaryWordBudgetsAndAssemblies.hpp
 
 <a id="text-flip-all-but-one-fixed-rounds-lex-maximum"></a>
 
-## 毎回1位置だけ除く全反転をちょうど指定回数行って辞書最大にする
+## 一点以外の全反転をちょうど K 回行った辞書順最大二値列
 
 二進語と回数 $K$ に対し、毎回1位置を選んでその位置以外を全て反転し、ちょうど $K$ 回後の辞書順最大語を求める。
 
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/BinaryWordBudgetsAndAssemblies.hpp
 
 <a id="text-replace-to-equal-positive-frequency-in-fixed-length-word"></a>
 
-## 同じ長さを保つ点置換だけで全文の正頻度を平坦にする
+## 正の各文字頻度を等しくする最小一点置換数
 
 英小文字列の好きな位置を別の文字に置き換え、現れる全ての文字の出現回数を等しくする最小置換数と語を求める。
 

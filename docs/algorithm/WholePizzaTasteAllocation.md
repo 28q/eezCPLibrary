@@ -1,5 +1,5 @@
 ---
-title: 丸ごとでしか発注できない二種類の食事を最少個数に抑えた上で満足度を最大化する
+title: 一括サイズ単位で二種類の資源を用意する最少個数下の線形利得最大化
 documentation_of: ../../daily/algorithm/WholePizzaTasteAllocation.hpp
 ---
 

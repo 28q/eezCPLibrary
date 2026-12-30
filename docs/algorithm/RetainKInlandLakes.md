@@ -1,5 +1,5 @@
 ---
-title: 囲まれた湖をちょうど K 個だけ残す最少埋め立て
+title: 外周と非連結な四連結成分を K 個残す最少セル削除
 documentation_of: ../../daily/algorithm/RetainKInlandLakes.hpp
 ---
 

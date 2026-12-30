@@ -2,7 +2,7 @@
   {
     "id": "count-cyclic-sliding-window-sort-preimages",
     "family": "perm",
-    "title": "巡回窓ソート後の順列の逆像数",
+    "title": "円環上の固定長区間ソートを K 回行った結果の逆像数",
     "problem": "長さ N の置換に対して、開始位置 0,1,… を円環上で進めながら幅 M の連続窓を昇順ソートする操作を K 回行う。到達先 Q を指定し、元の置換の個数を求める。",
     "result": "正の法 mod での個数。K は64ビット符号なし整数。",
     "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "minimum-swaps-across-only-correct-positions",
     "family": "perm",
-    "title": "内側がすべて正位置の2項交換で整列",
+    "title": "内側がすべて固定点である添字対の交換による最小整列費用",
     "problem": "置換 P に対し、i<j の厳密な内側の全位置 k で P[k]=k が成立する場合だけ i,j を交換できる。昇順整列に要する最小手数、最小距離費用（各交換 j−i）、および両方を達成する交換列を求める。",
     "result": "費用2種（64ビット）と交換列。列の出力上限は move_limit、費用だけのAPIは上限なし。",
     "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
@@ -45,7 +45,7 @@
   {
     "id": "least-worst-permutation-block-division",
     "family": "perm",
-    "title": "相手が最大化する区間再配置の辞書順最小化",
+    "title": "K 区間に分割した後のブロック順の辞書順最大値を最小化",
     "problem": "置換 P を K 個の非空連続区間に分割する。相手は区間の順序を自由に変更して連結列を辞書順最大化する。その最悪結果を辞書順最小にする分割を求める。",
     "result": "分割の開始添字 K 個と、その分割での最悪連結列。",
     "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
@@ -59,7 +59,7 @@
   {
     "id": "maximum-rearranged-adjacent-xor-pyramid",
     "family": "perm",
-    "title": "毎段自由に並べ替える隣接 XOR 三角形の最大値",
+    "title": "任意並べ替えと隣接 XOR 縮約を交互に行う最終値最大化",
     "problem": "非負64ビット列 A（N≥2）に対して、任意に並べ替えた後で隣接2項の XOR からなる長さ1短い列へ同時に置き換える。残り1項まで繰り返したときの最大値を求める。",
     "result": "最後の1項の最大値。操作列は返さない。",
     "path": "daily/algorithm/PermutationAdvancedProcessQueries.hpp",
@@ -129,7 +129,7 @@
   {
     "id": "ranked-layered-almost-sorted-permutation",
     "family": "perm",
-    "title": "下がり幅1以下の置換の辞書順 K 番目",
+    "title": "P[i+1]≥P[i]−1 を満たす順列の辞書順 K 番目",
     "problem": "全隣接位置で P[i+1]≥P[i]−1 を満たす長さ N の置換を辞書順に並べ、1始まりの順位 K に対応する置換を求める。",
     "result": "具体例または順位範囲外の nullopt。",
     "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
@@ -185,7 +185,7 @@
   {
     "id": "sort-permutation-with-prescribed-increasing-suffix-adds",
     "family": "perm",
-    "title": "時刻ごとの増分を接尾辞に加える整列計画",
+    "title": "各 t で接尾辞に t を加算して非減少にする構成",
     "problem": "0始まり置換 P に対し時刻 t=1,…,N に、任意の非空接尾辞の全値へ t を加える。最終列を昇順にできる接尾辞の開始位置を求める。",
     "result": "N 回分の開始添字。最小手数を求める問題ではない。",
     "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
@@ -213,7 +213,7 @@
   {
     "id": "maximize-resetting-accumulator-permutation",
     "family": "perm",
-    "title": "閾値でリセットする加算器の最大化",
+    "title": "x←x+p（x<p）、それ以外は0とする漸化式の最大最終値",
     "problem": "1,…,N の順列を使い、初期値 x=0 から順に p を読む。x<p なら x←x+p、それ以外は x←0 とする。最終値を最大化する順列を求める。",
     "result": "最大値を達成する1始まり置換。",
     "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
@@ -241,7 +241,7 @@
   {
     "id": "count-pair-orders-unsorted-in-both-coordinates",
     "family": "perm",
-    "title": "2座標のどちらでも非整列なペア順序を数える",
+    "title": "2座標とも非減少ではない整数対の並べ替え数",
     "problem": "N 個の添字で区別された整数ペア (a[i],b[i]) を並べ替える。第1座標列も第2座標列も非減少列ではない順番を数える。",
     "result": "正の法 mod での個数。同じ値のペアでも添字が異なれば区別。",
     "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
@@ -255,7 +255,7 @@
   {
     "id": "unmerge-competitive-head-selection",
     "family": "perm",
-    "title": "未整列2列から先頭の小さい方を取る合流の逆問題",
+    "title": "二列の先頭最小値を順に取るマージ結果からの元列復元",
     "problem": "置換 P と左列の長さ L が与えられる。未整列の2列から毎回先頭値の小さい方を取得し連結した結果が P となる元の2列を求める。",
     "result": "分解の具体例または nullopt。",
     "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
@@ -269,7 +269,7 @@
   {
     "id": "minimum-l1-priority-group-reranking",
     "family": "perm",
-    "title": "優先グループを上位にする最小 L1 再順位付け",
+    "title": "二値フラグで順位を分離する順位変化絶対値和の最小化",
     "problem": "項目の元順位置換 P と0/1優先フラグが与えられる。全1項目の順位値を全0項目より大きくしたうえで、元順位からの絶対変化和を最小化する新順位置換を求める。",
     "result": "条件を満たす最適な順位置換。",
     "path": "daily/algorithm/PermutationRankAndMergePlans.hpp",
@@ -325,7 +325,7 @@
   {
     "id": "minimum-alternating-global-pair-half-swaps",
     "family": "perm",
-    "title": "全隣接ペア交換と全半列交換の最短整列",
+    "title": "偶奇隣接対の同時交換と前半・後半交換による最小整列回数",
     "problem": "偶数長の置換に対し、全ペア (0,1),(2,3),… を同時交換する操作 A と、前半・後半を同時交換する操作 B を許す。この2種の操作で整列する最小手数を求める。",
     "result": "最短操作列（0=A、1=B）または nullopt。",
     "path": "daily/algorithm/PermutationLocalRearrangementQueries.hpp",

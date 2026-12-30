@@ -1,5 +1,5 @@
 ---
-title: 三色一個ずつ配る割当の最小の総幅と、その達成数を求める
+title: 三色の位置列の一対一割当で組内位置幅の総和最小化と達成数
 documentation_of: ../../daily/algorithm/TricolorMinSpanAllocations.hpp
 ---
 

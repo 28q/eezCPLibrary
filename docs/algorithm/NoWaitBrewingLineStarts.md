@@ -1,5 +1,5 @@
 ---
-title: 工程間で待てない製造ラインの最短完了時刻
+title: 工程間待機不可・順序固定のフローショップ最短完了時刻
 documentation_of: ../../daily/algorithm/NoWaitBrewingLineStarts.hpp
 ---
 

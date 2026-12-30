@@ -1,5 +1,5 @@
 ---
-title: 水平に鉱石を一つ砕き浮いた塊を下へ落とす
+title: 行方向の先頭セル削除と非支持四連結成分の落下
 documentation_of: ../../daily/algorithm/BrokenMineralCave.hpp
 ---
 

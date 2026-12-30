@@ -1,5 +1,5 @@
 ---
-title: グループ内の道路を同じ単価で敷設する最小費用
+title: 一様重みのクリーク集合の和グラフの最小全域木
 documentation_of: ../../daily/algorithm/PricedCliqueRoadGroupPurchases.hpp
 ---
 

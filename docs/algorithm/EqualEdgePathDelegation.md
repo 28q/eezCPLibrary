@@ -1,5 +1,5 @@
 ---
-title: 木の全道路を同じ辺数の単純路へ分担できる長さを列挙する
+title: 木の全辺を等長単純路へ分解可能な長さの列挙
 documentation_of: ../../daily/algorithm/EqualEdgePathDelegation.hpp
 ---
 

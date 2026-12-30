@@ -1,5 +1,5 @@
 ---
-title: 開始費用と日産を持つ独立な生産ラインで、正味の目標量に達する最初の日を求める
+title: 開始費用と線形増加量のある独立資源の目標到達時刻
 documentation_of: ../../daily/algorithm/IndependentSetupPaybackDay.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 同色の大きな連結成分を同時に消して落とす
+title: 同値四連結成分のサイズ閾値付き同時削除・列圧縮
 documentation_of: ../../daily/algorithm/ColorClusterGravityChains.hpp
 ---
 

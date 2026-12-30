@@ -1,5 +1,5 @@
 ---
-title: 歩幅ごとの非減少列にする最少置換を復元する
+title: i と i+K の値が非減少になる最小一点置換数
 documentation_of: ../../daily/algorithm/StrideMonotoneReplacements.hpp
 ---
 

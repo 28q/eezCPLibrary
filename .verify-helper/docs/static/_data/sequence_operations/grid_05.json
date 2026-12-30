@@ -2,7 +2,7 @@
   {
     "id": "stocked-stripe-painting",
     "family": "grid",
-    "title": "在庫のある色で幅二以上の帯を敷く",
+    "title": "色別個数上限付き幅2以上の単色帯による全盤敷き詰め",
     "problem": "高さ H、幅 W の盤面と色別の塗料個数に対し、盤面全体を同方向の帯で覆う。各色は高々一本、帯幅は二以上、各セルが塗料一個を消費する。",
     "result": "到達判定・帯ごとの割当",
     "path": "daily/algorithm/StockedStripePainting.hpp",
@@ -18,7 +18,7 @@
   {
     "id": "visible-abcboard",
     "family": "grid",
-    "title": "最初に見える文字から ABC 盤面を構成する",
+    "title": "行・列のラベル数と最初の非空ラベル指定による配置構成",
     "problem": "$3\\le N\\le5$ の正方形に A,B,C を各行各列にちょうど一個ずつ配置する。左から見た各行、上から見た各列の最初の文字が指定どおりになる盤面を求める。",
     "result": "可能性・配置例",
     "path": "daily/algorithm/VisibleABCBoard.hpp",
@@ -46,7 +46,7 @@
   {
     "id": "diagonal-palette-assignment",
     "family": "grid",
-    "title": "斜めの剰余類ごとに異なる色を割り当てる",
+    "title": "(i+j) mod K ごとに異なるラベルを割り当てる最小変更費用",
     "problem": "整数色の盤面、色変換費用、正整数 K に対し、$(i+j)\\bmod K$ の等しいセルを同色にし、異なる剰余類には別色を割り当てる最小費用を求める。",
     "result": "最小費用・類ごとの色",
     "path": "daily/algorithm/DiagonalPaletteAssignment.hpp",
@@ -89,7 +89,7 @@
   {
     "id": "ordered-apple-cut-count",
     "family": "grid",
-    "title": "上または左を順に渡すピザ切断列を数える",
+    "title": "各片が1セル以上を含む二値盤の K 片への上・左逐次切断順数",
     "problem": "りんごのあるセルを 1 で表す。毎回、手元の長方形から上側または左側を切って渡し、右下を含む側を残す。最終的な K 片すべてにりんごが一個以上ある切断順の数を求める。",
     "result": "切断順の数（指定した法）",
     "path": "daily/algorithm/OrderedAppleCutCount.hpp",
@@ -131,7 +131,7 @@
   {
     "id": "arrow-grid-reroute",
     "family": "grid",
-    "title": "矢印を書き換えて目標へ導く",
+    "title": "格子の機能グラフで指定終点へ到達させる最少方向変更",
     "problem": "上下左右の矢印と壁からなる格子に対し、いくつかのセルの矢印を一度ずつ書き換え、始点から矢印に従うと終点に着くようにする。最小の変更数を求める。",
     "result": "最少変更数・新しい矢印・経路",
     "path": "daily/algorithm/ArrowGridReroute.hpp",

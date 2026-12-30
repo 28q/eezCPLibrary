@@ -1,5 +1,5 @@
 ---
-title: 利用休止時間帯のあるバスと徒歩での最遅出発
+title: 共通時間帯の使用禁止付き辺と通常辺による最遅出発時刻
 documentation_of: ../../daily/algorithm/LastDepartureTransitBlackout.hpp
 ---
 

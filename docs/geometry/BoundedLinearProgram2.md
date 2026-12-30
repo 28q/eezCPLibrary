@@ -1,5 +1,5 @@
 ---
-title: 閉区間の箱と半平面上の2変数線形計画
+title: 変数の上下限制約・半平面制約付き 2 変数線形計画
 documentation_of: ../../daily/geometry/BoundedLinearProgram2.hpp
 ---
 

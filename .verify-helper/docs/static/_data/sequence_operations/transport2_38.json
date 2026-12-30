@@ -2,7 +2,7 @@
   {
     "id": "no-passing-downhill-arrival",
     "family": "transport",
-    "title": "先行車を追い越せない加速走行の最早到着",
+    "title": "区分線形な位置上限と加速度上限の最早到達時刻",
     "problem": "時刻と位置を結ぶ区分線形な先行車の観測列が与えられる。初速 0、指定の加速度上限の下で先行車を追い越さず目的地点へ着く最早時刻を求める。",
     "result": "指定加速度での最早到着時刻（浮動小数近似）",
     "path": "daily/algorithm/NoPassingDownhillArrival.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "construct-exact-sliding-route-count",
     "family": "transport",
-    "title": "始点から終点までの道数が指定値になる滑り台網",
+    "title": "始点終点間の経路数を M にする N 頂点DAG構成",
     "problem": "頂点数 $N$ と希望する始終点経路数 $M$ が与えられる。平行辺のない有向非巡回網で経路数をちょうど $M$ にする構成を求める。",
     "result": "指定した経路数を持つ道路列、または実現不能",
     "path": "daily/algorithm/ExactSlidingRouteCountNetwork.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "two-stride-ancestor-painting-expectation",
     "family": "transport",
-    "title": "二種類の祖先ジャンプで塗られる駅数の期待値",
+    "title": "独立一様な始点から二種類の固定距離祖先ジャンプで訪問する頂点数の期待値",
     "problem": "根付き木で二人が独立一様に出発駅を選ぶ。各自が出発駅と、指定歩幅ずつ根へ戻るたびに到達する駅を塗る。少なくとも一度塗られる駅数の期待値を求める。",
     "result": "塗られる異なる駅数の期待値。各歩幅の駅別通過元数も取得可能",
     "path": "daily/algorithm/TwoStrideAncestorPaintingExpectation.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "origin-only-color-outfit-visits",
     "family": "transport",
-    "title": "原点でのみ装備を替えて色別の地点を巡る最短距離",
+    "title": "原点でのみラベルを変更できる一次元 K 点訪問最短距離",
     "problem": "非負の位置と必要装備の色が各訪問先に指定される。装備交換は原点だけで可能。原点発・帰還不要で、指定個数の訪問先を完了する最短移動距離を求める。",
     "result": "必要個数を回収するための最少の総移動距離",
     "path": "daily/algorithm/OriginOnlyOutfitColorVisits.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "signed-neighborhood-lighthouse-benefit",
     "family": "transport",
-    "title": "木の灯台が照らす駅の符号付き価値和最大化",
+    "title": "木の閉近傍和集合の符号付き重み和最大化",
     "problem": "木の駅に正負の価値がある。任意の駅へ灯台を置き、その駅と隣駅を照らす。重複を一度だけ数えるとき、照らされる駅の価値和の最大値を求める。",
     "result": "照明された異なる駅の価値和の最大値",
     "path": "daily/algorithm/SignedNeighborhoodLighthouseBenefit.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "descending-stops-with-turn-energy",
     "family": "transport",
-    "title": "降下する行程で向き替え費用を引いた回収点最大化",
+    "title": "下向き単調移動と水平移動方向反転費用付き最大重み経路",
     "problem": "疎な平面上の報酬地点と向き替え費用が与えられる。上昇はできず、水平移動は現在の向きのみ。右向きで左上から出発し、各報酬を一度だけ得る行程の最大純益を求める。",
     "result": "動く向きの反転費用を引いた最大純益",
     "path": "daily/algorithm/DescendingStopsWithTurnEnergy.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "level-equalizing-water-containers",
     "family": "transport",
-    "title": "木状の連通容器で完全に満ちた容器数を照会",
+    "title": "木の深さ別頂点数と累積資源量から満容量の頂点数を求める",
     "problem": "根を最下段とする木に単位容量の容器がある。水は低い段から同じ高さに均等にたまる。累積投入量ごとに満杯になる容器数を求める。",
     "result": "投入量から求めた完全に満杯の容器数",
     "path": "daily/algorithm/LevelEqualizingWaterContainers.hpp",
@@ -100,7 +100,7 @@
   {
     "id": "scheduled-corridor-sightseeing",
     "family": "transport",
-    "title": "定期便の列を乗り継ぎ締切内の観光駅数を最大化",
+    "title": "周期辺の列における固定待機時間付き選択の締切内最大個数",
     "problem": "順番の決まった各区間に初便時刻・周期・所要時間がある。各出発駅で一度だけ定時間の観光を選べる。最終駅への締切を守って観光できる最多の駅数を求める。",
     "result": "締切までの最多観光駅数とその最早終着時刻、または到着不能",
     "path": "daily/algorithm/ScheduledCorridorSightseeing.hpp",
@@ -114,7 +114,7 @@
   {
     "id": "threshold-truck-tolls-on-root-road",
     "family": "transport",
-    "title": "積載量を閾値として帰路にかかる通行料の最大公約数",
+    "title": "根パスの閾値条件付き辺重みGCDクエリ",
     "problem": "根付き木の道路に重量制限と通行料がある。各注文は指定駅から根へ戻り、積載量が制限以上の道路で通行料を支払う。各注文の料金の最大公約数を求める。",
     "result": "各注文で支払い対象となる通行料の最大公約数（空なら 0）",
     "path": "daily/algorithm/ThresholdTruckTollsOnRootRoad.hpp",
@@ -128,7 +128,7 @@
   {
     "id": "score-window-connected-road-openings",
     "family": "transport",
-    "title": "得点範囲を守って隣接駅を開設する有効な順序数",
+    "title": "接頭辞重み和が許容区間内となる連結頂点追加順の数",
     "problem": "各駅に得点と開設直前の許容得点区間がある。最初の駅は自由で、以降は既開設のどれかに隣接する駅を一つずつ開く。合計が目標となる異なる開設順序数を求める。",
     "result": "目標得点で終了する有効な開設順序の個数",
     "path": "daily/algorithm/ScoreWindowConnectedRoadOpenings.hpp",

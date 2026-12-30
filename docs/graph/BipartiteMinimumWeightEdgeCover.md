@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/BipartiteMinimumWeightEdgeCover.hpp
 
 ## 問題例
 
-左右の各拠点が少なくとも一本の回線を持つよう、設置費用付きの回線候補から最小費用の組合せを求める。
+辺重み付き二部グラフで、各頂点に少なくとも一本接続する辺集合の最小重み和を求める。
 
 ## API
 

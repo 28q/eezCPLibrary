@@ -41,7 +41,7 @@
   {
     "id": "exterior-hex-facade",
     "family": "grid",
-    "title": "六角形の建物で外から飾れる壁の長さを数える",
+    "title": "六角格子における穴の周長を除いた外周長",
     "problem": "六角格子上の建物の並びに対し、外から空地だけを通って到達できる壁の辺数を求める。建物に囲まれた中庭の壁は含めない。",
     "result": "建物の外周に露出する単位辺数。",
     "path": "daily/algorithm/ExteriorHexFacade.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "sandcastle-wave-times",
     "family": "grid",
-    "title": "砂の強度と周囲八マスによる同時崩壊時刻を求める",
+    "title": "各セルの八近傍零個数が閾値以上となる反復削除時刻",
     "problem": "各マスが更地または強度付きの砂である。波ごとに八近傍の更地数が強度以上の砂が同時に崩れる。各マスが崩れる波の番号と最終崩壊波を求める。",
     "result": "初期更地0、不崩壊−1の時刻盤と最後の波数。",
     "path": "daily/algorithm/SandcastleWaveTimes.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "longest-thin-ice-trail",
     "family": "grid",
-    "title": "割った氷に戻らず歩ける最大マス数を求める",
+    "title": "障害物付き格子の最長単純路",
     "problem": "四近傍でつながる薄氷のどこからでも出発できる。一度踏んだマスには二度と戻れない。何マスを続けて踏めるかの最大値を求める。",
     "result": "厳密な最大長。探索上限を超えたら length_error。",
     "path": "daily/algorithm/LongestThinIceTrail.hpp",
@@ -120,7 +120,7 @@
   {
     "id": "corner-motif-flag-completions",
     "family": "grid",
-    "title": "三文字のL字模様を含む旗の補完数を数える",
+    "title": "三文字の指定 L 字パターンを少なくとも一つ含む補完数",
     "problem": "J・O・I と空欄でできた旗を三文字で埋める。J の右が O、同じ J の下が I となる位置を一つ以上持つ補完数を求める。",
     "result": "正の指定法での補完数。",
     "path": "daily/algorithm/CornerMotifFlagCompletions.hpp",

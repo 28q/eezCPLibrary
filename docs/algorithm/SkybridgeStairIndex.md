@@ -1,5 +1,5 @@
 ---
-title: 高層街の空中通路を使う階段の最少段数を二点間で引く
+title: 隣接列間の同高さ移動費 0・列内の垂直移動費 1 の最短距離クエリ
 documentation_of: ../../daily/algorithm/SkybridgeStairIndex.hpp
 ---
 

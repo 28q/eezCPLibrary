@@ -1,5 +1,5 @@
 ---
-title: 各壁を独立に1個だけ開いたときその位置から届く広さを求める
+title: 各壁セルを独立に通過可能にした後の四連結成分サイズ
 documentation_of: ../../daily/algorithm/SingleWallOpeningSizes.hpp
 ---
 

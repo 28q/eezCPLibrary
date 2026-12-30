@@ -1,5 +1,5 @@
 ---
-title: 割った氷に戻らず歩ける最大マス数を求める
+title: 障害物付き格子の最長単純路
 documentation_of: ../../daily/algorithm/LongestThinIceTrail.hpp
 ---
 

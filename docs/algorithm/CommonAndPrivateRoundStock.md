@@ -1,5 +1,5 @@
 ---
-title: 共有箱と個人箱をすべて空にできる担当の巡回順を数える
+title: 共有・個別の非負整数残量を巡回順に全消費できる順列数
 documentation_of: ../../daily/algorithm/CommonAndPrivateRoundStock.hpp
 ---
 

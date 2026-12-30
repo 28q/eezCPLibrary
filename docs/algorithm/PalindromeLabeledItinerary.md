@@ -1,5 +1,5 @@
 ---
-title: 路線の標識列が回文になる最短移動
+title: 辺ラベル列が回文となるグラフ最短路
 documentation_of: ../../daily/algorithm/PalindromeLabeledItinerary.hpp
 ---
 

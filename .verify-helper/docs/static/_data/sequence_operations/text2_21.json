@@ -17,7 +17,7 @@
   {
     "id": "text-deletion-free-swaps-avoid-source-prefix",
     "family": "text",
-    "title": "自由交換と最少削除で元の接頭辞と全位置を違える",
+    "title": "任意交換と削除で元の等長接頭辞との全位置不一致にする最小削除数",
     "problem": "語に対し、文字を自由に交換し、一部を削除して、同じ長さの元語接頭辞と全位置で文字が異なる語を作る最少削除数を求める。",
     "result": "最少削除数と結果の一例",
     "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
@@ -32,7 +32,7 @@
   {
     "id": "text-sort-largest-subsequence-right-rotation",
     "family": "text",
-    "title": "毎回最大の部分列だけを右回転して整列する",
+    "title": "辞書順最大部分列の単位右回転による最小整列回数",
     "problem": "語に対し、その時点の辞書順最大部分列を1つ右循環する操作だけで昇順にできるか、できるなら最少回数を求める。",
     "result": "最少回数と初回の選択添字、あるいは不可能",
     "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
@@ -62,7 +62,7 @@
   {
     "id": "text-backspace-by-case-class",
     "family": "text",
-    "title": "小文字用と大文字用の独立した消去キーを再生する",
+    "title": "b と B による直近の小文字・大文字の削除付き文字入力",
     "problem": "英字のキー列に対し、bは直近の小文字、Bは直近の大文字を消去するとき、最後の表示を求める。",
     "result": "入力順に残る表示語",
     "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
@@ -92,7 +92,7 @@
   {
     "id": "text-minimum-binary-pieces-to-sort-by-rearrangement",
     "family": "text",
-    "title": "区切った二進語を並べ替えて整列する最小片数を求める",
+    "title": "連続部分文字列の順序変更で二値列を整列する最小分割数",
     "problem": "二進語に対し、連続片に切り分け、各片内の順序を保って片を並べ替えた結果が昇順となる最少片数を求める。",
     "result": "元語の分割と最少片の並べ順",
     "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "text-shortest-superword-with-factor-and-subsequence",
     "family": "text",
-    "title": "一方を連続に、他方を部分列に含む最短語を構成する",
+    "title": "一方を部分文字列・他方を部分列として含む最短文字列",
     "problem": "二語に対し、一方を連続部分文字列として、他方を部分列として含む最短の語を求める。",
     "result": "最短語と連続部分の開始位置",
     "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
@@ -122,8 +122,8 @@
   {
     "id": "text-minimum-two-display-append-copy-plan",
     "family": "text",
-    "title": "2画面への追記と全体コピーで2語を最短時間で入力する",
-    "problem": "空の2画面に対し、一方への1字追記または一方の内容で他方を上書きする操作で指定の2語を表示する最小時間を求める。",
+    "title": "二列の末尾文字追加と全体コピーによる指定二列の最小構成回数",
+    "problem": "二つの空文字列を保持する。一方の末尾への一文字追加、または一方の全文による他方の上書き操作を用いて、指定された二文字列を得る最小操作回数を求める。",
     "result": "最小時間と共有してコピーする接頭辞長",
     "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
     "anchor": "text-minimum-two-display-append-copy-plan",
@@ -137,7 +137,7 @@
   {
     "id": "text-maximize-decimal-decrement-left-swaps",
     "family": "text",
-    "title": "左へ1つ進むたびに桁を1減らせる十進語を最大化する",
+    "title": "隣接交換時に左移動する桁を1減らす十進数字列の辞書順最大化",
     "problem": "十進桁列に対し、正の桁を1減らして左の桁と交換する操作を繰り返して得られる辞書順最大語を求める。",
     "result": "最大語と、現在位置から左へ動かす区間の圧縮列",
     "path": "daily/string/PrefixErasureAndScreenPlans.hpp",

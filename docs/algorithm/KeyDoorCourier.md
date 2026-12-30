@@ -1,5 +1,5 @@
 ---
-title: 色鍵を回収して施錠された通路を進む
+title: 頂点ラベルの取得と辺の必要ラベル集合付き有向グラフ最短路
 documentation_of: ../../daily/algorithm/KeyDoorCourier.hpp
 ---
 

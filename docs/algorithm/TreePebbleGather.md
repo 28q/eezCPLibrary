@@ -1,5 +1,5 @@
 ---
-title: 木を上るたびに石をまとめる
+title: 木上の片方向のトークン併合による集約
 documentation_of: ../../daily/algorithm/TreePebbleGather.hpp
 ---
 

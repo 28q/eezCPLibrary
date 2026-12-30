@@ -1,5 +1,5 @@
 ---
-title: ランプを反転しながら目的駅へ歩く
+title: 訪問頂点の二値状態を反転する指定最終状態の最短有向歩道
 documentation_of: ../../daily/algorithm/LampToggleWalk.hpp
 ---
 

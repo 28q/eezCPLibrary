@@ -1,5 +1,5 @@
 ---
-title: 対戦前の勝数差が高々一の勝ち抜き大会で、優勝者の最多試合数を求める
+title: 子の高さ差が高々 1 の全二分木の最大高さ
 documentation_of: ../../daily/algorithm/BalancedFinalistWinDepth.hpp
 ---
 

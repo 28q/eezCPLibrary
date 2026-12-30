@@ -1,5 +1,5 @@
 ---
-title: 移送損失のある液量を正確な有理数で均等化する
+title: 損失付き要素間移送による最大共通値の厳密計算
 documentation_of: ../../daily/algorithm/LossyLiquidLeveling.hpp
 ---
 

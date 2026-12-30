@@ -1,5 +1,5 @@
 ---
-title: 指定タイルの隣に順番に接着して外枠と重なりを調べる
+title: 格子正方形の辺接続による座標配置と外接矩形・重複判定
 documentation_of: ../../daily/algorithm/EdgeAttachedSquareArtwork.hpp
 ---
 

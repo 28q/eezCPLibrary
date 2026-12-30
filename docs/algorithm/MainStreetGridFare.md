@@ -1,5 +1,5 @@
 ---
-title: 一定間隔の大通りだけ安い無限格子の最少運賃
+title: 周期的な低費用行・列を持つ無限格子最短路
 documentation_of: ../../daily/algorithm/MainStreetGridFare.hpp
 ---
 

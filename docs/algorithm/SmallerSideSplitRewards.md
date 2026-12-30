@@ -1,5 +1,5 @@
 ---
-title: 小さい和の側を残す分割ゲームの最大総得点
+title: 分割して和の小さい側を残す反復操作の累積和最大化
 documentation_of: ../../daily/algorithm/SmallerSideSplitRewards.hpp
 ---
 

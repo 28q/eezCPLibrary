@@ -2,7 +2,7 @@
   {
     "id": "root-eccentricity-for-each-shortcut-duration",
     "family": "transport",
-    "title": "追加路の所要時間ごとに起点からの最大距離を最小化",
+    "title": "追加辺長ごとに根の離心度を最小化する木への一辺追加",
     "problem": "各辺の長さが1の木に新しい辺を一本追加する。追加辺長ごとに、根から全駅への最大最短距離を最小にした値を求める。",
     "result": "追加辺長別の最小偏心度。",
     "path": "daily/algorithm/RootShortcutEccentricityProfile.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "twice-traversable-reward-tree-queries",
     "family": "transport",
-    "title": "寄り道で報酬を回収できる木の二駅間の最大利益",
+    "title": "各辺高々二回の木歩道で初回頂点報酬−辺費用の最大値",
     "problem": "駅には初回報酬、道路には片道料金がある。各辺高々二回の制限で、指定二駅間で稼げる最大利益を求める。",
     "result": "各照会の最大純利益。",
     "path": "daily/algorithm/TwiceTraversableTreeRewards.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "long-cycle-or-spaced-station-set",
     "family": "transport",
-    "title": "長い巡回路または互いに直結しない駅の集合を構成",
+    "title": "√N 個以上の独立集合または長さ√N以上の単純閉路構成",
     "problem": "単純連結無向グラフで、頂点数の平方根切上げ個の独立頂点か、それ以上の長さの単純閉路を求める。",
     "result": "閉路順または独立集合。",
     "path": "daily/algorithm/LongCycleOrIndependentStations.hpp",
@@ -43,7 +43,7 @@
   {
     "id": "two-hop-cyclic-tour-of-every-tree-station",
     "family": "transport",
-    "title": "木の駅を二歩以内のジャンプで一巡する",
+    "title": "木の全頂点の距離2以下の巡回順列",
     "problem": "木の全駅を一回ずつ訪れて戻る。隣り合う訪問駅間が木の距離2以内である巡回順を求める。",
     "result": "距離2以内の全駅巡回順、または不可能。",
     "path": "daily/algorithm/CyclicTwoHopTreeTour.hpp",
@@ -56,7 +56,7 @@
   {
     "id": "move-piles-exactly-k-ancestors-all-roots",
     "family": "transport",
-    "title": "荷物を指定段数上の祖先へ移すゲームの根別勝敗",
+    "title": "山の任意正個数を K 祖先へ移すゲームの全根勝敗",
     "problem": "一つの山から好きな正数の荷物を指定段数上の祖先へ移す。全ての根の選択について交互ゲームの勝者を求める。",
     "result": "全根の先手勝敗。",
     "path": "daily/algorithm/FixedAncestorPileGameAllRoots.hpp",
@@ -69,7 +69,7 @@
   {
     "id": "longest-common-divisor-tree-trip",
     "family": "transport",
-    "title": "同じ約数が全駅に通る最長の木上行程",
+    "title": "頂点値の GCD が1より大きい木パスの最大長",
     "problem": "正整数の駅ラベルが与えられる。経路上の全ラベルの最大公約数が1を超える最長単純路の頂点数を求める。",
     "result": "ラベルの GCD が 1 を超える単純路の最大駅数。",
     "path": "daily/algorithm/CommonDivisorTreeTrip.hpp",
@@ -82,7 +82,7 @@
   {
     "id": "noncrossing-station-orders-on-a-circle",
     "family": "transport",
-    "title": "固定円周席に無交差で木を配置する通り数",
+    "title": "円周上に辺交差なく木を配置する順列数",
     "problem": "ラベル付きの木の全駅を固定した円周上の席に配置する。辺の弦同士が内部で交わらない配置数を求める。",
     "result": "ラベル付きの無交差配置数の剰余。",
     "path": "daily/algorithm/NoncrossingCircularTreePlacements.hpp",
@@ -95,7 +95,7 @@
   {
     "id": "uniform-subtree-clearance-rounds",
     "family": "transport",
-    "title": "残存駅から一様に選んで部分木を閉鎖する期待回数",
+    "title": "残存頂点を一様に選んで部分木を削除する全削除の期待操作数",
     "problem": "残る駅を一様に一つ選び、その駅以下を全部取り除く。全駅を取り除くまでの操作回数の期待値を求める。",
     "result": "全頂点の除去までの期待操作数。",
     "path": "daily/algorithm/UniformSubtreeClearanceRounds.hpp",
@@ -108,7 +108,7 @@
   {
     "id": "fewest-additional-stations-for-two-centroids",
     "family": "transport",
-    "title": "新駅追加の各段階で二重心にするための最少増設数",
+    "title": "葉追加の各時点で木が二重心を持つために必要な最少追加頂点数",
     "problem": "指定の親へ葉を増やして木を建築する。各段階で、重心を二つ持つ木にするための更なる最少増設数を求める。",
     "result": "各段階で更に追加すべき最少駅数。",
     "path": "daily/algorithm/GrowingTreeDoubleCentroidDeficit.hpp",
@@ -121,7 +121,7 @@
   {
     "id": "subtree-credits-excluding-future-stations",
     "family": "transport",
-    "title": "木の駅新設より後の部分木加算だけを受け取る",
+    "title": "木の葉追加と現時点の部分木加算の全操作後の頂点値",
     "problem": "初期は一駅。新駅を葉として加えるか、指定駅の現時点の部分木に得点を配る。全操作後の各駅の得点を求める。",
     "result": "新設以前の加算を含まない最終残高列。",
     "path": "daily/algorithm/GrowingTreeSubtreeCredits.hpp",

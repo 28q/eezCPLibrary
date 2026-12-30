@@ -1,5 +1,5 @@
 ---
-title: 一人の実績が変わったあと首位の顔ぶれが変わったか調べる
+title: 点更新前後の最大値をとる添字集合の変化判定
 documentation_of: ../../daily/algorithm/ChangingOutputLeaders.hpp
 ---
 

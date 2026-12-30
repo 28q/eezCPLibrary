@@ -1,5 +1,5 @@
 ---
-title: グループの最初の客に新品の箱を渡せる回数を最大化する
+title: 各ブロックを並べ替えて累積和が B の倍数となる境界数を最大化
 documentation_of: ../../daily/algorithm/FreshBatchServiceOrders.hpp
 ---
 

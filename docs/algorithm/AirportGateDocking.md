@@ -1,5 +1,5 @@
 ---
-title: 上限ゲートをもつ機体を到着順に着陸させる
+title: 未割当整数枠への個別上限付き逐次割当の最長接頭辞
 documentation_of: ../../daily/algorithm/AirportGateDocking.hpp
 ---
 

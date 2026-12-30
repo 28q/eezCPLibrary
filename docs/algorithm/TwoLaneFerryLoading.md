@@ -1,5 +1,5 @@
 ---
-title: 2車線の甲板へ到着順に積める最大台数
+title: 二容量の順序固定接頭辞割当の最大個数
 documentation_of: ../../daily/algorithm/TwoLaneFerryLoading.hpp
 ---
 

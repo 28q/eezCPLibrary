@@ -1,9 +1,9 @@
 ---
-title: 仕事時間が一単位ごと増える並列担当者へ整数仕事を配る
+title: 担当 i に k 項を割り振る費用 t[i]k(k+1)/2 の最大値最小化
 documentation_of: ../../daily/algorithm/FatigueLimitedParallelWork.hpp
 ---
 
-担当者 i が第 j 単位を処理するのに $jt_i$ 時間かかる。全員が同時に開始するとき、$H$ 単位の仕事を完了する最短時間と分担を求める。
+整数 H と係数 t[i] が与えられる。非負整数 k[i] に対し Σk[i]=H、費用 t[i]k[i](k[i]+1)/2 の最大値を最小化する。
 
 ## API
 

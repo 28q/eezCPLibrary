@@ -1,5 +1,5 @@
 ---
-title: 制限時間内に訪問するDAGの駅数を最大化
+title: 辺重み和上限付きDAGの始点終点間最大頂点数パス
 documentation_of: ../../daily/algorithm/BudgetedDagShowplaceItinerary.hpp
 ---
 

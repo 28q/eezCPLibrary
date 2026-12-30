@@ -1,5 +1,5 @@
 ---
-title: 全品を二個ずつ組にして、組ごとのまとめ売り単位数の合計を最大化する
+title: ペア分割で各組和の床除算値の総和を最大化
 documentation_of: ../../daily/algorithm/PairedBundleQuotients.hpp
 ---
 

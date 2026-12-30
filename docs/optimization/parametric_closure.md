@@ -1,5 +1,5 @@
 ---
-title: パラメトリック最大閉包と選択の閾値
+title: パラメータ付き最大重み閉集合の各頂点の閾値
 documentation_of: ../../fast/optimization/ParametricClosure.hpp
 ---
 

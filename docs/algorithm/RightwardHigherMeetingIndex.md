@@ -1,5 +1,5 @@
 ---
-title: 二つの出発位置から右の高い場所へ移って会える最左点
+title: 右方向の厳密増加値への移動で二始点から共通到達する最左位置
 documentation_of: ../../daily/algorithm/RightwardHigherMeetingIndex.hpp
 ---
 

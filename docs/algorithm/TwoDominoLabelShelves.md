@@ -1,5 +1,5 @@
 ---
-title: 両端に番号を持つ札を、同じ番号が重ならない二つの棚へ分ける
+title: 整数対を二群に分け各群で成分のラベルを重複させない割当
 documentation_of: ../../daily/algorithm/TwoDominoLabelShelves.hpp
 ---
 

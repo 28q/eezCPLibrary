@@ -1,5 +1,5 @@
 ---
-title: 順に来る客に、希望ラベルを持つ未販売品のうち最安を割り当てる
+title: ラベル条件付きの最小費用要素の逐次選択と削除
 documentation_of: ../../daily/algorithm/CheapestTaggedStockDispatch.hpp
 ---
 

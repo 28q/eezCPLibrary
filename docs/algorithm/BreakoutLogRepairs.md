@@ -1,5 +1,5 @@
 ---
-title: リセット回数ごとに経過日数の記録を最少訂正する
+title: リセット後の経過時刻列を整合させる最小訂正数（リセット回数別）
 documentation_of: ../../daily/algorithm/BreakoutLogRepairs.hpp
 ---
 

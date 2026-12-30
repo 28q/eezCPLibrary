@@ -1,5 +1,5 @@
 ---
-title: 振り出しマスのある直線でゴールまでの期待手数
+title: 指定位置で0に戻る一様正整数加算の閾値到達期待回数
 documentation_of: ../../daily/algorithm/RestartDieRoad.hpp
 ---
 

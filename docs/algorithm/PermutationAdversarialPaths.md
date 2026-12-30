@@ -1,5 +1,5 @@
 ---
-title: 時系列目標置換・敵対的並べ替え・両端転送
+title: 時系列置換の報酬最大化・GCD制約付き交換・LIS最適化
 documentation_of: ../../daily/algorithm/PermutationAdversarialPaths.hpp
 ---
 
@@ -19,7 +19,7 @@ int main() {
 
 <a id="maximize-timed-adjacent-swap-target-rewards"></a>
 
-## 各時刻高々1隣接交換で報酬目標置換を訪問
+## 各時刻で隣接交換高々1回の目標置換一致報酬最大化
 
 初期置換は昇順。各時刻 i で高々1隣接交換をした後、指定目標 P[i] と一致すれば報酬 C[i] を得られる。全時刻を処理して得られる最大報酬を求める。
 
@@ -29,7 +29,7 @@ int main() {
 
 <a id="minimax-coprime-adjacent-swap-arrangement"></a>
 
-## 自由並べ替え後の互いに素隣接交換ゲーム
+## 添字の重ならない隣接対の交換で得られる辞書順最大列の最小化
 
 正整数列 A が与えられる。先手は自由に並べ替え、後手はGCDが1の隣接2項を何度でも交換して辞書順最大化する。その最悪結果を辞書順最小にする値列を求める。
 
@@ -49,7 +49,7 @@ int main() {
 
 <a id="min-cost-lis-under-local-inversion-thresholds"></a>
 
-## 先行大値個数の下限違反を最小化するLIS長分布
+## 先行する大きい値の個数の下限制約違反と LIS 長の最適化
 
 各位置 i の閾値 A[i]（0≤A[i]≤i）が与えられる。置換 P で、iより前のP[i]より大きい項数がA[i]未満ならその位置の費用を1とする。各目標LIS長 k=1,…,N 以上を実現する最小総費用を求める。
 

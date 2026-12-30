@@ -1,5 +1,5 @@
 ---
-title: 選択数が区間内にある部分集合の最良平均値とその達成集合数を求める
+title: 指定範囲のサイズの部分集合における最大平均値と達成個数
 documentation_of: ../../daily/algorithm/BestAverageCardinalityWindow.hpp
 ---
 

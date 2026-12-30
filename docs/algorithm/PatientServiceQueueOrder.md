@@ -1,5 +1,5 @@
 ---
-title: 待ち時間が本人の処理時間以下になる客を最も多くする並び順を作る
+title: 先行処理時間の和が個別処理時間以下となる要素数最大化
 documentation_of: ../../daily/algorithm/PatientServiceQueueOrder.hpp
 ---
 

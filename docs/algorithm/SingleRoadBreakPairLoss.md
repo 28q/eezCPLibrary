@@ -1,5 +1,5 @@
 ---
-title: 一本道路の通行止めで分かれる駅対を最大化
+title: 一辺削除後に連結な頂点対数の最小値
 documentation_of: ../../daily/algorithm/SingleRoadBreakPairLoss.hpp
 ---
 

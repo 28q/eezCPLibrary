@@ -1,5 +1,5 @@
 ---
-title: 同時に空く窓口の選択から次人を担当可能な全員を求める
+title: 同時に空く並列処理器の任意選択で次タスクを担当可能な処理器集合
 documentation_of: ../../daily/algorithm/TiedInterviewServerPossibilities.hpp
 ---
 

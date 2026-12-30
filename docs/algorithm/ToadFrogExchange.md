@@ -1,5 +1,5 @@
 ---
-title: 向き付きのカエルが1匹を飛び越える
+title: 唯一空き位置への方向付き隣接移動・飛越による最短列変換
 documentation_of: ../../daily/algorithm/ToadFrogExchange.hpp
 ---
 

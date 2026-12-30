@@ -1,5 +1,5 @@
 ---
-title: 希望枠から順に停めた車の入庫順を復元する
+title: 希望添字からの逐次空き位置割当における挿入順復元
 documentation_of: ../../daily/algorithm/ParkingArrivalOrder.hpp
 ---
 

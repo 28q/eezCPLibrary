@@ -16,7 +16,7 @@
   {
     "id": "bag-fading-happiness-selections",
     "family": "multiset",
-    "title": "一人選ぶたび未選択全員の得点が下がるとき、選択得点の合計を最大化する",
+    "title": "選択ごとに未選択値が減少する固定個数選択の最大和",
     "problem": "各人には非負の初期得点がある。一人を選ぶと現在の得点を獲得し、残り全員の得点は共通量 $d$ 減るが0未満にならない。",
     "result": "ちょうど $K$ 人を選ぶときの最大合計と、その順序を返す",
     "path": "daily/algorithm/FadingHappinessSelections.hpp",
@@ -56,7 +56,7 @@
   {
     "id": "bag-four-day-pail-exchanges",
     "family": "multiset",
-    "title": "二つの倉庫間で容器ごと交互に四回運び、最初の倉庫の正味変化を列挙する",
+    "title": "二つの多重集合間の四回の交互移送で到達する総和差の列挙",
     "problem": "各倉庫に容量が既知の容器がある。初日は第一から第二、二日目は逆向き、以降も交互に、出発側の容器一個を満たして運び、中身を移し容器も到着側に残す。各倉庫の液は十分にある。",
     "result": "四日後に第一倉庫で生じうる正味液量変化を、重複なし昇順で返す",
     "path": "daily/algorithm/FourDayPailExchanges.hpp",
@@ -69,7 +69,7 @@
   {
     "id": "bag-patience-line-minimum",
     "family": "multiset",
-    "title": "待てる人数の違う客の到着順を選び、実際に並ぶ人数を最小化する",
+    "title": "現在の選択数が個別上限以下なら追加する操作の最小選択数",
     "problem": "各客は到着時に並んでいる人数が自身の上限以下なら必ず列に入り、超えていれば立ち去る。列からは誰も出ない。",
     "result": "到着順を任意に選べるときの最少入列人数と、それを達成する到着順を返す",
     "path": "daily/algorithm/PatienceLineMinimum.hpp",
@@ -95,7 +95,7 @@
   {
     "id": "bag-yum-cha-table-order",
     "family": "multiset",
-    "title": "卓全体の茶代・サービス料・皿数制限を満たして点心の評価を最大化する",
+    "title": "選択数上限と固定費・比例手数料付きの有界ナップサック",
     "problem": "卓人数 $P$ と一人あたり予算・茶代、各皿の価格と全員分の合計評価がある。各種類の皿は二皿まで、卓には合計 $2P$ 皿まで。茶と料理の合計に10%のサービス料を加え、合計は単位通貨に切り上げる。",
     "result": "予算内の最大評価合計を返す。平均評価はこれを人数で割る",
     "path": "daily/algorithm/YumChaTableOrder.hpp",
@@ -121,7 +121,7 @@
   {
     "id": "bag-annual-strongest-retirement",
     "family": "multiset",
-    "title": "毎年の新規参加後に最強の一人が優勝して引退する大会の歴代優勝者を求める",
+    "title": "時刻付き挿入と毎時刻の最大値削除の履歴",
     "problem": "各参加者の加入年と強さは既知。加入年以降に一度優勝するまで参加し、各年には最高の強さの一人が優勝して以後は参加しない。",
     "result": "指定した期間内の各年の優勝者番号を返す",
     "path": "daily/algorithm/AnnualStrongestRetirement.hpp",
@@ -147,7 +147,7 @@
   {
     "id": "bag-rising-empty-bottle-cost",
     "family": "multiset",
-    "title": "値上がりする空瓶交換で飲める本数をまとめて計算する",
+    "title": "交換費用が等差増加する残量減少操作の最大反復回数",
     "problem": "初めに満瓶があり、飲んでできた空瓶を所定本数渡せば新たな満瓶一本と交換できる。交換のたび次の要求本数が一定量増える。",
     "result": "飲める最大本数と交換回数を求める。永久に交換できる場合は区別する",
     "path": "daily/algorithm/RisingEmptyBottleCost.hpp",

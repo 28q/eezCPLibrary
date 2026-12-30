@@ -1,5 +1,5 @@
 ---
-title: 右・下のルーク移動2回以内で到達できるセル数
+title: 疎な障害物付き巨大格子で右・下方向直進2回以内の到達セル数
 documentation_of: ../../daily/algorithm/TwoRookReachCount.hpp
 ---
 

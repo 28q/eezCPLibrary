@@ -2,7 +2,7 @@
   {
     "id": "text-factor-universality-after-word-concatenations",
     "family": "text",
-    "title": "既存の二進語を連結するたび全パターンが出る最大長を求める",
+    "title": "文字列連結更新ごとの全長 k 二値部分文字列が現れる最大 k",
     "problem": "初期二進語と、以前の二語を連結して追加する操作列に対し、各新語に長さ $k$ の全二進語が連続部分文字列として現れる最大 $k$ を求める。",
     "result": "各連結操作後の最大長の列",
     "path": "daily/string/WordProgramEditPlans.hpp",
@@ -17,8 +17,8 @@
   {
     "id": "text-skip-minimum-keys-for-stack-output",
     "family": "text",
-    "title": "バックスペース付き入力の一部を飛ばして表示を一致させる",
-    "problem": "英小文字キーと末尾消去キーからなる列に対し、空表示で消去することなく、目標語を表示するため無視すべきキーの最少個数を求める。",
+    "title": "文字追加・末尾削除の操作列を一部省略する最小文字列変換費用",
+    "problem": "文字追加と末尾削除の操作列が与えられる。空列での削除は禁止とし、操作の一部を省略して目標文字列を得るときの最少省略数を求める。",
     "result": "最少スキップ数、または不可能",
     "path": "daily/string/WordProgramEditPlans.hpp",
     "anchor": "text-skip-minimum-keys-for-stack-output",
@@ -77,8 +77,8 @@
   {
     "id": "text-arrange-ones-to-maximize-covered-factors",
     "family": "text",
-    "title": "1の在庫を配置して1を含む部分区間を最多にする",
-    "problem": "長さ $N$ と1の個数 $m$ に対し二進語を自由に作るとき、少なくとも一つ1を含む非空連続部分区間の最大個数を求める。",
+    "title": "1の個数を指定した二値列で1を含む区間数の最大化",
+    "problem": "長さ N と1の個数 m を指定した二値列において、1を少なくとも一つ含む非空連続区間数を最大化する。",
     "result": "最大個数、必要なら最適語の例",
     "path": "daily/string/WordProgramEditPlans.hpp",
     "anchor": "text-arrange-ones-to-maximize-covered-factors",

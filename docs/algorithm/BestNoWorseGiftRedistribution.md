@@ -1,5 +1,5 @@
 ---
-title: 誰も元より悪くならない配り直しで各人が得うる最高品
+title: 各要素の初期割当以上の選好を保つ再割当での最良候補
 documentation_of: ../../daily/algorithm/BestNoWorseGiftRedistribution.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 劣化タイヤの交換タイミングを決めてレース時間を最小化する
+title: 連続処理時間が等比増加し固定費用でリセットできる最短処理時間
 documentation_of: ../../daily/algorithm/DegradingTireRace.hpp
 ---
 

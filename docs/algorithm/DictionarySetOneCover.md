@@ -1,5 +1,5 @@
 ---
-title: 指定区間を買って必要なビットだけを立てる
+title: 費用付き指定区間の一括代入1による二値列変換
 documentation_of: ../../daily/algorithm/DictionarySetOneCover.hpp
 ---
 

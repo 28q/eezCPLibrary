@@ -1,5 +1,5 @@
 ---
-title: 森の成分どうしを最善の橋で順に結んだ後の直径を答える
+title: 直径が最小となる辺追加による動的森林の成分併合
 documentation_of: ../../daily/algorithm/OptimalForestDiameterMerges.hpp
 ---
 

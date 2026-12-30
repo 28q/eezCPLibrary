@@ -1,5 +1,5 @@
 ---
-title: 一駅まで除いた根道の最大公約数
+title: 根パスから高々一頂点を除く GCD の最大値
 documentation_of: ../../daily/algorithm/RootPathOneOmissionGcd.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 有限タンクで一周する最小出発燃料を全駅で求める
+title: 容量上限付き円環の全始点の最小初期残量
 documentation_of: ../../daily/algorithm/CircularFuelStarts.hpp
 ---
 

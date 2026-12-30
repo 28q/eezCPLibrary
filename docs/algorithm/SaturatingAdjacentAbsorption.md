@@ -1,9 +1,9 @@
 ---
-title: 隣接二要素の飽和減算吸収
+title: 隣接する (x,y) の max(0,x−y) または max(0,y−x) への縮約
 documentation_of: ../../daily/algorithm/SaturatingAdjacentAbsorption.hpp
 ---
 
-隣接するどちらかが他方を吸収して非負の差だけを残す操作で、指定した列を作る。 到達判定と元区間に対する吸収手順。
+隣接する非負整数 x,y を max(0,x−y) または max(0,y−x) の1要素へ縮約する操作を繰り返し、目標列にできるか判定する。 到達判定と元区間に対する吸収手順。
 
 ## API
 

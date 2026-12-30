@@ -1,5 +1,5 @@
 ---
-title: 長さ印が左右どちらにも置かれる列をブロックに復号する
+title: 区間長と等しい値を左右端のどちらかに持つブロック分割判定
 documentation_of: ../../daily/algorithm/TwoSidedLengthBlockDecode.hpp
 ---
 

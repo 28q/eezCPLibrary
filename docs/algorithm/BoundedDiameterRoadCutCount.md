@@ -1,5 +1,5 @@
 ---
-title: 全区域の直径を制限する道路切断集合数
+title: 各連結成分の直径が D 以下となる木の辺削除集合数
 documentation_of: ../../daily/algorithm/BoundedDiameterRoadCutCount.hpp
 ---
 

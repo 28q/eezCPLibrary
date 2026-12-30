@@ -1,5 +1,5 @@
 ---
-title: 高さの段差に長さ一定の斜面を重ねず置ける行・列
+title: 隣接差 ±1 の段差ごとに長さ L の平坦区間を割り当てる行・列
 documentation_of: ../../daily/algorithm/RunwayRampLines.hpp
 ---
 

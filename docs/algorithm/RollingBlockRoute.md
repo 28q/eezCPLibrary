@@ -1,5 +1,5 @@
 ---
-title: 縦長の直方体を転がして目標に立てる
+title: 1×1×2 直方体の転がりによる姿勢付き格子最短路
 documentation_of: ../../daily/algorithm/RollingBlockRoute.hpp
 ---
 

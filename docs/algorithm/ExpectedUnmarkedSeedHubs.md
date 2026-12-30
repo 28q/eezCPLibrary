@@ -1,5 +1,5 @@
 ---
-title: ランダムな選択駅を結ぶ木で中継だけに使う駅数の期待値
+title: 一様頂点部分集合の木最小連結部分木に含まれる未選択頂点数の期待値
 documentation_of: ../../daily/algorithm/ExpectedUnmarkedSeedHubs.hpp
 ---
 

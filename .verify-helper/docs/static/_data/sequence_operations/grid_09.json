@@ -15,7 +15,7 @@
   {
     "id": "global-pipe-maze",
     "family": "grid",
-    "title": "盤全体を回転する配管迷路の最短操作列",
+    "title": "全頂点の方向属性の一斉回転付き格子最短路",
     "problem": "通路の口が描かれた各マスを上下左右に進むか、全マスの口を一斉に時計回りに90度回せる。始点から終点までの最少操作列を求める。",
     "result": "回転と移動からなる最短列。",
     "path": "daily/algorithm/GlobalPipeMaze.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "two-marble-tilt",
     "family": "grid",
-    "title": "二つの玉を同時に傾け赤だけを穴に落とす",
+    "title": "二つの点の同時直進移動による指定点のみの吸収到達",
     "problem": "壁、穴、赤玉、青玉の盤を一方向に傾けると両方の玉が止まるまで転がる。指定した手数以内で、青玉を落とさず赤玉を落とす最短列を求める。",
     "result": "範囲内の最短傾斜列・不可能・資源上限を区別。",
     "path": "daily/algorithm/TwoMarbleTilt.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "equal-chip-waffle-cuts",
     "family": "grid",
-    "title": "全ての長方形に同じ個数のチップが入る格子切断",
+    "title": "全分割矩形の二値1セル数を等しくする格子切断",
     "problem": "二値盤を R 個の水平帯と C 個の垂直帯に切り、RC 個全ての非空長方形に等しい黒マス数を含められるかを判定する。",
     "result": "均等に分ける行・列の切れ目、または不可能。",
     "path": "daily/algorithm/EqualChipWaffleCuts.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "binary-seed-flood-distance",
     "family": "grid",
-    "title": "種を含む連結成分の色替えで全盤を統一する",
+    "title": "固定点を含む同値連結成分の反転による全盤一致の最少回数",
     "problem": "二値盤で種を一箇所固定し、その時点で種と同色・四近傍連結な全セルを反対色へ変える。盤全体が一つの成分になる最少手数を求める。",
     "result": "最少手数と加入セル数の時系列。",
     "path": "daily/algorithm/BinarySeedFloodDistance.hpp",

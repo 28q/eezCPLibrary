@@ -1,5 +1,5 @@
 ---
-title: 二つの倉庫間で容器ごと交互に四回運び、最初の倉庫の正味変化を列挙する
+title: 二つの多重集合間の四回の交互移送で到達する総和差の列挙
 documentation_of: ../../daily/algorithm/FourDayPailExchanges.hpp
 ---
 

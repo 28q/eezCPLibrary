@@ -1,5 +1,5 @@
 ---
-title: 相手間の勝敗は番号順で決まる総当たり戦で、練習予算内の最高順位を求める
+title: 比較勝敗を予算内で変更した総当たり順位の最小化
 documentation_of: ../../daily/algorithm/BudgetRoundRobinPlacement.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 末尾追加できる部分文字列索引
+title: 末尾追加付き異なる部分文字列数とパターン検索（SAM）
 documentation_of: ../../fast/string/OnlineSubstrings.hpp
 ---
 

@@ -2,7 +2,7 @@
   {
     "id": "splitter-mirror-illumination",
     "family": "grid",
-    "title": "反射鏡と分岐器の盤で光が一度でも届くセルを求める",
+    "title": "方向付き反射・分岐規則による到達可能格子セル",
     "problem": "空・斜め鏡・縦横の分岐器の盤で、指定セルへ入る光の進行方向から出発する。鏡は直角に反射し、分岐器は向きが合わない光だけを2本へ分ける。照らされる領域を求める。",
     "result": "各セルの入射方向のビット集合と到達セル数。",
     "path": "daily/algorithm/SplitterMirrorIllumination.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "stacked-brick-supports",
     "family": "grid",
-    "title": "三次元レンガを沈降させて直接支持と安全な取り除きを求める",
+    "title": "三次元直方体の下降後の支持DAGと削除可能性",
     "problem": "整列した軸平行な整数直方体のレンガは、地面z=0と他のレンガを通り抜けず真下に落ちる。安定後の高さ、直接支えるレンガの集合、どの一個なら残りが一つも動かないかを求める。",
     "result": "入力順の底・天井高さと支持元ID、安全に除去可能なID。",
     "path": "daily/algorithm/StackedBrickSupports.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "arrow-slope-hiking-trail",
     "family": "grid",
-    "title": "斜面の向きに従い同じセルを二度踏まない最長山道を求める",
+    "title": "方向制約付き障害物格子の最長単純路",
     "problem": "壁・平地・矢印からなる盤で、矢印セルを出るときはその方向にだけ進む。始点から終点までセルを再訪しない道の最長歩数を求める。",
     "result": "到達できれば最長歩数。不可能なら nullopt。分岐数の上限超過は不可能とは区別して例外を返す。",
     "path": "daily/algorithm/ArrowSlopeHikingTrail.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "collinear-resonance-marks",
     "family": "grid",
-    "title": "同じ記号の二点を一間隔だけ外挿した共鳴位置を求める",
+    "title": "同値ラベルの点対から等差外挿した格子点集合",
     "problem": "同じ記号を持つセルの組P,Qごとに、PとQを結ぶ間隔をそのまま外側へ延長して2P−Q、2Q−Pを印とする。盤内で少なくとも一つの組の印となるセル集合を求める。",
     "result": "重複のない印のマスクと総数。別の記号のセルに重なる印も含む。",
     "path": "daily/algorithm/CollinearResonanceMarks.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "warehouse-box-chain-replay",
     "family": "grid",
-    "title": "与えた移動列で倉庫の箱の連鎖押しを再生する",
+    "title": "格子上の隣接物体の連鎖平行移動のシミュレーション",
     "problem": "壁・床・1セル箱・作業駒の長方形を与える。駒は指示方向に進み、箱列はその直後が床の場合だけ全体を一マス押す。命令後の倉庫と押し操作数を求める。",
     "result": "最終盤、駒位置、少なくとも一箱が動いた命令数。最短手探索ではない。",
     "path": "daily/algorithm/WarehouseBoxChainReplay.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "one-tunnel-saving-histogram",
     "family": "grid",
-    "title": "壁抜け移動を一回許すと短縮される始終セル対を時間差別に数える",
+    "title": "一回の障害無視移動による最短距離短縮量ごとの頂点対数",
     "problem": "壁迷路で一度だけ連続K歩以内を壁の有無に関係なく動き、その前後は床上の四近傍だけを進む。各壁抜けの開始・終了床セルの順序対ごとに最短時間を求め、元の道より正に短縮される対を分類する。",
     "result": "元の最短歩数と、節約歩数ごとの順序付きセル対数。元の道が無い場合は nullopt。",
     "path": "daily/algorithm/OneTunnelSavingHistogram.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "nested-direction-keypad-costs",
     "family": "grid",
-    "title": "固定の方向キー盤を多段につないだときの最少押下数を求める",
+    "title": "多段の固定方向グラフによるラベル列の最小遷移数",
     "problem": "下段の数値盤を0個以上の方向キー盤を経由して操作し、与えた既知の数字列とAを入力する。方向は移動、Aは現在キーの押下で、穴へは進めない。最上段の人によるボタン押下数の最小を求める。",
     "result": "指定された目標文字列の最少押下数。盤面配置は固定で、未知入力を推定する機能はない。",
     "path": "daily/algorithm/NestedDirectionKeypadCosts.hpp",
@@ -119,7 +119,7 @@
   {
     "id": "complementary-pin-profiles",
     "family": "grid",
-    "title": "上端・下端から伸びるピンの形状対で重ならない組を数える",
+    "title": "上側・下側の列境界形状の交差しない対の個数",
     "problem": "同じ寸法の0/1断面図で、上端が1・下端が0で連続ピンが下へ伸びる上型と、その上下逆の下型を与える。平行移動や回転をせず重ねて、どの列でもピンが重ならない上型・下型の組を数える。",
     "result": "図面の入力順で可能な相手数、全組数。列に空洞があるなど規格外の図面は拒否。",
     "path": "daily/algorithm/ComplementaryPinProfiles.hpp",

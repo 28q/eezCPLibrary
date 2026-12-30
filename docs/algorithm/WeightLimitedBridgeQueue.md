@@ -1,5 +1,5 @@
 ---
-title: 車列を重量制限の橋に通す最早通過時刻
+title: 重み容量付き FIFO 並行処理の最早完了時刻
 documentation_of: ../../daily/algorithm/WeightLimitedBridgeQueue.hpp
 ---
 

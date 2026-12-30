@@ -1,5 +1,5 @@
 ---
-title: 二駅を含む閉路ができた条件下での平均巡回長
+title: 木への一様辺追加で指定二頂点を含む条件付き閉路長期待値
 documentation_of: ../../daily/algorithm/ConditionalTreeCycleLength.hpp
 ---
 

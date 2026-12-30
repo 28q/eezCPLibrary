@@ -1,5 +1,5 @@
 ---
-title: 各ベルトの向きを選び、トーラス盤の一斉移動を全単射にする
+title: トーラス格子の方向付き一斉移動を全単射にする向き割当
 documentation_of: ../../daily/algorithm/BijectiveTorusBelts.hpp
 ---
 

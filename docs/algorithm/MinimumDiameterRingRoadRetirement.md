@@ -1,5 +1,5 @@
 ---
-title: 一閉路網から一本道路を外した後の直径を最小化
+title: 一閉路グラフを木にする一辺削除後の最小直径
 documentation_of: ../../daily/algorithm/MinimumDiameterRingRoadRetirement.hpp
 ---
 

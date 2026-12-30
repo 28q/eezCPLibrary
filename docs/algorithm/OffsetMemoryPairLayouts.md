@@ -1,5 +1,5 @@
 ---
-title: 指定相対位置を満たす神経衰弱のペア配置数を求める
+title: 許可変位を持つ格子点対の完全マッチング数
 documentation_of: ../../daily/algorithm/OffsetMemoryPairLayouts.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 障害物付き盤のビショップ最短路と着地点列の数
+title: 障害物付き格子の対角直進最短回数と最短着地点列数
 documentation_of: ../../daily/algorithm/ObstacleBishopRoute.hpp
 ---
 

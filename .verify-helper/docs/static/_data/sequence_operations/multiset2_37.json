@@ -2,7 +2,7 @@
   {
     "id": "bag-distinct-axis-item-triples",
     "family": "multiset",
-    "title": "選んだ三品のうち、少なくとも片方の属性が全品で異なる選び方を数える",
+    "title": "二属性の少なくとも一方が全要素で相異なる三つ組数",
     "problem": "相異なる二属性の組 $(x_i,y_i)$ を持つ品から、相異なる添字を三つ選ぶ。",
     "result": "三つの第一属性が相異なるか、三つの第二属性が相異なる選び方を重複なしで数える",
     "path": "daily/algorithm/DistinctAxisItemTriples.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-dominated-skill-roster",
     "family": "multiset",
-    "title": "全員に技能集合を包含する仲間がいる最大得点の班を選ぶ",
+    "title": "各集合が他の選択集合に含まれる非負重み部分集合の最大和",
     "problem": "各人に64種類以内の技能集合と非負得点がある。本人以外の班員がその技能をすべて持つことを全員に要求する。",
     "result": "条件を満たす全ての班に含まれ得る人の添字と、その全員を採用した最大得点を返す",
     "path": "daily/algorithm/DominatedSkillRoster.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-salary-band-median-budget",
     "family": "multiset",
-    "title": "各人の給与帯と総予算に従い、給与の中央値を最大化する",
+    "title": "個別上下限と総和制約付き整数列の中央値最大化",
     "problem": "奇数人それぞれに下限・上限を持つ整数を割り当てる。合計は予算以下とする。",
     "result": "中央値の最大値、または最低総額も払えない場合は解なしを返す",
     "path": "daily/algorithm/SalaryBandMedianBudget.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "bag-terrain-level-relocation-cost",
     "family": "multiset",
-    "title": "追加・除去・列間移動に費用がある柱を最小費用で等高化する",
+    "title": "単位加減算・要素間移送の費用付き全要素同値化",
     "problem": "各柱の高さと、一単位の追加・除去・他の柱への移動の三つの費用が与えられる。",
     "result": "すべてを同じ高さにする最小費用と、それを達成する最小の高さを返す",
     "path": "daily/algorithm/TerrainLevelRelocationCost.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-nonnegative-rating-project-selection",
     "family": "multiset",
-    "title": "前提点と正負の増減を持つ仕事から、無理なく完了できる最大件数を求める",
+    "title": "開始値下限と正負増分を持つ非負値維持下での最大操作数",
     "problem": "初期点が与えられ、各仕事は一度まで実行できる。開始時の点はその仕事の下限以上、実行後の点は非負でなければならない。",
     "result": "自由な順で完了できる最大件数を返す",
     "path": "daily/algorithm/NonnegativeRatingProjectSelection.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-ternary-contest-pair-score",
     "family": "multiset",
-    "title": "三段階の札を一対一に対戦させ、符号付き得点を最大化する",
+    "title": "三値ラベルの符号付き積評価による一対一割当最大化",
     "problem": "双方に0,1,2の札が与えられる。札 $x,y$ の対戦で $x>y$ なら $xy$ 点、同値なら0点、それ以外は $-xy$ 点を得る。",
     "result": "一対一の全組合せのうち最大の合計点を返す",
     "path": "daily/algorithm/TernaryContestPairScore.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-three-label-timed-playlists",
     "family": "multiset",
-    "title": "三種のラベルを連続させず、指定時間ちょうどの再生順を数える",
+    "title": "隣接ラベルが異なる部分集合順列で重み和が指定値となる個数",
     "problem": "正の長さと三値の分類を持つ相異なる曲が与えられる。各曲を高々一度使い、同じ分類を隣にせずに並べる。",
     "result": "総時間が指定値に等しい列の数を指定法で返す（時間0は空列一つ）",
     "path": "daily/algorithm/ThreeLabelTimedPlaylists.hpp",

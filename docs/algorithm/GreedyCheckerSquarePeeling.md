@@ -1,5 +1,5 @@
 ---
-title: 最大の市松正方形を辞書順で順次切り出す
+title: 最大市松部分正方形の辞書順反復切り出し
 documentation_of: ../../daily/algorithm/GreedyCheckerSquarePeeling.hpp
 ---
 

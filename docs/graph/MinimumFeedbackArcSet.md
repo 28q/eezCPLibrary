@@ -1,5 +1,5 @@
 ---
-title: 最小費用の有向閉路解消
+title: 有向グラフを非巡回にする最小重み辺集合
 documentation_of: ../../daily/graph/MinimumFeedbackArcSet.hpp
 ---
 

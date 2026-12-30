@@ -1,5 +1,5 @@
 ---
-title: 途中のマスで働いて通行料を払い右下へ進む
+title: 頂点での残量増加・有料辺移動による右下単調路の最少手数
 documentation_of: ../../daily/algorithm/MonotoneWageJourney.hpp
 ---
 

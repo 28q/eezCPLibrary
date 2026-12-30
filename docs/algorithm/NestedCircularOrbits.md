@@ -1,5 +1,5 @@
 ---
-title: 入れ子の円軌道を持つ全ての天体の位置を時刻ごとに求める
+title: 入れ子の円運動における各点の位置の時刻クエリ
 documentation_of: ../../daily/algorithm/NestedCircularOrbits.hpp
 ---
 

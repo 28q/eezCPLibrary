@@ -1,5 +1,5 @@
 ---
-title: 購入個数に応じて品ごとに異なる上乗せがある市場で最多品数と最小代金を求める
+title: 選択数 k に依存する費用 a_i+k b_i の予算内最大部分集合
 documentation_of: ../../daily/algorithm/QuantityDependentBasket.hpp
 ---
 

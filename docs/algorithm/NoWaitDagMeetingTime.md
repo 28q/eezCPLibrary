@@ -1,5 +1,5 @@
 ---
-title: 異なる所要時間の二人が待たずに同時到着する最短時刻
+title: 二つの重み体系の DAG で同じ総重みとなる最小経路長
 documentation_of: ../../daily/algorithm/NoWaitDagMeetingTime.hpp
 ---
 

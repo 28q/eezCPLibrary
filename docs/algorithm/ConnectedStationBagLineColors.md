@@ -1,5 +1,5 @@
 ---
-title: 各路線が木の連結部分を占めるときの最少路線色
+title: 各ラベルが連結部分木を占めるときのラベル集合の最小彩色数
 documentation_of: ../../daily/algorithm/ConnectedStationBagLineColors.hpp
 ---
 

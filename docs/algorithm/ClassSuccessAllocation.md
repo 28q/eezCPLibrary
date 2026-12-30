@@ -1,5 +1,5 @@
 ---
-title: 追加の成功を各集団に配って成功率の平均を最大にする
+title: 二項比の分子・分母同時増分による平均比最大化
 documentation_of: ../../daily/algorithm/ClassSuccessAllocation.hpp
 ---
 

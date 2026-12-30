@@ -1,5 +1,5 @@
 ---
-title: 両岸の人数制約を保ちながら全員を渡す
+title: 二種の個数不等式を保つ容量付き二群間移送の最少回数
 documentation_of: ../../daily/algorithm/SafeBankCrossing.hpp
 ---
 

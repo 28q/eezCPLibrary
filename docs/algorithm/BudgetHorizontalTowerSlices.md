@@ -1,5 +1,5 @@
 ---
-title: 高さ一括切下げの一回の量を制限して最少回で揃える
+title: 1回の総減算量制限付きの全列 chmin による最小等値化回数
 documentation_of: ../../daily/algorithm/BudgetHorizontalTowerSlices.hpp
 ---
 

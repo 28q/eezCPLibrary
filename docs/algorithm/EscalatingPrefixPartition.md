@@ -1,5 +1,5 @@
 ---
-title: 区間番号と累積値が単価に入る分割の最小費用を求める
+title: 区間番号と累積総和に比例する重み付き分割費用の最小化
 documentation_of: ../../daily/algorithm/EscalatingPrefixPartition.hpp
 ---
 

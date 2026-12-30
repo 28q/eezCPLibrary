@@ -1,5 +1,5 @@
 ---
-title: 毎年の新規参加後に最強の一人が優勝して引退する大会の歴代優勝者を求める
+title: 時刻付き挿入と毎時刻の最大値削除の履歴
 documentation_of: ../../daily/algorithm/AnnualStrongestRetirement.hpp
 ---
 

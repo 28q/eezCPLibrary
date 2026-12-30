@@ -1,5 +1,5 @@
 ---
-title: 全通過駅でエネルギーを正に保ち終点へ着けるか
+title: 有向グラフで累積頂点重みを常に正に保つ到達性
 documentation_of: ../../daily/algorithm/StrictlyPositiveEnergyItinerary.hpp
 ---
 

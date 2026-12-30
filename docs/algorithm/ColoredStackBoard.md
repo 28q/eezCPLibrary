@@ -1,5 +1,5 @@
 ---
-title: 色床上で駒の上の山を運び初めて4段になる手番を求める
+title: セル属性に応じたスタック移動・反転の高さ閾値到達時刻
 documentation_of: ../../daily/algorithm/ColoredStackBoard.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 空港・港を任意に併用して全都市をつなぐ最少建設費
+title: 追加二頂点を任意に含める最小全域木
 documentation_of: ../../daily/algorithm/OptionalAirportPortNetwork.hpp
 ---
 

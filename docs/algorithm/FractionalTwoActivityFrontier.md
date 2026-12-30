@@ -1,5 +1,5 @@
 ---
-title: 時間枠を二活動に連続的に分け、目標成果の組が同時に実現できるか判定する
+title: 二成分を実数比で分割できる線形資源配分の可否判定
 documentation_of: ../../daily/algorithm/FractionalTwoActivityFrontier.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 直前の跳躍距離から1だけ伸縮して石を渡る
+title: 前回跳躍距離±1の遷移制約付き一次元点間到達
 documentation_of: ../../daily/algorithm/MomentumFrogRoute.hpp
 ---
 

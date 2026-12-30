@@ -1,5 +1,5 @@
 ---
-title: 空の行・列を拡幅した後の全点対マンハッタン距離和を求める
+title: 空行・空列の間隔拡張後の全点対マンハッタン距離和
 documentation_of: ../../daily/algorithm/EmptyBandGalaxyDistances.hpp
 ---
 

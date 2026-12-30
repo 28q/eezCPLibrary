@@ -1,5 +1,5 @@
 ---
-title: 円盤を距離丸めと円周の重ね描きで描いたときの差分画素数
+title: 二種類の整数丸めによる円盤格子点集合の対称差の個数
 documentation_of: ../../daily/algorithm/RoundedDiskRasterGap.hpp
 ---
 

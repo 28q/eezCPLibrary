@@ -1,5 +1,5 @@
 ---
-title: 隣接色を一致させず円形色順を一段ずつ動かす
+title: 隣接異値制約付きの一点 mod 加減算による列変換
 documentation_of: ../../daily/algorithm/ProperPalettePathDistance.hpp
 ---
 

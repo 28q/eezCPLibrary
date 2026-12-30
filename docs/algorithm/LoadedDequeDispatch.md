@@ -1,5 +1,5 @@
 ---
-title: 積み込み済みの両端から指定順に取り出す
+title: Deque の両端削除による指定順列の取得
 documentation_of: ../../daily/algorithm/LoadedDequeDispatch.hpp
 ---
 

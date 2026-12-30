@@ -1,5 +1,5 @@
 ---
-title: 食器を仮置きして番号順に回収できる最長到着列
+title: 複数スタックへの逐次挿入と昇順削除が可能な最長接頭辞
 documentation_of: ../../daily/algorithm/StackWashableArrivalPrefix.hpp
 ---
 

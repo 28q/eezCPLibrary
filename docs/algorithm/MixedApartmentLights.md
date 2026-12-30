@@ -1,5 +1,5 @@
 ---
-title: 点灯列を一人部屋と二人部屋に分けるときの入居数の幅
+title: 二値列を単独セルと K 個の隣接ペアに分ける非零組数の最小・最大
 documentation_of: ../../daily/algorithm/MixedApartmentLights.hpp
 ---
 

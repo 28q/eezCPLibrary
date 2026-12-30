@@ -1,5 +1,5 @@
 ---
-title: 充電地点のある教室で全てのごみを回収する最少歩数
+title: 最大残移動数のリセット点付き全指定頂点訪問最短路
 documentation_of: ../../daily/algorithm/RechargeLitterTour.hpp
 ---
 

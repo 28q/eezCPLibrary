@@ -1,5 +1,5 @@
 ---
-title: 点の追加・削除と凸包の面積・接線・支持点 (DynamicConvexHull)
+title: 動的凸包の面積・接線・支持点（点の追加・削除）
 documentation_of: ../../fast/geometry/DynamicConvexHull.hpp
 ---
 

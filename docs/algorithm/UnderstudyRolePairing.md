@@ -1,5 +1,5 @@
 ---
-title: 各役の二人が同時に欠けるのを避け、公演成立の確率を最大化する
+title: 独立故障確率付きペア分割で全ペアに生存要素がある確率を最大化
 documentation_of: ../../daily/algorithm/UnderstudyRolePairing.hpp
 ---
 

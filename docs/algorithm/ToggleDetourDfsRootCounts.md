@@ -1,5 +1,5 @@
 ---
-title: 迂回道路の開閉後も元の木を深さ優先で得られる起点数
+title: 非木辺の反転更新に対する指定DFS木の有効根の個数
 documentation_of: ../../daily/algorithm/ToggleDetourDfsRootCounts.hpp
 ---
 

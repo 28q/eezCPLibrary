@@ -1,5 +1,5 @@
 ---
-title: 道路に料金を割り当て、指定三都市を順番に通る合計を最安にする
+title: 辺の重み多重集合から割当を選ぶ A→B→C 最小移動費
 documentation_of: ../../daily/algorithm/AssignedRoadPricesThreeStop.hpp
 ---
 

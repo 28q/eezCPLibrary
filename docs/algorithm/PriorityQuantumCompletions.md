@@ -1,5 +1,5 @@
 ---
-title: 最大残量優先で定量処理する完了順を求める
+title: 最大要素から固定量を減算し正でなくなるまでの削除順
 documentation_of: ../../daily/algorithm/PriorityQuantumCompletions.hpp
 ---
 

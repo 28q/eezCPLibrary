@@ -1,5 +1,5 @@
 ---
-title: 区間を順番に訪れる最小の最大跳躍幅
+title: 区間列の順次訪問における最大移動距離の最小化
 documentation_of: ../../daily/algorithm/IntervalWaypointLeaps.hpp
 ---
 

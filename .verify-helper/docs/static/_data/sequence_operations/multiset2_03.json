@@ -2,7 +2,7 @@
   {
     "id": "bag-boosted-worker-task-matches",
     "family": "multiset",
-    "title": "補助券付きの作業者に割り当てられる件数を最大化する",
+    "title": "P 要素まで能力値を加算できる二部閾値マッチング",
     "problem": "作業ごとの必要能力と各人の能力が与えられる。各人は 1 件を担当でき、全体で $P$ 人までその人の能力に $B$ を足せる。",
     "result": "担当可能な最大件数を求める",
     "path": "daily/algorithm/BoostedWorkerMatches.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "bag-funded-project-selection",
     "family": "multiset",
-    "title": "資金条件を満たす事業を選び収益を再投資する",
+    "title": "資本下限と非負増分のある K 操作以下の最大到達値",
     "problem": "各事業には必要資金と非負の純利益がある。着手時の資金は減らず、完了後に利益がそのまま加わる。",
     "result": "初期資金から高々 $K$ 件を選び最終資金を最大化する",
     "path": "daily/algorithm/FundedProjectSelection.hpp",
@@ -43,7 +43,7 @@
   {
     "id": "bag-two-location-quota-assignment",
     "family": "multiset",
-    "title": "二会場の定員を満たす最小費用の配属を求める",
+    "title": "二グループの指定サイズを満たす最小費用割当",
     "problem": "全員を二会場のいずれかへ派遣する。人ごとに両会場への非負費用があり、第一会場にはちょうど $K$ 人を送る。",
     "result": "合計費用が最小となる第一会場の人の添字を求める",
     "path": "daily/algorithm/TwoLocationQuotaAssignment.hpp",
@@ -56,7 +56,7 @@
   {
     "id": "bag-splitting-worker-blocks",
     "family": "multiset",
-    "title": "作業者を二分して全工区を並行建築する",
+    "title": "処理器を二分する操作を許す最短並列スケジューリング",
     "problem": "最初の作業者は 1 人。人は $S$ 時間で 2 人になるか、未着手の工区 1 つに入って指定時間施工し終了する。",
     "result": "全工区が終了する最小時刻を求める",
     "path": "daily/algorithm/SplittingWorkerBlocks.hpp",
@@ -95,7 +95,7 @@
   {
     "id": "bag-majority-safe-evacuation",
     "family": "multiset",
-    "title": "一手二人までで絶対多数を残さず退場させる",
+    "title": "1・2 要素ずつ削除し過半数のラベルを作らない操作列",
     "problem": "各党の人数が与えられる。1 手で 1 人または 2 人を退場させ、各手の直後にどの党も残った全員の半数を超えないようにする。",
     "result": "全員の退場手順を構成するか、不可能と判定する",
     "path": "daily/algorithm/MajoritySafeEvacuation.hpp",
@@ -108,7 +108,7 @@
   {
     "id": "bag-portioned-package-kits",
     "family": "multiset",
-    "title": "共通の人数分に使える材料パックでキットを組む",
+    "title": "各種類から一つずつ選ぶ共通整数区間の最大マッチング（90〜110%）",
     "problem": "一人分に必要な各材料の重量と、材料別の不可分な袋の重さが与えられる。キットは各材料を未使用の 1 袋ずつ選び、同じ正整数 $s$ 人分の規定量の 90% 以上 110% 以下に収める。",
     "result": "互いに袋を共有しないキットの最大個数を求める",
     "path": "daily/algorithm/PortionedPackageKits.hpp",
@@ -179,7 +179,7 @@
   {
     "id": "bag-lossy-liquid-leveling",
     "family": "multiset",
-    "title": "移送損失のある液量を正確な有理数で均等化する",
+    "title": "損失付き要素間移送による最大共通値の厳密計算",
     "problem": "各容器の液量と移送時に届く割合 $p/100$ が与えられる。量は実数単位で分けられる。",
     "result": "すべての容器を同じ液量にできる最大値を既約分数として求める",
     "path": "daily/algorithm/LossyLiquidLeveling.hpp",

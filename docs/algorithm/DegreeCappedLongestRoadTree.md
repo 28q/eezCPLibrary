@@ -1,5 +1,5 @@
 ---
-title: 各都市の道路本数上限を守る全域木の最大直径を構成する
+title: 指定次数上限を満たす木で最大直径を構成
 documentation_of: ../../daily/algorithm/DegreeCappedLongestRoadTree.hpp
 ---
 

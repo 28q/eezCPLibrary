@@ -1,5 +1,5 @@
 ---
-title: 交互攻撃の相手手番をスキップしてとどめを取る
+title: 交互減算の相手手番省略による指定側の最終減算回数最大化
 documentation_of: ../../daily/algorithm/AlternatingHitBudget.hpp
 ---
 

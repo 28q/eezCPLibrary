@@ -1,5 +1,5 @@
 ---
-title: 与えた移動列で倉庫の箱の連鎖押しを再生する
+title: 格子上の隣接物体の連鎖平行移動のシミュレーション
 documentation_of: ../../daily/algorithm/WarehouseBoxChainReplay.hpp
 ---
 

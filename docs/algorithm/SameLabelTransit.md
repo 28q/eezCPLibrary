@@ -1,5 +1,5 @@
 ---
-title: 同じラベルの駅に飛び移る最短経路
+title: 隣接位置または同値ラベルへの遷移を許す一次元最短路
 documentation_of: ../../daily/algorithm/SameLabelTransit.hpp
 ---
 

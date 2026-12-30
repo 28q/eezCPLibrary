@@ -1,5 +1,5 @@
 ---
-title: 静的点集合の近傍探索と矩形検索
+title: k-d 木による静的点集合の近傍探索・矩形検索
 documentation_of: ../../daily/geometry/PointKdTree.hpp
 ---
 

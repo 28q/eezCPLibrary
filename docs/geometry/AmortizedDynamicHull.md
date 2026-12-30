@@ -1,5 +1,5 @@
 ---
-title: 更新が多い動的凸包を償却 O(log N) で更新する (AmortizedDynamicHull)
+title: 動的凸包の支持点・接線（更新償却 O(log N)）
 documentation_of: ../../fast/geometry/AmortizedDynamicHull.hpp
 ---
 

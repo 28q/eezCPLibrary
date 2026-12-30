@@ -1,5 +1,5 @@
 ---
-title: 完全に単セルへ分割する直線切断で得る最大報酬
+title: セルに分割するギロチン切断による最大報酬
 documentation_of: ../../daily/algorithm/RectangleMinimumCutReward.hpp
 ---
 

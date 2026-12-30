@@ -1,5 +1,5 @@
 ---
-title: 同心の外周ごとに独立に回す
+title: 同心長方形外周の独立循環移動による行列一致の最少総手数
 documentation_of: ../../daily/algorithm/MatrixRingRotationPlan.hpp
 ---
 

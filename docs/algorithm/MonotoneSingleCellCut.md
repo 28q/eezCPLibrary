@@ -1,5 +1,5 @@
 ---
-title: 右下路をすべて遮る内部セル一つを見つける
+title: 全右下単調路を遮断する一内部頂点の検出
 documentation_of: ../../daily/algorithm/MonotoneSingleCellCut.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: ちょうど二駅間隔の対が指定数になる道路網の構成
+title: 距離が2となる頂点対数を指定したグラフの構成
 documentation_of: ../../daily/algorithm/PrescribedTwoHopPairNetwork.hpp
 ---
 

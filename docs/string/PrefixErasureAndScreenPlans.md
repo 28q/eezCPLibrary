@@ -1,5 +1,5 @@
 ---
-title: 先頭消去・画面コピーと文字境界の編集
+title: 先頭削除・全文コピー・末尾追加による文字列変換
 documentation_of: ../../daily/string/PrefixErasureAndScreenPlans.hpp
 ---
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/PrefixErasureAndScreenPlans.hpp
 
 <a id="text-deletion-free-swaps-avoid-source-prefix"></a>
 
-## 自由交換と最少削除で元の接頭辞と全位置を違える
+## 任意交換と削除で元の等長接頭辞との全位置不一致にする最小削除数
 
 語に対し、文字を自由に交換し、一部を削除して、同じ長さの元語接頭辞と全位置で文字が異なる語を作る最少削除数を求める。
 
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/PrefixErasureAndScreenPlans.hpp
 
 <a id="text-sort-largest-subsequence-right-rotation"></a>
 
-## 毎回最大の部分列だけを右回転して整列する
+## 辞書順最大部分列の単位右回転による最小整列回数
 
 語に対し、その時点の辞書順最大部分列を1つ右循環する操作だけで昇順にできるか、できるなら最少回数を求める。
 
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/PrefixErasureAndScreenPlans.hpp
 
 <a id="text-backspace-by-case-class"></a>
 
-## 小文字用と大文字用の独立した消去キーを再生する
+## b と B による直近の小文字・大文字の削除付き文字入力
 
 英字のキー列に対し、bは直近の小文字、Bは直近の大文字を消去するとき、最後の表示を求める。
 
@@ -67,7 +67,7 @@ documentation_of: ../../daily/string/PrefixErasureAndScreenPlans.hpp
 
 <a id="text-minimum-binary-pieces-to-sort-by-rearrangement"></a>
 
-## 区切った二進語を並べ替えて整列する最小片数を求める
+## 連続部分文字列の順序変更で二値列を整列する最小分割数
 
 二進語に対し、連続片に切り分け、各片内の順序を保って片を並べ替えた結果が昇順となる最少片数を求める。
 
@@ -77,7 +77,7 @@ documentation_of: ../../daily/string/PrefixErasureAndScreenPlans.hpp
 
 <a id="text-shortest-superword-with-factor-and-subsequence"></a>
 
-## 一方を連続に、他方を部分列に含む最短語を構成する
+## 一方を部分文字列・他方を部分列として含む最短文字列
 
 二語に対し、一方を連続部分文字列として、他方を部分列として含む最短の語を求める。
 
@@ -87,9 +87,9 @@ documentation_of: ../../daily/string/PrefixErasureAndScreenPlans.hpp
 
 <a id="text-minimum-two-display-append-copy-plan"></a>
 
-## 2画面への追記と全体コピーで2語を最短時間で入力する
+## 二列の末尾文字追加と全体コピーによる指定二列の最小構成回数
 
-空の2画面に対し、一方への1字追記または一方の内容で他方を上書きする操作で指定の2語を表示する最小時間を求める。
+二つの空文字列を保持する。一方の末尾への一文字追加、または一方の全文による他方の上書き操作を用いて、指定された二文字列を得る最小操作回数を求める。
 
 - **API:** `minimum_two_display_typing(a,b)`。コピーしない場合の共有長は0。各操作は1秒。
 - **根拠:** 最後のコピー直後は両画面が共通接頭辞であり、そこまでに少なくともその長さの追記と1回のコピーが必要。その後は残りを個別に追記する。共通接頭辞を最長まで使う手順とコピーなしを比べれば十分。
@@ -97,7 +97,7 @@ documentation_of: ../../daily/string/PrefixErasureAndScreenPlans.hpp
 
 <a id="text-maximize-decimal-decrement-left-swaps"></a>
 
-## 左へ1つ進むたびに桁を1減らせる十進語を最大化する
+## 隣接交換時に左移動する桁を1減らす十進数字列の辞書順最大化
 
 十進桁列に対し、正の桁を1減らして左の桁と交換する操作を繰り返して得られる辞書順最大語を求める。
 

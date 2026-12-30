@@ -1,5 +1,5 @@
 ---
-title: 再生待ちの採集地を巡る毎日の最短距離上限
+title: 再訪間隔制約付き各時刻一指定点訪問の最大往復距離最小化
 documentation_of: ../../daily/algorithm/RegrowingCropsDailyReturnRadius.hpp
 ---
 

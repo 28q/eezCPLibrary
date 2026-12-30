@@ -1,5 +1,5 @@
 ---
-title: ロット別の非線形検査料の下で二つの検査所の正確な処理個数を満たす
+title: 二群の個数指定付きロット分割の非線形費用最小化
 documentation_of: ../../daily/algorithm/TwoLabLotAllocation.hpp
 ---
 

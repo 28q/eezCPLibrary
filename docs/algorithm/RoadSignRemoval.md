@@ -1,5 +1,5 @@
 ---
-title: 速度標識を撤去して走行時間を最小化する
+title: 高々 K 点を削除する区分一定コストの最小積分値
 documentation_of: ../../daily/algorithm/RoadSignRemoval.hpp
 ---
 

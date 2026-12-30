@@ -1,5 +1,5 @@
 ---
-title: 二つの日程を選び、参加可能日と前半の定員を守って全員を振り分ける
+title: 二列選択による所属可能条件と定員を満たす二群分割
 documentation_of: ../../daily/algorithm/TwoSessionAttendanceSplit.hpp
 ---
 

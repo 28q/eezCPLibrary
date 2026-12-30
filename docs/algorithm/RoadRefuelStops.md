@@ -1,5 +1,5 @@
 ---
-title: 燃料切れを避けて停車する補給地点数を最小にする
+title: 直線上の一度限りの残量加算の最少使用数
 documentation_of: ../../daily/algorithm/RoadRefuelStops.hpp
 ---
 

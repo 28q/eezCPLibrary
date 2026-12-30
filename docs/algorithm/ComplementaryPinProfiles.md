@@ -1,5 +1,5 @@
 ---
-title: 上端・下端から伸びるピンの形状対で重ならない組を数える
+title: 上側・下側の列境界形状の交差しない対の個数
 documentation_of: ../../daily/algorithm/ComplementaryPinProfiles.hpp
 ---
 

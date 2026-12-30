@@ -1,5 +1,5 @@
 ---
-title: 同じ約数が全駅に通る最長の木上行程
+title: 頂点値の GCD が1より大きい木パスの最大長
 documentation_of: ../../daily/algorithm/CommonDivisorTreeTrip.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 先頭三点のうち二点ずつ消し支払う最大値の合計を最小化
+title: 先頭3項から2項を削除する最大値費用の最小総和
 documentation_of: ../../daily/algorithm/FrontThreePairErasure.hpp
 ---
 

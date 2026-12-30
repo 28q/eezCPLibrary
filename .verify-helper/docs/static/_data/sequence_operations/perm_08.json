@@ -30,8 +30,8 @@
   {
     "id": "rotation-costs-of-circular-seat-assignment",
     "family": "perm",
-    "title": "円卓を回したときの希望席までの総距離",
-    "problem": "各人の希望位置に対し、全員を同じ量だけ円周上で右回転した後の距離和を全回転量について求める。",
+    "title": "円環上の全要素の同時巡回シフト後の目標添字との距離和",
+    "problem": "各要素の目標添字に対し、全要素を同じ量だけ円環上で右巡回シフトした後の距離和を全シフト量について求める。",
     "result": "各回転量の距離和。希望位置の重複可。",
     "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
     "anchor": "rotation-costs-of-circular-seat-assignment",
@@ -44,7 +44,7 @@
   {
     "id": "order-blocks-for-cross-pair-score",
     "family": "perm",
-    "title": "異なるブロック間の前後得点を最大化",
+    "title": "二つの値 L,R を持つ要素を並べ替えて Σ_{i<j} L[i]R[j] を最大化",
     "problem": "各ブロックに2種類の非負量 L,R がある。i を j より前に置いた得点 L[i]R[j] の総和を最大化する。",
     "result": "得点が最大となるブロックID順。得点自体の桁あふれは起こさない。",
     "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "take-suffix-blocks-for-largest-deck",
     "family": "perm",
-    "title": "残る末尾から束を取り出して辞書順最大にする",
+    "title": "接尾辞を順次削除して連結した列の辞書順最大化",
     "problem": "置換の末尾から好きな長さの束を順序を変えず出力末尾に付ける。最終の辞書順を最大化する。",
     "result": "最適手順を元列上の半開区間で返す。",
     "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
@@ -114,7 +114,7 @@
   {
     "id": "count-reorders-winning-at-every-position",
     "family": "perm",
-    "title": "全位置で相手を上回る割当数",
+    "title": "A[P[i]]>B[i] を全位置で満たす順列数",
     "problem": "列 A の要素IDを並べ替え、すべての i で A[order[i]]>B[i] となる置換を数える。",
     "result": "IDを区別した総数を任意の正32ビット法で返す。",
     "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",

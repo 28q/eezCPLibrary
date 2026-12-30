@@ -1,5 +1,5 @@
 ---
-title: 各駅の後続を最少個変更して同じ自ループ根に集める
+title: 機能グラフの後継を最少変更し共通自ループへ集約
 documentation_of: ../../daily/algorithm/SingleRootSuccessorRepairs.hpp
 ---
 

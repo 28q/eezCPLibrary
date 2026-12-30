@@ -1,5 +1,5 @@
 ---
-title: 前の車列に追いつく最初の時刻を分数で求める
+title: 同方向の等速点列で前方点に追いつく最初の時刻
 documentation_of: ../../daily/algorithm/CarFleetMergeTimes.hpp
 ---
 

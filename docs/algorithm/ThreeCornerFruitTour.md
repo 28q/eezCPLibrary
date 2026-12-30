@@ -1,5 +1,5 @@
 ---
-title: 三隅から右下へ各 N−1 手で集められる果実総量を最大化する
+title: 三隅から N−1 歩で右下へ達する三単調路の和集合重み最大化
 documentation_of: ../../daily/algorithm/ThreeCornerFruitTour.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 行と列で連続な二地域に分けて最大標高差を最小化する
+title: 行列凸な二領域への分割で領域内の最大値幅を最小化
 documentation_of: ../../daily/algorithm/OrthoconvexAltitudePartition.hpp
 ---
 

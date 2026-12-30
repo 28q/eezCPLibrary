@@ -1,5 +1,5 @@
 ---
-title: 指定した列別着地数を満たす最も低い落球盤
+title: 列ごとの到達個数指定を満たす有向格子遷移行列の最小高さ
 documentation_of: ../../daily/algorithm/FallingBallChutes.hpp
 ---
 

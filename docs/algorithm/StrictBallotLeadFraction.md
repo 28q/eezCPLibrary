@@ -1,5 +1,5 @@
 ---
-title: 二候補への既知の票を無作為順に開き、全接頭辞で先行する確率を分数で返す
+title: 固定個数の ±1 の無作為順列で全接頭辞和が正になる確率
 documentation_of: ../../daily/algorithm/StrictBallotLeadFraction.hpp
 ---
 

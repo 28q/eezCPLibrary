@@ -1,5 +1,5 @@
 ---
-title: 手数料・冷却期間つきの最大取引益
+title: 価格列の最大取引益 DP（回数上限・手数料・売却後待機）
 documentation_of: ../../daily/dp/StockTradePlan.hpp
 ---
 

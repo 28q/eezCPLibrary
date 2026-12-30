@@ -1,5 +1,5 @@
 ---
-title: 着地禁止マスを避け終点に着く最短サイコロ操作列
+title: 禁止添字を避ける 1〜M の加算で指定位置に到達する最短列
 documentation_of: ../../daily/algorithm/SafeLandingDiceRoute.hpp
 ---
 

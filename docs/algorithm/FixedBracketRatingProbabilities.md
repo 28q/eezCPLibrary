@@ -1,5 +1,5 @@
 ---
-title: 固定された勝ち抜き表で各ラウンドを通過する確率
+title: 固定二分トーナメントにおける各要素の勝利数別到達確率
 documentation_of: ../../daily/algorithm/FixedBracketRatingProbabilities.hpp
 ---
 

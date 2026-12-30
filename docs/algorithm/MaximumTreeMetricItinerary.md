@@ -1,5 +1,5 @@
 ---
-title: 樹上距離を移動費とする全都市巡回順で総距離を最大化
+title: 全頂点順列の隣接木距離和最大化
 documentation_of: ../../daily/algorithm/MaximumTreeMetricItinerary.hpp
 ---
 

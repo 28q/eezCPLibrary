@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/WordCollectionsAndParenthesisPlans.hpp
 
 <a id="text-second-permuted-block-concatenation"></a>
 
-## 全語を一度ずつつないだ表記の2番目を求める
+## 全入力文字列を一度ずつ連結した結果の辞書順第2位
 
 語の列に対し、全添字順列による連結結果を辞書順に重複込みで並べたときの2番目を求める。
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/string/WordCollectionsAndParenthesisPlans.hpp
 
 <a id="text-rank-concatenations-of-reusable-blocks"></a>
 
-## 辞書から重複可で決めた個数をつなぐ語の順位を指定する
+## 辞書から重複可で指定個数を連結した文字列の順位照会
 
 辞書と選択回数、正の順位に対し、復元抽出で選んだ語をつないでできる全表記の中から辞書順で指定順位のものを求める。
 
@@ -67,9 +67,9 @@ documentation_of: ../../daily/string/WordCollectionsAndParenthesisPlans.hpp
 
 <a id="text-binary-prefix-cover-subset-updates"></a>
 
-## 登録語の部分集合が全ての二進路を覆う選び方を数える
+## 全二値無限列を被覆する接頭辞辞書の部分集合数
 
-二文字アルファベットの語を逐次登録したとき、全ての無限語が少なくとも一つの選択済み語を接頭辞にもつような登録項目の部分集合数を求める。
+二値文字列を辞書に順次挿入する。各時点で、すべての二値無限列が選んだ辞書語のいずれかを接頭辞として持つような辞書部分集合の個数を求める。
 
 - **API:** `BinaryPrefixCoverSubsetCounter(mod,a,b); add(s); count()`。同じ語の別登録を区別する。空語の登録可。既定アルファベット A・B。
 - **根拠:** 各節で、その節の語を1個以上採る選び方は部分木内の全選び方から全ての節末端語を除く選び方を引いた数。節の語を採らないなら、両子で同時に被覆が必要。登録経路だけを下から更新する。
@@ -77,7 +77,7 @@ documentation_of: ../../daily/string/WordCollectionsAndParenthesisPlans.hpp
 
 <a id="text-minimum-swaps-or-flips-to-dyck"></a>
 
-## 任意交換と単字反転に別料金を付けて括弧を修復する
+## 任意交換と一点反転による正則括弧列への最小変換費用
 
 括弧列と交換・反転の単価に対し、任意の二位置交換または開閉反転で正しい列にする最小費用を求める。
 
@@ -97,7 +97,7 @@ documentation_of: ../../daily/string/WordCollectionsAndParenthesisPlans.hpp
 
 <a id="text-query-balanced-subsequence-around-slash"></a>
 
-## 区間内で斜線を挟む等長の1列と2列の最長部分列を求める
+## 区間クエリの最長 1^k / 2^k 部分列
 
 1・2・斜線の語と区間に対し、1を同数の2と斜線の左右で選んで作る部分列の最長長を求める。
 

@@ -1,5 +1,5 @@
 ---
-title: 棒をつなぎ長さを調節し、指定された三本を最小費用で作る
+title: 三つの目標和への部分集合分割と結合・差分費用の最小化
 documentation_of: ../../daily/algorithm/ThreeCustomRodOrders.hpp
 ---
 

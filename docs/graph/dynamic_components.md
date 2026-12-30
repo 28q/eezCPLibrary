@@ -1,5 +1,5 @@
 ---
-title: 動的連結性と成分一括作用
+title: 完全動的連結性・連結成分の一括更新と集約
 documentation_of: ../../fast/graph/DynamicComponents.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 2倍拡大した空地を全マス一度ずつ巡る閉路を構成する
+title: 2倍拡大した連結セル集合のハミルトン閉路構成
 documentation_of: ../../daily/algorithm/DoubledBlockHamiltonTour.hpp
 ---
 

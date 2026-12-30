@@ -1,5 +1,5 @@
 ---
-title: 左または上の端から球を押し込んで指定盤を作る
+title: 行・列の接頭辞の最初の 0 を 1 にする操作による行列構成
 documentation_of: ../../daily/algorithm/PrefixEntryBallPushes.hpp
 ---
 

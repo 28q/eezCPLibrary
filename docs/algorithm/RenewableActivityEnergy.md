@@ -1,5 +1,5 @@
 ---
-title: 回復量と容量のあるエネルギーを固定順の仕事に配分し評価を最大化する
+title: 容量と定量回復のある資源を固定順の線形利得へ配分する最大値
 documentation_of: ../../daily/algorithm/RenewableActivityEnergy.hpp
 ---
 

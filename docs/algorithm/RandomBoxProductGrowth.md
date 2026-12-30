@@ -1,5 +1,5 @@
 ---
-title: 重み付き抽選で球を一個ずつ追加した後の、箱内個数の積の期待値を求める
+title: 重みに比例した独立ランダム成分加算後の成分積の期待値
 documentation_of: ../../daily/algorithm/RandomBoxProductGrowth.hpp
 ---
 

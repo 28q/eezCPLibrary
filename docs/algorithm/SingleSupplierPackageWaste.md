@@ -1,5 +1,5 @@
 ---
-title: 梱包箱の仕入れ先を一つ選び総余りを最小にする
+title: 候補の容量集合から一集合を選ぶ最小空き容量割当
 documentation_of: ../../daily/algorithm/SingleSupplierPackageWaste.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 容量を広げる命令つきの二列を合法にマージする
+title: 0の出現で許容上限が増える二列の順序付きマージ
 documentation_of: ../../daily/algorithm/CapacityExpandingMerge.hpp
 ---
 

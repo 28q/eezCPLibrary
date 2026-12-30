@@ -1,5 +1,5 @@
 ---
-title: 異なる二位置の和をそれぞれ剰余に直してから全対ぶん足す
+title: 全ての異なる二添字について和の剰余の総和
 documentation_of: ../../daily/algorithm/PairSumResidueTotal.hpp
 ---
 

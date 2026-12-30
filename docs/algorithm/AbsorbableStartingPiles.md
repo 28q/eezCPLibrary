@@ -1,5 +1,5 @@
 ---
-title: 他の山をすべて吸収できる初期山を列挙する
+title: 他の全要素を吸収できる初期要素の添字列挙
 documentation_of: ../../daily/algorithm/AbsorbableStartingPiles.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 一定長ごとの切上げ課金を引いた最適連続区間を求める
+title: 区間和−K ceil(区間長/M) の最大化
 documentation_of: ../../daily/algorithm/RoundedBlockPenaltySubarray.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 三人全員が偶数個の間、各人が他の二人に半分ずつ渡す交換回数を求める
+title: 全成分が偶数の間に三成分の半分ずつを相互移送する反復回数
 documentation_of: ../../daily/algorithm/SynchronousCookieExchange.hpp
 ---
 

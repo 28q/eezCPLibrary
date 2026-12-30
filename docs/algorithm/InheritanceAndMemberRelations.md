@@ -1,5 +1,5 @@
 ---
-title: 継承とメンバ所有の二関係を別々に照会する
+title: 二種類の推移的関係の純粋到達と第二種を含む到達判定
 documentation_of: ../../daily/algorithm/InheritanceAndMemberRelations.hpp
 ---
 

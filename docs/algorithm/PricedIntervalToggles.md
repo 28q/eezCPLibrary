@@ -1,5 +1,5 @@
 ---
-title: 価格付きの指定区間だけを反転する
+title: 費用付き指定区間のビット反転による最小変換費用
 documentation_of: ../../daily/algorithm/PricedIntervalToggles.hpp
 ---
 

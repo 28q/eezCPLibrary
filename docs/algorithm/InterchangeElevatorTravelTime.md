@@ -1,5 +1,5 @@
 ---
-title: 異なる階に止まるエレベーター間の乗換時間を含む最速移動
+title: 複数の停止座標列と共通切替費用付き最短移動時間
 documentation_of: ../../daily/algorithm/InterchangeElevatorTravelTime.hpp
 ---
 

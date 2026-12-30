@@ -1,5 +1,5 @@
 ---
-title: 二候補の開票途中で、独立な残票による過半数確率を厳密に求める
+title: 固定成功数に独立ベルヌーイ試行を追加した過半数確率
 documentation_of: ../../daily/algorithm/UncountedBallotMajority.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 全旅客の対を結ぶ木上経路長の総和最大化
+title: 木の端点集合のペア分割で木距離和を最大化
 documentation_of: ../../daily/algorithm/MaximumDistanceTerminalPairing.hpp
 ---
 

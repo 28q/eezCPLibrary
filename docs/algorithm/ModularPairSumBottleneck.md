@@ -1,5 +1,5 @@
 ---
-title: 全要素を二人組に分け、組和の剰余の最大値を最小化する
+title: ペア分割における組和の剰余の最大値最小化
 documentation_of: ../../daily/algorithm/ModularPairSumBottleneck.hpp
 ---
 

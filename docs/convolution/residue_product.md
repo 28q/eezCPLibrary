@@ -1,5 +1,5 @@
 ---
-title: 素数冪の乗法畳み込みと転置
+title: 素数冪を法とする乗法畳み込み・転置
 documentation_of: ../../fast/convolution/ResidueProduct.hpp
 ---
 

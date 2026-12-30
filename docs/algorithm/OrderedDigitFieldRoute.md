@@ -1,5 +1,5 @@
 ---
-title: 同じ番号が複数ある格子で指定順に印を踏む最短距離を求める
+title: ラベル列の順で指定ラベルを訪問する最短格子路
 documentation_of: ../../daily/algorithm/OrderedDigitFieldRoute.hpp
 ---
 

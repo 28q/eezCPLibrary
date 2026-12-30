@@ -1,5 +1,5 @@
 ---
-title: 全輸送に共通する片道転送出口の最適位置
+title: 数直線上の始終点対の無料転送先を共通に選ぶ距離和最小化
 documentation_of: ../../daily/algorithm/OneWayTransferExitOnLine.hpp
 ---
 

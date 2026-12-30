@@ -1,5 +1,5 @@
 ---
-title: 全駅間の距離表を実現する最少総延長の道路網
+title: 全頂点対正距離行列を実現する最小重みグラフ
 documentation_of: ../../daily/algorithm/IrredundantPositiveRoadMetric.hpp
 ---
 

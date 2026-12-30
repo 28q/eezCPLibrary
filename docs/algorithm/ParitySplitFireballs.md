@@ -1,5 +1,5 @@
 ---
-title: トーラス上で同着した粒を方向の偶奇に応じて4分裂させる
+title: トーラス上の点集合の合流・重み配分・方向偶奇別分裂
 documentation_of: ../../daily/algorithm/ParitySplitFireballs.hpp
 ---
 

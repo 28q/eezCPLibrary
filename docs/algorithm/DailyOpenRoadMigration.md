@@ -1,5 +1,5 @@
 ---
-title: 毎日一本開く区間を使い各旅行者が到着する最初の日
+title: 時刻付き閉区間内自由移動の複数頂点対最早到達時刻
 documentation_of: ../../daily/algorithm/DailyOpenRoadMigration.hpp
 ---
 

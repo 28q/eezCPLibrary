@@ -1,5 +1,5 @@
 ---
-title: 筒先の同色球を対で取り出す
+title: 複数スタックの先頭の同値ペアを削除する全空化判定
 documentation_of: ../../daily/algorithm/TubePairUnload.hpp
 ---
 

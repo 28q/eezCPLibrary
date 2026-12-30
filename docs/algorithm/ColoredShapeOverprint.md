@@ -1,5 +1,5 @@
 ---
-title: 円と正方形の混色印刷から指定点のRGBを求める
+title: 円・正方形の重複被覆における点の色成分平均
 documentation_of: ../../daily/algorithm/ColoredShapeOverprint.hpp
 ---
 

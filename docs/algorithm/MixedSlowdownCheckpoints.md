@@ -1,5 +1,5 @@
 ---
-title: 時刻と距離の両方に減速予定がある走行の到着時刻
+title: 時刻・位置イベントで単位距離時間が変わる到達時刻の有理数計算
 documentation_of: ../../daily/algorithm/MixedSlowdownCheckpoints.hpp
 ---
 

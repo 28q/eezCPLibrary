@@ -1,5 +1,5 @@
 ---
-title: 斜面の向きに従い同じセルを二度踏まない最長山道を求める
+title: 方向制約付き障害物格子の最長単純路
 documentation_of: ../../daily/algorithm/ArrowSlopeHikingTrail.hpp
 ---
 

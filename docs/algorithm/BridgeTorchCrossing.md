@@ -1,5 +1,5 @@
 ---
-title: 1本の灯りで全員を橋の向こうへ渡す
+title: 最大二要素の同時移送と共通帰還資源による最短全移送時間
 documentation_of: ../../daily/algorithm/BridgeTorchCrossing.hpp
 ---
 

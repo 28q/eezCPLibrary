@@ -1,5 +1,5 @@
 ---
-title: 文字列の編集・分割と組版
+title: 文字列の隣接削除・部分列・分割と整形
 documentation_of: ../../daily/string/WordEditsAndPagination.hpp
 ---
 
@@ -7,7 +7,7 @@ documentation_of: ../../daily/string/WordEditsAndPagination.hpp
 
 <a id="text-opposite-pair-reward"></a>
 
-## 逆向き2種の隣接対を消して報酬を最大化
+## 隣接部分 ab・ba の削除による最大重み和
 
 バイト列と相異なる2文字、向き別の非負報酬に対し、隣接する指定対を消して得る最大報酬を求める。
 
@@ -27,9 +27,9 @@ documentation_of: ../../daily/string/WordEditsAndPagination.hpp
 
 <a id="text-numbered-message-split"></a>
 
-## 部番号を含む文字数制限でメッセージを分冊
+## 各区間末尾に番号を付加する長さ制限付き最小分割数
 
-本文と1通の最大バイト数に対し、各末尾に部番号と総数を付けて送れる最少通数の分割を求める。
+文字列と最大バイト長が与えられる。各分割区間の末尾にその1始まり番号 i と総区間数 k からなる `<i/k>` を付加し、合計長が上限以内になる最少個数の分割を求める。
 
 - **API:** `split_numbered_message(s,width)`。番号形式は <i/k>。各通の本文は非空、最後以外は幅ちょうど。空入力は0通。UTF-8もバイト単位で扱う。
 - **根拠:** 総数を小さい順に試す。総数の桁数が一定なら旧通の容量は変わらず、末尾の1通だけ加算する。桁上がりのときだけ既存通を数え直す。容量は桁境界で下がりうるため全域の二分探索は使わない。
@@ -37,7 +37,7 @@ documentation_of: ../../daily/string/WordEditsAndPagination.hpp
 
 <a id="text-distinct-factor-cut"></a>
 
-## すべて異なる連続片への最多分割
+## 互いに異なる非空部分文字列への最大分割数
 
 1本のバイト列に対し、互いに異なる非空の連続片へ分けられる最大個数と、その分割を求める。
 
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/WordEditsAndPagination.hpp
 
 <a id="text-bounded-decimal-cut-count"></a>
 
-## 上限以内の正整数列に十進列を分割
+## 整数上限以下の正整数に十進数字列を分割する方法数
 
 数字列と整数上限に対し、先頭ゼロなしの正整数だけに分割する方法数を指定法で求める。
 
@@ -67,9 +67,9 @@ documentation_of: ../../daily/string/WordEditsAndPagination.hpp
 
 <a id="text-one-stack-print-minimum"></a>
 
-## 単一のスタックを経由して辞書順最小の語を印字
+## 単一スタックによる全要素出力の辞書順最小列
 
-バイト列の先頭をスタックに移す操作と頂上を印字する操作を用い、全バイトを印字して得られる最小の語を求める。
+入力列の先頭をスタックへ追加するか、スタックの末尾から1要素を出力する。全要素を出力する操作列のうち、出力が辞書順最小のものを求める。
 
 - **API:** `lexicographic_stack_print(s)`。符号なしバイト順で比較する。同じ記号を区別する必要はない。
 - **根拠:** 未読部分の最小文字を後方走査で用意。頂上がその最小値以下なら今出して損をせず、頂上の方が大きければ未読最小文字を先に出す方が厳密に小さい。
@@ -77,7 +77,7 @@ documentation_of: ../../daily/string/WordEditsAndPagination.hpp
 
 <a id="text-parallel-cyclic-promotion-embedding"></a>
 
-## 一斉に選んだ英小文字を1つ進めて部分列を作る
+## 選択した英小文字を一段進めて目標部分列を含む可否
 
 2本の英小文字列に対し、元列の選んだ位置を同時に1文字進めた後で目標を部分列にできるか求める。
 

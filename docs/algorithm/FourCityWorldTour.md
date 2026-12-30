@@ -1,5 +1,5 @@
 ---
-title: 互いに異なる四都市を順に結ぶ最短距離の合計を最大にする
+title: 相異なる四頂点 A,B,C,D の三つの最短距離和の最大値
 documentation_of: ../../daily/algorithm/FourCityWorldTour.hpp
 ---
 

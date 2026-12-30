@@ -1,5 +1,5 @@
 ---
-title: 穴のあるキーパッドで方向列の各行末に指すキーを読む
+title: 不規則格子の方向指定移動と各命令列後のラベル列
 documentation_of: ../../daily/algorithm/IrregularKeypadStroke.hpp
 ---
 

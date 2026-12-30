@@ -1,5 +1,5 @@
 ---
-title: 大きい方の座標を片側に足して指定点へ移る最短手順を求める
+title: 一方の座標へ現在二座標の最大値を加算する最短経路
 documentation_of: ../../daily/algorithm/MaxCoordinateSteps.hpp
 ---
 

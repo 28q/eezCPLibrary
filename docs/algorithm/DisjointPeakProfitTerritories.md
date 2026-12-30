@@ -1,5 +1,5 @@
 ---
-title: 平均利益が最大の互いに素な担当区域
+title: 互いに素な非空連結部分集合の一区画平均利益最大化
 documentation_of: ../../daily/algorithm/DisjointPeakProfitTerritories.hpp
 ---
 

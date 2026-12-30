@@ -1,5 +1,5 @@
 ---
-title: 各駅で発車を禁じる離散時刻を避けて最早到着する
+title: 頂点ごとの離散出発禁止時刻付き最早到達路
 documentation_of: ../../daily/algorithm/BlockedStationDepartureTimes.hpp
 ---
 

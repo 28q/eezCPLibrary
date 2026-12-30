@@ -1,5 +1,5 @@
 ---
-title: 更新できる関数グラフの順序付き集約
+title: 動的関数グラフの k ステップ先・経路モノイド積
 documentation_of: ../../fast/graph/DynamicFunctionalGraphFold.hpp
 ---
 

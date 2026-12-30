@@ -2,7 +2,7 @@
   {
     "id": "bag-adjacent-gear-ratio-spread",
     "family": "multiset",
-    "title": "前後の歯車から得られる隣接ギア比の最大倍率を有理数で求める",
+    "title": "二列の直積の比を昇順に並べた隣接比の最大値",
     "problem": "前側と後側の歯数候補から一つずつ選ぶ。得られる相異なる後歯数/前歯数を小さい順に並べる。",
     "result": "隣り合う二つの比の倍率の最大値を既約分数で返す。異なる比が二つ未満なら解なし",
     "path": "daily/algorithm/AdjacentGearRatioSpread.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "bag-three-vendor-compatibility-package",
     "family": "multiset",
-    "title": "三部門から一社ずつ、三つの相互提携条件を満たす最安の組を選ぶ",
+    "title": "三集合から相互許可条件を満たす三つ組の最小費用",
     "problem": "三部門の各業者には料金がある。第一・第二、第二・第三、第三・第一の組ごとに提携可否表が与えられる。",
     "result": "全三対が提携する組で料金合計最小の三社を返す。ないときは解なし、同額なら添字辞書順",
     "path": "daily/algorithm/ThreeVendorCompatibilityPackage.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "bag-reciprocal-exchange-partners",
     "family": "multiset",
-    "title": "出発地と希望先が互いに逆の交換相手を全員に一人ずつ割り当てる",
+    "title": "順序対 (a,b) と逆順序対 (b,a) の全要素マッチング",
     "problem": "各人が一つの出発地と一つの希望先を登録する。相手の出発地が自分の希望先であり、逆も同じときだけ二人を組にできる。",
     "result": "全員をペアにした相手番号を返す。不可能なら解なし",
     "path": "daily/algorithm/ReciprocalExchangePartners.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "bag-two-kind-consistent-ballots",
     "family": "multiset",
-    "title": "一方の種類の品を残し他方を外す二条件を、同時に満たせる最多票を求める",
+    "title": "選択・非選択条件を満たす最大数の制約集合",
     "problem": "各投票者は二種類のうち一方の品を残し、他種類の品を外すことを要求する。同じ品を残すか外すかは全員に共通。",
     "result": "矛盾なく全条件を満たせる投票者の最大集合を返す",
     "path": "daily/algorithm/TwoKindConsistentBallots.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "bag-redundant-subject-staffing",
     "family": "multiset",
-    "title": "既任を含め、全科目を必要人数以上が担当できる最安の採用を求める",
+    "title": "集合の多重被覆で各要素の被覆数下限を満たす最小費用",
     "problem": "教員は担当可能な全科目を兼任できる。必須の既任と追加で雇える候補に給与があり、各科目に必要担当人数が定まる。",
     "result": "全科目の人数を満たす最小給与総額を返す。達成不可能なら解なし",
     "path": "daily/algorithm/RedundantSubjectStaffing.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "bag-two-lab-lot-allocation",
     "family": "multiset",
-    "title": "ロット別の非線形検査料の下で二つの検査所の正確な処理個数を満たす",
+    "title": "二群の個数指定付きロット分割の非線形費用最小化",
     "problem": "各現場の検体を二つの検査所に振り分ける。各現場・各検査所では、検体個数ごとの合計検査料が表で与えられる。",
     "result": "第一検査所へちょうど指定個数を送り残りを第二へ送る最小費用と、現場別の個数を返す",
     "path": "daily/algorithm/TwoLabLotAllocation.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "bag-knockout-walkover-rounds",
     "family": "multiset",
-    "title": "開始前の棄権者を指定し、トーナメントの各回戦に発生する不戦勝数を求める",
+    "title": "葉の除外指定付き完全二分木トーナメントの層別不戦勝数",
     "problem": "完全二分の固定トーナメント表があり、開始前に一部の番号の選手が棄権する。両方不在なら勝者なし、一方だけなら不戦勝とする。",
     "result": "各回戦の不戦勝の件数と総数を返す",
     "path": "daily/algorithm/KnockoutWalkoverRounds.hpp",
@@ -106,7 +106,7 @@
   {
     "id": "bag-at-least-package-price-table",
     "family": "multiset",
-    "title": "余分な購入を許して各必要個数以上を入手する最安価格表を作る",
+    "title": "無制限サイズ・費用の選択で指定総量以上の最小費用表",
     "problem": "各パックの個数と価格があり、どれも無制限に買える。購入量が需要を超えてもよく、余った品は捨てられる。",
     "result": "0から指定最大需要までの各最小費用を返す。パックがない場合の正需要は解なし",
     "path": "daily/algorithm/AtLeastPackagePriceTable.hpp",
@@ -132,7 +132,7 @@
   {
     "id": "bag-spare-chopstick-triple-cost",
     "family": "multiset",
-    "title": "短い二本の長さ差の二乗を費用とし、予備を含む三本組の総費用を最小化する",
+    "title": "順序付き三要素組の小二値の差の二乗総和最小化（予備要素あり）",
     "problem": "棒の長さが与えられる。異なる三本 $a\\le b\\le c$ を一組にし、費用を $(a-b)^2$ とする。棒を重複させず指定組数を作る。",
     "result": "余る棒は自由として、合計費用の最小値を返す。三本組が不足する場合は解なし",
     "path": "daily/algorithm/SpareChopstickTripleCost.hpp",
@@ -145,7 +145,7 @@
   {
     "id": "bag-alternating-color-floor-tower",
     "family": "multiset",
-    "title": "大きさが厳密に減り、隣接する色が異なる塔をできるだけ高くする",
+    "title": "値が狭義単調減少かつ隣接ラベルが異なる最長選択列",
     "problem": "部品には大きさと任意の色がある。下から上へ大きさが厳密に減り、連続する二段の色が異なるよう任意の部分集合を積む。",
     "result": "最大段数と、それを実現する下から上への部品番号を返す。大きさが同じ部品は併用できない",
     "path": "daily/algorithm/AlternatingColorFloorTower.hpp",

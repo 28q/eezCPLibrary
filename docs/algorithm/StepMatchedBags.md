@@ -1,5 +1,5 @@
 ---
-title: 同じ幅の増減と自由な並べ替えで目標値にする
+title: 固定差の加減算と自由な順序変更による多重集合変換
 documentation_of: ../../daily/algorithm/StepMatchedBags.hpp
 ---
 

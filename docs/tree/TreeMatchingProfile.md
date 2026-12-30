@@ -1,5 +1,5 @@
 ---
-title: 森の個数別最小・最大重みマッチング
+title: 森の辺数別（個数別）最小・最大重みマッチング
 documentation_of: ../../daily/tree/TreeMatchingProfile.hpp
 ---
 

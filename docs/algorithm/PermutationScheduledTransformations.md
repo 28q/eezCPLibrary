@@ -1,5 +1,5 @@
 ---
-title: 交換・回転の時系列と置換のオンライン操作
+title: 交換列・巡回シフト・逆置換の時系列クエリ
 documentation_of: ../../daily/algorithm/PermutationScheduledTransformations.hpp
 ---
 
@@ -20,9 +20,9 @@ int main() {
 
 <a id="swap-schedule-omitted-interval-index"></a>
 
-## 交換列の指定連続区間を省いた各値の最終位置
+## 交換操作列の区間省略後の指定要素の位置
 
-任意位置交換の固定時系列 S に対し、任意の指定半開区間 [l,r) を省略した場合の初期トークン x の最終位置を求める。
+時系列順の任意位置交換列 S に対し、操作番号の半開区間 [l,r) を省略して適用した後の初期要素 x の最終位置を求める。
 
 `OmittedSwapIntervalIndex(n,swaps); position(token,l,r)`：OmittedSwapIntervalIndex(n,swaps) を構築。position(token,l,r) が最終位置。
 
@@ -30,7 +30,7 @@ prefixを進めると各交換は2トークンの現在位置だけを変える�
 
 <a id="rotation-inversions-all-fixed-strides"></a>
 
-## 固定歩幅の回転を繰返す全歩幅の最少転倒数
+## 固定長 K の巡回シフトで到達する最小転倒数（全 K）
 
 重複可の整数列に対し各 K=1,…,N を固定する。K 個だけ左回転する操作を繰り返して得られる最小転倒数を全 K について求める。
 
@@ -60,9 +60,9 @@ prefixを進めると各交換は2トークンの現在位置だけを変える�
 
 <a id="nondecreasing-prefix-bubble-inversion-profile"></a>
 
-## 非減少の接頭辞バブル掃引列による転倒数変化
+## 接頭辞長が非減少なバブルソート1パス後の転倒数
 
-置換 P と非減少のprefix長列を与える。各prefixを左から右へ隣接比較交換で一度掃引した後の転倒数を求める。
+置換 P と非減少の接頭辞長列を与える。各接頭辞の隣接対を左から右へ順に1回ずつ比較交換し、その直後の転倒数を求める。
 
 `nondecreasing_prefix_bubble_inversions(p,lengths)`：各操作後の転倒数。prefix長は0〜N、降順の指定は例外。
 

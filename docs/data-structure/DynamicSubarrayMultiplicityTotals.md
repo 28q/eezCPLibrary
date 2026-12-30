@@ -1,5 +1,5 @@
 ---
-title: 点更新後の全区間の出現回数を集計する
+title: 点更新付き・全連続区間の出現頻度別種類数の総和
 documentation_of: ../../daily/data-structure/DynamicSubarrayMultiplicityTotals.hpp
 ---
 

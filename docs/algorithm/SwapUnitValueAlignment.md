@@ -1,5 +1,5 @@
 ---
-title: 隣接交換と一点の ±1 を組み合わせる
+title: 隣接交換と一点の単位増減を用いる最小変換費用
 documentation_of: ../../daily/algorithm/SwapUnitValueAlignment.hpp
 ---
 

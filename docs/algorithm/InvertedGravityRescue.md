@@ -1,5 +1,5 @@
 ---
-title: 足場で重力を反転し目的地を通過する
+title: 垂直移動を強制する格子で指定セルを通る最少方向反転数
 documentation_of: ../../daily/algorithm/InvertedGravityRescue.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 通過を省略するほど罰金が倍増するチェックポイント競走
+title: 経由点の省略数に指数費用を課すユークリッド経路最小化
 documentation_of: ../../daily/algorithm/ExponentialSkippedCheckpoints.hpp
 ---
 

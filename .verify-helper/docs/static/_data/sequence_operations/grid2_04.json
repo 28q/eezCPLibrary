@@ -2,7 +2,7 @@
   {
     "id": "finite-life-generation",
     "family": "grid",
-    "title": "八近傍の生存・誕生規則で世代を同時更新する",
+    "title": "二値格子の八近傍個数に依存する同時更新（ライフゲーム）",
     "problem": "二値長方形の生きたセルは生きた八近傍が2個または3個のときだけ残り、空きセルはちょうど3個のときに生まれる。外側を常に空として次世代の盤面を求める。",
     "result": "同時更新後の二値盤。",
     "path": "daily/algorithm/FiniteLifeGeneration.hpp",
@@ -15,7 +15,7 @@
   {
     "id": "rotate-settling-box",
     "family": "grid",
-    "title": "箱を時計回りに回して石を障害物まで落とす",
+    "title": "行列の 90 度回転と障害物付き列圧縮",
     "problem": "石・固定された障害物・空きセルからなる箱を90度時計回りに回す。石が同時に下へ落ちて停止した配置を求める。",
     "result": "回転・落下後の箱。",
     "path": "daily/algorithm/RotateSettlingBox.hpp",
@@ -28,7 +28,7 @@
   {
     "id": "copying-board-die",
     "family": "grid",
-    "title": "盤面と底面の数を写すサイコロを転がす",
+    "title": "立方体の面の回転とセル・底面の値交換のシミュレーション",
     "problem": "盤上の数入りサイコロを指示どおり転がす。移動先が0なら底面の値を書き込み、0でなければセル値を底面に写してセルを0にする。各有効移動後の上面と最終状態を求める。",
     "result": "上面の履歴、盤面、位置と6面。",
     "path": "daily/algorithm/CopyingBoardDie.hpp",
@@ -41,7 +41,7 @@
   {
     "id": "left-turning-floor-cleaner",
     "family": "grid",
-    "title": "左旋回・後退する掃除機の停止状態を求める",
+    "title": "未訪問隣接セルへの優先旋回・後退による格子移動の停止状態",
     "problem": "壁付き格子に掃除機がある。現在の床を掃除し、隣に未清掃床があれば左へ回りながら最初に向いた未清掃床へ進む。無ければ向きを変えず後退し、後ろが壁なら停止する。最終状態を求める。",
     "result": "清掃数・清掃済み盤・停止位置と向き。",
     "path": "daily/algorithm/LeftTurningFloorCleaner.hpp",
@@ -54,7 +54,7 @@
   {
     "id": "runway-ramp-lines",
     "family": "grid",
-    "title": "高さの段差に長さ一定の斜面を重ねず置ける行・列",
+    "title": "隣接差 ±1 の段差ごとに長さ L の平坦区間を割り当てる行・列",
     "problem": "高さの整数盤と斜面長 L に対し、各行・列を一端から他端へ移動可能にできるか求める。高さ差1の段では低い側に L セルの平坦地が必要で、斜面同士は一セルも共有できない。",
     "result": "可能な行番号と列番号。",
     "path": "daily/algorithm/RunwayRampLines.hpp",
@@ -67,7 +67,7 @@
   {
     "id": "growing-apple-snake",
     "family": "grid",
-    "title": "リンゴで伸びる蛇が壁か胴体に当たる時刻",
+    "title": "成長付き自己回避格子経路の最初の衝突時刻",
     "problem": "長方形の左上から右向きに長さ1の蛇が動く。毎秒、次のセルへ頭を伸ばし、リンゴなら食べ、無ければ尾を縮める。指定した秒の終了時に左右へ曲がるとき、最初の衝突時刻を求める。",
     "result": "壁または移動前の胴体に衝突する最初の秒。",
     "path": "daily/algorithm/GrowingAppleSnake.hpp",
@@ -80,7 +80,7 @@
   {
     "id": "frequency-sorted-board-steps",
     "family": "grid",
-    "title": "短い軸を増やす頻度順ペア整列で指定セルを作る",
+    "title": "行・列の頻度順ペア置換の指定セル到達時刻",
     "problem": "正整数と0の初期行列に対し、行数が列数以上なら各行、それ以外なら各列を同時変換する。0以外の値を（値,頻度）ペアにして頻度・値の順に並べるとき、指定セルが目標値になる最初の時刻を求める。",
     "result": "制限内での最少手数、または見つからない。",
     "path": "daily/algorithm/FrequencySortedBoardSteps.hpp",
@@ -93,7 +93,7 @@
   {
     "id": "opposed-chute-ball-exits",
     "family": "grid",
-    "title": "逆向きの斜板の間で詰まる球の落下先",
+    "title": "各行の隣接方向一致で定まる列遷移の最終到達列",
     "problem": "すべてのセルに左または右へ傾いた斜板がある。上端の各列に球を入れる。斜板の向く側が壁、または隣の斜板とV字を作るなら球は詰まり、それ以外なら隣の列へ移って一段下に落ちる。各球の出口を求める。",
     "result": "開始列ごとの出口列。詰まる列は −1。",
     "path": "daily/algorithm/OpposedChuteBallExits.hpp",

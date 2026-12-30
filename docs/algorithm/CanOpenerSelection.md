@@ -1,5 +1,5 @@
 ---
-title: 缶切りも持込枠を使うとき缶の価値を最大にする
+title: 補助要素も選択数に含める解除制約付き最大価値選択
 documentation_of: ../../daily/algorithm/CanOpenerSelection.hpp
 ---
 

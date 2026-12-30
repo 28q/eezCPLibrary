@@ -30,7 +30,7 @@
   {
     "id": "bag-maximum-nested-pairs",
     "family": "multiset",
-    "title": "倍率条件を満たす大小の箱を 1 対 1 に重ねる",
+    "title": "倍率条件を満たす二要素の最大ペア数",
     "problem": "箱を互いに重ならない大小のペアにし、内箱 $x$ に対し外箱 $y$ は $y\\ge rx$ を満たす必要がある。箱を 2 段以上連鎖させない。",
     "result": "作れるペア数の最大値を返す",
     "path": "daily/algorithm/DisjointNestedPairs.hpp",
@@ -43,7 +43,7 @@
   {
     "id": "bag-minimum-threshold-purchase-cost",
     "family": "multiset",
-    "title": "累計購入数で値下がりする全商品を買い切る",
+    "title": "累計選択数閾値で単価が下がる全要素選択の最小費用",
     "problem": "商品 $i$ を $q_i$ 個ずつ買う。購入済み総個数が $b_i$ に達する前は単価 2、以降は単価 1。",
     "result": "全在庫を買う最小総額を求める",
     "path": "daily/algorithm/ThresholdBulkPurchase.hpp",
@@ -56,7 +56,7 @@
   {
     "id": "bag-maximum-token-score",
     "family": "multiset",
-    "title": "使い切りトークンを表か裏で使い得点を稼ぐ",
+    "title": "未使用要素の費用消費・価値回収としての選択で得点を最大化",
     "problem": "トークンを表で使うとその値だけ体力を払い 1 点、裏で使うと 1 点を払いその値の体力を得る。体力・得点は負にできない。",
     "result": "初期得点 0 から到達できる最大得点を求める",
     "path": "daily/algorithm/EnergyTokenTrading.hpp",
@@ -69,7 +69,7 @@
   {
     "id": "bag-maximum-neighborhood-earnings",
     "family": "multiset",
-    "title": "値を選ぶと近い値がすべて消える得点ゲーム",
+    "title": "選んだ値の近傍を全削除する多重集合の最大得点",
     "problem": "整数の個体を一つ選ぶとその値 $x$ の点を得て、他値 $y$ で $0<|y-x|\\le R$ の全個体を消す。選んだ個体も消える。",
     "result": "獲得点の最大値を求める",
     "path": "daily/algorithm/NeighborhoodEarning.hpp",
@@ -121,7 +121,7 @@
   {
     "id": "bag-equal-sum-parcel-groups",
     "family": "multiset",
-    "title": "分割不可の荷物を同じ合計の K 袋に分ける",
+    "title": "指定 K 個の等和部分集合への分割判定",
     "problem": "非負整数の荷物を全て、ちょうど $K$ 個の非空袋に分け、全袋の合計を等しくする。",
     "result": "可能かを判定する",
     "path": "daily/algorithm/EqualSumParcelGroups.hpp",
@@ -134,7 +134,7 @@
   {
     "id": "bag-minimum-distinct-group-spread",
     "family": "multiset",
-    "title": "等人数・同値なしの班編成で班内の幅合計を最小にする",
+    "title": "等サイズかつ同値を含まない分割の群幅総和最小化",
     "problem": "多重集合を $K$ 個の非空・同人数の班に完全分割する。同一班の値はすべて相異なる。",
     "result": "各班の最大値と最小値の差の総和の最小値を求める",
     "path": "daily/algorithm/DistinctGroupSpread.hpp",
@@ -147,7 +147,7 @@
   {
     "id": "bag-maximum-equal-support-height",
     "family": "multiset",
-    "title": "棒を 2 本の同じ高さの支柱に配る",
+    "title": "整数列を二つの等和部分集合に分ける最大共通和",
     "problem": "各棒を左支柱、右支柱、不使用のいずれかに割り当てる。",
     "result": "左右の高さが等しいときの共通高さの最大を求める",
     "path": "daily/algorithm/TwinSupportHeight.hpp",
@@ -173,7 +173,7 @@
   {
     "id": "bag-divisible-inventory-payment",
     "family": "multiset",
-    "title": "倍数列の有限在庫で最少枚数の支払いを作る",
+    "title": "整除鎖の額面を持つ有限多重集合で指定和を作る最少選択数",
     "problem": "額面が狭義昇順で各次額面が前額面の倍数であり、各額面の在庫個数が与えられる。",
     "result": "指定額の支払いに使う最少枚数の内訳を求める",
     "path": "daily/algorithm/DivisibleCoinInventory.hpp",

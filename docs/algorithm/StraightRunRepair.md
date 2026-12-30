@@ -1,5 +1,5 @@
 ---
-title: 一直線に指定個数の印を完成する最少の補修
+title: 横・縦の長さ K の連続区間を全指定値にする最小点変更数
 documentation_of: ../../daily/algorithm/StraightRunRepair.hpp
 ---
 

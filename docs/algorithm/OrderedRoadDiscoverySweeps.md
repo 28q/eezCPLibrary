@@ -1,5 +1,5 @@
 ---
-title: 順番固定の道路走査で町を描く周回数
+title: 順序固定の辺緩和を反復して全木頂点を発見する最少走査回数
 documentation_of: ../../daily/algorithm/OrderedRoadDiscoverySweeps.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 遠方にだけ連絡線を張った網の成分数列
+title: 木距離が k 以上の頂点対を辺とするグラフの全 k の連結成分数
 documentation_of: ../../daily/algorithm/FarNeighborConnectivityProfile.hpp
 ---
 

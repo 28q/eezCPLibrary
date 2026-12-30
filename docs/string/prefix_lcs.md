@@ -1,5 +1,5 @@
 ---
-title: 接頭辞×部分区間LCSと末尾ロールバック
+title: 接頭辞と部分文字列の LCS（末尾追加・ロールバック）
 documentation_of: ../../fast/string/PrefixLCS.hpp
 ---
 

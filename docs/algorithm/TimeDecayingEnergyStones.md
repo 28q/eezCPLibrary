@@ -1,5 +1,5 @@
 ---
-title: 得点が時間で目減りする石を使う順序と採否を選んで最大合計を求める
+title: 開始時刻に比例して減る評価値を最大化するタスク選択と順序
 documentation_of: ../../daily/algorithm/TimeDecayingEnergyStones.hpp
 ---
 

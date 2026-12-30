@@ -1,5 +1,5 @@
 ---
-title: 振り直しを選べる公平なサイコロで、最終の出目頻度の指定分割を最小期待回数で作る
+title: 一様抽選の採否選択で指定頻度分割を作る最少期待試行回数
 documentation_of: ../../daily/algorithm/TargetDiceGroupRerolls.hpp
 ---
 

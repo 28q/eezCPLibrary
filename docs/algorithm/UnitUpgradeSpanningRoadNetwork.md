@@ -1,5 +1,5 @@
 ---
-title: 単価別の値下げ予算を使って最安の全域路線を選ぶ
+title: 予算と辺別減額単価のある最小全域木の費用最小化
 documentation_of: ../../daily/algorithm/UnitUpgradeSpanningRoadNetwork.hpp
 ---
 

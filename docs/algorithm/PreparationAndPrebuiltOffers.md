@@ -1,5 +1,5 @@
 ---
-title: 単価時間の変更と完成品の先取りを一つずつ選び、必要な製作時間を最小化する
+title: 処理単価時間と必要個数を一度ずつ変更する最短処理時間
 documentation_of: ../../daily/algorithm/PreparationAndPrebuiltOffers.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 三次元レンガを沈降させて直接支持と安全な取り除きを求める
+title: 三次元直方体の下降後の支持DAGと削除可能性
 documentation_of: ../../daily/algorithm/StackedBrickSupports.hpp
 ---
 

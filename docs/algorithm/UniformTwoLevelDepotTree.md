@@ -1,5 +1,5 @@
 ---
-title: 同じ枝数と同じ葉数の二段路線網を木から残す
+title: 木から高さ2の等分岐部分木を抽出する最大頂点数
 documentation_of: ../../daily/algorithm/UniformTwoLevelDepotTree.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 円環道路を強連結にそろえる最少向き変更費
+title: 円グラフの強連結向き付けの最小反転費用
 documentation_of: ../../daily/algorithm/OneWayRingOrientationCost.hpp
 ---
 

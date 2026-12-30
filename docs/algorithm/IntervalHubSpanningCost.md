@@ -1,5 +1,5 @@
 ---
-title: 各駅区間に一様費用で接続する中継駅を含む最小網
+title: 区間の全頂点と接続する追加頂点付きグラフの最小全域木
 documentation_of: ../../daily/algorithm/IntervalHubSpanningCost.hpp
 ---
 

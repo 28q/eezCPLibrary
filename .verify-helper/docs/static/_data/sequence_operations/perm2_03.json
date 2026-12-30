@@ -16,7 +16,7 @@
   {
     "id": "count-permutations-with-contiguous-smallest-flags",
     "family": "perm",
-    "title": "小さいK個の値の連続性を全Kで指定",
+    "title": "小さい K 個の値の位置が連続かを全 K で指定した順列数",
     "problem": "長さ N の0/1フラグ F が与えられる。全 K=1,…,N について、小さい方から K 個の値の位置が連続することと F[K−1]=1 が同値になる置換数を求める。",
     "result": "正の法 mod での厳密個数。既定 N≤10000。",
     "path": "daily/algorithm/PermutationConstraintCounting.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "count-partial-permutations-with-bounded-displacement",
     "family": "perm",
-    "title": "欠損付き位置変位上限置換の数",
+    "title": "|P[i]−i| の上限を満たす部分順列の補完数",
     "problem": "未定値 −1 を含む長さ N の列 P と非負整数 D が与えられる。既知値を変えず、全位置 i の値と添字の距離を D 以下にする置換補完の個数を求める。",
     "result": "正の法 mod での個数。帯幅上限 D≤10（全幅許容時は階乗）、既定計算予算 200000000。",
     "path": "daily/algorithm/PermutationConstraintCounting.hpp",
@@ -85,7 +85,7 @@
   {
     "id": "random-window-shuffle-inversion-rational",
     "family": "perm",
-    "title": "一様ランダム窓の一様シャッフル後の期待転倒数",
+    "title": "一様乱択区間の一様ランダム並べ替え後の期待転倒数",
     "problem": "置換 P と窓長 K が与えられる。長さ K の区間を一様ランダムに選び、その中を一様ランダムな置換で並べ替えた結果の期待転倒数を求める。",
     "result": "分子・分母の正の法 mod での剰余 numerator, denominator。法の逆元があれば割ればよい（約分は行わない）。",
     "path": "daily/algorithm/PermutationConstraintCounting.hpp",
@@ -99,7 +99,7 @@
   {
     "id": "split-reversal-inversion-sum-index",
     "family": "perm",
-    "title": "分割左右反転を反復する転倒数総和",
+    "title": "1分割して両区間反転する操作を K 回行った転倒数の総和",
     "problem": "置換 P に対し、各手で非空な2区間に分け、左右それぞれを反転する。この操作を K 回行う全操作列の最終転倒数の総和を求める。隣接交換で元置換を更新しながら繰り返し質問できる。",
     "result": "SplitReversalInversionIndex(p,mod)。swap_adjacent(i)、total(k)。正の法 mod、N≥2。",
     "path": "daily/algorithm/PermutationConstraintCounting.hpp",
@@ -155,7 +155,7 @@
   {
     "id": "sliding-minimum-permutation-window-profile",
     "family": "perm",
-    "title": "窓最小列が置換になる全窓長",
+    "title": "全区間最小値列が順列になる区間長を列挙",
     "problem": "値が0から N−1 の範囲の整数列が与えられる。それぞれの窓長 K で全長 K 区間の最小値を列にし、それが0から N−K の置換になるかを判定する。",
     "result": "ans[K−1] が各窓長の判定（K=1,…,N）。",
     "path": "daily/algorithm/PermutationOrderQueries.hpp",
@@ -183,7 +183,7 @@
   {
     "id": "ranked-arbitrary-single-swap-index",
     "family": "perm",
-    "title": "任意1交換結果の辞書順順位検索",
+    "title": "任意の2添字を1回交換した結果の辞書順 K 番目",
     "problem": "重複可能な整数列のすべての2位置 i<j を1度だけ交換した結果を多重集合として辞書順に並べる。K 番目の結果に対応する交換位置を複数回照会する。",
     "result": "RankedSingleSwapIndex(a) の size() と kth(k)。0始まり多重順位、範囲外 nullopt。",
     "path": "daily/algorithm/PermutationOrderQueries.hpp",
@@ -211,7 +211,7 @@
   {
     "id": "median-pyramid-permutation-construction",
     "family": "perm",
-    "title": "中央値ピラミッドの頂点を指定する置換",
+    "title": "隣接3項の中央値による反復縮約の最終値を指定した順列",
     "problem": "2N−1 個の異なる値を並べ、各段で重なる連続3項の中央値列に同時縮約する。長さ1の最終値が X になる置換を構成する。",
     "result": "construct_median_pyramid(half_size,target) の0始まり置換または nullopt。",
     "path": "daily/algorithm/PermutationOrderQueries.hpp",
@@ -267,7 +267,7 @@
   {
     "id": "minimum-exact-k-adjacent-swap-packages",
     "family": "perm",
-    "title": "ちょうどK回の隣接交換を一手とする最小手数",
+    "title": "隣接交換を K 回ずつまとめて行う列変換の最小操作回数",
     "problem": "2整数列 A,B と正整数 K が与えられる。1手ごとに必ず K 回の隣接交換（等値も可）を行うとき、A を B に一致させる最少手数を求める。",
     "result": "最少パッケージ数または nullopt。64ビット K。",
     "path": "daily/algorithm/PermutationLocalOperationPlans.hpp",
@@ -295,7 +295,7 @@
   {
     "id": "minimum-paid-adjacent-swaps-with-free-distance-two",
     "family": "perm",
-    "title": "距離2交換無料・隣接有料で最小料金",
+    "title": "距離2の交換の費用0・隣接交換の費用1での最小変換費用",
     "problem": "2置換 A,B が与えられる。距離2の位置交換は無料、隣接位置交換は費用1とするとき、A を B にする最小費用を求める。",
     "result": "最少有料交換数。すべての無料交換については手順を出力しない。",
     "path": "daily/algorithm/PermutationLocalOperationPlans.hpp",
@@ -309,7 +309,7 @@
   {
     "id": "weighted-boundary-adjacent-swap-distance",
     "family": "perm",
-    "title": "境界別の料金で隣接交換を最小化",
+    "title": "添字境界ごとの費用付き最小隣接交換費用",
     "problem": "2小置換 A,B と各隣接境界の非負費用が与えられる。境界 i の隣接交換のたびに費用 price[i] を払うとき、A から B への最小費用を求める。",
     "result": "最小64ビット cost と隣接交換左端列 swaps。N≤9。料金は32ビット非負。",
     "path": "daily/algorithm/SmallPermutationMoveDistances.hpp",
@@ -322,8 +322,8 @@
   {
     "id": "minimum-path-parallel-swap-rounds",
     "family": "perm",
-    "title": "離散隣接ペアの同時交換の最小ラウンド",
-    "problem": "2小置換 A,B が与えられる。1ラウンドで位置を共有しない複数の隣接ペアを一斉に交換できるとき、最少ラウンドの手順を求める。",
+    "title": "添字の重ならない隣接対の同時交換による小規模置換変換の最小回数",
+    "problem": "長さ N≤9 の2置換 A,B に対し、1回の操作で位置を共有しない複数の隣接対を同時に交換できる。A を B にする最小操作回数と手順を求める。",
     "result": "各ラウンドの隣接交換左端集合列。N≤9。",
     "path": "daily/algorithm/SmallPermutationMoveDistances.hpp",
     "anchor": "minimum-path-parallel-swap-rounds",
@@ -335,7 +335,7 @@
   {
     "id": "minimum-fixed-width-reversal-schedule",
     "family": "perm",
-    "title": "指定長区間の反転だけで置換を一致",
+    "title": "固定長区間の反転だけで置換を一致させる最小回数",
     "problem": "2小置換 A,B と固定長 K が与えられる。毎回ちょうど K 項の連続区間を反転する操作に限り、A を B に一致させる最短手順を求める。",
     "result": "反転区間左端列、または到達不能の nullopt。1≤K≤N≤9。",
     "path": "daily/algorithm/SmallPermutationMoveDistances.hpp",

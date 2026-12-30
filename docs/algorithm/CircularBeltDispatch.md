@@ -1,5 +1,5 @@
 ---
-title: 円形ベルトを回して指定順に取り出す
+title: 循環列の回転と削除による指定順列の取得
 documentation_of: ../../daily/algorithm/CircularBeltDispatch.hpp
 ---
 

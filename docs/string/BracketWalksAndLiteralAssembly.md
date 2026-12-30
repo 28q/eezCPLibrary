@@ -1,5 +1,5 @@
 ---
-title: 括弧上の歩行・回転修復と複数語からの構成
+title: 括弧列の経路・回転変換・辞書文字列連結
 documentation_of: ../../daily/string/BracketWalksAndLiteralAssembly.hpp
 ---
 
@@ -27,7 +27,7 @@ documentation_of: ../../daily/string/BracketWalksAndLiteralAssembly.hpp
 
 <a id="text-assemble-target-from-multiple-source-factors-at-least-two"></a>
 
-## 複数の参照語の長さ2以上の連続片で目標語を構成する
+## 辞書の長さ2以上の部分文字列から目標文字列を構成
 
 参照語集合の連続部分語で長さ2以上のものを何度でも使える。目標語をそれらに分け、各片に対応する出典語と位置を返す。
 
@@ -47,7 +47,7 @@ documentation_of: ../../daily/string/BracketWalksAndLiteralAssembly.hpp
 
 <a id="text-shorten-by-repainting-and-merging-equal-letter-pairs"></a>
 
-## 等しい隣接二字を任意一字に合成して最短語を作る
+## 隣接等字2文字を任意1文字に縮約する最短文字列
 
 隣接する同字対を任意の一文字に置き換えられる。達成可能な最短長と、そこまでの具体的な操作列を求める。
 
@@ -57,7 +57,7 @@ documentation_of: ../../daily/string/BracketWalksAndLiteralAssembly.hpp
 
 <a id="text-least-word-after-exactly-k-reverse-or-mirror-append-steps"></a>
 
-## 反転・鏡像追記を厳密にK回行った辞書最小語を求める
+## 全文反転・逆順追記をちょうど K 回行う辞書順最小列
 
 各手で全語を反転するか、現在語の末尾にその逆順を追加する。厳密にK回後の語で辞書順最小なものを、巨大な反復を展開せず求める。
 
@@ -67,9 +67,9 @@ documentation_of: ../../daily/string/BracketWalksAndLiteralAssembly.hpp
 
 <a id="text-insert-one-key-to-maximize-neighbor-transition-typing-score"></a>
 
-## 一文字の挿入で同字連打と異字遷移の入力得点を最大化する
+## 隣接文字の一致・不一致得点を最大化する一文字挿入
 
-先頭は2点、以後は直前と同じなら1点、異なるなら2点とする。許容字から一字を一箇所に挿入して得点を最大化する。
+先頭は2点、以降は直前と異なる文字なら2点、同じ文字なら1点とする。許可文字集合から1文字を選び任意位置に挿入して、総得点を最大化する。
 
 - **API:** `maximize_typing_transitions_by_one_insertion(s,allowed)`。元語の両端にも挿入できる。辞書に照会しない固定のキーストローク得点。
 - **根拠:** 挿入で変わるのは元の隣接辺一本と新しい二辺だけ。両端と空語は対応する片側の差分を使い、全ての候補を列挙する。
@@ -97,7 +97,7 @@ documentation_of: ../../daily/string/BracketWalksAndLiteralAssembly.hpp
 
 <a id="text-erase-selected-first-occurrences-to-reach-target"></a>
 
-## 文字を選んでその最左出現を消す操作で目標を残せるか判定する
+## 選択文字の最左出現の削除による目標部分列への到達判定
 
 毎回一種類の文字を選び、現在語でその最左の一個を消す。指定した目標語を残せるか判定し、可能なら元の削除添字を実行順に返す。
 

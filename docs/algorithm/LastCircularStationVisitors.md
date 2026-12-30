@@ -1,5 +1,5 @@
 ---
-title: 円環各駅を最後に訪れた巡回者ごとの駅数
+title: 円環上の等速移動で各点の最終訪問者となる位置の個数
 documentation_of: ../../daily/algorithm/LastCircularStationVisitors.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 親駅への一度きり送金を並べ替えて回収総額を最大化
+title: 根付き森の親への加算を伴う一度限りの頂点処理順最大化
 documentation_of: ../../daily/algorithm/OneTimeParentCreditOrder.hpp
 ---
 

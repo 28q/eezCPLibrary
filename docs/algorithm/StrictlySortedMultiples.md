@@ -1,5 +1,5 @@
 ---
-title: 位置固有の一歩幅で増減して狭義増加列を最少手で構成
+title: 各位置の指定幅の整数倍で狭義増加列を作る最小加減算回数
 documentation_of: ../../daily/algorithm/StrictlySortedMultiples.hpp
 ---
 

@@ -128,7 +128,7 @@
   {
     "id": "maximum-signed-division-index-permutation-weight",
     "family": "perm",
-    "title": "2種類倍数位置の加減符号付き順位内積最大",
+    "title": "Xの倍数添字の値和−Yの倍数添字の値和を最大化する順列",
     "problem": "1,…,Nの置換Pに対し、位置がXの倍数の値和からYの倍数の値和を引いた量を最大化する。",
     "result": "最大値（64bit）。N≤10^9。",
     "path": "daily/algorithm/PermutationClassicConstructs.hpp",
@@ -212,7 +212,7 @@
   {
     "id": "permutation-from-greedy-unused-larger-position-code",
     "family": "perm",
-    "title": "未使用最初の大値位置コードから置換構成",
+    "title": "未選択位置のうち P[j]>P[i] を満たす最小 j から順列を復元",
     "problem": "位置iを昇順に処理し、その時点で未マークかつP[j]>P[i]である位置jの最小を記録してjをマークする（無ければ−1）。この全記録が与えられ、整合する置換を求める。",
     "result": "整合する置換または nullopt。N≤200000。",
     "path": "daily/algorithm/PermutationExplicitSwapSchedules.hpp",
@@ -296,7 +296,7 @@
   {
     "id": "shortest-path-by-subarray-endpoint-extrema",
     "family": "perm",
-    "title": "区間両端が最大最小なら跳べる両端間最短",
+    "title": "区間両端が区間最小値・最大値のとき移動できる最短経路",
     "problem": "置換P上の異なる位置i,jについて、その両端が区間全体の最小値と最大値であるときだけ1手で相互移動できる。先頭から末尾への最短経路を求める。",
     "result": "最短経路の位置列。長さ−1が手数。",
     "path": "daily/algorithm/PermutationConstrainedOrderOptimization.hpp",
@@ -324,7 +324,7 @@
   {
     "id": "minimum-weight-cyclic-permutation-order-relative-to-permutation",
     "family": "perm",
-    "title": "置換値を参照した巡回順のL1重み最小",
+    "title": "Σ|Q[i]−P[Q[i+1]]| を最小化する巡回順列",
     "problem": "置換Pを参照し、巡回順Qの重み $\\sum_i \\lvert Q_i-P_{Q_{i+1}}\\rvert$（末尾の次は先頭）を最小にするQを求める。",
     "result": "最小重みと巡回順。",
     "path": "daily/algorithm/PermutationConstrainedOrderOptimization.hpp",

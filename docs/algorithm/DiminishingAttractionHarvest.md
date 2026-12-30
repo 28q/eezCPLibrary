@@ -1,5 +1,5 @@
 ---
-title: 選んだ在庫の価値が一つ減る手を予算回数だけ行い最大評価を得る
+title: 選んだ要素の値を加点してから 1 減らす K 回以下の最大総和
 documentation_of: ../../daily/algorithm/DiminishingAttractionHarvest.hpp
 ---
 

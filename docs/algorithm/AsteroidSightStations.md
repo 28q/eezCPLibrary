@@ -1,5 +1,5 @@
 ---
-title: 同一直線上の手前の点だけを見通せる観測地点を探す
+title: 整数点集合から方向ベクトルの種類数を最大化する点を求める
 documentation_of: ../../daily/algorithm/AsteroidSightStations.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 経路上の同一標識の最大出現数
+title: 有向グラフ歩道の同一頂点ラベル最大出現数
 documentation_of: ../../daily/algorithm/MaximumRouteLabelMultiplicity.hpp
 ---
 

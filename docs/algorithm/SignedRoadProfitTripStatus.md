@@ -1,5 +1,5 @@
 ---
-title: 往復で符号が変わる精算道路の最大収益
+title: 逆方向の重みが符号反転するグラフの最大歩道和と無限判定
 documentation_of: ../../daily/algorithm/SignedRoadProfitTripStatus.hpp
 ---
 

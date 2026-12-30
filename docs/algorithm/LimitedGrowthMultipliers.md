@@ -1,5 +1,5 @@
 ---
-title: 三つの増幅薬を使い吸収できる粒数を最大化する
+title: 現在値未満の要素の吸収と回数制限付き倍増による最大選択数
 documentation_of: ../../daily/algorithm/LimitedGrowthMultipliers.hpp
 ---
 

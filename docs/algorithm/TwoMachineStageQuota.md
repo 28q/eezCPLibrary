@@ -1,5 +1,5 @@
 ---
-title: 各工程に二機種から設備を買い、最も遅い工程の能力を最大化する
+title: 予算内で各群の選択能力和の最小値を最大化（二種類ずつ選択可）
 documentation_of: ../../daily/algorithm/TwoMachineStageQuota.hpp
 ---
 

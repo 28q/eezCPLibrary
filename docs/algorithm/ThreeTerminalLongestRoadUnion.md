@@ -1,5 +1,5 @@
 ---
-title: 三駅間を結ぶ木の共用道路を最長にする
+title: 木の三頂点を結ぶ最小部分木の辺長最大化
 documentation_of: ../../daily/algorithm/ThreeTerminalLongestRoadUnion.hpp
 ---
 

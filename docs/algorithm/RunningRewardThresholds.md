@@ -1,5 +1,5 @@
 ---
-title: 現在点より額面が大きい報酬だけを取得して、最終得点を最大にする
+title: 現在の総和より大きい未使用要素だけを加える最大到達和
 documentation_of: ../../daily/algorithm/RunningRewardThresholds.hpp
 ---
 

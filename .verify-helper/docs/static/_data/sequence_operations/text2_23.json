@@ -2,7 +2,7 @@
   {
     "id": "text-gap-multiplication-longest-runs",
     "family": "text",
-    "title": "全ての隙間への語の挿入を反復した後の最長ランを求める",
+    "title": "全文字間と両端への一斉文字列挿入後の最長同字連続長",
     "problem": "語の列に対し、空語から始め、各段で現在の全ての文字の間と両端へ次の語を挿入した結果の、各文字の最長連続長を求める。",
     "result": "英小文字26種類の最長ラン長",
     "path": "daily/string/WordSplicesAndWindowCovers.hpp",
@@ -32,8 +32,8 @@
   {
     "id": "text-irreducible-anagram-interval-witness",
     "family": "text",
-    "title": "真の接頭辞で一度も文字袋が一致しないアナグラムを構成する",
-    "problem": "固定語の各指定区間に対し、元と文字袋が同じだが、真の非空接頭辞では一度も文字袋が元と一致しない並べ替えを求める。",
+    "title": "真の非空接頭辞の文字多重集合が元と一致しない並べ替え",
+    "problem": "固定文字列の指定区間に対し、元と文字多重集合が同じで、真の非空接頭辞では一度も文字多重集合が元と一致しない並べ替えを求める。",
     "result": "高々2組の交換位置、または不可能",
     "path": "daily/string/WordSplicesAndWindowCovers.hpp",
     "anchor": "text-irreducible-anagram-interval-witness",
@@ -62,7 +62,7 @@
   {
     "id": "text-longest-common-adjacent-modulo-digit-merge",
     "family": "text",
-    "title": "隣接2桁の和の下1桁への結合で作れる最長共通語を求める",
+    "title": "隣接2桁を和 mod 10 で縮約して一致させる最大長",
     "problem": "二つの十進語に対し、各語で隣接2桁を和の下1桁にまとめる操作を繰り返したとき、一致可能な最大長を求める。",
     "result": "共通結果の最大長、または不可能",
     "path": "daily/string/WordSplicesAndWindowCovers.hpp",
@@ -77,7 +77,7 @@
   {
     "id": "text-minimax-inventory-distribution-into-words",
     "family": "text",
-    "title": "全ての文字を非空語に配り最大の語を辞書順で最小化する",
+    "title": "全文字の K 個の非空文字列への分配で辞書順最大値を最小化",
     "problem": "文字袋と個数 $K$ に対し、全ての文字を $K$ 個の非空語に配って各語を並べ替え、その中の辞書順最大語を可能な限り小さくする。",
     "result": "最適な語の列とその最大語、または不可能",
     "path": "daily/string/WordSplicesAndWindowCovers.hpp",
@@ -107,7 +107,7 @@
   {
     "id": "text-least-sorted-bag-hitting-each-window",
     "family": "text",
-    "title": "各一定幅区間に選択位置を置き整列した選択文字列を最小化する",
+    "title": "全固定長区間を1点以上選ぶ選択文字の昇順辞書順最小列",
     "problem": "文字列と幅 $m$ に対し、全ての長さ $m$ 区間から少なくとも1位置が選ばれるようにし、選んだ文字を昇順にした語を辞書順で最小化する。",
     "result": "最小語と元の選択添字",
     "path": "daily/string/WordSplicesAndWindowCovers.hpp",

@@ -1,5 +1,5 @@
 ---
-title: 時刻目盛までの休憩を何回省けば締切に間に合うか求める
+title: 到着時刻の切り上げを省略して締切内に到達する最少省略回数
 documentation_of: ../../daily/algorithm/RoadRestSkipBudget.hpp
 ---
 

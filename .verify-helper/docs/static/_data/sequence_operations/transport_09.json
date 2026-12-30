@@ -2,7 +2,7 @@
   {
     "id": "line-harvest-budget",
     "family": "transport",
-    "title": "歩数予算内で直線上の収穫量を最大化する",
+    "title": "一次元経路の距離予算内で初回回収重み和最大化",
     "problem": "直線上の昇順の地点と各収穫量、開始座標、移動距離の予算から、1回ずつ回収できる総量の最大値を求める。",
     "result": "最大収穫量 amount、回収インデックス半開区間、先に向かう側 left_first",
     "path": "daily/algorithm/LineHarvestBudget.hpp",
@@ -16,7 +16,7 @@
   {
     "id": "bicycle-switch-route",
     "family": "transport",
-    "title": "街で自転車を乗り換えて移動時間を最小化する",
+    "title": "訪問済み頂点の係数で辺重みを乗算できる最短路",
     "problem": "道路の長さと各街の自転車の遅さが与えられる。訪問済みの街で乗り換え、目的地までの総移動時間を最小化する。",
     "result": "最短時間、経路なしなら `nullopt`",
     "path": "daily/algorithm/BicycleSwitchRoute.hpp",
@@ -30,7 +30,7 @@
   {
     "id": "two-currency-commute",
     "family": "transport",
-    "title": "各街で両替して通行料を払う最短通勤",
+    "title": "二資源の片方の加算と辺ごとの残量消費・時間付き最短路",
     "problem": "各道の銀貨運賃と時間、各街の定額両替にかかる時間、最初の銀貨から全都市への最小所要時間を求める。",
     "result": "都市ごとの最短時間、到達不能は `nullopt`",
     "path": "daily/algorithm/TwoCurrencyCommute.hpp",
@@ -44,7 +44,7 @@
   {
     "id": "road-sign-removal",
     "family": "transport",
-    "title": "速度標識を撤去して走行時間を最小化する",
+    "title": "高々 K 点を削除する区分一定コストの最小積分値",
     "problem": "各標識の座標と、その先の単位距離当たり所要時間から、高々 K 枚の途中標識を撤去したときの最短走行時間を求める。",
     "result": "最短時間と残す元標識番号列",
     "path": "daily/algorithm/RoadSignRemoval.hpp",
@@ -58,7 +58,7 @@
   {
     "id": "weight-limited-bridge-queue",
     "family": "transport",
-    "title": "車列を重量制限の橋に通す最早通過時刻",
+    "title": "重み容量付き FIFO 並行処理の最早完了時刻",
     "problem": "重量の列、橋に乗ってから出るまでの一定時間、橋上の総重量制限に対し、順序を保って各車の退出をできるだけ早くする。",
     "result": "全車の最早退出時刻列、単体でも重すぎる車があれば `nullopt`",
     "path": "daily/algorithm/WeightLimitedBridgeQueue.hpp",
@@ -72,7 +72,7 @@
   {
     "id": "priority-turnstile",
     "family": "transport",
-    "title": "前の通行方向を優先する改札の通過時刻",
+    "title": "直前の種別を優先する到着イベントの処理時刻",
     "problem": "人ごとの到着時刻と入場・退場方向に対し、毎秒1人だけ、直前の通行方向を優先するゲートでの各人の通過時刻を求める。",
     "result": "元番号順の通過時刻列",
     "path": "daily/algorithm/PriorityTurnstile.hpp",
@@ -86,7 +86,7 @@
   {
     "id": "tree-quarantine-cut",
     "family": "transport",
-    "title": "感染源を根から切り離す最小の遮断費用",
+    "title": "木の根と全指定頂点を分離する最小辺カット",
     "problem": "木の感染源集合と各辺の遮断費用から、全感染源と根を分離する最小費用と遮断辺集合を求める。",
     "result": "最小費用と遮断辺の子側頂点列、根自身が感染源なら `nullopt`",
     "path": "daily/algorithm/TreeQuarantineCut.hpp",
@@ -100,7 +100,7 @@
   {
     "id": "reflecting-robot-annihilation",
     "family": "transport",
-    "title": "壁で反射し衝突消滅するロボットの時刻",
+    "title": "線分上の等速点の端点反射・整数時刻衝突消滅の時刻",
     "problem": "線分の内側にあるロボットが左右へ1ずつ進み壁で反射する。同じ整数時刻に同じ座標に着くと消える。各個体が消える時刻を求める。",
     "result": "消滅時刻列、永遠に残る個体は−1",
     "path": "daily/algorithm/ReflectingRobotAnnihilation.hpp",
@@ -114,9 +114,9 @@
   {
     "id": "switch-lit-room-access",
     "family": "transport",
-    "title": "部屋のスイッチで点灯して入れる範囲を拡張する",
-    "problem": "初期照明、通路、各部屋にある照明スイッチから、調査員が明るい通路先へ入りスイッチを全て入れた後の点灯集合と進入集合を求める。",
-    "result": "点灯集合 lit、進入集合 entered、発見順 discovery",
+    "title": "頂点訪問による許可頂点集合の追加を伴う到達閉包",
+    "problem": "グラフの通路辺、初期の進入許可頂点、各頂点を訪問したとき許可状態にする頂点集合が与えられる。許可済みの隣接頂点へ進み、その頂点からの許可追加を反復する。",
+    "result": "最終許可集合 `lit`、到達集合 `entered`、発見順 `discovery` を返す。",
     "path": "daily/algorithm/SwitchLitRoomAccess.hpp",
     "aliases": [
       "USACO Lightson",
@@ -132,7 +132,7 @@
   {
     "id": "airport-gate-docking",
     "family": "transport",
-    "title": "上限ゲートをもつ機体を到着順に着陸させる",
+    "title": "未割当整数枠への個別上限付き逐次割当の最長接頭辞",
     "problem": "機体ごとに利用できるゲートが 1 から指定上限までである。ゲート再利用なしで、最初に着陸不能になるまでに処理できる最長接頭列を求める。",
     "result": "処理できた各機体の割当ゲート列",
     "path": "daily/algorithm/AirportGateDocking.hpp",

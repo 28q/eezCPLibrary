@@ -1,5 +1,5 @@
 ---
-title: 制約付き置換順位・全置換統計・ローリング窓シャッフル
+title: 制約付き順列順位・全順列統計・区間内剰余順の安定並べ替え
 documentation_of: ../../daily/algorithm/PermutationRestrictedRankStatistics.hpp
 ---
 
@@ -23,7 +23,7 @@ int main() {
 
 <a id="sum-run-counts-over-index-permutations"></a>
 
-## 全添字置換後の同値連続run数総和
+## 全添字置換における極大同値連続区間数の総和
 
 重複を許す整数列Aが与えられる。N!通りの添字置換を区別し、並べ替えた列の極大同値runの個数を全置換で合計する。
 
@@ -33,7 +33,7 @@ run数はNから等しい隣接辺数を引いた値。各値の頻度fにつき
 
 <a id="dynamic-gcd-restricted-permutation-inversion-sum"></a>
 
-## 最大公約数指定を追加した全置換の転倒数総和
+## gcd(P[i]+1,N) の指定を追加する全順列の転倒数総和
 
 初期未指定の各位置に、後から一度ずつ $\gcd(P_i+1,N)=g$ を指定する。条件を満たすすべての置換について転倒数の総和を各更新後に求める。
 

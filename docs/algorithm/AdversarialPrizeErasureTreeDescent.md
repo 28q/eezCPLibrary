@@ -1,5 +1,5 @@
 ---
-title: 報酬が一つずつ消される木下降ゲーム
+title: 各手に敵対的な頂点報酬削除がある根付き木の最大保証下降得点
 documentation_of: ../../daily/algorithm/AdversarialPrizeErasureTreeDescent.hpp
 ---
 

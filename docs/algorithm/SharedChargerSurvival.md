@@ -1,5 +1,5 @@
 ---
-title: 毎分一台だけ補充できる電源で、全端末が観測時刻まで動く最小出力を求める
+title: 全成分が一定量減算され毎時刻一成分を加算できる非負性の最小加算量
 documentation_of: ../../daily/algorithm/SharedChargerSurvival.hpp
 ---
 

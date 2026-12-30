@@ -10,7 +10,7 @@ documentation_of: ../../daily/tree/TreePathOrderStatistics.hpp
 
 ## 問題例
 
-家ごとに標高が付いた木状の道路網がある。二地点を結ぶ道に沿った標高の中央値と、しきい値未満の家の数を求める。
+頂点値付き木の指定パス上の中央値・第 k 小の値・閾値未満の要素数を求める。
 
 ## API
 

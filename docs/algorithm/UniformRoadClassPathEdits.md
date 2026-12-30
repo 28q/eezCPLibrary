@@ -1,5 +1,5 @@
 ---
-title: 木道の全区間を同じ規格に替える最少工事数
+title: 木の経路上の辺ラベルを同値化する最少点変更
 documentation_of: ../../daily/algorithm/UniformRoadClassPathEdits.hpp
 ---
 

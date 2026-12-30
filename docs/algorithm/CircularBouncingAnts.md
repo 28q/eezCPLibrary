@@ -1,5 +1,5 @@
 ---
-title: 円周上で反射するアリの個体別位置を求める
+title: 円環上の等速点の衝突反転後のラベル別座標
 documentation_of: ../../daily/algorithm/CircularBouncingAnts.hpp
 ---
 
