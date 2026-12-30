@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - "fast/math/QuotientAlgebra.hpp"
+      - "fast/math/QuotientSeries.hpp"
+      - "fast/math/QuotientSeriesAvx2.hpp"
+      - "fast/convolution/ntt998.hpp"
+      - "tests/quotient_series.cpp"
+      - "docs/math/quotient_series.md"
       - "daily/convolution/ntt998.hpp"
       - "docs/math/quotient_algebra.md"
       - "tests/quotient_algebra.cpp"
@@ -32,3 +37,15 @@ jobs:
           printf '6\n' | diff - /tmp/quotient-conv.out
           printf '1\n1\n1\n' | /tmp/dirichlet-inverse-and-prefix-sums-production > /tmp/quotient-inv.out
           printf '1\n' | diff - /tmp/quotient-inv.out
+      - name: Dirichlet series and documentation example
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/quotient_series.cpp -o /tmp/series
+          /tmp/series
+          sed -n '/^```cpp$/,/^```$/p' docs/math/quotient_series.md | sed '1d;$d' > /tmp/series-doc.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -I. /tmp/series-doc.cpp -o /tmp/series-doc
+          /tmp/series-doc
+      - name: AVX2 convolution
+        if: matrix.cxx == 'g++'
+        run: |
+          g++ -std=c++20 -O3 -mavx2 -mbmi -mbmi2 -mpopcnt -mlzcnt -DEEZ_TEST_AVX2 tests/quotient_series.cpp -o /tmp/series-avx2
+          if grep -qw avx2 /proc/cpuinfo; then /tmp/series-avx2; fi

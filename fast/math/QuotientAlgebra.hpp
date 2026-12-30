@@ -1,7 +1,9 @@
 #pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/math/QuotientAlgebra.hpp
 // https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html
+#include <cstddef>
 #include <cstdint>
 #include <stdexcept>
+#include <type_traits>
 #include <vector>
 
 namespace eez::fast {
@@ -26,9 +28,10 @@ class QuotientAlgebra {
         if constexpr (Reverse) return b*a;
         else return a*b;
     }
+protected:
     // g is either the other operand or the output currently being solved.
-    template<bool Solve, bool Reverse>
-    Vec run(const Vec& f,const Vec& rhs,const T& unit) const {
+    template<bool Solve, bool Reverse, class SmallProduct = std::nullptr_t>
+    Vec run(const Vec& f,const Vec& rhs,const T& unit,SmallProduct small = nullptr) const {
         check(f);
         check(rhs);
         if constexpr (Solve) {
@@ -57,6 +60,25 @@ class QuotientAlgebra {
         for (int i = 1; i < low_; ++i) out[i] = out[i]+out[i-1];
 
         const Vec& g = Solve ? out : rhs;
+        if constexpr (!std::is_same_v<SmallProduct,std::nullptr_t>) {
+            // small supplies the i,j <= low_ rectangle at all remaining points.
+            if constexpr (Reverse) small(b,a,out);
+            else small(a,b,out);
+            for (int d = high_; d > 0; --d) {
+                int row = size()-d;
+                // At most one index can exceed low_. Isolate a[1]*g[row].
+                T z = out[row]+mul<Reverse>(f[row]-f[low_-1],b[1])
+                              -mul<Reverse>(a[1],g[low_-1]);
+                for (int i = 2; i <= high_/d; ++i) {
+                    int j = size()-i*d;
+                    z = z+mul<Reverse>(a[i],g[j]-g[low_-1])
+                         +mul<Reverse>(f[j]-f[low_-1],b[i]);
+                }
+                if constexpr (Solve) out[row] = mul<Reverse>(unit,rhs[row]-z);
+                else out[row] = z+a[1]*g[row];
+            }
+            return out;
+        }
         int root = 1;
         for (int d = high_; d > 0; --d) {
             U x = n_/d;

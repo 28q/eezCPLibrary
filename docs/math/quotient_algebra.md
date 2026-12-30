@@ -20,6 +20,8 @@ documentation_of: ../../fast/math/QuotientAlgebra.hpp
 - 1 ≤ N < 2^42。入力の順序は商の昇順です。
 - 非可換でも積順を保ちます。除算・逆元には先頭係数の両側逆元が必要です。
 
+対数 NTT による積・左右の除算・逆元と、冪・対数・指数・合成は [商集合上のディリクレ級数](quotient_series.md) を参照。入力表の形式は共通です。
+
 ## API
 
 `eez::fast::QuotientAlgebra<T> q(N)`。 `size()` は商の種類数、`point(i)` は昇順で 0 始まりの商、`index(x)` は存在する商の厳密な逆で、前後の商に丸めない。`size()`、`point(i)`、`index(x)` は定数時間。`product(f,g)` は $f*g$ の累積和表。入力は `std::vector<T>` で、位置 $i$ には `q.point(i)` 以下の元の係数の和を入れる。要素ごとの積ではない。
