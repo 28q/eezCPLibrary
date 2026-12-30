@@ -8,6 +8,8 @@ documentation_of: ../../daily/fps/MatrixSeries.hpp
 各成分が形式的冪級数である行列 A, B が与えられる。積や逆行列、$AX=B$ の解を次数 n 未満で求める。
 たとえば遷移時間ごとの重みを並べた行列 W があれば、$(I-W)^{-1}$ の各成分が始点・終点ごとの歩道の母関数になる。
 
+密な多項式行列の積・逆行列や行列式には [NTT を共有する fast 版](https://28q.github.io/eezCPLibrary/fast/fps/MatrixSeries.hpp.html) もあります。
+
 ## API
 
 名前空間は `eez::daily::fps998`。法 998244353。
@@ -21,7 +23,7 @@ documentation_of: ../../daily/fps/MatrixSeries.hpp
 
 ## 計算量
 
-行列の行数・列数の最大値を d とする。積・逆・連立方程式は $O(d^3 n\\log n)$ 時間、$O(d^2 n)$ 追加領域。
+行列の行数・列数の最大値を d とする。積・逆・連立方程式は $O(d^3 n\log n)$ 時間、$O(d^2 n)$ 追加領域。
 冪は $O(d^3 n\log n\log k)$ 時間。引数を値渡しする際のコピーは別。
 各畳み込みの全長は $2^{23}$ 以下。n が $2^{22}$ 以下ならこの条件を満たす。
 
