@@ -59,6 +59,10 @@ data:
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
+    path: fast/math/HarmonicNumber.hpp
+    title: "\u7D20\u6570 mod \u3067\u306E\u8ABF\u548C\u6570\u3068\u533A\u9593\u9006\
+      \u6570\u548C"
+  - icon: ':warning:'
     path: tests/daily_alias_bernstein.cpp
     title: tests/daily_alias_bernstein.cpp
   - icon: ':warning:'
@@ -179,6 +183,9 @@ data:
     path: tests/finite_extension_transforms.cpp
     title: tests/finite_extension_transforms.cpp
   - icon: ':warning:'
+    path: tests/harmonic_number.cpp
+    title: tests/harmonic_number.cpp
+  - icon: ':warning:'
     path: tests/multiset_expansion_06.cpp
     title: tests/multiset_expansion_06.cpp
   - icon: ':warning:'
@@ -296,6 +303,7 @@ data:
   isVerificationFile: false
   path: daily/math/ExtendedGcd.hpp
   requiredBy:
+  - fast/math/HarmonicNumber.hpp
   - daily/fps/PrimeFieldPolynomialRoots.hpp
   - daily/fps/ModFPS.hpp
   - daily/algorithm/NondecreasingResidueChangeWords.hpp
@@ -364,6 +372,7 @@ data:
   - tests/sequence_transport/official2_29.cpp
   - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
+  - tests/harmonic_number.cpp
   - tests/daily_dimer_svd_and_annealing.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

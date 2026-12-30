@@ -54,6 +54,9 @@ data:
     path: tests/daily_tree_color_and_cardinality.cpp
     title: tests/daily_tree_color_and_cardinality.cpp
   - icon: ':warning:'
+    path: tests/linear_vertex_decomposition.cpp
+    title: tests/linear_vertex_decomposition.cpp
+  - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith: []
@@ -159,6 +162,7 @@ data:
   - daily/tree/NearestTreeColor.hpp
   - tests/daily_tree_color_and_cardinality.cpp
   - tests/daily_dynamic_tree_distance_moments.cpp
+  - tests/linear_vertex_decomposition.cpp
   - tests/daily_signed_active_tree_extrema.cpp
   - tests/daily_dynamic_tree_radius_count.cpp
   - tests/active_forest_best_pair.cpp

@@ -14148,6 +14148,11 @@ data:
       title: fast/convolution/detail/SparseSupportLifting.hpp
   - name: fast/data-structure
     pages:
+    - icon: ':warning:'
+      path: fast/data-structure/BackspaceSegTree.hpp
+      title: "\u30D0\u30C3\u30AF\u30B9\u30DA\u30FC\u30B9\u4ED8\u304D\u5217\u306E\u4E00\
+        \u70B9\u66F4\u65B0\u3068\u975E\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u306E\u533A\
+        \u9593\u7A4D (BackspaceSegTree)"
     - icon: ':heavy_check_mark:'
       path: fast/data-structure/BitSegmentTree.hpp
       title: "\u70B9\u4EE3\u5165\u30FB\u975E\u53EF\u63DB\u533A\u9593\u7A4D\u30FB\u5883\
@@ -14625,6 +14630,10 @@ data:
         \u6570\u30FB\u884C\u5217\u5F0F\u30FB\u9023\u7ACB\u65B9\u7A0B\u5F0F"
   - name: fast/math
     pages:
+    - icon: ':warning:'
+      path: fast/math/HarmonicNumber.hpp
+      title: "\u7D20\u6570 mod \u3067\u306E\u8ABF\u548C\u6570\u3068\u533A\u9593\u9006\
+        \u6570\u548C"
     - icon: ':heavy_check_mark:'
       path: fast/math/PermutationGroup.hpp
       title: "\u7F6E\u63DB\u7FA4\u306E\u6240\u5C5E\u5224\u5B9A\u30FB\u7FA4\u4F4D\u6570\
@@ -14765,6 +14774,15 @@ data:
       path: fast/tree/ForestTypes.hpp
       title: "\u8272\u4ED8\u304D\u68EE\u306E\u540C\u578B\u5206\u985E\u30FB\u81EA\u5DF1\
         \u540C\u578B\u6570\u3068\u5BFE\u5FDC\u5199\u50CF"
+    - icon: ':warning:'
+      path: fast/tree/IncrementalNearestTreeVertex.hpp
+      title: "\u68EE\u3067\u306E\u9802\u70B9\u306E\u6709\u52B9\u5316\u3068\u6700\u5BC4\
+        \u308A\u6709\u52B9\u9802\u70B9\u306E\u691C\u7D22\uFF08\u8FFD\u52A0\u306E\u307F\
+        \uFF09"
+    - icon: ':warning:'
+      path: fast/tree/LinearVertexDecomposition.hpp
+      title: "\u90E8\u5206\u6728\u30B5\u30A4\u30BA\u306E XOR \u306B\u3088\u308B\u7DDA\
+        \u5F62\u6642\u9593\u306E\u9802\u70B9\u5206\u89E3"
     - icon: ':heavy_check_mark:'
       path: fast/tree/PathActionForest.hpp
       title: "\u52D5\u7684\u68EE\u306E\u30D1\u30B9\u3078\u306E\u4F4D\u7F6E\u4F9D\u5B58\
@@ -14843,6 +14861,9 @@ data:
     - icon: ':warning:'
       path: tests/assignment_sensitivity.cpp
       title: tests/assignment_sensitivity.cpp
+    - icon: ':warning:'
+      path: tests/backspace_seg_tree.cpp
+      title: tests/backspace_seg_tree.cpp
     - icon: ':warning:'
       path: tests/band_transfer.cpp
       title: tests/band_transfer.cpp
@@ -16470,6 +16491,9 @@ data:
       path: tests/hafnian_minors.cpp
       title: tests/hafnian_minors.cpp
     - icon: ':warning:'
+      path: tests/harmonic_number.cpp
+      title: tests/harmonic_number.cpp
+    - icon: ':warning:'
       path: tests/heavy_light_decomposition.cpp
       title: tests/heavy_light_decomposition.cpp
     - icon: ':warning:'
@@ -16541,6 +16565,9 @@ data:
     - icon: ':warning:'
       path: tests/lazy_rectangle.cpp
       title: tests/lazy_rectangle.cpp
+    - icon: ':warning:'
+      path: tests/linear_vertex_decomposition.cpp
+      title: tests/linear_vertex_decomposition.cpp
     - icon: ':warning:'
       path: tests/manhattan_mst.cpp
       title: tests/manhattan_mst.cpp

@@ -15,6 +15,10 @@ data:
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
   - icon: ':warning:'
+    path: fast/math/HarmonicNumber.hpp
+    title: "\u7D20\u6570 mod \u3067\u306E\u8ABF\u548C\u6570\u3068\u533A\u9593\u9006\
+      \u6570\u548C"
+  - icon: ':warning:'
     path: tests/daily_exact_structure.cpp
     title: tests/daily_exact_structure.cpp
   - icon: ':warning:'
@@ -23,6 +27,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_steps.cpp
     title: tests/daily_fps_steps.cpp
+  - icon: ':warning:'
+    path: tests/harmonic_number.cpp
+    title: tests/harmonic_number.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
@@ -102,12 +109,14 @@ data:
   isVerificationFile: false
   path: daily/fps/ConsecutiveSampleShift.hpp
   requiredBy:
+  - fast/math/HarmonicNumber.hpp
   - daily/fps/PolynomialMatrixProduct.hpp
   - daily/fps/PolynomialSamples.hpp
   - daily/math/PrimeFactorialIndex.hpp
   - tests/daily_fps_steps.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_exact_structure.cpp
+  - tests/harmonic_number.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

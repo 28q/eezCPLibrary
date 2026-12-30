@@ -16,6 +16,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_resilience_and_cover.cpp
     title: tests/daily_graph_resilience_and_cover.cpp
+  - icon: ':warning:'
+    path: tests/linear_vertex_decomposition.cpp
+    title: tests/linear_vertex_decomposition.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -116,6 +119,7 @@ data:
   path: daily/tree/NearestActiveTreeVertex.hpp
   requiredBy:
   - daily/tree/TreeRadiusCover.hpp
+  - tests/linear_vertex_decomposition.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

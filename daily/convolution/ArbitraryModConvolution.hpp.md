@@ -14,11 +14,18 @@ data:
     title: "\u4EFB\u610F\u306E 32 \u30D3\u30C3\u30C8\u56FA\u5B9A\u6CD5\u3067\u306E\
       \u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
   - icon: ':warning:'
+    path: fast/math/HarmonicNumber.hpp
+    title: "\u7D20\u6570 mod \u3067\u306E\u8ABF\u548C\u6570\u3068\u533A\u9593\u9006\
+      \u6570\u548C"
+  - icon: ':warning:'
     path: tests/daily_fps_shortcuts.cpp
     title: tests/daily_fps_shortcuts.cpp
   - icon: ':warning:'
     path: tests/daily_mod_fps.cpp
     title: tests/daily_mod_fps.cpp
+  - icon: ':warning:'
+    path: tests/harmonic_number.cpp
+    title: tests/harmonic_number.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -173,9 +180,11 @@ data:
   isVerificationFile: false
   path: daily/convolution/ArbitraryModConvolution.hpp
   requiredBy:
+  - fast/math/HarmonicNumber.hpp
   - daily/fps/ModFPS.hpp
   - tests/daily_fps_shortcuts.cpp
   - tests/daily_mod_fps.cpp
+  - tests/harmonic_number.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
