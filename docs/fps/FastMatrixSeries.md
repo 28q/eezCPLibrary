@@ -16,7 +16,7 @@ documentation_of: ../../fast/fps/MatrixSeries.hpp
 
 int main() {
     using namespace eez::fps998;
-    SeriesMatrix a{{{1}, {0,-1}}, {{0,-1}, {1}}};
+    SeriesMatrix a{ { {1}, {0,-1} }, { {0,-1}, {1} } };
     auto g = matrix_inv(a, 5);
     assert(g[0][1] == poly({0,1,0,1,0}));
     assert(matrix_mul(a,g,5)[0][0] == poly({1,0,0,0,0}));
