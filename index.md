@@ -14343,6 +14343,10 @@ data:
       path: fast/fps/GeometricSum.hpp
       title: "\u6307\u6570\u91CD\u307F\u4ED8\u304D\u591A\u9805\u5F0F\u306E\u7D2F\u7A4D\
         \u548C\u30FB\u5DEE\u5206\u65B9\u7A0B\u5F0F"
+    - icon: ':warning:'
+      path: fast/fps/MatrixSeries.hpp
+      title: "\u591A\u9805\u5F0F\u884C\u5217\u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
+        \u884C\u5217\u5F0F\uFF08fast\uFF09"
     - icon: ':heavy_check_mark:'
       path: fast/fps/PolyEuclid.hpp
       title: "\u591A\u9805\u5F0F\u306E\u9AD8\u901F\u9664\u7B97\u30FB\u62E1\u5F35 gcd\u30FB\
@@ -16384,6 +16388,9 @@ data:
     - icon: ':warning:'
       path: tests/fast_forest_portal_distance_index.cpp
       title: tests/fast_forest_portal_distance_index.cpp
+    - icon: ':warning:'
+      path: tests/fast_matrix_series.cpp
+      title: tests/fast_matrix_series.cpp
     - icon: ':warning:'
       path: tests/fast_offline_distinct_subarray_folds.cpp
       title: tests/fast_offline_distinct_subarray_folds.cpp

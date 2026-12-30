@@ -15,6 +15,10 @@ data:
     path: fast/fps/Analytic998.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u6307\u6570\u30FB\u5BFE\u6570\
       \u30FB\u51AA\u30FB\u5E73\u65B9\u6839\uFF08fast\uFF09"
+  - icon: ':warning:'
+    path: fast/fps/MatrixSeries.hpp
+    title: "\u591A\u9805\u5F0F\u884C\u5217\u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
+      \u884C\u5217\u5F0F\uFF08fast\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/fps/fps998.hpp
     title: "FPS \u9006\u5143\uFF08fast\uFF09"
@@ -27,6 +31,9 @@ data:
   - icon: ':warning:'
     path: tests/fast_analytic998.cpp
     title: tests/fast_analytic998.cpp
+  - icon: ':warning:'
+    path: tests/fast_matrix_series.cpp
+    title: tests/fast_matrix_series.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp
@@ -1109,10 +1116,12 @@ data:
   requiredBy:
   - fast/fps/Analytic998.hpp
   - fast/fps/fps998.hpp
+  - fast/fps/MatrixSeries.hpp
   - fps/detail/fps998_inv.hpp
   - fps/fps998.hpp
   - benchmarks/fps_analytic998.cpp
   - tests/fast_analytic998.cpp
+  - tests/fast_matrix_series.cpp
   timestamp: '2026-12-21 17:05:02+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
