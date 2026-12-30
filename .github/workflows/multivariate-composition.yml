@@ -1,0 +1,29 @@
+name: Multivariate FPS composition
+on:
+  pull_request:
+    paths:
+      - "fast/fps/MultivariateComposition.hpp"
+      - "tests/multivariate_composition.cpp"
+      - "docs/fps/multivariate_composition.md"
+      - ".github/workflows/multivariate-composition.yml"
+      - "fast/fps/CompositionPlan.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "daily/fps/TaylorShift.hpp"
+permissions:
+  contents: read
+jobs:
+  multivariate-composition:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check composition, projection and documentation
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -D_GLIBCXX_ASSERTIONS -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/multivariate_composition.cpp -o /tmp/check
+          /tmp/check
+          sed -n '/^```cpp$/,/^```$/p' docs/fps/multivariate_composition.md | sed '1d;$d' > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" /tmp/example.cpp -o /tmp/example
+          /tmp/example

@@ -1,4 +1,11 @@
 {
+  "fast/fps/MultivariateComposition.hpp": {
+    "problem": "1 変数多項式に多変数 FPS を代入し、各軸の次数を打ち切る",
+    "statement": "多項式 F と多変数級数 G から F(G) の全係数、または G の各冪の重み付き係数和を求める。",
+    "how": "multivariate_compose(f,g,shape) を使う。G が固定なら MultivariateCompositionPlan の compose と project を使い回せる。先頭の軸が最速。",
+    "cost": "係数数 N、外側の長さ M で O(N log² N + M log M) 時間。",
+    "tags": "多変数FPS 多変数合成 多項式合成 形式的冪級数 冪射影 転置 multivariate composition power projection Kinoshita Li 998244353"
+  },
   "fast/fps/Analytic998.hpp": {
     "problem": "法 998244353 の係数列と精度 N に対して、指数・対数・非負整数冪・平方根の先頭 N 項を求める。",
     "how": "exp, log, pow, sqrt を使う。非零項の少ない級数は漸化式、密な級数は AVX2 の NTT に切り替える。sqrt のスカラー根は呼び出し側が指定する。",
