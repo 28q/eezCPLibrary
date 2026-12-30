@@ -1,0 +1,30 @@
+name: Backspace Segment Tree
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/BackspaceSegTree.hpp"
+      - "docs/data-structure/BackspaceSegTree.md"
+      - "tests/backspace_seg_tree.cpp"
+      - ".github/workflows/backspace-seg-tree.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check stack products and the documentation example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I."
+          "$CXX" $flags tests/backspace_seg_tree.cpp -o /tmp/backspace
+          /tmp/backspace
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/BackspaceSegTree.md > /tmp/example.cpp
+          "$CXX" $flags /tmp/example.cpp -o /tmp/example
+          /tmp/example
