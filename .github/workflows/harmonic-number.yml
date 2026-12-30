@@ -1,0 +1,30 @@
+name: Harmonic Number
+on:
+  pull_request:
+    paths:
+      - "fast/math/HarmonicNumber.hpp"
+      - "daily/convolution/ArbitraryModConvolution.hpp"
+      - "daily/fps/ConsecutiveSampleShift.hpp"
+      - "daily/math/ModInt.hpp"
+      - "daily/math/ExtendedGcd.hpp"
+      - "docs/math/HarmonicNumber.md"
+      - "tests/harmonic_number.cpp"
+      - ".github/workflows/harmonic-number.yml"
+permissions:
+  contents: read
+jobs:
+  harmonic-number:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check harmonic sums and the documentation example
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          sed -n '/^```cpp$/,/^```$/p' docs/math/HarmonicNumber.md | sed '1d;$d' > /tmp/example.cpp
+          for src in tests/harmonic_number.cpp /tmp/example.cpp; do
+            "${{ matrix.cxx }}" "${flags[@]}" "$src" -o /tmp/harmonic-number
+            /tmp/harmonic-number
+          done
