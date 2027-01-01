@@ -73,8 +73,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MaximumLeafRemovalMileage.hpp
   requiredBy:
-  - tests/sequence_transport/batch2_16.cpp
   - tests/sequence_transport/official2_16.cpp
+  - tests/sequence_transport/batch2_16.cpp
   timestamp: '2026-12-27 03:32:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -192,8 +192,8 @@ data:
   isVerificationFile: false
   path: daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp
   requiredBy:
-  - tests/sequence_text2_40.cpp
   - tests/sequence_text2_40_samples.cpp
+  - tests/sequence_text2_40.cpp
   timestamp: '2026-12-27 18:13:23+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

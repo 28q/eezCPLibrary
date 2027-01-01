@@ -152,18 +152,18 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationOrderExpectation.hpp
   requiredBy:
+  - tests/sequence_perm2_11.cpp
+  - tests/sequence_perm2_09.cpp
+  - tests/sequence_perm2_12_samples.cpp
+  - tests/sequence_perm2_10_samples.cpp
+  - tests/sequence_perm2_10.cpp
+  - tests/sequence_perm2_12.cpp
+  - tests/sequence_perm2_09_samples.cpp
+  - tests/sequence_perm2_11_samples.cpp
   - daily/algorithm/PermutationClassicConstructs.hpp
   - daily/algorithm/PermutationSearchAndRankCounts.hpp
   - daily/algorithm/PermutationConstrainedOrderOptimization.hpp
   - daily/algorithm/PermutationInsertionCounting.hpp
-  - tests/sequence_perm2_12_samples.cpp
-  - tests/sequence_perm2_11_samples.cpp
-  - tests/sequence_perm2_10.cpp
-  - tests/sequence_perm2_09.cpp
-  - tests/sequence_perm2_12.cpp
-  - tests/sequence_perm2_11.cpp
-  - tests/sequence_perm2_10_samples.cpp
-  - tests/sequence_perm2_09_samples.cpp
   timestamp: '2026-12-27 18:30:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

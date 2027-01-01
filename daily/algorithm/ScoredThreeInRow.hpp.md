@@ -55,8 +55,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/ScoredThreeInRow.hpp
   requiredBy:
-  - tests/sequence_grid2_05.cpp
   - tests/sequence_grid2_05_samples.cpp
+  - tests/sequence_grid2_05.cpp
   timestamp: '2026-12-27 02:30:04+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

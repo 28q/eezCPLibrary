@@ -114,8 +114,8 @@ data:
   isVerificationFile: false
   path: fast/tree/LinearVertexDecomposition.hpp
   requiredBy:
-  - fast/tree/IncrementalNearestTreeVertex.hpp
   - tests/linear_vertex_decomposition.cpp
+  - fast/tree/IncrementalNearestTreeVertex.hpp
   timestamp: '2026-12-30 14:00:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -148,7 +148,7 @@ int main() {
 ```
 
 8 頂点のパスでは端点 0 が最初に選ばれ、7 頂点が残る。
-各分割でサイズが半分以下になることを使う場合は [重心分解](CentroidDecomposition.md) を選ぶ。
+各分割でサイズが半分以下になることを使う場合は [重心分解](https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html) を選ぶ。
 
 ## API
 
@@ -194,4 +194,4 @@ $C_i(v)=\lfloor s_v/2^i\rfloor-\sum_u\lfloor s_u/2^i\rfloor$。
 これは併合で減る $\sum H$ に等しく、初期値は $N+\sum_{i\ge1}iN/2^i=3N$ 以下。
 
 参考記事は [yuugureyuu の原典](https://www.luogu.com.cn/article/2mnmg3kj) と [5ab の解説](https://qoj.ac/blog/5ab/blog/9431)。
-応用例として [森での最寄り有効頂点](IncrementalNearestTreeVertex.md) がある。
+応用例として [森での最寄り有効頂点](https://28q.github.io/eezCPLibrary/fast/tree/IncrementalNearestTreeVertex.hpp.html) がある。

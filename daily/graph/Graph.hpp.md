@@ -212,15 +212,15 @@ data:
   isVerificationFile: false
   path: daily/graph/Graph.hpp
   requiredBy:
+  - tests/graph_template.cpp
   - daily/graph/GraphAdapters.hpp
   - daily/graph/GraphAlgorithms.hpp
-  - tests/graph_template.cpp
   timestamp: '2026-12-27 01:42:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
 documentation_of: daily/graph/Graph.hpp
 layout: document
 title: "\u8FBA ID \u3068\u91CD\u307F\u3092\u4E00\u5143\u7BA1\u7406\u3059\u308B\u30B0\
@@ -313,5 +313,5 @@ int main() {
 }
 ```
 
-探索は [GraphAlgorithms](GraphAlgorithms.md)、負辺・全点対最短路・フローへの接続は
-[GraphAdapters](GraphAdapters.md) を使う。
+探索は [GraphAlgorithms](https://28q.github.io/eezCPLibrary/daily/graph/GraphAlgorithms.hpp.html)、負辺・全点対最短路・フローへの接続は
+[GraphAdapters](https://28q.github.io/eezCPLibrary/daily/graph/GraphAdapters.hpp.html) を使う。

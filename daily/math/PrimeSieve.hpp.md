@@ -102,12 +102,12 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeSieve.hpp
   requiredBy:
-  - daily/algorithm/CommonDivisorTreeTrip.hpp
-  - daily/math/CoprimeRectangleCounter.hpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
-  - tests/sequence_transport/official2_41.cpp
   - tests/sequence_transport/batch2_41.cpp
+  - tests/sequence_transport/official2_41.cpp
+  - daily/math/CoprimeRectangleCounter.hpp
+  - daily/algorithm/CommonDivisorTreeTrip.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

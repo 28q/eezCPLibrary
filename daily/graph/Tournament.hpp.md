@@ -405,7 +405,7 @@ title: "\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u8FBA\u64CD\u4F5C\u30FB\u5F37
 
 路・閉路は同じ頂点を二度通らない。辞書順最小の保証はない。単に「長さ」と言うと辺数と頂点数を混同しやすいため、短い名前の `path(k)` は頂点数、`path_of_length(k)` はグラフ理論での長さである辺数を明示している。
 
-経路と閉路は既存の [TournamentHamiltonian](TournamentHamiltonian.md) を利用する。行列を保持せずコールバックだけで求めたい場合は、そちらの自由関数を直接使える。
+経路と閉路は既存の [TournamentHamiltonian](https://28q.github.io/eezCPLibrary/daily/graph/TournamentHamiltonian.hpp.html) を利用する。行列を保持せずコールバックだけで求めたい場合は、そちらの自由関数を直接使える。
 
 更新後の最初の `scc`・到達判定・強連結判定・推移性判定などで成分を再計算する。成分の過去の状態を保持するときは `auto snapshot = g.scc();` とコピーする。`const auto&` で受け取った成分やその内部への参照・イテレータは、更新後の再計算をまたいで使わないこと。
 

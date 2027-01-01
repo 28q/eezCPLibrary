@@ -108,8 +108,8 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
   - verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
+  - verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
 documentation_of: daily/math/PrimeFloorTable.hpp
 layout: document
 title: "\u5546\u5217\u306B\u304A\u3051\u308B\u7D20\u6570\u306E\u91CD\u307F\u4ED8\u304D\

@@ -46,8 +46,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/CollinearResonanceMarks.hpp
   requiredBy:
-  - tests/sequence_grid2_37_samples.cpp
   - tests/sequence_grid2_37.cpp
+  - tests/sequence_grid2_37_samples.cpp
   timestamp: '2026-12-27 18:43:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

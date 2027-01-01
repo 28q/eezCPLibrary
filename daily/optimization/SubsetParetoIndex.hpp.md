@@ -103,8 +103,8 @@ data:
   isVerificationFile: false
   path: daily/optimization/SubsetParetoIndex.hpp
   requiredBy:
-  - verify/custom/subset_pareto_index.cpp
   - tests/subset_pareto_index.cpp
+  - verify/custom/subset_pareto_index.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

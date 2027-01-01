@@ -197,8 +197,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/AdjacentTripleRotation.hpp
   requiredBy:
-  - tests/daily_adjacent_triple_rotation.cpp
   - tests/daily_sequence_judge_samples.cpp
+  - tests/daily_adjacent_triple_rotation.cpp
   timestamp: '2026-12-24 01:06:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

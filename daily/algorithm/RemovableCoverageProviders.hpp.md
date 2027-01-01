@@ -49,8 +49,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/RemovableCoverageProviders.hpp
   requiredBy:
-  - tests/multiset_expansion_33_samples.cpp
   - tests/multiset_expansion_33.cpp
+  - tests/multiset_expansion_33_samples.cpp
   timestamp: '2026-12-28 18:01:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

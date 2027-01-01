@@ -170,15 +170,15 @@ data:
   isVerificationFile: false
   path: daily/fps/GeometricPolynomial.hpp
   requiredBy:
+  - tests/geometric_polynomial.cpp
+  - tests/daily_fps_steps.cpp
   - daily/fps/PolynomialSamples.hpp
   - daily/fps/CyclicSeries.hpp
-  - tests/daily_fps_steps.cpp
-  - tests/geometric_polynomial.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
   - verify/verify-yosupo-fps/yosupo-multipoint-evaluation-on-geometric-sequence.test.cpp
+  - verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
 documentation_of: daily/fps/GeometricPolynomial.hpp
 layout: document
 title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A\u9805\

@@ -1114,20 +1114,20 @@ data:
   isVerificationFile: false
   path: fast/fps/detail/fps998_inv.hpp
   requiredBy:
+  - tests/fast_matrix_series.cpp
+  - tests/fast_analytic998.cpp
+  - benchmarks/fps_analytic998.cpp
   - fast/fps/Analytic998.hpp
   - fast/fps/fps998.hpp
   - fast/fps/MatrixSeries.hpp
   - fps/detail/fps998_inv.hpp
   - fps/fps998.hpp
-  - benchmarks/fps_analytic998.cpp
-  - tests/fast_analytic998.cpp
-  - tests/fast_matrix_series.cpp
   timestamp: '2026-12-21 17:05:02+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
-  - verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-log.test.cpp
+  - verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
+  - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
 documentation_of: fast/fps/detail/fps998_inv.hpp

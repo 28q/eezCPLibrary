@@ -580,8 +580,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
 documentation_of: daily/graph/GraphAlgorithms.hpp
 layout: document
 title: "\u5171\u901A\u30B0\u30E9\u30D5\u306E\u63A2\u7D22\u30FB\u7D4C\u8DEF\u5FA9\u5143\
@@ -642,9 +642,9 @@ BFS の結果は `GraphPaths<int>`、重み付きの結果は `GraphPaths<Cost>`
 | `minimum_euler_trail_cover(g)` | 全辺を一度ずつ使う最少本数のオイラー路分解。 | O(N+M) |
 
 各構造の詳しいフィールドと条件は元の
-[SCC](StronglyConnectedComponents.md)、[トポロジカルソート](TopologicalSort.md)、
-[Lowlink](Lowlink.md)、[二部彩色](BipartiteColoring.md)、[Kruskal](KruskalForest.md)、
-[オイラー路分解](EulerTrailCover.md) と同じ。
+[SCC](https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html)、[トポロジカルソート](https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html)、
+[Lowlink](https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html)、[二部彩色](https://28q.github.io/eezCPLibrary/daily/graph/BipartiteColoring.hpp.html)、[Kruskal](https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html)、
+[オイラー路分解](https://28q.github.io/eezCPLibrary/daily/graph/EulerTrailCover.hpp.html) と同じ。
 無向専用・有向専用の API を異なる種類のグラフに呼ぶとコンパイルできない。
 
 Kruskal の重み型は比較可能ならよい。浮動小数点の非有限値は拒否する。

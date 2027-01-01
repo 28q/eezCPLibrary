@@ -153,32 +153,32 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeCombinatorics.hpp
   requiredBy:
-  - daily/algorithm/CappedSubsequenceExtremaTotals.hpp
-  - daily/algorithm/WithoutReplacementColorProfile.hpp
-  - daily/algorithm/TeamSizeConsentSplits.hpp
-  - daily/algorithm/FixedColorContactWords.hpp
-  - daily/algorithm/RoamingOccupancyCount.hpp
-  - daily/algorithm/FourColorPrecedenceWords.hpp
-  - daily/math/SmallPrimeStirling.hpp
-  - daily/math/BinomialPrefixQueries.hpp
-  - daily/string/WordCollectionsAndParenthesisPlans.hpp
-  - verify/custom/atcoder-dp-y.cpp
+  - tests/daily_math_fundamentals.cpp
+  - tests/sequence_text2_18_samples.cpp
+  - tests/sequence_text2_18.cpp
+  - tests/sequence_transforms/range2_55.cpp
   - tests/sequence_transforms/range2_53.cpp
   - tests/sequence_transforms/range2_57.cpp
-  - tests/sequence_transforms/range2_55.cpp
-  - tests/multiset_expansion_29_samples.cpp
-  - tests/daily_math_fundamentals.cpp
-  - tests/daily_small_prime_stirling.cpp
-  - tests/sequence_text2_18_samples.cpp
   - tests/daily_integer_and_sparse_tools.cpp
+  - tests/daily_small_prime_stirling.cpp
+  - tests/multiset_expansion_29_samples.cpp
   - tests/multiset_expansion_29.cpp
-  - tests/sequence_text2_18.cpp
+  - verify/custom/atcoder-dp-y.cpp
+  - daily/math/BinomialPrefixQueries.hpp
+  - daily/math/SmallPrimeStirling.hpp
+  - daily/algorithm/CappedSubsequenceExtremaTotals.hpp
+  - daily/algorithm/RoamingOccupancyCount.hpp
+  - daily/algorithm/FourColorPrecedenceWords.hpp
+  - daily/algorithm/WithoutReplacementColorProfile.hpp
+  - daily/algorithm/FixedColorContactWords.hpp
+  - daily/algorithm/TeamSizeConsentSplits.hpp
+  - daily/string/WordCollectionsAndParenthesisPlans.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
-  - verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
   - verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
+  - verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
   - verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
 documentation_of: daily/math/PrimeCombinatorics.hpp
 layout: document

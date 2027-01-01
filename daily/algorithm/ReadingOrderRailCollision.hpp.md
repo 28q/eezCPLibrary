@@ -60,8 +60,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/ReadingOrderRailCollision.hpp
   requiredBy:
-  - tests/sequence_grid2_35.cpp
   - tests/sequence_grid2_35_samples.cpp
+  - tests/sequence_grid2_35.cpp
   timestamp: '2026-12-27 18:25:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

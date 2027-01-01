@@ -55,8 +55,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/DoubleIntervalConsensusSplit.hpp
   requiredBy:
-  - tests/multiset_expansion_36.cpp
   - tests/multiset_expansion_36_samples.cpp
+  - tests/multiset_expansion_36.cpp
   timestamp: '2026-12-28 18:17:03+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

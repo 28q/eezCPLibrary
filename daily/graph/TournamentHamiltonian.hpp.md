@@ -85,9 +85,9 @@ data:
   isVerificationFile: false
   path: daily/graph/TournamentHamiltonian.hpp
   requiredBy:
-  - daily/graph/Tournament.hpp
   - tests/tournament.cpp
   - tests/daily_graph_games_and_forests.cpp
+  - daily/graph/Tournament.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -99,7 +99,7 @@ title: "\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u30CF\u30DF\u30EB\u30C8\u30F3
 
 異なる各二頂点間にちょうど一方向の辺を持つトーナメントに対し、全頂点を一度ずつ通る有向路や閉路を求める。
 
-行列の保持や辺の反転、次数、強連結成分、到達判定も必要なら [Tournament](Tournament.md) を利用できる。このヘッダの自由関数は行列を保持せずに使用できる。
+行列の保持や辺の反転、次数、強連結成分、到達判定も必要なら [Tournament](https://28q.github.io/eezCPLibrary/daily/graph/Tournament.hpp.html) を利用できる。このヘッダの自由関数は行列を保持せずに使用できる。
 
 辺の向きは `beats(a,b)` が真のとき $a$ から $b$。異なる二頂点に対し `beats(a,b)` と `beats(b,a)` の一方だけが真であること。
 推移律は不要です。トーナメントであることは入力側で保証し、コールごとに向きを変えないこと。比較ソートの比較器と異なり、推移律に基づく順序は仮定しない。`beats(v,v)` は呼ばない。

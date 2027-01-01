@@ -158,11 +158,11 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationSearchAndRankCounts.hpp
   requiredBy:
-  - daily/algorithm/PermutationClassicConstructs.hpp
-  - tests/sequence_perm2_12_samples.cpp
-  - tests/sequence_perm2_11_samples.cpp
-  - tests/sequence_perm2_12.cpp
   - tests/sequence_perm2_11.cpp
+  - tests/sequence_perm2_12_samples.cpp
+  - tests/sequence_perm2_12.cpp
+  - tests/sequence_perm2_11_samples.cpp
+  - daily/algorithm/PermutationClassicConstructs.hpp
   timestamp: '2026-12-28 17:19:53+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

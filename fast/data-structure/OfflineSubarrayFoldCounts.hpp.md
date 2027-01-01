@@ -147,8 +147,8 @@ data:
   isVerificationFile: false
   path: fast/data-structure/OfflineSubarrayFoldCounts.hpp
   requiredBy:
-  - benchmarks/offline_subarray_fold_counts.cpp
   - tests/offline_subarray_fold_counts.cpp
+  - benchmarks/offline_subarray_fold_counts.cpp
   timestamp: '2026-12-22 13:18:02+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

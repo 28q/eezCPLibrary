@@ -166,11 +166,11 @@ data:
   isVerificationFile: false
   path: fast/geometry/OrthogonalSegmentMatching.hpp
   requiredBy:
-  - fast/geometry/OrthogonalRectanglePartition.hpp
-  - benchmarks/orthogonal_rectangle_partition.cpp
-  - benchmarks/orthogonal_segment_matching.cpp
   - tests/orthogonal_rectangle_partition.cpp
   - tests/orthogonal_segment_matching.cpp
+  - benchmarks/orthogonal_rectangle_partition.cpp
+  - benchmarks/orthogonal_segment_matching.cpp
+  - fast/geometry/OrthogonalRectanglePartition.hpp
   timestamp: '2026-12-22 13:29:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

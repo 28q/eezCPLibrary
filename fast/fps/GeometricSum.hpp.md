@@ -175,8 +175,8 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
   - verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
+  - verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
   - verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
 documentation_of: fast/fps/GeometricSum.hpp
 layout: document

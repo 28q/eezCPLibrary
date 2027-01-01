@@ -194,48 +194,48 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
-  - fast/graph/PathCoverReachability.hpp
+  - tests/daily_constructive_graph.cpp
+  - tests/daily_weighted_dag_path_cover.cpp
+  - tests/daily_dag_grundy_game.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/sequence_text2_12_samples.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/graph_template.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_reduction_and_timetable.cpp
+  - tests/daily_directed_core.cpp
+  - tests/sequence_text2_12.cpp
+  - tests/path_cover_reachability.cpp
+  - tests/sequence_grid2_02.cpp
+  - tests/daily_online_incremental_scc.cpp
+  - tests/daily_incremental_topological_order.cpp
+  - tests/sequence_transport/batch2_31.cpp
+  - tests/sequence_transport/official2_31.cpp
+  - tests/sequence_transport/batch05.cpp
   - benchmarks/path_cover_reachability.cpp
   - daily/algorithm/PriorityPrefixServiceLineup.hpp
   - daily/algorithm/TaxiFleetChains.hpp
   - daily/algorithm/DualAxisLabelPlacement.hpp
-  - daily/graph/WeightedDAGPathCover.hpp
-  - daily/graph/OnlineIncrementalSCC.hpp
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGGrundyGame.hpp
-  - daily/graph/IncrementalTopologicalOrder.hpp
   - daily/graph/DAGPathCover.hpp
+  - daily/graph/DAGGrundyGame.hpp
+  - daily/graph/CriticalPathSchedule.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGReachability.hpp
+  - daily/graph/DAGTransitiveReduction.hpp
+  - daily/graph/OnlineIncrementalSCC.hpp
+  - daily/graph/WeightedDAGPathCover.hpp
   - daily/graph/DAGMaximumWeightAntichain.hpp
   - daily/graph/GraphAlgorithms.hpp
-  - daily/graph/CriticalPathSchedule.hpp
-  - daily/graph/DAGTransitiveReduction.hpp
-  - daily/graph/DAGReachability.hpp
+  - daily/graph/IncrementalTopologicalOrder.hpp
   - daily/string/WordCatalogAndIntervals.hpp
-  - tests/daily_constructive_graph.cpp
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily_weighted_dag_path_cover.cpp
-  - tests/daily_reduction_and_timetable.cpp
-  - tests/graph_template.cpp
-  - tests/path_cover_reachability.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
-  - tests/daily_incremental_topological_order.cpp
-  - tests/daily_dag_grundy_game.cpp
-  - tests/sequence_text2_12_samples.cpp
-  - tests/sequence_grid2_02.cpp
-  - tests/daily_online_incremental_scc.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
-  - tests/sequence_transport/official2_31.cpp
-  - tests/sequence_transport/batch2_31.cpp
-  - tests/sequence_transport/batch05.cpp
-  - tests/sequence_text2_12.cpp
-  - tests/daily_directed_core.cpp
+  - fast/graph/PathCoverReachability.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
 documentation_of: daily/graph/TopologicalSort.hpp
 layout: document
 title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\u8DEF"

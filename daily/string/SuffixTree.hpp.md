@@ -214,15 +214,15 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixTree.hpp
   requiredBy:
-  - daily/string/ShortestAbsentSubstring.hpp
-  - daily/string/NamedWordPrefixesAndBoundaryPlans.hpp
-  - daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
-  - tests/sequence_text2_43.cpp
   - tests/sequence_text2_43_samples.cpp
-  - tests/sequence_text2_34.cpp
-  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   - tests/sequence_text2_34_samples.cpp
+  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - tests/sequence_text2_43.cpp
   - tests/daily_text_indices.cpp
+  - tests/sequence_text2_34.cpp
+  - daily/string/NamedWordPrefixesAndBoundaryPlans.hpp
+  - daily/string/ShortestAbsentSubstring.hpp
+  - daily/string/NestedWordOperationsAndSubsequenceClasses.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

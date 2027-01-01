@@ -150,8 +150,8 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
   - verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
+  - verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
 documentation_of: daily/math/SmallPrimeStirling.hpp
 layout: document
 title: "\u5C0F\u3055\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\u308B\u5927\u304D\u306A\

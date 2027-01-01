@@ -154,13 +154,13 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DualSegmentTree.hpp
   requiredBy:
-  - daily/algorithm/AlternatingDepthSubtreeCredits.hpp
-  - daily/algorithm/UniformSingleOverwriteExpectation.hpp
-  - daily/algorithm/DownstreamFillUpstreamDrain.hpp
-  - tests/sequence_transforms/range2_30.cpp
   - tests/daily_standard_structures.cpp
+  - tests/sequence_transforms/range2_30.cpp
   - tests/sequence_transport/batch2_28.cpp
   - tests/sequence_transport/official2_28.cpp
+  - daily/algorithm/DownstreamFillUpstreamDrain.hpp
+  - daily/algorithm/UniformSingleOverwriteExpectation.hpp
+  - daily/algorithm/AlternatingDepthSubtreeCredits.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

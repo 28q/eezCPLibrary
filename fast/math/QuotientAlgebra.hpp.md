@@ -179,15 +179,15 @@ data:
   isVerificationFile: false
   path: fast/math/QuotientAlgebra.hpp
   requiredBy:
-  - fast/math/QuotientSeriesAvx2.hpp
-  - fast/math/QuotientSeries.hpp
-  - tests/quotient_algebra.cpp
   - tests/quotient_series.cpp
+  - tests/quotient_algebra.cpp
+  - fast/math/QuotientSeries.hpp
+  - fast/math/QuotientSeriesAvx2.hpp
   timestamp: '2026-12-30 19:08:13+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
   - verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
+  - verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
 documentation_of: fast/math/QuotientAlgebra.hpp
 layout: document
 title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7573\u307F\u8FBC\u307F\u30FB\u9664\
@@ -211,7 +211,7 @@ title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7573\u307F\u8FBC\u307F\u30FB\
 - 1 ≤ N < 2^42。入力の順序は商の昇順です。
 - 非可換でも積順を保ちます。除算・逆元には先頭係数の両側逆元が必要です。
 
-対数 NTT による積・左右の除算・逆元と、冪・対数・指数・合成は [商集合上のディリクレ級数](quotient_series.md) を参照。入力表の形式は共通です。
+対数 NTT による積・左右の除算・逆元と、冪・対数・指数・合成は [商集合上のディリクレ級数](https://28q.github.io/eezCPLibrary/fast/math/QuotientSeries.hpp.html) を参照。入力表の形式は共通です。
 
 ## API
 

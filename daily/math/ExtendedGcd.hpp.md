@@ -303,89 +303,89 @@ data:
   isVerificationFile: false
   path: daily/math/ExtendedGcd.hpp
   requiredBy:
-  - fast/math/HarmonicNumber.hpp
-  - daily/fps/PrimeFieldPolynomialRoots.hpp
-  - daily/fps/ModFPS.hpp
-  - daily/algorithm/NondecreasingResidueChangeWords.hpp
-  - daily/algorithm/ThreeNoteExactCount.hpp
-  - daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
-  - daily/algorithm/AlternatingCouponRepeatCosts.hpp
-  - daily/algorithm/RandomBoxProductGrowth.hpp
-  - daily/algorithm/RandomTerminalPairingComponentMean.hpp
-  - daily/algorithm/OneTwoStepFinishLaw.hpp
-  - daily/math/ChineseRemainder.hpp
-  - daily/math/FieldExtension.hpp
-  - daily/math/LinearDiophantineBox.hpp
-  - daily/math/ModInt.hpp
-  - daily/convolution/ArbitraryModConvolution.hpp
-  - verify/custom/atcoder-dp-m.cpp
-  - verify/custom/atcoder-dp-y.cpp
-  - verify/custom/atcoder-abc362-e.cpp
-  - verify/custom/cses-counting-tilings.cpp
-  - tests/daily_dual_number.cpp
-  - tests/daily_sparse_and_polynomial.cpp
-  - tests/daily_exact_walk_and_ring.cpp
-  - tests/polynomial_extension_field.cpp
-  - tests/daily_sparse_bivariate_series.cpp
-  - tests/daily_formal_and_tensor.cpp
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily_alias_bernstein.cpp
-  - tests/sequence_transforms/range2_52.cpp
-  - tests/daily_fps_shortcuts.cpp
-  - tests/multiset_expansion_29_samples.cpp
-  - tests/daily_quadratic_rank_and_symmetric.cpp
-  - tests/daily_ring_and_combinatorics.cpp
-  - tests/daily_dynamic_tree_distance_moments.cpp
-  - tests/daily_capacity_and_euler.cpp
-  - tests/daily_q_binomial_and_krylov.cpp
-  - tests/daily_factorial_coprime_and_chain.cpp
-  - tests/quadratic_extension.cpp
-  - tests/field_extensions_interop.cpp
-  - tests/daily_polynomial_and_count_indices.cpp
-  - tests/polynomial_extension_map.cpp
-  - tests/multiset_expansion_06.cpp
-  - tests/daily_rank_inversion_rectangle.cpp
-  - tests/daily_interval_counts_and_lattice.cpp
-  - tests/daily_certificates_and_digits.cpp
-  - tests/daily_mod_fps.cpp
-  - tests/prime_field_irreducibility.cpp
-  - tests/daily_fornberg_stencil.cpp
-  - tests/daily_integer_and_sparse_tools.cpp
-  - tests/daily_cauchy_linear_system.cpp
-  - tests/daily_cyclotomic_polynomial.cpp
-  - tests/daily_exact_structure.cpp
-  - tests/daily_bivariate_series_inverse.cpp
-  - tests/daily_rook_polynomial.cpp
-  - tests/daily_rational_point_interpolation.cpp
-  - tests/daily_periodic_and_radial.cpp
-  - tests/daily_counts_and_cg.cpp
-  - tests/daily_lp_and_euclid.cpp
-  - tests/daily_poset_codes_and_cholesky.cpp
-  - tests/daily_sparse_and_spectrum.cpp
-  - tests/multiset_expansion_29.cpp
-  - tests/unified_field_extension.cpp
   - tests/finite_extension_transforms.cpp
-  - tests/daily_series_and_factorization.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - tests/daily_pade_approximant.cpp
-  - tests/sequence_transport/batch2_29.cpp
-  - tests/sequence_transport/official2_29.cpp
+  - tests/daily_poset_codes_and_cholesky.cpp
+  - tests/daily_exact_structure.cpp
+  - tests/polynomial_extension_field.cpp
+  - tests/daily_cyclotomic_polynomial.cpp
+  - tests/daily_certificates_and_digits.cpp
+  - tests/daily_dynamic_tree_distance_moments.cpp
+  - tests/daily_exact_walk_and_ring.cpp
+  - tests/prime_field_irreducibility.cpp
+  - tests/daily_fps_shortcuts.cpp
+  - tests/daily_quadratic_rank_and_symmetric.cpp
+  - tests/daily_rational_point_interpolation.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
+  - tests/daily_periodic_and_radial.cpp
+  - tests/daily_bivariate_series_inverse.cpp
   - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
+  - tests/multiset_expansion_06.cpp
+  - tests/daily_fornberg_stencil.cpp
+  - tests/daily_series_and_factorization.cpp
   - tests/harmonic_number.cpp
+  - tests/daily_polynomial_and_count_indices.cpp
+  - tests/daily_capacity_and_euler.cpp
+  - tests/daily_pade_approximant.cpp
+  - tests/sequence_transforms/range2_52.cpp
+  - tests/polynomial_extension_map.cpp
+  - tests/daily_sparse_and_spectrum.cpp
+  - tests/daily_lp_and_euclid.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/quadratic_extension.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - tests/daily_sparse_and_polynomial.cpp
+  - tests/unified_field_extension.cpp
+  - tests/field_extensions_interop.cpp
+  - tests/daily_mod_fps.cpp
+  - tests/daily_cauchy_linear_system.cpp
+  - tests/daily_dual_number.cpp
+  - tests/daily_sparse_bivariate_series.cpp
+  - tests/daily_formal_and_tensor.cpp
+  - tests/daily_rook_polynomial.cpp
+  - tests/daily_counts_and_cg.cpp
   - tests/daily_dimer_svd_and_annealing.cpp
+  - tests/daily_alias_bernstein.cpp
+  - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
+  - tests/daily_interval_counts_and_lattice.cpp
+  - tests/daily_q_binomial_and_krylov.cpp
+  - tests/multiset_expansion_29_samples.cpp
+  - tests/multiset_expansion_29.cpp
+  - tests/sequence_transport/batch2_29.cpp
+  - tests/sequence_transport/official2_29.cpp
+  - verify/custom/atcoder-abc362-e.cpp
+  - verify/custom/atcoder-dp-y.cpp
+  - verify/custom/cses-counting-tilings.cpp
+  - verify/custom/atcoder-dp-m.cpp
+  - daily/math/LinearDiophantineBox.hpp
+  - daily/math/FieldExtension.hpp
+  - daily/math/ModInt.hpp
+  - daily/math/ChineseRemainder.hpp
+  - daily/convolution/ArbitraryModConvolution.hpp
+  - daily/algorithm/OneTwoStepFinishLaw.hpp
+  - daily/algorithm/RandomTerminalPairingComponentMean.hpp
+  - daily/algorithm/ThreeNoteExactCount.hpp
+  - daily/algorithm/AlternatingCouponRepeatCosts.hpp
+  - daily/algorithm/RandomRoadEndpointLoadAveraging.hpp
+  - daily/algorithm/RandomBoxProductGrowth.hpp
+  - daily/algorithm/NondecreasingResidueChangeWords.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/fps/PrimeFieldPolynomialRoots.hpp
+  - fast/math/HarmonicNumber.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
-  - verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
-  - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
-  - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
+  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
+  - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
+  - verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
 documentation_of: daily/math/ExtendedGcd.hpp
 layout: document

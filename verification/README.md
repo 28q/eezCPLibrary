@@ -1,6 +1,6 @@
 # ローカル再検証の根拠
 
-[検証記録（JSON）](local-library-checker.json) は、各検証ドライバを **Library Checker の公式テストデータでローカル実行した結果**である。オンライン提出の AC や、現在の CI が再実行したことを意味しない。
+[検証記録（JSON）](https://github.com/28q/eezCPLibrary/blob/main/verification/local-library-checker.json) は、各検証ドライバを **Library Checker の公式テストデータでローカル実行した結果**である。オンライン提出の AC や、現在の CI が再実行したことを意味しない。
 
 | 実行したライブラリの版 | ドライバ | 公式ケースの実行数 |
 |---|---:|---:|

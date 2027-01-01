@@ -228,36 +228,36 @@ data:
   isVerificationFile: false
   path: daily/string/AhoCorasick.hpp
   requiredBy:
-  - daily/string/PlacedPatternsAndDyckChoices.hpp
-  - daily/string/WeightedPatternPacking.hpp
-  - daily/string/WordFragmentsAndFilters.hpp
-  - daily/string/BoundariesAndLetterWindows.hpp
-  - daily/string/DynamicDictionaryOccurrences.hpp
-  - daily/string/MinimumPatternWindow.hpp
-  - daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
-  - daily/string/GappedPattern.hpp
-  - daily/string/DictionarySegmentation.hpp
-  - daily/string/WordPrefixesAndCopyEdits.hpp
-  - daily/string/DictionarySpellingOperations.hpp
-  - daily/string/WordProgramEditPlans.hpp
-  - daily/string/weighted_aho_corasick.hpp
-  - tests/daily_minimum_pattern_window.cpp
-  - tests/fixed_string_operations_06.cpp
-  - tests/fixed_string_operations_10.cpp
+  - tests/daily_text_selection.cpp
   - tests/sequence_text2_38.cpp
+  - tests/sequence_text2_25_samples.cpp
+  - tests/fixed_string_operations_06.cpp
+  - tests/sequence_text2_16.cpp
+  - tests/sequence_text2_19_samples.cpp
+  - tests/sequence_text2_20.cpp
+  - tests/sequence_text2_25.cpp
   - tests/daily_string_matching.cpp
   - tests/sequence_text2_38_samples.cpp
-  - tests/sequence_text2_25.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
-  - tests/weighted_aho_corasick.cpp
-  - tests/daily_text_selection.cpp
-  - tests/sequence_text2_20.cpp
-  - tests/sequence_text2_19_samples.cpp
-  - tests/sequence_text2_25_samples.cpp
+  - tests/daily_minimum_pattern_window.cpp
   - tests/sequence_text2_20_samples.cpp
+  - tests/fixed_string_operations_10.cpp
+  - tests/weighted_aho_corasick.cpp
   - tests/daily_text_grammar_and_packing.cpp
-  - tests/sequence_text2_16.cpp
   - tests/sequence_text2_19.cpp
+  - daily/string/MinimumPatternWindow.hpp
+  - daily/string/WordProgramEditPlans.hpp
+  - daily/string/weighted_aho_corasick.hpp
+  - daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
+  - daily/string/BoundariesAndLetterWindows.hpp
+  - daily/string/WeightedPatternPacking.hpp
+  - daily/string/DictionarySpellingOperations.hpp
+  - daily/string/WordPrefixesAndCopyEdits.hpp
+  - daily/string/WordFragmentsAndFilters.hpp
+  - daily/string/DictionarySegmentation.hpp
+  - daily/string/GappedPattern.hpp
+  - daily/string/PlacedPatternsAndDyckChoices.hpp
+  - daily/string/DynamicDictionaryOccurrences.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

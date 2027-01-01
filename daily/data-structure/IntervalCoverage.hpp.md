@@ -109,9 +109,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/IntervalCoverage.hpp
   requiredBy:
-  - daily/algorithm/SingletonBearingWindowCounts.hpp
   - tests/sequence_transforms/range2_54.cpp
   - tests/daily_coverage_and_multisets.cpp
+  - daily/algorithm/SingletonBearingWindowCounts.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

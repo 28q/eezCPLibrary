@@ -186,8 +186,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DynamicSequenceFold.hpp
   requiredBy:
-  - tests/daily_pancake_prefix_rearrangement.cpp
   - tests/dynamic_sequence_fold.cpp
+  - tests/daily_pancake_prefix_rearrangement.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

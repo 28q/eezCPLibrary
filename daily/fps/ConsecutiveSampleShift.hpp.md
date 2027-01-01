@@ -109,14 +109,14 @@ data:
   isVerificationFile: false
   path: daily/fps/ConsecutiveSampleShift.hpp
   requiredBy:
-  - fast/math/HarmonicNumber.hpp
-  - daily/fps/PolynomialMatrixProduct.hpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/math/PrimeFactorialIndex.hpp
-  - tests/daily_fps_steps.cpp
-  - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_exact_structure.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
   - tests/harmonic_number.cpp
+  - tests/daily_fps_steps.cpp
+  - daily/math/PrimeFactorialIndex.hpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
+  - fast/math/HarmonicNumber.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

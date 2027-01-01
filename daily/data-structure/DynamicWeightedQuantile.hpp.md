@@ -176,9 +176,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DynamicWeightedQuantile.hpp
   requiredBy:
-  - daily/algorithm/DisjointConstantWindowRepairs.hpp
   - tests/daily_dynamic_weighted_quantile.cpp
   - tests/sequence_transforms/range2_57.cpp
+  - daily/algorithm/DisjointConstantWindowRepairs.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

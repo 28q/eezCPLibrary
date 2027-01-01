@@ -101,8 +101,8 @@ data:
   isVerificationFile: false
   path: daily/string/PalindromeAdjacentSwaps.hpp
   requiredBy:
-  - tests/daily_palindrome_adjacent_swaps.cpp
   - tests/daily_palindrome_swap_composition.cpp
+  - tests/daily_palindrome_adjacent_swaps.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

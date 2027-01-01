@@ -184,8 +184,8 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
   - verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
+  - verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
 documentation_of: daily/convolution/DivisorConvolution.hpp
 layout: document
 title: "\u7D04\u6570\u5909\u63DB\u30FBGCD / LCM \u7573\u307F\u8FBC\u307F"

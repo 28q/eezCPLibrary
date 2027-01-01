@@ -208,8 +208,8 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp
   - verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp
+  - verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp
 documentation_of: fast/tree/PathActionForest.hpp
 layout: document
 title: "\u52D5\u7684\u68EE\u306E\u30D1\u30B9\u3078\u306E\u4F4D\u7F6E\u4F9D\u5B58\u4F5C\

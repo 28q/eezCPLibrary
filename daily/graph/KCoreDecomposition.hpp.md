@@ -69,10 +69,10 @@ data:
   isVerificationFile: false
   path: daily/graph/KCoreDecomposition.hpp
   requiredBy:
-  - fast/graph/EdgeTrussness.hpp
-  - benchmarks/edge_trussness.cpp
-  - tests/edge_trussness.cpp
   - tests/daily_structured_graph.cpp
+  - tests/edge_trussness.cpp
+  - benchmarks/edge_trussness.cpp
+  - fast/graph/EdgeTrussness.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -92,15 +92,15 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteColoring.hpp
   requiredBy:
-  - daily/graph/GraphAlgorithms.hpp
-  - tests/graph_template.cpp
   - tests/standard_trees_undirected.cpp
+  - tests/graph_template.cpp
+  - daily/graph/GraphAlgorithms.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
-  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
 documentation_of: daily/graph/BipartiteColoring.hpp
 layout: document
 title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u4E8C\u90E8\u5F69\u8272\u30FB\u5947\u9589\

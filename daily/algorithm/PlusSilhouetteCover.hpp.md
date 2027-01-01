@@ -52,8 +52,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PlusSilhouetteCover.hpp
   requiredBy:
-  - tests/sequence_grid2_22_samples.cpp
   - tests/sequence_grid2_22.cpp
+  - tests/sequence_grid2_22_samples.cpp
   timestamp: '2026-12-27 17:10:05+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

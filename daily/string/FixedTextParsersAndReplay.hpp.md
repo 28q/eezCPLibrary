@@ -269,8 +269,8 @@ data:
   isVerificationFile: false
   path: daily/string/FixedTextParsersAndReplay.hpp
   requiredBy:
-  - tests/sequence_text2_50.cpp
   - tests/sequence_text2_50_samples.cpp
+  - tests/sequence_text2_50.cpp
   timestamp: '2026-12-27 18:55:30+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

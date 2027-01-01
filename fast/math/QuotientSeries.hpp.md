@@ -460,8 +460,8 @@ data:
   isVerificationFile: false
   path: fast/math/QuotientSeries.hpp
   requiredBy:
-  - fast/math/QuotientSeriesAvx2.hpp
   - tests/quotient_series.cpp
+  - fast/math/QuotientSeriesAvx2.hpp
   timestamp: '2026-12-30 19:08:13+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -502,7 +502,7 @@ int main() {
 
 ## 実装の選択
 
-- `eez::fast::QuotientSeries<T> q(N)` は [双曲線法](quotient_algebra.md) を使う。小さな $N$ や一般の環向け。
+- `eez::fast::QuotientSeries<T> q(N)` は [双曲線法](https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html) を使う。小さな $N$ や一般の環向け。
 - `eez::fast::QuotientSeries998 q(N)` は法 998244353 の対数 NTT 版。係数は `eez::daily::ntt998::mint`。
 - `fast/math/QuotientSeriesAvx2.hpp` を include すると `eez::fast::QuotientSeriesAvx2 q(N)` を使える。係数は `eez::ntt998::mint`。GCC で `-O3 -mavx2 -mbmi -mbmi2 -mpopcnt -mlzcnt` を指定し、対応 CPU で実行する。
 - `QuotientSeries<T, Conv> q(N, conv, limit)` では通常の多項式の線形畳み込みを指定できる。定数オブジェクトとして呼べる `conv(a,b)` は積順を保ち、長さ $|a|+|b|-1$ の vector を返すこと。`limit` は畳み込みの出力長の上限（64 以上、既定 $2^{23}$）。小さくすると丸め誤差の補正が増える。

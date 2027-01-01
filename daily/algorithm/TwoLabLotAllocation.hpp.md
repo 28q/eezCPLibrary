@@ -75,8 +75,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/TwoLabLotAllocation.hpp
   requiredBy:
-  - tests/multiset_expansion_30_samples.cpp
   - tests/multiset_expansion_30.cpp
+  - tests/multiset_expansion_30_samples.cpp
   timestamp: '2026-12-28 17:11:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

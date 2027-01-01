@@ -59,8 +59,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/TwoColorKnightHole.hpp
   requiredBy:
-  - tests/sequence_grid2_40.cpp
   - tests/sequence_grid2_40_samples.cpp
+  - tests/sequence_grid2_40.cpp
   timestamp: '2026-12-28 17:13:56+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

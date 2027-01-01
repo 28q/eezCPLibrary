@@ -185,14 +185,14 @@ data:
   isVerificationFile: false
   path: fast/fps/CompositionPlan.hpp
   requiredBy:
-  - fast/fps/MultivariateComposition.hpp
   - tests/composition_plan.cpp
   - tests/multivariate_composition.cpp
+  - fast/fps/MultivariateComposition.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
   - verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp
+  - verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
 documentation_of: fast/fps/CompositionPlan.hpp
 layout: document
 title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u51AA\u5C04\u5F71\

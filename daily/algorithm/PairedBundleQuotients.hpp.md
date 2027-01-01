@@ -55,8 +55,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PairedBundleQuotients.hpp
   requiredBy:
-  - tests/multiset_expansion_24_samples.cpp
   - tests/multiset_expansion_24.cpp
+  - tests/multiset_expansion_24_samples.cpp
   timestamp: '2026-12-27 18:11:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

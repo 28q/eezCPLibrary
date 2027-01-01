@@ -172,10 +172,10 @@ data:
   isVerificationFile: false
   path: daily/graph/DAGMaximumWeightAntichain.hpp
   requiredBy:
-  - daily/string/WordCatalogAndIntervals.hpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
   - tests/sequence_text2_12_samples.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
   - tests/sequence_text2_12.cpp
+  - daily/string/WordCatalogAndIntervals.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

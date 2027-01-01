@@ -57,8 +57,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/FrequencySortedBoardSteps.hpp
   requiredBy:
-  - tests/sequence_grid2_04.cpp
   - tests/sequence_grid2_04_samples.cpp
+  - tests/sequence_grid2_04.cpp
   timestamp: '2026-12-27 02:30:04+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -79,8 +79,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MostIncreasingTourStops.hpp
   requiredBy:
-  - tests/sequence_transport/official2_25.cpp
   - tests/sequence_transport/batch2_25.cpp
+  - tests/sequence_transport/official2_25.cpp
   timestamp: '2026-12-27 18:00:57+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -122,8 +122,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/InterchangeElevatorTravelTime.hpp
   requiredBy:
-  - tests/sequence_transport/batch2_39.cpp
   - tests/sequence_transport/official2_39.cpp
+  - tests/sequence_transport/batch2_39.cpp
   timestamp: '2026-12-28 17:18:14+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

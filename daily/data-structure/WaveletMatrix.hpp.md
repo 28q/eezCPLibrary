@@ -161,22 +161,22 @@ data:
   isVerificationFile: false
   path: daily/data-structure/WaveletMatrix.hpp
   requiredBy:
-  - daily/algorithm/IntervalMajorityActivationTimes.hpp
-  - daily/algorithm/PermutationOrderQueries.hpp
-  - daily/algorithm/PermutationLocalOperationPlans.hpp
-  - daily/geometry/PolarSectorIndex.hpp
-  - daily/string/SubstringDocumentFrequency.hpp
-  - tests/daily_polar_sector_index.cpp
-  - tests/sequence_perm2_03_samples.cpp
-  - tests/sequence_perm2_03.cpp
+  - tests/daily_substring_document_frequency.cpp
   - tests/daily_range_queries_and_sets.cpp
   - tests/sequence_transforms/range2_31.cpp
-  - tests/daily_substring_document_frequency.cpp
+  - tests/sequence_perm2_03_samples.cpp
+  - tests/sequence_perm2_03.cpp
+  - tests/daily_polar_sector_index.cpp
+  - daily/geometry/PolarSectorIndex.hpp
+  - daily/algorithm/PermutationLocalOperationPlans.hpp
+  - daily/algorithm/PermutationOrderQueries.hpp
+  - daily/algorithm/IntervalMajorityActivationTimes.hpp
+  - daily/string/SubstringDocumentFrequency.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-static-range-frequency.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp
 documentation_of: daily/data-structure/WaveletMatrix.hpp
 layout: document
 title: "\u9759\u7684 Wavelet Matrix\uFF08\u533A\u9593\u9806\u4F4D\u30FB\u5EA6\u6570\

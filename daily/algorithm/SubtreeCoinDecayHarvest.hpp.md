@@ -70,8 +70,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/SubtreeCoinDecayHarvest.hpp
   requiredBy:
-  - tests/sequence_transport/official2_18.cpp
   - tests/sequence_transport/batch2_18.cpp
+  - tests/sequence_transport/official2_18.cpp
   timestamp: '2026-12-27 03:32:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

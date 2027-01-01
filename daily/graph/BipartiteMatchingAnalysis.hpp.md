@@ -153,9 +153,9 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteMatchingAnalysis.hpp
   requiredBy:
-  - daily/graph/BipartiteEdgeColoring.hpp
-  - tests/bipartite_edge_coloring.cpp
   - tests/bipartite_matching_analysis.cpp
+  - tests/bipartite_edge_coloring.cpp
+  - daily/graph/BipartiteEdgeColoring.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

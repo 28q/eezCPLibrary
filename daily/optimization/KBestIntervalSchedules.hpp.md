@@ -89,10 +89,10 @@ data:
   isVerificationFile: false
   path: daily/optimization/KBestIntervalSchedules.hpp
   requiredBy:
-  - fast/optimization/RankedIntervalScheduleIndex.hpp
-  - benchmarks/ranked_interval_schedule_index.cpp
-  - tests/fast_ranked_interval_schedule_index.cpp
   - tests/daily_ranked_schedules_and_matroids.cpp
+  - tests/fast_ranked_interval_schedule_index.cpp
+  - benchmarks/ranked_interval_schedule_index.cpp
+  - fast/optimization/RankedIntervalScheduleIndex.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

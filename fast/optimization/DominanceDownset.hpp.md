@@ -273,8 +273,8 @@ data:
   isVerificationFile: false
   path: fast/optimization/DominanceDownset.hpp
   requiredBy:
-  - benchmarks/dominance_downset.cpp
   - tests/dominance_downset.cpp
+  - benchmarks/dominance_downset.cpp
   timestamp: '2026-12-22 14:47:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

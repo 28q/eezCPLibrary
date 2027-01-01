@@ -204,8 +204,8 @@ data:
   isVerificationFile: false
   path: fast/string/OfflineDistinctSubstringRanges.hpp
   requiredBy:
-  - benchmarks/offline_distinct_substring_ranges.cpp
   - tests/offline_distinct_substring_ranges.cpp
+  - benchmarks/offline_distinct_substring_ranges.cpp
   timestamp: '2026-12-22 13:29:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

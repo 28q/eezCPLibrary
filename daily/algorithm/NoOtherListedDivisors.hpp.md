@@ -39,8 +39,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/NoOtherListedDivisors.hpp
   requiredBy:
-  - tests/multiset_expansion_13.cpp
   - tests/multiset_expansion_13_samples.cpp
+  - tests/multiset_expansion_13.cpp
   timestamp: '2026-12-27 17:15:56+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

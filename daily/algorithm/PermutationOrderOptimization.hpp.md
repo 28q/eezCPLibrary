@@ -101,8 +101,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationOrderOptimization.hpp
   requiredBy:
-  - tests/sequence_perm2_01_samples.cpp
   - tests/sequence_perm2_01.cpp
+  - tests/sequence_perm2_01_samples.cpp
   timestamp: '2026-12-27 02:17:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

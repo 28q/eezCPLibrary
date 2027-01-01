@@ -124,11 +124,11 @@ data:
   isVerificationFile: false
   path: daily/algorithm/SubarrayExtremaProfile.hpp
   requiredBy:
-  - daily/algorithm/HistogramAnchorRectangles.hpp
-  - daily/algorithm/MaximumSignedSubarrayMinProduct.hpp
+  - tests/daily_subarray_extrema_profile.cpp
   - tests/sequence_transforms/range2_44.cpp
   - tests/sequence_transforms/range2_52.cpp
-  - tests/daily_subarray_extrema_profile.cpp
+  - daily/algorithm/MaximumSignedSubarrayMinProduct.hpp
+  - daily/algorithm/HistogramAnchorRectangles.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

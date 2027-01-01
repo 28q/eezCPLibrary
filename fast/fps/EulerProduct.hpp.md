@@ -158,8 +158,8 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-other/yosupo-partition-function.test.cpp
   - verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
+  - verify/verify-yosupo-other/yosupo-partition-function.test.cpp
 documentation_of: fast/fps/EulerProduct.hpp
 layout: document
 title: "\u6709\u9650 Euler \u7A4D\u306E\u4FC2\u6570\u30FB\u6307\u6570\u611F\u5EA6\u30FB\

@@ -101,9 +101,9 @@ data:
   isVerificationFile: false
   path: daily/math/LinearDiophantineBox.hpp
   requiredBy:
-  - daily/algorithm/ThreeNoteExactCount.hpp
   - tests/multiset_expansion_06.cpp
   - tests/daily_series_and_factorization.cpp
+  - daily/algorithm/ThreeNoteExactCount.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -102,8 +102,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/CommonDivisorTreeTrip.hpp
   requiredBy:
-  - tests/sequence_transport/official2_41.cpp
   - tests/sequence_transport/batch2_41.cpp
+  - tests/sequence_transport/official2_41.cpp
   timestamp: '2026-12-28 17:56:05+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

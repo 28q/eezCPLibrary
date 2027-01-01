@@ -72,8 +72,8 @@ data:
   isVerificationFile: false
   path: tests/bounded_monotone_sparse_curvature_fixtures.hpp
   requiredBy:
-  - benchmarks/bounded_monotone_sparse_curvature.cpp
   - tests/bounded_monotone_sparse_curvature.cpp
+  - benchmarks/bounded_monotone_sparse_curvature.cpp
   timestamp: '2026-12-23 04:47:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

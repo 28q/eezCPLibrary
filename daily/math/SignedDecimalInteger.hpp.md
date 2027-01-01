@@ -199,24 +199,24 @@ data:
   isVerificationFile: false
   path: daily/math/SignedDecimalInteger.hpp
   requiredBy:
+  - tests/multiset_expansion_16_samples.cpp
+  - tests/sequence_text2_04.cpp
+  - tests/sequence_text2_10.cpp
+  - tests/multiset_expansion_11.cpp
+  - tests/fixed_string_operations_07.cpp
+  - tests/sequence_text2_13.cpp
+  - tests/multiset_expansion_16.cpp
+  - tests/multiset_expansion_11_samples.cpp
+  - tests/sequence_text2_10_samples.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
   - daily/algorithm/detail/BagProbabilityRounding.hpp
-  - daily/algorithm/RepeatedPrizeMaximum.hpp
   - daily/algorithm/IndependentDrawInversions.hpp
   - daily/algorithm/UniformDiceSumDistribution.hpp
-  - daily/string/WordTrainAndFrontier.hpp
-  - daily/string/DecimalAndBinaryWordChanges.hpp
-  - daily/string/DivisibilityAndPeriodEdits.hpp
+  - daily/algorithm/RepeatedPrizeMaximum.hpp
   - daily/string/DecimalWordAssembly.hpp
-  - tests/sequence_text2_13.cpp
-  - tests/multiset_expansion_11.cpp
-  - tests/sequence_text2_04.cpp
-  - tests/multiset_expansion_16.cpp
-  - tests/daily_integer_and_sparse_tools.cpp
-  - tests/fixed_string_operations_07.cpp
-  - tests/multiset_expansion_16_samples.cpp
-  - tests/sequence_text2_10_samples.cpp
-  - tests/sequence_text2_10.cpp
-  - tests/multiset_expansion_11_samples.cpp
+  - daily/string/DecimalAndBinaryWordChanges.hpp
+  - daily/string/WordTrainAndFrontier.hpp
+  - daily/string/DivisibilityAndPeriodEdits.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
