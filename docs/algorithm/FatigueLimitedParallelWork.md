@@ -3,7 +3,7 @@ title: 担当 i に k 項を割り振る費用 t[i]k(k+1)/2 の最大値最小�
 documentation_of: ../../daily/algorithm/FatigueLimitedParallelWork.hpp
 ---
 
-整数 H と係数 t[i] が与えられる。非負整数 k[i] に対し Σk[i]=H、費用 t[i]k[i](k[i]+1)/2 の最大値を最小化する。
+整数 H と係数 t[i] が与えられる。非負整数 k[i] に対し Σk[i]=H、費用 $t_i k_i(k_i+1)/2$ の最大値を最小化する。
 
 ## API
 

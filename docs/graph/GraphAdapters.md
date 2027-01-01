@@ -37,8 +37,8 @@ Bellman–Ford の `parent_edge` と `edge_path` は元の論理辺 ID に戻し
 Bellman–Ford は O(NM)、Floyd–Warshall は O(N^3) 時間・O(N^2+M) 追加領域。
 最短路計算中の符号付き 64 ビット加算が範囲外になる場合は例外になる。
 負閉路の判定・復元・フロー計算の条件と計算量は
-[BellmanFord](BellmanFord.md)、[FloydWarshall](FloydWarshall.md)、
-[MaxFlow](MaxFlow.md)、[MinCostFlow](MinCostFlow.md) を参照。
+[BellmanFord](https://28q.github.io/eezCPLibrary/daily/graph/BellmanFord.hpp.html)、[FloydWarshall](https://28q.github.io/eezCPLibrary/daily/graph/FloydWarshall.hpp.html)、
+[MaxFlow](https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html)、[MinCostFlow](https://28q.github.io/eezCPLibrary/daily/graph/MinCostFlow.hpp.html) を参照。
 `MinCostFlow` は負辺に対応するが、初期残余グラフの負閉路には対応しない。
 
 ## 使用例
