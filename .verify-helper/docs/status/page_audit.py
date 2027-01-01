@@ -128,6 +128,7 @@ def rendered(repo, preview, site):
         raise ValueError(f"{len(missing)} generated pages were not rendered: {sorted(missing)[:20]}")
     targets = {}
     references = []
+    example_errors = []
     examples = 0
     covered = 0
     for page in htmls:
@@ -147,8 +148,8 @@ def rendered(repo, preview, site):
                 'contains(concat(" ",normalize-space(@class)," ")," language-c++ ") or '
                 'contains(concat(" ",normalize-space(@class)," ")," language-cxx ")]//code')]
             if actual != [s.rstrip("\n") for s in expected_examples]:
-                raise ValueError(f"{authored}: rendered C++ example differs "
-                                 f"({len(expected_examples)} authored, {len(actual)} rendered)")
+                example_errors.append(f"{authored}: rendered C++ example differs "
+                                      f"({len(expected_examples)} authored, {len(actual)} rendered)")
             examples += len(actual)
     errors = Counter()
     for source, href, dest, fragment in references:
@@ -159,11 +160,14 @@ def rendered(repo, preview, site):
             errors[(source, href, "missing anchor")] += 1
     print(f"Rendered audit: {len(htmls)} HTML pages, {len(references)} internal references; "
           f"{covered}/{len(docs)} authored guides, {examples} unchanged C++ examples; "
-          f"{len(errors)} broken references", flush=True)
-    if errors:
-        for (source, href, cause), count in errors.most_common(100):
-            print(f"{cause}: {source} -> {href} ({count})", flush=True)
-        raise ValueError(f"{len(errors)} broken rendered links/anchors")
+          f"{len(errors)} broken references, {len(example_errors)} example mismatches", flush=True)
+    for (source, href, cause), count in errors.most_common(100):
+        print(f"{cause}: {source} -> {href} ({count})", flush=True)
+    for error in example_errors[:100]:
+        print(error, flush=True)
+    if errors or example_errors:
+        raise ValueError(f"{len(errors)} broken rendered links/anchors, "
+                         f"{len(example_errors)} rendered example mismatches")
 
 
 def self_test():

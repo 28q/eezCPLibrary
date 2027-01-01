@@ -31,6 +31,9 @@ jobs:
             rsync -a --delete ".verify-helper/docs/static/_data/$group/" "preview/_data/$group/"
           done
           cp -a .verify-helper/docs/static/. preview/
+          # The helper copies repository README pages as well as library guides.
+          mkdir -p preview/verification
+          cp verification/README.md preview/verification/README.md
       - name: Check and build evidence-aware preview badges
         run: |
           python3 .verify-helper/docs/status/test_status.py
