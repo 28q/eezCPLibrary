@@ -37,8 +37,8 @@ def source_examples(text):
         if line.lstrip().startswith("|"):
             # It is Markdown's table parser that sees these, before MathJax.
             clean = re.sub(r"(`+).*?\1", "", line)
-            for expr in re.finditer(r"(?<!\\)\$(.+?)(?<!\\)\$|\\\((.+?)\\\)", clean):
-                if re.search(r"(?<!\\)\|", expr[1] or expr[2]):
+            for expr in re.finditer(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$|(?<![\\$])\$(?!\$)(.+?)(?<![\\$])\$(?!\$)|\\\((.+?)\\\)", clean):
+                if re.search(r"(?<!\\)\|", next(group for group in expr.groups() if group is not None)):
                     raise ValueError("unescaped vertical bar inside table math; use TeX \\lvert / \\rvert or \\mid")
     if active is not None:
         raise ValueError("unclosed Markdown code fence")
@@ -106,6 +106,13 @@ def self_test():
             raise AssertionError("unsafe Liquid/table accepted")
     assert source_examples('{% raw %}\n~~~cpp\na{{1}};\n~~~\n{% endraw %}\n') == ['a{{1}};\n']
     assert not source_examples('| $\\lvert A\\rvert$ | `x | y` |\n')
+    assert not source_examples('| $$a$$ | $$b$$ |\n')
+    try:
+        source_examples('| $$a|b$$ | foo |\n')
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('unescaped double-dollar table math accepted')
 
 
 if __name__ == "__main__":

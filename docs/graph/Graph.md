@@ -89,5 +89,5 @@ int main() {
 }
 ```
 
-探索は [GraphAlgorithms](GraphAlgorithms.md)、負辺・全点対最短路・フローへの接続は
-[GraphAdapters](GraphAdapters.md) を使う。
+探索は [GraphAlgorithms](https://28q.github.io/eezCPLibrary/daily/graph/GraphAlgorithms.hpp.html)、負辺・全点対最短路・フローへの接続は
+[GraphAdapters](https://28q.github.io/eezCPLibrary/daily/graph/GraphAdapters.hpp.html) を使う。

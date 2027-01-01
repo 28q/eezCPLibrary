@@ -174,6 +174,9 @@ def run_helper(local_path, arguments, prior):
         blobs = index_blobs()
         snapshot = make_snapshot(graph_from_stats(kwargs["source_code_stats"]), blobs, observed, prior)
         out = kwargs["site_render_config"].destination_dir
+        from page_audit import audit_generated_markdown
+        audit_generated_markdown((path.relative_to(out).as_posix(), content)
+                                 for path, content in pages.items() if path.suffix == ".md")
         pages[out / LEDGER] = dump(snapshot)
         pages[out / STATUS] = dump(display(snapshot, local_evidence(local_path), blobs, observed))
         # Keep exact evidence out of the checkout (upstream switches to

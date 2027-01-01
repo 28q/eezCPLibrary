@@ -4,7 +4,7 @@ documentation_of: ../../fast/tree/IncrementalNearestTreeVertex.hpp
 ---
 
 辺重みなしの無向森で頂点に色を付けながら、指定頂点から最も近い色付き頂点と距離を求める。
-同距離なら頂点番号が小さい方を返す。色の解除も必要なら [NearestActiveTreeVertex](NearestActiveTreeVertex.md) を使う。
+同距離なら頂点番号が小さい方を返す。色の解除も必要なら [NearestActiveTreeVertex](https://28q.github.io/eezCPLibrary/daily/tree/NearestActiveTreeVertex.hpp.html) を使う。
 
 ## 使い方
 
@@ -13,7 +13,7 @@ documentation_of: ../../fast/tree/IncrementalNearestTreeVertex.hpp
 #include <cassert>
 
 int main() {
-    std::vector<std::pair<int,int>> edges{{0,1},{1,2},{1,3}};
+    std::vector<std::pair<int,int>> edges{ {0,1}, {1,2}, {1,3} };
     eez::fast::IncrementalNearestTreeVertex t(5,edges);
     t.activate(2);
     t.activate(0);
@@ -41,7 +41,7 @@ int main() {
 
 ## 仕組み
 
-[線形時間の頂点分解](LinearVertexDecomposition.md) を使う。各中心 $c$ には分解木の部分木に含まれる
+[線形時間の頂点分解](https://28q.github.io/eezCPLibrary/fast/tree/LinearVertexDecomposition.hpp.html) を使う。各中心 $c$ には分解木の部分木に含まれる
 有効頂点 $w$ のうち、$(d(c,w),w)$ が辞書順最小のものを記録する。
 有効化では自分から分解木の根までこの最小値を更新する。
 照会では同じく祖先をたどり、$(d(v,c)+d(c,w),w)$ の辞書順最小を取る。

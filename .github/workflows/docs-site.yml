@@ -127,10 +127,16 @@ jobs:
           Path("docs-preview-titles.json").write_text(json.dumps(titles), encoding="utf-8")
           print(f"Preview overlaid {len(overlay)} authored Markdown pages and {updated_titles} dashboard titles")
           PY
+      - name: Audit every authored and generated Markdown page before rendering
+        run: '"$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/status/page_audit.py --generated preview'
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./preview
           destination: ./_site
+      - name: Audit every rendered page, internal link, anchor, and C++ example
+        run: |
+          "$RUNNER_TEMP/eez-badge-test/bin/pip" install "lxml>=5,<7"
+          "$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/status/page_audit.py --generated preview --rendered _site
       - name: Check DS Builder and compile its generated C++ classes
         run: |
           test -f _site/ds/index.html

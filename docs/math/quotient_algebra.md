@@ -20,7 +20,7 @@ documentation_of: ../../fast/math/QuotientAlgebra.hpp
 - 1 ≤ N < 2^42。入力の順序は商の昇順です。
 - 非可換でも積順を保ちます。除算・逆元には先頭係数の両側逆元が必要です。
 
-対数 NTT による積・左右の除算・逆元と、冪・対数・指数・合成は [商集合上のディリクレ級数](quotient_series.md) を参照。入力表の形式は共通です。
+対数 NTT による積・左右の除算・逆元と、冪・対数・指数・合成は [商集合上のディリクレ級数](https://28q.github.io/eezCPLibrary/fast/math/QuotientSeries.hpp.html) を参照。入力表の形式は共通です。
 
 ## API
 
