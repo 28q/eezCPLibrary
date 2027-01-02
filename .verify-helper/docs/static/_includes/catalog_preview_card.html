@@ -1,0 +1,3 @@
+{%- assign key = site.data.verify_status[item.path] -%}
+{%- assign status = site.data.verification_labels[key] | default: site.data.verification_labels.unverified -%}
+<a class="library-card" href="{{ item.path | absolute_url | escape }}" data-library-card data-kind="{{ include.kind }}" data-path="{{ item.path | escape }}" data-status="{{ status.key }}"><span class="library-card-icon library-card-icon-{{ status.key }}" aria-hidden="true">{{ status.mark }}</span><span class="library-card-copy"><span class="library-card-title">{{ item.title | escape }}</span><span class="library-card-path">{{ item.path | escape }}</span></span></a>

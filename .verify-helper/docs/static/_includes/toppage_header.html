@@ -23,6 +23,8 @@
         type="search"
         autocomplete="off"
         placeholder="ライブラリ名・問題の条件・略称で検索…"
+        data-catalog-url="{{ '/assets/catalog-index.json' | relative_url }}"
+        data-guides-url="{{ '/assets/catalog-guides.json' | relative_url }}"
         data-index-url="{{ '/assets/search-index.json' | relative_url }}"
         aria-label="ライブラリ・問題・検証コードを検索"
       >
@@ -57,7 +59,7 @@
     </div>
 
     <p class="dashboard-result-summary" aria-live="polite">
-      <strong id="result-count">0</strong>
+      <strong id="result-count">…</strong>
       <span id="result-label">件</span>
       <span class="dashboard-result-hint">が一致</span>
     </p>
