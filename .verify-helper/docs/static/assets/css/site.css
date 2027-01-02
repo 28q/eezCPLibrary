@@ -1324,3 +1324,9 @@ pre {
 .op-subsection > summary { font-size: .98rem; padding: .2rem .3rem; }
 .op-subsection ul { border-inline-start: 1px solid currentColor; margin-inline-start: .4rem; }
 .op-section summary small { font-weight: normal; margin-inline-start: .3rem; }
+
+/* The static first page remains usable while the independent catalog loads. */
+.catalog-tools { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.catalog-tools:has(> [hidden]):not(:has(> :is(p,button):not([hidden]))) { display: none; }
+.catalog-tools [hidden] { display: none; }
+.catalog-notice { margin: 0; }

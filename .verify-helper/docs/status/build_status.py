@@ -178,7 +178,11 @@ def run_helper(local_path, arguments, prior):
         audit_generated_markdown((path.relative_to(out).as_posix(), content)
                                  for path, content in pages.items() if path.suffix == ".md")
         pages[out / LEDGER] = dump(snapshot)
-        pages[out / STATUS] = dump(display(snapshot, local_evidence(local_path), blobs, observed))
+        statuses = display(snapshot, local_evidence(local_path), blobs, observed)
+        pages[out / STATUS] = dump(statuses)
+        from catalog_index import make as make_catalog
+        catalog = make_catalog(pages[out / "index.md"], Path(".verify-helper/docs/static/_data"), statuses)
+        pages.update({out / name: raw for name, raw in catalog.items()})
         # Keep exact evidence out of the checkout (upstream switches to
         # gh-pages when it publishes). A superseded run is still observable.
         evidence = os.environ.get("EEZ_VERIFY_EVIDENCE_DIR")

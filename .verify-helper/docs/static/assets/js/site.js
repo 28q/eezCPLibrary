@@ -476,37 +476,43 @@
     return byPath;
   }
 
-  function makeSearchRecord(card, index, operations) {
-    const named = operations instanceof Map ? operations.get(card.dataset.path) || [] : [];
+  // Never build normalized search strings (or DOM cards) just to browse a list.
+  // A record starts with identity/facets only; the scorer's first use prepares
+  // its fields. Existing Node callers can still pass the old card-shaped fixture.
+  function makeBrowseRecord(card, index, operations) {
+    const named = operations?.get(card.dataset.path) || [];
+    return {card, path: card.dataset.path, index, operationRows: named,
+      operationFamily: named[0]?.family,
+      helper: card.dataset.kind === "library" && !named.length && card.dataset.tags == null};
+  }
+
+  function prepareSearchRecord(record) {
+    if (record.prepared) return record;
+    const {card, path, operationRows: named} = record;
+    const data = card.dataset;
     const guideKey = value => compact(operationText.canonical(value));
-    const opAliases = named.flatMap(op => [op.id, op.title, ...op.aliases]).map(guideKey).join(" ");
-    const path = card.dataset.path;
-    const fileTitle = card.dataset.searchId || path.split("/").pop();
+    const fileTitle = data.searchId || path.split("/").pop();
     const fileStem = fileTitle.replace(/\.(?:hpp|test\.cpp)$/iu, "");
-    const file = compact(fileStem);
-    const name = guideKey(card.dataset.title);
-    const exactName = exactTextKey(card.dataset.title), exactFile = exactTextKey(fileStem);
-    const namedTitles = new Set(named.flatMap(op => [exactTextKey(op.id), exactTextKey(op.title)]));
-    const exactOperationAliases = new Set(named.flatMap(op => op.aliases).map(exactTextKey));
-    const titleKey = name + " " + file;
-    const titleWords = normalize((card.dataset.title + " " + fileTitle)
-      .replace(/([a-z0-9])([A-Z])/gu, "$1 $2")
-      .replace(/([A-Z])([A-Z][a-z])/gu, "$1 $2")).split(/[^a-z0-9]+/u);
-    const tags = [guideKey(card.dataset.tags), opAliases].filter(Boolean).join(" ");
-    const statement = compact(card.querySelector(".guide-problem")?.textContent);
-    const fields = [path, card.dataset.tags, statement, card.dataset.guideProblem,
-      card.dataset.guideSummary, card.dataset.guideHow, card.dataset.guideCost,
-      card.dataset.guideGiven, card.dataset.guideFind, card.dataset.guideConstraints, ...named.flatMap(op => [op.problem, op.result])];
-    // Keep separate fields apart to avoid matches across field boundaries.
-    const guide = fields.filter(Boolean).map(guideKey).join(" ");
-    return {card, path, file, name, exactName, exactFile, titleKey, titleWords, namedTitles, exactOperationAliases, tags, statement, guide, index,
-      operationRows: named,
-      operationFamily: named[0]?.family, helper: card.dataset.kind === "library" && !named.length && !card.hasAttribute("data-tags")};
+    record.file = compact(fileStem);
+    record.name = guideKey(data.title);
+    record.exactName = exactTextKey(data.title);
+    record.exactFile = exactTextKey(fileStem);
+    record.namedTitles = new Set(named.flatMap(op => [exactTextKey(op.id), exactTextKey(op.title)]));
+    record.exactOperationAliases = new Set(named.flatMap(op => op.aliases).map(exactTextKey));
+    const opAliases = named.flatMap(op => [op.id, op.title, ...op.aliases]).map(guideKey).join(" ");
+    record.tags = [guideKey(data.tags), opAliases].filter(Boolean).join(" ");
+    record.statement = compact(card.statement ?? card.querySelector?.(".guide-problem")?.textContent);
+    record.prepared = true;
+    return record;
+  }
+
+  function makeSearchRecord(card, index, operations) {
+    return prepareSearchRecord(makeBrowseRecord(card, index, operations));
   }
 
   // A problem has its own searchable title and metadata, even when several
   // problems share one header. Keep these records off-DOM until displayed.
-  function makeProblemRecords(records, operations, baseUrl) {
+  function makeProblemRecords(records, operations, baseUrl, factory = makeSearchRecord) {
     const libraries = new Map(records.filter(r => r.card.dataset.kind === "library").map(r => [r.path, r]));
     const result = [];
     function add(entry, parents, named = []) {
@@ -519,12 +525,8 @@
         category: entry.source === "operation" ? catalogCategory(path, named[0].family)
           : parents[0].card.dataset.category
       };
-      const card = {
-        dataset,
-        hasAttribute: name => name === "data-tags",
-        querySelector: () => ({textContent: entry.problem || ""})
-      };
-      result.push({...makeSearchRecord(card, records.length + result.length, new Map([[path, named]])),
+      const card = {dataset, statement: entry.problem || ""};
+      result.push({...factory(card, records.length + result.length, new Map([[path, named]])),
         problemEntry: entry, parents});
     }
     for (const [path, rows] of operations) {
@@ -702,8 +704,6 @@
       if (card.dataset.kind !== "library") continue;
       const category = catalogCategory(card.dataset.path, operations.get(card.dataset.path)?.[0]?.family);
       card.dataset.category = category;
-      const badge = card.querySelector(".library-category");
-      if (badge) badge.textContent = catalogLabel(category);
       const parts = category.split("/");
       let nodes = tree;
       parts.forEach((id, index) => {
@@ -778,6 +778,39 @@
     return counts;
   }
 
+  function span(className, value) {
+    const node = document.createElement("span");
+    node.className = className;
+    node.textContent = value;
+    return node;
+  }
+
+  function createFileCard(record, labels, baseUrl) {
+    const d = record.card.dataset;
+    const label = labels[d.status] || labels.unverified;
+    const card = document.createElement("a");
+    card.className = "library-card";
+    card.href = new URL(record.path, baseUrl).href;
+    card.setAttribute("data-library-card", "");
+    Object.assign(card.dataset, {kind:d.kind, path:d.path, status:d.status, category:d.category});
+    const icon = span("library-card-icon library-card-icon-" + label.key, label.mark);
+    icon.setAttribute("aria-hidden", "true");
+    const copy = span("library-card-copy", "");
+    copy.append(span("library-card-title", d.title));
+    if (record.card.statement) copy.append(span("guide-problem", record.card.statement));
+    if (d.guideCost) copy.append(span("guide-cost", d.guideCost));
+    copy.append(span("library-card-path", d.path));
+    const meta = span("library-card-meta", "");
+    const badge = span("status-badge is-" + label.key, label.label);
+    badge.title = label.description;
+    meta.append(span("library-category", d.kind === "verification" ? "Test" : catalogLabel(d.category)), badge);
+    copy.append(meta);
+    const arrow = span("library-card-arrow", "›");
+    arrow.setAttribute("aria-hidden", "true");
+    card.append(icon, copy, arrow);
+    return card;
+  }
+
   function createProblemCard(record, state) {
     const {problemEntry: entry} = record;
     const card = document.createElement("a");
@@ -786,12 +819,6 @@
     card.setAttribute("data-library-card", "");
     Object.assign(card.dataset, record.card.dataset, {problemId: entry.id, problemSource: entry.source});
     // Use only source text, never HTML assembled from untrusted search terms.
-    const span = (className, value) => {
-      const node = document.createElement("span");
-      node.className = className;
-      node.textContent = value;
-      return node;
-    };
     const icon = span("library-card-icon", entry.source === "operation" ? "∴" : "LC");
     icon.setAttribute("aria-hidden", "true");
     const copy = span("library-card-copy", "");
@@ -820,12 +847,127 @@
     return card;
   }
 
-  function setupDashboard() {
-    const searchInput = document.getElementById("library-search");
-    const cards = Array.from(document.querySelectorAll("[data-library-card]"));
-    if (!searchInput || cards.length === 0) return;
+  const PAGE_SIZE = 48;
+  const sectionKinds = ["library", "problem", "verification"];
 
-    const operations = operationMap(JSON.parse(document.getElementById("sequence-operation-catalog")?.textContent || "[]"));
+  // On an unfiltered page, reserve half the preview for libraries, a third
+  // for problems and the rest for verification. Reuse spare slots whenever
+  // one section is smaller (a single selected kind receives all 48).
+  function initialPageSizes(counts) {
+    const sizes = {library:0, problem:0, verification:0};
+    const cycle = ["library", "problem", "library", "verification", "problem", "library"];
+    let left = Math.min(PAGE_SIZE, Object.values(counts).reduce((n,c) => n+c,0));
+    for (let i=0; left; i++) {
+      const kind = cycle[i % cycle.length];
+      if (sizes[kind] < counts[kind]) { sizes[kind]++; left--; }
+    }
+    return sizes;
+  }
+
+  function decodeCatalog(data) {
+    if (data?.v !== 1 || !/^[a-f0-9]{64}$/u.test(data.rev) || !data.labels?.unverified ||
+        !Array.isArray(data.cards) || !Array.isArray(data.operations)) throw Error("Invalid catalog");
+    const localPath = path => typeof path === "string" && !!path && !/[:?#\\]/u.test(path)
+      && path.split("/").every(part => part && part !== "." && part !== "..");
+    const cards = data.cards.map(([path,title,kind,status,category,tags,examples]) => {
+      if (!localPath(path) || typeof title !== "string" || !["library","verification"].includes(kind) || !Object.hasOwn(data.labels,status))
+        throw Error("Invalid catalog card");
+      const dataset = {path,title,kind,status,category};
+      if (tags != null) dataset.tags = tags;
+      if (examples != null) dataset.guideExamples = JSON.stringify(examples);
+      const preview = data.preview?.cards?.[path];
+      if (preview) dataset.guideCost = preview[1];
+      return {dataset, statement:preview?.[0] || "", hasPreview:!!preview};
+    });
+    const operations = operationMap(data.operations.map(([id,family,title,path,aliases,anchor]) => {
+      if (!localPath(path) || !Array.isArray(aliases)) throw Error("Invalid catalog operation");
+      const preview = data.preview?.operations?.[id];
+      return {id,family,title,path,aliases,anchor,problem:preview?.[0] || "",result:preview?.[1] || "",
+        hasPreview:!!preview};
+    }));
+    return {cards, operations, labels:data.labels, rev:data.rev};
+  }
+
+  function attachGuides(raw, catalog, records, problems) {
+    if (raw?.v !== 1 || raw.rev !== catalog.rev || !raw.cards || !raw.operations)
+      throw Error("Catalog revisions do not match");
+    // Validate before applying, so a failed/retried fetch never leaves a half-updated view.
+    for (const record of records) {
+      if (record.card.dataset.tags != null && raw.cards[record.path]?.length !== 8)
+        throw Error("Missing guide: " + record.path);
+    }
+    for (const group of catalog.operations.values())
+      for (const op of group) if (raw.operations[op.id]?.length !== 2) throw Error("Missing operation: " + op.id);
+    for (const record of records) {
+      const fields = raw.cards[record.path];
+      if (fields) {
+        const [statement,guideProblem,guideSummary,guideHow,guideCost,guideGiven,guideFind,guideConstraints] = fields;
+        record.card.statement = statement;
+        Object.assign(record.card.dataset,{guideProblem,guideSummary,guideHow,guideCost,guideGiven,guideFind,guideConstraints});
+      }
+    }
+    for (const group of catalog.operations.values())
+      for (const op of group) [op.problem,op.result] = raw.operations[op.id];
+    for (const record of problems) {
+      const entry = record.problemEntry;
+      if (entry.source !== "operation") continue;
+      [entry.problem,entry.result] = raw.operations[entry.id];
+      record.card.statement = entry.problem;
+      Object.assign(record.card.dataset,{guideProblem:entry.problem,guideSummary:entry.result});
+    }
+    for (const record of [...records,...problems]) {
+      record.prepared = false;
+      rankingCache.delete(record);
+    }
+  }
+
+  async function fetchData(url, retry = false) {
+    const response = await fetch(url, retry ? {cache:"reload"} : {});
+    if (!response.ok) throw Error("Catalog unavailable: " + response.status);
+    return response.json();
+  }
+
+  function setupDashboard() {
+    const input = document.getElementById("library-search");
+    if (!input) return;
+    const notice = document.getElementById("catalog-notice");
+    const retry = document.getElementById("catalog-retry");
+    const controls = [...document.querySelectorAll("[data-filter-group], [data-reset-filters], #filter-reset, [name=search-mode]")];
+    controls.forEach(control => {control.disabled = true;});
+    // The search field itself remains editable during the first request.
+    const pendingInput = {edited:false, composing:false};
+    const edit = () => {pendingInput.edited = true;};
+    const begin = () => {pendingInput.composing = true;};
+    const end = () => {pendingInput.composing = false;};
+    input.addEventListener("input", edit);
+    input.addEventListener("compositionstart", begin);
+    input.addEventListener("compositionend", end);
+    const initialQuery = new URL(location.href).searchParams.get("q");
+    if (initialQuery && !input.value) input.value = initialQuery;
+    async function start(force = false) {
+      retry.hidden = true;
+      notice.textContent = "一覧を読み込んでいます…";
+      try {
+        const catalog = decodeCatalog(await fetchData(input.dataset.catalogUrl, force));
+        initializeCatalog(input, catalog, pendingInput);
+      } catch (error) {
+        notice.textContent = "一覧を読み込めませんでした。先頭のリンクはそのまま使用できます。";
+        retry.hidden = false;
+        return;
+      }
+      controls.forEach(control => {control.disabled = false;});
+      input.removeEventListener("input", edit);
+      input.removeEventListener("compositionstart", begin);
+      input.removeEventListener("compositionend", end);
+      retry.onclick = null;
+      notice.hidden = true;
+    }
+    retry.onclick = () => start(true);
+    start();
+  }
+
+  function initializeCatalog(searchInput, catalog, pendingInput) {
+    const {cards, operations} = catalog;
     buildCategoryTree(document.getElementById("category-tree"), cards, operations);
     const filterToggle = document.getElementById("filter-toggle");
     if (filterToggle) {
@@ -858,28 +1000,23 @@
     const state = {kind: "all", status: "all", category: "all", topic: null, child: null,
       mode: modes.find(mode => mode.checked)?.value ?? "guide"};
     const guidePlaceholder = searchInput.placeholder;
-    const records = cards.map((card, i) => makeSearchRecord(card, i, operations));
-    const problemSection = document.getElementById("problem-results");
-    const problemGrid = document.getElementById("problem-grid");
-    const problemMore = document.getElementById("problem-more");
-    const problemPagination = document.getElementById("problem-pagination");
-    const problemPageCount = document.getElementById("problem-page-count");
-    const problemRecords = problemSection && problemGrid
-      ? makeProblemRecords(records, operations, new URL(problemSection.dataset.baseUrl, location.href)) : [];
+    const records = cards.map((card, i) => makeBrowseRecord(card, i, operations));
+    const baseUrl = new URL(document.getElementById("problem-results").dataset.baseUrl, location.href);
+    const problemRecords = makeProblemRecords(records, operations, baseUrl, makeBrowseRecord);
     const allRecords = [...records, ...problemRecords];
     const countsByCategory = categoryCounts(allRecords);
     const kindCounts = Array.from(document.querySelectorAll("[data-kind-count]"));
-    const problemPageSize = 48;
-    let matchingProblems = [];
-    let displayedProblems = 0;
-    const grids = new Map();
-    for (const record of records) {
-      const grid = record.card.parentElement;
-      if (!grids.has(grid)) grids.set(grid, []);
-      grids.get(grid).push(record);
-    }
-    let indexState = "idle";
+    const views = new Map(sectionKinds.map(kind => [kind, {
+      grid:document.getElementById(kind + "-grid"), more:document.getElementById(kind + "-more"),
+      pagination:document.getElementById(kind + "-pagination"), count:document.getElementById(kind + "-page-count"),
+      matches:[], shown:0
+    }]));
+    const showGuides = document.getElementById("catalog-show-guides");
+    let requestedGuides = false, guideState = "idle", indexState = "idle";
+    let composing = pendingInput.composing;
     let searchIndex = new Map();
+    showGuides.hidden = false;
+    showGuides.addEventListener("click", () => { requestedGuides = true; applyFilters(); });
 
     function makeTopicButton(label, value, handler) {
       const button = document.createElement("button");
@@ -890,10 +1027,10 @@
       return button;
     }
 
-    const availableTopics = topics
-      .filter(topic => allRecords.some(record => topicMatches(topic, record)))
-      .map(topic => ({...topic, children: topic.children.filter(child =>
-        allRecords.some(record => topicMatches(topic, record, child))) }));
+    // A broad topic is determined by path/family. Child membership can also
+    // depend on a statement: determine child availability after guide hydration.
+    const availableTopics = topics.filter(topic => allRecords.some(record => topicMatches(topic, record)))
+      .map(topic => ({...topic, children:[...topic.children]}));
     let renderedTopic;
     function syncTopics() {
       if (!topicGroups || !topicChildren) return;
@@ -954,20 +1091,26 @@
       });
     }
 
-    function renderMoreProblems(focus = false) {
-      if (!problemGrid) return;
-      const added = document.createDocumentFragment();
-      const last = Math.min(displayedProblems + problemPageSize, matchingProblems.length);
-      for (; displayedProblems < last; displayedProblems++)
-        added.append(createProblemCard(matchingProblems[displayedProblems], state));
-      const first = added.firstElementChild;
-      problemGrid.append(added);
-      if (problemPagination) problemPagination.hidden = displayedProblems === matchingProblems.length && displayedProblems <= problemPageSize;
-      if (problemMore) problemMore.hidden = displayedProblems === matchingProblems.length;
-      if (problemPageCount) problemPageCount.textContent = displayedProblems + " / " + matchingProblems.length + " 件";
-      if (focus && first) first.focus();
+    function renderPage(kind, focus = false, limit = PAGE_SIZE) {
+      const view = views.get(kind);
+      const fragment = document.createDocumentFragment();
+      const end = Math.min(view.shown + limit, view.matches.length);
+      for (; view.shown < end; ++view.shown) {
+        const record = view.matches[view.shown];
+        fragment.append(kind === "problem" ? createProblemCard(record, state)
+          : createFileCard(record, catalog.labels, baseUrl));
+      }
+      const first = fragment.firstElementChild;
+      view.grid.append(fragment);
+      view.pagination.hidden = view.shown === view.matches.length && !focus;
+      view.more.hidden = view.shown >= view.matches.length;
+      view.count.textContent = view.shown + " / " + view.matches.length + " 件";
+      if (focus && first) {
+        first.focus();
+        enrichVisible();
+      }
     }
-    if (problemMore) problemMore.addEventListener("click", () => renderMoreProblems(true));
+    for (const [kind, view] of views) view.more.addEventListener("click", () => renderPage(kind, true));
 
     // Typing a multi-character term should not synchronously scan and move
     // thousands of cards for every intermediate keystroke. Explicit actions
@@ -983,116 +1126,132 @@
       else pendingQueryTimer = setTimeout(applyFilters, 100);
     }
 
-    function applyFilters() {
-      cancelPendingQuery();
-      const query = parseQuery(searchInput.value);
-      // Problem records already carry their own complete local metadata. Do
-      // not load a large C++ full-text index for problem-only searches.
-      const needsIndex = state.kind !== "problem" && state.mode === "full" && query.terms.length > 0;
-      if (needsIndex && indexState === "idle") loadIndex();
-      const waiting = needsIndex && indexState === "loading";
-      const failed = needsIndex && indexState === "error";
-      if (indexStatus && indexRetry) {
-        indexStatus.parentElement.hidden = !(waiting || failed);
-        indexStatus.textContent = waiting ? "全文検索を準備中…" : failed
-          ? "全文検索を読み込めませんでした。問題・API の一致を表示しています。" : "";
-        indexRetry.hidden = !failed;
-      }
-
-      const matchedCounts = {library: 0, problem: 0, verification: 0};
-      let visibleTotal = 0;
-      for (const record of records) {
-        const {card, path} = record;
-        const {kind} = card.dataset;
-        const full = state.mode === "full" && indexState === "ready" ? searchIndex.get(path) : null;
-        const canCount = state.kind !== "problem" || state.mode !== "full" || indexState === "ready" || !query.terms.length;
-        record.score = canCount && matchesFacets(record, state)
-          ? searchScore(record, query, state.mode, full) : -1;
-        const matched = record.score >= 0;
-        if (matched) matchedCounts[kind]++;
-        const visible = matched && (state.kind === "all" || state.kind === kind);
-        if (card.hidden === visible) card.hidden = !visible;
-        if (visible) visibleTotal++;
-      }
-      matchingProblems = [];
-      for (const record of problemRecords) {
-        // In full mode an individual operation searches only its own problem
-        // metadata, not unrelated operations' C++ source via a shared header.
-        record.score = matchesFacets(record, state) ? searchScore(record, query, state.mode, null) : -1;
-        if (record.score >= 0) {
-          matchedCounts.problem++;
-          if (state.kind === "all" || state.kind === "problem") matchingProblems.push(record);
+    // Beyond the compact first-page excerpts, browsing can hydrate visible
+    // summaries without blocking category counts. Title-only mode never needs it.
+    function enrichVisible() {
+      if (guideState !== "idle" || state.mode === "title") return;
+      for (const view of views.values()) {
+        if (view.matches.slice(0,view.shown).some(r => r.problemEntry?.source === "operation"
+          ? !r.operationRows[0].hasPreview : !r.problemEntry && r.card.dataset.tags != null && !r.card.hasPreview)) {
+          requestedGuides = true;
+          loadGuides();
+          return;
         }
       }
-      if (query.terms.length) matchingProblems.sort((a, b) => compareSearchResults(a, b, query, state.mode));
-      visibleTotal += matchingProblems.length;
-      displayedProblems = 0;
-      if (problemGrid) {
-        problemGrid.replaceChildren();
-        renderMoreProblems();
-      }
-      const allMatches = Object.values(matchedCounts).reduce((sum, count) => sum + count, 0);
-      for (const node of kindCounts) {
-        const kind = node.dataset.kindCount;
-        const count = kind === "all" ? allMatches : matchedCounts[kind];
-        // A full-text search can still be loading (or problem-only, where no
-        // C++ index is needed). Don't advertise incomplete cross-type counts.
-        node.textContent = state.mode === "full" && query.terms.length > 0 &&
-          indexState !== "ready" && kind !== "problem" ? "" : String(count);
-      }
-
-      // Move DOM nodes, not just their CSS order, so keyboard navigation follows rank.
-      // Leave hidden cards alone; resetting restores the default catalog order.
-      for (const [grid, entries] of grids) {
-        const ordered = entries.filter(({card}) => !card.hidden).sort((a, b) =>
-          compareSearchResults(a, b, query, state.mode));
-        let cursor = grid.firstElementChild;
-        for (const {card} of ordered) {
-          while (cursor?.hidden) cursor = cursor.nextElementSibling;
-          if (cursor === card) cursor = cursor.nextElementSibling;
-          else grid.insertBefore(card, cursor);
-        }
-      }
-
-      sections.forEach(section => {
-        const kind = section.dataset.resultSection;
-        const count = kind === "problem" ? matchingProblems.length
-          : state.kind === "all" || state.kind === kind ? matchedCounts[kind] : 0;
-        const countTarget = section.querySelector(`[data-visible-count="${kind}"]`);
-        section.hidden = count === 0;
-        if (countTarget) countTarget.textContent = String(count);
-      });
-      // With an actual query, surface the best matching result type first.
-      // Restore the original order on clearing the query.
-      if (sections.length) {
-        const bestByKind = {
-          problem: matchingProblems[0]?.score ?? -1,
-          library: -1, verification: -1
-        };
-        for (const record of records) if (!record.card.hidden)
-          bestByKind[record.card.dataset.kind] = Math.max(bestByKind[record.card.dataset.kind], record.score);
-        const ordered = query.terms.length ? [...sections].sort((a, b) =>
-          bestByKind[b.dataset.resultSection] - bestByKind[a.dataset.resultSection]) : sections;
-        const container = sections[0].parentElement;
-        let cursor = container.firstElementChild;
-        for (const section of ordered) {
-          if (cursor === section) cursor = cursor.nextElementSibling;
-          else container.insertBefore(section, cursor || emptyState || null);
-        }
-      }
-      if (resultCount) resultCount.textContent = String(visibleTotal);
-      if (resultLabel) resultLabel.textContent = "件";
-      if (emptyState) emptyState.hidden = waiting || visibleTotal !== 0;
-      if (clearTopic) clearTopic.hidden = !state.topic;
-      saveUrlState();
     }
 
-    async function loadIndex() {
+    function applyFilters(preservePages = false) {
+      cancelPendingQuery();
+      if (composing) return;
+      const query = parseQuery(searchInput.value);
+      const hasQuery = !!query.terms.length;
+      const needsGuide = !!state.child || (hasQuery && state.mode !== "title");
+      const needsIndex = state.kind !== "problem" && state.mode === "full" && hasQuery;
+      if ((requestedGuides || needsGuide) && guideState === "idle") loadGuides();
+      if (needsIndex && indexState === "idle") loadIndex();
+      const waitingGuide = needsGuide && guideState === "loading";
+      const waitingIndex = needsIndex && indexState === "loading";
+      const failedGuide = (requestedGuides || needsGuide) && guideState === "error";
+      const failedIndex = needsIndex && indexState === "error";
+      const loadingSummary = requestedGuides && guideState === "loading";
+      indexStatus.parentElement.hidden = !(waitingGuide || waitingIndex || failedGuide || failedIndex || loadingSummary);
+      indexStatus.textContent = failedGuide ? "説明データを読み込めませんでした。再試行するか、タイトル検索を利用してください。"
+        : failedIndex ? "全文検索を読み込めませんでした。問題・API の一致を表示しています。"
+        : waitingGuide || loadingSummary ? "説明データを読み込んでいます…" : waitingIndex ? "全文検索を準備中…" : "";
+      indexRetry.hidden = !(failedGuide || failedIndex);
+      showGuides.hidden = guideState === "ready" || guideState === "loading";
+      // Do not report false negatives if the requested guide fields are pending
+      // or failed to load. An explicit title query can still run independently.
+      if (needsGuide && guideState !== "ready") {
+        for (const node of kindCounts) node.textContent = "";
+        for (const view of views.values()) { view.matches = []; view.shown = 0; }
+        resultCount.textContent = "…";
+        sections.forEach(section => {section.hidden = true;});
+        emptyState.hidden = true;
+        saveUrlState();
+        return;
+      }
+
+      const counts = {library:0, problem:0, verification:0};
+      const oldSizes = preservePages ? new Map([...views].map(([k,v]) => [k,v.shown])) : new Map();
+      const active = document.activeElement?.closest("[data-library-card]");
+      for (const view of views.values()) {view.matches = []; view.shown = 0;}
+      for (const record of allRecords) {
+        const kind = record.card.dataset.kind;
+        if (kind !== "problem" && state.kind === "problem" && state.mode === "full" && hasQuery && indexState !== "ready") continue;
+        if (state.child) prepareSearchRecord(record);
+        if (!matchesFacets(record, state)) continue;
+        record.score = hasQuery ? searchScore(prepareSearchRecord(record), query, state.mode,
+          kind !== "problem" && state.mode === "full" && indexState === "ready" ? searchIndex.get(record.path) : null) : 0;
+        if (record.score < 0) continue;
+        counts[kind]++;
+        if (state.kind === "all" || state.kind === kind) views.get(kind).matches.push(record);
+      }
+      const incomplete = state.mode === "full" && hasQuery && indexState !== "ready";
+      const allMatches = Object.values(counts).reduce((sum, n) => sum + n, 0);
+      for (const node of kindCounts) {
+        const kind = node.dataset.kindCount;
+        node.textContent = incomplete && kind !== "problem" ? "" : String(kind === "all" ? allMatches : counts[kind]);
+      }
+      const sizes = initialPageSizes(Object.fromEntries([...views].map(([k,v]) => [k,v.matches.length])));
+      let visibleTotal = 0;
+      for (const section of sections) {
+        const kind = section.dataset.resultSection, view = views.get(kind);
+        const count = view.matches.length;
+        if (hasQuery || kind !== "problem") view.matches.sort((a,b) => compareSearchResults(a,b,query,state.mode));
+        view.grid.replaceChildren();
+        renderPage(kind, false, Math.max(sizes[kind],oldSizes.get(kind) || 0));
+        section.hidden = !count;
+        section.querySelector(`[data-visible-count="${kind}"]`).textContent = String(count);
+        visibleTotal += count;
+      }
+      // Ordering DOM sections (rather than CSS) preserves keyboard reading order.
+      const best = section => views.get(section.dataset.resultSection).matches[0]?.score ?? -1;
+      const ordered = hasQuery ? [...sections].sort((a,b) => best(b)-best(a)) : sections;
+      const container = emptyState.parentElement;
+      for (let i=ordered.length-1, next=emptyState; i>=0; --i) {
+        const section = ordered[i];
+        if (section.nextElementSibling !== next) container.insertBefore(section,next);
+        next = section;
+      }
+      resultCount.textContent = String(visibleTotal);
+      resultLabel.textContent = "件";
+      emptyState.hidden = waitingIndex || visibleTotal !== 0;
+      clearTopic.hidden = !state.topic;
+      if (active) {
+        const grid = views.get(active.dataset.kind)?.grid;
+        const same = grid && [...grid.children].find(node => active.dataset.problemId
+          ? node.dataset.problemId === active.dataset.problemId : node.dataset.path === active.dataset.path);
+        if (same) same.focus({preventScroll:true});
+      }
+      saveUrlState();
+      if (state.topic || state.category !== "all" || state.status !== "all" || state.kind !== "all") enrichVisible();
+    }
+
+    async function loadGuides(retry = false) {
+      guideState = "loading";
+      try {
+        const url = new URL(searchInput.dataset.guidesUrl, location.href);
+        url.searchParams.set("rev", catalog.rev);
+        const rich = await fetchData(url, retry);
+        attachGuides(rich, catalog, records, problemRecords);
+        // Child topic detection can use tags or statements, including a LC
+        // problem's other parents. Compute once only when detail data is needed.
+        for (const record of allRecords) prepareSearchRecord(record);
+        for (const topic of availableTopics) topic.children = topic.children.filter(child =>
+          allRecords.some(r => topicMatches(topic, r, child)));
+        if (state.child && !state.topic?.children.includes(state.child)) state.child = null;
+        renderedTopic = null;
+        syncTopics();
+        guideState = "ready";
+      } catch (_) { guideState = "error"; }
+      applyFilters(true);
+    }
+
+    async function loadIndex(retry = false) {
       indexState = "loading";
       try {
-        const response = await fetch(searchInput.dataset.indexUrl);
-        if (!response.ok) throw new Error("Search index unavailable");
-        const data = await response.json();
+        const data = await fetchData(searchInput.dataset.indexUrl, retry);
         if (!data || Array.isArray(data) || typeof data !== "object") {
           throw new Error("Invalid search index");
         }
@@ -1149,7 +1308,7 @@
       state.child = state.topic?.children.find(child => child[0] === params.get("child")) || null;
       state.mode = modes.some(mode => mode.value === params.get("mode")) ? params.get("mode") : "guide";
       modes.forEach(mode => { mode.checked = mode.value === state.mode; });
-      if (!initial || params.has("q")) searchInput.value = params.get("q") || "";
+      if (!initial || (params.has("q") && !pendingInput.edited)) searchInput.value = params.get("q") || "";
       // A deep link to a child category should make the path visible.
       for (const button of filterButtons) {
         const {filterGroup, filterValue} = button.dataset;
@@ -1209,15 +1368,15 @@
       applyFilters();
     }));
     if (indexRetry) indexRetry.addEventListener("click", () => {
-      if (indexState !== "error") return;
-      indexState = "idle";
+      if (guideState === "error") loadGuides(true);
+      if (indexState === "error") loadIndex(true);
       applyFilters();
     });
     searchInput.addEventListener("input", event => {
       if (!event.isComposing) queueQuery();
     });
-    searchInput.addEventListener("compositionstart", cancelPendingQuery);
-    searchInput.addEventListener("compositionend", queueQuery);
+    searchInput.addEventListener("compositionstart", () => {composing = true; cancelPendingQuery();});
+    searchInput.addEventListener("compositionend", () => {composing = false; queueQuery();});
     searchInput.addEventListener("keydown", event => {
       if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) {
         event.preventDefault();
@@ -1249,7 +1408,7 @@
   }
 
   if (typeof document === "undefined") {
-    module.exports = {operationMap, catalogCategory, catalogLabel, makeSearchRecord, makeProblemRecords,
+    module.exports = {initialPageSizes, decodeCatalog, attachGuides, makeBrowseRecord, prepareSearchRecord, operationMap, catalogCategory, catalogLabel, makeSearchRecord, makeProblemRecords,
       matchesFacets, categoryCounts, parseQuery, searchScore, compareSearchResults, topicMatches, topics};
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);

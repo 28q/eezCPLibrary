@@ -130,6 +130,10 @@ jobs:
           Path("docs-preview-titles.json").write_text(json.dumps(titles), encoding="utf-8")
           print(f"Preview overlaid {len(overlay)} authored Markdown pages and {updated_titles} dashboard titles")
           PY
+      - name: Build split catalog from final overlaid titles and badge states
+        run: |
+          "$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/status/test_catalog_index.py
+          "$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/status/catalog_index.py preview
       - name: Audit every authored and generated Markdown page before rendering
         run: '"$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/status/page_audit.py --generated preview'
       - uses: actions/jekyll-build-pages@v1
@@ -159,52 +163,47 @@ jobs:
           for file in test*.cjs; do node "$file"; done
       - name: Check the generated search index
         run: |
-          python3 .verify-helper/docs/check-operation-catalog.py _site
+          "$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/status/check_catalog.py _site preview
+          "$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/check-operation-catalog.py _site
           node .verify-helper/docs/tests/sequence-operations/test-search.cjs _site/assets/js/sequence-operation-text.js
           node --check _site/assets/js/sequence-operation-chooser.js
           node --check _site/assets/js/site.js
-          python3 - <<'PY'
+          "$RUNNER_TEMP/eez-badge-test/bin/python" - <<'PY'
           import json
           import re
+          import sys
           from html.parser import HTMLParser
           from pathlib import Path
+          sys.path.insert(0, ".verify-helper/docs/status")
+          from check_catalog import read_catalog, records as index_records
 
           class Dashboard(HTMLParser):
-              paths = set()
-              index_url = None
-              card_attrs = {}
-              modes = set()
-              card_statements = {}
-              current_card = None
-              problem_text = None
+              def __init__(self):
+                  super().__init__()
+                  self.seed_paths = []
+                  self.index_url = None
+                  self.modes = set()
+                  rows = index_records(*read_catalog(Path("_site")))
+                  self.card_attrs = {a["data-path"]: a for a, _ in rows}
+                  self.card_statements = {a["data-path"]: t for a, t in rows}
+                  self.paths = set(self.card_attrs)
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
                   if "data-library-card" in attrs:
-                      self.paths.add(attrs["data-path"])
-                      self.card_attrs[attrs["data-path"]] = attrs
-                      self.current_card = attrs["data-path"]
-                  if self.current_card and "guide-problem" in attrs.get("class", "").split():
-                      self.problem_text = ""
+                      self.seed_paths.append(attrs["data-path"])
                   if attrs.get("name") == "search-mode":
                       self.modes.add(attrs.get("value"))
                   if attrs.get("id") == "library-search":
                       self.index_url = attrs.get("data-index-url")
 
-              def handle_data(self, data):
-                  if self.problem_text is not None:
-                      self.problem_text += data
-
-              def handle_endtag(self, tag):
-                  if tag == "span" and self.problem_text is not None:
-                      self.card_statements[self.current_card] = self.problem_text.strip()
-                      self.problem_text = None
-                  if tag == "a":
-                      self.current_card = None
-
           dashboard = Dashboard()
           index_html = Path("_site/index.html").read_text(encoding="utf-8")
           dashboard.feed(index_html)
+          assert 0 < len(dashboard.seed_paths) <= 48
+          assert len(set(dashboard.seed_paths)) == len(dashboard.seed_paths)
+          assert set(dashboard.seed_paths) <= dashboard.paths
+          assert len(index_html.encode("utf-8")) < 50_000, "initial HTML exceeds 50 kB budget"
           assert "MathJax.js" not in index_html, "The compact listing must not load MathJax"
           assert dashboard.paths
           for path, title in json.loads(Path("docs-preview-titles.json").read_text()).items():

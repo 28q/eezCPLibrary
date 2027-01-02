@@ -144,7 +144,12 @@ if len(sys.argv) > 1:
                      for text in re.findall(r"`([^`]+)`", op[field])]
     assert sorted(view.code_text) == sorted(expected_code), "catalog code must render as code, not AsciiMath"
     full = Live(); full.feed((site / "index.html").read_text())
-    embedded = json.loads(full.catalog_json)
+    # The homepage no longer embeds the operation catalog; every field,
+    # including each href anchor, now round-trips through the two static files.
+    assert full.catalog_json is None, "catalog duplicated in the initial HTML"
+    sys.path.insert(0, str(Path(__file__).parent / "status"))
+    from check_catalog import operations, read_catalog
+    embedded = operations(*read_catalog(site))
     assert sorted(embedded, key=lambda x: x["id"]) == sorted(ops, key=lambda x: x["id"])
     anchor_ids = {}
     for path in headers:

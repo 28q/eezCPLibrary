@@ -82,6 +82,13 @@ def main():
                 ''.join(f'#include "../daily/{i}.hpp"\n' for i in includes) +
                 '#include <cstdio>\nint main(){int a,b;std::scanf("%d%d",&a,&b);std::printf("%d\\n",' + expr + ');}\n')
 
+        # The real publish hook consumes the repo's templates/data, not a
+        # stale gh-pages index. Provide empty authored catalog tables here.
+        for name in ("problems", "fps_search"):
+            put(f".verify-helper/docs/static/_data/{name}.json", "{}")
+        put(".verify-helper/docs/static/_data/verification_labels.json",
+            (args.templates / "_data/verification_labels.json").read_text())
+
         run("git", "init", "-q", cwd=repo)
         run("git", "add", ".", cwd=repo)
         run("git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture", cwd=repo)
@@ -112,6 +119,10 @@ def main():
         datafile = repo / ".verify-helper/markdown/_data/verify_status.json"
         statuses = json.loads(datafile.read_bytes())
         assert statuses == expected, statuses
+        compact = json.loads((datafile.parents[1] / "assets/catalog-index.json").read_bytes())
+        rich = json.loads((datafile.parents[1] / "assets/catalog-guides.json").read_bytes())
+        assert {row[0]: row[3] for row in compact["cards"]} == expected
+        assert compact["rev"] == rich["rev"] and compact["operations"] == []
         evidence = Path(env["EEZ_VERIFY_EVIDENCE_DIR"])
         assert json.loads((evidence / "verify_status.json").read_bytes()) == expected
         assert (evidence / "verify_ci.json").read_bytes() == (datafile.parent / "verify_ci.json").read_bytes()
